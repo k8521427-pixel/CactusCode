@@ -15,7 +15,7 @@ const BASE_GLOBALS = ['window', 'document', 'IS_REACT_ACT_ENVIRONMENT'];
 /**
  * A `sections` source that carries only the core's `toolModules` section (the built-in features' state). A test sets
  * what the core "pushes" with `publish(value)`: before the store has loaded it is part of the app snapshot, afterwards
- * a push. Install it as `window.mixdogDesktop.sections`.
+ * a push. Install it as `window.cactuscodeDesktop.sections`.
  */
 export function toolModulesSource() {
   // One source may feed several stores (the window's, and one per api object a panel is given).
@@ -81,7 +81,7 @@ function withSectionsForLegacyPool(host) {
  * @param {import('node:test').TestContext | null} t  registers restore via t.after when given
  * @param {object} [options]
  * @param {string} [options.html]            document markup
- * @param {object} [options.jsdom]           extra JSDOM options (url defaults to https://mixdog.test/)
+ * @param {object} [options.jsdom]           extra JSDOM options (url defaults to https://cactuscode.test/)
  * @param {string[]} [options.expose]        window properties also installed as globals (HTMLElement, Node, ...)
  * @param {Record<string, unknown>} [options.globals]  arbitrary extra globals (e.g. navigator override)
  * @param {boolean} [options.actEnvironment] set IS_REACT_ACT_ENVIRONMENT (default true)
@@ -97,7 +97,7 @@ export function installTestDom(t, options = {}) {
     rootId = false,
   } = options;
   const JSDOM = getJsdom();
-  const dom = new JSDOM(html, { url: 'https://mixdog.test/', ...jsdom });
+  const dom = new JSDOM(html, { url: 'https://cactuscode.test/', ...jsdom });
   const { window } = dom;
   // Frames still pending at restore are cancelled: one firing after it would
   // find requestAnimationFrame gone.
@@ -107,7 +107,7 @@ export function installTestDom(t, options = {}) {
   window.Element.prototype.getAnimations = () => [];
   window.Document.prototype.getAnimations = () => [];
   let desktopHost;
-  Object.defineProperty(window, 'mixdogDesktop', {
+  Object.defineProperty(window, 'cactuscodeDesktop', {
     configurable: true,
     enumerable: true,
     get: () => desktopHost,

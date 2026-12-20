@@ -43,7 +43,7 @@ export function GithubDetail({
           {t('Back')}
         </button>
         {url && (
-          <button type="button" onClick={() => void window.mixdogDesktop.openExternal?.(url)}>
+          <button type="button" onClick={() => void window.cactuscodeDesktop.openExternal?.(url)}>
             {t('Open on GitHub')}
           </button>
         )}

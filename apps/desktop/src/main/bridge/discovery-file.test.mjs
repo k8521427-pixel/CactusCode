@@ -8,7 +8,7 @@ import { createBridgeDiscovery } from './discovery-file.ts';
 import { bridgeDiscoveryPublicIdentity, createBridgeDiscoveryRecord } from './discovery-ownership.ts';
 
 async function temporaryDirectory() {
-  return await mkdtemp(join(tmpdir(), 'mixdog-computer-discovery-'));
+  return await mkdtemp(join(tmpdir(), 'cactuscode-computer-discovery-'));
 }
 
 async function listen(server) {
@@ -203,7 +203,7 @@ for (const [label, content] of [
       assert.equal(await discovery.writeDiscovery(own), 'owned');
       assert.deepEqual(await readDiscovery(directory), own);
       assert.deepEqual(
-        (await readdir(directory)).filter((name) => name.endsWith('.tmp') || name.includes('.mixdog-tmp-')),
+        (await readdir(directory)).filter((name) => name.endsWith('.tmp') || name.includes('.cactuscode-tmp-')),
         [],
         'the atomic write leaves no temporary file'
       );

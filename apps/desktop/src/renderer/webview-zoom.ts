@@ -5,7 +5,7 @@ import { isRemoteHostRenderer } from './remote-ui-projection';
 document.documentElement.style.zoom = '';
 document.documentElement.style.removeProperty('zoom');
 try {
-  window.localStorage.removeItem('mixdog.web-zoom');
+  window.localStorage.removeItem('cactuscode.web-zoom');
 } catch {
   /* private storage */
 }

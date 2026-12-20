@@ -10,7 +10,7 @@ const HOST_PLATFORM = process.platform;
 const SECRET = 'sk-config-fallback-secret-9f8e7d6c';
 const OTHER_SECRET = 'sk-config-fallback-other-1a2b3c4d';
 
-const root = fs.mkdtempSync(path.join(os.tmpdir(), 'mixdog-secret-fallback-'));
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cactuscode-secret-fallback-'));
 const dirs = {};
 for (const name of ['data', 'home', 'config', 'backups', 'bin']) {
   dirs[name] = path.join(root, name);
@@ -22,14 +22,14 @@ function setEnv(key, value) {
   if (value === undefined) delete process.env[key];
   else process.env[key] = value;
 }
-setEnv('MIXDOG_DATA_DIR', dirs.data);
-setEnv('MIXDOG_HOME', dirs.home);
-setEnv('MIXDOG_CONFIG_DIR', dirs.config);
-setEnv('MIXDOG_USER_DATA_BACKUP_ROOT', dirs.backups);
+setEnv('CACTUSCODE_DATA_DIR', dirs.data);
+setEnv('CACTUSCODE_HOME', dirs.home);
+setEnv('CACTUSCODE_CONFIG_DIR', dirs.config);
+setEnv('CACTUSCODE_USER_DATA_BACKUP_ROOT', dirs.backups);
 setEnv('HOME', dirs.home);
 setEnv('USERPROFILE', dirs.home);
 setEnv('PATH', dirs.bin); // no secret-tool, no gdbus
-for (const key of ['OPENAI_API_KEY', 'MIXDOG_AGENT_OPENAI_APIKEY']) setEnv(key, undefined);
+for (const key of ['OPENAI_API_KEY', 'CACTUSCODE_AGENT_OPENAI_APIKEY']) setEnv(key, undefined);
 
 const config = await import('./config.mjs');
 
@@ -61,7 +61,7 @@ function filesOutsideSecrets(dir, found = []) {
   return found;
 }
 
-test('no OS keychain: saveSecretAsync stores the key in an owner-only file, never in mixdog-config.json', async () => {
+test('no OS keychain: saveSecretAsync stores the key in an owner-only file, never in cactuscode-config.json', async () => {
   config.updateSection('agent', (section) => ({ ...section, providers: { openai: { enabled: true } } }));
   await config.saveSecretAsync(account, SECRET);
 
@@ -73,7 +73,7 @@ test('no OS keychain: saveSecretAsync stores the key in an owner-only file, neve
   const configFile = config.configPath();
   assert.equal(path.dirname(configFile), dirs.data);
   assert.ok(fs.existsSync(configFile), 'the config file exists');
-  assert.ok(!fs.readFileSync(configFile, 'utf8').includes(SECRET), 'mixdog-config.json never holds the key');
+  assert.ok(!fs.readFileSync(configFile, 'utf8').includes(SECRET), 'cactuscode-config.json never holds the key');
   for (const file of filesOutsideSecrets(root)) {
     assert.ok(!fs.readFileSync(file, 'utf8').includes(SECRET), `${path.relative(root, file)} must not hold the key`);
   }

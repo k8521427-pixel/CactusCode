@@ -376,26 +376,26 @@
    Between them a short hairline, inset from the header line and the plate's
    bottom edge. */
 @container approval-plate (min-width: 480px) {
-  html:not([data-mixdog-mobile-tabs]) .approval-preview[data-visual] > .approval-plate-body {
+  html:not([data-cactuscode-mobile-tabs]) .approval-preview[data-visual] > .approval-plate-body {
     --visual-height: calc((55cqw - 2 * var(--plate-inset)) * 9 / 16);
     grid-template-columns: 55% minmax(0, 1fr);
     grid-template-rows: calc(var(--visual-height) + 2 * var(--plate-inset));
     padding: 0;
   }
-  html:not([data-mixdog-mobile-tabs])
+  html:not([data-cactuscode-mobile-tabs])
     .approval-preview[data-visual]
     > .approval-plate-body:has(.approval-rows-scroll[data-open]) {
     grid-template-rows: calc(max(var(--visual-height), 12 * var(--plate-line)) + 2 * var(--plate-inset));
   }
-  html:not([data-mixdog-mobile-tabs]) .approval-preview[data-visual] .approval-visual {
+  html:not([data-cactuscode-mobile-tabs]) .approval-preview[data-visual] .approval-visual {
     aspect-ratio: auto;
     margin: var(--plate-inset);
   }
-  html:not([data-mixdog-mobile-tabs]) .approval-preview[data-visual] .approval-rows {
+  html:not([data-cactuscode-mobile-tabs]) .approval-preview[data-visual] .approval-rows {
     contain: size;
     padding: 6px var(--plate-inset);
   }
-  html:not([data-mixdog-mobile-tabs]) .approval-preview[data-visual] .approval-rows::before {
+  html:not([data-cactuscode-mobile-tabs]) .approval-preview[data-visual] .approval-rows::before {
     content: "";
     position: absolute;
     top: var(--plate-inset);
@@ -404,15 +404,15 @@
     width: var(--mx-hairline, 1px);
     background: var(--mx-border-muted);
   }
-  html:not([data-mixdog-mobile-tabs]) .approval-preview[data-visual] .approval-rows-scroll {
+  html:not([data-cactuscode-mobile-tabs]) .approval-preview[data-visual] .approval-rows-scroll {
     height: 100%;
     max-height: none;
   }
-  html:not([data-mixdog-mobile-tabs]) .approval-preview[data-visual] .approval-sbar {
+  html:not([data-cactuscode-mobile-tabs]) .approval-preview[data-visual] .approval-sbar {
     right: 3px;
   }
 }
-html[data-mixdog-mobile-tabs] .approval-rows-scroll[data-open] {
+html[data-cactuscode-mobile-tabs] .approval-rows-scroll[data-open] {
   max-height: calc(6 * var(--plate-line));
 }
 
@@ -907,20 +907,20 @@ html[data-mixdog-mobile-tabs] .approval-rows-scroll[data-open] {
 /* Phone: the buttons share the card's width equally, 40px tall; what waits
    and who asks takes its own line above them. A long translated label wraps
    instead of being cut. */
-html[data-mixdog-mobile-tabs] .approval-actions {
+html[data-cactuscode-mobile-tabs] .approval-actions {
   row-gap: 8px;
 }
-html[data-mixdog-mobile-tabs] .approval-lead {
+html[data-cactuscode-mobile-tabs] .approval-lead {
   flex: 1 0 100%;
 }
-html[data-mixdog-mobile-tabs] .approval-lead:not(:has(> :not(:empty))) {
+html[data-cactuscode-mobile-tabs] .approval-lead:not(:has(> :not(:empty))) {
   display: none;
 }
-html[data-mixdog-mobile-tabs] .approval-buttons {
+html[data-cactuscode-mobile-tabs] .approval-buttons {
   flex: 1 1 100%;
   flex-wrap: nowrap;
 }
-html[data-mixdog-mobile-tabs] .approval-button {
+html[data-cactuscode-mobile-tabs] .approval-button {
   flex: 1 1 0;
   height: auto;
   min-height: 40px;
@@ -929,17 +929,17 @@ html[data-mixdog-mobile-tabs] .approval-button {
   font-size: var(--mx-font-ui, 14px);
   white-space: normal;
 }
-html[data-mixdog-mobile-tabs] .approval-button-label {
+html[data-cactuscode-mobile-tabs] .approval-button-label {
   max-height: 40px;
   padding: 0 4px;
   line-height: 18px;
   overflow-wrap: anywhere;
   text-align: center;
 }
-html[data-mixdog-mobile-tabs] .approval-control {
+html[data-cactuscode-mobile-tabs] .approval-control {
   height: 44px;
 }
-html[data-mixdog-mobile-tabs] .approval-plate-toggle {
+html[data-cactuscode-mobile-tabs] .approval-plate-toggle {
   width: 32px;
   height: 28px;
   margin-right: -8px;

@@ -1,6 +1,6 @@
 // Keyboard hints are meaningless on a touch-only phone: each surface that
 // carried one shows it on desktop and drops it under the phone marker
-// (`html[data-mixdog-mobile-tabs]`). Rendered, not shape-checked.
+// (`html[data-cactuscode-mobile-tabs]`). Rendered, not shape-checked.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import React, { act } from 'react';
@@ -24,7 +24,7 @@ async function onSurface({ phone, build }, check) {
   };
   if (phone) {
     Object.defineProperty(window.navigator, 'userAgent', { configurable: true, get: () => PHONE_UA });
-    document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+    document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
   }
   try {
     await act(async () => root.render(await build()));
@@ -61,9 +61,9 @@ test('a mounted surface follows the phone marker both ways as the layout flips',
   await onSurface({ phone: false, build }, async (document) => {
     const list = () => document.querySelector('.welcome-shortcuts');
     assert.ok(list(), 'desktop shows the list');
-    await act(async () => document.documentElement.setAttribute('data-mixdog-mobile-tabs', ''));
+    await act(async () => document.documentElement.setAttribute('data-cactuscode-mobile-tabs', ''));
     assert.equal(list(), null, 'the phone marker hides it at once');
-    await act(async () => document.documentElement.removeAttribute('data-mixdog-mobile-tabs'));
+    await act(async () => document.documentElement.removeAttribute('data-cactuscode-mobile-tabs'));
     assert.ok(list(), 'back on desktop it returns');
   });
 });
@@ -128,7 +128,7 @@ test('Settings lists the Shortcuts page on desktop and hides it on the phone', a
     return React.createElement(SettingsView, { api, open: true, onClose() {} });
   };
   const rail = (document) =>
-    [...document.querySelectorAll('.mixdog-settings__rail-group button')].map((b) => b.getAttribute('aria-label'));
+    [...document.querySelectorAll('.cactuscode-settings__rail-group button')].map((b) => b.getAttribute('aria-label'));
   await onSurface({ phone: false, build }, (document) => assert.ok(rail(document).includes('Shortcuts')));
   await onSurface({ phone: true, build }, (document) => {
     const labels = rail(document);

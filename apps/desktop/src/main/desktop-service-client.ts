@@ -74,7 +74,7 @@ export class DesktopServiceClient implements DesktopService {
 
   /** Settles at once: the connection's core connection is opened by the connection that owns this client. */
   start(): Promise<void> {
-    return this.disposed ? Promise.reject(new Error('Mixdog desktop service client is disposed.')) : Promise.resolve();
+    return this.disposed ? Promise.reject(new Error('CactusCode desktop service client is disposed.')) : Promise.resolve();
   }
 
   getSnapshot(): SessionSnapshot {

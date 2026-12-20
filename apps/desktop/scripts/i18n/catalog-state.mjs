@@ -19,7 +19,7 @@ export function developerOptionUiKeys() {
 }
 
 const diagnosticsUrl = new URL(
-  '../../../../native/core/crates/mixdog-core-domains/src/domains/diagnostics.rs',
+  '../../../../native/core/crates/cactuscode-core-domains/src/domains/diagnostics.rs',
   import.meta.url
 );
 
@@ -133,7 +133,7 @@ export function catalogState() {
   for (const key of TOOL_RESULT_UI_KEYS) sources.set(key, 'src/runtime/shared/tool-result-summary.mjs');
   for (const key of developerOptionUiKeys()) sources.set(key, 'src/runtime/shared/developer-options.mjs');
   for (const key of doctorPhraseUiKeys()) {
-    sources.set(key, 'native/core/crates/mixdog-core-domains/src/domains/diagnostics.rs');
+    sources.set(key, 'native/core/crates/cactuscode-core-domains/src/domains/diagnostics.rs');
   }
   const nativeSources = collectUiKeys(fileURLToPath(new URL('../../src/main/', import.meta.url)), {
     explicitOnly: true,

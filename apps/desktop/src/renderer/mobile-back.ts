@@ -5,14 +5,14 @@
 // destroy()/close() restores the free slot. Because at most one CloseWatcher
 // exists at a time, two layers can never share a browser close-watcher group
 // (a prompt veto always protects its parent).
-// Browsers without CloseWatcher (and the Mixdog Android WebView, where
-// MainActivity.java drives hardware Back through history.state.mixdogBack) use
+// Browsers without CloseWatcher (and the CactusCode Android WebView, where
+// MainActivity.java drives hardware Back through history.state.cactuscodeBack) use
 // a stack of owned history sentinels (`sentinelStack`) tagged with a
 // per-page-load nonce token so popping a multi-layer stack lands directly on
 // the lower pre-pushed sentinel with zero pushState inside popstate (avoiding
 // Chromium's History Manipulation Intervention). Programmatic closes NEVER
-// call history.back(): shrinking updates mixdogBack in place, and reaching 0
-// disarms the sentinel in place with mixdogBack omitted (undefined, never
+// call history.back(): shrinking updates cactuscodeBack in place, and reaching 0
+// disarms the sentinel in place with cactuscodeBack omitted (undefined, never
 // false). MainActivity.java sees undefined as 'none' and backgrounds the app;
 // in regular browsers a real Back off disarmed/legacy sentinels forwards past
 // them once to land directly on the prior page.
@@ -34,7 +34,7 @@ const PRIORITY_RANK: Record<MobileBackPriority, number> = {
 
 type CloseWatcherLike = { onclose: (() => void) | null; destroy(): void };
 type CloseWatcherConstructor = new () => CloseWatcherLike;
-type BackState = { mixdogBack?: unknown; mixdogBackToken?: unknown; mixdogBackSeq?: unknown };
+type BackState = { cactuscodeBack?: unknown; cactuscodeBackToken?: unknown; cactuscodeBackSeq?: unknown };
 type SentinelEntry = {
   token: string;
   seq: number | null;
@@ -80,12 +80,12 @@ let armedWindow: Window | null = null;
 let popStateAttached = false;
 
 function readToken(state: unknown): string | null {
-  const token = (state as BackState | null)?.mixdogBackToken;
+  const token = (state as BackState | null)?.cactuscodeBackToken;
   return typeof token === 'string' && token.length > 0 ? token : null;
 }
 
 function readSeq(state: unknown): number | null {
-  const seq = (state as BackState | null)?.mixdogBackSeq;
+  const seq = (state as BackState | null)?.cactuscodeBackSeq;
   return typeof seq === 'number' && Number.isInteger(seq) ? seq : null;
 }
 
@@ -120,7 +120,7 @@ function hasSubframe(): boolean {
 function hasAnySentinelMarker(state: unknown): boolean {
   if (!state || typeof state !== 'object') return false;
   const backState = state as BackState;
-  if (backState.mixdogBack || typeof backState.mixdogBack === 'number' || typeof backState.mixdogBack === 'boolean') {
+  if (backState.cactuscodeBack || typeof backState.cactuscodeBack === 'number' || typeof backState.cactuscodeBack === 'boolean') {
     return true;
   }
   return readToken(backState) !== null || readSeq(backState) !== null;
@@ -136,12 +136,12 @@ function isOnTopSentinel(): boolean {
 }
 
 function writeSentinelState(entry: SentinelEntry, armed: boolean): void {
-  const state: BackState = { mixdogBackToken: entry.token };
+  const state: BackState = { cactuscodeBackToken: entry.token };
   if (entry.seq !== null) {
-    state.mixdogBackSeq = entry.seq;
+    state.cactuscodeBackSeq = entry.seq;
   }
   if (armed) {
-    state.mixdogBack = stack.length;
+    state.cactuscodeBack = stack.length;
   }
   history.replaceState(state, '');
   entry.href = currentHref();
@@ -192,11 +192,11 @@ function pushSentinel(): void {
   const prevState = history.state as BackState | null;
   const wasNonSentinel = !hasAnySentinelMarker(prevState);
   const prevToken = readToken(prevState);
-  const prevArmed = Boolean(prevState?.mixdogBack);
+  const prevArmed = Boolean(prevState?.cactuscodeBack);
   nextSeq += 1;
   const entry = createSentinelEntry(nextSeq, true, null);
   sentinelStack.push(entry);
-  history.pushState({ mixdogBack: stack.length, mixdogBackToken: entry.token, mixdogBackSeq: entry.seq }, '');
+  history.pushState({ cactuscodeBack: stack.length, cactuscodeBackToken: entry.token, cactuscodeBackSeq: entry.seq }, '');
   const afterLen = history.length;
   if (beforeLen < HISTORY_ENTRY_CAP && afterLen <= HISTORY_ENTRY_CAP) {
     entry.historyPos = afterLen;
@@ -263,7 +263,7 @@ function adoptStaleSentinelIfPresent(): void {
   if (typeof history === 'undefined') return;
   if (!hasAnySentinelMarker(history.state)) return;
   // Adopt a pre-reload sentinel entry in place as a disarmed sentinel
-  // (mixdogBack omitted/undefined, never false). Mark it as potentially having
+  // (cactuscodeBack omitted/undefined, never false). Mark it as potentially having
   // stale forward entries so opening a layer in this boot pushes a fresh
   // sentinel and truncates them.
   adoptCurrentSentinel(false);
@@ -521,7 +521,7 @@ function handleArmedBackPop(priorSentinelStack: SentinelEntry[], wasTop: Sentine
   const current = topSentinel();
   if (current && isOnTopSentinel()) {
     // Closed the last open layer while landing on a spare owned sentinel:
-    // disarm in place with mixdogBack omitted.
+    // disarm in place with cactuscodeBack omitted.
     sentinelStack = [current];
     writeSentinelState(current, false);
   } else if (hasAnySentinelMarker(history.state)) {
@@ -643,12 +643,12 @@ function onPopState(): void {
 // tablets get the desktop layout), so its layers register without the phone marker.
 function mobileBackSurface(): boolean {
   if (typeof document === 'undefined' || typeof history === 'undefined') return false;
-  if (document.documentElement.hasAttribute('data-mixdog-mobile-tabs')) return true;
+  if (document.documentElement.hasAttribute('data-cactuscode-mobile-tabs')) return true;
   return typeof navigator !== 'undefined' && /Android/iu.test(navigator.userAgent);
 }
 
 function closeWatcherConstructor(): CloseWatcherConstructor | null {
-  // Inside the Mixdog phone app the Android WebView exposes CloseWatcher but
+  // Inside the CactusCode phone app the Android WebView exposes CloseWatcher but
   // never routes the hardware back to it; the app's back handler pops the
   // history sentinel instead.
   if (nativeAppInfo()) return null;
@@ -659,7 +659,7 @@ function closeWatcherConstructor(): CloseWatcherConstructor | null {
 function disarmSentinelOnEmptyStack(): void {
   const top = topSentinel();
   if (top && isOnTopSentinel()) {
-    // Disarm in place (mixdogBack omitted/undefined, never false) with zero
+    // Disarm in place (cactuscodeBack omitted/undefined, never false) with zero
     // programmatic history.back(). If an iframe changed history.length while
     // armed, mint a fresh disarmed token recorded at current history.length
     // (while leaving topHistoryLength unchanged so the next open pushes above
@@ -677,7 +677,7 @@ function disarmSentinelOnEmptyStack(): void {
     }
   } else if (typeof history !== 'undefined' && hasAnySentinelMarker(history.state)) {
     // Stack reached 0 while sitting on a non-top sentinel (e.g., after a
-    // stalled veto restoration): always disarm history.state so mixdogBack
+    // stalled veto restoration): always disarm history.state so cactuscodeBack
     // is never left armed with zero open layers.
     adoptCurrentSentinel(false);
     hasForwardAfterSentinel = true;

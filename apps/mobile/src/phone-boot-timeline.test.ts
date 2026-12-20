@@ -124,7 +124,7 @@ test('a clock that fails at a later mark ends its timeline with a reason and cha
     const dispatch = win.dispatchEvent;
     win.dispatchEvent = (event) => {
       const data = doc.documentElement.dataset;
-      seen.push(`${event.type} ${data.mixdogRemoteConnection ?? '-'} ${data.mixdogRemotePhase ?? '-'}`);
+      seen.push(`${event.type} ${data.cactuscodeRemoteConnection ?? '-'} ${data.cactuscodeRemotePhase ?? '-'}`);
       return dispatch(event);
     };
     const sockets: Array<ReturnType<typeof readyRelaySocket>> = [];
@@ -296,7 +296,7 @@ test('a parked socket taken over and left before its challenge is still recorded
     // The redial's open states its phase as it starts; the connector selects the parked socket in that same turn.
     const takeover = new Promise<void>((resolve) => {
       const off = subscribeRemoteConnectionState(() => {
-        if (doc.documentElement.dataset.mixdogRemotePhase !== 'websocket') return;
+        if (doc.documentElement.dataset.cactuscodeRemotePhase !== 'websocket') return;
         off();
         resolve();
       });
@@ -499,12 +499,12 @@ test('a recorder that throws at every call stops nothing: registration, the dial
     await boot.start();
     await boot.synced();
     assert.equal(registrations, 1, 'registration ran after the recorder failed to begin');
-    assert.equal(doc.documentElement.dataset.mixdogRemoteConnection, 'connected');
+    assert.equal(doc.documentElement.dataset.cactuscodeRemoteConnection, 'connected');
     emit(windowListeners, NATIVE_BACKGROUND_EVENT);
     emit(windowListeners, NATIVE_FOREGROUND_EVENT);
     await secondDial;
     await boot.synced();
-    assert.equal(doc.documentElement.dataset.mixdogRemoteConnection, 'connected', 'the return connected again');
+    assert.equal(doc.documentElement.dataset.cactuscodeRemoteConnection, 'connected', 'the return connected again');
   } finally {
     boot.resetPairing();
     resetPage();

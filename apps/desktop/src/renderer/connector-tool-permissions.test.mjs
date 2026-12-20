@@ -6,7 +6,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/', pretendToBeVisual: true },
+  jsdom: { url: 'https://cactuscode.test/', pretendToBeVisual: true },
   expose: ['HTMLElement', 'HTMLInputElement', 'HTMLTextAreaElement', 'Event', 'CustomEvent'],
 });
 dom.window.HTMLElement.prototype.scrollIntoView = () => {};
@@ -75,12 +75,12 @@ function host(policy, { second = false } = {}) {
 }
 async function open(t, agentId, policy, { remote = false, second = false } = {}) {
   const { api, state } = host(policy, { second });
-  if (remote) window.mixdogRemoteServer = 'wss://relay.test';
+  if (remote) window.cactuscodeRemoteServer = 'wss://relay.test';
   const el = document.createElement('main');
   document.body.append(el);
   const root = createRoot(el);
   t.after(async () => {
-    delete window.mixdogRemoteServer;
+    delete window.cactuscodeRemoteServer;
     await act(async () => root.unmount());
     el.remove();
   });

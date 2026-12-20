@@ -108,7 +108,7 @@ async function listen(t, server) {
 }
 
 const scratch = (t) => {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-download-test-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-download-test-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   return dir;
 };
@@ -151,7 +151,7 @@ test('a download writes exactly the asset, follows redirects, and sends no crede
   for (const headers of seen) {
     assert.equal(headers.authorization, undefined);
     assert.ok(!JSON.stringify(headers).includes('npm-secret'));
-    assert.equal(headers['user-agent'], 'mixdog-runtime');
+    assert.equal(headers['user-agent'], 'cactuscode-runtime');
   }
   await assert.rejects(download({ url: `http://127.0.0.1:${port}/missing`, file, length: BODY.length, env: {} }), /\/missing answered HTTP 404/);
   await assert.rejects(download({ url: `http://127.0.0.1:${port}/asset`, file, length: BODY.length + 1, env: {} }), /is \d+ bytes, not the \d+ bytes of the release asset/);

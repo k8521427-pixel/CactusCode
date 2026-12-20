@@ -92,7 +92,7 @@ test('open_pipes_both_ways', async () => {
   assert.deepEqual(wc.delivered[0].message, { generation, slot: 'primary', role: 'main', target: 'local' });
   assert.equal(wc.delivered[0].transfer.length, 1);
   assert.equal(headers[0].Authorization, 'Bearer tok');
-  assert.equal(headers[0]['Mixdog-Window'], windowIdFor(wc));
+  assert.equal(headers[0]['CactusCode-Window'], windowIdFor(wc));
   assert.match(windowIdFor(wc), /^[0-9a-f-]{36}$/);
   assert.notEqual(windowIdFor(webContents(1)), windowIdFor(wc));
   sockets[0].emit('message', Buffer.from('from-core'), false);
@@ -361,7 +361,7 @@ test('server window gets two ports with the right role headers; role is sent on 
   await relay.open(wc, 'primary');
   await relay.open(wc, 'pc');
   assert.deepEqual(
-    headers.map((h) => [h.url, h['Mixdog-Window-Role']]),
+    headers.map((h) => [h.url, h['CactusCode-Window-Role']]),
     [
       ['ws://127.0.0.1:2/rpc', 'server:c1'],
       ['ws://127.0.0.1:3/rpc', 'server:c1'],
@@ -373,7 +373,7 @@ test('server window gets two ports with the right role headers; role is sent on 
   );
   const local = harness();
   await local.relay.open(webContents());
-  assert.equal(local.headers[0]['Mixdog-Window-Role'], 'main');
+  assert.equal(local.headers[0]['CactusCode-Window-Role'], 'main');
 });
 
 test('dispose closes everything and refuses new opens', async () => {
@@ -528,12 +528,12 @@ test('boot reports: a start that fails the same way twice reaches the waiting wi
 test('boot reports: an error whose text happens to say what a terminal answer says is still an error', async () => {
   const relay = new CorePortRelay({
     endpointFor: async () => {
-      throw new Error('stderr: mixdog-core-launch-failed: something');
+      throw new Error('stderr: cactuscode-core-launch-failed: something');
     },
     coreWindowScope: async () => 1,
     log: () => {},
   });
-  await assert.rejects(relay.open(webContents()), /mixdog-core-launch-failed/);
+  await assert.rejects(relay.open(webContents()), /cactuscode-core-launch-failed/);
 });
 
 test('an open superseded while its channel is being made closes both ends of that channel', async () => {

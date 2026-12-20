@@ -1,7 +1,7 @@
 import { mkdir, readdir, stat, unlink, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { mixdogDataDirectory } from './data-directory';
+import { cactuscodeDataDirectory } from './data-directory';
 
 /** Newest frames kept on disk per surface. */
 const FRAME_MAX_FILES = 40;
@@ -159,7 +159,7 @@ function persistFrameBytes(
 }
 
 async function ensureFrameDirectory(scope: 'computer' | 'browser'): Promise<string> {
-  const directory = join(mixdogDataDirectory(), `${scope}-frames`);
+  const directory = join(cactuscodeDataDirectory(), `${scope}-frames`);
   await mkdir(directory, { recursive: true });
   return directory;
 }

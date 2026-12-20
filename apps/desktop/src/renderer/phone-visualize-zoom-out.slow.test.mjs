@@ -6,7 +6,7 @@ const HARNESS = `
   import { createRoot } from 'react-dom/client';
   import { VisualizePane } from './VisualizePane';
   import { applyVisualizeEvent } from './visualize-store';
-  window.mixdogDesktop = { visualizeCommand: async () => ({}), visualizePaneSource: async () => ({ kind: 'html', srcdoc: window.pageHtml, contentId: 'c1' }) };
+  window.cactuscodeDesktop = { visualizeCommand: async () => ({}), visualizePaneSource: async () => ({ kind: 'html', srcdoc: window.pageHtml, contentId: 'c1' }) };
   window.showPanel = () => {
     applyVisualizeEvent({ sessionId: 's1', state: { sessionId: 's1', active: 't1', tabs: [{ id: 't1', label: 'mockup.svg',
       revision: 0, panes: [{ kind: 'html', label: 'page.html', target: 'page.html', url: '' }] }] } });

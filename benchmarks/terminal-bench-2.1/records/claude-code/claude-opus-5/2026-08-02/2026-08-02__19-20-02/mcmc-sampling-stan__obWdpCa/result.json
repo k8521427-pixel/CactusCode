@@ -2,7 +2,7 @@
     "id": "fc54c9a7-cb89-4f55-bbce-563abfe37cc2",
     "task_name": "terminal-bench/mcmc-sampling-stan",
     "trial_name": "mcmc-sampling-stan__obWdpCa",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/mcmc-sampling-stan__obWdpCa",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/mcmc-sampling-stan__obWdpCa",
     "task_id": {
         "org": "terminal-bench",
         "name": "mcmc-sampling-stan",

@@ -21,7 +21,7 @@ export function visualizeZoomKey(
 const watched = new WeakSet<WebContents>();
 
 /** Whether `frame` lies in a pane's document viewer: the pane frame under
- *  `main` loads a `mixdog-media:` preview (a PDF or converted Office file),
+ *  `main` loads a `cactuscode-media:` preview (a PDF or converted Office file),
  *  which Chromium's own viewer shows and zooms. */
 function inDocumentViewer(frame: WebFrameMain, main: WebFrameMain): boolean {
   let pane = frame;

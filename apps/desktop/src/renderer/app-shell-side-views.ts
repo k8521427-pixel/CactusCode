@@ -64,7 +64,7 @@ function searchOpenGateFor(projectPath: string) {
       load: () =>
         Promise.all([
           utilityDockModule.load(),
-          projectPath ? loadExplorerRoot(window.mixdogDesktop, projectPath).catch(() => undefined) : undefined,
+          projectPath ? loadExplorerRoot(window.cactuscodeDesktop, projectPath).catch(() => undefined) : undefined,
         ]),
     },
     waits: () => true,
@@ -81,7 +81,7 @@ export function useSideViewPrefetch(
       if (DEFAULT_SIDEBAR_VIEW_ORDER.includes(id as SidebarPanelKey)) {
         const panel = id as SidebarPanelKey;
         trackSidebarPanelModule(panel, loadSidebarPanelModule[panel]());
-        if (panel === 'workflows') void loadSidebarReferences(window.mixdogDesktop, WORKFLOW_REFERENCE_KEYS);
+        if (panel === 'workflows') void loadSidebarReferences(window.cactuscodeDesktop, WORKFLOW_REFERENCE_KEYS);
         return;
       }
       if (id === 'browser') {
@@ -109,7 +109,7 @@ export function useSideViewPrefetch(
       }
       // Search opens on its project's file tree: the root listing is read with
       // the chunk, so the tree paints rows in the open's first frame.
-      if (id === 'search') void prefetchExplorerRoot(window.mixdogDesktop, explorerProjectPath).catch(() => {});
+      if (id === 'search') void prefetchExplorerRoot(window.cactuscodeDesktop, explorerProjectPath).catch(() => {});
       if (id !== 'sessions') void preloadUtilityDock().catch(() => {});
     },
     [explorerProjectPath, trackSidebarPanelModule]

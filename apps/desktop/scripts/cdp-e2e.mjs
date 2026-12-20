@@ -27,8 +27,8 @@ assertSlashInventoryMatches(desktopSlashCommands, tuiSlashCommands);
 async function largestStoredSessionId(sessionIds) {
   const known = new Set(sessionIds.map(String));
   if (known.size === 0) return '';
-  const mixdogHome = process.env.MIXDOG_HOME || join(homedir(), '.mixdog');
-  const metadataDirectory = join(mixdogHome, 'sessions');
+  const cactuscodeHome = process.env.CACTUSCODE_HOME || join(homedir(), '.cactuscode');
+  const metadataDirectory = join(cactuscodeHome, 'sessions');
   let largest = { id: '', bytes: -1 };
   let files = [];
   try {
@@ -67,9 +67,9 @@ client.on('Runtime.consoleAPICalled', (params) => {
 await client.connect();
 await client.request('Runtime.enable');
 
-const harnessInstalled = await client.evaluate('Boolean(window.__mixdogE2e?.bootstrap)');
+const harnessInstalled = await client.evaluate('Boolean(window.__cactuscodeE2e?.bootstrap)');
 const bootstrap = harnessInstalled
-  ? await client.evaluate('window.__mixdogE2e.bootstrap')
+  ? await client.evaluate('window.__cactuscodeE2e.bootstrap')
   : await client.evaluate(`(async () => {
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   const waitFor = async (read, label, timeoutMs = 30000) => {
@@ -84,7 +84,7 @@ const bootstrap = harnessInstalled
   const text = (element) => String(element?.textContent || '').replace(/\\s+/g, ' ').trim();
   const visible = (element) => Boolean(element && element.getClientRects().length);
   const queryVisible = (selector) => Array.from(document.querySelectorAll(selector)).find(visible) || null;
-  const currentError = () => text(queryVisible('.inline-error[role="alert"], .mixdog-settings__error[role="alert"], .composer-error'));
+  const currentError = () => text(queryVisible('.inline-error[role="alert"], .cactuscode-settings__error[role="alert"], .composer-error'));
   const textarea = () => {
     const element = document.querySelector('textarea[aria-label="Write a message"]');
     if (!(element instanceof HTMLTextAreaElement)) throw new Error('Composer textarea is unavailable.');
@@ -110,7 +110,7 @@ const bootstrap = harnessInstalled
   };
   const submitSlash = async (command) => {
     await waitFor(async () => {
-      const snapshot = await window.mixdogDesktop.getSnapshot();
+      const snapshot = await window.cactuscodeDesktop.getSnapshot();
       return snapshot?.commandBusy !== true ? snapshot : null;
     }, 'command idle before ' + command, 45000);
     let button = null;
@@ -155,7 +155,7 @@ const bootstrap = harnessInstalled
   const closeSettings = async () => {
     const button = queryVisible('button[aria-label="Close settings"]');
     if (button) button.click();
-    await waitFor(() => !queryVisible('[role="dialog"][aria-labelledby="mixdog-settings-title"]'),
+    await waitFor(() => !queryVisible('[role="dialog"][aria-labelledby="cactuscode-settings-title"]'),
       'settings close');
   };
   const closeCommandSurface = async () => {
@@ -187,10 +187,10 @@ const bootstrap = harnessInstalled
   // matter (settings rows, command surfaces, local mutations) stay covered.
   const settingsRoute = async (name, expectedCategory) => {
     const dialog = await submitAndWait('/' + name, () => queryVisible(
-      '[role="dialog"][aria-labelledby="mixdog-settings-title"]'
+      '[role="dialog"][aria-labelledby="cactuscode-settings-title"]'
     ), 'settings route /' + name);
     await waitFor(() => !queryVisible('.settings-loading'), 'settings route load /' + name);
-    const active = text(dialog.querySelector('.mixdog-settings__rail button[aria-current="page"]'));
+    const active = text(dialog.querySelector('.cactuscode-settings__rail button[aria-current="page"]'));
     if (active.toLowerCase() !== String(expectedCategory).toLowerCase()) {
       throw new Error('/' + name + ' opened ' + active + ' instead of ' + expectedCategory + '.');
     }
@@ -226,26 +226,26 @@ const bootstrap = harnessInstalled
     if (title !== expectedTitle) throw new Error('/' + name + ' opened ' + title + ' instead of ' + expectedTitle + '.');
     const error = currentError();
     if (error) throw new Error('/' + name + ' surface failed: ' + error);
-    const result = { name, title, bodyLength: text(dialog.querySelector('.mixdog-settings__body')).length };
+    const result = { name, title, bodyLength: text(dialog.querySelector('.cactuscode-settings__body')).length };
     await closeCommandSurface();
     return result;
   };
   const auditSettings = async (categories) => {
     const dialog = await submitAndWait('/setting', () => queryVisible(
-      '[role="dialog"][aria-labelledby="mixdog-settings-title"]'
+      '[role="dialog"][aria-labelledby="cactuscode-settings-title"]'
     ), 'settings audit');
     const results = [];
     for (const category of categories) {
-      const button = Array.from(dialog.querySelectorAll('.mixdog-settings__rail button'))
+      const button = Array.from(dialog.querySelectorAll('.cactuscode-settings__rail button'))
         .find((entry) => text(entry) === category.label);
       if (!button) throw new Error('Settings category is missing: ' + category.label + '.');
       button.click();
-      await waitFor(() => text(dialog.querySelector('#mixdog-settings-title')) === category.label,
+      await waitFor(() => text(dialog.querySelector('#cactuscode-settings-title')) === category.label,
         'settings category ' + category.label);
       await waitFor(() => !queryVisible('.settings-loading'), 'settings category load ' + category.label, 45000);
       const error = currentError();
       if (error) throw new Error(category.label + ' settings failed: ' + error);
-      const body = dialog.querySelector('.mixdog-settings__body');
+      const body = dialog.querySelector('.cactuscode-settings__body');
       const bodyText = text(body);
       if (!bodyText) throw new Error(category.label + ' settings rendered an empty body.');
       // System shell override is TUI-only now (user decision); the desktop
@@ -323,11 +323,11 @@ const bootstrap = harnessInstalled
     return result;
   };
   const idempotentFast = async () => {
-    const before = await window.mixdogDesktop.getSnapshot();
+    const before = await window.cactuscodeDesktop.getSnapshot();
     const value = before?.fast === true;
     await submitSlash('/fast ' + (value ? 'on' : 'off'));
     await waitFor(async () => {
-      const snapshot = await window.mixdogDesktop.getSnapshot();
+      const snapshot = await window.cactuscodeDesktop.getSnapshot();
       return snapshot && snapshot.fast === value ? snapshot : null;
     }, 'idempotent Fast mode');
     const error = currentError();
@@ -338,7 +338,7 @@ const bootstrap = harnessInstalled
     let sawBusy = false;
     let sawCompletion = false;
     const snapshot = await waitFor(async () => {
-      const snapshot = await window.mixdogDesktop.getSnapshot();
+      const snapshot = await window.cactuscodeDesktop.getSnapshot();
       if (snapshot?.commandBusy === true) sawBusy = true;
       if (snapshot && completed(snapshot)) sawCompletion = true;
       const settled = snapshot && (sawBusy || sawCompletion) && snapshot.commandBusy !== true;
@@ -351,7 +351,7 @@ const bootstrap = harnessInstalled
     return { snapshot, sawBusy, sawCompletion };
   };
   const destructiveLocalRoutes = async () => {
-    const beforeCompact = await window.mixdogDesktop.getSnapshot();
+    const beforeCompact = await window.cactuscodeDesktop.getSnapshot();
     const compactCompletionCount = (beforeCompact?.items || []).filter((item) =>
       item?.kind === 'statusdone' && String(item?.label || '').startsWith('Compact')).length;
     await submitSlash('/compact');
@@ -363,7 +363,7 @@ const bootstrap = harnessInstalled
     await submitSlash('/clear');
     await sleep(250);
     await waitFor(async () => {
-      const snapshot = await window.mixdogDesktop.getSnapshot();
+      const snapshot = await window.cactuscodeDesktop.getSnapshot();
       const button = queryVisible('button.send-button:not(.stop)');
       return snapshot && snapshot.commandBusy !== true &&
         button?.getAttribute('aria-label') === 'Send message' ? snapshot : null;
@@ -377,7 +377,7 @@ const bootstrap = harnessInstalled
         return button && !button.disabled ? button : null;
       }, 'composer recovery after /clear', 15000);
     } catch (reason) {
-      const snapshot = await window.mixdogDesktop.getSnapshot();
+      const snapshot = await window.cactuscodeDesktop.getSnapshot();
       const button = queryVisible('button.send-button:not(.stop)');
       throw new Error('Composer did not recover after /clear (busy=' + Boolean(snapshot?.busy) +
         ', commandBusy=' + Boolean(snapshot?.commandBusy) + ', buttonLabel=' +
@@ -438,12 +438,12 @@ const bootstrap = harnessInstalled
       virtualized,
     };
   };
-  window.__mixdogE2e = {
+  window.__cactuscodeE2e = {
     sleep, waitFor, text, settingsRoute, commandSurface, auditSettings, inputRetries,
     projectRoute, resumeRoute, statusCommand, idempotentFast, destructiveLocalRoutes,
     auditSessionTimeline,
   };
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   if (!api) throw new Error('Desktop preload bridge is missing.');
   const requiredMethods = [
     'startTask', 'startProject', 'listProjects', 'listSessions', 'getSnapshot', 'submitNewTask',
@@ -494,16 +494,16 @@ const bootstrap = harnessInstalled
     openCodeShell,
     windowTitle: document.title,
   };
-  window.__mixdogE2e.bootstrap = bootstrapState;
+  window.__cactuscodeE2e.bootstrap = bootstrapState;
   return bootstrapState;
 })()`);
 
 try {
   const startedAt = Date.now();
-  const baselineSessionIds = await client.evaluate(`window.mixdogDesktop.listSessions().then((rows) =>
+  const baselineSessionIds = await client.evaluate(`window.cactuscodeDesktop.listSessions().then((rows) =>
     rows.slice().sort((a, b) => Number(b.updatedAt || 0) - Number(a.updatedAt || 0)).map((row) => row.id))`);
   const sessionAuditId = (await largestStoredSessionId(baselineSessionIds)) || baselineSessionIds[0] || '';
-  await client.evaluate(`window.mixdogDesktop.startProject(${JSON.stringify(projectPath)})`, 60_000);
+  await client.evaluate(`window.cactuscodeDesktop.startProject(${JSON.stringify(projectPath)})`, 60_000);
 
   const settingRoutes = [];
   for (const command of desktopSlashCommands.filter((entry) => entry.settingsRow)) {
@@ -512,7 +512,7 @@ try {
     const label = SETTINGS_CATEGORIES.find((entry) => entry.value === category)?.label;
     settingRoutes.push(
       await client.evaluate(
-        `window.__mixdogE2e.settingsRoute(${JSON.stringify(command.name)}, ${JSON.stringify(label)})`,
+        `window.__cactuscodeE2e.settingsRoute(${JSON.stringify(command.name)}, ${JSON.stringify(label)})`,
         60_000
       )
     );
@@ -534,7 +534,7 @@ try {
     try {
       commandSurfaces.push(
         await client.evaluate(
-          `window.__mixdogE2e.commandSurface(${JSON.stringify(command.name)}, ${JSON.stringify(surfaceTitles[command.surface])})`,
+          `window.__cactuscodeE2e.commandSurface(${JSON.stringify(command.name)}, ${JSON.stringify(surfaceTitles[command.surface])})`,
           90_000
         )
       );
@@ -546,22 +546,22 @@ try {
   }
 
   const settingsAudit = await client.evaluate(
-    `window.__mixdogE2e.auditSettings(${JSON.stringify(settingsCategoriesForSurface(false))})`,
+    `window.__cactuscodeE2e.auditSettings(${JSON.stringify(settingsCategoriesForSurface(false))})`,
     180_000
   );
-  const project = await client.evaluate('window.__mixdogE2e.projectRoute()', 60_000);
-  const resume = await client.evaluate('window.__mixdogE2e.resumeRoute()', 60_000);
+  const project = await client.evaluate('window.__cactuscodeE2e.projectRoute()', 60_000);
+  const resume = await client.evaluate('window.__cactuscodeE2e.resumeRoute()', 60_000);
   const statusCommands = {
-    autoclear: await client.evaluate("window.__mixdogE2e.statusCommand('/autoclear status', 'Auto-clear')"),
-    theme: await client.evaluate("window.__mixdogE2e.statusCommand('/theme status', 'Theme:')"),
-    outputStyle: await client.evaluate("window.__mixdogE2e.statusCommand('/OutputStyle status', 'Output style:')"),
+    autoclear: await client.evaluate("window.__cactuscodeE2e.statusCommand('/autoclear status', 'Auto-clear')"),
+    theme: await client.evaluate("window.__cactuscodeE2e.statusCommand('/theme status', 'Theme:')"),
+    outputStyle: await client.evaluate("window.__cactuscodeE2e.statusCommand('/OutputStyle status', 'Output style:')"),
   };
-  const fast = await client.evaluate('window.__mixdogE2e.idempotentFast()', 60_000);
-  const localMutations = await client.evaluate('window.__mixdogE2e.destructiveLocalRoutes()', 120_000);
+  const fast = await client.evaluate('window.__cactuscodeE2e.idempotentFast()', 60_000);
+  const localMutations = await client.evaluate('window.__cactuscodeE2e.destructiveLocalRoutes()', 120_000);
 
   const readCapabilities = DESKTOP_READ_CAPABILITIES.filter((capability) => capability !== 'skillContent');
   const capabilityResults = await client.evaluate(
-    `window.mixdogDesktop.readCapabilities(${JSON.stringify(readCapabilities.map((capability) => ({ capability })))})`,
+    `window.cactuscodeDesktop.readCapabilities(${JSON.stringify(readCapabilities.map((capability) => ({ capability })))})`,
     180_000
   );
   assert.equal(capabilityResults.length, readCapabilities.length);
@@ -569,9 +569,9 @@ try {
     result.ok ? [] : [{ capability: readCapabilities[index], error: result.error }]
   );
   assert.deepEqual(capabilityFailures, [], 'One or more real desktop capability reads failed.');
-  const inputRetries = await client.evaluate('window.__mixdogE2e.inputRetries');
+  const inputRetries = await client.evaluate('window.__cactuscodeE2e.inputRetries');
   const sessionTimeline = await client.evaluate(
-    `window.__mixdogE2e.auditSessionTimeline(${JSON.stringify(sessionAuditId)})`,
+    `window.__cactuscodeE2e.auditSessionTimeline(${JSON.stringify(sessionAuditId)})`,
     90_000
   );
   const heapUsage = await client.request('Runtime.getHeapUsage');
@@ -584,7 +584,7 @@ try {
     );
   const heapMegabytes = toMegabytes(heapUsage);
   let afterGarbageCollection = null;
-  if (process.env.MIXDOG_E2E_COLLECT_GC === '1') {
+  if (process.env.CACTUSCODE_E2E_COLLECT_GC === '1') {
     await client.request('HeapProfiler.collectGarbage');
     const [collectedHeap, collectedDom] = await Promise.all([
       client.request('Runtime.getHeapUsage'),

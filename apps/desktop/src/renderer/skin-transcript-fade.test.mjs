@@ -60,7 +60,7 @@ test('transcript fade: under a skin the strip blends plates into the veil and de
   // it, as pane-layout.css does): the gap measures the plate against the veil.
   await page.addStyleTag({
     content:
-      '* { transition: none !important; } html[data-mixdog-skin] :is(.desktop-body, .workspace, .conversation, .transcript, .thread, .transcript-virtual-row-content) { background: transparent !important; } html[data-mixdog-skin] body::before { background: rgb(20, 120, 200) !important; }',
+      '* { transition: none !important; } html[data-cactuscode-skin] :is(.desktop-body, .workspace, .conversation, .transcript, .thread, .transcript-virtual-row-content) { background: transparent !important; } html[data-cactuscode-skin] body::before { background: rgb(20, 120, 200) !important; }',
   });
 
   const skin = SKIN_MANIFEST[0].id;

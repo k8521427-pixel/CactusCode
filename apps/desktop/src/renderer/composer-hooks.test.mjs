@@ -8,13 +8,13 @@ import { installTestDom } from './test-support/test-dom.mjs';
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
   jsdom: {
-    url: 'https://mixdog.test/',
+    url: 'https://cactuscode.test/',
   },
   expose: ['navigator'],
 });
 dom.window.HTMLElement.prototype.attachEvent ??= () => {};
 dom.window.HTMLElement.prototype.detachEvent ??= () => {};
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   rendererDiagnostic() {},
 };
 
@@ -188,8 +188,8 @@ test('submission hook commits accepted text and restores interrupted text', asyn
 
 async function mountStopComposer() {
   const records = [];
-  const previous = window.mixdogDesktop.rendererDiagnostic;
-  window.mixdogDesktop.rendererDiagnostic = (record) => records.push(record);
+  const previous = window.cactuscodeDesktop.rendererDiagnostic;
+  window.cactuscodeDesktop.rendererDiagnostic = (record) => records.push(record);
   let current;
   let answer;
   const notices = [];
@@ -244,7 +244,7 @@ async function mountStopComposer() {
       return { record: records[0], notices: [...notices] };
     },
     cleanup: async () => {
-      window.mixdogDesktop.rendererDiagnostic = previous;
+      window.cactuscodeDesktop.rendererDiagnostic = previous;
       await mounted.cleanup();
     },
   };

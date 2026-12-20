@@ -9,7 +9,7 @@ const modules = toolModulesSource();
 
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'Event', 'FormData', 'history'],
   actEnvironment: false,
 });
@@ -23,7 +23,7 @@ const pushLogin = (flowId, state) => {
   for (const listener of [...loginListeners]) listener({ flowId, state });
 };
 const opened = [];
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   setTitleBarDimmed() {},
   rendererDiagnostic() {},
   openExternal: async (url) => void opened.push(url),
@@ -41,7 +41,7 @@ window.mixdogDesktop = {
 const { AcpProviders } = await import('./acp-agents.tsx');
 const { SettingsConfirmDialog } = await import('./capability-controls.tsx');
 
-// The core's `acpAgents` value (mixdog-acp agents.rs `status`).
+// The core's `acpAgents` value (cactuscode-acp agents.rs `status`).
 const agent = (state, extra = {}) => ({
   id: 'antigravity',
   label: 'Antigravity',
@@ -219,7 +219,7 @@ test('every agent state the core can report reads truthfully and leaves a next s
       {},
       [
         'Not understood',
-        'This version of Mixdog does not understand the state "paused". Check again, or update Mixdog.',
+        'This version of CactusCode does not understand the state "paused". Check again, or update CactusCode.',
       ],
       'warn',
     ],
@@ -309,11 +309,11 @@ test('a delayed usage refresh does not re-enable ACP after it is turned off or w
   const calls = [];
   const pendingDisable = Promise.withResolvers();
   let nextRead = () => pendingDisable.promise;
-  window.mixdogDesktop.readCapabilities = async (requests) => {
+  window.cactuscodeDesktop.readCapabilities = async (requests) => {
     await nextRead();
     return requests.map(() => ({ ok: true, value: { rows: [] } }));
   };
-  t.after(() => delete window.mixdogDesktop.readCapabilities);
+  t.after(() => delete window.cactuscodeDesktop.readCapabilities);
 
   const render = await mount(t, acpAgents(true, agent('ready', { version: '1.5.15', canSignIn: true })), {
     run: async (capability, args) => {
@@ -402,7 +402,7 @@ test('Install and Update run the core install, show its progress, and a failure 
   assert.equal(fault(agentRow()), '');
 });
 
-// The two shipped presets (mixdog-acp preset.rs `builtin`), both labelled "Antigravity": Google's ACP server for
+// The two shipped presets (cactuscode-acp preset.rs `builtin`), both labelled "Antigravity": Google's ACP server for
 // Gemini, whose sign-in page the window opens and whose redirect address a browser elsewhere pastes, and the agy CLI
 // for the rest, whose sign-in is agy's own and opens the browser itself (on Windows and macOS).
 const official = (state, extra = {}) =>
@@ -413,10 +413,10 @@ const agentRows = () => dialog().querySelectorAll('[data-acp-agent]');
 
 test('a step the core holds at one version says so and why in each state, names a newer install it kept, and offers no update', async (t) => {
   const why =
-    'the public registry now distributes a different program for this agent, so Mixdog installs the last compatible server.';
+    'the public registry now distributes a different program for this agent, so CactusCode installs the last compatible server.';
   const note = `Gemini models are held at version 1.5.2: ${why}`;
   const kept =
-    'Gemini models are held at version 1.5.2; the newer version 1.5.3 installed here is kept. The public registry now distributes a different program for this agent, so Mixdog installs the last compatible server.';
+    'Gemini models are held at version 1.5.2; the newer version 1.5.3 installed here is kept. The public registry now distributes a different program for this agent, so CactusCode installs the last compatible server.';
   const says = (text) => dialog().textContent.includes(text);
   const updates = () => [...dialog().querySelectorAll('button')].filter((node) => node.textContent === 'Update');
   const render = await mount(
@@ -769,8 +769,8 @@ test('a preset already signed in is skipped: the missing sign-in is one step wit
 
   // The official server's step alone; a window on another machine opens its page, the core's browser being the host's.
   await render(acpAgents(true, official('signedOut', { canSignIn: true }), cli('ready', { version: '1.5.16' })));
-  window.mixdogRemoteServer = 'wss://host.example';
-  t.after(() => delete window.mixdogRemoteServer);
+  window.cactuscodeRemoteServer = 'wss://host.example';
+  t.after(() => delete window.cactuscodeRemoteServer);
   const before = opened.length;
   await act(async () => button(agentRow(), 'Connect').click());
   assert.deepEqual(core.begun().at(-1), ['beginOAuthProviderLogin', ['acp-antigravity']]);
@@ -850,8 +850,8 @@ test('a ready group card error is not duplicated in the bottom notice when an up
 });
 
 test('Back on a phone closes a sign-in of steps, the step under way included', async (t) => {
-  document.documentElement.setAttribute('data-mixdog-mobile-tabs', '1');
-  t.after(() => document.documentElement.removeAttribute('data-mixdog-mobile-tabs'));
+  document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '1');
+  t.after(() => document.documentElement.removeAttribute('data-cactuscode-mobile-tabs'));
   const core = signInCore();
   await mount(t, acpAgents(true, official('signedOut', { canSignIn: true }), cli('signedOut', { canSignIn: true })), {
     run: core.run,
@@ -1188,10 +1188,10 @@ test('Disconnect asks first, then has the core sign the agent out; the row follo
   );
   const dialogShown = shown.querySelector('[role="alertdialog"]');
   assert.equal(dialogShown.querySelector('h3').textContent, 'Disconnect account?');
-  // What else the sign-out does: the agent's running sessions end, and the CLI outside Mixdog shares the sign-in.
+  // What else the sign-out does: the agent's running sessions end, and the CLI outside CactusCode shares the sign-in.
   assert.equal(
     dialogShown.querySelector('p').textContent,
-    'Every Antigravity session running in Mixdog ends now. The agy command outside Mixdog uses the same sign-in, so it is signed out too.'
+    'Every Antigravity session running in CactusCode ends now. The agy command outside CactusCode uses the same sign-in, so it is signed out too.'
   );
   await act(async () => button(dialogShown, 'Disconnect').click());
   assert.deepEqual(calls, [['forgetProviderAuth', ['acp-antigravity']]]);
@@ -1200,7 +1200,7 @@ test('Disconnect asks first, then has the core sign the agent out; the row follo
   assert.deepEqual(words(agentRow()), ['Signed out', 'Sign in to use Antigravity here.']);
   assert.ok(button(agentRow(), 'Connect'));
 
-  // Connected with both presets ready: one Disconnect warns of the CLI outside Mixdog and signs both presets out.
+  // Connected with both presets ready: one Disconnect warns of the CLI outside CactusCode and signs both presets out.
   calls.length = 0;
   await render(
     acpAgents(
@@ -1212,7 +1212,7 @@ test('Disconnect asks first, then has the core sign the agent out; the row follo
   await act(async () => button(agentRow(), 'Disconnect').click());
   assert.equal(
     asked[1].description,
-    'Every Antigravity session running in Mixdog ends now. The agy command outside Mixdog uses the same sign-in, so it is signed out too.'
+    'Every Antigravity session running in CactusCode ends now. The agy command outside CactusCode uses the same sign-in, so it is signed out too.'
   );
   await act(async () => asked[1].onConfirm());
   assert.deepEqual(calls, [
@@ -1326,11 +1326,11 @@ test('a reading the core withdrew is no longer painted, and a sign-in from the c
   assert.deepEqual(card(agentRow()).usage, []);
 
   const reads = [];
-  window.mixdogDesktop.readCapabilities = async (requests) => {
+  window.cactuscodeDesktop.readCapabilities = async (requests) => {
     reads.push(...requests);
     return requests.map(() => ({ ok: true, value: { rows: [reading(7)] } }));
   };
-  t.after(() => delete window.mixdogDesktop.readCapabilities);
+  t.after(() => delete window.cactuscodeDesktop.readCapabilities);
   await act(async () => agentRow().querySelector('button[aria-label="Sign in with another account"]').click());
   await act(async () => pushLogin('f-usage', { flowId: 'f-usage', state: 'complete' }));
   assert.deepEqual(reads, [
@@ -1423,7 +1423,7 @@ test('a half-signed-in Antigravity row offers Disconnect beside Connect or Insta
   assert.ok(button(agentRow(), 'Connect'));
   assert.ok(button(agentRow(), 'Disconnect'));
   await act(async () => button(agentRow(), 'Disconnect').click());
-  assert.equal(asked[0].description, 'Every Antigravity session running in Mixdog ends now.');
+  assert.equal(asked[0].description, 'Every Antigravity session running in CactusCode ends now.');
   await act(async () => asked[0].onConfirm());
   assert.deepEqual(calls, [['forgetProviderAuth', ['acp-antigravity']]]);
 
@@ -1439,7 +1439,7 @@ test('a half-signed-in Antigravity row offers Disconnect beside Connect or Insta
   assert.ok(button(agentRow(), 'Install'));
   assert.ok(button(agentRow(), 'Disconnect'));
   await act(async () => button(agentRow(), 'Disconnect').click());
-  assert.equal(asked[1].description, 'Every Antigravity session running in Mixdog ends now.');
+  assert.equal(asked[1].description, 'Every Antigravity session running in CactusCode ends now.');
   await act(async () => asked[1].onConfirm());
   assert.deepEqual(calls, [['forgetProviderAuth', ['acp-antigravity']]]);
 
@@ -1457,7 +1457,7 @@ test('a half-signed-in Antigravity row offers Disconnect beside Connect or Insta
   await act(async () => button(agentRow(), 'Disconnect').click());
   assert.equal(
     asked[2].description,
-    'Every Antigravity session running in Mixdog ends now. The agy command outside Mixdog uses the same sign-in, so it is signed out too.'
+    'Every Antigravity session running in CactusCode ends now. The agy command outside CactusCode uses the same sign-in, so it is signed out too.'
   );
   await act(async () => asked[2].onConfirm());
   assert.deepEqual(calls, [['forgetProviderAuth', ['acp-antigravity-cli']]]);

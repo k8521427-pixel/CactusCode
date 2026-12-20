@@ -7,7 +7,7 @@
 //     once the release is public: downloads each archive from its public URL with the launcher's own client and no
 //     credential, and requires the manifest's bytes. The package is never published pointing at an asset that is not there.
 //   node scripts/ci/publish-npm.mjs publish <staged> <version>
-//     publishes <staged>/npm-tarballs/mixdog-<version>.tgz; that version already published with these bytes counts as done.
+//     publishes <staged>/npm-tarballs/cactuscode-<version>.tgz; that version already published with these bytes counts as done.
 //   node scripts/ci/publish-npm.mjs dry-run <staged> <version>
 //     a release rehearsal's: the same registry lookup, then `npm publish --dry-run`, which writes nothing (and no provenance).
 import { spawn } from 'node:child_process';
@@ -50,7 +50,7 @@ export async function uploadRuntime({ manifest, runtimeDir, repository, tag, upl
  * the download hosts a little after the release turns public, so a failed attempt is tried again after 5, 10, 20 and 40 s.
  */
 export async function verifyPublic({ manifest, fetchArchive = download, urlOf = assetUrl, env = {}, sleep = defaultSleep, delays = [5000, 10000, 20000, 40000] }) {
-  const scratch = mkdtempSync(join(tmpdir(), 'mixdog-runtime-public-'));
+  const scratch = mkdtempSync(join(tmpdir(), 'cactuscode-runtime-public-'));
   try {
     await Promise.all(
       Object.entries(manifest.targets).map(async ([key, entry]) => {
@@ -58,7 +58,7 @@ export async function verifyPublic({ manifest, fetchArchive = download, urlOf = 
           const file = join(scratch, `${key}-${attempt}`);
           const folder = join(scratch, `${key}-${attempt}.d`);
           try {
-            await fetchArchive({ url: urlOf(manifest, entry), file, length: entry.length, env, userAgent: 'mixdog-release-check' });
+            await fetchArchive({ url: urlOf(manifest, entry), file, length: entry.length, env, userAgent: 'cactuscode-release-check' });
             await verifyArchive(file, entry);
             await extractArchive(file, folder, entry.files, platformOf(key).platform);
             return;
@@ -148,10 +148,10 @@ function publishNpmPackage(pkg, dryRun) {
 
 async function publish(staged, version, dryRun) {
   if (!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(version ?? '')) throw new Error('Expected the release version');
-  const file = join(staged, 'npm-tarballs', `mixdog-${version}.tgz`);
-  const pkg = { name: 'mixdog', version, file, integrity: await integrityOf(file) };
+  const file = join(staged, 'npm-tarballs', `cactuscode-${version}.tgz`);
+  const pkg = { name: 'cactuscode', version, file, integrity: await integrityOf(file) };
   if (await alreadyPublished(pkg)) {
-    console.log(`mixdog@${version} already contains the verified bytes`);
+    console.log(`cactuscode@${version} already contains the verified bytes`);
     return;
   }
   await publishNpmPackage(pkg, dryRun);

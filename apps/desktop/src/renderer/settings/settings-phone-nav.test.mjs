@@ -35,7 +35,7 @@ async function renderPhoneSettings(t, initialSection = null) {
     rootId: 'root',
     expose: ['HTMLElement', 'Node', 'Element', 'KeyboardEvent', 'MutationObserver'],
   });
-  document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+  document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
   const closed = [];
   const { SettingsView } = await import('./SettingsView');
   await act(async () =>
@@ -52,18 +52,18 @@ async function renderPhoneSettings(t, initialSection = null) {
   return { document, window, closed, press };
 }
 
-const title = (document) => document.querySelector('#mixdog-settings-title').textContent;
-const back = (document) => document.querySelector('.mixdog-settings__close');
-const rail = (document) => document.querySelector('.mixdog-settings__rail');
-const panel = (document) => document.querySelector('.mixdog-settings__panel');
-const body = (document) => document.querySelector('.mixdog-settings__body');
+const title = (document) => document.querySelector('#cactuscode-settings-title').textContent;
+const back = (document) => document.querySelector('.cactuscode-settings__close');
+const rail = (document) => document.querySelector('.cactuscode-settings__rail');
+const panel = (document) => document.querySelector('.cactuscode-settings__panel');
+const body = (document) => document.querySelector('.cactuscode-settings__body');
 
 test('phone settings: the list, a page it opens, back to the list, then out', async (t) => {
   const { document, closed } = await renderPhoneSettings(t);
   assert.equal(title(document), 'Settings');
   assert.equal(back(document).getAttribute('aria-label'), 'Close settings');
   await act(async () =>
-    document.querySelector('.mixdog-settings__rail-group button[aria-label="Notifications"]').click()
+    document.querySelector('.cactuscode-settings__rail-group button[aria-label="Notifications"]').click()
   );
   assert.equal(title(document), 'Notifications');
   assert.equal(back(document).getAttribute('aria-label'), 'Back');

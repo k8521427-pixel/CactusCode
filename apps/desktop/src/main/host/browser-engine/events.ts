@@ -1,7 +1,7 @@
 /**
  * `host/browser/events` protocol: batches under 200 KiB serialized, numbered with the page's
  * next `seq` (shared with the page facts, so the core sees a gap when a notification is lost).
- * `Mixdog.internalConsole` and `Mixdog.requestRefused` are not CDP events.
+ * `CactusCode.internalConsole` and `CactusCode.requestRefused` are not CDP events.
  */
 import type { WebContents } from 'electron';
 
@@ -42,8 +42,8 @@ export const ENGINE_EVENT_METHODS: ReadonlySet<string> = new Set([
   'Page.javascriptDialogOpening',
   'Page.javascriptDialogClosed',
   'Page.fileChooserOpened',
-  'Mixdog.internalConsole',
-  'Mixdog.requestRefused',
+  'CactusCode.internalConsole',
+  'CactusCode.requestRefused',
 ]);
 
 /** A batch's events stay under this many serialized bytes (the limit is 200 KiB with the envelope). */
@@ -197,7 +197,7 @@ export function createEngineEventSink(
 
 /** The synthetic events for the host's own console entries and refusals. */
 export function pushInternalConsole(events: Pick<EngineEvents, 'push'>, pageId: string, text: string): void {
-  events.push(pageId, { method: 'Mixdog.internalConsole', params: { level: 'error', text } });
+  events.push(pageId, { method: 'CactusCode.internalConsole', params: { level: 'error', text } });
 }
 
 export function pushRequestRefused(
@@ -206,5 +206,5 @@ export function pushRequestRefused(
   url: string,
   reason: string
 ): void {
-  events.push(pageId, { method: 'Mixdog.requestRefused', params: { url, reason } });
+  events.push(pageId, { method: 'CactusCode.requestRefused', params: { url, reason } });
 }

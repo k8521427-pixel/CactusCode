@@ -159,10 +159,10 @@ test('3: a goal started twice while the lane is held starts once when it lands, 
   const pane = await mountConversation(t);
   const { window, document, show, click, button } = pane;
   // The goal that starts takes its time: the dialog is watched meanwhile.
-  const invoke = window.mixdogDesktop.invokeCapability;
+  const invoke = window.cactuscodeDesktop.invokeCapability;
   const goals = [];
   let started;
-  window.mixdogDesktop.invokeCapability = (request) => {
+  window.cactuscodeDesktop.invokeCapability = (request) => {
     if (request.capability !== 'goalControl') return invoke(request);
     goals.push(request);
     return new Promise((resolve) => (started = () => resolve(invoke(request))));
@@ -312,11 +312,11 @@ test('7: double Escape while the lane is held neither lists nor undoes the outgo
     ],
   });
   const previews = [];
-  window.mixdogDesktop.previewUndo = async (sessionId, position) => {
+  window.cactuscodeDesktop.previewUndo = async (sessionId, position) => {
     previews.push([sessionId, position]);
     return new Promise(() => {});
   };
-  window.mixdogDesktop.undoToPoint = async () => ({});
+  window.cactuscodeDesktop.undoToPoint = async () => ({});
   const selector = () => document.querySelector('form.composer[data-composer-palette-open]');
   const listed = () => document.querySelector('.slash-palette')?.textContent ?? '';
   await show({ shown: 'sess_a7', selected: 'sess_a7', lane: lane('sess_a7') });

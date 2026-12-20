@@ -126,7 +126,7 @@ function drawsDocumentAsPageImages(
     Boolean(remoteSource) &&
     (pane.kind === 'pdf' || pane.kind === 'document') &&
     !pane.inline &&
-    Boolean(window.mixdogDesktop?.visualizePanePages) &&
+    Boolean(window.cactuscodeDesktop?.visualizePanePages) &&
     !pagesFailed.has(paneKey)
   );
 }
@@ -557,7 +557,7 @@ function useVisualizeStripReveal(active: boolean, tabId: string, stripTabs: numb
  *  shown, so the agent's off-screen inspect / check lay pages out at it. */
 function useReportPanelSize(element: HTMLElement | null, active: boolean) {
   useEffect(() => {
-    const report = window.mixdogDesktop?.visualizePanelSize;
+    const report = window.cactuscodeDesktop?.visualizePanelSize;
     if (!active || !element || !report || typeof ResizeObserver === 'undefined') return;
     let lastW = 0;
     let lastH = 0;
@@ -774,7 +774,7 @@ function VisualizeTabBody({
     if (reportedRevision.current === key) return;
     if (!bufferedIndices.every((idx) => readyRevisions.current.get(idx) === revision)) return;
     reportedRevision.current = key;
-    void window.mixdogDesktop
+    void window.cactuscodeDesktop
       ?.visualizeCommand?.({ sessionId: sid, tabId, action: 'ready', revision })
       ?.catch(() => {});
   }, []);
@@ -976,7 +976,7 @@ function useVisualizePanelLifecycle(sessionId: string, active: boolean, tabCount
 export function VisualizePane({ sessionId, active, onClose }: { sessionId: string; active: boolean; onClose(): void }) {
   const state = useVisualizeState(sessionId);
   // Present only on a paired remote client.
-  const remoteSource = window.mixdogDesktop?.visualizePaneSource;
+  const remoteSource = window.cactuscodeDesktop?.visualizePaneSource;
   const tab = state.tabs.find((candidate) => candidate.id === state.active) ?? state.tabs.at(-1) ?? null;
   const tabId = tab?.id ?? '';
   // A chat card's file that is gone: said in place of the active tab, named in full by the tooltip.

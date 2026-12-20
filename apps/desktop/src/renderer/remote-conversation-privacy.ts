@@ -25,14 +25,14 @@ export function contentLocalStorage(): Pick<Storage, 'getItem' | 'setItem' | 're
 
 /** Key prefixes (any namespace suffix included) earlier versions wrote. */
 const LEGACY_LOCAL_PREFIXES = [
-  'mixdog.remote-app-cache',
-  'mixdog.desktop-session-catalog.v1',
-  'mixdog.desktop.prompt-history.v1:',
-  'mixdog.studio-draft.v1',
-  'mixdog.image-previews.empty-session-purged.v1',
+  'cactuscode.remote-app-cache',
+  'cactuscode.desktop-session-catalog.v1',
+  'cactuscode.desktop.prompt-history.v1:',
+  'cactuscode.studio-draft.v1',
+  'cactuscode.image-previews.empty-session-purged.v1',
 ];
-const LEGACY_SESSION_PREFIXES = ['mixdog:visualize-feedback:v1'];
-const LEGACY_DATABASES = ['mixdog-image-previews', 'mixdog-studio-cache', 'mixdog-remote-roster'];
+const LEGACY_SESSION_PREFIXES = ['cactuscode:visualize-feedback:v1'];
+const LEGACY_DATABASES = ['cactuscode-image-previews', 'cactuscode-studio-cache', 'cactuscode-remote-roster'];
 
 function removeByPrefix(storage: Storage | undefined, prefixes: readonly string[]): void {
   if (!storage) return;

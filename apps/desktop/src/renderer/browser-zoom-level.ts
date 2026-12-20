@@ -2,7 +2,7 @@ export const BROWSER_ZOOM_MIN = 0.5;
 export const BROWSER_ZOOM_MAX = 2;
 export const BROWSER_ZOOM_STEP = 0.1;
 
-const BROWSER_ZOOM_STORAGE_PREFIX = 'mixdog.browser-zoom.v1:';
+const BROWSER_ZOOM_STORAGE_PREFIX = 'cactuscode.browser-zoom.v1:';
 
 type ZoomStorage = Pick<Storage, 'getItem' | 'setItem'>;
 

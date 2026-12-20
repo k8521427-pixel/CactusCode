@@ -4,7 +4,7 @@ import { JSDOM } from 'jsdom';
 
 const dom = new JSDOM(
   '<!doctype html><section class="conversation"><div class="transcript" data-following="false"><div id="inline"></div></div><div id="dock"></div><div class="composer-input-row"><textarea id="composer"></textarea></div></section>',
-  { url: 'https://mixdog.test/' }
+  { url: 'https://cactuscode.test/' }
 );
 let scrollIntoViewCalls = 0;
 dom.window.Element.prototype.scrollIntoView = () => {

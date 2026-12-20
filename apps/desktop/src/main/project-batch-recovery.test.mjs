@@ -8,7 +8,7 @@ import test from 'node:test';
 import { writeProjectTextFileIn as save, writeProjectTextFilesIn as saveMany } from './project-files.ts';
 import { hookProjectSwap } from './project-swap-hook.mjs';
 async function fixture(t, files = { 'a.txt': 'A0', 'b.txt': 'B0', 'c.txt': 'C0' }) {
-  const root = await fs.realpath(await fs.mkdtemp(join(tmpdir(), 'mixdog-batch-recovery-')));
+  const root = await fs.realpath(await fs.mkdtemp(join(tmpdir(), 'cactuscode-batch-recovery-')));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   for (const [rel, bytes] of Object.entries(files)) {
     await fs.mkdir(join(root, rel, '..'), { recursive: true });
@@ -45,7 +45,7 @@ async function rejection(promise) {
 }
 async function clean(root) {
   assert.deepEqual(
-    (await fs.readdir(root)).filter((name) => name.includes('.mixdog-save-')),
+    (await fs.readdir(root)).filter((name) => name.includes('.cactuscode-save-')),
     []
   );
 }

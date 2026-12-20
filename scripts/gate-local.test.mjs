@@ -15,7 +15,7 @@ const here = fileURLToPath(new URL('.', import.meta.url));
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 async function stubbedCheckout(t, { desktopScripts = {} } = {}) {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-gate-local-test-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-gate-local-test-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   await mkdir(join(root, 'scripts', 'lib'), { recursive: true });
   await mkdir(join(root, 'scripts', 'ci'), { recursive: true });
@@ -68,7 +68,7 @@ async function stubbedCheckout(t, { desktopScripts = {} } = {}) {
       '} else {',
       '  const events = process.env.STUB_EVENTS;',
       "  const preps = events ? readdirSync(events).filter((name) => name.startsWith('prep-')).length : 0;",
-      "  if (events) writeFileSync(join(events, `shard-${lane}-${process.pid}-saw-${preps}`), process.env.MIXDOG_GATE_BUNDLE_CACHE_DIR ?? '');",
+      "  if (events) writeFileSync(join(events, `shard-${lane}-${process.pid}-saw-${preps}`), process.env.CACTUSCODE_GATE_BUNDLE_CACHE_DIR ?? '');",
       '  if (process.env.STUB_RUNS) {',
       '    const start = Date.now();',
       '    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 400);',
@@ -119,7 +119,7 @@ function runGate(root, tempRoot, extraArgs = [], extraEnv = {}) {
     GIT_CEILING_DIRECTORIES: dirname(root),
     ...extraEnv,
   };
-  delete env.MIXDOG_TEST_CONCURRENCY;
+  delete env.CACTUSCODE_TEST_CONCURRENCY;
   delete env.NODE_TEST_CONTEXT;
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [join(root, 'scripts', 'gate-local.mjs'), ...extraArgs], {
@@ -145,11 +145,11 @@ async function aged(dir, ageMs) {
 
 test('concurrent gate runs keep separate log dirs, and a start sweeps only stale gate dirs', async (t) => {
   const root = await stubbedCheckout(t);
-  const tempRoot = await mkdtemp(join(tmpdir(), 'mixdog-gate-local-temp-'));
+  const tempRoot = await mkdtemp(join(tmpdir(), 'cactuscode-gate-local-temp-'));
   t.after(() => rm(tempRoot, { recursive: true, force: true }));
-  await aged(join(tempRoot, 'mixdog-gate-local-stale'), 4 * DAY_MS);
-  await aged(join(tempRoot, 'mixdog-gate-resources-stale'), 4 * DAY_MS);
-  await aged(join(tempRoot, 'mixdog-gate-local-fresh'), DAY_MS);
+  await aged(join(tempRoot, 'cactuscode-gate-local-stale'), 4 * DAY_MS);
+  await aged(join(tempRoot, 'cactuscode-gate-resources-stale'), 4 * DAY_MS);
+  await aged(join(tempRoot, 'cactuscode-gate-local-fresh'), DAY_MS);
 
   const runs = await Promise.all([runGate(root, tempRoot), runGate(root, tempRoot)]);
   const logDirs = runs.map((run) => {
@@ -171,14 +171,14 @@ test('concurrent gate runs keep separate log dirs, and a start sweeps only stale
   // Stale gate dirs are gone; the fresh one, both runs' log dirs remain, and
   // the per-run resources dirs were removed by their runs.
   assert.deepEqual(
-    (await readdir(tempRoot)).filter((name) => name.startsWith('mixdog-gate-')).sort(),
-    ['mixdog-gate-local-fresh', ...logDirs.map((dir) => dir.split(/[\\/]/).at(-1))].sort()
+    (await readdir(tempRoot)).filter((name) => name.startsWith('cactuscode-gate-')).sort(),
+    ['cactuscode-gate-local-fresh', ...logDirs.map((dir) => dir.split(/[\\/]/).at(-1))].sort()
   );
 });
 
 test('desktop typecheck and build:fast run concurrently as two pool units and either failure fails desktop', async (t) => {
-  const rendezvousDir = await mkdtemp(join(tmpdir(), 'mixdog-gate-rendezvous-'));
-  const tempRoot = await mkdtemp(join(tmpdir(), 'mixdog-gate-local-par-'));
+  const rendezvousDir = await mkdtemp(join(tmpdir(), 'cactuscode-gate-rendezvous-'));
+  const tempRoot = await mkdtemp(join(tmpdir(), 'cactuscode-gate-local-par-'));
   t.after(() => rm(rendezvousDir, { recursive: true, force: true }));
   t.after(() => rm(tempRoot, { recursive: true, force: true }));
 
@@ -225,8 +225,8 @@ async function privateDir(t, prefix) {
 }
 
 test("a lane's npm pre script runs once, before the first shard of every lane that has it", async (t) => {
-  const events = await privateDir(t, 'mixdog-gate-events-');
-  const tempRoot = await privateDir(t, 'mixdog-gate-local-pre-');
+  const events = await privateDir(t, 'cactuscode-gate-events-');
+  const tempRoot = await privateDir(t, 'cactuscode-gate-local-pre-');
   const prep = join(tempRoot, 'prep.mjs');
   await writeFile(
     prep,
@@ -243,13 +243,13 @@ test("a lane's npm pre script runs once, before the first shard of every lane th
   assert.equal(desktopShards.length, 2, names.join(', '));
   for (const name of desktopShards) assert.match(name, /-saw-1$/, 'a desktop shard started before its prerequisite');
   const caches = await Promise.all(desktopShards.map((name) => readFile(join(events, name), 'utf8')));
-  assert.ok(caches[0].startsWith(join(tempRoot, 'mixdog-gate-resources-')), 'bundle cache belongs to this gate');
+  assert.ok(caches[0].startsWith(join(tempRoot, 'cactuscode-gate-resources-')), 'bundle cache belongs to this gate');
   assert.equal(caches[1], caches[0]);
 });
 
 test('a failed prerequisite fails its lanes without running them, and the other lanes still run and pass', async (t) => {
-  const events = await privateDir(t, 'mixdog-gate-events-');
-  const tempRoot = await privateDir(t, 'mixdog-gate-local-prefail-');
+  const events = await privateDir(t, 'cactuscode-gate-events-');
+  const tempRoot = await privateDir(t, 'cactuscode-gate-local-prefail-');
   const fail = 'node -e "process.exit(3)"';
   const root = await stubbedCheckout(t, { desktopScripts: { pretest: fail, 'pretest:slow': fail } });
   const run = await runGate(root, tempRoot, ['--test-concurrency=4'], { STUB_EVENTS: events });
@@ -276,7 +276,7 @@ const git = (cwd, ...args) => {
   assert.equal(result.status, 0, result.stderr || result.stdout);
   return result.stdout.trim();
 };
-const passFile = (root) => join(root, '.git', 'mixdog-gate-passes.json');
+const passFile = (root) => join(root, '.git', 'cactuscode-gate-passes.json');
 const passesOf = async (root) => {
   try {
     return Object.keys(JSON.parse(await readFile(passFile(root), 'utf8')).passes);
@@ -286,7 +286,7 @@ const passesOf = async (root) => {
 };
 
 test('a pass is recorded only for the commit that was checked out clean for the whole run', async (t) => {
-  const tempRoot = await privateDir(t, 'mixdog-gate-local-pass-');
+  const tempRoot = await privateDir(t, 'cactuscode-gate-local-pass-');
   for (const commitMidRun of [false, true]) {
     const root = await stubbedCheckout(t);
     git(root, 'init', '-q');
@@ -305,7 +305,7 @@ test('a pass is recorded only for the commit that was checked out clean for the 
 });
 
 test('a failed run of a commit withdraws the pass an earlier run recorded for it', async (t) => {
-  const tempRoot = await privateDir(t, 'mixdog-gate-local-withdraw-');
+  const tempRoot = await privateDir(t, 'cactuscode-gate-local-withdraw-');
   const root = await stubbedCheckout(t);
   git(root, 'init', '-q');
   git(root, 'add', '-A');
@@ -325,8 +325,8 @@ test('a failed run of a commit withdraws the pass an earlier run recorded for it
 });
 
 test('an @test-exclusive file runs while no other unit of the gate runs', async (t) => {
-  const runs = await privateDir(t, 'mixdog-gate-runs-');
-  const tempRoot = await privateDir(t, 'mixdog-gate-local-exclusive-');
+  const runs = await privateDir(t, 'cactuscode-gate-runs-');
+  const tempRoot = await privateDir(t, 'cactuscode-gate-local-exclusive-');
   const root = await stubbedCheckout(t);
   const run = await runGate(root, tempRoot, ['--test-concurrency=4'], { STUB_EXCLUSIVE: '1', STUB_RUNS: runs });
   assert.equal(run.code, 0, run.stdout);
@@ -351,7 +351,7 @@ test('an @test-exclusive file runs while no other unit of the gate runs', async 
 
 test('--changed-since runs one partial preflight via scripts/test.mjs, forwards stderr verbatim, and leaves passes untouched', async (t) => {
   const root = await stubbedCheckout(t);
-  const tempRoot = await privateDir(t, 'mixdog-gate-preflight-');
+  const tempRoot = await privateDir(t, 'cactuscode-gate-preflight-');
   for (const dir of ['scripts/ci/coverage', 'src', 'docs', 'apps/desktop/src']) {
     await mkdir(join(root, dir), { recursive: true });
   }
@@ -427,7 +427,7 @@ test('--changed-since runs one partial preflight via scripts/test.mjs, forwards 
 
   assert.equal(recordGatePass(passFile(root), base), null);
   const passBefore = await readFile(passFile(root), 'utf8');
-  const timingsFile = join(root, '.git', 'mixdog-gate-timings.json');
+  const timingsFile = join(root, '.git', 'cactuscode-gate-timings.json');
   await writeFile(timingsFile, JSON.stringify({ version: 1, ms: { 'src/other.test.mjs': 4321 } }));
   const execLog = join(tempRoot, 'exec.log');
   const cmdLog = join(tempRoot, 'cmd.log');

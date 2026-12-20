@@ -20,8 +20,8 @@ test('electronProcessEnv copies extras and always drops ELECTRON_RUN_AS_NODE', (
   const previous = process.env.ELECTRON_RUN_AS_NODE;
   process.env.ELECTRON_RUN_AS_NODE = '1';
   try {
-    const env = electronProcessEnv({ MIXDOG_HARNESS: '1', ELECTRON_RUN_AS_NODE: '1' });
-    assert.equal(env.MIXDOG_HARNESS, '1');
+    const env = electronProcessEnv({ CACTUSCODE_HARNESS: '1', ELECTRON_RUN_AS_NODE: '1' });
+    assert.equal(env.CACTUSCODE_HARNESS, '1');
     assert.equal(env.ELECTRON_RUN_AS_NODE, undefined);
   } finally {
     if (previous === undefined) delete process.env.ELECTRON_RUN_AS_NODE;
@@ -103,14 +103,14 @@ test('waitForChildExit kill-on-timeout uses fallback 124 for a null code', async
 
 test('withTempWorkspace removes the staging directory after success and failure', async () => {
   let kept;
-  await withTempWorkspace('mixdog-harness-ok-', async (staging) => {
+  await withTempWorkspace('cactuscode-harness-ok-', async (staging) => {
     kept = staging;
   });
   await assert.rejects(access(kept), { code: 'ENOENT' });
 
   let failed;
   await assert.rejects(
-    withTempWorkspace('mixdog-harness-fail-', async (staging) => {
+    withTempWorkspace('cactuscode-harness-fail-', async (staging) => {
       failed = staging;
       throw new Error('fixture failed');
     }),
@@ -120,7 +120,7 @@ test('withTempWorkspace removes the staging directory after success and failure'
 });
 
 test('bundleElectronEntry embeds browser approval assets in a temporary bundle', async () => {
-  await withTempWorkspace('mixdog-harness-assets-', async (staging) => {
+  await withTempWorkspace('cactuscode-harness-assets-', async (staging) => {
     const outfile = join(staging, 'approval-inspect.mjs');
     await bundleElectronEntry({
       entry: new URL('../src/main/browser/approval-inspect.ts', import.meta.url),

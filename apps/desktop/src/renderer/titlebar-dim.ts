@@ -5,13 +5,13 @@ import { isElectronRenderer } from './remote-ui-projection';
 type Rgba = { r: number; g: number; b: number; a: number };
 
 type TitleBarDimBridge = {
-  mixdogDesktop?: {
+  cactuscodeDesktop?: {
     setTitleBarDim?: (dim: { color: string; symbolColor: string } | null) => Promise<void>;
   };
 };
 
 function bridge() {
-  return (window as unknown as TitleBarDimBridge).mixdogDesktop;
+  return (window as unknown as TitleBarDimBridge).cactuscodeDesktop;
 }
 
 function parseColor(computed: string): Rgba | null {
@@ -44,7 +44,7 @@ function resolveCssColor(value: string): Rgba | null {
  *  claims guessed one layer per modal; reading the LIVE layers makes the
  *  caption match whatever the DOM actually shows, nesting included. */
 const SCRIM_LAYERS =
-  '.onboarding-layer, .schedules-dialog-layer, .mixdog-settings-layer,' +
+  '.onboarding-layer, .schedules-dialog-layer, .cactuscode-settings-layer,' +
   ' .settings-confirm-layer, .mx-dialog-layer, .settings-oauth-layer,' +
   // Cold-settings backplate: the dialog holds back until its snapshot exists
   // and only this fixed dim + spinner paints, so the native band must ride
@@ -56,8 +56,8 @@ const SCRIM_LAYERS =
  *  covered by the opaque dialog and must not darken the native caption band. */
 function fullBleedSettingsSurface(): HTMLElement | null {
   if (typeof document === 'undefined' || typeof window === 'undefined') return null;
-  const layer = document.querySelector<HTMLElement>('.mixdog-settings-layer[data-surface-active="true"]');
-  const dialog = layer?.querySelector<HTMLElement>('.mixdog-settings');
+  const layer = document.querySelector<HTMLElement>('.cactuscode-settings-layer[data-surface-active="true"]');
+  const dialog = layer?.querySelector<HTMLElement>('.cactuscode-settings');
   if (!layer || !dialog || layer.getClientRects().length === 0) return null;
   const rect = dialog.getBoundingClientRect();
   const tolerance = 1;
@@ -66,7 +66,7 @@ function fullBleedSettingsSurface(): HTMLElement | null {
     rect.top <= tolerance &&
     rect.right >= window.innerWidth - tolerance &&
     rect.bottom >= window.innerHeight - tolerance;
-  return coversViewport ? dialog.querySelector<HTMLElement>('.mixdog-settings__panel') || dialog : null;
+  return coversViewport ? dialog.querySelector<HTMLElement>('.cactuscode-settings__panel') || dialog : null;
 }
 
 function visibleScrims(): Rgba[] {
@@ -74,7 +74,7 @@ function visibleScrims(): Rgba[] {
   const fullBleedSettings = fullBleedSettingsSurface();
   return Array.from(document.querySelectorAll<HTMLElement>(SCRIM_LAYERS))
     .filter((element) => element.getClientRects().length > 0)
-    .filter((element) => !(fullBleedSettings && element.matches('.mixdog-settings-layer')))
+    .filter((element) => !(fullBleedSettings && element.matches('.cactuscode-settings-layer')))
     .map((element) => {
       const style = window.getComputedStyle(element);
       const color = parseColor(style.backgroundColor);

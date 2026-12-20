@@ -86,7 +86,7 @@ async function verifyOnce(manifestPath, repository, token) {
 
 async function main() {
   const manifestPath = resolve(process.argv[2] || 'src/runtime/channels/data/voice-runtime-manifest.json')
-  const repository = String(process.env.GITHUB_REPOSITORY || 'tribgames/mixdog')
+  const repository = String(process.env.GITHUB_REPOSITORY || 'k8521427-pixel/CactusCode')
   let lastError
   for (let attempt = 1; attempt <= 5; attempt++) {
     try {

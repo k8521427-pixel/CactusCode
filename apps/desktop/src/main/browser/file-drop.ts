@@ -1,5 +1,5 @@
 export const BROWSER_DROP_GUARD_INSTALL = `(() => {
-  globalThis.__mixdogDropGuard?.remove?.();
+  globalThis.__cactuscodeDropGuard?.remove?.();
   const state = { accepted: false };
   const over = (event) => { if (!event.defaultPrevented) event.preventDefault(); };
   const drop = (event) => {
@@ -9,16 +9,16 @@ export const BROWSER_DROP_GUARD_INSTALL = `(() => {
   state.remove = () => {
     window.removeEventListener('dragover', over);
     window.removeEventListener('drop', drop);
-    delete globalThis.__mixdogDropGuard;
+    delete globalThis.__cactuscodeDropGuard;
   };
   window.addEventListener('dragover', over);
   window.addEventListener('drop', drop);
-  globalThis.__mixdogDropGuard = state;
+  globalThis.__cactuscodeDropGuard = state;
   return true;
 })()`;
 
 export const BROWSER_BOUND_DROP_GUARD_INSTALL = `(() => {
-  globalThis.__mixdogDropGuard?.remove?.();
+  globalThis.__cactuscodeDropGuard?.remove?.();
   const state = { accepted: false, landed: false, strayed: false, target: null };
   const over = (event) => { if (!event.defaultPrevented) event.preventDefault(); };
   const admit = (event) => {
@@ -39,25 +39,25 @@ export const BROWSER_BOUND_DROP_GUARD_INSTALL = `(() => {
     window.removeEventListener('dragover', over);
     window.removeEventListener('drop', admit, true);
     window.removeEventListener('drop', drop);
-    delete globalThis.__mixdogDropGuard;
+    delete globalThis.__cactuscodeDropGuard;
   };
   window.addEventListener('dragover', over);
   window.addEventListener('drop', admit, true);
   window.addEventListener('drop', drop);
-  globalThis.__mixdogDropGuard = state;
+  globalThis.__cactuscodeDropGuard = state;
   return true;
 })()`;
 
 /** Called on the approved target, in the world its frame's guard lives in. */
 export const BROWSER_DROP_GUARD_AIM = `function() {
-  const state = globalThis.__mixdogDropGuard;
+  const state = globalThis.__cactuscodeDropGuard;
   if (!state || !this.isConnected) return false;
   state.target = this;
   return true;
 }`;
 
 export const BROWSER_BOUND_DROP_GUARD_TAKE = `(() => {
-  const state = globalThis.__mixdogDropGuard;
+  const state = globalThis.__cactuscodeDropGuard;
   if (!state) return { accepted: false, strayed: false };
   state.remove();
   return { accepted: state.accepted === true, strayed: state.strayed === true };
@@ -65,7 +65,7 @@ export const BROWSER_BOUND_DROP_GUARD_TAKE = `(() => {
 
 /** Whether the page took the files, and the guard's own cleanup. */
 export const BROWSER_DROP_GUARD_TAKE = `(() => {
-  const state = globalThis.__mixdogDropGuard;
+  const state = globalThis.__cactuscodeDropGuard;
   if (!state) return false;
   state.remove();
   return state.accepted === true;

@@ -203,7 +203,7 @@ function exactProfileDirectory(userDataDirectory: string, profileId: string): st
 
 function exactTemporaryJob(root: string, jobId: string): string {
   if (!/^[a-zA-Z0-9_-]{8,120}$/.test(jobId)) throw new Error('Import job id is invalid.');
-  const base = resolve(root, 'mixdog-browser-import');
+  const base = resolve(root, 'cactuscode-browser-import');
   const target = resolve(base, `job-${jobId}`);
   if (!target.startsWith(`${base}${sep}`)) throw new Error('Import job escaped its temporary root.');
   return target;

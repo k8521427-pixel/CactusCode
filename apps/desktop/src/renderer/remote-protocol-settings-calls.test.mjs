@@ -89,9 +89,9 @@ test('a paired phone reads and saves notification preferences using the limited 
         clients: [
           {
             id: 'phone',
-            name: 'Phone · Mixdog App',
+            name: 'Phone · CactusCode App',
             platform: 'Android',
-            browser: 'Mixdog App',
+            browser: 'CactusCode App',
             alias: 'Pocket',
             createdAt: 20,
             online: true,

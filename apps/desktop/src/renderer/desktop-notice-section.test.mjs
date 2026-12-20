@@ -13,7 +13,7 @@ test('a notice section entry shows as one toast until it is withdrawn and raised
     html: '<!doctype html><html><body><main id="root"></main></body></html>',
     expose: ['navigator', 'Element', 'HTMLElement', 'Node', 'CustomEvent', 'MutationObserver'],
   });
-  dom.window.mixdogDesktop = {};
+  dom.window.cactuscodeDesktop = {};
   const entry = (revision, value) => ({ section: 'notice', key: 'secret-storage', revision, value });
   const storage = { key: 'secret-storage', code: 'secret-storage-failed', params: {} };
   let push = null;
@@ -27,7 +27,7 @@ test('a notice section entry shows as one toast until it is withdrawn and raised
     },
   });
   const raised = [];
-  dom.window.addEventListener('mixdog:desktop-toast', (event) => raised.push(event.detail));
+  dom.window.addEventListener('cactuscode:desktop-toast', (event) => raised.push(event.detail));
   const change = (next) =>
     act(async () => push({ kind: 'sections', changes: [{ section: 'notice', key: 'secret-storage', entry: next }] }));
   const { DesktopToastRegion } = await import('./desktop-toasts.tsx');

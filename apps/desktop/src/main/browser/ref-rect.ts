@@ -40,7 +40,7 @@ export const BROWSER_REF_RECT = `async function(target, frames = []) {
 /** Same measurement for a ref the page-side table still holds. */
 export function browserRefRectExpression(ref: string): string {
   return `(async () => {
-    const record = window.__mixdogAgentSnapshot?.refs?.get(${JSON.stringify(ref)});
+    const record = window.__cactuscodeAgentSnapshot?.refs?.get(${JSON.stringify(ref)});
     const element = record?.element || record;
     const frames = Array.isArray(record?.frames) ? record.frames : [];
     return (${BROWSER_REF_RECT})(element, frames);

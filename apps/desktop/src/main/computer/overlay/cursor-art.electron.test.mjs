@@ -13,7 +13,7 @@ test('Electron renders only a click effect at the hotspot, without a second poin
   skip: process.platform !== 'win32' && 'Windows only',
   timeout: 30000,
 }, async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-cursor-art-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-cursor-art-'));
   try {
     const main = join(directory, 'main.cjs');
     await build({
@@ -38,7 +38,7 @@ test('live overlay preparation, display positioning and takeover cleanup preserv
   skip: process.platform !== 'win32' && 'Windows only',
   timeout: 30000,
 }, async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-cursor-lifecycle-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-cursor-lifecycle-'));
   try {
     const main = join(directory, 'main.cjs');
     await build({

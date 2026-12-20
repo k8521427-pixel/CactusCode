@@ -22,7 +22,7 @@ const bundled = (relativePath) =>
 
 /** Runs the fixture as the built app lays itself out: main/ beside preload/. */
 async function runFixture(softwareRendering) {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-page-zoom-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-page-zoom-'));
   try {
     const [main, preload] = await Promise.all([
       bundled('./test-fixtures/page-zoom.ts'),

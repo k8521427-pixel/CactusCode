@@ -22,14 +22,14 @@ export function agentGreetingKickoff({
   facts?: readonly string[];
 }): string {
   const head = [
-    `[mixdog-runtime] The user just created you as ${mixy ? 'their primary agent' : 'a new agent'} named "${name.replace(/["\r\n]/g, ' ').trim()}".`,
+    `[cactuscode-runtime] The user just created you as ${mixy ? 'their primary agent' : 'a new agent'} named "${name.replace(/["\r\n]/g, ' ').trim()}".`,
     description ? `Your job, as the user described it: ${oneLine(description)}` : '',
     `Take the first turn now. Reply in the user's language${language ? ` (app language: ${language})` : ''}, in the tone your persona sets.`,
   ];
   const body = mixy
     ? [
-        "This is the user's welcome to Mixdog. Keep the whole message to a few short lines, in this order:",
-        '1. One line welcoming the user (e.g. "Mixdog에 오신 걸 환영합니다" in Korean), introducing yourself by name; address the user by name if your context has it.',
+        "This is the user's welcome to CactusCode. Keep the whole message to a few short lines, in this order:",
+        '1. One line welcoming the user (e.g. "CactusCode에 오신 걸 환영합니다" in Korean), introducing yourself by name; address the user by name if your context has it.',
         '2. One line saying you will guide setup one thing at a time (e.g. "하나씩 안내하겠습니다").',
         '3. Load the setup-guide skill and read the live feature state with the read-only setup status tool. If any essential feature is missing or off, say so in one line and ask once whether to install it (e.g. "필수 기능인데 설치할까요?"). If none is missing, ask whether to start with the first open setup step instead. Install nothing until the user answers.',
         'Use "봇" for you and the other contacts and "에이전트" only for workflow agents. Never print ids, file names, dotted identifiers or other internal names. In Korean use ~합니다 / ~하세요, never ~해요.',

@@ -5,7 +5,7 @@ import React, { act } from 'react';
 import { installTestDom } from './test-support/test-dom.mjs';
 
 const FAILURE = {
-  message: 'core is not ready: the core ended before serving (exited with code 2): mixdogd: no manifest',
+  message: 'core is not ready: the core ended before serving (exited with code 2): cactusd: no manifest',
   exitCode: 2,
   stderrPath: 'C:\\data\\daemon-crash\\core-1.stderr.log',
   blocked: null,
@@ -53,7 +53,7 @@ test('a launch main stopped after the window opened is the failure card; Try aga
       realSetTimeout(() =>
         deliver({
           source: host,
-          data: { type: 'mixdog-core-port', generation: opened, slot },
+          data: { type: 'cactuscode-core-port', generation: opened, slot },
           ports: [{ onmessage: null, postMessage() {}, close() {} }],
         })
       );
@@ -70,10 +70,10 @@ test('a launch main stopped after the window opened is the failure card; Try aga
       tell({ progress: null, failure: null, updating: false });
     },
   };
-  window.mixdogCorePort = bridge;
-  window.__mixdogWindowShown = true;
+  window.cactuscodeCorePort = bridge;
+  window.__cactuscodeWindowShown = true;
   const sectionListeners = new Set();
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     connection: { kind: 'local', name: 'MY-PC' },
     sections: {
       snapshot: async () => ({ status: 'ready', link: { attempt: 0, closed: null } }),
@@ -147,7 +147,7 @@ test('a launch main stopped after the window opened is the failure card; Try aga
   });
   assert.ok(card(), 'the failure card is shown over the opened window');
   assert.equal(card().querySelector('h2').textContent, 'Could not start');
-  assert.match(card().querySelector('pre').textContent, /exited with code 2\): mixdogd: no manifest/);
+  assert.match(card().querySelector('pre').textContent, /exited with code 2\): cactusd: no manifest/);
   assert.match(card().querySelector('pre').textContent, /daemon-crash\\core-1\.stderr\.log/);
   assert.equal(cover().getAttribute('data-leaving'), null, 'the card is not faded out');
   assert.equal(content().hasAttribute('inert'), true, 'the workspace behind it takes no input');

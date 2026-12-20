@@ -227,8 +227,8 @@ export const SLASH_COMMANDS: ReadonlyArray<DesktopSlashCommand> = [
   {
     name: 'update',
     usage: '/update',
-    description: 'Check version and update mixdog',
-    desktopDescription: 'Check version and update Mixdog',
+    description: 'Check version and update cactuscode',
+    desktopDescription: 'Check version and update CactusCode',
     settingsRow: 'update',
   },
   {
@@ -301,7 +301,7 @@ const ROOM_ASK_COMMAND: DesktopSlashCommand = {
   description: 'Ask one member of this room; the others skip their turn',
 };
 
-/** The session control each of Mixdog's model-setting commands sets. */
+/** The session control each of CactusCode's model-setting commands sets. */
 const ROUTE_CONTROL_OF_COMMAND: ReadonlyMap<string, string> = new Map([
   ['effort', 'effort'],
   ['fast', 'fast'],

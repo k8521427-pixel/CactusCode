@@ -11,7 +11,7 @@ import { captureTabBody, settledBodyCapture, settledBodyImage } from './host.ts'
 import { createVisualizeService } from './service.ts';
 
 function workspace() {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-visualize-thumb-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-visualize-thumb-'));
   const cwd = join(root, 'project');
   mkdirSync(join(cwd, 'site'), { recursive: true });
   writeFileSync(join(cwd, 'site', 'index.html'), '<h1>hi</h1>');

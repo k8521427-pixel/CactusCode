@@ -30,7 +30,7 @@ const { clearDesktopNotice, registerDesktopNoticeSink } = await import(
 );
 
 function vaultDirectory(t) {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-cred-vault-notice-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-cred-vault-notice-'));
   t.after(() => {
     globalThis.__encryption = true;
     globalThis.__decryptFails = false;

@@ -28,7 +28,7 @@ test('the list is drawn while the files’ patches are read; each diff lands in 
     ],
     patch: '',
   };
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     invokeCapability: async (request) => {
       if (request.capability === 'getSessionReviewDiff') return { value: reply };
       if (request.capability === 'getSessionReviewFilePatch') {

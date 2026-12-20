@@ -51,7 +51,7 @@ test('an approval is an in-app card answered over IPC, never an OS dialog', asyn
   const pending = requestBrowserApproval(window, request());
   await settle();
   const [card] = window.sent;
-  assert.equal(card.channel, 'mixdog:browser-approval');
+  assert.equal(card.channel, 'cactuscode:browser-approval');
   assert.equal(card.payload.sessionId, 'sess_home_bot');
   assert.ok(!card.payload.url.includes('secret'));
   decideBrowserApproval(window.contents, card.payload.id, 'once');

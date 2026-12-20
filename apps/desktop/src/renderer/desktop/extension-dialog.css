@@ -513,14 +513,14 @@
   align-items: center;
   align-self: center;
 }
-.built-in-feature-control .mixdog-settings__switch span {
+.built-in-feature-control .cactuscode-settings__switch span {
   height: 18px;
 }
-.built-in-feature-control .mixdog-settings__switch span::after {
+.built-in-feature-control .cactuscode-settings__switch span::after {
   width: 14px;
   height: 14px;
 }
-.built-in-feature-control .mixdog-settings__switch input:checked + span::after {
+.built-in-feature-control .cactuscode-settings__switch input:checked + span::after {
   transform: translateX(14px);
 }
 .built-in-feature-control-placeholder {

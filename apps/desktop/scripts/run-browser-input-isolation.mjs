@@ -10,12 +10,12 @@ import {
   withTempWorkspace,
 } from './electron-harness.mjs';
 
-// --native runs the native pane presentation checks (MIXDOG_BROWSER_NATIVE_VIEW)
+// --native runs the native pane presentation checks (CACTUSCODE_BROWSER_NATIVE_VIEW)
 // against the same fixture shell instead of the pixel-surface isolation suite.
 const native = process.argv.includes('--native');
 
 await withTempWorkspace(
-  'mixdog-browser-input-isolation-',
+  'cactuscode-browser-input-isolation-',
   async (directory) => {
     const output = join(directory, 'input-isolation.mjs');
     const log = join(directory, 'result.log');
@@ -55,10 +55,10 @@ await withTempWorkspace(
       external: ['electron', 'ws'],
     });
     const env = electronProcessEnv({
-      MIXDOG_INPUT_ISOLATION_DIRECTORY: directory,
-      MIXDOG_INPUT_ISOLATION_LOG: log,
+      CACTUSCODE_INPUT_ISOLATION_DIRECTORY: directory,
+      CACTUSCODE_INPUT_ISOLATION_LOG: log,
       // The pixel-surface suite must not inherit a developer's native toggle.
-      MIXDOG_BROWSER_NATIVE_VIEW: native ? '1' : '0',
+      CACTUSCODE_BROWSER_NATIVE_VIEW: native ? '1' : '0',
     });
     const child = spawnElectron(output, { env, args: process.argv.slice(2) });
     const code = await waitForChildExit(child, {

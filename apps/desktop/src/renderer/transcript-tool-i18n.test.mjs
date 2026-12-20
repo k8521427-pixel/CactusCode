@@ -639,7 +639,7 @@ test(
   'an exec check-in card reads as a quiet running status, not the guidance written for the model',
   ko(async () => {
     const { rowOf } = await import('../../../../packages/protocol-client/src/rows.ts');
-    // As mixdog-tools `check_in_notification` writes it and its notifier delivers it (status `CHECK_IN_STATUS`).
+    // As cactuscode-tools `check_in_notification` writes it and its notifier delivers it (status `CHECK_IN_STATUS`).
     const text = [
       '<task-notification>',
       '<task-id>job_a1</task-id>',

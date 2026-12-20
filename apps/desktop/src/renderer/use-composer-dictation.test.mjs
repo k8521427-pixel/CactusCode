@@ -33,7 +33,7 @@ function fakeTrack(muted) {
   };
 }
 
-// The Android app's bridge (MixdogNativeHost.java): `startDictation` answers
+// The Android app's bridge (CactusCodeNativeHost.java): `startDictation` answers
 // `starts`; what is said once it started is captured and comes back from
 // `stopDictation`, and each captured block fires a level event.
 function fakeNativeHost(window, starts) {
@@ -71,7 +71,7 @@ function fakeNativeHost(window, starts) {
       if (host.take === undefined) return;
       host.captured.push(words);
       window.dispatchEvent(
-        new window.CustomEvent('mixdognativedictation', { detail: { take: host.take, type: 'level', level: 0.1 } })
+        new window.CustomEvent('cactuscodenativedictation', { detail: { take: host.take, type: 'level', level: 0.1 } })
       );
     },
   };
@@ -85,7 +85,7 @@ async function withDictation(
   const dom = new JSDOM("<div id='root'></div><button>Send</button><textarea></textarea>", {
     url: 'https://voice.example',
   });
-  if (nativeStarts !== undefined) dom.window.MixdogNativeHost = fakeNativeHost(dom.window, nativeStarts);
+  if (nativeStarts !== undefined) dom.window.CactusCodeNativeHost = fakeNativeHost(dom.window, nativeStarts);
   const originals = new Map();
   const expose = (key, value) => {
     originals.set(key, Object.getOwnPropertyDescriptor(globalThis, key));
@@ -207,7 +207,7 @@ async function withDictation(
   expose('Blob', dom.window.Blob);
   expose('FileReader', dom.window.FileReader);
   expose('IS_REACT_ACT_ENVIRONMENT', true);
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     invokeCapability: async ({ capability, args, sessionId: reqSessionId }, options) => {
       ctx.calls.push(capability);
       if (capability === 'getVoiceStatus') {
@@ -233,7 +233,7 @@ async function withDictation(
     },
   };
   // A desktop window: its composer follows the window's own core link.
-  dom.window.mixdogCorePort = {};
+  dom.window.cactuscodeCorePort = {};
   // The conversation's place: shown or not (SurfaceActiveContext, set by the
   // pane workspace), and the focused pane's or not (keysActive).
   ctx.surfaceActive = true;
@@ -373,7 +373,7 @@ for (const native of [false, true]) {
     await withDictation(native ? { nativeStarts: true } : {}, async (ctx) => {
       ctx.clockStep = 100;
       if (native) {
-        const host = ctx.dom.window.MixdogNativeHost;
+        const host = ctx.dom.window.CactusCodeNativeHost;
         await act(async () => {
           await ctx.hook.toggleDictation();
           await tick();
@@ -405,7 +405,7 @@ for (const native of [false, true]) {
 // words said from the tap until then never reached the transcription.
 test('in the Android app, what is said from the tap reaches the transcription', async () => {
   await withDictation({ nativeStarts: true }, async (ctx) => {
-    const native = ctx.dom.window.MixdogNativeHost;
+    const native = ctx.dom.window.CactusCodeNativeHost;
     let starting;
     await act(async () => {
       starting = ctx.hook.toggleDictation();
@@ -433,7 +433,7 @@ test('in the Android app, what is said from the tap reaches the transcription', 
 });
 
 async function recordNatively(ctx) {
-  const native = ctx.dom.window.MixdogNativeHost;
+  const native = ctx.dom.window.CactusCodeNativeHost;
   await act(async () => {
     await ctx.hook.toggleDictation();
     await tick();
@@ -534,7 +534,7 @@ test('a discarded Android take releases the mic with nothing encoded or sent', a
         if (discard === 'overlay') ctx.hook.cancelDictation();
         else {
           ctx.dom.window.dispatchEvent(
-            new ctx.dom.window.CustomEvent('mixdog:voice-runtime-changed', {
+            new ctx.dom.window.CustomEvent('cactuscode:voice-runtime-changed', {
               detail: { installed: true, enabled: false },
             })
           );
@@ -588,7 +588,7 @@ test('an Android app that cannot record natively falls back to the browser mic',
 
 test('cancelling while the Android app starts capturing releases its mic', async () => {
   await withDictation({ nativeStarts: true }, async (ctx) => {
-    const native = ctx.dom.window.MixdogNativeHost;
+    const native = ctx.dom.window.CactusCodeNativeHost;
     let starting;
     await act(async () => {
       starting = ctx.hook.toggleDictation();
@@ -724,7 +724,7 @@ test('turning voice off discards a live take and prevents a new mic request', as
     await ctx.fireStart();
     await act(async () => {
       ctx.dom.window.dispatchEvent(
-        new ctx.dom.window.CustomEvent('mixdog:voice-runtime-changed', {
+        new ctx.dom.window.CustomEvent('cactuscode:voice-runtime-changed', {
           detail: { installed: true, enabled: false },
         })
       );
@@ -744,7 +744,7 @@ test('a voice status read that fails keeps the mic and its take, and a later dis
     await ctx.fireStart();
     const reread = () =>
       act(async () => {
-        ctx.dom.window.dispatchEvent(new ctx.dom.window.CustomEvent('mixdog:voice-runtime-changed'));
+        ctx.dom.window.dispatchEvent(new ctx.dom.window.CustomEvent('cactuscode:voice-runtime-changed'));
         await tick();
       });
     ctx.failProbe = true;
@@ -1110,7 +1110,7 @@ test('empty or failed transcription for a switched-away conversation shows its n
 
 // Defect caught: transcribeAudio drops sessionId (or draft projectPath), leaving Whisper with no session vocabulary hint.
 test('dictation forwards sessionId when present and falls back to projectPath in draft mode', async () => {
-  await withDictation({ sessionId: 'sess-99', projectScope: '/repo/mixdog' }, async (ctx) => {
+  await withDictation({ sessionId: 'sess-99', projectScope: '/repo/cactuscode' }, async (ctx) => {
     await ctx.openMic();
     await ctx.fireStart();
     await act(async () => {
@@ -1121,7 +1121,7 @@ test('dictation forwards sessionId when present and falls back to projectPath in
     assert.equal(ctx.uploaded.projectPath, undefined);
   });
 
-  await withDictation({ projectScope: '/repo/mixdog-draft' }, async (ctx) => {
+  await withDictation({ projectScope: '/repo/cactuscode-draft' }, async (ctx) => {
     await ctx.openMic();
     await ctx.fireStart();
     await act(async () => {
@@ -1129,6 +1129,6 @@ test('dictation forwards sessionId when present and falls back to projectPath in
       await ctx.transcriptReady;
     });
     assert.equal(ctx.uploadedSessionId, undefined);
-    assert.equal(ctx.uploaded.projectPath, '/repo/mixdog-draft');
+    assert.equal(ctx.uploaded.projectPath, '/repo/cactuscode-draft');
   });
 });

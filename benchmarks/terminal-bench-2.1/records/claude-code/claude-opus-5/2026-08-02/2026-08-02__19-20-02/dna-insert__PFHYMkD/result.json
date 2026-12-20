@@ -2,7 +2,7 @@
     "id": "c9b5a478-c319-4115-90c9-f2f132c639a8",
     "task_name": "terminal-bench/dna-insert",
     "trial_name": "dna-insert__PFHYMkD",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/dna-insert__PFHYMkD",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/dna-insert__PFHYMkD",
     "task_id": {
         "org": "terminal-bench",
         "name": "dna-insert",

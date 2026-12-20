@@ -14,8 +14,8 @@ test('a code reads as two groups of three with an m:ss countdown', () => {
 });
 
 test('paired clients are classified by what they reported', () => {
-  assert.equal(remoteClientKind('Mixdog App'), 'app');
-  assert.equal(remoteClientKind('Mixdog Desktop'), 'pc');
+  assert.equal(remoteClientKind('CactusCode App'), 'app');
+  assert.equal(remoteClientKind('CactusCode Desktop'), 'pc');
   assert.equal(remoteClientKind('Chrome'), 'browser');
 });
 

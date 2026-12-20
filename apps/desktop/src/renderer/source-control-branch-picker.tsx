@@ -93,13 +93,13 @@ export function SourceControlBranchPicker({
   onDelete(branch: DesktopGitBranch): void;
   onMerge(branch: DesktopGitBranch): void;
   onToggleMergeMode(): void;
-  /** Opens the Mixdog session that holds a branch. */
+  /** Opens the CactusCode session that holds a branch. */
   onOpenSession?(sessionId: string): void;
 }) {
   // ABB: the open branch panel owns hardware back.
   useMobileBack(open, onClose);
   const operationReason = operationInProgressReason(status);
-  // A branch another Mixdog session holds is not checked out here: the click
+  // A branch another CactusCode session holds is not checked out here: the click
   // goes to that session. An external worktree's branch cannot be checked out.
   const checkoutOrOpen = (branch: DesktopGitBranch) => {
     const held = branch.remote ? undefined : occupancy.get(branch.name);

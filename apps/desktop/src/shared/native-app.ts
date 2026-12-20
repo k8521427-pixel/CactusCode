@@ -1,4 +1,4 @@
-// What the Mixdog phone app (the Capacitor shell in apps/mobile) tells the relay
+// What the CactusCode phone app (the Capacitor shell in apps/mobile) tells the relay
 // web app it runs in — the counterpart of shared/remote-window.ts. The shell
 // injects the host object on every page it loads (a WKUserScript on iOS, a
 // JavaScript interface on Android), and also tags the user agent so the
@@ -12,20 +12,20 @@ import {
   type NativeFileSaveCalls,
 } from './native-file-save';
 
-export const NATIVE_APP_USER_AGENT_TOKEN = 'MixdogApp/';
-export const NATIVE_PUSH_EVENT = 'mixdognativepush';
+export const NATIVE_APP_USER_AGENT_TOKEN = 'CactusCodeApp/';
+export const NATIVE_PUSH_EVENT = 'cactuscodenativepush';
 /** Fired on `window` by the shell when the app moves to the background or the screen locks. */
-export const NATIVE_BACKGROUND_EVENT = 'mixdognativebackground';
+export const NATIVE_BACKGROUND_EVENT = 'cactuscodenativebackground';
 /** Fired on `window` by the shell when the app returns to the foreground after a background stop. */
-export const NATIVE_FOREGROUND_EVENT = 'mixdognativeforeground';
+export const NATIVE_FOREGROUND_EVENT = 'cactuscodenativeforeground';
 /** Fired on `window` by the shell when the active network changes while the app is on screen. */
-export const NATIVE_NETWORK_CHANGE_EVENT = 'mixdognativenetwork';
+export const NATIVE_NETWORK_CHANGE_EVENT = 'cactuscodenativenetwork';
 /** Fired on `window` by the Android shell while a dictation take records (`NativeDictationEvent` detail). */
-export const NATIVE_DICTATION_EVENT = 'mixdognativedictation';
+export const NATIVE_DICTATION_EVENT = 'cactuscodenativedictation';
 
 /** Fired on `window` by the Android shell for an image the user handed the page from outside it: the one the keyboard
  *  offers from the clipboard, a drop, or the clipboard's on `pasteClipboardImage` (`NativeImageEvent` detail). */
-export const NATIVE_IMAGE_EVENT = 'mixdognativeimage';
+export const NATIVE_IMAGE_EVENT = 'cactuscodenativeimage';
 
 /** One image: its bytes in base64, its MIME type and a file name of that type. */
 export interface NativeImageEvent {
@@ -66,7 +66,7 @@ export interface NativeNotificationAction {
 }
 
 /** Fired on `window` by the shell on every app-update state change. */
-export const NATIVE_UPDATE_EVENT = 'mixdognativeupdate';
+export const NATIVE_UPDATE_EVENT = 'cactuscodenativeupdate';
 
 export interface NativeAppUpdateState {
   status:
@@ -96,7 +96,7 @@ export interface NativeAppUpdateState {
   lastCheckAt?: number;
 }
 
-export interface MixdogNativeCalls extends NativeFileSaveCalls {
+export interface CactusCodeNativeCalls extends NativeFileSaveCalls {
   /** Android only. Older shells answer `null` (or never answer): no update feature. */
   getAppUpdate: [{ check?: boolean }, NativeAppUpdateState | null];
   startAppUpdate: [undefined, NativeAppUpdateState | null];
@@ -109,7 +109,7 @@ export interface MixdogNativeCalls extends NativeFileSaveCalls {
   /** Opens this app's notification settings in the system (Android: app
    *  notification settings, else app details; iOS 16+: notification settings,
    *  else the app's settings). False when the system could not open them;
-   *  older shells answer `null`. The shell fires `mixdognativepush` when the
+   *  older shells answer `null`. The shell fires `cactuscodenativepush` when the
    *  app returns to the foreground. */
   openNotificationSettings: [undefined, boolean | null];
   /** Opens an http(s) page in the system browser with no user gesture needed (capability `openExternal`).
@@ -130,21 +130,21 @@ export interface MixdogNativeCalls extends NativeFileSaveCalls {
   cancelDictation: [{ take: number }, boolean | null];
   /** Android only: whether the clipboard holds an image; `null` from older shells. Nothing is pasted. */
   hasClipboardImage: [undefined, boolean | null];
-  /** Android only: the clipboard's images arrive as `mixdognativeimage` events; false when it holds none. */
+  /** Android only: the clipboard's images arrive as `cactuscodenativeimage` events; false when it holds none. */
   pasteClipboardImage: [undefined, boolean | null];
   /** Bundled pairing screen only: the relay origins the WebView may load. */
   setAllowedOrigins: [{ origins: string[] }, boolean];
 }
 
-export interface MixdogNativeInfo {
+export interface CactusCodeNativeInfo {
   platform: NativeAppPlatform;
   version: string;
   /** Absent when only the user-agent tag was seen (no bridge). The native side
    *  answers only the bundled screen and paired relay origins. */
-  call?<M extends keyof MixdogNativeCalls>(
+  call?<M extends keyof CactusCodeNativeCalls>(
     method: M,
-    ...args: MixdogNativeCalls[M][0] extends undefined ? [] : [MixdogNativeCalls[M][0]]
-  ): Promise<MixdogNativeCalls[M][1]>;
+    ...args: CactusCodeNativeCalls[M][0] extends undefined ? [] : [CactusCodeNativeCalls[M][0]]
+  ): Promise<CactusCodeNativeCalls[M][1]>;
 }
 
 /** Android's `addWebMessageListener` object: origin-restricted, message based. */
@@ -154,9 +154,9 @@ interface AndroidMessageHost {
 }
 
 const ANDROID_CALL_TIMEOUT_MS = 10_000;
-const androidWrappers = new WeakMap<object, MixdogNativeInfo>();
+const androidWrappers = new WeakMap<object, CactusCodeNativeInfo>();
 
-function androidInfo(host: AndroidMessageHost, version: string): MixdogNativeInfo {
+function androidInfo(host: AndroidMessageHost, version: string): CactusCodeNativeInfo {
   const cached = androidWrappers.get(host);
   if (cached) return cached;
   let nextId = 1;
@@ -170,7 +170,7 @@ function androidInfo(host: AndroidMessageHost, version: string): MixdogNativeInf
       /* not ours */
     }
   };
-  const info: MixdogNativeInfo = {
+  const info: CactusCodeNativeInfo = {
     platform: 'android',
     version,
     call: ((method: string, args?: unknown) =>
@@ -190,24 +190,24 @@ function androidInfo(host: AndroidMessageHost, version: string): MixdogNativeInf
           resolve(result);
         });
         host.postMessage(JSON.stringify({ id, method, args: args ?? {} }));
-      })) as MixdogNativeInfo['call'],
+      })) as CactusCodeNativeInfo['call'],
   };
   androidWrappers.set(host, info);
   return info;
 }
 
-export function nativeAppInfo(): MixdogNativeInfo | null {
+export function nativeAppInfo(): CactusCodeNativeInfo | null {
   if (typeof window === 'undefined') return null;
   const scope = window as unknown as {
-    mixdogNative?: MixdogNativeInfo;
-    MixdogNativeHost?: AndroidMessageHost;
+    cactuscodeNative?: CactusCodeNativeInfo;
+    CactusCodeNativeHost?: AndroidMessageHost;
   };
-  const injected = scope.mixdogNative;
+  const injected = scope.cactuscodeNative;
   if (injected && (injected.platform === 'ios' || injected.platform === 'android')) return injected;
   const userAgent = typeof navigator === 'undefined' ? '' : navigator.userAgent;
   const tagged = new RegExp(`${NATIVE_APP_USER_AGENT_TOKEN}(\\S+)`, 'u').exec(userAgent);
   const version = tagged?.[1] ?? '';
-  const host = scope.MixdogNativeHost;
+  const host = scope.CactusCodeNativeHost;
   if (host && typeof host.postMessage === 'function') return androidInfo(host, version);
   if (tagged) return { platform: /Android/iu.test(userAgent) ? 'android' : 'ios', version };
   return null;

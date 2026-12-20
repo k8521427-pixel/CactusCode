@@ -22,8 +22,8 @@ const group = optionValue('group');
 if (group && optionValue('only')) throw new Error('--group and --only are mutually exclusive');
 const only = group ? scenarioGroupOnly(group) : optionValue('only');
 const timeoutMs = Number(optionValue('timeout-ms')) || 900_000;
-const staging = await mkdtemp(join(tmpdir(), 'mixdog-computer-host-scenarios-'));
-const profile = await mkdtemp(join(tmpdir(), 'mixdog-computer-scenarios-profile-'));
+const staging = await mkdtemp(join(tmpdir(), 'cactuscode-computer-host-scenarios-'));
+const profile = await mkdtemp(join(tmpdir(), 'cactuscode-computer-scenarios-profile-'));
 const output = join(staging, 'computer-host-scenarios.mjs');
 const progressPath = join(staging, 'progress.log');
 
@@ -37,18 +37,18 @@ try {
 
   await withComputerCore(async ({ env: coreEnv }) => {
     const env = electronProcessEnv({
-      MIXDOG_COMPUTER_SCENARIO_LOG: progressPath,
-      MIXDOG_COMPUTER_SCENARIO_REPORT: reportPath,
-      MIXDOG_COMPUTER_SCENARIO_LABEL: label,
-      MIXDOG_COMPUTER_SCENARIO_REPORT_DIR: dirname(reportPath),
-      MIXDOG_COMPUTER_SCENARIO_ONLY: only,
-      MIXDOG_COMPUTER_SCENARIO_SKIP_FOREGROUND: skipForeground ? '1' : '',
-      MIXDOG_COMPUTER_SCENARIO_PROFILE: profile,
+      CACTUSCODE_COMPUTER_SCENARIO_LOG: progressPath,
+      CACTUSCODE_COMPUTER_SCENARIO_REPORT: reportPath,
+      CACTUSCODE_COMPUTER_SCENARIO_LABEL: label,
+      CACTUSCODE_COMPUTER_SCENARIO_REPORT_DIR: dirname(reportPath),
+      CACTUSCODE_COMPUTER_SCENARIO_ONLY: only,
+      CACTUSCODE_COMPUTER_SCENARIO_SKIP_FOREGROUND: skipForeground ? '1' : '',
+      CACTUSCODE_COMPUTER_SCENARIO_PROFILE: profile,
       ...coreEnv,
     });
     // --display=primary keeps every fixture on the primary display, so a failure
     // can be attributed to the code rather than to secondary-display geometry.
-    env.MIXDOG_COMPUTER_SCENARIO_DISPLAY = optionValue('display');
+    env.CACTUSCODE_COMPUTER_SCENARIO_DISPLAY = optionValue('display');
     let emittedProgress = '';
     const flushProgress = () => {
       let progress = '';

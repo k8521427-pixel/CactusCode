@@ -1,9 +1,9 @@
 /** Single source of truth: this renderer drives a remote host through the
- *  shim installed by `remote-shim.ts` (`window.mixdogRemoteServer`). It is
+ *  shim installed by `remote-shim.ts` (`window.cactuscodeRemoteServer`). It is
  *  independent of the user agent, so a second PC's Electron app counts too. */
 export function isRemoteHostRenderer(): boolean {
   return (
-    typeof window !== 'undefined' && Boolean((window as unknown as { mixdogRemoteServer?: string }).mixdogRemoteServer)
+    typeof window !== 'undefined' && Boolean((window as unknown as { cactuscodeRemoteServer?: string }).cactuscodeRemoteServer)
   );
 }
 
@@ -15,7 +15,7 @@ export function isElectronRenderer(): boolean {
 
 /** This renderer is the host's own native window: Electron, local host. */
 export function isNativeDesktopWindow(): boolean {
-  return !isRemoteHostRenderer() && Boolean(window.mixdogDesktop?.bootContext?.bootId);
+  return !isRemoteHostRenderer() && Boolean(window.cactuscodeDesktop?.bootContext?.bootId);
 }
 
 /** UA-based "plain browser" check; only phone-layout decisions, composer

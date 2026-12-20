@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Gives a dev-built `mixdogd` the install layout a product install has: the `js-runtime.json` that
-// mixdog-app-server-daemon's js_runtime resolver reads beside the binary, naming the interpreter, the
+// Gives a dev-built `cactusd` the install layout a product install has: the `js-runtime.json` that
+// cactuscode-app-server-daemon's js_runtime resolver reads beside the binary, naming the interpreter, the
 // JS package root and the ONNX Runtime library (`ortLibrary`). Nothing is searched for: every path is an
 // argument, and each must exist.
 //
-//   node apps/desktop/scripts/dev-core-install.mjs --exe=<cargo-target>/debug/mixdogd.exe \
+//   node apps/desktop/scripts/dev-core-install.mjs --exe=<cargo-target>/debug/cactusd.exe \
 //     --ort-library=<.../onnxruntime-node/bin/napi-v6/win32/x64/onnxruntime.dll> [--package-root=<repo>] [--program=<node>]
 //
 // `--package-root` defaults to this checkout, `--program` to the Node running this script.
@@ -53,7 +53,7 @@ if (invokedPath === import.meta.url) {
     const ortLibrary = argument('ort-library');
     if (!exe || !ortLibrary)
       throw new Error(
-        'usage: --exe=<mixdogd> --ort-library=<onnxruntime library> [--package-root=<dir>] [--program=<node>]'
+        'usage: --exe=<cactusd> --ort-library=<onnxruntime library> [--package-root=<dir>] [--program=<node>]'
       );
     const { file } = await writeDevInstall({
       exe,

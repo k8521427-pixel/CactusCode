@@ -14,10 +14,10 @@ const TESTFLIGHT_URL = 'https://testflight.apple.com/join/UNPBM2hU';
 const MOBILE_RELEASE_CONFIG = new URL('../mobile-release.json', import.meta.url);
 // Without a deployed link (local runs, or a release that recorded none) the
 // releases list still reaches every published APK.
-export const ANDROID_FALLBACK_URL = 'https://github.com/tribgames/mixdog/releases';
+export const ANDROID_FALLBACK_URL = 'https://github.com/k8521427-pixel/CactusCode/releases';
 // The recorded link is the APK itself: this repo's mobile-v* release asset.
 const ANDROID_APK_RE =
-  /^https:\/\/github\.com\/tribgames\/mixdog\/releases\/download\/mobile-v\d+\.\d+\.\d+\/[A-Za-z0-9_.-]+\.apk$/;
+  /^https:\/\/github\.com\/tribgames\/cactuscode\/releases\/download\/mobile-v\d+\.\d+\.\d+\/[A-Za-z0-9_.-]+\.apk$/;
 const isAndroidApkUrl = (value) => typeof value === 'string' && ANDROID_APK_RE.test(value);
 
 export function readAndroidUrl(file = MOBILE_RELEASE_CONFIG) {
@@ -44,7 +44,7 @@ export const renderAppPage = (androidUrl) => `<!doctype html>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<title>Mixdog</title>
+<title>CactusCode</title>
 <style>
 ${PAGE_BASE_CSS}
 ${PAIRING_CSS}
@@ -56,7 +56,7 @@ ${PAIRING_CSS}
 <div class="mxp-col">
 <main class="mxp-main">
 <div class="mxp-block">
-<div class="mxp-vis"><img class="mxp-logo" src="${LOGO_SRC}" alt="" draggable="false" /></div><h1 class="mxp-title" id="heading">Install Mixdog</h1><p class="mxp-sub" id="after">After installing, open the app and tap Connect with a code.</p>
+<div class="mxp-vis"><img class="mxp-logo" src="${LOGO_SRC}" alt="" draggable="false" /></div><h1 class="mxp-title" id="heading">Install CactusCode</h1><p class="mxp-sub" id="after">After installing, open the app and tap Connect with a code.</p>
 </div>
 </main>
 <footer class="mxp-actions">
@@ -69,8 +69,8 @@ ${PAIRING_CSS}
 (function () {
   var ko = (navigator.language || '').toLowerCase().indexOf('ko') === 0;
   var T = ko
-    ? { title: 'Mixdog 설치', ios: 'iPhone용 받기', iosNote: 'TestFlight(Apple 공식 베타 앱)를 통해 설치됩니다.', android: 'Android용 받기', androidNote: '설치할 때 ‘출처를 알 수 없는 앱’ 허용이 필요할 수 있습니다.', after: '설치한 뒤 앱을 열고 ‘코드로 연결’을 누르세요.' }
-    : { title: 'Install Mixdog', ios: 'Get it for iPhone', iosNote: 'Installs through TestFlight (Apple’s official beta app).', android: 'Get it for Android', androidNote: 'You may need to allow installs from unknown sources.', after: 'After installing, open the app and tap Connect with a code.' };
+    ? { title: 'CactusCode 설치', ios: 'iPhone용 받기', iosNote: 'TestFlight(Apple 공식 베타 앱)를 통해 설치됩니다.', android: 'Android용 받기', androidNote: '설치할 때 ‘출처를 알 수 없는 앱’ 허용이 필요할 수 있습니다.', after: '설치한 뒤 앱을 열고 ‘코드로 연결’을 누르세요.' }
+    : { title: 'Install CactusCode', ios: 'Get it for iPhone', iosNote: 'Installs through TestFlight (Apple’s official beta app).', android: 'Get it for Android', androidNote: 'You may need to allow installs from unknown sources.', after: 'After installing, open the app and tap Connect with a code.' };
   document.documentElement.lang = ko ? 'ko' : 'en';
   var $ = function (id) { return document.getElementById(id); };
   $('heading').textContent = T.title;

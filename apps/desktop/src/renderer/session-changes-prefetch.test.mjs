@@ -57,7 +57,7 @@ async function setup(t, sessionId, cwd) {
     untracked: false,
   }));
   const batches = [];
-  view.window.mixdogDesktop = {
+  view.window.cactuscodeDesktop = {
     gitReview: async () => ({ repository: true, root: cwd, base: 'HEAD', files }),
     gitReviewDiffs: async (_cwd, requested) => {
       batches.push(requested.map((file) => file.path));
@@ -145,7 +145,7 @@ test('intent retries a failed list read as the open does, once however often it 
   const cwd = 'C:/prefetch-err';
   let reviews = 0;
   const batches = [];
-  view.window.mixdogDesktop = {
+  view.window.cactuscodeDesktop = {
     gitReview: async () => {
       reviews += 1;
       if (reviews === 1) throw new Error('git is busy');
@@ -188,7 +188,7 @@ function cappedSetup(t, cwd) {
     untracked: false,
   }));
   const batches = [];
-  view.window.mixdogDesktop = {
+  view.window.cactuscodeDesktop = {
     gitReview: async () => ({ repository: true, root: cwd, base: 'HEAD', files }),
     gitReviewDiffs: async (_cwd, requested) => {
       batches.push(requested.map((file) => file.path));
@@ -289,7 +289,7 @@ test('intent requests the published pick of the pane it opens, the first row for
   const { view, batches, show } = cappedSetup(t, 'C:/intent-batch');
   const sessionId = 'intent-batch';
   await show(h(Chip, { cwd: 'C:/intent-batch', sessionId }));
-  const KEY = 'mixdog.session-changes-source.v1';
+  const KEY = 'cactuscode.session-changes-source.v1';
   // Only intent reads a source the readers are not on.
   const asks = async (source, options) => {
     view.window.localStorage.setItem(KEY, source);
@@ -332,7 +332,7 @@ test("the chip menu opens its own pane's dock: it names the pane from context", 
   await show(h(Chip, { cwd: 'C:/menu-pane', sessionId }), menu('dock-9'));
   const unpublish = publishPaneSelection('dock-9', sessionId, 'src/f77.ts');
   // Only intent reads a source the readers are not on.
-  view.window.localStorage.setItem('mixdog.session-changes-source.v1', 'branch');
+  view.window.localStorage.setItem('cactuscode.session-changes-source.v1', 'branch');
   await act(async () => view.document.querySelector('.turn-review-segment').click());
   await settle();
   assert.deepEqual(batches.flat(), ['src/f77.ts']);
@@ -345,7 +345,7 @@ test('intent follows the readers: an unmounted or moved reader leaves no workspa
   });
   const reviewed = [];
   const patchBatches = [];
-  view.window.mixdogDesktop = {
+  view.window.cactuscodeDesktop = {
     gitReview: async (cwd) => {
       reviewed.push(cwd);
       return {
@@ -370,7 +370,7 @@ test('intent follows the readers: an unmounted or moved reader leaves no workspa
   reviewed.length = 0;
   // The preference changes without telling the readers (another window), so
   // only intent reads the new source.
-  const KEY = 'mixdog.session-changes-source.v1';
+  const KEY = 'cactuscode.session-changes-source.v1';
   view.window.localStorage.setItem(KEY, 'branch');
   prefetchSessionChanges('readers');
   await settle();
@@ -394,7 +394,7 @@ test('intent follows the readers: an unmounted or moved reader leaves no workspa
  *  for again), so each later signal that reaches the store shows as one more call. */
 function countingDesktop(view, cwd, failing) {
   const calls = { batches: 0 };
-  view.window.mixdogDesktop = {
+  view.window.cactuscodeDesktop = {
     gitReview: async () => ({
       repository: true,
       root: cwd,
@@ -528,7 +528,7 @@ test('each pane’s rail and strip entry requests the pick of its own pane, for 
   const picks = { 'dock-a': 'src/f77.ts', 'dock-b': 'src/f50.ts', 'strip-a': 'src/f90.ts', 'strip-b': 'src/f101.ts' };
   const unpublish = Object.entries(picks).map(([id, path]) => publishPaneSelection(id, sessionId, path));
   // Only intent reads a source the readers are not on.
-  view.window.localStorage.setItem('mixdog.session-changes-source.v1', 'branch');
+  view.window.localStorage.setItem('cactuscode.session-changes-source.v1', 'branch');
   const asks = async (descriptors) => {
     batches.length = 0;
     descriptors.get('session-diff').onPrefetch();

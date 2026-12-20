@@ -490,7 +490,7 @@ test('a user Stop clears background and elevated unconfirmed latches after a con
 });
 
 test('a user Stop promotes a held elevated ledger and recovers it in the same cleanup', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-stop-ledger-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-stop-ledger-'));
   try {
     const ledger = join(directory, 'held.ledger');
     await writeFile(ledger, '');

@@ -11,7 +11,7 @@ test('a notice the core withdraws takes its toast with it', async () => {
     expose: ['navigator', 'Element', 'HTMLElement', 'Node', 'CustomEvent', 'MutationObserver'],
   });
   let push = null;
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     sections: {
       snapshot: async () => ({ status: 'ready', entries: [] }),
       subscribe: (listener) => {
@@ -30,7 +30,7 @@ test('a notice the core withdraws takes its toast with it', async () => {
     value: { key, code: 'conversation-save-failed', params: { session: 'session-a' } },
   };
   const { sectionStoreFor } = await import('./section-store.ts');
-  await sectionStoreFor(dom.window.mixdogDesktop).ready();
+  await sectionStoreFor(dom.window.cactuscodeDesktop).ready();
   const { DesktopToastRegion } = await import('./desktop-toasts.tsx');
   const root = createRoot(document.getElementById('root'));
   const region = () =>

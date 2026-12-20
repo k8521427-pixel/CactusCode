@@ -8,7 +8,7 @@ import { waitFor } from './test-support/wait-for.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'KeyboardEvent', 'CustomEvent', 'Event', 'navigator', 'location', 'localStorage'],
 });
 window.requestAnimationFrame = (callback) => window.setTimeout(callback, 0);
@@ -40,7 +40,7 @@ const flush = () => act(async () => new Promise((resolve) => setTimeout(resolve,
 const peers = [];
 class FakeChannel {
   constructor() {
-    this.label = 'mixdog-input';
+    this.label = 'cactuscode-input';
     this.readyState = 'open';
   }
   send() {}
@@ -112,7 +112,7 @@ function shimApi() {
   for (const [key, value] of Object.entries(members)) {
     Object.defineProperty(api, key, { get: () => (host.up ? value : undefined) });
   }
-  window.mixdogDesktop = api;
+  window.cactuscodeDesktop = api;
   return host;
 }
 

@@ -1,11 +1,11 @@
 {
   "lanes_build_messages.jsonl": {
-    "command": "cargo test -p mixdog-tools --locked --no-run --message-format=json (cwd native/core)",
-    "keeps": "the compiler-artifact message of the lib test target mixdog_tools; paths repository-relative, executable replaced by <test binary>",
+    "command": "cargo test -p cactuscode-tools --locked --no-run --message-format=json (cwd native/core)",
+    "keeps": "the compiler-artifact message of the lib test target cactuscode_tools; paths repository-relative, executable replaced by <test binary>",
     "purpose": "reference capture of a compiler-artifact message, not an input to the public lanes test"
   },
   "lanes_list_fs_tests.json": {
-    "command": "the lib test binary of mixdog_tools, --list fs::tests (cwd native/core/crates/mixdog-tools)",
+    "command": "the lib test binary of cactuscode_tools, --list fs::tests (cwd native/core/crates/cactuscode-tools)",
     "keeps": "libtest's list output as printed",
     "purpose": "reference capture of libtest list output, not an input to the public lanes test"
   }

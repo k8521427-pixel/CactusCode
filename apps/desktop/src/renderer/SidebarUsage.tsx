@@ -294,7 +294,7 @@ function usageRowGroups(
 }
 
 export function SidebarUsage({
-  api = window.mixdogDesktop,
+  api = window.cactuscodeDesktop,
   sidebarOpen = true,
   pinned = false,
   onTogglePin,

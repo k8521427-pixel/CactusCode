@@ -56,7 +56,7 @@ let boundHost: unknown;
 let boundScope = '';
 
 function adoptHost(): void {
-  const host = typeof window === 'undefined' ? undefined : window.mixdogDesktop;
+  const host = typeof window === 'undefined' ? undefined : window.cactuscodeDesktop;
   const scope = catalogStorageScope();
   if (host === boundHost && scope === boundScope) return;
   boundHost = host;
@@ -176,7 +176,7 @@ function emptySessionDiff(): SessionDiffResult {
 }
 
 async function invokeSessionDiff(sessionId: string): Promise<SessionDiffResult> {
-  const response = await window.mixdogDesktop?.invokeCapability?.({
+  const response = await window.cactuscodeDesktop?.invokeCapability?.({
     capability: 'getSessionReviewDiff',
     args: [],
     sessionId,
@@ -276,7 +276,7 @@ async function invokeSessionDiffFilePatch(
   sessionId: string,
   file: { id: string; oldPath?: string }
 ): Promise<SessionDiffFilePatch> {
-  const response = await window.mixdogDesktop?.invokeCapability?.({
+  const response = await window.cactuscodeDesktop?.invokeCapability?.({
     capability: 'getSessionReviewFilePatch',
     args: file.oldPath ? [file.id, file.oldPath] : [file.id],
     sessionId,

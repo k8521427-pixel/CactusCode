@@ -5,11 +5,11 @@ Add-Type -ReferencedAssemblies @(
 using System;
 using System.Drawing;
 using System.Windows.Forms;
-public sealed class MixdogMsaaValueFixture : Control {
+public sealed class CactusCodeMsaaValueFixture : Control {
   protected override AccessibleObject CreateAccessibilityInstance() { return new ValueAccessibleObject(this); }
   sealed class ValueAccessibleObject : ControlAccessibleObject {
-    readonly MixdogMsaaValueFixture owner;
-    public ValueAccessibleObject(MixdogMsaaValueFixture owner) : base(owner) { this.owner = owner; }
+    readonly CactusCodeMsaaValueFixture owner;
+    public ValueAccessibleObject(CactusCodeMsaaValueFixture owner) : base(owner) { this.owner = owner; }
     public override string Name { get { return "msaa value fixture"; } }
     public override AccessibleRole Role { get { return AccessibleRole.Text; } }
     public override string Value {
@@ -19,12 +19,12 @@ public sealed class MixdogMsaaValueFixture : Control {
     public override Rectangle Bounds { get { return owner.RectangleToScreen(owner.ClientRectangle); } }
   }
 }
-public sealed class MixdogMsaaActionFixture : Control {
+public sealed class CactusCodeMsaaActionFixture : Control {
   public int ActivationCount { get; private set; }
   protected override AccessibleObject CreateAccessibilityInstance() { return new ActionAccessibleObject(this); }
   sealed class ActionAccessibleObject : ControlAccessibleObject {
-    readonly MixdogMsaaActionFixture owner;
-    public ActionAccessibleObject(MixdogMsaaActionFixture owner) : base(owner) { this.owner = owner; }
+    readonly CactusCodeMsaaActionFixture owner;
+    public ActionAccessibleObject(CactusCodeMsaaActionFixture owner) : base(owner) { this.owner = owner; }
     public override string Name { get { return "msaa action fixture"; } }
     public override AccessibleRole Role { get { return AccessibleRole.PushButton; } }
     public override string DefaultAction { get { return "Press"; } }
@@ -37,7 +37,7 @@ public sealed class MixdogMsaaActionFixture : Control {
 /// its click with WindowFromPoint at release and refocuses through activation,
 /// so another process's window over this off-screen point, or a foreground
 /// change, decides that button's click instead of the delivered messages.
-public sealed class MixdogPointerFixture : Control {
+public sealed class CactusCodePointerFixture : Control {
   bool pressed;
   public int Clicks { get; private set; }
   bool Inside(IntPtr lParam) {
@@ -75,7 +75,7 @@ $form.StartPosition = [System.Windows.Forms.FormStartPosition]::Manual
 $form.Location = New-Object System.Drawing.Point(-30000, -30000)
 $form.Size = New-Object System.Drawing.Size(500, 300)
 $form.ShowInTaskbar = $false
-$windowTitle = 'mixdog-window-probe-' + $PID
+$windowTitle = 'cactuscode-window-probe-' + $PID
 $form.Text = $windowTitle
 $button = New-Object System.Windows.Forms.Button
 $button.Location = New-Object System.Drawing.Point(10, 10)
@@ -94,13 +94,13 @@ $label.Location = New-Object System.Drawing.Point(10, 150)
 $label.Size = New-Object System.Drawing.Size(200, 30)
 $label.Text = 'observation fixture'
 $label.AccessibleName = 'observation fixture'
-$msaaValue = New-Object MixdogMsaaValueFixture
+$msaaValue = New-Object CactusCodeMsaaValueFixture
 $msaaValue.Location = New-Object System.Drawing.Point(10, 190)
 $msaaValue.Size = New-Object System.Drawing.Size(200, 30)
-$msaaAction = New-Object MixdogMsaaActionFixture
+$msaaAction = New-Object CactusCodeMsaaActionFixture
 $msaaAction.Location = New-Object System.Drawing.Point(230, 190)
 $msaaAction.Size = New-Object System.Drawing.Size(200, 30)
-$pointerFixture = New-Object MixdogPointerFixture
+$pointerFixture = New-Object CactusCodePointerFixture
 $pointerFixture.Location = New-Object System.Drawing.Point(230, 60)
 $pointerFixture.Size = New-Object System.Drawing.Size(100, 30)
 $script:nativeClickCount = 0
@@ -395,7 +395,7 @@ $windowStateOk = $minimized.verified -eq $true -and $restored.verified -eq $true
         name = 'window-state-minimize-restore'; ok = $windowStateOk
         error = ('minimized={0}; restored={1}' -f $minimized.verified, $restored.verified)
     })
-@@MIXDOG_LIVE_CLIPBOARD_PROBE@@
+@@CACTUSCODE_LIVE_CLIPBOARD_PROBE@@
 [Console]::Error.WriteLine('probe:ocr')
 $ocrBitmap = New-Object System.Drawing.Bitmap(64, 64)
 $ocrGraphics = [System.Drawing.Graphics]::FromImage($ocrBitmap)
@@ -417,7 +417,7 @@ $owned.Close()
 $owned.Dispose()
 $form.Close()
 $form.Dispose()
-$missingLaunchTarget = Join-Path $env:TEMP ('mixdog-computer-missing-' + [Guid]::NewGuid().ToString('N') + '.pptx')
+$missingLaunchTarget = Join-Path $env:TEMP ('cactuscode-computer-missing-' + [Guid]::NewGuid().ToString('N') + '.pptx')
 try {
     [void](Do-Launch $missingLaunchTarget)
     [void]$probeResults.Add(@{ name = 'launch-missing-target'; ok = $false; error = 'missing target unexpectedly launched' })

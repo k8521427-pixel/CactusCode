@@ -27,7 +27,7 @@ test('Korean text in the settings sheet wraps between words, never inside one', 
   t.after(() => browser.close());
   const page = await browser.newPage();
   await page.setContent(
-    `<!doctype html><html lang="ko"><body><div class="mixdog-settings"><section class="settings-group"><header><h3>Anthropic 캐시 유지</h3><p>${DESCRIPTION}</p></header></section></div></body></html>`
+    `<!doctype html><html lang="ko"><body><div class="cactuscode-settings"><section class="settings-group"><header><h3>Anthropic 캐시 유지</h3><p>${DESCRIPTION}</p></header></section></div></body></html>`
   );
   await page.addStyleTag({ content: styles.outputFiles[0].text });
   const splits = await page.evaluate(async () => {

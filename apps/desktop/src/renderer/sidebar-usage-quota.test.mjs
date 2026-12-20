@@ -78,7 +78,7 @@ test('the Antigravity agent is an entry of its own beside the OAuth one, each wi
     authenticated: true,
     windows: [{ label: '7D', usedPct: 20 }],
   };
-  // mixdog-app-server-daemon acp_usage.rs: the agent's reading comes from its CLI preset; the official server
+  // cactuscode-app-server-daemon acp_usage.rs: the agent's reading comes from its CLI preset; the official server
   // reports none. Either preset's row is the one agent's entry.
   const cli = {
     id: 'acp-antigravity-cli',
@@ -127,13 +127,13 @@ test('Antigravity ACP roster and multi-account expansion load canonical acp-anti
             {
               id: 'acct-1',
               label: 'Work',
-              email: 'work@mixdog.test',
+              email: 'work@cactuscode.test',
               usage: { windows: [{ label: '7D', usedPct: 35 }] },
             },
             {
               id: 'acct-2',
               label: 'Personal',
-              email: 'personal@mixdog.test',
+              email: 'personal@cactuscode.test',
               usage: { windows: [{ label: '7D', usedPct: 75 }] },
             },
           ],
@@ -276,7 +276,7 @@ async function renderUsage(t, windows, props = {}) {
   Date.now = () => NOW;
   const { dom } = installTestDom(null, {
     html: '<!doctype html><html><body><main></main></body></html>',
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
     expose: ['HTMLElement'],
     actEnvironment: false,
   });
@@ -437,7 +437,7 @@ function providerMeterRows(providerKey) {
 test('SidebarUsage isolates aligned reset failure from another providers reauth verification', async (t) => {
   const { dom } = installTestDom(null, {
     html: '<!doctype html><html><body><main></main></body></html>',
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
     expose: ['HTMLElement'],
     actEnvironment: false,
   });
@@ -498,7 +498,7 @@ test('SidebarUsage isolates aligned reset failure from another providers reauth 
 test('SidebarUsage arms the reset clock tick for a future window while an elapsed window is verifying', async (t) => {
   const { dom } = installTestDom(null, {
     html: '<!doctype html><html><body><main></main></body></html>',
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
     expose: ['HTMLElement'],
     actEnvironment: false,
   });

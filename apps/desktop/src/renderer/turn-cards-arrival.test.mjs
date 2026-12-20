@@ -161,7 +161,7 @@ test('a tile clicked while the panel state read and its retry both failed: the s
     return Promise.reject(new Error('ipc failure'));
   });
   const commands = [];
-  view.dom.window.mixdogDesktop.visualizeCommand = async (command) => void commands.push(command);
+  view.dom.window.cactuscodeDesktop.visualizeCommand = async (command) => void commands.push(command);
   const failed = storeSays(() => reads.length === 1 && !isVisualizeStateRehydrating('s1'));
   view.renderSync({ items: [prompt, openOf(), reply, end], busy: false });
   await act(async () => {

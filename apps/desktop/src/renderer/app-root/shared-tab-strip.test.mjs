@@ -6,7 +6,7 @@ import { installTestDom } from '../test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/', pretendToBeVisual: true },
+  jsdom: { url: 'https://cactuscode.test/', pretendToBeVisual: true },
   expose: ['Element', 'HTMLElement', 'Node', 'KeyboardEvent', 'MouseEvent', 'Event', 'CustomEvent', 'navigator'],
 });
 window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
@@ -28,7 +28,7 @@ const AGENTS = [
     avatar: { kind: 'mascot', variant: 'perky-calm-collar', color: '#5b9bff' },
   },
 ];
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   invokeCapability: async ({ capability }) => ({ value: capability === 'listAgents' ? AGENTS : null }),
   openAgentHome: async (agentId) => ({ sessionId: `sess_home_${agentId}` }),
 };

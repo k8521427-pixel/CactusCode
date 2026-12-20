@@ -1,6 +1,6 @@
 /**
- * The resident Windows helper process of a screen session: `mixdog-computer
- * --screen-input` (native/mixdog-computer/src/screen_input.rs), which injects
+ * The resident Windows helper process of a screen session: `cactuscode-computer
+ * --screen-input` (native/cactuscode-computer/src/screen_input.rs), which injects
  * desktop input through Computer Use's own checked SendInput transport and
  * ownership receipt, and watches which desktop takes input and whether an
  * elevation prompt or the sign-in screen is up. No PowerShell or C# source is
@@ -129,7 +129,7 @@ export interface ScreenInputHost {
    * lift input a killed process injected: a key or button it pressed stays
    * down until a matching up is injected (or the user presses it again). The
    * session drops those releases and logs their count. A killed helper is
-   * followed by mixdog-computer --abort-cleanup with its marker; the returned
+   * followed by cactuscode-computer --abort-cleanup with its marker; the returned
    * promise settles once every such cleanup has (bounded, never rejects).
    */
   kill(): Promise<void>;
@@ -137,7 +137,7 @@ export interface ScreenInputHost {
 
 interface ScreenInputHostOptions {
   spawn: typeof spawnType;
-  /** The mixdog-computer executable; default MIXDOG_COMPUTER_BIN (`computerNativeBinary`). */
+  /** The cactuscode-computer executable; default CACTUSCODE_COMPUTER_BIN (`computerNativeBinary`). */
   binary?: () => string;
   /** dwExtraInfo of every injected event: distinct from Computer Use's, so
    *  its takeover guard reads phone input as a person's. */
@@ -197,7 +197,7 @@ export function createScreenInputHost(options: ScreenInputHostOptions): ScreenIn
     pending.clear();
   };
 
-  /** mixdog-computer --abort-cleanup with this host's marker: lifts the keys and buttons a
+  /** cactuscode-computer --abort-cleanup with this host's marker: lifts the keys and buttons a
    *  killed helper left down (the ownership receipt outlives it). Bounded; never rejects. */
   const abortCleanup = (): Promise<void> =>
     new Promise<void>((resolve) => {
@@ -281,7 +281,7 @@ export function createScreenInputHost(options: ScreenInputHostOptions): ScreenIn
         }
         const process_ = options.spawn(binary, [SCREEN_INPUT_MODE], {
           windowsHide: true,
-          env: { ...process.env, MIXDOG_SCREEN_INPUT_MARKER: String(marker) },
+          env: { ...process.env, CACTUSCODE_SCREEN_INPUT_MARKER: String(marker) },
         }) as ChildProcessWithoutNullStreams;
         child = process_;
         let ready = false;

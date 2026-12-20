@@ -77,7 +77,7 @@ export async function play(world, driver, ops) {
         world.throwNext = op.socketThrows ?? 0;
         for (const name of op.hold ?? []) world.holds.add(name);
         for (const name of op.refuse ?? []) world.refusals.add(name);
-        if (op.visible) world.store.set('mixdog.remote-visible-sessions', JSON.stringify(op.visible));
+        if (op.visible) world.store.set('cactuscode.remote-visible-sessions', JSON.stringify(op.visible));
         await driver.boot(world, op);
         break;
       case 'accept':
@@ -209,7 +209,7 @@ export async function play(world, driver, ops) {
             () => calls.push('resolved'),
             (error) =>
               calls.push(
-                error?.code === 'MIXDOG_REMOTE_CONNECTION_INTERRUPTED' ? 'interrupted' : `error: ${error?.message}`
+                error?.code === 'CACTUSCODE_REMOTE_CONNECTION_INTERRUPTED' ? 'interrupted' : `error: ${error?.message}`
               )
           );
         await world.advance(0);

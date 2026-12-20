@@ -2,7 +2,7 @@
     "id": "e7b7ddeb-af91-43a5-9a8c-b4176ca88e6b",
     "task_name": "terminal-bench/torch-tensor-parallelism",
     "trial_name": "torch-tensor-parallelism__qGqtzca",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/torch-tensor-parallelism__qGqtzca",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/torch-tensor-parallelism__qGqtzca",
     "task_id": {
         "org": "terminal-bench",
         "name": "torch-tensor-parallelism",

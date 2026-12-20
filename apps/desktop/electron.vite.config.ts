@@ -23,7 +23,7 @@ import {
 // emitted as asset files under out/main/assets/ and read from disk on demand
 // instead of staying pinned in V8 as JS string modules.
 const visualizeVendorAssets = (assets: ReadonlyArray<{ fileName: string; source: string }>): Plugin => ({
-  name: 'mixdog-visualize-vendor-assets',
+  name: 'cactuscode-visualize-vendor-assets',
   generateBundle() {
     for (const asset of assets) {
       const sourcePath = resolve(__dirname, asset.source);
@@ -44,7 +44,7 @@ const visualizeAssetsPlugin = visualizeVendorAssets([
 // Each native-UI language as its own asset (out/main/assets/native-ui/<language>.json): main reads the one it speaks
 // (src/main/native-ui.ts) instead of carrying every translation in its bundle.
 const nativeUiCatalogAssets: Plugin = {
-  name: 'mixdog-native-ui-catalog-assets',
+  name: 'cactuscode-native-ui-catalog-assets',
   generateBundle() {
     const source = resolve(__dirname, 'src/shared/native-ui-catalogs.json');
     this.addWatchFile(source);
@@ -55,8 +55,8 @@ const nativeUiCatalogAssets: Plugin = {
   },
 };
 
-const buildInputsManifestPath = process.env.MIXDOG_BUILD_INPUTS_MANIFEST
-  ? resolve(process.env.MIXDOG_BUILD_INPUTS_MANIFEST)
+const buildInputsManifestPath = process.env.CACTUSCODE_BUILD_INPUTS_MANIFEST
+  ? resolve(process.env.CACTUSCODE_BUILD_INPUTS_MANIFEST)
   : null;
 
 function walkFilesAndDirs(dir: string, files: Set<string>, dirs: Set<string>): void {
@@ -78,7 +78,7 @@ function recordBuildInputsPlugin(
   const globDirs = new Set<string>();
   const stripQuery = (id: string): string => id.split(/[?#]/, 1)[0];
   return {
-    name: `mixdog-record-build-inputs-${target}`,
+    name: `cactuscode-record-build-inputs-${target}`,
     transform(code, id) {
       if (!code.includes('import.meta.glob')) return null;
       const cleanId = stripQuery(id);
@@ -147,7 +147,7 @@ function recordBuildInputsPlugin(
 }
 
 const selectedBuildTargets = new Set(
-  String(process.env.MIXDOG_ELECTRON_BUILD_TARGETS || '')
+  String(process.env.CACTUSCODE_ELECTRON_BUILD_TARGETS || '')
     .split(',')
     .map((value) => value.trim())
     .filter(Boolean),
@@ -155,20 +155,20 @@ const selectedBuildTargets = new Set(
 const buildTargetEnabled = (target: 'main' | 'preload' | 'renderer'): boolean =>
   selectedBuildTargets.size === 0 || selectedBuildTargets.has(target);
 
-const unminified = process.env.MIXDOG_DEV_UNMINIFIED === '1';
+const unminified = process.env.CACTUSCODE_DEV_UNMINIFIED === '1';
 
 const devRendererPort = (() => {
-  const raw = process.env.MIXDOG_DEV_RENDERER_PORT;
+  const raw = process.env.CACTUSCODE_DEV_RENDERER_PORT;
   if (!raw) return undefined;
   const port = Number(raw);
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
-    throw new Error(`MIXDOG_DEV_RENDERER_PORT must be an integer from 1 to 65535, got ${JSON.stringify(raw)}.`);
+    throw new Error(`CACTUSCODE_DEV_RENDERER_PORT must be an integer from 1 to 65535, got ${JSON.stringify(raw)}.`);
   }
   return port;
 })();
 
 const localFontDisplayFallback: Plugin = {
-  name: 'mixdog-local-font-display-fallback',
+  name: 'cactuscode-local-font-display-fallback',
   enforce: 'pre',
   transform(code, id) {
     // Pretendard needs swap: blocking a new Hangul subset blanks the whole input run in Chromium.
@@ -181,7 +181,7 @@ const localFontDisplayFallback: Plugin = {
 };
 
 const inlineBootScript: Plugin = {
-  name: 'mixdog-inline-boot-script',
+  name: 'cactuscode-inline-boot-script',
   transformIndexHtml: {
     // Inline before Vite classifies script URLs; the classic first-paint
     // script is deliberately not a module and must not enter its bundler.
@@ -266,7 +266,7 @@ export function injectFirstScreenHints(
   bundle: FirstScreenBundle | undefined,
   options: { desktopDir?: string; publicDir?: string; warn?: (message: string) => void } = {},
 ): string {
-  const placeholder = '<!--mixdog-first-screen-->';
+  const placeholder = '<!--cactuscode-first-screen-->';
   if (!rawHtml.includes(placeholder)) return rawHtml;
   // The dev server has no bundle: the entry is served unhashed and the
   // hints would name files that do not exist yet.
@@ -274,7 +274,7 @@ export function injectFirstScreenHints(
   const desktopDir = options.desktopDir ?? __dirname;
   const warn = options.warn ?? ((message: string) => console.warn(message));
   const desktopHints: string[] = [];
-  const html = rawHtml.replace(/[ \t]*<link\b[^>]*\bdata-mixdog-surface="desktop"[^>]*>\r?\n?/g, (tag) => {
+  const html = rawHtml.replace(/[ \t]*<link\b[^>]*\bdata-cactuscode-surface="desktop"[^>]*>\r?\n?/g, (tag) => {
     desktopHints.push(tag.trim().replace(/\s*\/>$/, '>'));
     return '';
   });
@@ -328,7 +328,7 @@ export function injectFirstScreenHints(
   const localeHints = Object.entries(FIRST_SCREEN_LOCALE_CHUNKS).flatMap(([language, name]) => {
     const fileName = localeChunkFor(name)?.fileName;
     return fileName
-      ? [`<link rel="modulepreload" crossorigin data-mixdog-locale="${language}"`
+      ? [`<link rel="modulepreload" crossorigin data-cactuscode-locale="${language}"`
         + ` href="./${fileName}">`]
       : [];
   });
@@ -368,18 +368,18 @@ export function injectFirstScreenHints(
   });
   const desktopStyleHints = orderedDesktopStyles.map(
     (fileName) => `<link rel="preload" as="style" crossorigin fetchpriority="high"`
-      + ` data-mixdog-surface="desktop" href="./${fileName}">`,
+      + ` data-cactuscode-surface="desktop" href="./${fileName}">`,
   );
   const desktopModuleHints = desktopModules.map(
     (chunk) => `<link rel="modulepreload" crossorigin`
       + `${DESKTOP_FIRST_SCREEN_HIGH_PRIORITY_CHUNKS.has(chunk.name) ? ' fetchpriority="high"' : ''}`
-      + ` data-mixdog-surface="desktop" href="./${chunk.fileName}">`,
+      + ` data-cactuscode-surface="desktop" href="./${chunk.fileName}">`,
   );
   const desktopLocaleHints = Object.entries(FIRST_SCREEN_LOCALE_CHUNKS).flatMap(([language, name]) => {
     const fileName = localeChunkFor(name)?.fileName;
     return fileName
-      ? [`<link rel="modulepreload" crossorigin fetchpriority="high" data-mixdog-surface="desktop"`
-        + ` data-mixdog-locale="${language}" href="./${fileName}">`]
+      ? [`<link rel="modulepreload" crossorigin fetchpriority="high" data-cactuscode-surface="desktop"`
+        + ` data-cactuscode-locale="${language}" href="./${fileName}">`]
       : [];
   });
   const seenDesktopFonts = new Set<string>(
@@ -414,8 +414,8 @@ export function injectFirstScreenHints(
       seenDesktopFonts.add(href);
       desktopFontHints.push(
         `<link rel="preload" href="${href}" as="font" type="${spec.type}" crossorigin`
-          + `${'role' in spec ? ` data-mixdog-font-role="${spec.role}"` : ''}`
-          + ' data-mixdog-surface="desktop">',
+          + `${'role' in spec ? ` data-cactuscode-font-role="${spec.role}"` : ''}`
+          + ' data-cactuscode-surface="desktop">',
       );
     }
   }
@@ -431,7 +431,7 @@ export function injectFirstScreenHints(
     || desktopFontHints.length !== DESKTOP_CRITICAL_FONT_SPECS.length
     || localeHints.length !== Object.keys(FIRST_SCREEN_LOCALE_CHUNKS).length) {
     warn(
-      `[mixdog] first-screen hints matched ${entry ? 1 : 0}/1 entry,`
+      `[cactuscode] first-screen hints matched ${entry ? 1 : 0}/1 entry,`
       + ` ${roots.length}/${FIRST_SCREEN_ROOT_CHUNKS.length} web roots, ${styles.size} web styles,`
       + ` ${desktopRoots.length}/${DESKTOP_FIRST_SCREEN_ROOTS.length} desktop roots,`
       + ` ${desktopStyles.size} desktop styles,`
@@ -453,13 +453,13 @@ export function injectFirstScreenHints(
   ].join('');
   return stampRendererShell(html.replace(
     placeholder,
-    hints ? `<template id="mixdog-first-screen">${hints}</template>` : '',
+    hints ? `<template id="cactuscode-first-screen">${hints}</template>` : '',
   ), bundle, options.publicDir);
 }
 
 const rendererPublicDir = resolve(__dirname, 'src/renderer/public');
 const firstScreenHints: Plugin = {
-  name: 'mixdog-first-screen-hints',
+  name: 'cactuscode-first-screen-hints',
   enforce: 'post',
   transformIndexHtml: {
     order: 'post',
@@ -475,7 +475,7 @@ const firstScreenHints: Plugin = {
 // Each isolated dev instance optimizes renderer deps into its own cache: a
 // shared node_modules/.vite re-optimized by one dev server invalidates the
 // modules another (the 9342 app) is serving and forces it to reload.
-const devViteCacheDir = process.env.MIXDOG_DEV_VITE_CACHE_DIR;
+const devViteCacheDir = process.env.CACTUSCODE_DEV_VITE_CACHE_DIR;
 
 export default defineConfig({
   main: buildTargetEnabled('main') ? {
@@ -671,7 +671,7 @@ export default defineConfig({
       otherDriveAssets(isFileLoadingAllowed),
       recordBuildInputsPlugin('renderer', { publicDir: rendererPublicDir }),
       {
-        name: 'mixdog-renderer-build-mode-marker',
+        name: 'cactuscode-renderer-build-mode-marker',
         closeBundle() {
           const outDir = resolve(__dirname, 'out');
           mkdirSync(outDir, { recursive: true });

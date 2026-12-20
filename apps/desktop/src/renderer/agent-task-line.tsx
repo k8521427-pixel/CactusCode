@@ -67,7 +67,7 @@ function HandoffQuestionCard({ pending, line }: { pending: HandoffQuestionEntry;
     typeof pending.record === 'string' ? pending.record : answered?.id === id ? answered.result : null;
   const { chatSessionId } = context;
   const resolve = async (decision: ToolApprovalDecision) => {
-    const accepted = await window.mixdogDesktop.resolveToolApprovalForSession(chatSessionId, id, decision);
+    const accepted = await window.cactuscodeDesktop.resolveToolApprovalForSession(chatSessionId, id, decision);
     if (accepted === true) setAnswered({ id, result: formatLocalAskUserResult(questions, decision) });
     return accepted;
   };

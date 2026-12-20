@@ -12,7 +12,7 @@ const STALLED_WINDOWS = 6;
 const SELF_ENDING_STATES = new Set(['booting', 'migrating', 'draining']);
 
 /**
- * Starts `mixdogd serve` detached from this process, so closing the terminal never stops running work. A launcher
+ * Starts `cactusd serve` detached from this process, so closing the terminal never stops running work. A launcher
  * that owns its core (`detached: false`, the desktop app) starts it as an ordinary child instead: the core ends with
  * the launcher and belongs to its process group. `ownerStdin` makes this process the one the core ends with by its own
  * watch, which tells it by the stdin pipe this process holds (the desktop on Windows, which starts it detached so a
@@ -21,7 +21,7 @@ const SELF_ENDING_STATES = new Set(['booting', 'migrating', 'draining']);
  * capture.
  */
 export function launchCore({
-  bin = process.env.MIXDOGD_BIN || 'mixdogd',
+  bin = process.env.CACTUSD_BIN || 'cactusd',
   env = process.env,
   spawnImpl = spawn,
   log = () => {},
@@ -235,7 +235,7 @@ export async function ensureCore({
   readDiscovery,
   launch = launchCore,
   sleep = (ms) => new Promise((done) => setTimeout(done, ms)),
-  readyTimeoutMs = Number(process.env.MIXDOG_DAEMON_READY_TIMEOUT_MS) || DEFAULT_READY_TIMEOUT_MS,
+  readyTimeoutMs = Number(process.env.CACTUSCODE_DAEMON_READY_TIMEOUT_MS) || DEFAULT_READY_TIMEOUT_MS,
   now = Date.now,
   log = () => {},
   runs = processRuns,
@@ -269,7 +269,7 @@ export async function ensureCore({
               retiring.pid,
               last,
               retiring,
-              `the earlier Mixdog (pid ${retiring.pid}) agreed to close but has not finished its running work for ${quietFor} s`
+              `the earlier CactusCode (pid ${retiring.pid}) agreed to close but has not finished its running work for ${quietFor} s`
             );
           }
           throw Object.assign(notReadyError(last, { launched }), {
@@ -335,7 +335,7 @@ export async function ensureCore({
         last.pid,
         last,
         retiring,
-        `the earlier Mixdog (pid ${last.pid}) still holds the data directory`
+        `the earlier CactusCode (pid ${last.pid}) still holds the data directory`
       );
     }
     throw notReadyError(last, { launched });

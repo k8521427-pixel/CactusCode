@@ -7,8 +7,8 @@ import { isMobileRemoteSurface, subscribeMobileSurface } from './mobile-surface'
  *  tab they hold, so switching loses nothing. */
 export type SessionTabMode = 'multiple' | 'single';
 
-const SESSION_TAB_MODE_KEY = 'mixdog.desktop.session-tab-mode.v1';
-const CHANGE_EVENT = 'mixdog:session-tab-mode-changed';
+const SESSION_TAB_MODE_KEY = 'cactuscode.desktop.session-tab-mode.v1';
+const CHANGE_EVENT = 'cactuscode:session-tab-mode-changed';
 const DEFAULT_MODE: SessionTabMode = 'multiple';
 let fallbackMode: SessionTabMode = DEFAULT_MODE;
 

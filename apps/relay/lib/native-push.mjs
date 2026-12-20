@@ -9,10 +9,10 @@ import { createFcmSender } from './native-push-fcm.mjs';
 const APNS_PRODUCTION = 'https://api.push.apple.com';
 const APNS_SANDBOX = 'https://api.sandbox.push.apple.com';
 const FCM_ORIGIN = 'https://fcm.googleapis.com';
-const DEFAULT_TOPIC = 'io.mixdog.app';
+const DEFAULT_TOPIC = 'io.cactuscode.app';
 // Identifiers, not secrets: the .p8 (APNS_KEY_P8) and the FCM service account
-// JSON (FCM_SERVICE_ACCOUNT_JSON; project `mixdog-app`, sender
-// mixdog-relay-fcm@mixdog-app.iam.gserviceaccount.com) are provided at deploy
+// JSON (FCM_SERVICE_ACCOUNT_JSON; project `cactuscode-app`, sender
+// cactuscode-relay-fcm@cactuscode-app.iam.gserviceaccount.com) are provided at deploy
 // time as inline content or as a file path, and never live in the repo.
 const DEFAULT_APNS_KEY_ID = '6S9P5W53QC';
 const DEFAULT_APNS_TEAM_ID = 'Q6C35DQU78';

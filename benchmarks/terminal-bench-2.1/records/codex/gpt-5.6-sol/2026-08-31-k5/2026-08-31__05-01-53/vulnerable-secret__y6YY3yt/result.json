@@ -2,7 +2,7 @@
     "id": "41dd749e-7681-49ed-b348-e59f79d84f7e",
     "task_name": "terminal-bench/vulnerable-secret",
     "trial_name": "vulnerable-secret__y6YY3yt",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/vulnerable-secret__y6YY3yt",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/vulnerable-secret__y6YY3yt",
     "task_id": {
         "org": "terminal-bench",
         "name": "vulnerable-secret",

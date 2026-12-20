@@ -232,7 +232,7 @@ test('ToolActivityItem keeps header flex children invariant and places FullToolO
     expose: ['Node', 'Element', 'HTMLElement', 'MouseEvent', 'Event'],
   });
   window.matchMedia = () => ({ matches: true });
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readTranscriptItem: async () => ({ id: 'call-item-1', result: 'full output' }),
   };
 

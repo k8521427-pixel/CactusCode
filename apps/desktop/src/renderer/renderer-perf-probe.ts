@@ -95,7 +95,7 @@ function recordLongFrames(probe: DesktopRendererProbeApi): () => void {
 }
 
 /** Starts or stops recording as the flag file comes and goes; returns the teardown. */
-export function installRendererPerfProbe(host: DesktopApi | undefined = window.mixdogDesktop): () => void {
+export function installRendererPerfProbe(host: DesktopApi | undefined = window.cactuscodeDesktop): () => void {
   const probe = host?.rendererProbe;
   if (!probe || typeof PerformanceObserver !== 'function') return () => {};
   let stopRecording: (() => void) | null = null;

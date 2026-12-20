@@ -1,7 +1,7 @@
 /** Mirrors public/sw.js. A worker is a standalone script that cannot import
  *  renderer modules, so both carry these names and a test asserts they agree. */
-export const APP_STATE_CACHE_NAME = 'mixdog-app-state-v1';
-export const UI_LANGUAGE_ENTRY = '/__mixdog-app__/ui-language';
+export const APP_STATE_CACHE_NAME = 'cactuscode-app-state-v1';
+export const UI_LANGUAGE_ENTRY = '/__cactuscode-app__/ui-language';
 
 export interface AppStateEnvironment {
   caches?: CacheStorage;

@@ -24,14 +24,14 @@ test('watchChild keeps the last 40 output lines per stream label and rejects wit
   assert.ok(!tail.includes('[stdout] line 1'));
 });
 
-// Needs a built mixdogd (MIXDOGD_BIN), which the rust-core job has after its build step. Without it the tests FAIL: a skip
-// would read as a pass in the lane. MIXDOG_TESTS_WITHOUT_CORE=1 is the explicit local opt-out; no lane sets it.
-const bin = process.env.MIXDOGD_BIN;
-const optOut = process.env.MIXDOG_TESTS_WITHOUT_CORE === '1' && 'MIXDOG_TESTS_WITHOUT_CORE=1: no mixdogd built';
+// Needs a built cactusd (CACTUSD_BIN), which the rust-core job has after its build step. Without it the tests FAIL: a skip
+// would read as a pass in the lane. CACTUSCODE_TESTS_WITHOUT_CORE=1 is the explicit local opt-out; no lane sets it.
+const bin = process.env.CACTUSD_BIN;
+const optOut = process.env.CACTUSCODE_TESTS_WITHOUT_CORE === '1' && 'CACTUSCODE_TESTS_WITHOUT_CORE=1: no cactusd built';
 const needBin = () =>
   assert.ok(
     bin,
-    'MIXDOGD_BIN is not set: the lane that runs this file (release-gate.yml, rust-core job) builds mixdogd and sets it'
+    'CACTUSD_BIN is not set: the lane that runs this file (release-gate.yml, rust-core job) builds cactusd and sets it'
   );
 
 // Starts a core, runs `body(core, members)` with the core's processes recorded as first seen, and on every path (a failed
@@ -39,7 +39,7 @@ const needBin = () =>
 // directory (the core's Postgres escapes the helper's group; the core's own shutdown ends it), then removes the profile.
 async function withCore(body) {
   needBin();
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-core-session-test-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-core-session-test-'));
   const core = await startCore({ bin, root, config: {}, readyTimeoutMs: 60_000 });
   let members = [];
   try {
@@ -80,8 +80,8 @@ test('a stop that misses its deadline ends the child it started and throws the f
 // A new copy per core is a new first launch (on Apple silicon Rosetta translates each new x86_64 copy whole).
 test('a core started from a staged copy runs that copy, not a new one', { skip: optOut }, async () => {
   needBin();
-  const staging = mkdtempSync(join(tmpdir(), 'mixdog-core-session-staged-'));
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-core-session-test-'));
+  const staging = mkdtempSync(join(tmpdir(), 'cactuscode-core-session-staged-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-core-session-test-'));
   try {
     const exe = stageExecutable(staging, bin);
     const core = await startCore({ staged: exe, root, config: {}, readyTimeoutMs: 60_000 });

@@ -27,9 +27,9 @@ import {
 } from './ipc-validation.ts';
 import { requiredDesktopCapabilityRequest } from './ipc-capability-request.ts';
 
-// @test-input ../../../../native/core/crates/mixdog-app-protocol/src/boundary/validate/fixtures/
+// @test-input ../../../../native/core/crates/cactuscode-app-protocol/src/boundary/validate/fixtures/
 const FIXTURES = new URL(
-  '../../../../native/core/crates/mixdog-app-protocol/src/boundary/validate/fixtures/',
+  '../../../../native/core/crates/cactuscode-app-protocol/src/boundary/validate/fixtures/',
   import.meta.url
 );
 const fixture = (name) => JSON.parse(readFileSync(fileURLToPath(new URL(name, FIXTURES)), 'utf8'));

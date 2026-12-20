@@ -101,7 +101,7 @@ function ApprovalPreviewImage({ path, alt }: { path: unknown; alt: string }) {
 
 const AGENT_KEYS = ['agents'] as const;
 
-const desktopApi = () => (typeof window === 'undefined' ? undefined : window.mixdogDesktop);
+const desktopApi = () => (typeof window === 'undefined' ? undefined : window.cactuscodeDesktop);
 
 /** The "save sign-ins typed in chat" setting (`saveChatLogins`, on unless
  *  set off): the default of a sign-in card's save box. `null` while the
@@ -242,12 +242,12 @@ function NeedGlyph() {
 /** A takeover starts only once this PC reports the agent stopped (takeover-gate.ts);
  *  a client without that boundary (a paired phone) has nothing to wait for. */
 function useControlReady(id: string, sessionId: string, takeover: boolean): boolean {
-  const awaits = takeover && Boolean(sessionId && window.mixdogDesktop?.takeoverReady);
+  const awaits = takeover && Boolean(sessionId && window.cactuscodeDesktop?.takeoverReady);
   const [ready, setReady] = useState(() => !awaits || controlReadyIds.has(id));
   useEffect(() => {
     if (ready || !awaits) return;
     let live = true;
-    void Promise.resolve(window.mixdogDesktop?.takeoverReady?.(sessionId, id)).then((value) => {
+    void Promise.resolve(window.cactuscodeDesktop?.takeoverReady?.(sessionId, id)).then((value) => {
       if (!value || !live) return;
       controlReadyIds.add(id);
       noteApprovalOwner(id, sessionId);
@@ -1170,7 +1170,7 @@ function useApprovalDecision(id: string, resolve: ApprovalCardProps['resolve'], 
 }
 
 async function provideSecret(secretId: string, value: string, username: string, save: boolean): Promise<boolean> {
-  const provide = window.mixdogDesktop?.provideSecretInput;
+  const provide = window.cactuscodeDesktop?.provideSecretInput;
   try {
     if (username) await provide?.(`${secretId}${SECRET_USERNAME_SUFFIX}`, username);
     if (save) await provide?.(`${secretId}${SECRET_SAVE_SUFFIX}`, '1');
@@ -1275,13 +1275,13 @@ function ToolApprovalCard({
     () => !settled && (edited || codeFilled > 0 || Boolean(secretRef.current?.value || usernameRef.current?.value))
   );
   // The desktop API supplies this method locally and over SSH; the paired API omits it.
-  const secretEntry = typeof window !== 'undefined' && typeof window.mixdogDesktop?.provideSecretInput === 'function';
+  const secretEntry = typeof window !== 'undefined' && typeof window.cactuscodeDesktop?.provideSecretInput === 'function';
   const owner = useOwnerChip(approval, hostSessionId, approvalChainLabel(approval.chain));
   const handsOver = model.kind === 'secret' || model.kind === 'takeover';
   const rows = approvalCardRows(model, {
     agentName,
     officeLabel,
-    reimport: Boolean(browserSessionId && window.mixdogDesktop?.browserProfileImportSources),
+    reimport: Boolean(browserSessionId && window.cactuscodeDesktop?.browserProfileImportSources),
     controlReady,
     secretEntry,
     openPage,
@@ -1623,7 +1623,7 @@ export function HeldRequestCard({ held, sessionId }: { held: Record<string, unkn
           }
           resolve={async (decision) => {
             decidedHere.current = true;
-            const accepted = await window.mixdogDesktop.resolveToolApprovalForSession(sessionId, id, decision);
+            const accepted = await window.cactuscodeDesktop.resolveToolApprovalForSession(sessionId, id, decision);
             if (accepted !== true) decidedHere.current = false;
             return accepted;
           }}

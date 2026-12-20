@@ -19,7 +19,7 @@ const PRIMARY_ARCH = 'x64';
 const TOP_LEVEL_KEYS = ['version', 'path', 'sha512', 'releaseDate'];
 
 function zipArch(url) {
-  const match = /^mixdog-desktop-mac-([a-z0-9]+)\.zip$/.exec(url);
+  const match = /^cactuscode-desktop-mac-([a-z0-9]+)\.zip$/.exec(url);
   return match ? match[1] : null;
 }
 

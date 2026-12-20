@@ -12,7 +12,7 @@ import type { EditorFileLoad } from './editor-file-loader';
 
 type EditorInstance = import('monaco-editor').editor.IStandaloneCodeEditor;
 type EditorDecorations = { current: import('monaco-editor').editor.IEditorDecorationsCollection | null };
-type EditorGitDiff = NonNullable<NonNullable<typeof window.mixdogDesktop>['gitDiff']>;
+type EditorGitDiff = NonNullable<NonNullable<typeof window.cactuscodeDesktop>['gitDiff']>;
 
 const QUICK_DIFF_TOOLTIPS: Record<keyof typeof QUICK_DIFF_COLOR_TOKENS, () => string> = {
   add: () => t('Added line'),
@@ -58,7 +58,7 @@ function applyEditorAnsiDecorations({
   else decorations.current = editor.createDecorationsCollection(next);
   if (!styleElement.current) {
     const style = document.createElement('style');
-    style.dataset.mixdogEditorAnsi = 'true';
+    style.dataset.cactuscodeEditorAnsi = 'true';
     document.head.appendChild(style);
     styleElement.current = style;
   }
@@ -185,7 +185,7 @@ export function useEditorQuickDiff({
   lightTheme,
   editorRef,
 }: {
-  api: typeof window.mixdogDesktop;
+  api: typeof window.cactuscodeDesktop;
   active: boolean;
   load: EditorFileLoad | null;
   projectPath: string;

@@ -37,7 +37,7 @@ interface BrowserSessionStoreHost {
 }
 
 const FILE_NAME = 'session-cookies.bin';
-const LAYERED_HEADER = Buffer.from('MIXDOG-SESSION-LAYERS\n');
+const LAYERED_HEADER = Buffer.from('CACTUSCODE-SESSION-LAYERS\n');
 const MAX_COOKIES = 4_000;
 const MAX_AGE_MS = 14 * 24 * 60 * 60 * 1_000;
 const DEFAULT_AUTOSAVE_MS = 60_000;

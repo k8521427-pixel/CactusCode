@@ -5,16 +5,16 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import test from 'node:test';
-import { MIXDOG_HOST_CSHARP } from './native-source.ts';
+import { CACTUSCODE_HOST_CSHARP } from './native-source.ts';
 
 test('drag completion and interrupted movement both end with release feedback', {
   skip: process.platform !== 'win32' && 'Windows only',
   timeout: 30000,
 }, async () => {
   // Execute the actual gesture with an isolated input transport, never user32.
-  const start = MIXDOG_HOST_CSHARP.indexOf('  public static void Drag(');
-  const end = MIXDOG_HOST_CSHARP.indexOf('  // Named MouseWheel:', start);
-  const gesture = MIXDOG_HOST_CSHARP.slice(start, end);
+  const start = CACTUSCODE_HOST_CSHARP.indexOf('  public static void Drag(');
+  const end = CACTUSCODE_HOST_CSHARP.indexOf('  // Named MouseWheel:', start);
+  const gesture = CACTUSCODE_HOST_CSHARP.slice(start, end);
   const source = `
 using System;
 using System.Collections.Generic;
@@ -40,7 +40,7 @@ public static class GestureFixture {
   static void ReportPointer(int x, int y, bool held) { Events.Add(held ? "drag" : "move"); }
 ${gesture}
 }`;
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-drag-feedback-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-drag-feedback-'));
   try {
     await writeFile(join(directory, 'gesture.cs'), source);
     const program = `

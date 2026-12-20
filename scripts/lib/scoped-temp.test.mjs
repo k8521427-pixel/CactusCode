@@ -19,24 +19,24 @@ function runChild(body, env) {
   );
 }
 
-test('a MIXDOG_DATA_DIR that no creator registered is never removed, inside or outside the temp root', (t) => {
-  const outer = mkdtempSync(join(tmpdir(), 'mixdog-scoped-guard-'));
+test('a CACTUSCODE_DATA_DIR that no creator registered is never removed, inside or outside the temp root', (t) => {
+  const outer = mkdtempSync(join(tmpdir(), 'cactuscode-scoped-guard-'));
   t.after(() => rmSync(outer, { recursive: true, force: true }));
   const unregistered = join(outer, 'data');
   const outside = mkdtempSync(join(outer, 'outside-'));
   for (const target of [unregistered, outer, outside]) {
     mkdirSync(target, { recursive: true });
     writeFileSync(join(target, 'keep'), 'x');
-    const result = runChild('m.makeTempDirSync("guard");', { MIXDOG_DATA_DIR: target });
+    const result = runChild('m.makeTempDirSync("guard");', { CACTUSCODE_DATA_DIR: target });
     assert.equal(result.status, 0, result.stderr);
     assert.equal(existsSync(join(target, 'keep')), true, target);
   }
 });
 
 test('registering a directory outside the system temp root is refused and leaves it alone', (t) => {
-  const outer = mkdtempSync(join(tmpdir(), 'mixdog-scoped-guard-'));
+  const outer = mkdtempSync(join(tmpdir(), 'cactuscode-scoped-guard-'));
   t.after(() => rmSync(outer, { recursive: true, force: true }));
-  const nested = join(outer, 'mixdog-nested');
+  const nested = join(outer, 'cactuscode-nested');
   mkdirSync(nested);
   writeFileSync(join(nested, 'keep'), 'x');
   const elsewhere = mkdtempSync(join(tmpdir(), 'plain-'));

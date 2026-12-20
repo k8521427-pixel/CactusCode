@@ -14,7 +14,7 @@ import { waitForComputerWorkerExit } from '../backend/worker-capacity.ts';
 
 // macOS and Linux spawn the native backend: the pool names its binary before
 // handing the spawn to these tests' fakes, which never run it.
-process.env.MIXDOG_COMPUTER_BIN ||= 'mixdog-computer';
+process.env.CACTUSCODE_COMPUTER_BIN ||= 'cactuscode-computer';
 
 test('desktop loss and geometry changes cancel queued work, release simulated held keys, and require explicit resume', async () => {
   const power = new EventEmitter(),

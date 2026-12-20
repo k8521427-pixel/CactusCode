@@ -4,7 +4,7 @@
 import type { IpcMain, IpcMainEvent, Session, WebContents } from 'electron';
 
 /** The preload's question; preload/browser-page.ts names it too. */
-export const BROWSER_PAGE_ZOOM_CHANNEL = 'mixdog-browser-page-zoom';
+export const BROWSER_PAGE_ZOOM_CHANNEL = 'cactuscode-browser-page-zoom';
 
 const ownZooms = new WeakMap<WebContents, number>();
 

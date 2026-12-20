@@ -54,7 +54,7 @@ function fakeGrants() {
 }
 
 async function fixture(t) {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-file-links-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-file-links-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
   const project = join(directory, 'project');
   await mkdir(join(project, 'output'), { recursive: true });

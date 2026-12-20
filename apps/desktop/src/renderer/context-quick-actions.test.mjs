@@ -42,7 +42,7 @@ for (const history of ['same model', 'another model']) {
     const opened = [];
     const changed = [];
     const mutations = [];
-    window.mixdogDesktop = {
+    window.cactuscodeDesktop = {
       invokeCapability: async (request) => {
         mutations.push(request);
       },

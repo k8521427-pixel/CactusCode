@@ -7,7 +7,7 @@ import { REMOTE_CONNECTION_READY_EVENT } from './remote-connection-state';
  *  list; a change reaches the others through the settings-changed event.
  *  Agent ids only, Mixy excluded (it is pinned first and never moves).
  *  Missing → the list's own order; unknown ids are ignored where applied. */
-const REMOTE_RECONNECTED_EVENT = 'mixdog:remote-reconnected';
+const REMOTE_RECONNECTED_EVENT = 'cactuscode:remote-reconnected';
 const EMPTY: readonly string[] = Object.freeze([]);
 const listeners = new Set<() => void>();
 /** Bumped by every read and write: a stale read must not publish. */
@@ -75,10 +75,10 @@ export function movedBotOrder(
   return next;
 }
 
-type OrderApi = Pick<NonNullable<Window['mixdogDesktop']>, 'invokeCapability'>;
+type OrderApi = Pick<NonNullable<Window['cactuscodeDesktop']>, 'invokeCapability'>;
 
 const hostApi = (): OrderApi | undefined => {
-  const api = globalThis.window?.mixdogDesktop;
+  const api = globalThis.window?.cactuscodeDesktop;
   return typeof api?.invokeCapability === 'function' ? (api as OrderApi) : undefined;
 };
 
@@ -330,7 +330,7 @@ function watchBotOrder(api: OrderApi): () => void {
     // it joins the pending (or finished) initial read. Only a link that came
     // back invalidates what was read.
     const ready = () => void loadBotOrder(api);
-    const unsubscribe = globalThis.window.mixdogDesktop?.subscribeSettingsChanged?.(reread);
+    const unsubscribe = globalThis.window.cactuscodeDesktop?.subscribeSettingsChanged?.(reread);
     const win = globalThis.window;
     win.addEventListener(REMOTE_CONNECTION_READY_EVENT, ready);
     win.addEventListener(REMOTE_RECONNECTED_EVENT, reread);

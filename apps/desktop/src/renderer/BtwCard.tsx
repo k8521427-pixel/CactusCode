@@ -65,7 +65,7 @@ const OVERLAY_SELECTOR = '[role="dialog"], [role="menu"], [role="listbox"]';
 export function useBtwCard(sessionId: string | undefined, active: boolean, blocked: boolean) {
   const [card, setCard] = useState<BtwCardState | null>(null);
   const controller = useRef<ReturnType<typeof createBtwController> | null>(null);
-  controller.current ||= createBtwController((request) => window.mixdogDesktop.invokeCapability(request), setCard);
+  controller.current ||= createBtwController((request) => window.cactuscodeDesktop.invokeCapability(request), setCard);
   const api = controller.current;
   // Leaving the session (or unmounting) cancels a pending ask and drops the card.
   // biome-ignore lint/correctness/useExhaustiveDependencies: sessionId is the reset trigger; the body does not read it

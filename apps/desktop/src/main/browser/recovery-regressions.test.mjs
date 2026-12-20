@@ -45,7 +45,7 @@ test('ref scrolling records its effect in the host without relying on page-world
       scroller.scrollTop = Math.min(100, scroller.scrollTop + top);
     };
     dom.window.element = scroller;
-    assert.equal(dom.window.__mixdogObservationRevision, undefined);
+    assert.equal(dom.window.__cactuscodeObservationRevision, undefined);
     const context = {
       guest,
       command: { action: 'scroll', ref: 'ref', dy: 100 },

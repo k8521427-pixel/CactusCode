@@ -27,9 +27,9 @@ export const MIME_TYPES = {
   '.txt': 'text/plain; charset=utf-8',
 };
 
-export const PAIRING_COOKIE_NAME = 'mixdog_token';
+export const PAIRING_COOKIE_NAME = 'cactuscode_token';
 // The installed web app launches at /d/<deviceId>/ but loads plain root asset URLs; this cookie carries the route across them.
-export const DEVICE_COOKIE_NAME = 'mixdog_device';
+export const DEVICE_COOKIE_NAME = 'cactuscode_device';
 
 // Text assets ship uncompressed otherwise: the renderer bundle alone is ~1.3MB
 // over a phone link. woff/woff2 and raster images are already compressed, so

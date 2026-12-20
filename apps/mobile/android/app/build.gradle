@@ -1,10 +1,10 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace "io.mixdog.app"
+    namespace "io.cactuscode.app"
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "io.mixdog.app"
+        applicationId "io.cactuscode.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         // CI passes -PmobileVersionName=1.2.3 -PmobileVersionCode=N (from the

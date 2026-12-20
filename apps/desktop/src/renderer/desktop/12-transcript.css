@@ -74,17 +74,17 @@
     --pane-card: calc(var(--pane-column) - 2 * var(--pane-inset));
   }
 }
-@container mixdog-pane (max-width: 419px) {
+@container cactuscode-pane (max-width: 419px) {
   .studio-shell {
     --pane-inset: 12px;
   }
 }
-@container mixdog-pane (min-width: 640px) {
+@container cactuscode-pane (min-width: 640px) {
   .studio-shell {
     --pane-inset: 24px;
   }
 }
-@container mixdog-pane (min-width: 768px) {
+@container cactuscode-pane (min-width: 768px) {
   .studio-shell {
     --pane-inset: 24px;
     --pane-column: calc(768px + 2 * (var(--pane-inset) + var(--transcript-text-inset)));
@@ -242,7 +242,7 @@
 .studio-stage-host {
   --mx-scroll-fade-surface: var(--mx-workspace-sheet);
 }
-html:is([data-window-material="mica"], [data-mixdog-skin]) :is(.transcript-shell, .studio-stage-host) {
+html:is([data-window-material="mica"], [data-cactuscode-skin]) :is(.transcript-shell, .studio-stage-host) {
   --mx-scroll-fade-surface: var(--mx-mica-layer);
 }
 /* A real element (conversation-pane-transcript.tsx), never a pseudo-element:
@@ -471,7 +471,7 @@ html:is([data-window-material="mica"], [data-mixdog-skin]) :is(.transcript-shell
 }
 /* A skin's picture or a user theme replaces the built-in look, so the
    watermark steps aside; the box keeps its place so nothing below moves. */
-html:is([data-mixdog-skin], [data-mixdog-user-theme]) .welcome-logo {
+html:is([data-cactuscode-skin], [data-cactuscode-user-theme]) .welcome-logo {
   visibility: hidden;
 }
 /* The empty workspace surface (no pane yet): flat on the window band,
@@ -962,7 +962,7 @@ html:is([data-mixdog-skin], [data-mixdog-user-theme]) .welcome-logo {
    them, and the row stands over the next one's top (above the live band's
    raised reasoning row too), so the whole target takes the tap. */
 .transcript-virtual-row:has(.message-steer[data-touch]),
-html[data-mixdog-mobile-tabs] .transcript-virtual-row:has(:is(.message-user-foot, .response-footer) .message-actions) {
+html[data-cactuscode-mobile-tabs] .transcript-virtual-row:has(:is(.message-user-foot, .response-footer) .message-actions) {
   overflow-clip-margin: 10px;
   z-index: 3;
 }
@@ -989,7 +989,7 @@ html[data-mixdog-mobile-tabs] .transcript-virtual-row:has(:is(.message-user-foot
   opacity: 0.7;
 }
 /* Phone: the text takes the touch tier; "Send now" is a 44px tap target. */
-html[data-mixdog-mobile-tabs] .message.user .message-steer {
+html[data-cactuscode-mobile-tabs] .message.user .message-steer {
   font-size: 13px;
 }
 .message-steer[data-touch] .message-steer-action {
@@ -1213,7 +1213,7 @@ html[data-mixdog-mobile-tabs] .message.user .message-steer {
 button.conversation-find-fold-hint {
   cursor: pointer;
 }
-html[data-mixdog-mobile-tabs] button.conversation-find-fold-hint {
+html[data-cactuscode-mobile-tabs] button.conversation-find-fold-hint {
   min-height: 24px;
 }
 .transcript-virtual-row[data-find-current="fold"] .conversation-find-fold-hint {

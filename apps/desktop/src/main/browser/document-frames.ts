@@ -117,7 +117,7 @@ export function createBrowserFrameCollector(host: BrowserFrameHost) {
               const created = await host.cdp.call<{ executionContextId: number }>(
                 guest,
                 'Page.createIsolatedWorld',
-                { frameId, worldName: 'mixdog-observation' },
+                { frameId, worldName: 'cactuscode-observation' },
                 signal,
                 { sessionId }
               );

@@ -343,7 +343,7 @@ const suite: CoreHarnessSuite = async (harness) => {
     paymentOrigin = `http://127.0.0.2:${await listen(payment, '0.0.0.0')}`;
     const origin = `http://127.0.0.1:${await listen(merchant, '127.0.0.1')}`;
     // One presentation per process: the host reads it once, at creation.
-    await scenario(harness, origin, paymentOrigin, process.env.MIXDOG_BROWSER_NATIVE_VIEW === '1');
+    await scenario(harness, origin, paymentOrigin, process.env.CACTUSCODE_BROWSER_NATIVE_VIEW === '1');
     progress('user dialogs integration passed');
   } finally {
     payment.close();

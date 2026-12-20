@@ -100,7 +100,7 @@ export function recordTurnReviewAnswer(
 export function prefetchTurnReview(sessionId: string, items: readonly TranscriptItem[]): void {
   const scope = turnReviewScope(items);
   const scopeKey = `${sessionId}:${scope.key}`;
-  const api = window.mixdogDesktop as
+  const api = window.cactuscodeDesktop as
     | {
         invokeCapability?: (request: {
           capability: string;

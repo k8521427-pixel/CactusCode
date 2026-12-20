@@ -5,20 +5,20 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import test from 'node:test';
-import { MIXDOG_HOST_CSHARP } from './native-source.ts';
+import { CACTUSCODE_HOST_CSHARP } from './native-source.ts';
 import { TREE_KILL_SCRIPT } from '../../../../../../src/runtime/agent/orchestrator/mcp/child-tree.mjs';
 
 test('real Windows cursor changes and restores after normal completion and worker-tree termination', {
   skip:
     (process.platform !== 'win32' && 'Windows only') ||
-    (process.env.MIXDOG_CURSOR_LIVE_TEST !== '1' && 'set MIXDOG_CURSOR_LIVE_TEST=1 to run'),
+    (process.env.CACTUSCODE_CURSOR_LIVE_TEST !== '1' && 'set CACTUSCODE_CURSOR_LIVE_TEST=1 to run'),
   timeout: 45000,
 }, async (t) => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-cursor-live-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-cursor-live-'));
   try {
     await writeFile(
       join(directory, 'native.cs'),
-      MIXDOG_HOST_CSHARP +
+      CACTUSCODE_HOST_CSHARP +
         `
 public static class CursorDigest {
   public static string Read() {

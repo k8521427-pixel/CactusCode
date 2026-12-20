@@ -11,7 +11,7 @@ import {
   type WorkbenchSideViewId,
 } from './workbench-side-view-layout';
 
-const PIN_DRAG_MIME = 'application/x-mixdog-activity-rail-pin';
+const PIN_DRAG_MIME = 'application/x-cactuscode-activity-rail-pin';
 
 /** The pins with `source` moved before or after `target`, or null when that changes nothing. */
 function movedPins(

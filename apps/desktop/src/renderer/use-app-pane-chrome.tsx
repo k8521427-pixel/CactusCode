@@ -68,7 +68,7 @@ export function useAppPaneChrome({
   // A home thread's tab is its agent's name, also after a reload: the agent
   // catalog is read only while such a tab is open.
   const homeTabOpen = tabs.some((tab) => tab.selection.kind === 'session' && isAgentHomeSessionId(tab.selection.id));
-  const { values: homeAgents } = useSidebarReferences(window.mixdogDesktop, HOME_TITLE_REFERENCE_KEYS, homeTabOpen);
+  const { values: homeAgents } = useSidebarReferences(window.cactuscodeDesktop, HOME_TITLE_REFERENCE_KEYS, homeTabOpen);
   const studioTitle = useStudioBoardTitle();
   const single = useSessionTabMode() === 'single';
   const selectionTitle = (selection: WorkspaceSelection): string => {

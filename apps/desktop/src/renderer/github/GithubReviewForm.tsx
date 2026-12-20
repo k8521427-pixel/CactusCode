@@ -30,7 +30,7 @@ export function GithubReviewForm({
     let live = true;
     setTarget(null);
     const repository = repositoryFromUrl(url.replace(/\/pull\/\d+.*$/, ''));
-    void window.mixdogDesktop
+    void window.cactuscodeDesktop
       .githubRequest?.(projectPath, { ...repository, action: 'pr.view', number })
       .then((result) => {
         if (live)
@@ -52,8 +52,8 @@ export function GithubReviewForm({
       className="github-action-form"
       onSubmit={(submit) => {
         submit.preventDefault();
-        if (sending.current || !target?.sha || !window.mixdogDesktop.githubRequest) return;
-        const githubRequest = window.mixdogDesktop.githubRequest.bind(window.mixdogDesktop);
+        if (sending.current || !target?.sha || !window.cactuscodeDesktop.githubRequest) return;
+        const githubRequest = window.cactuscodeDesktop.githubRequest.bind(window.cactuscodeDesktop);
         sending.current = true;
         void confirmAction(`${t('Submit review')}\n${target.repo} #${number}\n${event}`).then((approved) => {
           if (!approved) {

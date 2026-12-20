@@ -10,7 +10,7 @@ import {
   MAX_PROMPT_IMAGE_BASE64_TOTAL,
   OFFICE_MIME_TYPES,
 } from '../shared/prompt-limits';
-import { MIXDOG_PROJECT_PATHS_MIME } from './file-drag';
+import { CACTUSCODE_PROJECT_PATHS_MIME } from './file-drag';
 import { t } from './i18n';
 import { OpenSelect } from './OpenSelect';
 import type { ParkedPayload } from './composer-parked-payloads';
@@ -105,13 +105,13 @@ export const ATTACHMENT_ACCEPT =
   'text/*,.md,.mdx,.txt,.log,.json,.jsonl,.yaml,.yml,.toml,.xml,.csv,.tsv,.js,.jsx,.mjs,.cjs,.ts,.tsx,.mts,.cts,.py,.rb,.rs,.go,.java,.kt,.swift,.cs,.cpp,.cc,.c,.h,.hh,.hpp,.sh,.zsh,.ps1,.bat,.cmd,.sql,.css,.scss,.sass,.html,.htm,.vue,.svelte,.env,.ini,.conf,.cfg,.gql,.graphql';
 export const MAX_SUBMIT_TEXT_LENGTH = 950_000;
 export const MAX_PERSISTED_PROMPT_HISTORY = 100;
-export const COMPOSER_PROJECT_PATHS_MIME = MIXDOG_PROJECT_PATHS_MIME;
-const PROMPT_HISTORY_STORAGE_PREFIX = 'mixdog.desktop.prompt-history.v1:';
+export const COMPOSER_PROJECT_PATHS_MIME = CACTUSCODE_PROJECT_PATHS_MIME;
+const PROMPT_HISTORY_STORAGE_PREFIX = 'cactuscode.desktop.prompt-history.v1:';
 const MAX_PERSISTED_PROMPT_HISTORY_CHARS = 2_000_000;
 // One quiet line: no rotating tips, no syntax lecture.
 export const COMPOSER_PLACEHOLDERS = ['Ask anything…'] as const;
 
-const PROJECT_CONTEXT_LOCAL = '__mixdog_local__';
+const PROJECT_CONTEXT_LOCAL = '__cactuscode_local__';
 
 function promptHistoryStorageKey(scope: string) {
   return `${PROMPT_HISTORY_STORAGE_PREFIX}${encodeURIComponent(scope || 'new-task')}`;

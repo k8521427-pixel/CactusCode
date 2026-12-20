@@ -21,9 +21,9 @@ export const everforestPalette = {
   claude: 'rgb(214,153,182)',
   logo: 'rgb(232,180,205)', // welcome banner — brighter than accent
   claudeShimmer: 'rgb(131,192,146)',
-  mixdogOrange: 'rgb(214,153,182)',
-  mixdogAmber: 'rgb(131,192,146)',
-  mixdogIvory: 'rgb(211,198,170)',
+  cactuscodeOrange: 'rgb(214,153,182)',
+  cactuscodeAmber: 'rgb(131,192,146)',
+  cactuscodeIvory: 'rgb(211,198,170)',
   spinnerGlyph: 'rgb(230,152,117)', // most-emphasized: earthy orange (fits muted green)
   spinnerText: 'rgb(230,152,117)',
   spinnerShimmer: 'rgb(243,180,150)',

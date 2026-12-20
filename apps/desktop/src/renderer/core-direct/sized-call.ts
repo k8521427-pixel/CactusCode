@@ -1,5 +1,5 @@
 // A request whose frame would exceed what the core accepts inbound: its large listed string fields are uploaded with blob/put and
-// replaced by {$blobRef, as} (mixdog-core-domains blob/param_refs.rs expands them before the method runs).
+// replaced by {$blobRef, as} (cactuscode-core-domains blob/param_refs.rs expands them before the method runs).
 import { BLOB_REF_FIELDS } from '../../shared/core-lanes/blob-ref-fields';
 
 /** Above this many bytes the request is measured field by field; the frame bound itself comes from the initialize reply. */

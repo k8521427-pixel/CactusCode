@@ -8,7 +8,7 @@ import type { RemoteWebrtcSenderEvent } from '../../shared/remote-webrtc-sender'
 import { createRemoteWebrtcSenderWindow } from './sender-window';
 import { REMOTE_WEBRTC_SENDER_PARTITION } from './sender-session';
 
-const directory = process.env.MIXDOG_SENDER_ROOT || '';
+const directory = process.env.CACTUSCODE_SENDER_ROOT || '';
 if (!directory) throw new Error('The sender window fixture requires an isolated directory.');
 app.setPath('userData', join(directory, 'profile'));
 
@@ -54,7 +54,7 @@ async function run() {
  *  it: an inline script, eval and a connection to another origin are all
  *  refused, each reported as a violation. */
 async function assertPolicyEnforced(sender: Electron.WebContents) {
-  const policy = process.env.MIXDOG_SENDER_CSP || '';
+  const policy = process.env.CACTUSCODE_SENDER_CSP || '';
   assert.ok(policy, 'the expected policy comes from the runner');
   let requests = 0;
   const server = createServer((_request, response) => {

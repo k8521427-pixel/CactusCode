@@ -22,7 +22,7 @@ const snapshot = {
 
 test('a read-only pane keeps its held messages in the tray, offering no action it cannot perform', async (t) => {
   const { document, root } = installTestDom(t, {
-    jsdom: { url: 'https://mixdog.test/', pretendToBeVisual: true },
+    jsdom: { url: 'https://cactuscode.test/', pretendToBeVisual: true },
     expose: ['navigator', 'HTMLElement', 'Element', 'Node', 'MouseEvent', 'Event', 'MutationObserver'],
     rootId: 'root',
   });

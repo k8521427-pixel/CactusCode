@@ -11,10 +11,10 @@ import { t } from './i18n';
 import { registerMobileBack } from './mobile-back';
 
 const PREVIEW_FRAME_PATH = '/preview-frame';
-const PREVIEW_READY = 'mixdog-preview-ready';
-const PREVIEW_DOCUMENT = 'mixdog-preview-document';
-export const PREVIEW_LINK = 'mixdog-preview-link';
-const PREVIEW_PAINTED = 'mixdog-preview-painted';
+const PREVIEW_READY = 'cactuscode-preview-ready';
+const PREVIEW_DOCUMENT = 'cactuscode-preview-document';
+export const PREVIEW_LINK = 'cactuscode-preview-link';
+const PREVIEW_PAINTED = 'cactuscode-preview-painted';
 const PREVIEW_READY_TIMEOUT_MS = 3000;
 /** The longest a frame stays hidden waiting for its page to paint or load. */
 const PREVIEW_REVEAL_TIMEOUT_MS = 8000;

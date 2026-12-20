@@ -6,7 +6,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body><div id="root"></div></body></html>',
-  jsdom: { url: 'https://mixdog.test/', pretendToBeVisual: true },
+  jsdom: { url: 'https://cactuscode.test/', pretendToBeVisual: true },
   expose: ['navigator', 'Node', 'Element', 'HTMLElement', 'MutationObserver'],
   globals: {
     ResizeObserver: class {

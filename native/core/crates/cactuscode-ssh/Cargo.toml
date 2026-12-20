@@ -1,0 +1,49 @@
+[package]
+name = "cactuscode-ssh"
+version = "0.0.0"
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cactuscode-rt = { workspace = true }
+cactuscode-fsio = { workspace = true }
+cactuscode-statefile = { workspace = true }
+cactuscode-spawn = { workspace = true, features = ["core"] }
+cactuscode-core-api = { workspace = true }
+cactuscode-protocol = { workspace = true }
+cactuscode-app-protocol = { workspace = true }
+cactuscode-app-server-client = { workspace = true }
+cactuscode-workspace = { workspace = true }
+async-trait = { workspace = true }
+base64 = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+regex = { workspace = true }
+reqwest = { workspace = true }
+hmac = { workspace = true }
+sha1 = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true, features = ["rt", "sync", "macros", "time", "net", "io-util"] }
+zeroize = { workspace = true }
+rand = { workspace = true }
+cactuscode-workspace-hack = { version = "0.1", path = "../cactuscode-workspace-hack" }
+
+[dev-dependencies]
+cactuscode-rt = { workspace = true, features = ["test-support", "virtual-clock"] }
+tempfile = { workspace = true }
+# Every workspace crate this crate's tests build, with its test-only features, so a test build has one feature set
+# whatever packages are selected (<build-tools>\unify-test-features.py).
+cactuscode-core-api = { workspace = true, features = ["mock"] }
+cactuscode-fsio = { workspace = true, features = ["elide-syncs"] }
+cactuscode-js = { workspace = true, features = ["prefilter-probe"] }
+cactuscode-spawn = { workspace = true, features = ["core", "core-test", "lease-clock", "scripted-shell"] }
+cactuscode-store = { workspace = true, features = ["crash-hook", "test-support"] }
+cactuscode-workspace = { workspace = true, features = ["count-jobs", "kill-points", "replay-controls", "test-support"] }
+cactuscode-app-server-client = { workspace = true, features = ["test-support"] }
+cactuscode-core-base = { workspace = true, features = ["test-support"] }
+cactuscode-image-egress = { workspace = true, features = ["test-support"] }
+cactuscode-imaging = { workspace = true, features = ["test-support"] }

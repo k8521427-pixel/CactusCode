@@ -8,7 +8,7 @@ import puppeteer from 'puppeteer-core';
 const css = ['./desktop/23-route-editor.css', './desktop/shell-overrides.css', './route-chain-editor.css']
   .map((path) => readFileSync(new URL(path, import.meta.url), 'utf8'))
   .join('\n');
-const html = (phone) => `<!doctype html><html${phone ? ' data-mixdog-mobile-tabs' : ''}><head>
+const html = (phone) => `<!doctype html><html${phone ? ' data-cactuscode-mobile-tabs' : ''}><head>
 <style>${css}</style></head><body>
 <ul class="route-chain-list" style="width:320px"><li class="route-chain-row">
 <button class="route-chain-handle">::</button>

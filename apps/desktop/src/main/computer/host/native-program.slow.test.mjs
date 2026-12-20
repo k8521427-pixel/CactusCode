@@ -12,10 +12,10 @@ test('generated abort cleanup program compiles', {
   skip: process.platform !== 'win32' && 'Windows only',
   timeout: 30_000,
 }, async () => {
-  const invokeStart = ABORT_CLEANUP_PROGRAM.indexOf('[MixdogAbortCleanup]::Run(');
+  const invokeStart = ABORT_CLEANUP_PROGRAM.indexOf('[CactusCodeAbortCleanup]::Run(');
   assert.ok(invokeStart > 0);
   const script = `${ABORT_CLEANUP_PROGRAM.slice(0, invokeStart)}[Console]::Out.WriteLine('cleanup-compiled')\n`;
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-computer-cleanup-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-computer-cleanup-'));
   const path = join(directory, 'cleanup.ps1');
   try {
     await writeFile(path, script);
@@ -35,7 +35,7 @@ test('generated Windows input host refuses unarmed keyboard and pointer input', 
   timeout: 200_000,
 }, async () => {
   const probe = (await readFile(new URL('./fixtures/native-safety.ps1', import.meta.url), 'utf8')).replace(
-    '@@MIXDOG_LIVE_CLIPBOARD_PROBE@@',
+    '@@CACTUSCODE_LIVE_CLIPBOARD_PROBE@@',
     ''
   );
   const payload = await runComputerProbe(probe);

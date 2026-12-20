@@ -133,7 +133,7 @@ let scopeCounter = 0;
 async function mountComposer(t, { projectScope = PROJECT, userMessages = [], api = {} } = {}) {
   const pending = new Map();
   const gitResolvers = new Map();
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async (request) =>
       request.capability === 'getVoiceStatus' ? { value: { installed: false } } : { value: { skills: [] } },
     readCapabilities: async () => [{ ok: true, value: { skills: [] } }],

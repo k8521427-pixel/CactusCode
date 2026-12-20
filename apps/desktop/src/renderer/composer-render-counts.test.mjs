@@ -127,7 +127,7 @@ const settle = (ms = 30) => act(async () => new Promise((resolve) => window.setT
 const click = (node) => act(async () => node.click());
 
 async function mountDraftComposer(id) {
-  window.mixdogDesktop = capabilities();
+  window.cactuscodeDesktop = capabilities();
   const submitted = [];
   let finishSubmit = () => {};
   const baseProps = composerProps(id, {
@@ -264,7 +264,7 @@ test('a running turn’s snapshots that change nothing the composer shows leave 
     savedModelParameters: {},
   });
   const host = capabilities();
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     ...host,
     listProviderModels: async () => [option('test-model', 'Test Model'), option('other-model', 'Other Model')],
     invokeCapability: async (request) =>
@@ -413,7 +413,7 @@ test('a running turn’s snapshots that change nothing the composer shows leave 
 });
 
 test('a running turn’s speed reaches the session panel’s Usage row, not the rest of the panel', async (t) => {
-  window.mixdogDesktop = { ...capabilities(), invokeCapability: async () => ({ value: null }) };
+  window.cactuscodeDesktop = { ...capabilities(), invokeCapability: async () => ({ value: null }) };
   if (!globalThis.getComputedStyle) {
     globalThis.getComputedStyle = window.getComputedStyle.bind(window);
     t.after(() => delete globalThis.getComputedStyle);
@@ -520,7 +520,7 @@ test('the send disc enables on sendable content and yields to stop, voice send a
 });
 
 test('the mounted composer derives send enablement from attachments and queued visualize feedback', async () => {
-  window.mixdogDesktop = capabilities();
+  window.cactuscodeDesktop = capabilities();
   const id = 'derive-send';
   const mounted = mountComposer();
   const png = (name) => new File(['png'], name, { type: 'image/png' });
@@ -557,7 +557,7 @@ test('the mounted composer derives send enablement from attachments and queued v
 });
 
 test('a restored draft reaches the editor and the send disc: handoff restore, then a saved draft after a tab switch', async () => {
-  window.mixdogDesktop = capabilities();
+  window.cactuscodeDesktop = capabilities();
   const handoff = { current: null };
   const steer = { actions: { sendNow() {}, cancel() {}, retry() {} }, draft: handoff };
   const mounted = mountComposer();
@@ -608,7 +608,7 @@ test('a restored draft reaches the editor and the send disc: handoff restore, th
 });
 
 test('stop and the + menu run the latest props after the parent passes new handlers', async () => {
-  window.mixdogDesktop = capabilities();
+  window.cactuscodeDesktop = capabilities();
   const id = 'latest-handlers';
   const aborted = [];
   const opened = [];
@@ -654,7 +654,7 @@ test('stop and the + menu run the latest props after the parent passes new handl
 });
 
 test('the send disc ends a live dictation take and sends the transcript', async () => {
-  window.mixdogDesktop = capabilities(true);
+  window.cactuscodeDesktop = capabilities(true);
   let clock = 0;
   _setDictationClockForTest(() => (clock += 1_000));
   const track = { muted: false, stop() {}, addEventListener() {}, removeEventListener() {} };

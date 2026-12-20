@@ -9,7 +9,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from harness.mixdog_agent import (
+from harness.cactuscode_agent import (
     PROVIDER_CREDENTIAL_FILES,
     _collect_provider_files,
     _host_credentials_path,
@@ -46,7 +46,7 @@ class HostCredentialsPathTest(unittest.TestCase):
                 },
             }
         )
-        env = {"MIXDOG_DATA_DIR": str(data)}
+        env = {"CACTUSCODE_DATA_DIR": str(data)}
         with patch.dict(os.environ, env, clear=False):
             os.environ.pop("ANTHROPIC_OAUTH_CREDENTIALS_PATH", None)
             self.assertEqual(
@@ -66,7 +66,7 @@ class HostCredentialsPathTest(unittest.TestCase):
                 if pool is not None:
                     (data / "provider-accounts.json").write_text(pool, encoding="utf-8")
                 with patch.dict(
-                    os.environ, {"MIXDOG_DATA_DIR": str(data)}, clear=False
+                    os.environ, {"CACTUSCODE_DATA_DIR": str(data)}, clear=False
                 ):
                     os.environ.pop("ANTHROPIC_OAUTH_CREDENTIALS_PATH", None)
                     self.assertEqual(
@@ -82,7 +82,7 @@ class HostCredentialsPathTest(unittest.TestCase):
         )
         override = data / "explicit.json"
         env = {
-            "MIXDOG_DATA_DIR": str(data),
+            "CACTUSCODE_DATA_DIR": str(data),
             "ANTHROPIC_OAUTH_CREDENTIALS_PATH": str(override),
         }
         with patch.dict(os.environ, env, clear=False):
@@ -104,7 +104,7 @@ class HostCredentialsPathTest(unittest.TestCase):
         (data / PROVIDER_CREDENTIAL_FILES["openai-oauth"]).write_text(
             "{}\n", encoding="utf-8"
         )
-        with patch.dict(os.environ, {"MIXDOG_DATA_DIR": str(data)}, clear=False):
+        with patch.dict(os.environ, {"CACTUSCODE_DATA_DIR": str(data)}, clear=False):
             files = _collect_provider_files({"openai-oauth"})
         self.assertEqual(files[PROVIDER_CREDENTIAL_FILES["openai-oauth"]], bound)
 

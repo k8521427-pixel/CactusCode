@@ -58,12 +58,12 @@ test('input is ignored while the ignore predicate holds (an agent driving a page
   assert.equal(page.listenerCount('input-event'), 0);
 });
 
-test('input on the Mixdog window during an active Computer Use command on it is ignored; otherwise it counts', async () => {
+test('input on the CactusCode window during an active Computer Use command on it is ignored; otherwise it counts', async () => {
   const coordinator = new ComputerUseCoordinator();
-  const mixdog = { name: 'mixdog window' };
-  const windows = new Map([['hwnd:100', mixdog]]);
+  const cactuscode = { name: 'cactuscode window' };
+  const windows = new Map([['hwnd:100', cactuscode]]);
   const r = rig();
-  r.reporter.watch(r.source, () => computerUseOperates(coordinator, (id) => windows.get(id), mixdog));
+  r.reporter.watch(r.source, () => computerUseOperates(coordinator, (id) => windows.get(id), cactuscode));
   const press = (time) => {
     r.at(time);
     r.input('keyDown');
@@ -77,7 +77,7 @@ test('input on the Mixdog window during an active Computer Use command on it is 
     assert.deepEqual(r.reports, [2_000_000, 3_000_000]);
     coordinator.beginCommand({ sessionId: 'agent', action: 'click', target: 'hwnd:100', mode: 'background' });
     press(4_000_000);
-    assert.deepEqual(r.reports, [2_000_000, 3_000_000], 'a command is executing on the Mixdog window: ignored');
+    assert.deepEqual(r.reports, [2_000_000, 3_000_000], 'a command is executing on the CactusCode window: ignored');
     coordinator.finishCommand('agent');
     press(5_000_000);
     assert.deepEqual(r.reports, [2_000_000, 3_000_000, 5_000_000], 'the command finished: counts again');
@@ -123,10 +123,10 @@ test('client/activity goes out at most once per minute under continuous typing a
 });
 
 test("a window the core's section names for a running command is the agent's, not the user's", () => {
-  const mixdog = {};
+  const cactuscode = {};
   const presence = createComputerPresence({ notifyPointerReleased: () => {}, now: () => 1 });
   const r = rig();
-  r.reporter.watch(r.source, () => computerUseOperates(presence, (id) => (id === 'hwnd:0x64' ? mixdog : null), mixdog));
+  r.reporter.watch(r.source, () => computerUseOperates(presence, (id) => (id === 'hwnd:0x64' ? cactuscode : null), cactuscode));
   r.input('keyDown');
   assert.equal(r.reports.length, 1, 'no section: counts');
   presence.applySection({

@@ -5,7 +5,7 @@ import { startFileDownload } from './file-download-panel';
 
 /** Whether this surface can export PNG / PDF as a download. */
 export const visualizeRemoteExportAvailable = (): boolean =>
-  typeof window !== 'undefined' && typeof window.mixdogDesktop?.visualizeExport === 'function';
+  typeof window !== 'undefined' && typeof window.cactuscodeDesktop?.visualizeExport === 'function';
 
 export async function downloadVisualizeExport(
   sessionId: string,
@@ -13,7 +13,7 @@ export async function downloadVisualizeExport(
   format: 'png' | 'pdf',
   pane: number
 ): Promise<void> {
-  const exportPane = window.mixdogDesktop?.visualizeExport;
+  const exportPane = window.cactuscodeDesktop?.visualizeExport;
   if (!exportPane) throw new Error('This export is only available in the desktop window.');
   const exported = await exportPane(sessionId, tabId, format, pane);
   startFileDownload(exported.source, exported.name);

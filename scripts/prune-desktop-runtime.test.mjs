@@ -16,7 +16,7 @@ async function missing(path) {
 }
 
 test('desktop runtime prune removes production sources and native Sharp WASM fallback', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-desktop-runtime-prune-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-desktop-runtime-prune-'));
   try {
     await put(join(root, 'node_modules', 'pkg', 'index.js'));
     await put(join(root, 'node_modules', 'pkg', 'index.js.map'));
@@ -37,7 +37,7 @@ test('desktop runtime prune removes production sources and native Sharp WASM fal
 });
 
 test('desktop runtime prune keeps the Sharp WASM build on Linux, where Electron needs it', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-desktop-runtime-prune-linux-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-desktop-runtime-prune-linux-'));
   try {
     await put(join(root, 'node_modules', '@img', 'sharp-linux-x64', 'lib', 'sharp.node'));
     await put(join(root, 'node_modules', '@img', 'sharp-wasm32', 'lib', 'sharp.wasm'));
@@ -64,7 +64,7 @@ async function pruned(prefix, populate, check) {
 
 test('desktop runtime prune keeps the relaxed-SIMD LSTM tesseract core only', () =>
   pruned(
-    'mixdog-desktop-runtime-tesseract-',
+    'cactuscode-desktop-runtime-tesseract-',
     async (root) => {
       const tesseractRoot = join(root, 'node_modules', 'tesseract.js-core');
       for (const name of [
@@ -95,7 +95,7 @@ test('desktop runtime prune keeps the relaxed-SIMD LSTM tesseract core only', ()
 
 test('desktop runtime prune keeps the legacy pdfjs build and its data only', () =>
   pruned(
-    'mixdog-desktop-runtime-pdfjs-',
+    'cactuscode-desktop-runtime-pdfjs-',
     async (root) => {
       const pdfJsRoot = join(root, 'node_modules', 'pdfjs-dist');
       await put(join(pdfJsRoot, 'package.json'), '{"name":"pdfjs-dist"}');
@@ -128,7 +128,7 @@ test('desktop runtime prune keeps the legacy pdfjs build and its data only', () 
 
 test('desktop runtime prune keeps the CommonJS builds of pdf-lib and fontkit only', () =>
   pruned(
-    'mixdog-desktop-runtime-pdflib-',
+    'cactuscode-desktop-runtime-pdflib-',
     async (root) => {
       const pdfLibRoot = join(root, 'node_modules', 'pdf-lib');
       await put(join(pdfLibRoot, 'package.json'), '{"name":"pdf-lib","main":"cjs/index.js"}');
@@ -154,7 +154,7 @@ test('desktop runtime prune keeps the CommonJS builds of pdf-lib and fontkit onl
 
 test('desktop runtime prune keeps the ESM entry of unpdf only', () =>
   pruned(
-    'mixdog-desktop-runtime-unpdf-',
+    'cactuscode-desktop-runtime-unpdf-',
     async (root) => {
       const unpdfRoot = join(root, 'node_modules', 'unpdf');
       await put(join(unpdfRoot, 'package.json'), '{"name":"unpdf","type":"module"}');

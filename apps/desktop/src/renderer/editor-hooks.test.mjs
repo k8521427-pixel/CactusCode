@@ -8,7 +8,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 installTestDom(null, {
   html: '<!doctype html><html><body><main></main></body></html>',
   jsdom: {
-    url: 'https://mixdog.test/',
+    url: 'https://cactuscode.test/',
   },
   actEnvironment: false,
 });
@@ -120,7 +120,7 @@ test('a hidden file can format, save and back up its retained model without a mo
   );
   let session;
   let formats = 0;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readProjectFile: async () => ({ content: 'saved', mtimeMs: 1, binary: false, tooLarge: false }),
     writeProjectFile: async (...args) => {
       writes.push(args);
@@ -164,7 +164,7 @@ test('a hidden file can format, save and back up its retained model without a mo
     await act(async () => session.onEditorChange(text));
   } finally {
     await act(async () => root.unmount());
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
   assert.equal(backups.at(-1)[2], 'unsaved after save');
   assert.equal(backups.at(-1)[3], 'edited');
@@ -173,7 +173,7 @@ test('a hidden file can format, save and back up its retained model without a mo
 test('a tab whose file vanished explains it instead of printing ENOENT', async (t) => {
   const advance = fakeTimers(t);
   let session;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readProjectFile: async (_project, relPath) => {
       throw new Error(`ENOENT: no such file or directory, stat 'C:\\Project\\demo\\${relPath}'`);
     },
@@ -203,7 +203,7 @@ test('a tab whose file vanished explains it instead of printing ENOENT', async (
     assert.equal(session.error, 'File was deleted or renamed on disk.');
   } finally {
     await act(async () => root.unmount());
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
 });
 
@@ -219,7 +219,7 @@ test('a Rich-held edit is what backups keep, including the final one on unmount'
   const backups = [];
   let deletes = 0;
   let session;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readProjectFile: async () => ({ content: 'saved', mtimeMs: 1, binary: false, tooLarge: false }),
     writeProjectFile: async () => ({ mtimeMs: 2 }),
     writeEditorBackup: async (...args) => {
@@ -275,7 +275,7 @@ test('a Rich-held edit is what backups keep, including the final one on unmount'
   } finally {
     await act(async () => root.unmount());
     await new Promise((resolve) => setImmediate(resolve));
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
   assert.equal(backups.at(-1), heldText);
 });
@@ -291,7 +291,7 @@ test('releasing a held edit with a clean model removes its backup', async (t) =>
   );
   const log = [];
   let session;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readProjectFile: async () => ({ content: 'saved', mtimeMs: 1, binary: false, tooLarge: false }),
     writeProjectFile: async () => ({ mtimeMs: 2 }),
     writeEditorBackup: async (...args) => log.push(`write:${args[2]}`),
@@ -326,7 +326,7 @@ test('releasing a held edit with a clean model removes its backup', async (t) =>
     await flush();
   } finally {
     await act(async () => root.unmount());
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
   assert.deepEqual(log, ['write:held', 'delete']);
 });
@@ -348,7 +348,7 @@ function heldBackupHarness(api, { active = false } = {}) {
     // The first dirty report is the load's.
     loaded: new Promise((resolve) => (loaded = resolve)),
   };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readProjectFile: async () => ({ content: 'saved', mtimeMs: 1, binary: false, tooLarge: false }),
     writeProjectFile: async () => ({ mtimeMs: 2 }),
     ...api,
@@ -401,7 +401,7 @@ test('a held backup keeps the disk text the held edit was based on, so recovery 
   } finally {
     await act(async () => root.unmount());
     await new Promise((resolve) => setImmediate(resolve));
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
   const last = backups.at(-1);
   assert.deepEqual(last, { content: 'saved plus held', expectedContent: 'saved' });
@@ -456,7 +456,7 @@ test('disk watching treats a held edit as unsaved and does not reload over it', 
     assert.equal(state.session.diskChanged, true, 'flagged as changed on disk');
   } finally {
     await act(async () => root.unmount());
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
 });
 
@@ -499,7 +499,7 @@ test('a save settling its backup after a held edit is discarded does not recreat
   } finally {
     await act(async () => root.unmount());
     await new Promise((resolve) => setImmediate(resolve));
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
   assert.ok(!log.some((entry) => entry.startsWith('write:')), `no backup after the discard: ${log.join(', ')}`);
   assert.equal(log.at(-1), 'delete');
@@ -541,7 +541,7 @@ test('an edit held while a save is writing keeps its backup and the save does no
     assert.equal(log.at(-1), 'write:edited and held');
   } finally {
     await act(async () => root.unmount());
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
 });
 
@@ -565,7 +565,7 @@ test('reverting while an edit is held keeps the held backup', async (t) => {
     assert.equal(log.at(-1), 'write:held');
   } finally {
     await act(async () => root.unmount());
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
 });
 
@@ -596,7 +596,7 @@ test('an edit typed just before the page is hidden is backed up without waiting 
     assert.deepEqual(log, ['write:typed before quit', 'delete']);
   } finally {
     await act(async () => root.unmount());
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
 });
 
@@ -604,7 +604,7 @@ test("a quit's flush settles when the window's core link is not open instead of 
   const { watchLocalCoreLink } = await import('./local-core-link.ts');
   const { flushEditorBackups } = await import('./use-editor-backup.ts');
   // The store follows a window with a port bridge; the first use creates it.
-  window.mixdogCorePort = {};
+  window.cactuscodeCorePort = {};
   const linkListeners = new Set();
   const connection = { status: 'ready', onState: (listener) => linkListeners.add(listener) };
   watchLocalCoreLink(connection);
@@ -633,8 +633,8 @@ test("a quit's flush settles when the window's core link is not open instead of 
     connection.status = 'ready';
     for (const listener of linkListeners) listener();
     await act(async () => root.unmount());
-    delete window.mixdogDesktop;
-    delete window.mixdogCorePort;
+    delete window.cactuscodeDesktop;
+    delete window.cactuscodeCorePort;
   }
 });
 
@@ -671,7 +671,7 @@ test('keeping the edits of a file deleted on disk saves them to its path again',
     assert.equal(state.dirty.at(-1), false);
   } finally {
     await act(async () => root.unmount());
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
 });
 
@@ -717,7 +717,7 @@ test('a deleted file is not recreated while its save cannot happen, and its save
     assert.match(state.session.saveError, /Rich/);
   } finally {
     await act(async () => root.unmount());
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
 });
 
@@ -740,7 +740,7 @@ test('an emptied buffer of a deleted file is saved by creating the file, settled
     assert.equal(state.dirty.at(-1), false);
   } finally {
     await act(async () => root.unmount());
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
 });
 
@@ -773,7 +773,7 @@ function diskWatchHarness(api, { active = true } = {}) {
         for (const listener of [...listeners]) listener({ watchId, changedPaths: [] });
       }),
   };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     sections: {
       call: async (method, params) => void watches.push([method, params]),
       subscribeFsChanged: (listener) => {
@@ -864,7 +864,7 @@ test('a reload from disk neither lets an older read win nor overwrites an edit t
     assert.equal(state.session.diskChanged, true);
   } finally {
     await act(async () => root.unmount());
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
 });
 
@@ -889,7 +889,7 @@ test('a tab made active again reloads a change made on disk while it was inactiv
     assert.equal(state.session.dirty, false);
   } finally {
     await act(async () => root.unmount());
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
 });
 
@@ -904,7 +904,7 @@ test('a Rich-held edit keeps the file dirty and refuses every save until it is r
   const writes = [];
   const dirty = [];
   let session;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readProjectFile: async () => ({ content: 'saved', mtimeMs: 1, binary: false, tooLarge: false }),
     writeProjectFile: async (...args) => {
       writes.push(args);
@@ -947,7 +947,7 @@ test('a Rich-held edit keeps the file dirty and refuses every save until it is r
     await act(async () => assert.equal(await session.save(), true));
   } finally {
     await act(async () => root.unmount());
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
 });
 
@@ -1017,7 +1017,7 @@ test('revertFromDisk and restoreConflictingBackup replace text undoably and keep
   };
 
   let session;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readProjectFile: async () => ({ content: disk, mtimeMs: 2, binary: false, tooLarge: false }),
     readEditorBackup: async () => ({
       content: 'backup line 1\nbackup line 2',
@@ -1097,7 +1097,7 @@ test('revertFromDisk and restoreConflictingBackup replace text undoably and keep
     assert.equal(value, 'line1\nline2\nline3 edited', 'undoing revert restores pre-revert edits');
   } finally {
     await act(async () => root.unmount());
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
 });
 
@@ -1111,7 +1111,7 @@ test('format-on-save errors still save the unformatted text and report that form
     }
   );
   let session;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readProjectFile: async () => ({ content: 'saved', mtimeMs: 1, binary: false, tooLarge: false }),
     writeProjectFile: async (...args) => {
       writes.push(args);
@@ -1154,7 +1154,7 @@ test('format-on-save errors still save the unformatted text and report that form
     assert.equal(session.saveError.error.message, 'formatter crashed', 'the cause stays behind the notice');
   } finally {
     await act(async () => root.unmount());
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
 });
 
@@ -1212,6 +1212,6 @@ test('a disk change arriving during a tab drag is re-checked as soon as the drag
   } finally {
     delete document.body.dataset.tabDragging;
     await act(async () => root.unmount());
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
 });

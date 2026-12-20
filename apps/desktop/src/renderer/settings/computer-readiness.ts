@@ -193,7 +193,7 @@ function macRows(readiness: DesktopComputerReadiness): ComputerReadinessRow[] {
       'monitor',
       t('Screen Recording'),
       t(
-        'Turn on Mixdog in System Settings → Privacy & Security → Screen Recording. You may need to restart Mixdog afterwards.'
+        'Turn on CactusCode in System Settings → Privacy & Security → Screen Recording. You may need to restart CactusCode afterwards.'
       ),
       'screen'
     );
@@ -203,7 +203,7 @@ function macRows(readiness: DesktopComputerReadiness): ComputerReadinessRow[] {
       'accessibility',
       'accessibility',
       t('Accessibility'),
-      t('Turn on Mixdog in System Settings → Privacy & Security → Accessibility.'),
+      t('Turn on CactusCode in System Settings → Privacy & Security → Accessibility.'),
       'accessibility'
     );
   }

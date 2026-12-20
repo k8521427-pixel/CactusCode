@@ -4,7 +4,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 test('Electron installs direct core after language and reaches the app without loading phone or deferred entry modules', async (t) => {
   const { window } = installTestDom(t, { globals: { navigator: { userAgent: 'Electron/43.0.0' } } });
-  window.mixdogDesktopHost = {};
+  window.cactuscodeDesktopHost = {};
   const stages = [];
   const unexpectedLoads = [];
   t.mock.module('./shell-update-state.ts', {

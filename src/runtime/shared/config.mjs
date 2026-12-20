@@ -20,7 +20,7 @@ import {
   backupUserDataAsync,
   markUserDataInitialized,
   ensureUserDataInitialized,
-  loadLatestMixdogConfigFromBackup,
+  loadLatestCactusCodeConfigFromBackup,
   isUserDataRecoveryExpected,
   findLegacyUserDataEvidence,
   USER_DATA_INIT_MARKER,
@@ -60,10 +60,10 @@ const _setSecretAsync = _setSecretAsyncImpl ?? (async (account, value) => _setSe
 const _deleteSecretAsync = _deleteSecretAsyncImpl ?? (async (account) => _deleteSecret(account));
 
 // Resolved per call: the pristine-execution boundary retargets
-// MIXDOG_resolvePluginData() at runtime, so an import-time capture would write into the
+// CACTUSCODE_resolvePluginData() at runtime, so an import-time capture would write into the
 // wrong data dir.
 function configPath() {
-  return join(resolvePluginData(), 'mixdog-config.json');
+  return join(resolvePluginData(), 'cactuscode-config.json');
 }
 
 const GENERATED_KEY = '_generated';
@@ -87,9 +87,9 @@ function withFreshDefaultsVersion(fresh, root) {
 let _configReadCache = null; // { raw, path, stat, atMs } | null
 // While a change notification runs its listeners (runConfigChangeListeners).
 let _inNotificationPass = false;
-// MIXDOG_CONFIG_READ_TTL_MS > 0 skips the freshness stat within the window; 0 stats on every read.
+// CACTUSCODE_CONFIG_READ_TTL_MS > 0 skips the freshness stat within the window; 0 stats on every read.
 const CONFIG_READ_TTL_MS = (() => {
-  const n = Number(process.env.MIXDOG_CONFIG_READ_TTL_MS);
+  const n = Number(process.env.CACTUSCODE_CONFIG_READ_TTL_MS);
   return Number.isFinite(n) && n >= 0 ? n : 0;
 })();
 
@@ -325,14 +325,14 @@ function persistRestoredConfig(restored) {
     );
     if (wrote) {
       process.stderr.write(
-        '[config] read: restored mixdog-config.json from latest user-data backup (missing after init) and saved it\n'
+        '[config] read: restored cactuscode-config.json from latest user-data backup (missing after init) and saved it\n'
       );
     }
   } catch (err) {
     if (err?.code === 'ELOCKCONTENDED') return;
     _restorePersistFailed.add(path);
     process.stderr.write(
-      `[config] read: restored mixdog-config.json from latest user-data backup (missing after init); saving it failed, serving it from memory: ${err?.message || err}\n`
+      `[config] read: restored cactuscode-config.json from latest user-data backup (missing after init); saving it failed, serving it from memory: ${err?.message || err}\n`
     );
   }
 }
@@ -353,7 +353,7 @@ function readAll() {
   if (isUserDataRecoveryExpected(resolvePluginData())) {
     let restored = null;
     try {
-      restored = loadLatestMixdogConfigFromBackup(resolvePluginData());
+      restored = loadLatestCactusCodeConfigFromBackup(resolvePluginData());
     } catch (err) {
       // A transient backup read failure: this read stays empty and the next
       // one retries (an RMW write refuses instead).
@@ -379,7 +379,7 @@ function quarantineMalformedConfig(parseErr) {
     if (keptAside) bumpConfigInputEpoch();
   } catch {}
   process.stderr.write(
-    `[config] mixdog-config.json is malformed (${parseErr.message}). Renamed to ${corrupt}. Restore it or delete to start fresh.\n`
+    `[config] cactuscode-config.json is malformed (${parseErr.message}). Renamed to ${corrupt}. Restore it or delete to start fresh.\n`
   );
   return keptAside;
 }
@@ -397,30 +397,30 @@ function hasQuarantinedCopy() {
 // `keptAside`: the unusable config's bytes are preserved on disk, so with no
 // backup to restore a save starts from an empty config instead of refusing.
 function restoreAllForRmWOrThrow(reason, keptAside = false) {
-  const restored = loadLatestMixdogConfigFromBackup(resolvePluginData(), { fresh: true });
+  const restored = loadLatestCactusCodeConfigFromBackup(resolvePluginData(), { fresh: true });
   if (restored && isPlainObject(restored)) {
-    process.stderr.write(`[config] RMW read: restored mixdog-config.json from latest user-data backup (${reason})\n`);
+    process.stderr.write(`[config] RMW read: restored cactuscode-config.json from latest user-data backup (${reason})\n`);
     return restored;
   }
   if (keptAside) {
     process.stderr.write(
-      `[config] RMW read: mixdog-config.json is unusable (${reason}); its bytes are kept aside and no backup exists; starting empty\n`
+      `[config] RMW read: cactuscode-config.json is unusable (${reason}); its bytes are kept aside and no backup exists; starting empty\n`
     );
     return {};
   }
   const legacy = findLegacyUserDataEvidence(resolvePluginData(), { fresh: true });
   if (legacy) {
     const err = new Error(
-      `[config] mixdog-config.json is missing but this data dir (${resolvePluginData()}) was initialized by an older ` +
-        `Mixdog build and no backup verified to belong to it was found; refusing to write a fresh config over a ` +
-        `recoverable state. Restore mixdog-config.json from a backup under ${legacy.roots.join(' or ')}, or delete ` +
+      `[config] cactuscode-config.json is missing but this data dir (${resolvePluginData()}) was initialized by an older ` +
+        `CactusCode build and no backup verified to belong to it was found; refusing to write a fresh config over a ` +
+        `recoverable state. Restore cactuscode-config.json from a backup under ${legacy.roots.join(' or ')}, or delete ` +
         `the legacy marker(s) to start fresh: ${legacy.markers.join(', ') || '(none; matching legacy backups are incomplete)'}`
     );
     err.code = 'EUSERDATARECOVERY';
     throw err;
   }
   throw new Error(
-    `[config] mixdog-config.json is unreadable and no valid backup was found (${reason}); refusing section write that would wipe other sections`
+    `[config] cactuscode-config.json is unreadable and no valid backup was found (${reason}); refusing section write that would wipe other sections`
   );
 }
 
@@ -448,7 +448,7 @@ function readAllForRmW() {
   }
 }
 
-const SECRETS_MARKER_FILE = 'mixdog-secrets-changed.json';
+const SECRETS_MARKER_FILE = 'cactuscode-secrets-changed.json';
 const SECRET_DELETED_KEY = '#deleted';
 let _secretsSeen = null;
 let _secretsSeenPath = '';
@@ -578,7 +578,7 @@ async function publishSecretChangeAsync(account, deleted = false) {
 }
 
 const CONFIG_CHANGE_DEBOUNCE_MS = 100;
-const WATCHED_FILES = new Set(['mixdog-config.json', SECRETS_MARKER_FILE]);
+const WATCHED_FILES = new Set(['cactuscode-config.json', SECRETS_MARKER_FILE]);
 const CONFIG_DIR_FILES = [...WATCHED_FILES, USER_DATA_INIT_MARKER];
 const _configChangeListeners = new Set();
 let _configChangeTimer = null;
@@ -635,7 +635,7 @@ function configMidWriteError(parseErr) {
   // ones the previous pass recorded (the save completed back to them).
   _configChangeForced = true;
   const error = new Error(
-    `[config] mixdog-config.json does not parse yet (${parseErr.message}); keeping the current config`
+    `[config] cactuscode-config.json does not parse yet (${parseErr.message}); keeping the current config`
   );
   error.code = 'ECONFIG_MID_WRITE';
   return error;
@@ -986,12 +986,12 @@ export const SECRET_ACCOUNTS = Object.freeze({
 });
 
 // ── Secret-aware getters ─────────────────────────────────────────────────────
-// Read order: ENV MIXDOG_<UPPER_SNAKE> → OS keychain → Linux fallback secrets
+// Read order: ENV CACTUSCODE_<UPPER_SNAKE> → OS keychain → Linux fallback secrets
 // file (read by _getSecret when the keychain has nothing) → null.
 
 function _envKey(account) {
-  // 'agent.openai.apiKey' → 'MIXDOG_AGENT_OPENAI_APIKEY'
-  return `MIXDOG_${account.replace(/[.\s]+/g, '_').toUpperCase()}`;
+  // 'agent.openai.apiKey' → 'CACTUSCODE_AGENT_OPENAI_APIKEY'
+  return `CACTUSCODE_${account.replace(/[.\s]+/g, '_').toUpperCase()}`;
 }
 
 function _readSecret(account) {
@@ -1010,7 +1010,7 @@ export function getOpenAIUsageSessionKey() {
     process.env.OPENAI_USAGE_SESSION_KEY ||
     process.env.OPENAI_DASHBOARD_SESSION_KEY ||
     process.env.OPENAI_SESSION_KEY ||
-    process.env.MIXDOG_OPENAI_USAGE_SESSION_KEY ||
+    process.env.CACTUSCODE_OPENAI_USAGE_SESSION_KEY ||
     _readSecret(SECRET_ACCOUNTS.openaiUsageSessionKey)
   );
 }
@@ -1019,7 +1019,7 @@ export function getOpenAIUsageSessionKey() {
  * Persist a secret to the OS keychain; on a Linux host with no keychain provider
  * (secret-tool/libsecret missing, no Secret Service) to the owner-only secrets
  * file in the data dir instead. Throws on failure.
- * Never writes to mixdog-config.json.
+ * Never writes to cactuscode-config.json.
  */
 export function saveSecret(account, value) {
   try {
@@ -1094,7 +1094,7 @@ export const keychainSecretStore = Object.freeze({
   },
 });
 
-/** Announce a change of state kept outside mixdog-config.json that settings
+/** Announce a change of state kept outside cactuscode-config.json that settings
  *  depend on (`plugins`: the plugin registry), under a reserved `#` key of the
  *  secret change marker, so it reaches other processes on the same path. */
 export function announceStoredStateChange(key) {

@@ -452,8 +452,8 @@ export function StarterWelcome({
         <span className="starter-welcome-icon" aria-hidden="true">
           <GraduationCap size={20} />
         </span>
-        <h2 id={titleId}>{t('Welcome to Mixdog')}</h2>
-        <p>{t('Finish six quick steps to set up Mixdog.')}</p>
+        <h2 id={titleId}>{t('Welcome to CactusCode')}</h2>
+        <p>{t('Finish six quick steps to set up CactusCode.')}</p>
         <ol>
           {steps.map((label) => (
             <li key={label}>{label}</li>

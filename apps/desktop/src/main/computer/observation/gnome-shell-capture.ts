@@ -29,7 +29,7 @@ export async function captureGnomeShellSource(
     const reason = error instanceof Error ? error.message : String(error);
     if (reason.startsWith('capture_source_unavailable')) throw error;
     throw new Error(
-      `capture_source_unavailable: the Mixdog GNOME helper could not take the screenshot (${reason}); if it was just updated, sign out and in once`
+      `capture_source_unavailable: the CactusCode GNOME helper could not take the screenshot (${reason}); if it was just updated, sign out and in once`
     );
   }
   if (looksLikeEncodedImage(png)) {
@@ -38,7 +38,7 @@ export async function captureGnomeShellSource(
       resize: { width: size.width, height: size.height, kernel: 'lanczos3' },
     });
     if (!decoded.width || !decoded.height) {
-      throw new Error('capture_source_unavailable: the Mixdog GNOME helper returned an empty image');
+      throw new Error('capture_source_unavailable: the CactusCode GNOME helper returned an empty image');
     }
     return createBitmapNativeImage({
       bitmap: decoded.bitmap,
@@ -47,7 +47,7 @@ export async function captureGnomeShellSource(
     });
   }
   const image = nativeImage.createFromBuffer(png);
-  if (image.isEmpty()) throw new Error('capture_source_unavailable: the Mixdog GNOME helper returned an empty image');
+  if (image.isEmpty()) throw new Error('capture_source_unavailable: the CactusCode GNOME helper returned an empty image');
   const current = image.getSize();
   return current.width === size.width && current.height === size.height
     ? image

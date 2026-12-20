@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 // End-to-end clean-worktree runner for the local pre-release gate:
-//   1. Prunes the .mixdog-gate-worktree-* worktrees an earlier, ended gate run of this repository made and left clean
+//   1. Prunes the .cactuscode-gate-worktree-* worktrees an earlier, ended gate run of this repository made and left clean
 //      and unlocked (pruneStaleGateWorktrees); any other worktree stays, named in the log.
 //   2. Skips the worktree and full suite (unless --force) when the commit already
 //      passed locally or in CI Release Gate, or when only docs/changelog files
 //      changed since a commit that passed (running fast pre-checks on the commit).
 //   3. Otherwise creates a detached git worktree beside the repo root (never under %TEMP%),
 //      runs `npm ci` in root, apps/desktop, and packages/protocol-client in parallel,
-//      copies native/mixdog-main-native/target/release/mixdog_main_native.dll from
-//      the main checkout when native/mixdog-main-native has no commit newer than it,
-//      runs scripts/gate-local.mjs, records a pass beside .git/mixdog-gate-timings.json,
+//      copies native/cactuscode-main-native/target/release/cactuscode_main_native.dll from
+//      the main checkout when native/cactuscode-main-native has no commit newer than it,
+//      runs scripts/gate-local.mjs, records a pass beside .git/cactuscode-gate-timings.json,
 //      and removes the worktree on completion, failure, or signal.
 //
 // Usage:
@@ -35,12 +35,12 @@ import { parseGithubRepo, parseJobsResponse, parseRunsResponse } from './release
 import { gh } from './release-guard.mjs';
 
 export const INSTALL_DIRS = Object.freeze(['.', 'apps/desktop', 'packages/protocol-client']);
-export const NATIVE_DIR_REL = 'native/mixdog-main-native';
-export const NATIVE_DLL_REL = join('native', 'mixdog-main-native', 'target', 'release', 'mixdog_main_native.dll');
-export const WORKTREE_PREFIX = '.mixdog-gate-worktree-';
+export const NATIVE_DIR_REL = 'native/cactuscode-main-native';
+export const NATIVE_DLL_REL = join('native', 'cactuscode-main-native', 'target', 'release', 'cactuscode_main_native.dll');
+export const WORKTREE_PREFIX = '.cactuscode-gate-worktree-';
 
 const SHA_RE = /^[0-9a-f]{40}$/;
-const GATE_WORKTREE_NAME_RE = /^\.mixdog-gate-worktree-(?:[0-9a-f]{4,40}|head)-(\d+)-[0-9a-f]+$/;
+const GATE_WORKTREE_NAME_RE = /^\.cactuscode-gate-worktree-(?:[0-9a-f]{4,40}|head)-(\d+)-[0-9a-f]+$/;
 const CHANGELOG_LOCALE_RE = /^changelog\/[^/]+\.md$/;
 const DOCS_PATH_RE = /^docs\//;
 const repoDefaultRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -130,11 +130,11 @@ export function defaultWorktreePath({
   suffix = randomBytes(3).toString('hex'),
 }) {
   const short = String(commitSha ?? 'head').slice(0, 7);
-  return join(dirname(resolve(repoRoot)), `.mixdog-gate-worktree-${short}-${pid}-${suffix}`);
+  return join(dirname(resolve(repoRoot)), `.cactuscode-gate-worktree-${short}-${pid}-${suffix}`);
 }
 
 export function defaultTsxCacheDir(mainCheckoutRoot) {
-  return join(resolve(mainCheckoutRoot), 'node_modules', '.cache', 'mixdog-tests');
+  return join(resolve(mainCheckoutRoot), 'node_modules', '.cache', 'cactuscode-tests');
 }
 
 export function decideNativeDllCopy({ platform = process.platform, dllExists, dllMtimeMs, latestNativeCommitTimeSec }) {
@@ -333,7 +333,7 @@ export function cleanupWorktree({ repoRoot, worktreePath, gitRunner = defaultGit
   return removed && !existsSync(worktreePath);
 }
 
-export const GATE_OWNER_FILE = 'mixdog-gate-owner.json';
+export const GATE_OWNER_FILE = 'cactuscode-gate-owner.json';
 
 // The folder git keeps for a linked worktree inside the repository's git dir, as the worktree's `.git` file names it.
 function worktreeAdminDir(worktreePath) {
@@ -745,10 +745,10 @@ export async function runCleanLocalGate({
   const mainCheckoutRoot = resolveMainCheckoutRoot(resolvedCommonDir, repoRoot);
   const passFile = gatePassFilePath(resolvedCommonDir);
   const targetWorktree = worktreeDir ? resolve(worktreeDir) : defaultWorktreePath({ repoRoot, commitSha });
-  const tsxCacheDir = env.MIXDOG_TEST_TSX_CACHE_DIR
-    ? resolve(env.MIXDOG_TEST_TSX_CACHE_DIR)
+  const tsxCacheDir = env.CACTUSCODE_TEST_TSX_CACHE_DIR
+    ? resolve(env.CACTUSCODE_TEST_TSX_CACHE_DIR)
     : defaultTsxCacheDir(mainCheckoutRoot);
-  const gateEnv = { ...env, MIXDOG_TEST_TSX_CACHE_DIR: tsxCacheDir };
+  const gateEnv = { ...env, CACTUSCODE_TEST_TSX_CACHE_DIR: tsxCacheDir };
   const resolvedCheckCiPass =
     checkCiPass === undefined
       ? (sha) => checkCiFullGatePassed({ commitSha: sha, repoRoot, gitRunner })

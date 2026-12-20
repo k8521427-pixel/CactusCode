@@ -30,8 +30,8 @@ APPLE_CA = rsa.generate_private_key(public_exponent=65537, key_size=2048)
 KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)
 SERIAL = 0x0A1B2C3D4E5F
 APP, EXT = (
-    ics.PROFILES["io.mixdog.app"],
-    ics.PROFILES["io.mixdog.app.NotificationService"],
+    ics.PROFILES["io.cactuscode.app"],
+    ics.PROFILES["io.cactuscode.app.NotificationService"],
 )
 
 
@@ -210,7 +210,7 @@ class Tests(unittest.TestCase):
         )
         self.assertEqual(
             created[0]["relationships"]["bundleId"]["data"]["id"],
-            "B-io.mixdog.app.NotificationService",
+            "B-io.cactuscode.app.NotificationService",
         )
         for d in (
             "Library/MobileDevice/Provisioning Profiles",
@@ -255,7 +255,7 @@ class Tests(unittest.TestCase):
         for c in run.call_args_list:
             self.assertEqual(
                 c.args[0][:3] + c.args[0][4:],
-                ["gh", "secret", "set", "--repo", "tribgames/mixdog"],
+                ["gh", "secret", "set", "--repo", "k8521427-pixel/CactusCode"],
             )
             self.assertTrue(c.kwargs["check"])
         self.assertEqual(

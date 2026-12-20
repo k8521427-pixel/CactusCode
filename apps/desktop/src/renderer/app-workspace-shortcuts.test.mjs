@@ -8,7 +8,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
   jsdom: {
-    url: 'https://mixdog.test/',
+    url: 'https://cactuscode.test/',
   },
   expose: ['navigator', 'HTMLElement', 'HTMLInputElement', 'HTMLTextAreaElement'],
 });
@@ -138,8 +138,8 @@ async function mountAppKeys(t) {
   const onSearch = () => {
     sessionSearches += 1;
   };
-  window.addEventListener('mixdog:open-session-search', onSearch);
-  t.after(() => window.removeEventListener('mixdog:open-session-search', onSearch));
+  window.addEventListener('cactuscode:open-session-search', onSearch);
+  t.after(() => window.removeEventListener('cactuscode:open-session-search', onSearch));
   const render = (tabs) =>
     act(async () => {
       root.render(
@@ -723,8 +723,8 @@ test('Settings shortcut list matches the live keymap and omits no bound key', as
   const onClose = () => {
     closeEvents += 1;
   };
-  window.addEventListener('mixdog:close-active-tab', onClose);
-  t.after(() => window.removeEventListener('mixdog:close-active-tab', onClose));
+  window.addEventListener('cactuscode:close-active-tab', onClose);
+  t.after(() => window.removeEventListener('cactuscode:close-active-tab', onClose));
 
   const dispatch = async (init) => {
     let prevented = false;

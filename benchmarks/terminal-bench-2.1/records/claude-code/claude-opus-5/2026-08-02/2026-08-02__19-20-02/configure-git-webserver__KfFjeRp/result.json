@@ -2,7 +2,7 @@
     "id": "5e441a7e-2429-490d-94ac-886074772beb",
     "task_name": "terminal-bench/configure-git-webserver",
     "trial_name": "configure-git-webserver__KfFjeRp",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/configure-git-webserver__KfFjeRp",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/configure-git-webserver__KfFjeRp",
     "task_id": {
         "org": "terminal-bench",
         "name": "configure-git-webserver",

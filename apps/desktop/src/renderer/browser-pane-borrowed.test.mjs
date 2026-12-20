@@ -7,7 +7,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'KeyboardEvent', 'Event', 'CustomEvent', 'navigator'],
 });
 window.requestAnimationFrame = (callback) => window.setTimeout(callback, 0);
@@ -46,7 +46,7 @@ async function mountBorrowed() {
   const owner = { tabs: [OWNER_TAB] };
   const framed = [];
   let openListener = null;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     browserPageFrame: async (sessionId) => {
       framed.push(sessionId);
       return {
@@ -126,7 +126,7 @@ test("closing the owner's last tab closes the borrowed panel", async () => {
 
 test("a paired client streams the borrowed owner's page, not the viewer's own", async () => {
   const streams = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     remoteBrowserStream: async (sessionId, options) => {
       streams.push([sessionId, options]);
     },
@@ -160,7 +160,7 @@ test("a paired client streams the borrowed owner's page, not the viewer's own", 
 
 test("a paired client's borrowed tab ✕ only dismisses the view: the child's real tab stays (session tabs on)", async () => {
   const controls = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     remoteBrowserStream: async () => {},
     remoteBrowserStreamAck() {},
     onRemoteBrowserFrame: () => () => {},
@@ -209,7 +209,7 @@ test("a paired client's borrowed tab ✕ only dismisses the view: the child's re
 
 test("a paired client's borrowed dock closes through the viewer's own dock", async () => {
   const streams = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     remoteBrowserStream: async (sessionId, options) => {
       streams.push([sessionId, options]);
     },

@@ -1,4 +1,4 @@
-// Attach-or-start of this PC's core (lifecycle spec §5.4): the one place the desktop launches `mixdogd serve`, then waits
+// Attach-or-start of this PC's core (lifecycle spec §5.4): the one place the desktop launches `cactusd serve`, then waits
 // until the discovery file says `serving`. The endpoint itself is read by `readLocalDiscovery` on every dial.
 import { spawn } from 'node:child_process';
 import type { ChildProcess } from 'node:child_process';
@@ -17,14 +17,14 @@ import type { BootFailure, LaunchAttempt } from '../core-port/boot-progress';
 import { readLocalDiscovery } from './discovery';
 import type { WsEndpoint } from './ws-connector';
 
-/** The core binary: the packaged one beside the app's resources, `MIXDOGD_BIN` in development. */
+/** The core binary: the packaged one beside the app's resources, `CACTUSD_BIN` in development. */
 export function coreBinaryPath(
   packaged: boolean,
   resourcesPath: string,
   platform: NodeJS.Platform = process.platform
 ): string {
-  if (!packaged) return process.env.MIXDOGD_BIN || 'mixdogd';
-  return join(resourcesPath, 'core', platform === 'win32' ? 'mixdogd.exe' : 'mixdogd');
+  if (!packaged) return process.env.CACTUSD_BIN || 'cactusd';
+  return join(resourcesPath, 'core', platform === 'win32' ? 'cactusd.exe' : 'cactusd');
 }
 
 /** What `coreLaunchPath` asks of the file system. */
@@ -60,18 +60,18 @@ const coreLinkFs: CoreLinkFs = {
       rmSync(path, { force: true });
     } catch {
       // A core still running under the name (the one a deploy replaced) cannot be removed, but the name can be moved:
-      // left in place, the new core started as `mixdogd.exe`, out of the app's group in Task Manager.
+      // left in place, the new core started as `cactusd.exe`, out of the app's group in Task Manager.
       renameSync(path, `${path}.replaced-${Date.now()}`);
     }
   },
 };
 
-/** The binary the packaged app starts its core from. On Windows that is `core/Mixdog.exe`, a hard link to
- *  `core/mixdogd.exe` the app makes (and makes again when the core was replaced): Task Manager lists a child under
- *  its app only when the child's image carries the app's name, so a core started as `mixdogd.exe` shows inside the
- *  Mixdog group for a moment and then on a row of its own. A link costs no space and needs no packaging; where it
- *  cannot be made (a read-only install, another volume) the core starts as `mixdogd.exe`. The command-line
- *  `mixdogd.exe` stays what scripts and `ctl` run. */
+/** The binary the packaged app starts its core from. On Windows that is `core/CactusCode.exe`, a hard link to
+ *  `core/cactusd.exe` the app makes (and makes again when the core was replaced): Task Manager lists a child under
+ *  its app only when the child's image carries the app's name, so a core started as `cactusd.exe` shows inside the
+ *  CactusCode group for a moment and then on a row of its own. A link costs no space and needs no packaging; where it
+ *  cannot be made (a read-only install, another volume) the core starts as `cactusd.exe`. The command-line
+ *  `cactusd.exe` stays what scripts and `ctl` run. */
 export function coreLaunchPath(
   packaged: boolean,
   resourcesPath: string,
@@ -80,7 +80,7 @@ export function coreLaunchPath(
 ): string {
   const bin = coreBinaryPath(packaged, resourcesPath, platform);
   if (!packaged || platform !== 'win32') return bin;
-  const named = join(resourcesPath, 'core', 'Mixdog.exe');
+  const named = join(resourcesPath, 'core', 'CactusCode.exe');
   try {
     const core = fs.identity(bin);
     if (!core) return bin;
@@ -94,14 +94,14 @@ export function coreLaunchPath(
   }
 }
 
-/** The core's resource root in a packaged app: the unpacked `src/` of the mixdog package (the same rule as
- *  `desktopMixdogRoot` in scripts/core-layout.mjs, which stages it). */
-export function packagedMixdogRoot(resourcesPath: string): string {
-  return join(resourcesPath, 'runtime.asar.unpacked', 'node_modules', 'mixdog', 'src');
+/** The core's resource root in a packaged app: the unpacked `src/` of the cactuscode package (the same rule as
+ *  `desktopCactusCodeRoot` in scripts/core-layout.mjs, which stages it). */
+export function packagedCactusCodeRoot(resourcesPath: string): string {
+  return join(resourcesPath, 'runtime.asar.unpacked', 'node_modules', 'cactuscode', 'src');
 }
 
 /** What the started core inherits: a packaged app tells it where its resources are and which Electron profile is
- *  its own. The core never guesses a profile (`migration_roots` in the daemon's boot.rs): `MIXDOG_DESKTOP_USER_DATA`
+ *  its own. The core never guesses a profile (`migration_roots` in the daemon's boot.rs): `CACTUSCODE_DESKTOP_USER_DATA`
  *  is the only way the one-time migration reaches the profile's session metadata and remote state. */
 export function coreEnvironment(
   packaged: boolean,
@@ -111,8 +111,8 @@ export function coreEnvironment(
 ): NodeJS.ProcessEnv {
   if (!packaged) return base;
   // The test hooks belong to a dev core built with `--features test-hooks`; a packaged core never receives them.
-  const { MIXDOG_DEV_COMPUTER_RUN: _run, MIXDOGD_TEST_HOOKS: _hooks, ...inherited } = base;
-  return { ...inherited, MIXDOG_ROOT: packagedMixdogRoot(resourcesPath), MIXDOG_DESKTOP_USER_DATA: userData };
+  const { CACTUSCODE_DEV_COMPUTER_RUN: _run, CACTUSD_TEST_HOOKS: _hooks, ...inherited } = base;
+  return { ...inherited, CACTUSCODE_ROOT: packagedCactusCodeRoot(resourcesPath), CACTUSCODE_DESKTOP_USER_DATA: userData };
 }
 
 export interface CoreState {
@@ -197,7 +197,7 @@ export async function readCoreState(runtimeRoot: string): Promise<CoreState> {
 
 /** How long the desktop waits for its core to publish serving. The library default (15 s) is shorter than the core's first
  *  start on a large profile (12-17 s measured on a copy of a 11 GB profile, on a loaded machine), and a start that gives up
- *  leaves the app without a core. MIXDOG_DAEMON_READY_TIMEOUT_MS still overrides it. */
+ *  leaves the app without a core. CACTUSCODE_DAEMON_READY_TIMEOUT_MS still overrides it. */
 export const DESKTOP_CORE_READY_TIMEOUT_MS = 120_000;
 
 /** A core this app started that ends is started again after a delay that doubles from 250 ms to 5 s with each core in a row
@@ -427,7 +427,7 @@ export interface CoreStopRequest {
   elapsedMs: number;
 }
 
-/** Asks the core this app started to stop (`mixdogd ctl stop --force --reason userStop`) and resolves once the request
+/** Asks the core this app started to stop (`cactusd ctl stop --force --reason userStop`) and resolves once the request
  *  was answered, or after `timeoutMs`. A quit's stop is forced, as 1.4.5's was: the core cancels its running turns, agent
  *  tasks and service calls, runs its exit hooks and leaves. A stop that waits for idle never ends a busy core: the app has
  *  detached from it before it asks, so no drain notice reaches a client to confirm an abort, and a core still running at
@@ -479,14 +479,14 @@ export async function requestCoreStop({
         stdio: ['ignore', 'ignore', 'pipe'],
         windowsHide: true,
         // The ctl finds the core by the same runtime root the app selected.
-        env: { ...(env ?? process.env), MIXDOG_RUNTIME_ROOT: runtimeRoot },
+        env: { ...(env ?? process.env), CACTUSCODE_RUNTIME_ROOT: runtimeRoot },
       });
       ctl.stderr?.on('data', (chunk: Buffer | string) => {
         if (stderr.length < 2_000) stderr += String(chunk);
       });
       ctl.once('error', (error: Error) => done('refused', error.message));
       ctl.once('exit', (code) =>
-        code === 0 ? done('sent') : done('refused', stderr.trim() || `mixdogd ctl stop exited ${code}`)
+        code === 0 ? done('sent') : done('refused', stderr.trim() || `cactusd ctl stop exited ${code}`)
       );
     } catch (error) {
       done('refused', error instanceof Error ? error.message : String(error));
@@ -513,12 +513,12 @@ async function legacyRequest(
   fetchImpl: typeof fetch
 ): Promise<{ status: number | null; body: Record<string, unknown> | null; error: string | null }> {
   if (!endpoint.sessionPort || !endpoint.token) {
-    return { status: null, body: null, error: 'the earlier Mixdog published no endpoint to ask' };
+    return { status: null, body: null, error: 'the earlier CactusCode published no endpoint to ask' };
   }
   try {
     const response = await fetchImpl(`http://127.0.0.1:${endpoint.sessionPort}${path}`, {
       method: 'POST',
-      headers: { 'X-Mixdog-Daemon-Token': endpoint.token, 'Content-Type': 'application/json' },
+      headers: { 'X-CactusCode-Daemon-Token': endpoint.token, 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(CORE_PING_TIMEOUT_MS),
     });
@@ -627,7 +627,7 @@ export function resolveLocalCore({
   runtimeRoot: string;
   /** The binary to start, or how to choose it at each launch ([`coreLaunchPath`]): chosen once at the app's start, a
    *  link that could not be made then (the replaced core still running under the old name during a deploy) kept the
-   *  core on `mixdogd.exe`, out of the app's group in Task Manager, for as long as the app ran. */
+   *  core on `cactusd.exe`, out of the app's group in Task Manager, for as long as the app ran. */
   bin: string | (() => string);
   /** The core's environment, read at spawn (after `environmentReady`). */
   env?: () => NodeJS.ProcessEnv;
@@ -731,8 +731,8 @@ export function resolveLocalCore({
       detached: endsWithThisApp,
       ownerStdin: endsWithThisApp,
       desktopConfirmationPipe,
-      // The root this app selected and watches (it may be the live legacy tmp/mixdog): the core would otherwise default to tmp/mixdog-<uid>.
-      env: { ...(env ? env() : process.env), MIXDOG_RUNTIME_ROOT: runtimeRoot },
+      // The root this app selected and watches (it may be the live legacy tmp/cactuscode): the core would otherwise default to tmp/cactuscode-<uid>.
+      env: { ...(env ? env() : process.env), CACTUSCODE_RUNTIME_ROOT: runtimeRoot },
       spawnImpl: ((...args: Parameters<typeof spawn>) => {
         const child = spawnImpl(...args);
         started = child;
@@ -760,7 +760,7 @@ export function resolveLocalCore({
           served = await ensure({
             readDiscovery,
             launch,
-            readyTimeoutMs: Number(process.env.MIXDOG_DAEMON_READY_TIMEOUT_MS) || DESKTOP_CORE_READY_TIMEOUT_MS,
+            readyTimeoutMs: Number(process.env.CACTUSCODE_DAEMON_READY_TIMEOUT_MS) || DESKTOP_CORE_READY_TIMEOUT_MS,
             ...(attempt ? { onProgress: attempt.progress } : {}),
             retirement,
           });

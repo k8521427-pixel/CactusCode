@@ -1,4 +1,4 @@
-"""The user's own running mixdog core, as the launcher and the agent find it."""
+"""The user's own running cactuscode core, as the launcher and the agent find it."""
 
 from __future__ import annotations
 
@@ -44,18 +44,18 @@ def runtime_root(
     platform: str = sys.platform,
     darwin_user_temp_dir: Callable[[], str | None] = _darwin_user_temp_dir,
 ) -> Path:
-    """The running core's runtime root, as mixdog's clients find it
-    (mixdog-app-server-client discovery::runtime_root): MIXDOG_RUNTIME_ROOT
-    when not empty, else <tmp>/mixdog on Windows and <tmp>/mixdog-<uid>
+    """The running core's runtime root, as cactuscode's clients find it
+    (cactuscode-app-server-client discovery::runtime_root): CACTUSCODE_RUNTIME_ROOT
+    when not empty, else <tmp>/cactuscode on Windows and <tmp>/cactuscode-<uid>
     elsewhere, with <tmp> [`rust_temp_dir`].
     """
-    explicit = environ.get("MIXDOG_RUNTIME_ROOT")
+    explicit = environ.get("CACTUSCODE_RUNTIME_ROOT")
     if explicit:
         return Path(explicit)
     tmp = rust_temp_dir(environ, platform, darwin_user_temp_dir)
     if platform == "win32":
-        return tmp / "mixdog"
-    return tmp / f"mixdog-{os.getuid()}"
+        return tmp / "cactuscode"
+    return tmp / f"cactuscode-{os.getuid()}"
 
 
 if __name__ == "__main__":

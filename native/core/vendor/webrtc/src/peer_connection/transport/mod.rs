@@ -53,7 +53,7 @@ use std::net::SocketAddr;
 pub(crate) mod stun_gatherer;
 pub(crate) mod tcp_transport;
 pub(crate) mod turn_relayer;
-// mixdog
+// cactuscode
 pub(crate) mod turn_stream;
 
 /// Plain single-datagram UDP receive buffer size (no GRO coalescing).
@@ -225,7 +225,7 @@ pub trait SctpTransport: crate::sealed::Sealed + Send + Sync + 'static {
     /// of the negotiated inbound and outbound stream counts.
     async fn max_channels(&self) -> Result<Option<u16>>;
 
-    /// mixdog: the association's counters and its sender's congestion state; `None` before the
+    /// cactuscode: the association's counters and its sender's congestion state; `None` before the
     /// association exists. Not part of the W3C interface.
     async fn association_stats(&self) -> Result<Option<(rtc::sctp::AssociationStats, rtc::sctp::Congestion)>>;
 }

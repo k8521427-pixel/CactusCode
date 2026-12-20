@@ -1,7 +1,7 @@
 export const CONNECTOR_TRIGGER_MAX_CHARS = 100;
 
 export const CONNECTOR_TRIGGERS = Object.freeze({
-  // Not a catalog connector (Mixdog uses the signed-in GitHub CLI), but a
+  // Not a catalog connector (CactusCode uses the signed-in GitHub CLI), but a
   // user-added `github` MCP server still gets this line.
   github: 'GitHub issues, pull requests, Actions runs and repo code search; not local Git history.',
   notion: 'Finding, reading or updating Notion pages, databases and team notes.',
@@ -11,7 +11,7 @@ export const CONNECTOR_TRIGGERS = Object.freeze({
   // instructions when its tools are loaded.
   gmail: 'Gmail email: sending, reading, searching or organizing mail.',
   'google-calendar': 'Google Calendar: checking, creating or editing events.',
-  'google-drive': 'Google Drive: finding, reading or creating files Mixdog made or was given; not local files.',
+  'google-drive': 'Google Drive: finding, reading or creating files CactusCode made or was given; not local files.',
   jira: 'Looking up, creating or transitioning Jira tickets, sprints and JQL searches.',
   confluence: 'Searching, reading or editing Confluence wiki pages; not Jira tickets.',
   dropbox: 'Finding, reading, uploading or sharing Dropbox files; not local files.',

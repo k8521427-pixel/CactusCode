@@ -2,7 +2,7 @@
     "id": "cf9fc9e1-b7e7-42dd-95a4-d05c1e098061",
     "task_name": "terminal-bench/multi-source-data-merger",
     "trial_name": "multi-source-data-merger__WG6AFXE",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/multi-source-data-merger__WG6AFXE",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/multi-source-data-merger__WG6AFXE",
     "task_id": {
         "org": "terminal-bench",
         "name": "multi-source-data-merger",

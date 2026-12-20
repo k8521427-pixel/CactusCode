@@ -147,7 +147,7 @@ function countLines(rows, needle) {
 
 function deadRecord(pid = 999_999_999) {
   return {
-    kind: 'mixdog-daemon-crash-capture',
+    kind: 'cactuscode-daemon-crash-capture',
     pid,
     launcherPid: 999_999_998,
     exitedAt: '2026-09-15T06:49:00.000Z',
@@ -176,7 +176,7 @@ function writeBoot(dir, stem, { bytes = 1024, record = null, mtimeMs }) {
 }
 
 async function runStubDaemonToExit(t) {
-  const fixture = workspace(t, 'mixdog-crash-capture-');
+  const fixture = workspace(t, 'cactuscode-crash-capture-');
   const root = fixture.root;
   const logs = [];
   const capture = beginDaemonSpawnCapture({
@@ -190,7 +190,7 @@ async function runStubDaemonToExit(t) {
   const child = fixture.fork(stubEntry(root), [gate], {
     execArgv,
     stdio: ['ignore', 'ignore', capture.stderrStdio, 'ipc'],
-    env: { ...process.env, MIXDOG_TEST_SECRET: 'daemon-capture-secret-value' },
+    env: { ...process.env, CACTUSCODE_TEST_SECRET: 'daemon-capture-secret-value' },
   });
   capture.track(child, { detached: false, execArgv });
   await within(readyMessage(child), 15_000, 'stub ready');
@@ -209,7 +209,7 @@ test('a daemon that dies after ready leaves its fd 2 text and exit code on disk'
   assert.match(captured, /post ready native line/);
 
   const record = JSON.parse(readFileSync(capture.recordPath, 'utf8'));
-  assert.equal(record.kind, 'mixdog-daemon-crash-capture');
+  assert.equal(record.kind, 'cactuscode-daemon-crash-capture');
   assert.equal(record.pid, child.pid);
   assert.equal(record.ready, true);
   assert.equal(record.exitCode, 7);
@@ -226,7 +226,7 @@ test('the capture record holds the heap flags and no environment or argument mat
   assert.deepEqual(Object.keys(record).sort(), RECORD_KEYS);
   assert.deepEqual(record.heapFlags, ['--max-old-space-size=64']);
   assert.equal(raw.includes('daemon-capture-secret-value'), false);
-  assert.equal(raw.includes('MIXDOG_TEST_SECRET'), false);
+  assert.equal(raw.includes('CACTUSCODE_TEST_SECRET'), false);
 });
 
 test('every captured line reaches the launcher log once and the exit line names the daemon', async (t) => {
@@ -241,7 +241,7 @@ test('every captured line reaches the launcher log once and the exit line names 
 });
 
 test('a capture that cannot be opened falls back to the stderr pipe without losing boot lines', async (t) => {
-  const fixture = workspace(t, 'mixdog-crash-capture-fallback-');
+  const fixture = workspace(t, 'cactuscode-crash-capture-fallback-');
   const root = fixture.root;
   // A FILE where the capture directory must be: mkdir fails, capture degrades.
   const blocked = join(root, 'blocked');
@@ -284,7 +284,7 @@ test('a capture that cannot be opened falls back to the stderr pipe without losi
 });
 
 test('a losing contender leaves no capture file behind', async (t) => {
-  const fixture = workspace(t, 'mixdog-crash-capture-loser-');
+  const fixture = workspace(t, 'cactuscode-crash-capture-loser-');
   const root = fixture.root;
   const entry = join(root, 'loser.mjs');
   writeFileSync(entry, 'process.exit(0);\n');
@@ -305,7 +305,7 @@ test('a losing contender leaves no capture file behind', async (t) => {
 });
 
 test('an asynchronous spawn failure is persisted in the sidecar', async (t) => {
-  const fixture = workspace(t, 'mixdog-crash-capture-spawn-error-');
+  const fixture = workspace(t, 'cactuscode-crash-capture-spawn-error-');
   const root = fixture.root;
   const logs = [];
   const capture = beginDaemonSpawnCapture({
@@ -341,7 +341,7 @@ test('an asynchronous spawn failure is persisted in the sidecar', async (t) => {
 });
 
 test('a colliding boot identity never adopts or overwrites existing evidence', (t) => {
-  const fixture = workspace(t, 'mixdog-crash-capture-collision-');
+  const fixture = workspace(t, 'cactuscode-crash-capture-collision-');
   const root = fixture.root;
   const dir = daemonCrashCaptureDir({ dataDir: root });
   mkdirSync(dir, { recursive: true });
@@ -375,7 +375,7 @@ test('a colliding boot identity never adopts or overwrites existing evidence', (
 });
 
 test('an exhausted identity search degrades to the pipe instead of overwriting evidence', (t) => {
-  const fixture = workspace(t, 'mixdog-crash-capture-collision-exhausted-');
+  const fixture = workspace(t, 'cactuscode-crash-capture-collision-exhausted-');
   const root = fixture.root;
   const dir = daemonCrashCaptureDir({ dataDir: root });
   mkdirSync(dir, { recursive: true });
@@ -401,7 +401,7 @@ test('an exhausted identity search degrades to the pipe instead of overwriting e
 });
 
 test('retention keeps an active daemon capture untouched and bounds completed boots', (t) => {
-  const { root } = workspace(t, 'mixdog-crash-capture-prune-');
+  const { root } = workspace(t, 'cactuscode-crash-capture-prune-');
   const dir = daemonCrashCaptureDir({ dataDir: root });
   mkdirSync(dir, { recursive: true });
   const now = Date.now();
@@ -411,7 +411,7 @@ test('retention keeps an active daemon capture untouched and bounds completed bo
       mtimeMs: now - (10 - index) * 60_000,
       record:
         index === 0
-          ? { kind: 'mixdog-daemon-crash-capture', pid: process.pid, launcherPid: process.pid, exitedAt: null }
+          ? { kind: 'cactuscode-daemon-crash-capture', pid: process.pid, launcherPid: process.pid, exitedAt: null }
           : deadRecord(),
     });
   }
@@ -430,7 +430,7 @@ test('retention keeps an active daemon capture untouched and bounds completed bo
 });
 
 test('the newest completed crash capture is trimmed to its tail, never deleted', (t) => {
-  const { root } = workspace(t, 'mixdog-crash-capture-trim-');
+  const { root } = workspace(t, 'cactuscode-crash-capture-trim-');
   const dir = daemonCrashCaptureDir({ dataDir: root });
   mkdirSync(dir, { recursive: true });
   const now = Date.now();
@@ -464,7 +464,7 @@ test('the newest completed crash capture is trimmed to its tail, never deleted',
 });
 
 test('retention drops the oldest completed boots once the byte budget is spent', (t) => {
-  const { root } = workspace(t, 'mixdog-crash-capture-bytes-');
+  const { root } = workspace(t, 'cactuscode-crash-capture-bytes-');
   const dir = daemonCrashCaptureDir({ dataDir: root });
   mkdirSync(dir, { recursive: true });
   const now = Date.now();
@@ -485,7 +485,7 @@ test('retention drops the oldest completed boots once the byte budget is spent',
 });
 
 test('a restart prunes to the completed budget while its own active capture stays outside it', (t) => {
-  const fixture = workspace(t, 'mixdog-crash-capture-restart-');
+  const fixture = workspace(t, 'cactuscode-crash-capture-restart-');
   const root = fixture.root;
   const dir = daemonCrashCaptureDir({ dataDir: root });
   mkdirSync(dir, { recursive: true });
@@ -525,7 +525,7 @@ function writeNewestCompletedBoot(dir) {
 }
 
 test('a launch in progress is never pruned by a concurrent launcher', (t) => {
-  const fixture = workspace(t, 'mixdog-crash-capture-concurrent-');
+  const fixture = workspace(t, 'cactuscode-crash-capture-concurrent-');
   const root = fixture.root;
   const dir = daemonCrashCaptureDir({ dataDir: root });
   const first = fixture.own(beginDaemonSpawnCapture({ launcher: 'a', dataDir: root }));
@@ -537,7 +537,7 @@ test('a launch in progress is never pruned by a concurrent launcher', (t) => {
 });
 
 test('a capture without a readable sidecar is unknown, never pruned at any age', (t) => {
-  const fixture = workspace(t, 'mixdog-crash-capture-unknown-');
+  const fixture = workspace(t, 'cactuscode-crash-capture-unknown-');
   const dir = daemonCrashCaptureDir({ dataDir: fixture.root });
   mkdirSync(dir, { recursive: true });
   const orphan = 'daemon-20260915-064859-4242-beef';
@@ -559,7 +559,7 @@ test('a capture without a readable sidecar is unknown, never pruned at any age',
 });
 
 test('a sidecar temp file is reclaimed only when its writer pid is gone', (t) => {
-  const fixture = workspace(t, 'mixdog-crash-capture-temp-');
+  const fixture = workspace(t, 'cactuscode-crash-capture-temp-');
   const dir = daemonCrashCaptureDir({ dataDir: fixture.root });
   mkdirSync(dir, { recursive: true });
   const deadWriterTemp = join(dir, '.daemon-20260915-064858-999999998-dead.json.abcdef.tmp');

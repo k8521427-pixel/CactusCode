@@ -6,7 +6,7 @@ import { installTestDom } from '../test-support/test-dom.mjs';
 
 const { dom, restore } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/', pretendToBeVisual: true },
+  jsdom: { url: 'https://cactuscode.test/', pretendToBeVisual: true },
   expose: [
     'HTMLElement',
     'HTMLInputElement',
@@ -32,7 +32,7 @@ globalThis.ResizeObserver ??= class {
   unobserve() {}
   disconnect() {}
 };
-window.mixdogDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {} };
+window.cactuscodeDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {} };
 
 const { createRoot } = await import('react-dom/client');
 const { resetSidebarReferenceCache } = await import('../sidebar-reference-cache.ts');

@@ -37,7 +37,7 @@ function New-Uia([bool]$password) {
 `;
 
 test('an element is classified as a password by its own state, MSAA records included', windows, async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-masked-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-masked-'));
   try {
     await writeFile(join(directory, 'observation.ps1'), loadComputerSource('observation.ps1'));
     await writeFile(join(directory, 'test.ps1'), SCRIPT);
@@ -64,7 +64,7 @@ test('the MSAA node answers whether its own state is protected, unreadable count
 });
 
 test('Get-ElementObservation normalizes COM VARIANT_BOOL IsSelected (-1/0) to true/false', windows, async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-selected-bool-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-selected-bool-'));
   try {
     await writeFile(join(directory, 'observation.ps1'), loadComputerSource('observation.ps1'));
     await writeFile(
@@ -115,7 +115,7 @@ $selectedFalse = Get-ElementObservation (New-Selectable ([int]0))
 });
 
 test('Snapshot-Window omits MSAA skipped warning when UIA already returned bounded elements', windows, async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-msaa-warn-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-msaa-warn-'));
   try {
     await writeFile(join(directory, 'observation.ps1'), loadComputerSource('observation.ps1'));
     await writeFile(
@@ -167,7 +167,7 @@ $emptyElements = Snapshot-Window @{ window_id = 'hwnd:0x1'; bounded = $true; max
 });
 
 test('input helper errors cite window operation=focus instead of focus_window', windows, async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-focus-msg-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-focus-msg-'));
   try {
     await writeFile(join(directory, 'input-target.ps1'), loadComputerSource('input-target.ps1'));
     await writeFile(join(directory, 'runtime-typing.ps1'), loadComputerSource('runtime-typing.ps1'));

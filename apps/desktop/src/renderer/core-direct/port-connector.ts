@@ -12,7 +12,7 @@ export interface BootReportShape {
   failure: { message: string; exitCode: number | null; stderrPath: string | null; blocked?: unknown } | null;
   updating?: boolean;
 }
-/** `window.mixdogCorePort`: asks the main process for a new port and says which generation it will carry. */
+/** `window.cactuscodeCorePort`: asks the main process for a new port and says which generation it will carry. */
 export interface CorePortBridge {
   /** `launchFailed` is main's answer that the core ends at boot the same way each time it is started: not a failure to retry. */
   open(options?: { slot?: PortSlot }): Promise<{ generation: number } | { launchFailed: BootReportShape['failure'] }>;
@@ -160,7 +160,7 @@ export function createPortConnector(
   host.addEventListener('message', (event) => {
     if (event.source !== host) return;
     const data = event.data as { type?: unknown; generation?: unknown; slot?: unknown } | null | undefined;
-    if (data?.type !== 'mixdog-core-port' || typeof data.generation !== 'number') return;
+    if (data?.type !== 'cactuscode-core-port' || typeof data.generation !== 'number') return;
     const port = event.ports?.[0] as PortLike | undefined;
     if (!port) return;
     const slot: PortSlot = data.slot === 'pc' ? 'pc' : 'primary';

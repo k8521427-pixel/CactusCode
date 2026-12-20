@@ -2,7 +2,7 @@
     "id": "e00522ea-f434-43a0-ae2d-1443ddedf7e8",
     "task_name": "terminal-bench/train-fasttext",
     "trial_name": "train-fasttext__gWY4uwS",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/train-fasttext__gWY4uwS",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/train-fasttext__gWY4uwS",
     "task_id": {
         "org": "terminal-bench",
         "name": "train-fasttext",

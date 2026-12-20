@@ -2,7 +2,7 @@ import { contextBridge, ipcRenderer } from 'electron';
 import { DESKTOP_IPC } from '../../../shared/contract';
 import { createBrowserTextureBridge } from '../../../preload/browser-texture';
 
-contextBridge.exposeInMainWorld('mixdogDesktop', {
+contextBridge.exposeInMainWorld('cactuscodeDesktop', {
   ...createBrowserTextureBridge(),
   browserPageControl: (sessionId: string, input: unknown) =>
     ipcRenderer.invoke(DESKTOP_IPC.browserPageControl, sessionId, input),

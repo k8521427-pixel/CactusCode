@@ -13,7 +13,7 @@ import { displayProjectFolder } from './project-folder-label';
 import './desktop/extension-dialog.css';
 
 function listServerFolders(path: string) {
-  const list = window.mixdogDesktop?.listServerDirectories;
+  const list = window.cactuscodeDesktop?.listServerDirectories;
   if (!list) return Promise.reject(new Error('Server folder listing is unavailable.'));
   return list(path);
 }

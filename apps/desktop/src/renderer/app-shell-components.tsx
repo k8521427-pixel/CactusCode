@@ -114,9 +114,9 @@ type SidebarPanelLoaderGate = (panel: SidebarPanelKey) => Promise<unknown>;
 function gateSidebarPanelModule<T>(panel: SidebarPanelKey, load: () => Promise<T>): Promise<T> {
   const gate = (
     window as typeof window & {
-      __mixdogSidebarPanelLoader?: SidebarPanelLoaderGate;
+      __cactuscodeSidebarPanelLoader?: SidebarPanelLoaderGate;
     }
-  ).__mixdogSidebarPanelLoader;
+  ).__cactuscodeSidebarPanelLoader;
   return gate ? Promise.resolve(gate(panel)).then(load) : load();
 }
 

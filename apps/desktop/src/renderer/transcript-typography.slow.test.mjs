@@ -112,7 +112,7 @@ test('transcript type: reply ladder, code blocks, bubbles and the composers; rel
     assert.ok(Math.abs(size - codeSize) < 0.01, `Code size ${codeSize}px renders ${size}px`);
   }
 
-  await page.evaluate(() => document.documentElement.setAttribute('data-mixdog-mobile-tabs', ''));
+  await page.evaluate(() => document.documentElement.setAttribute('data-cactuscode-mobile-tabs', ''));
   // 5% of the ink over the phone's #111111 sheet.
   assert.equal((await read()).bubble, 'color(srgb 0.10902 0.10902 0.10902)');
 });

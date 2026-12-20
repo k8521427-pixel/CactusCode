@@ -11,7 +11,7 @@ import {
   withTempWorkspace,
 } from './electron-harness.mjs';
 
-// Suites that default-export a CoreHarnessSuite run through run-browser-core-integration.mjs (a mixdogd on an isolated profile, Electron as
+// Suites that default-export a CoreHarnessSuite run through run-browser-core-integration.mjs (a cactusd on an isolated profile, Electron as
 // the host), in the modes listed: `host` sends the commands as the desktop's own (browser/command), `core` through the core's engine.
 const CORE_SUITES = {
   host: ['host', 'core'],
@@ -58,12 +58,12 @@ const nativeView = process.argv.includes('--native') ? '1' : '0';
 if (CORE_SUITES[entryName]) {
   const env = {
     ...process.env,
-    MIXDOG_BROWSER_CONTINUATION_ONLY: process.argv.includes('--action-continuation') ? '1' : '0',
-    ...(presentationRun ? { MIXDOG_BROWSER_NATIVE_VIEW: nativeView } : {}),
+    CACTUSCODE_BROWSER_CONTINUATION_ONLY: process.argv.includes('--action-continuation') ? '1' : '0',
+    ...(presentationRun ? { CACTUSCODE_BROWSER_NATIVE_VIEW: nativeView } : {}),
   };
   for (const engine of CORE_SUITES[entryName]) await runCoreSuite(entryName, engine, env);
 } else
-  await withTempWorkspace('mixdog-browser-host-integration-', async (staging) => {
+  await withTempWorkspace('cactuscode-browser-host-integration-', async (staging) => {
     const output = join(staging, 'browser-host-integration.mjs');
     const progressPath = join(staging, 'progress.log');
     let progressPrinted = false;
@@ -76,8 +76,8 @@ if (CORE_SUITES[entryName]) {
       });
 
       const env = electronProcessEnv({
-        MIXDOG_BROWSER_INTEGRATION_LOG: progressPath,
-        MIXDOG_BROWSER_CONTINUATION_ONLY: process.argv.includes('--action-continuation') ? '1' : '0',
+        CACTUSCODE_BROWSER_INTEGRATION_LOG: progressPath,
+        CACTUSCODE_BROWSER_CONTINUATION_ONLY: process.argv.includes('--action-continuation') ? '1' : '0',
       });
       const child = spawnElectron(output, { env });
       const exitCode = await waitForChildExit(child, {

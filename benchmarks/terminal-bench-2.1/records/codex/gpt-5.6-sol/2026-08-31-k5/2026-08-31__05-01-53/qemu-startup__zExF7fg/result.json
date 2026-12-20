@@ -2,7 +2,7 @@
     "id": "1c76ad5e-d608-4566-887f-b407ec55719f",
     "task_name": "terminal-bench/qemu-startup",
     "trial_name": "qemu-startup__zExF7fg",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/qemu-startup__zExF7fg",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/qemu-startup__zExF7fg",
     "task_id": {
         "org": "terminal-bench",
         "name": "qemu-startup",

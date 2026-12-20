@@ -3,7 +3,7 @@ import { asRecord } from './text-format';
 
 export type WorkflowOption = { value: string; label: string; active: boolean };
 
-const WORKFLOW_OPTIONS_STORAGE_KEY = 'mixdog.desktop-workflow-options.v1';
+const WORKFLOW_OPTIONS_STORAGE_KEY = 'cactuscode.desktop-workflow-options.v1';
 const WORKFLOW_OPTIONS_MAX_AGE_MS = 300_000;
 
 let cache: { at: number; options: WorkflowOption[] } | null = null;

@@ -24,14 +24,14 @@ const STARTUP_SURFACE_FALLBACK_MS = 1_200;
 const DESKTOP_BOOT_COVER_MAX_MS = 4_000;
 const DESKTOP_BOOT_BRAND_FADE_MS = 100;
 
-type StartupHost = typeof window & { __mixdogWindowShown?: boolean; __mixdogDesktopRevealed?: boolean };
+type StartupHost = typeof window & { __cactuscodeWindowShown?: boolean; __cactuscodeDesktopRevealed?: boolean };
 
 /** The startup stagger only spaces the surfaces of the first screen. Electron
  *  ends it with its window-shown handshake; a relay browser (the phone) has no
  *  such event, so its boot reveal ends it — before, every surface it opened
  *  later (a sheet's editor, terminal, diff) waited out the 1.2s fallback. */
 function startupWindowShown(host: StartupHost): boolean {
-  return host.__mixdogWindowShown === true || (isRemoteHostRenderer() && host.__mixdogDesktopRevealed === true);
+  return host.__cactuscodeWindowShown === true || (isRemoteHostRenderer() && host.__cactuscodeDesktopRevealed === true);
 }
 
 function useStartupSurfaceReady(startupDelayMs: number | undefined): boolean {
@@ -43,10 +43,10 @@ function useStartupSurfaceReady(startupDelayMs: number | undefined): boolean {
     let fallbackTimer = 0;
     let frame = 0;
     const activate = () => {
-      window.removeEventListener('mixdog:window-shown', activate);
+      window.removeEventListener('cactuscode:window-shown', activate);
       window.clearTimeout(fallbackTimer);
       window.clearTimeout(delayTimer);
-      // Electron emits mixdog:window-shown only after two visible composed
+      // Electron emits cactuscode:window-shown only after two visible composed
       // frames. A zero-delay gate is therefore already safe to reveal; adding
       // another RAF here only held the cold-start cover for a redundant frame.
       if ((startupDelayMs ?? 0) <= 0) {
@@ -61,14 +61,14 @@ function useStartupSurfaceReady(startupDelayMs: number | undefined): boolean {
         });
       }, startupDelayMs);
     };
-    if (host.__mixdogWindowShown) activate();
+    if (host.__cactuscodeWindowShown) activate();
     else {
-      window.addEventListener('mixdog:window-shown', activate, { once: true });
+      window.addEventListener('cactuscode:window-shown', activate, { once: true });
       // Browser/LAN clients have no Electron main process to emit the event.
       fallbackTimer = window.setTimeout(activate, STARTUP_SURFACE_FALLBACK_MS);
     }
     return () => {
-      window.removeEventListener('mixdog:window-shown', activate);
+      window.removeEventListener('cactuscode:window-shown', activate);
       window.clearTimeout(delayTimer);
       window.clearTimeout(fallbackTimer);
       if (frame) window.cancelAnimationFrame(frame);
@@ -265,7 +265,7 @@ function useSurfaceHold(hold: boolean): boolean {
 export function DesktopBootGate({
   ready,
   enabled = true,
-  label = t('Starting Mixdog…'),
+  label = t('Starting CactusCode…'),
   children,
 }: {
   ready: boolean;
@@ -343,7 +343,7 @@ export function DesktopBootGate({
   useEffect(() => {
     if (!revealed) return;
     barrier.seal();
-    (window as typeof window & { __mixdogDesktopRevealed?: boolean }).__mixdogDesktopRevealed = true;
+    (window as typeof window & { __cactuscodeDesktopRevealed?: boolean }).__cactuscodeDesktopRevealed = true;
     markBootStage('desktop-revealed', timedOut ? 'timeout' : 'ready');
   }, [barrier, revealed, timedOut]);
   useEffect(() => () => barrier.dispose(), [barrier]);

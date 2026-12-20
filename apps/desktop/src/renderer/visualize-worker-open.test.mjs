@@ -110,7 +110,7 @@ async function mountSeats(t, seats, state) {
     rootId: 'root',
   });
   const commands = [];
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     visualizeCommand: async (command) => {
       commands.push(command);
     },

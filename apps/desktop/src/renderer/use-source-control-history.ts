@@ -18,7 +18,7 @@ export function useSourceControlHistory({
   windowed,
   setError,
 }: {
-  api: Window['mixdogDesktop'];
+  api: Window['cactuscodeDesktop'];
   projectPath: string;
   active: boolean;
   /** The history view is showing, so the log loads (and reloads on query). */

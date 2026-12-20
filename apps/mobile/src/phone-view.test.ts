@@ -247,7 +247,7 @@ test('a refused re-attachment three times in a row recycles the connection and r
   assert.equal(events.recycled, 1);
   mock.timers.reset();
   status(RECONNECTING);
-  assert.equal(await rejected, 'MIXDOG_REMOTE_CONNECTION_INTERRUPTED');
+  assert.equal(await rejected, 'CACTUSCODE_REMOTE_CONNECTION_INTERRUPTED');
 });
 
 test('a re-attachment the core never answers is still owed by every retry, so the third failed sync recycles', async () => {
@@ -297,7 +297,7 @@ test('a wake check the core never answers fails as its watch does', async () => 
     mock.timers.tick(20_000);
     await tick();
     mock.timers.tick(5_000);
-    assert.equal(await outcome, 'mixdog remote call timed out.');
+    assert.equal(await outcome, 'cactuscode remote call timed out.');
   } finally {
     mock.timers.reset();
     manager.stop();

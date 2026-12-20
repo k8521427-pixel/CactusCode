@@ -59,7 +59,7 @@ export function createDesktopDiagnostics(
         currentBytes = 0;
       } else {
         currentBytes = null;
-        console.warn('Failed to rotate Mixdog desktop diagnostics:', error);
+        console.warn('Failed to rotate CactusCode desktop diagnostics:', error);
       }
     }
   };
@@ -92,7 +92,7 @@ export function createDesktopDiagnostics(
         currentBytes = null;
         if (!chunk) pending.shift();
         // Diagnostics must never become a new desktop failure path.
-        console.warn('Failed to write Mixdog desktop diagnostics:', error);
+        console.warn('Failed to write CactusCode desktop diagnostics:', error);
       }
     }
   };

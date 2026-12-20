@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Signs every Mach-O file of the macOS server bundles (mixdogd and the native files of its JS runtime) with a Developer
+// Signs every Mach-O file of the macOS server bundles (cactusd and the native files of its JS runtime) with a Developer
 // ID, the hardened runtime and a secure timestamp: the bundles are assets of the release that a desktop uploads to a Mac
 // over ssh, and the programs run there as the project signed them. Runs once per release on macOS
 // (server-cores-build.yml) over the set `stage-core.mjs --servers-only` built (`servers.json` and one asset per server
@@ -24,7 +24,7 @@ import { createBundleArchive } from './stage-js-bundle.mjs';
 const execFileAsync = promisify(execFile);
 
 /** The one hardened-runtime exception the core uses: its PCRE2 search compiles a pattern to machine code in MAP_JIT
- *  memory (mixdog-workspace localfs, `jit_if_available`). Library validation stays on: the one library it opens is the
+ *  memory (cactuscode-workspace localfs, `jit_if_available`). Library validation stays on: the one library it opens is the
  *  ONNX Runtime of its own bundle, which is signed here by the same team. */
 const CORE_ENTITLEMENTS = `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -72,7 +72,7 @@ async function filesUnder(dir, relative = '') {
 /**
  * Writes to `out` (a new directory) the server cores of `source` with their macOS bundles signed by `identity`, and
  * their manifest recording the signed binaries. Refuses a bundle in which any Mach-O file is left without a
- * notarizable signature, whose ONNX Runtime library is not signed by the core's team, or whose mixdogd is not the
+ * notarizable signature, whose ONNX Runtime library is not signed by the core's team, or whose cactusd is not the
  * built one with a signature added.
  * @param {object} options
  * @param {(args: string[]) => {status: number, output: string}} [options.codesign]  runs `codesign`
@@ -94,7 +94,7 @@ export async function signServerCores({
   await cp(source, out, { recursive: true });
   await mkdir(work);
   try {
-    const entitlements = join(work, 'mixdogd.entitlements.plist');
+    const entitlements = join(work, 'cactusd.entitlements.plist');
     await writeFile(entitlements, CORE_ENTITLEMENTS);
     for (const [key, entry] of Object.entries(manifest.binaries)) {
       if (!key.startsWith('darwin-')) continue;
@@ -104,13 +104,13 @@ export async function signServerCores({
       const dir = join(work, key);
       await mkdir(dir);
       await execFileAsync('tar', ['-xzf', bundle, '-C', dir]);
-      const binary = join(dir, 'mixdogd');
+      const binary = join(dir, 'cactusd');
       const built = await readFile(binary);
       if (sha256(built) !== entry.sha256)
-        throw new Error(`${key}: the bundle's mixdogd does not match ${SERVER_MANIFEST_FILE}`);
+        throw new Error(`${key}: the bundle's cactusd does not match ${SERVER_MANIFEST_FILE}`);
       const programs = [];
       for (const file of await filesUnder(dir)) if (await isMachO(join(dir, file))) programs.push(file);
-      if (!programs.includes('mixdogd')) throw new Error(`${key}: the bundle's mixdogd is not a Mach-O program`);
+      if (!programs.includes('cactusd')) throw new Error(`${key}: the bundle's cactusd is not a Mach-O program`);
       for (const file of programs) {
         const path = join(dir, file);
         // A vendor's notarizable signature (the pinned Node's) is kept: it carries the entitlements its program needs.
@@ -123,7 +123,7 @@ export async function signServerCores({
           '--timestamp',
           '--options',
           'runtime',
-          ...(file === 'mixdogd' ? ['--entitlements', entitlements] : []),
+          ...(file === 'cactusd' ? ['--entitlements', entitlements] : []),
           path,
         ]);
         if (signed.status !== 0) throw new Error(`${key}: codesign could not sign ${file}:\n${signed.output}`);
@@ -135,10 +135,10 @@ export async function signServerCores({
       const { ortLibrary } = JSON.parse(await readFile(join(dir, 'payload', JS_RUNTIME_MANIFEST), 'utf8'));
       const team = signatureOf(binary, codesign)?.team;
       if (ortLibrary && signatureOf(join(dir, 'payload', ortLibrary), codesign)?.team !== team)
-        problems.push(`${ortLibrary}, which mixdogd loads, is not signed by its team ${team}`);
+        problems.push(`${ortLibrary}, which cactusd loads, is not signed by its team ${team}`);
       const signedBinary = await readFile(binary);
       // Each package takes the bundled core for its own build by this comparison (stage-core.mjs adoptServerCores).
-      if (!sameUnsignedCode(built, signedBinary)) problems.push('codesign changed more of mixdogd than its signature');
+      if (!sameUnsignedCode(built, signedBinary)) problems.push('codesign changed more of cactusd than its signature');
       if (problems.length) throw new Error(`${key}: the signed bundle is refused:\n- ${problems.join('\n- ')}`);
       await verifyPayload({ key, payloadDir: join(dir, 'payload') });
       const archive = await createBundleArchive({
@@ -175,13 +175,13 @@ export async function startSignedCore({
   if (!entry?.bundle) throw new Error(`${serverCores} holds no ${key} bundle to start`);
   const dir = await mkdtemp(join(tmpdir(), 'signed-core-'));
   try {
-    await execFileAsync('tar', ['-xzf', join(serverCores, entry.bundle.asset), '-C', dir, 'mixdogd']);
-    const binary = join(dir, 'mixdogd');
+    await execFileAsync('tar', ['-xzf', join(serverCores, entry.bundle.asset), '-C', dir, 'cactusd']);
+    const binary = join(dir, 'cactusd');
     if (sha256(await readFile(binary)) !== entry.sha256)
-      throw new Error(`${key}: the bundle's mixdogd does not match ${SERVER_MANIFEST_FILE}`);
+      throw new Error(`${key}: the bundle's cactusd does not match ${SERVER_MANIFEST_FILE}`);
     const reported = reportedVersion(binary);
     if (reported !== manifest.version)
-      throw new Error(`${key}: the signed mixdogd reports version ${reported}, the release is ${manifest.version}`);
+      throw new Error(`${key}: the signed cactusd reports version ${reported}, the release is ${manifest.version}`);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

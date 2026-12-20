@@ -2,7 +2,7 @@
     "id": "5bae262a-90f2-4ef0-b1b2-56d0ee511303",
     "task_name": "terminal-bench/openssl-selfsigned-cert",
     "trial_name": "openssl-selfsigned-cert__66FarQ3",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex/2026-08-02__12-19-11/openssl-selfsigned-cert__66FarQ3",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex/2026-08-02__12-19-11/openssl-selfsigned-cert__66FarQ3",
     "task_id": {
         "org": "terminal-bench",
         "name": "openssl-selfsigned-cert",

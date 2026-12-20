@@ -7,7 +7,7 @@ import { installTestDom } from '../test-support/test-dom.mjs';
 
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'Event'],
   actEnvironment: false,
 });
@@ -15,7 +15,7 @@ globalThis.React = React;
 Object.defineProperty(globalThis, 'navigator', { configurable: true, value: dom.window.navigator });
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
-window.mixdogDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {} };
+window.cactuscodeDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {} };
 
 const { CategoryPanel } = await import('./capability-panels.tsx');
 
@@ -164,7 +164,7 @@ test('system: one version row with state text; install row only while an update 
     const cleanup = await render('system', { updaterState }, data);
     try {
       const text = document.body.textContent;
-      assert.match(text, /Mixdog 1\.0\.0/);
+      assert.match(text, /CactusCode 1\.0\.0/);
       assert.ok(text.includes(meta), `${updaterState.status}: ${meta}`);
       assert.equal(text.includes('Install update'), install, updaterState.status);
       assert.equal(text.includes('Latest version'), false);
@@ -177,10 +177,10 @@ test('system: one version row with state text; install row only while an update 
 });
 
 test('system: a failed first settings read hides Power until an announcement reads the stored values', async () => {
-  const previous = window.mixdogDesktop;
+  const previous = window.cactuscodeDesktop;
   let read = () => Promise.reject(new Error('core not ready'));
   const listeners = new Set();
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     ...previous,
     readSettings: () => read(),
     updateSetting: async () => undefined,
@@ -205,7 +205,7 @@ test('system: a failed first settings read hides Power until an announcement rea
     assert.equal(power.querySelector('input[type="checkbox"]').checked, false, 'the stored keepAwake');
   } finally {
     await cleanup();
-    window.mixdogDesktop = previous;
+    window.cactuscodeDesktop = previous;
   }
 });
 

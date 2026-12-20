@@ -8,7 +8,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 installTestDom(null, {
   html: '<!doctype html><html><body><main></main></body></html>',
   jsdom: {
-    url: 'https://mixdog.test/',
+    url: 'https://cactuscode.test/',
   },
   expose: ['Event', 'navigator'],
 });
@@ -56,7 +56,7 @@ test('remote connection state publishes every lifecycle transition', () => {
 test('a transient disconnect carries no user-facing wording', () => {
   const error = remoteConnectionInterruptedError();
   assert.equal(error.name, 'RemoteConnectionInterruptedError');
-  assert.equal(error.code, 'MIXDOG_REMOTE_CONNECTION_INTERRUPTED');
+  assert.equal(error.code, 'CACTUSCODE_REMOTE_CONNECTION_INTERRUPTED');
   assert.equal(error.message, '');
 });
 
@@ -164,8 +164,8 @@ test('a persistent disconnect tracks diagnostics without resetting its countdown
     assert.equal(sendBlocked(), false);
     await fire('pendingRecovery');
     assert.equal(phaseOf(), 'hidden');
-    assert.equal(document.documentElement.dataset.mixdogRemotePhase, 'connected');
-    assert.equal(document.documentElement.dataset.mixdogRemoteError, undefined);
+    assert.equal(document.documentElement.dataset.cactuscodeRemotePhase, 'connected');
+    assert.equal(document.documentElement.dataset.cactuscodeRemoteError, undefined);
   });
 });
 
@@ -496,16 +496,16 @@ test('diagnostics retain the failing phase across retries and never record arbit
     setRemoteConnectionPhase('registration');
     reportRemoteConnectionIssue('registration-failed', new Error('https://relay.test/?token=private-key'), 403);
     setRemoteConnectionPhase('websocket');
-    assert.equal(data.mixdogRemotePhase, 'websocket');
-    assert.equal(data.mixdogRemoteError, 'registration / registration-failed / code=403 / Error');
+    assert.equal(data.cactuscodeRemotePhase, 'websocket');
+    assert.equal(data.cactuscodeRemoteError, 'registration / registration-failed / code=403 / Error');
     setRemoteConnectionPhase('sync');
     reportRemoteConnectionIssue('sync-failed', { name: 'private-key', message: 'private transcript text' });
-    assert.equal(data.mixdogRemoteError, 'sync / sync-failed / Error');
+    assert.equal(data.cactuscodeRemoteError, 'sync / sync-failed / Error');
     reportRemoteConnectionIssue('frame-failed', new Error('View baseline is no longer available.'));
-    assert.equal(data.mixdogRemoteError, 'sync / frame-failed / View baseline is no longer available.');
+    assert.equal(data.cactuscodeRemoteError, 'sync / frame-failed / View baseline is no longer available.');
   } finally {
     clearRemoteConnectionState();
   }
-  assert.equal(data.mixdogRemotePhase, undefined);
-  assert.equal(data.mixdogRemoteError, undefined);
+  assert.equal(data.cactuscodeRemotePhase, undefined);
+  assert.equal(data.cactuscodeRemoteError, undefined);
 });

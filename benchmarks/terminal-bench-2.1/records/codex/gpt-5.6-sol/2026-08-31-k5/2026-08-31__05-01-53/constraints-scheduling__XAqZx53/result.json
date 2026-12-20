@@ -2,7 +2,7 @@
     "id": "a3fd82b1-576a-4c80-8cdf-c647f64cc036",
     "task_name": "terminal-bench/constraints-scheduling",
     "trial_name": "constraints-scheduling__XAqZx53",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/constraints-scheduling__XAqZx53",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/constraints-scheduling__XAqZx53",
     "task_id": {
         "org": "terminal-bench",
         "name": "constraints-scheduling",

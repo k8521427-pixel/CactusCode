@@ -120,7 +120,7 @@ test('a running row formats its initial sub-second clock in the active UI locale
     turnStartedAt: spawnAt,
     ...extra,
   });
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     async listAgentPool() {
       return [lead, workerRow()];
     },
@@ -230,7 +230,7 @@ test('the Agents row switches to data-state=waiting on a pool push and back to r
     stage: 'tool_running',
     ...extra,
   });
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     async listAgentPool() {
       return [row()];
     },
@@ -278,7 +278,7 @@ test('a Lead row never shows an old origin through running → waiting → woken
     createdAt: created,
     ...extra,
   });
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     async listAgentPool() {
       return [row({ turnStartedAt: turn1 })];
     },
@@ -332,7 +332,7 @@ test('Agent groups can be hidden, stay hidden through pool pushes and remounts, 
     status: 'running',
     stage: 'running',
   }));
-  window.mixdogDesktop = new Proxy(
+  window.cactuscodeDesktop = new Proxy(
     {
       async listAgentPool() {
         return pool;
@@ -373,7 +373,7 @@ test('Agent groups can be hidden, stay hidden through pool pushes and remounts, 
     await click('[data-action-id="hide-agent-group"]');
     assert.equal(document.querySelector('[data-agent-owner-session-id="lead-a"]'), null);
     assert.ok(document.querySelector('[data-agent-owner-session-id="lead-b"]'));
-    assert.deepEqual(JSON.parse(window.localStorage.getItem('mixdog.agent-hidden-groups')), ['lead-a']);
+    assert.deepEqual(JSON.parse(window.localStorage.getItem('cactuscode.agent-hidden-groups')), ['lead-a']);
     await act(async () => push([...pool]));
     await act(async () => dom.root.render(null));
     await act(async () => dom.root.render(renderPane()));
@@ -386,7 +386,7 @@ test('Agent groups can be hidden, stay hidden through pool pushes and remounts, 
     await click('.agent-group-toolbar .row-overflow-trigger');
     await click('[data-action-id="restore-agent-groups"]');
     assert.equal(document.querySelectorAll('[data-agent-owner-session-id]').length, 2);
-    assert.deepEqual(JSON.parse(window.localStorage.getItem('mixdog.agent-hidden-groups')), []);
+    assert.deepEqual(JSON.parse(window.localStorage.getItem('cactuscode.agent-hidden-groups')), []);
     // The contacts read the agent catalog (a read capability), the pool section
     // and the connection identity and notification overrides their menu words; nothing else.
     assert.deepEqual([...new Set(touched)].filter((key) => key !== 'perfLog').sort(), [
@@ -437,7 +437,7 @@ test('the context card offers only compaction, also after the model changed', as
   const dom = installDom();
   const requests = [];
   // Whether Compact applies to the route is read from the core's `toolModules` section.
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     sections: toolModulesSource().sections,
     invokeCapability: async (request) => {
       requests.push(request);
@@ -926,7 +926,7 @@ test('stop confirmation moves focus to Cancel and back to Stop', async () => {
 
 test('a failed action on a blocked Goal shows one note, the error first', async () => {
   const dom = installDom();
-  window.mixdogDesktop = { invokeCapability: async () => ({ value: { ok: false } }) };
+  window.cactuscodeDesktop = { invokeCapability: async () => ({ value: { ok: false } }) };
   try {
     await act(async () => {
       dom.root.render(
@@ -1090,7 +1090,7 @@ test('Agent pane ignores a stale initial list that resolves after a live push', 
   const dom = installDom();
   let resolveInitial;
   let push = () => {};
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listAgentPool: () =>
       new Promise((resolve) => {
         resolveInitial = resolve;
@@ -1141,7 +1141,7 @@ test('an already-open Agents pane follows the child request route on pool pushes
   let listener = () => {};
   let revision = 1;
   const entry = (value) => ({ section: 'agentPool', key: null, revision: ++revision, value });
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     sections: {
       snapshot: async () => ({ status: 'ready', entries: [entry([row])] }),
       subscribe: (next) => {
@@ -1151,7 +1151,7 @@ test('an already-open Agents pane follows the child request route on pool pushes
     },
   };
   // The section store is loaded and idle before any consumer of the pool exists.
-  await sectionStoreFor(window.mixdogDesktop).ready();
+  await sectionStoreFor(window.cactuscodeDesktop).ready();
   const sessions = [{ id: 'lead-a', title: 'Lead A', preview: '', updatedAt: 1, messageCount: 1 }];
   try {
     await act(async () => {
@@ -1284,7 +1284,7 @@ test('new task header ignores the previous session lane cache', async () => {
 async function mountAgentGroups() {
   const dom = installDom();
   const opened = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     async listAgentPool() {
       return [
         {
@@ -1485,7 +1485,7 @@ test('clicking Agent rows opens the Lead session and the exact child session', a
 
 test('Agents keep sibling statuses independent under one owner', async () => {
   const dom = installDom();
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     async listAgentPool() {
       return [
         {
@@ -1584,7 +1584,7 @@ test('Korean Agents pane shows unread completion and idle after reading, regardl
   });
   let pool = [agent('lead-shell', null), agent('worker-shell', 'lead-shell', 1), agent('unrelated', null)];
   let push;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     async listAgentPool() {
       return pool;
     },
@@ -1666,7 +1666,7 @@ for (const outcome of ['idle', 'cancelled']) {
       agent('worker-a', 'parent-a', 'queued'),
     ];
     let push;
-    window.mixdogDesktop = {
+    window.cactuscodeDesktop = {
       async listAgentPool() {
         return pool;
       },
@@ -1768,7 +1768,7 @@ test('Agents order sessions by last idle moment and flag unseen completions', as
     model: 'gpt-5.6',
     provider: 'openai',
   });
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     async listAgentPool() {
       // Session-catalog order is the INVERSE of idle order here: only the pool's
       // idle stamps may decide placement.
@@ -1846,7 +1846,7 @@ test('Agents order by creation, then move on turn start and completion only', as
     updatedAt: new Date(updatedAt).toISOString(),
   });
   let push = () => {};
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     async listAgentPool() {
       return [idleRow('first', 2_000, 5_000), idleRow('second', 1_000, 1_000)];
     },
@@ -2150,7 +2150,7 @@ test('an unconfirmed cancel stays on the live surfaces; only a confirmed one dro
 test('the Agents pane paints a pooled agent blocked on approval as waiting for it, with no timer', async () => {
   const dom = installDom();
   let push = () => {};
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     async listAgentPool() {
       return [];
     },
@@ -2194,7 +2194,7 @@ test('the Agents pane paints a pooled agent blocked on approval as waiting for i
 test('the Agents pane paints a cancelled agent as cancelled, never completed or idle', async () => {
   const dom = installDom();
   let push = () => {};
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     async listAgentPool() {
       return [];
     },
@@ -2526,7 +2526,7 @@ for (const inlineActions of [false, true]) {
     let pool = [...hierarchyPool(), emptyLead];
     let push;
     const opened = [];
-    window.mixdogDesktop = {
+    window.cactuscodeDesktop = {
       async listAgentPool() {
         return pool;
       },
@@ -2651,7 +2651,7 @@ for (const inlineActions of [false, true]) {
 
 async function mountHierarchyTree() {
   const dom = installDom();
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     async listAgentPool() {
       return hierarchyPool();
     },
@@ -2783,7 +2783,7 @@ test('a nested Agent row opens its exact child session without touching session 
       return () => {};
     },
   };
-  window.mixdogDesktop = new Proxy(host, {
+  window.cactuscodeDesktop = new Proxy(host, {
     get(target, key) {
       if (typeof key === 'string') touched.push(key);
       return target[key];
@@ -2864,7 +2864,7 @@ test('a nested Agent row opens its exact child session without touching session 
 
 test('the Agent tree supports arrow, Home/End and expand-collapse keyboard control', async () => {
   const dom = installDom();
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     async listAgentPool() {
       return hierarchyPool();
     },

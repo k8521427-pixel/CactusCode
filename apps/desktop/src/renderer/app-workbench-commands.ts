@@ -37,7 +37,7 @@ type SourceCommand = Omit<WorkbenchCommand, 'category' | 'label' | 'searchText'>
 
 /** Runs one editor command in the focused editor. */
 const editorAction = (detail: string) => () => {
-  window.dispatchEvent(new CustomEvent('mixdog:editor-action', { detail }));
+  window.dispatchEvent(new CustomEvent('cactuscode:editor-action', { detail }));
 };
 
 export function buildAppWorkbenchCommands({
@@ -146,7 +146,7 @@ export function buildAppWorkbenchCommands({
       shortcut: 'Ctrl+W',
       enabled: focusedLeafTabs.length > 0,
       run: () => {
-        window.dispatchEvent(new CustomEvent('mixdog:close-active-tab'));
+        window.dispatchEvent(new CustomEvent('cactuscode:close-active-tab'));
       },
     },
     {
@@ -170,7 +170,7 @@ export function buildAppWorkbenchCommands({
       shortcut: 'Ctrl+Shift+F',
       run: () => {
         openDockTab('search');
-        window.dispatchEvent(new CustomEvent('mixdog:focus-dock-search'));
+        window.dispatchEvent(new CustomEvent('cactuscode:focus-dock-search'));
       },
     },
     {
@@ -379,21 +379,21 @@ export function buildAppWorkbenchCommands({
       run: toggleDock,
     },
     {
-      id: 'mixdog.action.uiSizeUp',
+      id: 'cactuscode.action.uiSizeUp',
       category: 'View',
       label: 'Increase UI Size',
       shortcut: 'Ctrl+=',
       run: () => stepUiScale(1),
     },
     {
-      id: 'mixdog.action.uiSizeDown',
+      id: 'cactuscode.action.uiSizeDown',
       category: 'View',
       label: 'Decrease UI Size',
       shortcut: 'Ctrl+-',
       run: () => stepUiScale(-1),
     },
     {
-      id: 'mixdog.action.uiSizeReset',
+      id: 'cactuscode.action.uiSizeReset',
       category: 'View',
       label: 'Reset UI Size',
       shortcut: 'Ctrl+0',
@@ -406,21 +406,21 @@ export function buildAppWorkbenchCommands({
       run: () => openTerminalTab(),
     },
     {
-      id: 'mixdog.action.newTask',
+      id: 'cactuscode.action.newTask',
       category: 'Task',
       label: 'New Task',
       shortcut: 'Ctrl+N',
       run: () => startTask(),
     },
     {
-      id: 'mixdog.action.newTaskWithoutProject',
+      id: 'cactuscode.action.newTaskWithoutProject',
       category: 'Task',
       label: 'New task without a project',
       shortcut: 'Ctrl+Alt+N',
       run: () => startProjectlessTask(),
     },
     {
-      id: 'mixdog.action.newStudio',
+      id: 'cactuscode.action.newStudio',
       category: 'Studio',
       label: 'New Studio',
       run: () => openStudioTab(),

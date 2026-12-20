@@ -50,7 +50,7 @@ test('document and open-shadow mutations wake a wait and cleanup disconnects obs
     await new Promise((resolve) => setImmediate(resolve));
     assert.equal(changes.latch.version, after);
     assert.equal(port.listenerCount('message'), 0);
-    assert.equal(dom.window.__mixdogWaitObserver, undefined);
+    assert.equal(dom.window.__cactuscodeWaitObserver, undefined);
   } finally {
     dom.window.close();
   }

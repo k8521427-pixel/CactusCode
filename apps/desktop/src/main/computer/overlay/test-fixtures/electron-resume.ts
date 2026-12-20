@@ -92,10 +92,10 @@ void app
         'Failed',
       ].join(' ');
       const font = await window.webContents.executeJavaScript(`
-      document.fonts.load('500 14px "Mixdog Overlay"', ${JSON.stringify(words)}).then((faces) => {
+      document.fonts.load('500 14px "CactusCode Overlay"', ${JSON.stringify(words)}).then((faces) => {
         const context = document.createElement('canvas').getContext('2d');
         const width = (fallback) => {
-          context.font = '500 14px "Mixdog Overlay", ' + fallback;
+          context.font = '500 14px "CactusCode Overlay", ' + fallback;
           return context.measureText(${JSON.stringify(words)}).width;
         };
         return {
@@ -106,10 +106,10 @@ void app
       })`);
       assert.equal(font.faces, 1, 'the pill face must load');
       assert.equal(font.covered, true, 'a pill word fell back to another face');
-      assert.match(font.title, /^"Mixdog Overlay"/);
+      assert.match(font.title, /^"CactusCode Overlay"/);
       const clickStop = async (revision: number) =>
         window.webContents.executeJavaScript(`
-      window.mixdogComputerOverlay({paused:false,generation:7,renderRevision:${revision}});
+      window.cactuscodeComputerOverlay({paused:false,generation:7,renderRevision:${revision}});
       new Promise((resolve,reject) => {
         const timeout=setTimeout(()=>reject(new Error('control acknowledgement missing')),3000);
         const button=document.getElementById('stop');
@@ -126,7 +126,7 @@ void app
       assert.equal(stopped, 1);
       // While working, Stop is the only control: an icon whose name is spoken, never shown.
       const running = await window.webContents.executeJavaScript(`
-      window.mixdogComputerOverlay({paused:false,resumable:false,generation:7,renderRevision:2});
+      window.cactuscodeComputerOverlay({paused:false,resumable:false,generation:7,renderRevision:2});
       ({ label: document.getElementById('stop').getAttribute('aria-label'),
          text: document.getElementById('stop').textContent,
          buttons: [...document.querySelectorAll('button')].filter((button) => !button.hidden).length })`);
@@ -142,7 +142,7 @@ void app
       new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => {
         const button = document.getElementById('stop');
         button.addEventListener('pointerdown', () => {
-          window.mixdogComputerOverlay({
+          window.cactuscodeComputerOverlay({
             paused:true,generation:7,renderRevision:3,
             title:'일시정지'
           });
@@ -220,7 +220,7 @@ void app
             { error: reason === 'turn_stop' ? 'stop' : '' }
           );
           const observed = await window.webContents.executeJavaScript(`
-          window.mixdogComputerOverlay(${JSON.stringify({ ...presentation, renderRevision: revision++ })});
+          window.cactuscodeComputerOverlay(${JSON.stringify({ ...presentation, renderRevision: revision++ })});
           ({
             title:document.getElementById('title').textContent,
             pillWidth:document.getElementById('pill').getBoundingClientRect().width,
@@ -255,21 +255,21 @@ void app
         }
         await checkOverlayControlHitTarget(window.webContents, '#resume');
       }
-      await window.webContents.executeJavaScript(`window.mixdogComputerControl({action:'configure',seconds:10})`);
+      await window.webContents.executeJavaScript(`window.cactuscodeComputerControl({action:'configure',seconds:10})`);
       assert.equal(seconds, 10);
       assert.equal(
         await window.webContents.executeJavaScript(
-          `window.mixdogComputerControl({action:'configure',seconds:-1}).then(()=>false,()=>true)`
+          `window.cactuscodeComputerControl({action:'configure',seconds:-1}).then(()=>false,()=>true)`
         ),
         true
       );
       // Resume carries the generation the user saw; nothing else is a control.
-      await window.webContents.executeJavaScript(`window.mixdogComputerControl({action:'resume',generation:7})`);
+      await window.webContents.executeJavaScript(`window.cactuscodeComputerControl({action:'resume',generation:7})`);
       assert.deepEqual(resumed, [7]);
       for (const action of ['pause', 'cancel', 'dismiss']) {
         assert.equal(
           await window.webContents.executeJavaScript(
-            `window.mixdogComputerControl({action:${JSON.stringify(action)},generation:7}).then(()=>false,()=>true)`
+            `window.cactuscodeComputerControl({action:${JSON.stringify(action)},generation:7}).then(()=>false,()=>true)`
           ),
           true
         );

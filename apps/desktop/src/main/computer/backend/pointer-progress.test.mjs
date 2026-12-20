@@ -10,7 +10,7 @@ import { RESPONSE_MARKER } from './program.ts';
 
 // macOS and Linux spawn the native backend: the pool names its binary before
 // handing the spawn to these tests' fakes, which never run it.
-process.env.MIXDOG_COMPUTER_BIN ||= 'mixdog-computer';
+process.env.CACTUSCODE_COMPUTER_BIN ||= 'cactuscode-computer';
 
 /** Polls until the condition holds, failing at a deadline instead of hanging. */
 async function until(condition, what, timeoutMs = 10_000) {
@@ -35,7 +35,7 @@ for (const command of [
   { action: 'key', delivery: 'foreground' },
 ])
   test(`${command.action}/${command.delivery} progress remains bound to the pending worker`, async () => {
-    const directory = await mkdtemp(join(tmpdir(), 'mixdog-pointer-progress-'));
+    const directory = await mkdtemp(join(tmpdir(), 'cactuscode-pointer-progress-'));
     const children = [];
     const events = [];
     let request;
@@ -71,7 +71,7 @@ for (const command of [
       await until(() => request !== undefined && pool.powerShellBySession.has('a'), 'the worker request');
       const child = pool.powerShellBySession.get('a');
       assert.equal(request.pointer_feedback, true);
-      const emit = (data) => child.stdout.write(`@@MIXDOG_POINTER@@${JSON.stringify(data)}\n`);
+      const emit = (data) => child.stdout.write(`@@CACTUSCODE_POINTER@@${JSON.stringify(data)}\n`);
       emit({ id: request.id + 100, x: 1, y: 2, held: true });
       emit({ id: request.id, x: 'bad', y: 2, held: true });
       emit({ id: request.id, x: 3100, y: 900, held: true, window_id: 'hwnd:0xBAD' });

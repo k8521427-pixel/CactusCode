@@ -116,7 +116,7 @@ function agentAvatarImages(agentId: string, avatar: CustomAvatar): Promise<Avata
   const files = Object.values(avatar.states);
   return cachedAgentAvatarImages(agentId, files.join('/'), () =>
     Promise.resolve(
-      window.mixdogDesktop?.invokeCapability?.<{
+      window.cactuscodeDesktop?.invokeCapability?.<{
         states?: Record<string, { file?: string; url?: string; poster?: string }>;
       } | null>({ capability: 'getAgentAvatarImage', args: [agentId] })
     ).then((result) => {

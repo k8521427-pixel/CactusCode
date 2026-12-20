@@ -7,7 +7,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { restore } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['Node', 'HTMLElement', 'Event', 'KeyboardEvent', 'navigator'],
 });
 window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
@@ -16,7 +16,7 @@ window.cancelAnimationFrame = (handle) => window.clearTimeout(handle);
 window.HTMLElement.prototype.scrollIntoView = () => {};
 const capabilityCalls = [];
 let master = { installed: true, enabled: true, supported: true };
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   routeAutoEffort: true,
   async invokeCapability(request) {
     capabilityCalls.push(request.capability);
@@ -265,9 +265,9 @@ test('RouteEditor shows the turn resolved effort alongside Auto in trigger, row,
 });
 
 test('a host without per-route Auto hides the switch and never gets effortAuto or +noauto', async (t) => {
-  window.mixdogDesktop.routeAutoEffort = false;
+  window.cactuscodeDesktop.routeAutoEffort = false;
   t.after(() => {
-    window.mixdogDesktop.routeAutoEffort = true;
+    window.cactuscodeDesktop.routeAutoEffort = true;
   });
   await setMaster({ installed: true, enabled: true, supported: true });
   const selections = [];

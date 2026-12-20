@@ -4,16 +4,16 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { MIXDOG_INPUT_TRANSPORT_CSHARP } from './native-source.ts';
+import { CACTUSCODE_INPUT_TRANSPORT_CSHARP } from './native-source.ts';
 
 test('ownership survives an input worker exit and refuses an unacknowledged native prefix', {
   skip: process.platform !== 'win32' && 'Windows only',
   timeout: 30000,
 }, async () => {
-  const directory = mkdtempSync(join(tmpdir(), 'mixdog-owned-input-'));
+  const directory = mkdtempSync(join(tmpdir(), 'cactuscode-owned-input-'));
   const assembly = join(directory, 'ownership.dll');
   const source =
-    MIXDOG_INPUT_TRANSPORT_CSHARP +
+    CACTUSCODE_INPUT_TRANSPORT_CSHARP +
     `
 public static class OwnershipFixture {
   public static void Press(int marker) {

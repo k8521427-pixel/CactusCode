@@ -2,7 +2,7 @@
     "id": "62d2a8f5-a99d-4e05-bd3f-9386b6947b3c",
     "task_name": "terminal-bench/hf-model-inference",
     "trial_name": "hf-model-inference__vjQN4Fr",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/hf-model-inference__vjQN4Fr",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/hf-model-inference__vjQN4Fr",
     "task_id": {
         "org": "terminal-bench",
         "name": "hf-model-inference",

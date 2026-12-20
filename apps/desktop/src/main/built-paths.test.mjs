@@ -12,7 +12,7 @@ import {
 } from './built-paths.ts';
 
 test('built-paths resolves preload and main assets from the main output root regardless of chunk placement', async (t) => {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-built-paths-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-built-paths-'));
   t.after(async () => {
     setMainOutputDir('');
     await rm(root, { recursive: true, force: true });

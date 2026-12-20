@@ -83,8 +83,8 @@ export function DesktopTitlebar() {
   useLayoutEffect(() => {
     if (!bandless) return undefined;
     const root = document.documentElement;
-    root.setAttribute('data-mixdog-titlebar', 'hidden');
-    return () => root.removeAttribute('data-mixdog-titlebar');
+    root.setAttribute('data-cactuscode-titlebar', 'hidden');
+    return () => root.removeAttribute('data-cactuscode-titlebar');
   }, [bandless]);
   const dialogs = useWhatsNewDialogs();
   if (bandless) return dialogs;

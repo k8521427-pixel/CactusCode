@@ -13,7 +13,7 @@ export interface DesktopStatus {
 export type StatusKey = keyof DesktopStatus;
 
 // `refresh` asks the host to re-probe instead of answering from its cache; only
-// the LibreOffice probe has one (an install done outside Mixdog).
+// the LibreOffice probe has one (an install done outside CactusCode).
 const readers: { [K in StatusKey]: (api: StatusApi, refresh: boolean) => Promise<DesktopStatus[K]> | undefined } = {
   settings: (api) => api.readSettings?.(),
   quotaAutoResume: (api) => api.getQuotaAutoResume?.(),

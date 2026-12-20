@@ -2,7 +2,7 @@
     "id": "6da1413e-fe0b-4e70-bb72-976465e117e3",
     "task_name": "terminal-bench/regex-log",
     "trial_name": "regex-log__extdLHG",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/regex-log__extdLHG",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/regex-log__extdLHG",
     "task_id": {
         "org": "terminal-bench",
         "name": "regex-log",

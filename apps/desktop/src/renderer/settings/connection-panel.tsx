@@ -54,7 +54,7 @@ function disconnectLabel(busy: boolean, confirming: boolean): string {
 }
 
 function connectionSection() {
-  return sectionStoreFor(window.mixdogDesktop)?.get('remote');
+  return sectionStoreFor(window.cactuscodeDesktop)?.get('remote');
 }
 
 function inlineConnection(entry: ReturnType<typeof connectionSection>): DesktopRemoteConnectionState | undefined {
@@ -81,7 +81,7 @@ function useConnectionInfo(api: CapabilityApi) {
     const read = api.getRemoteAccessInfo;
     if (!read) return undefined;
     let live = true;
-    const sections = sectionStoreFor(window.mixdogDesktop);
+    const sections = sectionStoreFor(window.cactuscodeDesktop);
     const readState = api.getRemoteConnectionState;
     let generation = 0;
     let activated = false;
@@ -130,7 +130,7 @@ function useConnectionInfo(api: CapabilityApi) {
     // Activation is independent of the roster. A held inline roster needs no
     // page on entry, but a missed push still needs a direct read on the clock.
     const recovery = startSettingsReadRecovery(readFresh, CONNECTION_STALL_MS, false, true);
-    const stopLink = followSettingsReadConnection(window.mixdogDesktop, recovery);
+    const stopLink = followSettingsReadConnection(window.cactuscodeDesktop, recovery);
     const refresh = (): void => {
       generation += 1;
       recovery.replace();
@@ -716,7 +716,7 @@ function ActiveConnectionPanel({ api }: { api: ConnectionPanelApi }) {
   }, [api, enabled, qrReady]);
 
   if (!api.getRemoteAccessInfo) {
-    const remoteServer = (window as unknown as { mixdogRemoteServer?: string }).mixdogRemoteServer;
+    const remoteServer = (window as unknown as { cactuscodeRemoteServer?: string }).cactuscodeRemoteServer;
     const note = renderConnectionNote(
       remoteServer
         ? t('Connected through {{server}}. To add devices, go to Settings → Connection on your PC.', {

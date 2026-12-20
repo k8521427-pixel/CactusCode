@@ -5,7 +5,7 @@
 # Builds pgvector from source via MSVC/nmake, then assembles a self-contained
 # runtime tree (bin + lib + share at root). Final smoke: initdb + CREATE
 # EXTENSION vector + pg_trgm + distance/similarity queries.
-# Produces unsigned staging: dist\mixdog-runtime-win32-x64-pg{pgver}-pgvector{vecver}.tar.gz
+# Produces unsigned staging: dist\cactuscode-runtime-win32-x64-pg{pgver}-pgvector{vecver}.tar.gz
 
 param(
     [switch]$Fresh
@@ -65,7 +65,7 @@ $PgBin = "$PgRoot\bin"
 $PgConfig = "$PgBin\pg_config.exe"
 $VsWhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
 
-$OutputName = "mixdog-runtime-${TARGET_OS}-${TARGET_ARCH}-pg${PG_VERSION}-pgvector${PGVECTOR_VERSION}.tar.gz"
+$OutputName = "cactuscode-runtime-${TARGET_OS}-${TARGET_ARCH}-pg${PG_VERSION}-pgvector${PGVECTOR_VERSION}.tar.gz"
 
 Write-Host "==> Using preinstalled PG: $PgRoot"
 & $PgConfig --version
@@ -131,7 +131,7 @@ else {
 }
 
 Write-Host "==> Assembling minimal runtime layout"
-$StageSummary = Stage-MixdogWindowsPgRuntime `
+$StageSummary = Stage-CactusCodeWindowsPgRuntime `
     -PgRoot $PgRoot `
     -RuntimeDir $RuntimeDir `
     -VectorDll $VectorDllBuilt `
@@ -153,7 +153,7 @@ if (-not (Test-Path "$RuntimeDir\lib\vector.dll")) {
     Write-Error "ASSERT FAILED: vector.dll not found in lib\"
     exit 1
 }
-Assert-MixdogWindowsPgRuntime `
+Assert-CactusCodeWindowsPgRuntime `
     -RuntimeDir $RuntimeDir `
     -PgVectorVersion $PGVECTOR_VERSION
 Write-Host "  PASS runtime layout"
@@ -197,7 +197,7 @@ try {
         Write-Error "FAIL: extversion='$ExtV' expected='$PGVECTOR_VERSION'"
         exit 1
     }
-    $Sim = & "$RuntimeDir\bin\psql.exe" -h 127.0.0.1 -p $SmokePort -U postgres -d postgres -tAc "SELECT similarity('mixdog','mixdig') > 0;"
+    $Sim = & "$RuntimeDir\bin\psql.exe" -h 127.0.0.1 -p $SmokePort -U postgres -d postgres -tAc "SELECT similarity('cactuscode','mixdig') > 0;"
     if ($Sim.Trim() -ne 't') { Write-Error "FAIL: pg_trgm similarity probe returned '$Sim'"; exit 1 }
     Write-Host "  PASS smoke (vector distance + pg_trgm similarity)"
 }
@@ -207,7 +207,7 @@ finally {
 }
 
 Write-Host "==> Creating unsigned staging tarball and sha256 sidecar: $OutputName"
-$Archive = Write-MixdogWindowsRuntimeArchive `
+$Archive = Write-CactusCodeWindowsRuntimeArchive `
     -RuntimeDir $RuntimeDir `
     -DistDir $DistDir `
     -OutputName $OutputName
@@ -222,7 +222,7 @@ Write-Host "==> Re-smoke from extracted tarball (hostile env)"
 $ExtractDir = "$BuildDir\extract-smoke"
 if (Test-Path $ExtractDir) { Remove-Item -Recurse -Force $ExtractDir }
 New-Item -ItemType Directory -Force -Path $ExtractDir | Out-Null
-$TarExe = Get-MixdogWindowsTar
+$TarExe = Get-CactusCodeWindowsTar
 & $TarExe -xzf ($Archive.ArchivePath.Replace('\', '/')) -C ($ExtractDir.Replace('\', '/'))
 if ($LASTEXITCODE -ne 0) { Write-Error "extract failed"; exit 1 }
 

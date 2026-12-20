@@ -19,7 +19,7 @@ export const browserRenderCheckpoint = (background = false) => `(() => new Promi
   frame = requestAnimationFrame(() => { frame = requestAnimationFrame(finish); });
 }))()`;
 
-const MARKS = '(globalThis.__mixdogRenderCheckpoints ||= {})';
+const MARKS = '(globalThis.__cactuscodeRenderCheckpoints ||= {})';
 
 /** Read synchronously: nothing is left awaiting in a page that can never run timers. */
 export const browserRenderCheckpointPoll = (id: number, background = false) => `(() => {

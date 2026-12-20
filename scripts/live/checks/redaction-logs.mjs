@@ -9,7 +9,7 @@ export const name = 'host-forwarding logs hold no secrets';
 const MAX_BYTES = 32 * 1024 * 1024;
 const TEXT_EXT = new Set(['.log', '.txt', '.err', '.out', '.jsonl', '.json', '']);
 /** Files that hold credentials by design and are not logs. */
-const NOT_LOGS = new Set(['daemon.json', 'mixdog-config.json', 'source.json']);
+const NOT_LOGS = new Set(['daemon.json', 'cactuscode-config.json', 'source.json']);
 const REDACTED =
   /^(?:\[?<?\*{3,}>?\]?|\[?redacted\]?|<redacted>|null|undefined|true|false|none|\$\{?\w+\}?|%\w+%|x{4,})$/i;
 const PATTERNS = [

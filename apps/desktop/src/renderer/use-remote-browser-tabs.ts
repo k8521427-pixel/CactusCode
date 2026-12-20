@@ -19,7 +19,7 @@ export function useRemoteBrowserTabs({
   setActionFailure,
   frameTabs,
 }: {
-  api: typeof window.mixdogDesktop;
+  api: typeof window.cactuscodeDesktop;
   active: boolean;
   /** The pane's own page; only a main-workspace page shows tabs. */
   sessionId: string;

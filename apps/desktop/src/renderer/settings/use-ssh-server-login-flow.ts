@@ -113,7 +113,7 @@ export function useSshServerLoginFlow({
       true,
       true
     );
-    const stopLink = followSettingsReadConnection(window.mixdogDesktop, recovery);
+    const stopLink = followSettingsReadConnection(window.cactuscodeDesktop, recovery);
     window.addEventListener('focus', recovery.replace);
     return () => {
       live = false;

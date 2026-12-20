@@ -5,23 +5,23 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import test from 'node:test';
-import { MIXDOG_HOST_CSHARP } from './native-source.ts';
+import { CACTUSCODE_HOST_CSHARP } from './native-source.ts';
 import { PS_RUNTIME } from './ps-runtime.ts';
 
 const windows = { skip: process.platform !== 'win32' && 'Windows only' };
 
 async function runAuditFixture(body) {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-native-audit-state-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-native-audit-state-'));
   try {
     const observation = await readFile(new URL('./sources/InputObservation.cs', import.meta.url), 'utf8');
     const stateMethods = observation.slice(observation.indexOf('  public static void Begin()'));
-    const messageMethods = MIXDOG_HOST_CSHARP.slice(
-      MIXDOG_HOST_CSHARP.indexOf('  static UIntPtr SendMessageValue('),
-      MIXDOG_HOST_CSHARP.indexOf('  static Action BindBackgroundRelease(')
+    const messageMethods = CACTUSCODE_HOST_CSHARP.slice(
+      CACTUSCODE_HOST_CSHARP.indexOf('  static UIntPtr SendMessageValue('),
+      CACTUSCODE_HOST_CSHARP.indexOf('  static Action BindBackgroundRelease(')
     );
-    const pointerMethods = MIXDOG_HOST_CSHARP.slice(
-      MIXDOG_HOST_CSHARP.indexOf('  public static void AssertCursorPosition('),
-      MIXDOG_HOST_CSHARP.indexOf('  static void AssertDragTarget(')
+    const pointerMethods = CACTUSCODE_HOST_CSHARP.slice(
+      CACTUSCODE_HOST_CSHARP.indexOf('  public static void AssertCursorPosition('),
+      CACTUSCODE_HOST_CSHARP.indexOf('  static void AssertDragTarget(')
     );
     await writeFile(
       join(directory, 'fixture.cs'),

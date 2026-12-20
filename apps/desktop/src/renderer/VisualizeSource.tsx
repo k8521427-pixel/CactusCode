@@ -37,7 +37,7 @@ export function VisualizeSource({
   useEffect(() => {
     if (pane.inline) return;
     let alive = true;
-    const read = window.mixdogDesktop?.visualizePaneText;
+    const read = window.cactuscodeDesktop?.visualizePaneText;
     (read ? read(sessionId, tabId, index) : Promise.reject(new WordedError(t('Source unavailable')))).then(
       (text) => alive && setLoaded(text),
       (reason: unknown) => alive && setError(reason)

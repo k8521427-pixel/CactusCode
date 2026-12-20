@@ -1,9 +1,9 @@
 import { loadWindowModule } from '../../native-module';
 
-/** Windows gives LockSetForegroundWindow only to a process that may set the foreground, and lifts the lock on the user's Alt key or click; this process, hosting the bridge, is the foreground process while the user works in a Mixdog window. */
-export const FOREGROUND_LOCK_LINE_PREFIX = '@@MIXDOG_FGLOCK@@';
+/** Windows gives LockSetForegroundWindow only to a process that may set the foreground, and lifts the lock on the user's Alt key or click; this process, hosting the bridge, is the foreground process while the user works in a CactusCode window. */
+export const FOREGROUND_LOCK_LINE_PREFIX = '@@CACTUSCODE_FGLOCK@@';
 /** Lease answers on a worker's stdin (MixForegroundLockHost.ReplyPrefix). */
-export const FOREGROUND_LOCK_REPLY_PREFIX = '@@MIXDOG_FGLOCK_REPLY@@';
+export const FOREGROUND_LOCK_REPLY_PREFIX = '@@CACTUSCODE_FGLOCK_REPLY@@';
 /** No lease holds every other app's foreground changes for longer. */
 const MAX_HOLD_MS = 1_000;
 const MAX_ID = 2 ** 31 - 1;
@@ -332,7 +332,7 @@ export function createHostForegroundLock(runtime: ForegroundLeaseRuntime): HostF
   };
 }
 
-/** The lease functions of mixdog_window.node (native/mixdog-window, foreground_lease.rs). */
+/** The lease functions of cactuscode_window.node (native/cactuscode-window, foreground_lease.rs). */
 export interface LeaseNative {
   /** Starts the lease thread; `onEvent` gets the JSON of each lease end it reports. Throws when one is running. */
   leaseStart(onEvent: (event: string) => void): void;
@@ -441,7 +441,7 @@ export function nativeForegroundLease(load: () => LeaseNative): ForegroundLeaseR
         return loaded;
       } catch (error) {
         loadError = new Error(`The foreground-lease module could not be loaded: ${failureOf(error)}`);
-        console.error(`[mixdog-window] ${loadError.message}. Computer Use runs without foreground-lock leases.`);
+        console.error(`[cactuscode-window] ${loadError.message}. Computer Use runs without foreground-lock leases.`);
       }
     }
     throw loadError;
@@ -454,7 +454,7 @@ export function nativeForegroundLease(load: () => LeaseNative): ForegroundLeaseR
 
 let leaseLibrary: string | undefined;
 
-/** The path of mixdog_window.node (window-mica.ts `micaLibraryPath`) that the
+/** The path of cactuscode_window.node (window-mica.ts `micaLibraryPath`) that the
  *  process's lease owner loads; set once at startup. */
 export function setForegroundLeaseLibrary(library: string): void {
   leaseLibrary = library;
@@ -476,7 +476,7 @@ export function nextLeaseInstance(): number {
 export function processForegroundLock(
   runtime: () => ForegroundLeaseRuntime = () =>
     nativeForegroundLease(() => {
-      if (!leaseLibrary) throw new Error('the path of mixdog_window.node was not set');
+      if (!leaseLibrary) throw new Error('the path of cactuscode_window.node was not set');
       return loadLeaseNative(leaseLibrary);
     })
 ): HostForegroundLock {

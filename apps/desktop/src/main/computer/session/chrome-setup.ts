@@ -15,7 +15,7 @@ export interface ChromeRemoteDebuggingTarget {
 
 export interface ChromeRemoteDebuggingSetup extends ChromeRemoteDebuggingTarget {
   openedSetupPage: boolean;
-  enabledByMixdog: boolean;
+  enabledByCactusCode: boolean;
 }
 
 export interface ChromeRemoteDebuggingHost {
@@ -280,7 +280,7 @@ async function prepareChromeRemoteDebugging(
   return {
     ...target,
     openedSetupPage: result.openedSetupPage,
-    enabledByMixdog: result.changed,
+    enabledByCactusCode: result.changed,
   };
 }
 
@@ -373,7 +373,7 @@ async function releaseChromeRemoteDebugging(
 ): Promise<void> {
   let openedSetupPage = false;
   try {
-    if (setup.enabledByMixdog) {
+    if (setup.enabledByCactusCode) {
       const result = await setChromeRemoteDebugging(host, setup, false);
       openedSetupPage = result.openedSetupPage;
     }

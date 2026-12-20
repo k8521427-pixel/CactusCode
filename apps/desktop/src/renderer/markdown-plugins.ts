@@ -700,10 +700,10 @@ export function linkedLocalPaths(markdown: string): string[] {
   return [...found];
 }
 
-/** A bare `mixdog://session/…` in prose (GFM links only web addresses), up to whitespace, `<`
+/** A bare `cactuscode://session/…` in prose (GFM links only web addresses), up to whitespace, `<`
  *  or non-ASCII text (a particle written straight after it). It is linked only when, less
  *  trailing sentence punctuation, it is a session link as a whole. */
-const PROSE_SESSION_LINK = /(?<![\w-])mixdog:\/\/session\/[\x21-\x3b\x3d-\x7e]*/gi;
+const PROSE_SESSION_LINK = /(?<![\w-])cactuscode:\/\/session\/[\x21-\x3b\x3d-\x7e]*/gi;
 const TRAILING_PUNCTUATION = /[?!.,:;'")\]]+$/;
 
 /** Links the session links written as plain text, each piece placed at its source. Code and

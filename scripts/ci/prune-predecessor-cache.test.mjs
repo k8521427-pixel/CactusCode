@@ -14,7 +14,7 @@ const REF = 'refs/heads/main';
 const SHA_OLD = '1111111111111111111111111111111111111111';
 const SHA_HEAD = '2222222222222222222222222222222222222222';
 const SHA_NEWER = '3333333333333333333333333333333333333333';
-const PREFIX = 'mixdogd-dev-linux-X64-dev-controls-';
+const PREFIX = 'cactusd-dev-linux-X64-dev-controls-';
 const KEY_OLD = `${PREFIX}1111111`;
 const KEY_NEW = `${PREFIX}2222222`;
 const KEY_NEWER = `${PREFIX}3333333`;
@@ -24,17 +24,17 @@ test('familyOfKey groups successive versions per family without collapsing disti
   const h2 = 'b'.repeat(64);
   assert.equal(familyOfKey(`${PREFIX}${h1}`), familyOfKey(`${PREFIX}${h2}`));
   for (const flavor of ['zstd', 'gzip']) {
-    const prefix = `mixdogd-dev-windows-X64-${flavor}-dev-controls-`;
+    const prefix = `cactusd-dev-windows-X64-${flavor}-dev-controls-`;
     assert.equal(familyOfKey(`${prefix}${h1}`), prefix.toLowerCase());
   }
-  assert.equal(familyOfKey(`mixdogd-dev-linux-X64-nonshipping-${h1}`), 'mixdogd-dev-linux-x64-nonshipping-');
+  assert.equal(familyOfKey(`cactusd-dev-linux-X64-nonshipping-${h1}`), 'cactusd-dev-linux-x64-nonshipping-');
   assert.equal(
-    familyOfKey(`mixdogd-dev-linux-X64-nonshipping-${h1}`),
-    familyOfKey(`mixdogd-dev-linux-X64-nonshipping-${h2}`)
+    familyOfKey(`cactusd-dev-linux-X64-nonshipping-${h1}`),
+    familyOfKey(`cactusd-dev-linux-X64-nonshipping-${h2}`)
   );
   assert.notEqual(
     familyOfKey(`${PREFIX}${h1}`),
-    familyOfKey(`mixdogd-dev-linux-X64-nonshipping-${h1}`)
+    familyOfKey(`cactusd-dev-linux-X64-nonshipping-${h1}`)
   );
   assert.notEqual(
     familyOfKey(`core-release-linux-X64-shipping-${h1}`),
@@ -49,12 +49,12 @@ test('familyOfKey groups successive versions per family without collapsing disti
     familyOfKey(`desktop-secure-desktop-v1-x64-windows-2022-${h2}-signer-ffffffffffffffff`)
   );
   assert.equal(
-    familyOfKey(`desktop-main-native-v1-darwin-x64-mixdog-m4-gate-rust1.99.1-${h1}-${h2}`),
-    familyOfKey(`desktop-main-native-v1-darwin-x64-mixdog-m4-gate-rust1.99.2-${h2}-${h1}`)
+    familyOfKey(`desktop-main-native-v1-darwin-x64-cactuscode-m4-gate-rust1.99.1-${h1}-${h2}`),
+    familyOfKey(`desktop-main-native-v1-darwin-x64-cactuscode-m4-gate-rust1.99.2-${h2}-${h1}`)
   );
   assert.notEqual(
-    familyOfKey(`desktop-main-native-v1-darwin-x64-mixdog-m4-gate-rust1.99.1-${h1}-${h2}`),
-    familyOfKey(`desktop-main-native-v1-darwin-arm64-mixdog-m4-gate-rust1.99.1-${h1}-${h2}`)
+    familyOfKey(`desktop-main-native-v1-darwin-x64-cactuscode-m4-gate-rust1.99.1-${h1}-${h2}`),
+    familyOfKey(`desktop-main-native-v1-darwin-arm64-cactuscode-m4-gate-rust1.99.1-${h1}-${h2}`)
   );
   assert.equal(familyOfKey('trusted-signing-module-v1-2026-11'), familyOfKey('trusted-signing-module-v1-2026-12'));
   assert.equal(familyOfKey(`office-debs-v1-ARM64-${h1}`), familyOfKey(`office-debs-v1-ARM64-${h2}`));
@@ -84,7 +84,7 @@ test('selectPredecessors selects older entries in the same family and ref, ignor
     {
       id: 5,
       ref: REF,
-      key: 'mixdogd-deps-linux-X64-abc',
+      key: 'cactusd-deps-linux-X64-abc',
       created_at: '2026-12-04T16:00:00Z',
       size_in_bytes: 700_000_000,
     },
@@ -203,7 +203,7 @@ test('sweepRefCaches skips pruning when run SHA is not the current ref head (non
     throw new Error(`should not list or delete when not ref head: ${url}`);
   };
   const result = await sweepRefCaches({
-    repo: 'tribgames/mixdog',
+    repo: 'k8521427-pixel/CactusCode',
     ref: REF,
     expectedSha: SHA_OLD,
     runStartedAt: '2026-12-04T18:00:00Z',
@@ -244,7 +244,7 @@ test('sweepRefCaches aborts before deleting if a newer commit lands while listin
     throw new Error(`unexpected request ${url}`);
   };
   const result = await sweepRefCaches({
-    repo: 'tribgames/mixdog',
+    repo: 'k8521427-pixel/CactusCode',
     ref: REF,
     expectedSha: SHA_HEAD,
     runStartedAt: '2026-12-04T17:55:00Z',
@@ -285,7 +285,7 @@ test('prunePredecessorCaches paginates, deletes older entries, and tolerates 404
   const warnings = [];
   const logs = [];
   const result = await prunePredecessorCaches({
-    repo: 'tribgames/mixdog',
+    repo: 'k8521427-pixel/CactusCode',
     ref: REF,
     key: KEY_NEW,
     prefix: PREFIX,
@@ -307,7 +307,7 @@ test('prunePredecessorCaches paginates, deletes older entries, and tolerates 404
 test('prunePredecessorCaches warns without throwing on HTTP 403 or network error', async () => {
   const warnings = [];
   const result403 = await prunePredecessorCaches({
-    repo: 'tribgames/mixdog',
+    repo: 'k8521427-pixel/CactusCode',
     ref: REF,
     key: KEY_NEW,
     prefix: PREFIX,
@@ -321,7 +321,7 @@ test('prunePredecessorCaches warns without throwing on HTTP 403 or network error
 
   const warningsNet = [];
   const resultNet = await prunePredecessorCaches({
-    repo: 'tribgames/mixdog',
+    repo: 'k8521427-pixel/CactusCode',
     ref: REF,
     key: KEY_NEW,
     prefix: PREFIX,

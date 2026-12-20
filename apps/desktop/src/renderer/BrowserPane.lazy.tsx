@@ -217,7 +217,7 @@ export function browserHeaderActions({
       icon: ExternalLink,
       separatorBefore: true,
       disabled: !currentUrl,
-      onSelect: () => void window.mixdogDesktop?.openExternal(currentUrl),
+      onSelect: () => void window.cactuscodeDesktop?.openExternal(currentUrl),
     });
   }
   if (onOpenInMain) {
@@ -328,7 +328,7 @@ function DesktopBrowserPane({
   const [viewportPresetId, setViewportPresetId] = useState<BrowserViewportPresetId>(
     () => readBrowserViewportPreset(window.localStorage, sessionId).id
   );
-  const desktopApi = window.mixdogDesktop;
+  const desktopApi = window.cactuscodeDesktop;
   const {
     credentialBusy,
     credentialMenuOpen,
@@ -436,7 +436,7 @@ function DesktopBrowserPane({
           actions={headerActions}
           external={{
             label: t('Open in system browser'),
-            onOpen: currentUrl ? () => void window.mixdogDesktop?.openExternal(currentUrl) : undefined,
+            onOpen: currentUrl ? () => void window.cactuscodeDesktop?.openExternal(currentUrl) : undefined,
           }}
           left={
             <BrowserTabStrip
@@ -588,7 +588,7 @@ function DesktopBrowserPane({
 }
 
 export default function BrowserPane(props: BrowserPaneProps) {
-  if (typeof window.mixdogDesktop?.remoteBrowserStream === 'function') {
+  if (typeof window.cactuscodeDesktop?.remoteBrowserStream === 'function') {
     return <RemoteViewerBrowserPane {...props} />;
   }
   return <ViewerBrowserPane {...props} />;
@@ -603,7 +603,7 @@ function useShownBorrowedTab(props: BrowserPaneProps) {
   // a failed open (it carries `error`) opened nothing, so the owner's tab stays.
   useEffect(
     () =>
-      window.mixdogDesktop?.onBrowserOpenRequested?.((request) => {
+      window.cactuscodeDesktop?.onBrowserOpenRequested?.((request) => {
         if (request?.sessionId === props.sessionId && request.reveal === true && !request.error) {
           clearBorrowedBrowserTab(props.sessionId);
         }

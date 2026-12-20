@@ -44,12 +44,12 @@ const STUBS: Record<string, string> = {
 registerHooks({
   resolve(specifier, context, next) {
     return specifier in STUBS
-      ? { url: `mixdog-stub:${specifier}`, format: 'module', shortCircuit: true }
+      ? { url: `cactuscode-stub:${specifier}`, format: 'module', shortCircuit: true }
       : next(specifier, context);
   },
   load(url, context, next) {
-    const stub = STUBS[url.replace('mixdog-stub:', '')];
-    return url.startsWith('mixdog-stub:') ? { format: 'module', source: stub, shortCircuit: true } : next(url, context);
+    const stub = STUBS[url.replace('cactuscode-stub:', '')];
+    return url.startsWith('cactuscode-stub:') ? { format: 'module', source: stub, shortCircuit: true } : next(url, context);
   },
 });
 
@@ -90,7 +90,7 @@ async function boot(options: {
   } as Record<string, unknown>);
   const win = dom.window as unknown as Record<string, unknown>;
   win.setTimeout = (fn: () => void, ms: number) => timers.push({ fn, ms });
-  win.mixdogNative = {
+  win.cactuscodeNative = {
     platform: 'android',
     call: async (method: string) => (method === 'getAppUpdate' ? (options.update ?? null) : null),
   };
@@ -199,11 +199,11 @@ const drainTraversal = (b: Boot) => {
   }
 };
 const win = () => (globalThis as unknown as { window: Window }).window;
-const backState = () => (win().history.state as { mixdogBack?: boolean } | null)?.mixdogBack;
+const backState = () => (win().history.state as { cactuscodeBack?: boolean } | null)?.cactuscodeBack;
 /** MainActivity's real BACK_SCRIPT, joined from its Java string literals. */
 const BACK_SCRIPT = (() => {
   const java = readFileSync(
-    new URL('../android/app/src/main/java/io/mixdog/app/MainActivity.java', import.meta.url),
+    new URL('../android/app/src/main/java/io/cactuscode/app/MainActivity.java', import.meta.url),
     'utf8'
   );
   const decl = `${/BACK_SCRIPT =([\s\S]*?)";/u.exec(java)?.[1] ?? ''}"`;

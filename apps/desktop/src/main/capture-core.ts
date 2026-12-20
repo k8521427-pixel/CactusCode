@@ -28,7 +28,7 @@ export function captureProfile(userData: string): CaptureProfile {
     runtime: join(root, 'runtime'),
     bridges: join(root, 'bridges'),
     project: join(root, 'project'),
-    config: join(root, 'data', 'mixdog-config.json'),
+    config: join(root, 'data', 'cactuscode-config.json'),
   };
 }
 
@@ -41,20 +41,20 @@ export function captureCoreEnvironment(
   const env: NodeJS.ProcessEnv = {};
   for (const [key, value] of Object.entries(base)) {
     // The names the app and the core own are the parent's; only the binary the harness named is kept.
-    if (!/^(MIXDOG_|MIXDOGD_)/i.test(key) || key.toUpperCase() === 'MIXDOGD_BIN') env[key] = value;
+    if (!/^(CACTUSCODE_|CACTUSD_)/i.test(key) || key.toUpperCase() === 'CACTUSD_BIN') env[key] = value;
   }
   return {
     ...env,
-    MIXDOG_DESKTOP_USER_DATA: profile.root,
-    MIXDOG_HOME: profile.home,
-    MIXDOG_CONFIG_DIR: profile.home,
-    MIXDOG_USER_DATA_BACKUP_ROOT: join(profile.home, 'backups', 'user-data'),
-    MIXDOG_DATA_DIR: profile.data,
-    MIXDOG_RUNTIME_ROOT: profile.runtime,
-    MIXDOG_BRIDGE_DISCOVERY_DIR: profile.bridges,
-    MIXDOG_PROJECTS_FILE: join(profile.root, 'projects.json'),
-    MIXDOG_DISABLE_PROJECT_MARKERS: '1',
-    MIXDOG_RELAY_URL: 'off',
+    CACTUSCODE_DESKTOP_USER_DATA: profile.root,
+    CACTUSCODE_HOME: profile.home,
+    CACTUSCODE_CONFIG_DIR: profile.home,
+    CACTUSCODE_USER_DATA_BACKUP_ROOT: join(profile.home, 'backups', 'user-data'),
+    CACTUSCODE_DATA_DIR: profile.data,
+    CACTUSCODE_RUNTIME_ROOT: profile.runtime,
+    CACTUSCODE_BRIDGE_DISCOVERY_DIR: profile.bridges,
+    CACTUSCODE_PROJECTS_FILE: join(profile.root, 'projects.json'),
+    CACTUSCODE_DISABLE_PROJECT_MARKERS: '1',
+    CACTUSCODE_RELAY_URL: 'off',
   };
 }
 
@@ -150,8 +150,8 @@ export async function startCaptureCore(
   dependencies: CaptureCoreDependencies = {}
 ): Promise<CaptureCore> {
   const baseEnv = dependencies.baseEnv ?? process.env;
-  const bin = dependencies.bin ?? baseEnv.MIXDOGD_BIN ?? '';
-  if (!bin) throw new Error('The capture core needs MIXDOGD_BIN to name the built mixdogd.');
+  const bin = dependencies.bin ?? baseEnv.CACTUSD_BIN ?? '';
+  if (!bin) throw new Error('The capture core needs CACTUSD_BIN to name the built cactusd.');
   const profile = captureProfile(userData);
   for (const directory of [profile.home, profile.data, profile.runtime, profile.bridges, profile.project]) {
     mkdirSync(directory, { recursive: true });

@@ -41,8 +41,8 @@ export function inspectRenderer(rendererDir) {
     return readFileSync(path, 'utf8');
   };
   const document = readSmall('index.html');
-  const version = /<meta name="mixdog-shell-version" content="([a-f0-9]{64})">/.exec(document)?.[1];
-  const declared = /<meta name="mixdog-shell-assets" content="([^"]+)">/.exec(document)?.[1];
+  const version = /<meta name="cactuscode-shell-version" content="([a-f0-9]{64})">/.exec(document)?.[1];
+  const declared = /<meta name="cactuscode-shell-assets" content="([^"]+)">/.exec(document)?.[1];
   if (!version || !declared) throw new Error('renderer release metadata missing');
   for (const asset of declared.split(',')) requireAsset(asset);
   // Cover the actual entry, styles and install metadata too; a stale metadata

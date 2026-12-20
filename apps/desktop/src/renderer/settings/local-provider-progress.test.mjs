@@ -6,7 +6,7 @@ import { installTestDom } from '../test-support/test-dom.mjs';
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
   jsdom: {
-    url: 'https://mixdog.test/',
+    url: 'https://cactuscode.test/',
     pretendToBeVisual: true,
   },
   expose: ['HTMLElement', 'Event'],
@@ -22,7 +22,7 @@ window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventL
 // Tool-module state reaches the panel as the core's `toolModules` section; a test pushes it through this source.
 let pushSections = () => {};
 let sectionRevision = 0;
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   setTitleBarDimmed() {},
   rendererDiagnostic() {},
   sections: {
@@ -34,7 +34,7 @@ window.mixdogDesktop = {
   },
 };
 const { sectionStoreFor } = await import('../section-store.ts');
-sectionStoreFor(window.mixdogDesktop);
+sectionStoreFor(window.cactuscodeDesktop);
 const pushToolModules = (value) =>
   act(async () =>
     pushSections({

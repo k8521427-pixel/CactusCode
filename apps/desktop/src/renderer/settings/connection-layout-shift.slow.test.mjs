@@ -78,7 +78,7 @@ test('opening Settings → Connection does not shift the page when its data arri
       jsx: 'automatic',
       define: {
         'process.env.NODE_ENV': '"production"',
-        'import.meta.url': '"http://mixdog.test/assets/index.js"',
+        'import.meta.url': '"http://cactuscode.test/assets/index.js"',
       },
       // Settings → Display imports the skin pictures; like Vite, each becomes
       // an asset URL string.

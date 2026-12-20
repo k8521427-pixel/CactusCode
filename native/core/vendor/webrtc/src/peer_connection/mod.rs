@@ -74,7 +74,7 @@ use driver::{
 use rtc::data_channel::{RTCDataChannelId, RTCDataChannelInit};
 use rtc::peer_connection::transport::RTCIceServerTransportProtocol;
 
-/// mixdog: holds the TURN transaction timeouts of one kind of transport until released, so tests
+/// cactuscode: holds the TURN transaction timeouts of one kind of transport until released, so tests
 /// can order what they observe ahead of a timeout without relying on a wall-clock margin.
 #[derive(Default)]
 pub struct TurnTimeoutGate {
@@ -132,7 +132,7 @@ impl TurnTimeoutGate {
     }
 }
 
-/// mixdog: callback invoked when a single TURN gatherer finishes gathering.
+/// cactuscode: callback invoked when a single TURN gatherer finishes gathering.
 pub(crate) type TurnGathererFinishedCallback =
     Arc<dyn Fn(RTCIceServerTransportProtocol) + Send + Sync>;
 use rtc::ice::mdns::MulticastDnsMode;
@@ -252,15 +252,15 @@ pub struct PeerConnectionBuilder<A: ToSocketAddrs> {
     /// Held rather than forwarded immediately, so [`build`](Self::build) can resolve the crypto
     /// provider and inject it before the core connection is constructed — see there for why.
     setting_engine: SettingEngine,
-    /// mixdog
+    /// cactuscode
     turn_tls_config: Option<Arc<rustls::ClientConfig>>,
-    /// mixdog
+    /// cactuscode
     turn_rto: Option<Duration>,
-    /// mixdog
+    /// cactuscode
     turn_reliable_transaction_timeout: Option<Duration>,
-    /// mixdog
+    /// cactuscode
     turn_timeout_gate: Option<Arc<TurnTimeoutGate>>,
-    /// mixdog
+    /// cactuscode
     on_turn_gatherer_finished: Option<TurnGathererFinishedCallback>,
 }
 
@@ -322,7 +322,7 @@ impl<A: ToSocketAddrs> PeerConnectionBuilder<A> {
         self
     }
 
-    /// mixdog: how the server of a `turns:` url is verified.
+    /// cactuscode: how the server of a `turns:` url is verified.
     ///
     /// The connection uses this configuration as given: its roots, its verifier and its crypto
     /// provider are the caller's, and the name checked is the url's host (an IP-literal url is
@@ -333,25 +333,25 @@ impl<A: ToSocketAddrs> PeerConnectionBuilder<A> {
         self
     }
 
-    /// mixdog: initial retransmission interval for UDP TURN transactions (`None` keeps the 200 ms default).
+    /// cactuscode: initial retransmission interval for UDP TURN transactions (`None` keeps the 200 ms default).
     pub fn with_turn_rto(mut self, rto: Duration) -> Self {
         self.turn_rto = Some(rto);
         self
     }
 
-    /// mixdog: timeout for TCP/TLS TURN transactions (`None` keeps RFC 8489 Ti, 39.5 s).
+    /// cactuscode: timeout for TCP/TLS TURN transactions (`None` keeps RFC 8489 Ti, 39.5 s).
     pub fn with_turn_reliable_transaction_timeout(mut self, timeout: Duration) -> Self {
         self.turn_reliable_transaction_timeout = Some(timeout);
         self
     }
 
-    /// mixdog: holds the gate's TURN transaction timeouts until it is released.
+    /// cactuscode: holds the gate's TURN transaction timeouts until it is released.
     pub fn with_turn_timeout_gate(mut self, gate: Arc<TurnTimeoutGate>) -> Self {
         self.turn_timeout_gate = Some(gate);
         self
     }
 
-    /// mixdog: invoked after any single TURN gatherer finishes (allocated, errored, or timed out)
+    /// cactuscode: invoked after any single TURN gatherer finishes (allocated, errored, or timed out)
     /// and the driver has drained any resulting ICE events.
     pub fn with_on_turn_gatherer_finished(
         mut self,
@@ -892,7 +892,7 @@ pub(crate) struct PeerConnectionRef {
     /// that closes the reactor-thread leak window; the `Close` event is only the
     /// fast wake.
     pub(crate) closing: AtomicBool,
-    /// mixdog: wakes the driver to read `closing`. A queue of one, for nothing else, so the wake
+    /// cactuscode: wakes the driver to read `closing`. A queue of one, for nothing else, so the wake
     /// never waits for room on `driver_event_tx` (whose only consumer may be the task that is
     /// closing, from a callback) and is never lost to a full one.
     pub(crate) close_wake: Sender<()>,
@@ -1027,7 +1027,7 @@ fn will_restart_ice(core: &RTCPeerConnection, desc: &RTCSessionDescription) -> b
 const WRITE_YIELD_INTERVAL: usize = 128;
 
 impl PeerConnectionRef {
-    /// mixdog: tells the driver to stop: it releases its TURN allocations and returns. `closing`
+    /// cactuscode: tells the driver to stop: it releases its TURN allocations and returns. `closing`
     /// is the durable signal; the two sends only make the driver read it now.
     fn signal_close(&self) {
         self.closing.store(true, Ordering::Release);
@@ -1247,7 +1247,7 @@ impl Drop for PeerConnectionImpl {
         // connection dropped without an explicit `close()` stops its driver all the same: the
         // driver releases the allocations and returns at the top of its next loop iteration.
         //
-        // mixdog: upstream did this for the pooled-reactor case only and left a driver on the
+        // cactuscode: upstream did this for the pooled-reactor case only and left a driver on the
         // general runtime running.
         self.inner.signal_close();
     }
@@ -1262,7 +1262,7 @@ impl PeerConnection for PeerConnectionImpl {
             let mut core = self.inner.core.lock().await;
             core.close()?;
         }
-        // mixdog: the wake is not awaited on `driver_event_tx`. Called from a callback, this
+        // cactuscode: the wake is not awaited on `driver_event_tx`. Called from a callback, this
         // runs on the driver task, the queue's only consumer: waiting for room there could not
         // end. `closing` is what stops the driver, and its wake has a queue of its own.
         self.inner.signal_close();

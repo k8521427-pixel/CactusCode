@@ -352,7 +352,7 @@ test('native storage and permission failures keep their reasons', async () => {
 });
 
 const MEDIA = { assetId: 'lease-asset', variant: 'download', expiresAt: 0 };
-const LANE_URL = 'https://mixdog.test/__mixdog-download__/lease-asset?v=v1';
+const LANE_URL = 'https://cactuscode.test/__cactuscode-download__/lease-asset?v=v1';
 
 test('a browser with a confirmed media lane hands the lease URL to a download, reading nothing itself', async () => {
   const host = fakeHost({ size: 200 * 1024 * 1024, media: MEDIA });
@@ -538,7 +538,7 @@ test('without the lane a file over the Blob limit is refused before any byte mov
   const failure = await run(env).catch((reason) => reason);
   assert.ok(failure instanceof FileSaveError);
   assert.equal(failure.reason, 'browser-too-large');
-  assert.match(fileDownloadFailureMessage(failure), /Update Mixdog on the PC and on this device/);
+  assert.match(fileDownloadFailureMessage(failure), /Update CactusCode on the PC and on this device/);
   assert.deepEqual(methods(host.calls), ['authorize', 'begin', 'abort']);
   assert.equal(delivered.length, 0);
 

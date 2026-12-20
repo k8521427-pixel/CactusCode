@@ -29,9 +29,9 @@ test('extractSessionId prefers the labelled id, then any sess_ token', () => {
 test('readUnifiedConfig returns an object, and {} for a missing or non-object file', () => {
   withDir((dir) => {
     assert.deepEqual(readUnifiedConfig(dir), {});
-    writeFileSync(join(dir, 'mixdog-config.json'), '{"a":1}');
+    writeFileSync(join(dir, 'cactuscode-config.json'), '{"a":1}');
     assert.deepEqual(readUnifiedConfig(dir), { a: 1 });
-    writeFileSync(join(dir, 'mixdog-config.json'), 'null');
+    writeFileSync(join(dir, 'cactuscode-config.json'), 'null');
     assert.deepEqual(readUnifiedConfig(dir), {});
   });
 });

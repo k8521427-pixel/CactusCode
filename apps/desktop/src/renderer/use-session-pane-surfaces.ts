@@ -173,7 +173,7 @@ function useAgentSessionPanels(tabSessionIds: readonly string[]) {
   const hasAgentSessionPanels = agentSessionPanels.size > 0;
   useEffect(() => {
     if (!hasAgentSessionPanels) return undefined;
-    const poolStore = agentPoolStore(window.mixdogDesktop);
+    const poolStore = agentPoolStore(window.cactuscodeDesktop);
     startAgentPool(poolStore);
     const reconcile = () => reconcileAgentSessionPanels(poolStore.getView());
     reconcile();
@@ -188,7 +188,7 @@ function useAgentSessionPanels(tabSessionIds: readonly string[]) {
       lastReconciled.current = { view: null, panels: null, tabs: null };
       return;
     }
-    reconcileAgentSessionPanels(agentPoolStore(window.mixdogDesktop).getView(), tabSessions);
+    reconcileAgentSessionPanels(agentPoolStore(window.cactuscodeDesktop).getView(), tabSessions);
   }, [agentSessionPanels, tabSessions, heldAgentLanes, agentPanelIdentities, reconcileAgentSessionPanels]);
   const shownAgentSessionPanels = useMemo(
     () => agentSessionPanelsShown(agentSessionPanels, tabSessions),
@@ -332,7 +332,7 @@ export function useSessionPaneSurfaces(tabSessionIds: readonly string[] = []) {
   const phone = useMobileRemoteSurface();
   const [routinesTile, setRoutinesTile] = useState(readRoutinesTilePreference);
   const { values: routineReferences } = useSidebarReferences(
-    window.mixdogDesktop,
+    window.cactuscodeDesktop,
     ROUTINE_OWNER_KEYS,
     !phone && routinesTile === null
   );
@@ -363,7 +363,7 @@ export function useSessionPaneSurfaces(tabSessionIds: readonly string[] = []) {
         (shown) => shown.sessionId === target.sessionId
       );
       if (!alreadyShown) agentPanelIdentities.delete(target.sessionId);
-      const view = agentPoolStore(window.mixdogDesktop).getView();
+      const view = agentPoolStore(window.cactuscodeDesktop).getView();
       if (view) recordAgentSessionPanelIdentities(agentPanelIdentities, new Map([[hostSessionId, target]]), view);
       const formerHosts = [...agentSessionPanelsRef.current].flatMap(([host, shown]) =>
         host !== hostSessionId && shown.sessionId === target.sessionId ? [host] : []
@@ -464,7 +464,7 @@ export function useSessionPaneSurfaces(tabSessionIds: readonly string[] = []) {
 
   useEffect(
     () =>
-      window.mixdogDesktop?.onBrowserRemoteViewerChanged?.((change) => {
+      window.cactuscodeDesktop?.onBrowserRemoteViewerChanged?.((change) => {
         noteBrowserRemoteViewer(change);
         browserSurfaces.setRemoteViewed(String(change?.sessionId || ''), change?.active === true);
       }),
@@ -473,7 +473,7 @@ export function useSessionPaneSurfaces(tabSessionIds: readonly string[] = []) {
 
   useEffect(
     () =>
-      window.mixdogDesktop?.onBrowserSessionReleased?.((sessionId, reason) => {
+      window.cactuscodeDesktop?.onBrowserSessionReleased?.((sessionId, reason) => {
         if (reason !== 'unloaded') {
           releaseBrowserPageRequests(sessionId);
           hideBrowserSurface(sessionId);

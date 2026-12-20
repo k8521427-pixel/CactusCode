@@ -6,7 +6,7 @@ import { installTestDom } from '../test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['Element', 'HTMLElement', 'KeyboardEvent', 'MouseEvent', 'Event', 'navigator'],
 });
 window.requestAnimationFrame = (callback) => window.setTimeout(callback, 0);
@@ -20,7 +20,7 @@ globalThis.ResizeObserver = window.ResizeObserver = class {
 const { TerminalScrollbackGroup } = await import('./general-panel.tsx');
 const { getTerminalScrollback } = await import('../terminal-scrollback-preference.ts');
 
-const STORAGE_KEY = 'mixdog.desktop.terminal-scrollback.v1';
+const STORAGE_KEY = 'cactuscode.desktop.terminal-scrollback.v1';
 
 test('Settings › General › Terminal sets the scrollback from the fixed choices, 10,000 lines by default', async () => {
   window.localStorage.removeItem(STORAGE_KEY);

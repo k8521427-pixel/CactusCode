@@ -12,7 +12,7 @@ import {
 import { usePageHideFlush } from './layout-persistence';
 import { BOTTOM_SHEET_QUERY } from './use-responsive-shell-bands';
 
-const BOTTOM_PANEL_KEY = 'mixdog.desktop.bottom-panel.v1';
+const BOTTOM_PANEL_KEY = 'cactuscode.desktop.bottom-panel.v1';
 const BOTTOM_PANEL_MIN_HEIGHT = 120;
 const BOTTOM_PANEL_DEFAULT_HEIGHT = 380;
 /** Sheet exit hold: --mx-side-panel-duration (180ms) plus one frame of slack. */

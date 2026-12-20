@@ -67,7 +67,7 @@ export async function openPhone(t, harness, name, { relay = false } = {}) {
   const messages = [];
   page.on('pageerror', (error) => messages.push(error.message));
   page.on('console', (message) => messages.push(message.text()));
-  const shell = `<!doctype html><html data-mixdog-mobile-tabs><head><meta name="viewport" content="${VIEWPORT}"><style>${css
+  const shell = `<!doctype html><html data-cactuscode-mobile-tabs><head><meta name="viewport" content="${VIEWPORT}"><style>${css
     .map((file) => file.text)
     .join('\n')}</style></head><body>${BODY}</body></html>`;
   if (relay) {

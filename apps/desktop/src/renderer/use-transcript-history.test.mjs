@@ -24,7 +24,7 @@ import { setHistoryPositions } from '../../../../packages/protocol-client/src/ro
 function installHistoryDom() {
   const { restore } = installTestDom(null, { jsdom: { url: 'http://localhost/' } });
   const requests = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     prefetchSession(sessionId, limit) {
       const result = Promise.withResolvers();
       requests.push({ sessionId, limit, ...result });
@@ -427,7 +427,7 @@ test('a read of older rows is out until the host answers it: also when its page 
 test("a positioned short tail's backfill is out from the render that owes it until the core answers it, served without a page or failed", async () => {
   const env = installHistoryDom();
   const moves = [];
-  window.mixdogDesktop.moveTranscriptWindow = (_sessionId, move) => {
+  window.cactuscodeDesktop.moveTranscriptWindow = (_sessionId, move) => {
     const answer = Promise.withResolvers();
     moves.push({ kind: move.kind, ...answer });
     return answer.promise;
@@ -468,7 +468,7 @@ test('after /clear in a positioned session with older history, the renderer read
   for (const agentMode of [false, true]) {
     const env = installHistoryDom();
     const moves = [];
-    window.mixdogDesktop.moveTranscriptWindow = (_sessionId, move) => {
+    window.cactuscodeDesktop.moveTranscriptWindow = (_sessionId, move) => {
       moves.push(move);
       return Promise.resolve(true);
     };
@@ -536,7 +536,7 @@ test('after /clear in a positioned session with older history, the renderer read
 test('non-bot positioned sessions keep requestEarlier as a no-op and send older: true only for a view their rows do not fill', async () => {
   const env = installHistoryDom();
   const moves = [];
-  window.mixdogDesktop.moveTranscriptWindow = (_sessionId, move) => {
+  window.cactuscodeDesktop.moveTranscriptWindow = (_sessionId, move) => {
     moves.push(move);
     return Promise.resolve(true);
   };
@@ -568,7 +568,7 @@ test('olderReading stays true when moveTranscriptWindow settles before a newer w
   const env = installHistoryDom();
   const { defaultSessionLaneStore } = await import('./session-lane-store.ts');
   const moves = [];
-  window.mixdogDesktop.moveTranscriptWindow = (_sessionId, move) => {
+  window.cactuscodeDesktop.moveTranscriptWindow = (_sessionId, move) => {
     const answer = Promise.withResolvers();
     moves.push({ move, ...answer });
     return answer.promise;
@@ -652,11 +652,11 @@ test('returning to live releases obsolete historical rows retained by place-card
   const moves = [];
   const capabilityCalls = [];
   window.innerHeight = 800;
-  window.mixdogDesktop.moveTranscriptWindow = (_sessionId, move) => {
+  window.cactuscodeDesktop.moveTranscriptWindow = (_sessionId, move) => {
     moves.push(move);
     return Promise.resolve(true);
   };
-  window.mixdogDesktop.invokeCapability = async ({ capability, args }) => {
+  window.cactuscodeDesktop.invokeCapability = async ({ capability, args }) => {
     capabilityCalls.push({ capability, checkpointId: args?.[0]?.checkpointId });
     // `pending` is not cached in turn-changes-model replyCache, so dedup is observed directly on usePlaceCards.
     return {

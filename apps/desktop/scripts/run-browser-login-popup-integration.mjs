@@ -14,7 +14,7 @@ import {
 } from './electron-harness.mjs';
 
 await withTempWorkspace(
-  'mixdog-login-popup-',
+  'cactuscode-login-popup-',
   async (staging) => {
     const entry = join(staging, 'login-popup.mjs');
     await bundleElectronEntry({
@@ -31,7 +31,7 @@ await withTempWorkspace(
       external: ['electron'],
       logLevel: 'warning',
     });
-    const child = spawnElectron(entry, { env: electronProcessEnv({ MIXDOG_LOGIN_POPUP_ROOT: staging }) });
+    const child = spawnElectron(entry, { env: electronProcessEnv({ CACTUSCODE_LOGIN_POPUP_ROOT: staging }) });
     const code = await waitForChildExit(child, {
       timeoutMs: 60_000,
       timeoutMessage: 'Sign-in window integration exceeded 60 seconds',

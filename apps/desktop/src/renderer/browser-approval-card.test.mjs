@@ -6,7 +6,7 @@ import { JSDOM } from 'jsdom';
 const dom = new JSDOM(
   '<!doctype html><section class="conversation"><div id="host"></div><div id="chat"></div></section>',
   {
-    url: 'https://mixdog.test/',
+    url: 'https://cactuscode.test/',
   }
 );
 dom.window.Element.prototype.scrollIntoView = () => {};
@@ -60,7 +60,7 @@ const button = (root, text) =>
 function desktop() {
   let listener = null;
   const decisions = [];
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     onBrowserApproval: (next) => {
       listener = next;
       return () => {};
@@ -328,14 +328,14 @@ test('a failed "always allow" save is told as a toast', async () => {
   const api = desktop();
   const toasts = [];
   const onToast = (event) => toasts.push(event.detail);
-  dom.window.addEventListener('mixdog:desktop-toast', onToast);
+  dom.window.addEventListener('cactuscode:desktop-toast', onToast);
   const host = createRoot(doc.getElementById('host'));
   await act(async () => host.render(React.createElement(BrowserApprovalHost)));
   try {
     await api.send({ id: 'x', saveFailed: true });
     assert.equal(toasts.length, 1);
   } finally {
-    dom.window.removeEventListener('mixdog:desktop-toast', onToast);
+    dom.window.removeEventListener('cactuscode:desktop-toast', onToast);
     await act(async () => host.unmount());
   }
 });
@@ -386,7 +386,7 @@ function SnapshotDock({ snapshot }) {
 test('the sessions a chat handed work to dock there one at a time; 1/N counts every request waiting for the dock', async () => {
   const api = desktop();
   const resolved = [];
-  dom.window.mixdogDesktop.resolveToolApprovalForSession = async (...args) => {
+  dom.window.cactuscodeDesktop.resolveToolApprovalForSession = async (...args) => {
     resolved.push(args);
     return true;
   };
@@ -459,7 +459,7 @@ test('on a paired device host session marks stay lit before a card arrives; a ch
   let listener = null;
   let stopped = 0;
   // Host marks arrive before the conversation attaches and receives its card.
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     onBrowserApprovalSessions: (next) => {
       listener = next;
       next(['sess_home_marketer']);
@@ -579,7 +579,7 @@ test('on a paired device the remote shim delivers pending browser approvals as r
       return () => {};
     },
   });
-  dom.window.mixdogDesktop = createRemoteApi(ctx);
+  dom.window.cactuscodeDesktop = createRemoteApi(ctx);
   const host = createRoot(doc.getElementById('host'));
   const chat = createRoot(doc.getElementById('chat'));
   await act(async () => host.render(React.createElement(BrowserApprovalHost)));

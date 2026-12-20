@@ -137,7 +137,7 @@ const terminateAll = (sockets) => {
 };
 
 test('precompressed siblings are negotiated and never served directly', () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-precompressed-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-precompressed-'));
   const assets = join(dir, 'assets');
   mkdirSync(assets);
   const target = join(assets, 'index-AbCdEf123.css');
@@ -191,7 +191,7 @@ function staticHead(target, acceptEncoding) {
 }
 
 test('encoding negotiation honours q=0 on staged AND live-gzip bodies', () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-negotiation-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-negotiation-'));
   const assets = join(dir, 'assets');
   mkdirSync(assets);
   const staged = join(assets, 'index-Q0AbCdEf1.css');
@@ -234,7 +234,7 @@ test('encoding negotiation honours q=0 on staged AND live-gzip bodies', () => {
 });
 
 test('a symlinked precompressed sibling is never negotiated', (t) => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-negotiation-symlink-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-negotiation-symlink-'));
   const outside = join(dir, 'outside');
   const assets = join(dir, 'assets');
   mkdirSync(outside);
@@ -262,9 +262,9 @@ test('a symlinked precompressed sibling is never negotiated', (t) => {
 });
 
 test('static responses apply browser security headers without changing HEAD behavior', () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-static-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-static-'));
   const target = join(dir, 'index.html');
-  writeFileSync(target, '<!doctype html><title>Mixdog</title>');
+  writeFileSync(target, '<!doctype html><title>CactusCode</title>');
   let status = 0;
   let headers = {};
   let ended = false;
@@ -306,7 +306,7 @@ test('static responses apply browser security headers without changing HEAD beha
   // These unhashed bootstrap files are version-locked to the document/worker.
   for (const name of ['boot.js', 'ui-language.js', 'sw-shell.js']) {
     const boot = join(dir, name);
-    writeFileSync(boot, 'window.mixdogBoot = true;');
+    writeFileSync(boot, 'window.cactuscodeBoot = true;');
     headers = staticHead(boot);
     assert.equal(headers['Cache-Control'], 'no-cache', name);
   }
@@ -316,25 +316,25 @@ test('pairing and device cookies keep Max-Age HttpOnly SameSite forms', () => {
   const token = 'abcd';
   assert.equal(
     pairingCookieHeaders(token)['Set-Cookie'],
-    `mixdog_token=${token}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax`
+    `cactuscode_token=${token}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax`
   );
   assert.equal(
     pairingCookieHeaders(token, { socket: { encrypted: true } })['Set-Cookie'],
-    `mixdog_token=${token}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax; Secure`
+    `cactuscode_token=${token}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax; Secure`
   );
   assert.equal(
     deviceCookieHeaders(DEVICE_ID)['Set-Cookie'],
-    `mixdog_device=${DEVICE_ID}; Path=/; Max-Age=31536000; SameSite=Lax`
+    `cactuscode_device=${DEVICE_ID}; Path=/; Max-Age=31536000; SameSite=Lax`
   );
   assert.equal(
     deviceCookieHeaders(DEVICE_ID, { socket: { encrypted: true } })['Set-Cookie'],
-    `mixdog_device=${DEVICE_ID}; Path=/; Max-Age=31536000; SameSite=Lax; Secure`
+    `cactuscode_device=${DEVICE_ID}; Path=/; Max-Age=31536000; SameSite=Lax; Secure`
   );
 });
 
 test('inlined renderer boot script receives only its exact CSP hash', () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-inline-boot-'));
-  const source = 'window.mixdogBoot = true;';
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-inline-boot-'));
+  const source = 'window.cactuscodeBoot = true;';
   const target = join(dir, 'index.html');
   writeFileSync(join(dir, 'boot.js'), source);
   writeFileSync(target, `<!doctype html><script>${source}</script>`);
@@ -351,7 +351,7 @@ test('routing ids share one predicate across store, HTTP, and binary frames', (t
   assert.equal(isRoutingId('0000001'), false);
   assert.equal(isRoutingId(''), false);
   assert.equal(isRoutingId(null), false);
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-numeric-id-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-numeric-id-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const store = new DeviceStore(dir);
   assert.equal(store.authenticate(DEVICE_ID, '0123456789abcdef'), true);
@@ -414,7 +414,7 @@ test('binary relay envelopes preserve routing metadata without base64', () => {
 });
 
 test('static target resolution rejects symlink and junction escapes', () => {
-  const base = tempDir(join(tmpdir(), 'mixdog-relay-static-path-'));
+  const base = tempDir(join(tmpdir(), 'cactuscode-relay-static-path-'));
   const root = join(base, 'renderer');
   const outside = join(base, 'outside');
   mkdirSync(root);
@@ -446,7 +446,7 @@ test('device authentication accepts headers and rejects URL credentials', () => 
 });
 
 test('device store persists owner-only and refuses corrupt authentication state', () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-store-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-store-'));
   const store = new DeviceStore(dir);
   assert.equal(store.authenticate(DEVICE_ID, '0123456789abcdef'), true);
   store.setClientToken(DEVICE_ID, 'fedcba9876543210');
@@ -461,7 +461,7 @@ test('device store persists owner-only and refuses corrupt authentication state'
 });
 
 test('a new registration is persisted before the credential authenticates', () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-tofu-persist-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-tofu-persist-'));
   const store = new DeviceStore(dir);
   const path = join(dir, 'devices.json');
   const deviceId = randomUUID();
@@ -485,7 +485,7 @@ test('a new registration is persisted before the credential authenticates', () =
 
 test('client activity updates coalesce into one debounced rewrite', (t) => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-touch-debounce-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-touch-debounce-'));
   const store = new DeviceStore(dir);
   const path = join(dir, 'devices.json');
   const deviceId = randomUUID();
@@ -538,7 +538,7 @@ test('frame admission bounds every leg without stalling its neighbours', () => {
 });
 
 test('trust-on-first-use refuses to bind a guessable device id', () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-tofu-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-tofu-'));
   const store = new DeviceStore(dir);
   // A short, predictable id could be preclaimed before the real device dials,
   // locking its owner out of a route the attacker now holds the secret for.
@@ -552,7 +552,7 @@ test('trust-on-first-use refuses to bind a guessable device id', () => {
 });
 
 test('a revocation that cannot be persisted is reported as a failure', () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-revoke-persist-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-revoke-persist-'));
   const store = new DeviceStore(dir);
   const deviceId = randomUUID();
   assert.equal(store.authenticate(deviceId, '0123456789abcdef'), true);
@@ -586,7 +586,7 @@ test('desktop media metadata cannot make the relay origin serve active content',
 });
 
 test('browser credentials are isolated per desktop and individually revocable', () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-browser-store-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-browser-store-'));
   const store = new DeviceStore(dir);
   assert.equal(store.authenticate(DEVICE_ID, '0123456789abcdef'), true);
   store.setClientToken(DEVICE_ID, 'fedcba9876543210');
@@ -615,10 +615,10 @@ test('browser credentials are isolated per desktop and individually revocable', 
 });
 
 test('browser registration exchanges a pairing token for an individual credential', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-browser-http-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-browser-http-'));
   const renderer = join(dir, 'renderer');
   mkdirSync(renderer);
-  writeFileSync(join(renderer, 'index.html'), '<!doctype html><title>Mixdog</title>');
+  writeFileSync(join(renderer, 'index.html'), '<!doctype html><title>CactusCode</title>');
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data'), rendererDir: renderer });
   try {
     relay.store.authenticate(DEVICE_ID, '0123456789abcdef');
@@ -659,19 +659,19 @@ test('per-device browser capacity preserves normal clients and bounds floods', (
 });
 
 test('installability assets bypass the pairing gate; the app shell never does', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-public-assets-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-public-assets-'));
   const renderer = join(dir, 'renderer');
   mkdirSync(renderer);
-  writeFileSync(join(renderer, 'index.html'), '<!doctype html><title>Mixdog</title>');
-  writeFileSync(join(renderer, 'manifest.webmanifest'), '{"name":"Mixdog"}');
-  writeFileSync(join(renderer, 'mixdog-192.png'), 'png');
+  writeFileSync(join(renderer, 'index.html'), '<!doctype html><title>CactusCode</title>');
+  writeFileSync(join(renderer, 'manifest.webmanifest'), '{"name":"CactusCode"}');
+  writeFileSync(join(renderer, 'cactuscode-192.png'), 'png');
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data'), rendererDir: renderer });
   try {
     const origin = `http://127.0.0.1:${relay.port}`;
     // Browsers fetch the manifest and its icons without cookies; a 401 there
     // silently breaks "install app" into an icon-less shortcut.
     assert.equal((await fetch(`${origin}/manifest.webmanifest`)).status, 200);
-    assert.equal((await fetch(`${origin}/mixdog-192.png`)).status, 200);
+    assert.equal((await fetch(`${origin}/cactuscode-192.png`)).status, 200);
     assert.equal((await fetch(`${origin}/`)).status, 401);
     assert.equal((await fetch(`${origin}/index.html`)).status, 401);
   } finally {
@@ -680,7 +680,7 @@ test('installability assets bypass the pairing gate; the app shell never does', 
 });
 
 test('a malformed media path answers 400 and leaves the relay serving', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-bad-encoding-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-bad-encoding-'));
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data') });
   try {
     const origin = `http://127.0.0.1:${relay.port}`;
@@ -696,11 +696,11 @@ test('a malformed media path answers 400 and leaves the relay serving', async ()
 });
 
 test('an unknown query token is never persisted as the pairing cookie', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-fixation-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-fixation-'));
   const renderer = join(dir, 'renderer');
   mkdirSync(renderer);
-  writeFileSync(join(renderer, 'index.html'), '<!doctype html><title>Mixdog</title>');
-  writeFileSync(join(renderer, 'manifest.webmanifest'), '{"name":"Mixdog"}');
+  writeFileSync(join(renderer, 'index.html'), '<!doctype html><title>CactusCode</title>');
+  writeFileSync(join(renderer, 'manifest.webmanifest'), '{"name":"CactusCode"}');
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data'), rendererDir: renderer });
   try {
     const deviceId = randomUUID();
@@ -711,16 +711,16 @@ test('an unknown query token is never persisted as the pairing cookie', async ()
     // an HttpOnly session cookie the visitor can neither see nor clear.
     const planted = await fetch(`${origin}/manifest.webmanifest?token=${'f'.repeat(64)}`);
     assert.equal(planted.status, 200);
-    assert.equal(String(planted.headers.get('set-cookie') || '').includes('mixdog_token'), false);
+    assert.equal(String(planted.headers.get('set-cookie') || '').includes('cactuscode_token'), false);
     const paired = await fetch(`${origin}/manifest.webmanifest?token=${registered.token}`);
-    assert.match(String(paired.headers.get('set-cookie')), /mixdog_token=/);
+    assert.match(String(paired.headers.get('set-cookie')), /cactuscode_token=/);
   } finally {
     await relay.close();
   }
 });
 
 test('close ends a connection that is mid-request instead of waiting for its client', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-close-busy-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-close-busy-'));
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data') });
   const socket = createConnection(relay.port, '127.0.0.1');
   socket.on('error', () => {});
@@ -744,10 +744,10 @@ test('close ends a connection that is mid-request instead of waiting for its cli
 });
 
 test('close lets an in-flight static download finish before closing its keep-alive socket', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-close-inflight-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-close-inflight-'));
   const renderer = join(dir, 'renderer');
   mkdirSync(join(renderer, 'assets'), { recursive: true });
-  writeFileSync(join(renderer, 'index.html'), '<!doctype html><title>Mixdog</title>');
+  writeFileSync(join(renderer, 'index.html'), '<!doctype html><title>CactusCode</title>');
   // Larger than loopback TCP buffers so createReadStream stays in flight while the reader is paused.
   const payload = randomBytes(4 * 1024 * 1024);
   writeFileSync(join(renderer, 'assets', 'bundle.js'), payload);
@@ -827,7 +827,7 @@ test('close lets an in-flight static download finish before closing its keep-ali
 });
 
 test('close lets an in-flight pairing registration body finish and answer', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-close-pairing-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-close-pairing-'));
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data') });
   let req = null;
   try {
@@ -910,7 +910,7 @@ test('close lets an in-flight pairing registration body finish and answer', asyn
 });
 
 test('close lets two pipelined owed responses on one connection both finish', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-close-pipelined-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-close-pipelined-'));
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data') });
   const socket = createConnection(relay.port, '127.0.0.1');
   let socketError = null;
@@ -994,15 +994,15 @@ test('close lets two pipelined owed responses on one connection both finish', as
 });
 
 test('the device route opens the shell and aims its manifest back at that route', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-device-route-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-device-route-'));
   const renderer = join(dir, 'renderer');
   mkdirSync(renderer);
-  writeFileSync(join(renderer, 'index.html'), '<!doctype html><title>Mixdog</title>');
+  writeFileSync(join(renderer, 'index.html'), '<!doctype html><title>CactusCode</title>');
   writeFileSync(
     join(renderer, 'manifest.webmanifest'),
     JSON.stringify({
       id: '/',
-      name: 'Mixdog',
+      name: 'CactusCode',
       start_url: '/',
       scope: '/',
       share_target: { action: '/share-target', method: 'POST' },
@@ -1019,7 +1019,7 @@ test('the device route opens the shell and aims its manifest back at that route'
     const shell = await fetch(`${origin}/d/${DEVICE_ID}/`);
     assert.equal(shell.status, 200);
     // The cookie carries the route across the root asset requests that follow.
-    assert.match(String(shell.headers.get('set-cookie')), new RegExp(`mixdog_device=${DEVICE_ID}`));
+    assert.match(String(shell.headers.get('set-cookie')), new RegExp(`cactuscode_device=${DEVICE_ID}`));
     const manifest = await (await fetch(`${origin}/d/${DEVICE_ID}/manifest.webmanifest`)).json();
     // An install captures start_url, so it is what tells the installed app
     // which desktop to ask for approval.
@@ -1035,10 +1035,10 @@ test('the device route opens the shell and aims its manifest back at that route'
 });
 
 test('a share POST that outran the service worker reopens the app instead of failing', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-share-target-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-share-target-'));
   const renderer = join(dir, 'renderer');
   mkdirSync(renderer);
-  writeFileSync(join(renderer, 'index.html'), '<!doctype html><title>Mixdog</title>');
+  writeFileSync(join(renderer, 'index.html'), '<!doctype html><title>CactusCode</title>');
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data'), rendererDir: renderer });
   try {
     const origin = `http://127.0.0.1:${relay.port}`;
@@ -1059,10 +1059,10 @@ test('a share POST that outran the service worker reopens the app instead of fai
 });
 
 test('an approval mints the credential; the relay only routes the request', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-claim-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-claim-'));
   const renderer = join(dir, 'renderer');
   mkdirSync(renderer);
-  writeFileSync(join(renderer, 'index.html'), '<!doctype html><title>Mixdog</title>');
+  writeFileSync(join(renderer, 'index.html'), '<!doctype html><title>CactusCode</title>');
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data'), rendererDir: renderer });
   const origin = `http://127.0.0.1:${relay.port}`;
   const publicKey = 'k'.repeat(87);
@@ -1131,10 +1131,10 @@ test('an approval mints the credential; the relay only routes the request', asyn
 });
 
 test('a reopened request resumes instead of prompting the desktop again', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-claim-resume-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-claim-resume-'));
   const renderer = join(dir, 'renderer');
   mkdirSync(renderer);
-  writeFileSync(join(renderer, 'index.html'), '<!doctype html><title>Mixdog</title>');
+  writeFileSync(join(renderer, 'index.html'), '<!doctype html><title>CactusCode</title>');
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data'), rendererDir: renderer });
   const origin = `http://127.0.0.1:${relay.port}`;
   let desktop = null;
@@ -1181,7 +1181,7 @@ test('a reopened request resumes instead of prompting the desktop again', async 
 });
 
 test('a claim for an unknown desktop is refused and never reaches a leg', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-claim-unknown-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-claim-unknown-'));
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data') });
   const origin = `http://127.0.0.1:${relay.port}`;
   try {
@@ -1212,10 +1212,10 @@ test('a claim for an unknown desktop is refused and never reaches a leg', async 
 });
 
 test('phone /ws accepts only per-browser credentials; others close 4005', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-ws-4005-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-ws-4005-'));
   const renderer = join(dir, 'renderer');
   mkdirSync(renderer);
-  writeFileSync(join(renderer, 'index.html'), '<!doctype html><title>Mixdog</title>');
+  writeFileSync(join(renderer, 'index.html'), '<!doctype html><title>CactusCode</title>');
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data'), rendererDir: renderer });
   try {
     relay.store.authenticate(DEVICE_ID, '0123456789abcdef');
@@ -1243,10 +1243,10 @@ test('phone /ws accepts only per-browser credentials; others close 4005', async 
 });
 
 test('phone dialing while PC is offline: without hold=1 closes 4002 at once; with hold=1 parks and connects on PC return', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-offline-park-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-offline-park-'));
   const renderer = join(dir, 'renderer');
   mkdirSync(renderer);
-  writeFileSync(join(renderer, 'index.html'), '<!doctype html><title>Mixdog</title>');
+  writeFileSync(join(renderer, 'index.html'), '<!doctype html><title>CactusCode</title>');
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data'), rendererDir: renderer, offlineGraceMs: 5_000 });
   const sockets = [];
   const nextClientOpen = (ws) =>
@@ -1340,10 +1340,10 @@ test('phone dialing while PC is offline: without hold=1 closes 4002 at once; wit
 });
 
 test('phone websocket survives a desktop leg redial and is re-announced', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-desktop-redial-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-desktop-redial-'));
   const renderer = join(dir, 'renderer');
   mkdirSync(renderer);
-  writeFileSync(join(renderer, 'index.html'), '<!doctype html><title>Mixdog</title>');
+  writeFileSync(join(renderer, 'index.html'), '<!doctype html><title>CactusCode</title>');
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data'), rendererDir: renderer });
   const sockets = [];
   const openSocket = (url, options) =>
@@ -1403,10 +1403,10 @@ test('phone websocket survives a desktop leg redial and is re-announced', async 
 });
 
 test('a desktop leg that misses a joining phone handshake turn is closed so the PC redials', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-handshake-stall-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-handshake-stall-'));
   const renderer = join(dir, 'renderer');
   mkdirSync(renderer);
-  writeFileSync(join(renderer, 'index.html'), '<!doctype html><title>Mixdog</title>');
+  writeFileSync(join(renderer, 'index.html'), '<!doctype html><title>CactusCode</title>');
   const STALL_MS = 150;
   const PROBE_MS = 100;
   const relay = await startRelay({
@@ -1512,7 +1512,7 @@ test('the PC-offline close is its own code and never a pairing-revoking one', ()
 });
 
 test('offline phone upgrades are rate-limited per device', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-offline-limits-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-offline-limits-'));
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data') });
   try {
     relay.store.authenticate(DEVICE_ID, '0123456789abcdef');
@@ -1571,7 +1571,7 @@ test('offline phone upgrades are rate-limited per device', async () => {
 });
 
 test('parked offline phones are bounded per device at MAX_PHONE_CLIENTS_PER_DEVICE', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-offline-park-limit-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-offline-park-limit-'));
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data'), offlineGraceMs: 5_000 });
   const sockets = [];
   try {
@@ -1616,7 +1616,7 @@ test('parked offline phones are bounded per device at MAX_PHONE_CLIENTS_PER_DEVI
 });
 
 test('legacy offline-closing answers are bounded per device at MAX_PHONE_CLIENTS_PER_DEVICE', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-offline-closing-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-offline-closing-'));
   const second = await startRelay({ port: 0, dataDir: join(dir, 'data') });
   const raw = [];
   try {
@@ -1646,7 +1646,7 @@ test('legacy offline-closing answers are bounded per device at MAX_PHONE_CLIENTS
 });
 
 test('a malformed frame on an answered-and-closing socket cannot crash the relay, and frees its slot', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-closing-error-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-closing-error-'));
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data') });
   const raw = [];
   try {
@@ -1727,7 +1727,7 @@ const shimCleartextBranch = (frame) => {
 };
 
 test('a desktop superseded with unflushed uplink releases the phone at once', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-supersede-uplink-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-supersede-uplink-'));
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data') });
   const sockets = [];
   try {
@@ -1767,7 +1767,7 @@ test('an oversize frame is a payload error both phone kinds surface', async () =
   // The default ceiling matches the desktop leg's own budget, so gallery
   // originals still cross as single RPC frames while its media lane is off.
   assert.equal(MAX_FRAME_BYTES, 64 * 1024 * 1024);
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-oversize-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-oversize-'));
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data'), maxFrameBytes: 1024 });
   const sockets = [];
   try {
@@ -1813,7 +1813,7 @@ test('an oversize frame is a payload error both phone kinds surface', async () =
 });
 
 test('an oversize desktop frame is answered on that leg and names the client', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-oversize-desktop-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-oversize-desktop-'));
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data'), maxFrameBytes: 4096 });
   const sockets = [];
   try {
@@ -1863,7 +1863,7 @@ test('an oversize desktop frame is answered on that leg and names the client', a
 });
 
 test('a frame past the ceiling is refused while it is still arriving, once', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-oversize-early-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-oversize-early-'));
   const relay = await startRelay({
     port: 0,
     dataDir: join(dir, 'data'),
@@ -1921,7 +1921,7 @@ test('a frame past the ceiling is refused while it is still arriving, once', asy
 });
 
 test('a frame at exactly the ceiling is forwarded, never warned about', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-exact-limit-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-exact-limit-'));
   const limit = 64 * 1024;
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data'), maxFrameBytes: limit });
   const sockets = [];
@@ -1973,7 +1973,7 @@ test('a frame at exactly the ceiling is forwarded, never warned about', async ()
 });
 
 test('a nested clientId in the payload never attributes a refusal', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-oversize-spoof-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-oversize-spoof-'));
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data'), maxFrameBytes: 4096 });
   const sockets = [];
   try {
@@ -2019,7 +2019,7 @@ test('a nested clientId in the payload never attributes a refusal', async () => 
 });
 
 test('a burst of control frames pins no ingress reservation', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-ingress-control-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-ingress-control-'));
   const relay = await startRelay({
     port: 0,
     dataDir: join(dir, 'data'),
@@ -2075,7 +2075,7 @@ test('a burst of control frames pins no ingress reservation', async () => {
 });
 
 test('a message that cannot be enveloped for the desktop is refused, not delivered', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-uplink-envelope-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-uplink-envelope-'));
   const limit = 64 * 1024;
   const relay = await startRelay({
     port: 0,
@@ -2157,7 +2157,7 @@ test('a message that cannot be enveloped for the desktop is refused, not deliver
 });
 
 test('messages coalesced into one read are refused at most once each', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-coalesced-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-coalesced-'));
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data'), maxFrameBytes: 4096 });
   const sockets = [];
   try {
@@ -2202,7 +2202,7 @@ test('messages coalesced into one read are refused at most once each', async () 
 });
 
 test('a fragmented message past transport capacity is refused before the close', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-fragmented-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-fragmented-'));
   const relay = await startRelay({
     port: 0,
     dataDir: join(dir, 'data'),
@@ -2262,7 +2262,7 @@ test('a fragmented message past transport capacity is refused before the close',
 });
 
 test('a declared frame that never completes is not described as a message', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-declared-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-declared-'));
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data'), maxFrameBytes: 4096 });
   const sockets = [];
   try {
@@ -2327,7 +2327,7 @@ test('configuration may only lower a declared capacity; an undeclared leg gets t
 });
 
 test('a desktop leg is held to the capacity it declares, not to configuration', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-capacity-skew-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-capacity-skew-'));
   const relay = await startRelay({
     port: 0,
     dataDir: join(dir, 'data'),
@@ -2391,7 +2391,7 @@ test('a desktop leg is held to the capacity it declares, not to configuration', 
 });
 
 test('the refused limit is a stable property of the path, and is honoured', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-stable-limit-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-stable-limit-'));
   const relay = await startRelay({
     port: 0,
     dataDir: join(dir, 'data'),
@@ -2471,7 +2471,7 @@ test('uplink text ceiling reaches the binary ceiling only on a text-frame leg', 
 });
 
 test('a declared text-frame leg carries text in the envelope that cannot inflate', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-text-frames-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-text-frames-'));
   const capacity = 256 * 1024;
   const relay = await startRelay({
     port: 0,
@@ -2562,7 +2562,7 @@ test('capacity configuration is clamped on both inputs and normalises nonsense',
 });
 
 test('a claim is trusted on the connection that made it, and on no other', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-overstated-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-overstated-'));
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data'), maxFrameBytes: 1024 * 1024 });
   const sockets = [];
   try {
@@ -2640,7 +2640,7 @@ test('a claim is trusted on the connection that made it, and on no other', async
 });
 
 test('the text envelope is acknowledged per connection, never inferred', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-text-ack-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-text-ack-'));
   // The desktop reviewer's repro: a receiver that takes 4400 bytes and a
   // 3050-byte text message, which only fits when the wrapper is the fixed one.
   const capacity = 4400;
@@ -2751,7 +2751,7 @@ test('the text envelope is acknowledged per connection, never inferred', async (
 });
 
 test('a close the relay cannot attribute accuses no client', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-blameless-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-blameless-'));
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data'), maxFrameBytes: 1024 * 1024 });
   const sockets = [];
   const deviceId = randomUUID();
@@ -2820,7 +2820,7 @@ test('a close the relay cannot attribute accuses no client', async () => {
 });
 
 test('a critical fan-out defers what the box cannot carry and closes no healthy leg', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-fanout-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-fanout-'));
   // Real sockets against a box budget that cannot hold this broadcast for all
   // 32 legs at once — the shape that used to close 30 of them with 4009.
   const relay = await startRelay({
@@ -2901,7 +2901,7 @@ test('ingress admission decides read, reserve or wait from the pool state', () =
 });
 
 test('ingress admission bounds arriving frames to the box, not to leg count', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-ingress-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-ingress-'));
   const ceiling = 512 * 1024;
   const relay = await startRelay({
     port: 0,
@@ -2991,7 +2991,7 @@ const maskedTextFrame = (payload, { opcode = 0x1, fin = true, declared = null } 
 };
 
 test('a leg parked for ingress admission waits instead of losing its frame', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-ingress-wait-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-ingress-wait-'));
   // One reservation IS the whole pool here, so a second supported frame cannot
   // be admitted until the first lands: the wait path, driven end to end.
   const reservation = 256 * 1024;
@@ -3064,7 +3064,7 @@ test('a leg parked for ingress admission waits instead of losing its frame', asy
 });
 
 test('webhook ingress caps bodies that are still arriving, not just landed ones', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-hook-cap-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-hook-cap-'));
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data'), maxHookPending: 2 });
   const uploads = [];
   let agent = null;
@@ -3141,7 +3141,7 @@ test('webhook ingress caps bodies that are still arriving, not just landed ones'
 });
 
 test('pending claims give each desktop a bounded share of the pool', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-claim-share-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-claim-share-'));
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data') });
   let desktop = null;
   try {
@@ -3180,7 +3180,7 @@ test('pending claims give each desktop a bounded share of the pool', async () =>
 });
 
 test('a wrong secret for a KNOWN device id is charged and then refused', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-auth-charge-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-auth-charge-'));
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data') });
   try {
     const deviceId = randomUUID();
@@ -3212,7 +3212,7 @@ test('a wrong secret for a KNOWN device id is charged and then refused', async (
 });
 
 test('a leg revocation that cannot persist keeps both the pairing and the phone', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-revoke-leg-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-revoke-leg-'));
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data') });
   const sockets = [];
   try {
@@ -3262,7 +3262,7 @@ test('a leg revocation that cannot persist keeps both the pairing and the phone'
 });
 
 test('a proxied media answer is neutralized at the relay origin', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-media-wiring-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-media-wiring-'));
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data') });
   let desktop = null;
   try {
@@ -3340,7 +3340,7 @@ const openPhoneLeg = async (relay, deviceId, clientId, sockets) => {
 };
 
 test('a redialed leg carries nothing it has not declared on that connection', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-redial-capacity-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-redial-capacity-'));
   const relay = await startRelay({
     port: 0,
     dataDir: join(dir, 'data'),
@@ -3407,7 +3407,7 @@ test('a redialed leg carries nothing it has not declared on that connection', as
 });
 
 test('an unrelated 1009 leaves the next leg its full declared capacity', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-unrelated-1009-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-unrelated-1009-'));
   const relay = await startRelay({
     port: 0,
     dataDir: join(dir, 'data'),
@@ -3463,7 +3463,7 @@ test('an unrelated 1009 leaves the next leg its full declared capacity', async (
 });
 
 test('one phone cannot shrink the path of the phone beside it', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-sibling-path-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-sibling-path-'));
   const relay = await startRelay({
     port: 0,
     dataDir: join(dir, 'data'),
@@ -3532,7 +3532,7 @@ test('one phone cannot shrink the path of the phone beside it', async () => {
 });
 
 test('a refusal names the client the router itself would have used', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-duplicate-key-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-duplicate-key-'));
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data'), maxFrameBytes: 4096 });
   const sockets = [];
   try {
@@ -3585,7 +3585,7 @@ test('a refusal names the client the router itself would have used', async () =>
 });
 
 test('a nonsense configured capacity is normalised once, and published equals enforced', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-clamp-bypass-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-clamp-bypass-'));
   const relay = await startRelay({
     port: 0,
     dataDir: join(dir, 'data'),
@@ -3660,7 +3660,7 @@ test('a nonsense configured capacity is normalised once, and published equals en
 });
 
 test('an enveloped uplink message measures the same fragmented or whole', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-wire-bytes-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-wire-bytes-'));
   const relay = await startRelay({
     port: 0,
     dataDir: join(dir, 'data'),
@@ -3719,7 +3719,7 @@ test('an enveloped uplink message measures the same fragmented or whole', async 
 });
 
 test('no padding length lets a decoy id outrank the id that routes', async () => {
-  const dir = tempDir(join(tmpdir(), 'mixdog-relay-decoy-padding-'));
+  const dir = tempDir(join(tmpdir(), 'cactuscode-relay-decoy-padding-'));
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data'), maxFrameBytes: 4096 });
   const sockets = [];
   try {

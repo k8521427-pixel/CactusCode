@@ -20,7 +20,7 @@ test.after(() => restore());
 Object.defineProperty(window.navigator, 'userAgent', { value: 'Electron' });
 window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
 window.HTMLElement.prototype.scrollIntoView = () => {};
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   invokeCapability: async (request) =>
     request.capability === 'getVoiceStatus' ? { value: { installed: false } } : { value: { skills: [] } },
   readCapabilities: async (requests) => requests.map(() => ({ ok: true, value: { skills: [] } })),

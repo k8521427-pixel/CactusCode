@@ -92,7 +92,7 @@ for (const navigation of ['close', 'tab', 'project', 'remount']) {
     const { UtilityDock, prewarmUtilityDockGitState } = await import('./UtilityDock.tsx');
     const { purgeDockGitState } = await import('./utility-dock-git-state.ts');
     const requests = [];
-    window.mixdogDesktop.gitStatus = (projectPath) => {
+    window.cactuscodeDesktop.gitStatus = (projectPath) => {
       const request = Promise.withResolvers();
       requests.push({ ...request, projectPath });
       return request.promise;
@@ -151,7 +151,7 @@ for (const navigation of ['close', 'tab', 'project', 'remount']) {
     await view.advance(3_000);
     await view.settle(() => window.dispatchEvent(new window.Event('focus')));
     assert.equal(requests.length, 2, 'focus is no Git evidence');
-    await view.settle(() => window.dispatchEvent(new window.Event('mixdog:git-changed')));
+    await view.settle(() => window.dispatchEvent(new window.Event('cactuscode:git-changed')));
     assert.equal(requests.length, 3);
     assert.match(view.host.textContent, /current\.ts/);
     assert.equal(view.host.querySelector('[aria-busy="true"]'), null);
@@ -201,7 +201,7 @@ for (const navigation of ['close', 'tab', 'project', 'remount']) {
       await view.settle(() => window.dispatchEvent(new window.Event('focus')));
       assert.equal(requests.length, failed, 'focus is no Git evidence');
       // The next Git evidence retries the failed read.
-      await view.settle(() => window.dispatchEvent(new window.Event('mixdog:git-changed')));
+      await view.settle(() => window.dispatchEvent(new window.Event('cactuscode:git-changed')));
       assert.equal(requests.length, failed + 1);
       await view.settle(() => requests.at(-1).resolve(status('recovered.ts')));
       assert.match(view.host.textContent, /recovered\.ts/);
@@ -231,7 +231,7 @@ test('Workflow stays out of the row for a single pack, without reserving a slot,
   const view = harness(t);
   // Workflows are the core's pushed `workflows` section (desktop-services.md §15 P13).
   const sections = pushedSections();
-  Object.defineProperty(window.mixdogDesktop, 'sections', { value: sections.source, configurable: true });
+  Object.defineProperty(window.cactuscodeDesktop, 'sections', { value: sections.source, configurable: true });
   const { WorkflowSelect } = await import('./model-controls.tsx');
   const props = { disabled: false, invokeResult: (work) => work(), applySnapshot() {} };
   await view.render(React.createElement(WorkflowSelect, props));
@@ -256,7 +256,7 @@ test('agent data arriving before the session catalog cannot announce no running 
   const view = harness(t);
   // The pool is the core's pushed `agentPool` section (desktop-services.md §15 P6): the app snapshot carries it.
   const sections = pushedSections();
-  Object.defineProperty(window.mixdogDesktop, 'sections', { value: sections.source, configurable: true });
+  Object.defineProperty(window.cactuscodeDesktop, 'sections', { value: sections.source, configurable: true });
   const { AgentActivityPane } = await import('./AgentActivityPane.tsx');
   const { resetMixyStatus } = await import('./mixy-identity.ts');
   // A profile with Mixy (the host's answer): she is listed once ready.
@@ -276,7 +276,7 @@ test('agent data arriving before the session catalog cannot announce no running 
 
 test('usage pin paints cached rows in its first render, before the settings read lands', async (t) => {
   const view = harness(t);
-  window.mixdogDesktop.readSettings = () => new Promise(() => {});
+  window.cactuscodeDesktop.readSettings = () => new Promise(() => {});
   const { useUsageRailPin } = await import('./use-usage-rail-pin.ts');
   Object.defineProperty(window.HTMLElement.prototype, 'clientHeight', {
     configurable: true,
@@ -309,8 +309,8 @@ test('usage pin paints cached rows in its first render, before the settings read
 test('usage pin reserves neutral rows from the connected accounts before any quota arrives', async (t) => {
   const view = harness(t);
   window.localStorage.clear();
-  window.mixdogDesktop.readSettings = () => new Promise(() => {});
-  window.mixdogDesktop.readCapabilities = async () => [
+  window.cactuscodeDesktop.readSettings = () => new Promise(() => {});
+  window.cactuscodeDesktop.readCapabilities = async () => [
     {
       ok: true,
       value: {
@@ -369,7 +369,7 @@ test('usage pin reserves neutral rows from the connected accounts before any quo
 test('usage pin waits for its initial setting and data, without letting a late read undo a user toggle', async (t) => {
   const view = harness(t);
   const settings = Promise.withResolvers();
-  window.mixdogDesktop.readSettings = () => settings.promise;
+  window.cactuscodeDesktop.readSettings = () => settings.promise;
   const { useUsageRailPin } = await import('./use-usage-rail-pin.ts');
   Object.defineProperty(window.HTMLElement.prototype, 'clientHeight', {
     configurable: true,

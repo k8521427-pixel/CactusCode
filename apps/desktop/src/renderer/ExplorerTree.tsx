@@ -203,7 +203,7 @@ export const FilesRootPane = memo(function FilesRootPane({
   /** Hands a host header (DockHeaderRow) the tree's own actions. */
   onControls?(controls: ExplorerControls): void;
 }) {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   const sessionId = useContext(DownloadSessionContext);
   // Files and Source Control consume the same project-scoped Git snapshot so
   // their decorations cannot drift after an SCM action.

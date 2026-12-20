@@ -43,7 +43,7 @@ test('a late compact reply cannot reopen a completed pane without a focus change
   publish(idle);
   let reply;
   const requests = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: (request) => {
       if (request.capability === 'getVoiceStatus') {
         return Promise.resolve({ value: { installed: false } });

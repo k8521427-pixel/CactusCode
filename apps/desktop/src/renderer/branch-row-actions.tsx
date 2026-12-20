@@ -115,7 +115,7 @@ const failBranchAction = (error: unknown) => {
 /** Opens a branch's working folder in the system's file manager (the row menu's Open folder). */
 export async function openBranchFolder(path: string): Promise<void> {
   try {
-    const api = window.mixdogDesktop;
+    const api = window.cactuscodeDesktop;
     if (!api?.openLocalFileLink) throw new Error(t('Local file links can only be opened in the desktop app.'));
     await api.openLocalFileLink(path, '.');
   } catch (error) {

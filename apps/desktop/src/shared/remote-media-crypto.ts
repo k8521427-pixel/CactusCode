@@ -4,7 +4,7 @@
 //   response = meta frame, then one data frame per 64 KiB plaintext segment
 // The AAD binds asset id, variant and position. public/sw-media.js decodes the
 // same format; sw-media.test.mjs pins the two together.
-const MEDIA_CONTEXT = 'mixdog-relay-media-v1';
+const MEDIA_CONTEXT = 'cactuscode-relay-media-v1';
 const NONCE_BYTES = 12;
 const TAG_BYTES = 16;
 const LENGTH_BYTES = 4;

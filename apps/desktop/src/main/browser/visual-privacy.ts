@@ -34,7 +34,7 @@ async function checkProtectedNodes(
 ): Promise<void> {
   const nodes = [...(protectedNodes.get(guest) || [])];
   if (!cdp || !nodes.length) return;
-  const objectGroup = 'mixdog-visual-privacy';
+  const objectGroup = 'cactuscode-visual-privacy';
   try {
     for (const backendNodeId of nodes) {
       let objectId = '';

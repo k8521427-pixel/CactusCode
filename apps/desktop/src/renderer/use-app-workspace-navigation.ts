@@ -142,7 +142,7 @@ export function useAppWorkspaceNavigation({
     openCommandPalette: () => setQuickAccessMode('commands'),
     openFindInFiles: () => {
       openDockTab('search');
-      window.dispatchEvent(new CustomEvent('mixdog:focus-dock-search'));
+      window.dispatchEvent(new CustomEvent('cactuscode:focus-dock-search'));
     },
     openTabSwitcher,
     navigateBack: () => navigateEditorHistory(-1),

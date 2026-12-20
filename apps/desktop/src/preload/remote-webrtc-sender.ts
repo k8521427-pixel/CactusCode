@@ -21,4 +21,4 @@ const bridge = {
   },
 };
 
-contextBridge.exposeInMainWorld('mixdogWebrtcSender', Object.freeze(bridge));
+contextBridge.exposeInMainWorld('cactuscodeWebrtcSender', Object.freeze(bridge));

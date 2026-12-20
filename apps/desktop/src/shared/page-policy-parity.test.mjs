@@ -1,4 +1,4 @@
-// The Rust page server (native/core/crates/mixdog-workspace/src/pageserver) is the one implementation of the page rules, its asset policy
+// The Rust page server (native/core/crates/cactuscode-workspace/src/pageserver) is the one implementation of the page rules, its asset policy
 // included (cases.json pageAsset is replayed by its Rust tests); the storage shim keeps a TypeScript copy only because the renderer builds sandboxed srcdoc pages synchronously. Both are pinned here to the corpus and
 // the script text the Rust side tests with.
 import assert from 'node:assert/strict';
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { sandboxStorageShimScript, withHeadScript, withSandboxStorageShim } from './sandbox-storage-shim.ts';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..');
-const pageserver = resolve(repoRoot, 'native', 'core', 'crates', 'mixdog-workspace', 'src', 'pageserver');
+const pageserver = resolve(repoRoot, 'native', 'core', 'crates', 'cactuscode-workspace', 'src', 'pageserver');
 const cases = JSON.parse(readFileSync(resolve(pageserver, 'cases.json'), 'utf8'));
 const shimJs = readFileSync(resolve(pageserver, 'shim.js'), 'utf8');
 

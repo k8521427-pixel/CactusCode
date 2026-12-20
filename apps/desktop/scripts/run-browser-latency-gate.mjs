@@ -1,5 +1,5 @@
 //   node apps/desktop/scripts/run-browser-latency-gate.mjs [--reps 10] [--warmup 1] [--out <file.json>]
-// The core binary is MIXDOGD_TEST_BIN (a build with --features test-hooks), else MIXDOGD_BIN. Run it on an idle machine:
+// The core binary is CACTUSD_TEST_BIN (a build with --features test-hooks), else CACTUSD_BIN. Run it on an idle machine:
 // CPU load above 20% before or after the run makes the timings invalid (exit 2). Exit 0: every scenario passed; 1: one failed.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
@@ -147,15 +147,15 @@ function report(results) {
 }
 
 async function main() {
-  const bin = process.env.MIXDOGD_TEST_BIN || process.env.MIXDOGD_BIN;
+  const bin = process.env.CACTUSD_TEST_BIN || process.env.CACTUSD_BIN;
   if (!bin || !existsSync(bin)) {
-    console.error('MIXDOGD_TEST_BIN (a mixdogd built with --features test-hooks) names no file.');
+    console.error('CACTUSD_TEST_BIN (a cactusd built with --features test-hooks) names no file.');
     return 2;
   }
   const cpuBefore = cpuLoad();
   const testSupport = fileURLToPath(new URL('../src/main/browser/test-support/', import.meta.url));
   const scenarios = fileURLToPath(new URL('../src/main/browser/latency-scenarios.ts', import.meta.url));
-  const coreRoot = mkdtempSync(join(tmpdir(), 'mixdog-browser-latency-'));
+  const coreRoot = mkdtempSync(join(tmpdir(), 'cactuscode-browser-latency-'));
   const traceFile = join(coreRoot, 'agent-trace.jsonl');
   let core = null;
   let progress = '';
@@ -164,11 +164,11 @@ async function main() {
     core = await startCore({
       bin,
       root: coreRoot,
-      extraEnv: { MIXDOGD_TEST_HOOKS: '1', MIXDOG_AGENT_TRACE_TIMING: '1', MIXDOG_AGENT_TRACE_PATH: traceFile },
+      extraEnv: { CACTUSD_TEST_HOOKS: '1', CACTUSCODE_AGENT_TRACE_TIMING: '1', CACTUSCODE_AGENT_TRACE_PATH: traceFile },
       clientName: 'browser-latency-gate',
     });
     await withTempWorkspace(
-      'mixdog-browser-latency-gate-',
+      'cactuscode-browser-latency-gate-',
       async (staging) => {
         const output = join(staging, 'browser-latency-gate.mjs');
         const entry = join(staging, 'entry.ts');
@@ -186,13 +186,13 @@ async function main() {
           sourcemap: 'inline',
         });
         const env = electronProcessEnv({
-          MIXDOG_BROWSER_INTEGRATION_LOG: progressPath,
-          MIXDOG_CORE_HARNESS_RUNTIME_ROOT: core.paths.runtimeRoot,
-          MIXDOG_CORE_HARNESS_ENGINE: 'core',
+          CACTUSCODE_BROWSER_INTEGRATION_LOG: progressPath,
+          CACTUSCODE_CORE_HARNESS_RUNTIME_ROOT: core.paths.runtimeRoot,
+          CACTUSCODE_CORE_HARNESS_ENGINE: 'core',
           // Inside the staging folder, which is removed whatever becomes of the child (killed, timed out, crashed).
-          MIXDOG_CORE_HARNESS_PROFILE_DIR: join(staging, 'profile'),
-          MIXDOG_LATENCY_GATE_REPS: flag('reps') ?? '',
-          MIXDOG_LATENCY_GATE_WARMUP: flag('warmup') ?? '',
+          CACTUSCODE_CORE_HARNESS_PROFILE_DIR: join(staging, 'profile'),
+          CACTUSCODE_LATENCY_GATE_REPS: flag('reps') ?? '',
+          CACTUSCODE_LATENCY_GATE_WARMUP: flag('warmup') ?? '',
         });
         const child = spawnElectron(output, { env });
         let exitCode;

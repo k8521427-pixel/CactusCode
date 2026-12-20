@@ -1,6 +1,6 @@
 export type SidePanelMode = 'close-left' | 'close-right' | 'close-both' | 'keep-open';
 
-export const SIDEBAR_OPEN_KEY = 'mixdog.desktop-sidebar-open.v1';
+export const SIDEBAR_OPEN_KEY = 'cactuscode.desktop-sidebar-open.v1';
 
 export function readSidebarOpen(): boolean {
   try {
@@ -11,8 +11,8 @@ export function readSidebarOpen(): boolean {
   }
 }
 
-const SIDE_PANEL_MODE_KEY = 'mixdog.desktop.side-panel-mode.v1';
-const CHANGE_EVENT = 'mixdog:side-panel-mode-changed';
+const SIDE_PANEL_MODE_KEY = 'cactuscode.desktop.side-panel-mode.v1';
+const CHANGE_EVENT = 'cactuscode:side-panel-mode-changed';
 const DEFAULT_MODE: SidePanelMode = 'close-both';
 let fallbackMode: SidePanelMode = DEFAULT_MODE;
 
@@ -58,8 +58,8 @@ export function subscribeSidePanelMode(listener: () => void): () => void {
 export type SidePanelPosition = 'right' | 'bottom' | 'auto';
 export type SidePanelPlacement = 'right' | 'bottom';
 
-const SIDE_PANEL_POSITION_KEY = 'mixdog.desktop.side-panel-position.v1';
-const POSITION_CHANGE_EVENT = 'mixdog:side-panel-position-changed';
+const SIDE_PANEL_POSITION_KEY = 'cactuscode.desktop.side-panel-position.v1';
+const POSITION_CHANGE_EVENT = 'cactuscode:side-panel-position-changed';
 const DEFAULT_POSITION: SidePanelPosition = 'right';
 /** Auto docks the panel BELOW the chat under this window width (CSS px), or
  *  whenever the window is portrait (taller than wide). Beside the chat the
@@ -111,8 +111,8 @@ export function subscribeSidePanelPosition(listener: () => void): () => void {
  *  closed by hand only: an open panel shows at every pane width, in the
  *  presentation that width gives. Stored as 'auto' (shown) or 'island' (not
  *  shown), the values earlier builds wrote; their 'none' reads as not shown. */
-const SESSION_INFO_DISPLAY_KEY = 'mixdog.desktop.session-info-display.v1';
-const SESSION_INFO_DISPLAY_CHANGE_EVENT = 'mixdog:session-info-display-changed';
+const SESSION_INFO_DISPLAY_KEY = 'cactuscode.desktop.session-info-display.v1';
+const SESSION_INFO_DISPLAY_CHANGE_EVENT = 'cactuscode:session-info-display-changed';
 let fallbackSessionPanelShown = true;
 
 /** A missing or unknown stored value shows the panel. */

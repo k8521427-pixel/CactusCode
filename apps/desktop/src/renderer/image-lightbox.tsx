@@ -93,14 +93,14 @@ export function lightboxItemsFor(element: HTMLElement): LightboxItem[] {
  *  desktop where the OS save dialog can take the URL, else not at all. */
 function lightboxSaveMode(item: Pick<LightboxItem, 'src' | 'target'>): 'device' | 'dialog' | null {
   if (isRemoteHostRenderer()) return 'device';
-  return window.mixdogDesktop?.saveFileAs && /^(?:data|https?):/i.test(item.src) ? 'dialog' : null;
+  return window.cactuscodeDesktop?.saveFileAs && /^(?:data|https?):/i.test(item.src) ? 'dialog' : null;
 }
 
 /** Runs the save of `lightboxSaveMode`, reporting a failure as a toast. */
 function saveLightboxItem(sessionId: string, item: Pick<LightboxItem, 'src' | 'name' | 'target'>): void {
   const run = async () => {
     if (lightboxSaveMode(item) === 'dialog') {
-      await window.mixdogDesktop!.saveFileAs!(item.src, item.name);
+      await window.cactuscodeDesktop!.saveFileAs!(item.src, item.name);
     } else if (item.target) {
       const { project, path, accessToken } = item.target;
       await startProjectFileDownload(sessionId, path, item.name, accessToken ? project : undefined);

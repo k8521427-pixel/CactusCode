@@ -7,7 +7,7 @@
  * observer and window close answer. CI runs it under Xvfb with a window
  * manager; the backend's private input master must be gone once it exits.
  *
- *   node scripts/computer-backend-smoke.mjs <path/to/mixdog-computer>
+ *   node scripts/computer-backend-smoke.mjs <path/to/cactuscode-computer>
  */
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
@@ -17,18 +17,18 @@ import { createInterface } from 'node:readline';
 import { computerActionsWith } from '../src/runtime/computer-bridge/actions.mjs';
 
 const binary = process.argv[2];
-if (!binary) throw new Error('usage: computer-backend-smoke.mjs <mixdog-computer>');
+if (!binary) throw new Error('usage: computer-backend-smoke.mjs <cactuscode-computer>');
 
-const TITLE = 'MixdogBackendSmoke';
+const TITLE = 'CactusCodeBackendSmoke';
 const host = spawn(binary, [], {
   stdio: ['pipe', 'pipe', 'inherit'],
   env: {
     ...process.env,
-    MIXDOG_COMPUTER_READ_ACTIONS: computerActionsWith('nativeRead').join(','),
-    MIXDOG_COMPUTER_RETAIN_REF_ACTIONS: computerActionsWith('retainNativeRefs').join(','),
-    MIXDOG_COMPUTER_SEQUENCE_SETTLE_MS: '150',
-    MIXDOG_COMPUTER_MAX_FOREGROUND_TEXT: '4000',
-    MIXDOG_COMPUTER_INPUT_MARKER: '4242',
+    CACTUSCODE_COMPUTER_READ_ACTIONS: computerActionsWith('nativeRead').join(','),
+    CACTUSCODE_COMPUTER_RETAIN_REF_ACTIONS: computerActionsWith('retainNativeRefs').join(','),
+    CACTUSCODE_COMPUTER_SEQUENCE_SETTLE_MS: '150',
+    CACTUSCODE_COMPUTER_MAX_FOREGROUND_TEXT: '4000',
+    CACTUSCODE_COMPUTER_INPUT_MARKER: '4242',
   },
 });
 const pending = new Map();
@@ -93,7 +93,7 @@ async function openDialog(title) {
     () => ok({ action: 'list_windows', read_only: true }),
     (result) => result.windows.some((window) => window.title === title),
     () => {
-      assertAlive(host, 'mixdog-computer');
+      assertAlive(host, 'cactuscode-computer');
       assertAlive(child, `zenity (${title})`);
     }
   );
@@ -106,7 +106,7 @@ try {
     'input observer ready',
     () => ok({ action: 'input_idle_state', read_only: true }),
     (state) => state.observer_ready === true,
-    () => assertAlive(host, 'mixdog-computer')
+    () => assertAlive(host, 'cactuscode-computer')
   );
   console.log('observer', idle);
 
@@ -140,10 +140,10 @@ try {
     (found) => found.entry?.value === 'typed 123'
   );
 
-  const clip = await ok({ action: 'clipboard_write', text: 'mixdog clipboard' });
+  const clip = await ok({ action: 'clipboard_write', text: 'cactuscode clipboard' });
   assert.equal(clip.verified, true, JSON.stringify(clip));
   const read = await ok({ action: 'clipboard_read', read_only: true });
-  assert.equal(read.text, 'mixdog clipboard');
+  assert.equal(read.text, 'cactuscode clipboard');
 
   const recovery = await ok({ action: 'input_recovery_state', window_id: window.id, read_only: true });
   assert.equal(recovery.input_observer_ready, true);
@@ -188,5 +188,5 @@ try {
 }
 await once(host, 'exit');
 const devices = execFileSync('xinput', ['list', '--name-only'], { encoding: 'utf8' });
-assert.doesNotMatch(devices, /mixdog-/, 'the backend left its private input master behind');
+assert.doesNotMatch(devices, /cactuscode-/, 'the backend left its private input master behind');
 console.log('computer backend smoke passed');

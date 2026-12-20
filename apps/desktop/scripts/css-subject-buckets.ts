@@ -258,7 +258,7 @@ export function rewriteRule(rule: Pick<Rule, 'selector'>): boolean {
 
 export function cssSubjectBuckets(): PostcssPlugin {
   return {
-    postcssPlugin: 'mixdog-css-subject-buckets',
+    postcssPlugin: 'cactuscode-css-subject-buckets',
     Rule(rule) {
       const parent = rule.parent as { type?: string; name?: string } | undefined;
       if (parent?.type === 'atrule' && /keyframes$/i.test(parent.name ?? '')) return;

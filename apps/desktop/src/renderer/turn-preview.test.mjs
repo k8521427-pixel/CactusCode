@@ -232,7 +232,7 @@ test('the conversation marks its running turn and drops the marks on reconnect o
 
   await show({ running: true, turnKey: 'turn:y' });
   await show({ running: false });
-  await act(async () => dom.window.dispatchEvent(new dom.window.Event('mixdog:remote-reconnected')));
+  await act(async () => dom.window.dispatchEvent(new dom.window.Event('cactuscode:remote-reconnected')));
   claimTurnPreviewEnd('s', 'turn:y', 'cp-y');
   assert.equal(turnPreviewOpenPending('s', 'cp-y'), false, 'a reconnect onto the ended turn opens nothing');
 
@@ -270,7 +270,7 @@ test('turn previews open through main reopen; a panel the user closed is not rev
   const reveals = [];
   const previous = globalThis.window;
   globalThis.window = {
-    mixdogDesktop: {
+    cactuscodeDesktop: {
       visualizeCommand: async (command) => {
         sent.push(command);
         // Main's open answers with its publish (an agent open's reveal).
@@ -319,7 +319,7 @@ test('a panel closed while turn previews are pending stays closed for every late
   // reveal arriving here.
   let beforeReveal = () => {};
   globalThis.window = {
-    mixdogDesktop: {
+    cactuscodeDesktop: {
       visualizeCommand: async (command) => {
         sent.push(command);
         const tabs = sent
@@ -374,7 +374,7 @@ async function mountTurn(
   const commands = [];
   // The core the window is connected to: the agent pool reaches the renderer as the `agentPool` section it pushes.
   const core = toolModulesSource();
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     sections: core.sections,
     invokeCapability: async () => ({
       value: { status: 'ready', checkpointId: 'cp', revision: 1, root: ROOT, files, canUndo: true, canReapply: false },
@@ -386,8 +386,8 @@ async function mountTurn(
   // The agent pool names a sub-agent's owner (the app preloads it at boot).
   if (pool) {
     core.publishSection('agentPool', [...pool]);
-    preloadAgentPool(dom.window.mixdogDesktop);
-    await sectionStoreFor(dom.window.mixdogDesktop).ready();
+    preloadAgentPool(dom.window.cactuscodeDesktop);
+    await sectionStoreFor(dom.window.cactuscodeDesktop).ready();
   }
   t.after(() => resyncVisualizeStates([]));
   const turnItems = items ?? [
@@ -658,7 +658,7 @@ test('a turn with recorded changes but no tool rounds still gets its previews, i
         rootId: 'root',
       });
       const commands = [];
-      dom.window.mixdogDesktop = {
+      dom.window.cactuscodeDesktop = {
         invokeCapability: async () => ({
           value: {
             status: 'ready',
@@ -750,7 +750,7 @@ test('a live turn end claims its running mark although the turn re-keys to its c
     rootId: 'root',
   });
   const commands = [];
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     invokeCapability: async () => ({
       value: {
         status: 'ready',
@@ -1008,7 +1008,7 @@ test('an older turn’s card reads its version from the host record, never drawn
   assert.equal(visualizeCardOwnVersion('s1', turn1, 2, false, tab), 1, 'the old turn stays on version 1');
   assert.equal(visualizeCardOwnVersion('s1', turn2, 2, true, tab), 2, 'the newest follows the tab');
   assert.equal(versionProducedAt(tab.versions, 200), 0, 'no turn there');
-  assert.equal(globalThis.window?.localStorage?.getItem?.('mixdog.visualize.cardVersions') ?? null, null);
+  assert.equal(globalThis.window?.localStorage?.getItem?.('cactuscode.visualize.cardVersions') ?? null, null);
 });
 test('more than six tiles page at the card’s bottom-right', async (t) => {
   const files = Array.from({ length: 8 }, (_, index) => file(`shots/s${index}.png`, 'A'));
@@ -1140,7 +1140,7 @@ test('before the authoritative turn-changes read arrives, a fallback tile for an
   t.after(() => resyncVisualizeStates([]));
   const commands = [];
   let resolveChanges;
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     invokeCapability: () => new Promise((resolve) => (resolveChanges = (value) => resolve({ value }))),
     visualizeCommand: async (command) => {
       commands.push(command);

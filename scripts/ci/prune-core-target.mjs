@@ -8,9 +8,9 @@
 // the tests.
 //
 // Removed under <target>/<profile>:
-//   deps/        every file of a workspace package (`libmixdog_core-<hash>.rlib`, `.rmeta`, `.d`), and every executable
+//   deps/        every file of a workspace package (`libcactuscode_core-<hash>.rlib`, `.rmeta`, `.d`), and every executable
 //                (a test binary, a binary of the workspace: a file with no extension, or `.exe` with its `.pdb`)
-//   .fingerprint/ and build/   the directories of a workspace package (`mixdog-core-<hash>`)
+//   .fingerprint/ and build/   the directories of a workspace package (`cactuscode-core-<hash>`)
 //   incremental/, examples/, and the profile's top-level executables
 // and <target>/nextest. A removed unit is simply built again; a kept one is a dependency that a rebuild would repeat.
 //
@@ -22,7 +22,7 @@ import { join, resolve, relative, isAbsolute, parse } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const HASH = /-[0-9a-f]{16}$/;
-const ALLOWED_CI_TARGETS = ['native/core/target', 'native/mixdog-spawn/target'];
+const ALLOWED_CI_TARGETS = ['native/core/target', 'native/cactuscode-spawn/target'];
 
 const underscored = (name) => name.replaceAll('-', '_');
 export const packageNames = (value) => value.split(/\s+/).filter(Boolean);

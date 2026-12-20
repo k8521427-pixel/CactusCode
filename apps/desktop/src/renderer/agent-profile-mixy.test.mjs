@@ -133,8 +133,8 @@ test("Mixy's Reset to default puts the shipped rules in the draft and Apply save
   };
   const announced = [];
   const onSetupChanged = (event) => announced.push(event.detail.action);
-  window.addEventListener('mixdog:setup-changed', onSetupChanged);
-  t.after(() => window.removeEventListener('mixdog:setup-changed', onSetupChanged));
+  window.addEventListener('cactuscode:setup-changed', onSetupChanged);
+  t.after(() => window.removeEventListener('cactuscode:setup-changed', onSetupChanged));
 
   await render(React.createElement(AgentProfilePane, { sessionId: 'sess_home_lead', active: true, api, models }));
   await settle();

@@ -46,7 +46,7 @@ async function mountPublisher(t, publish) {
       cancelAnimationFrame: frames.cancel,
     },
   });
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     getDesktopPetConfig: async () => ({ enabled: true, pinned: true, keepAbove: false, collapsed: false, scale: 100 }),
     subscribeDesktopPetConfig: () => () => {},
     publishDesktopPet: () => {},
@@ -97,7 +97,7 @@ test('the published composer follows the card when its box moves without a windo
     },
   });
   const composers = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     getDesktopPetConfig: async () => ({ enabled: true, pinned: true, keepAbove: false, collapsed: false, scale: 100 }),
     subscribeDesktopPetConfig: () => () => {},
     publishDesktopPet: () => {},

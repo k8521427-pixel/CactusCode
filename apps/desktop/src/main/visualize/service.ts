@@ -316,7 +316,7 @@ async function exportTabForDevice(
       command.format,
       command.pane ?? 0,
       async ({ name }) => {
-        folder = await mkdtemp(join(tmpdir(), 'mixdog-visualize-export-'));
+        folder = await mkdtemp(join(tmpdir(), 'cactuscode-visualize-export-'));
         return join(folder, name);
       },
       {

@@ -4,7 +4,7 @@
 //   node scripts/collect-client-inputs.mjs --check   re-derive the methods each client sends; fail on a method without a row
 //   node scripts/collect-client-inputs.mjs --write   regenerate the fixture from the protocol schema and the edge rows below
 //
-// Fixture: native/core/crates/mixdog-app-protocol/src/boundary/validate/fixtures/clients-accepted.json
+// Fixture: native/core/crates/cactuscode-app-protocol/src/boundary/validate/fixtures/clients-accepted.json
 //   [{ client: "tui"|"phone"|"protocol-client"|"desktop", method, params, source: "file:symbol", case? }]
 // Every row is an input a client sends today and the core must accept: the Rust validators (s2a-core-val-*) and the
 // TypeScript tests replay it. `params` is absent for a notification the protocol gives no params (`initialized`).
@@ -20,7 +20,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PROTOCOL_DIR = 'native/core/crates/mixdog-app-protocol';
+const PROTOCOL_DIR = 'native/core/crates/cactuscode-app-protocol';
 const FIXTURE = `${PROTOCOL_DIR}/src/boundary/validate/fixtures/clients-accepted.json`;
 const CLIENTS = ['tui', 'phone', 'protocol-client', 'desktop'];
 
@@ -29,8 +29,8 @@ const NOT_SENDER =
   /(\.test\.|\.record\.|\.scenario\.|[/\\]tests?[/\\]|[/\\]fixtures?[/\\]|[/\\]mock\.|\.d\.m?ts$|\.generated\.)/;
 const SENDERS = {
   tui: [
-    ['native/core/crates/mixdog-cli/src', /\.rs$/],
-    ['native/core/crates/mixdog-app-server-client/src', /\.rs$/],
+    ['native/core/crates/cactuscode-cli/src', /\.rs$/],
+    ['native/core/crates/cactuscode-app-server-client/src', /\.rs$/],
   ],
   phone: [
     ['apps/mobile/src', /\.ts$/],
@@ -536,13 +536,13 @@ const EDGES = [
   ['protocol-client', 'blob/put', 'first chunk', { digest: DIGEST, offset: 0, bytesB64: 'AAAA' }],
   ['protocol-client', 'blob/put', 'empty last chunk', { digest: DIGEST, offset: 3, bytesB64: '' }],
   // initialize: every client kind, capabilities absent against null
-  ['tui', 'initialize', 'tui, no capabilities', { clientInfo: { kind: 'tui', name: 'mixdog-tui', version: '0.0.0' } }],
+  ['tui', 'initialize', 'tui, no capabilities', { clientInfo: { kind: 'tui', name: 'cactuscode-tui', version: '0.0.0' } }],
   [
     'tui',
     'initialize',
     'cli, capabilities null',
     {
-      clientInfo: { kind: 'cli', name: 'mixdog-exec', version: '0.0.0', title: null, build: null },
+      clientInfo: { kind: 'cli', name: 'cactuscode-exec', version: '0.0.0', title: null, build: null },
       capabilities: null,
     },
   ],
@@ -551,7 +551,7 @@ const EDGES = [
     'initialize',
     'phone',
     {
-      clientInfo: { kind: 'phone', name: 'mixdog-phone', title: 'Phone', version: '0.0.0', build: '1' },
+      clientInfo: { kind: 'phone', name: 'cactuscode-phone', title: 'Phone', version: '0.0.0', build: '1' },
       capabilities: {
         approvalsInbox: true,
         feedRanges: true,
@@ -564,7 +564,7 @@ const EDGES = [
     'initialize',
     'remote desktop',
     {
-      clientInfo: { kind: 'remoteDesktop', name: 'mixdog-desktop', version: '0.0.0' },
+      clientInfo: { kind: 'remoteDesktop', name: 'cactuscode-desktop', version: '0.0.0' },
       capabilities: { optOutNotificationMethods: [] },
     },
   ],
@@ -573,7 +573,7 @@ const EDGES = [
     'initialize',
     'desktop, every capability null',
     {
-      clientInfo: { kind: 'desktop', name: 'mixdog-desktop', version: '0.0.0' },
+      clientInfo: { kind: 'desktop', name: 'cactuscode-desktop', version: '0.0.0' },
       capabilities: {
         approvalsInbox: null,
         experimentalApi: null,

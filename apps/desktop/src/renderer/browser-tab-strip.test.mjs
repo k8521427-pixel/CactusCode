@@ -6,7 +6,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement'],
 });
 const { BrowserTabStrip } = await import('./BrowserTabStrip.tsx');
@@ -64,7 +64,7 @@ test('tab chrome selects and closes exact pages, creates a tab, and exposes rest
 test('a page tab wears its site icon, and falls back to the globe when the icon fails to load', async () => {
   const { resetBrowserPageIdentityCache } = await import('./browser-page-identity.ts');
   const FAVICON = 'data:image/png;base64,AAAA';
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     browserPageIdentity: async (url) => (url === 'https://a.test/' ? { url, favicon: FAVICON } : null),
   };
   resetBrowserPageIdentityCache();
@@ -91,6 +91,6 @@ test('a page tab wears its site icon, and falls back to the globe when the icon 
     await act(async () => root.unmount());
     host.remove();
     resetBrowserPageIdentityCache();
-    delete dom.window.mixdogDesktop;
+    delete dom.window.cactuscodeDesktop;
   }
 });

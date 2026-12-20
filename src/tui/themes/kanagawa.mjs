@@ -14,9 +14,9 @@ export const kanagawaPalette = {
   claude: 'rgb(210,126,153)', // sakuraPink accent
   logo: 'rgb(232,156,182)', // welcome banner — brighter than accent
   claudeShimmer: 'rgb(156,171,202)', // springViolet2 #9CABCA (lighter accent)
-  mixdogOrange: 'rgb(210,126,153)', // sakuraPink accent
-  mixdogAmber: 'rgb(156,171,202)', // lighter accent
-  mixdogIvory: 'rgb(220,215,186)', // fujiWhite #DCD7BA
+  cactuscodeOrange: 'rgb(210,126,153)', // sakuraPink accent
+  cactuscodeAmber: 'rgb(156,171,202)', // lighter accent
+  cactuscodeIvory: 'rgb(220,215,186)', // fujiWhite #DCD7BA
   spinnerGlyph: 'rgb(228,104,118)', // most-emphasized: waveRed
   spinnerText: 'rgb(228,104,118)',
   spinnerShimmer: 'rgb(255,140,150)',

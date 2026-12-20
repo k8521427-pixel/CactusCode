@@ -1,22 +1,22 @@
 // What the "Connect to another PC" window tells the relay web app it runs in.
 
 /** Launch argument carrying the host this window shows (main → preload). */
-export const REMOTE_HOST_ARGUMENT = '--mixdog-remote-host=';
+export const REMOTE_HOST_ARGUMENT = '--cactuscode-remote-host=';
 
-/** `window.mixdogRemoteWindow`, exposed only by the remote window's preload. It
- *  marks the page as a second PC's Mixdog desktop window: the pairing claim
+/** `window.cactuscodeRemoteWindow`, exposed only by the remote window's preload. It
+ *  marks the page as a second PC's CactusCode desktop window: the pairing claim
  *  identifies as a desktop client and the app chrome names the host. It is a
  *  label, not a credential, and gives the page no access to this machine. */
-export interface MixdogRemoteWindowInfo {
+export interface CactusCodeRemoteWindowInfo {
   hostId: string;
   hostName: string;
 }
 
 /** The remote window's PC switcher talks to the main process over these. */
 export const REMOTE_WINDOW_IPC = {
-  list: 'mixdog:remote-window-hosts',
-  open: 'mixdog:remote-window-open-host',
-  manage: 'mixdog:remote-window-manage',
+  list: 'cactuscode:remote-window-hosts',
+  open: 'cactuscode:remote-window-open-host',
+  manage: 'cactuscode:remote-window-manage',
 } as const;
 
 /** One saved PC as the switcher in a remote window shows it. */
@@ -39,13 +39,13 @@ export interface RemoteWindowSwitcherBridge {
 
 export function remoteWindowSwitcher(): RemoteWindowSwitcherBridge | null {
   if (typeof window === 'undefined') return null;
-  const bridge = (window as unknown as { mixdogRemoteWindowSwitcher?: RemoteWindowSwitcherBridge })
-    .mixdogRemoteWindowSwitcher;
+  const bridge = (window as unknown as { cactuscodeRemoteWindowSwitcher?: RemoteWindowSwitcherBridge })
+    .cactuscodeRemoteWindowSwitcher;
   return bridge && typeof bridge.listHosts === 'function' ? bridge : null;
 }
 
-export function remoteWindowInfo(): MixdogRemoteWindowInfo | null {
+export function remoteWindowInfo(): CactusCodeRemoteWindowInfo | null {
   if (typeof window === 'undefined') return null;
-  const info = (window as unknown as { mixdogRemoteWindow?: MixdogRemoteWindowInfo }).mixdogRemoteWindow;
+  const info = (window as unknown as { cactuscodeRemoteWindow?: CactusCodeRemoteWindowInfo }).cactuscodeRemoteWindow;
   return info && typeof info.hostName === 'string' ? info : null;
 }

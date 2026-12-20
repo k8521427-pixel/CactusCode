@@ -2,7 +2,7 @@
 // `records/<harness>/<model>/<date>[-k5]/` (located through `records/index.json`,
 // which this script adds to or updates), which is committed so anyone can recompute every number in the READMEs.
 //
-// Full `jobs-*` directories stay local. Their session transcripts (mixdog.txt,
+// Full `jobs-*` directories stay local. Their session transcripts (cactuscode.txt,
 // trajectory.json, sessions/) are ~320MB and carry the entire agent prompt
 // surface, none of which is needed to re-derive a score or a cost figure.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
@@ -66,10 +66,10 @@ let bytes = 0;
 
 // A run without an index entry is filed from its own data: harness and model
 // from the first trial config, date from the jobs directory's run id. An
-// imported agent names no harness there, so its module path does; a Mixdog run
+// imported agent names no harness there, so its module path does; a CactusCode run
 // names no model either, so its model is the lead route in preset-run.json.
 const IMPORTED_HARNESS = [
-  [/mixdog_agent/, 'mixdog'],
+  [/cactuscode_agent/, 'cactuscode'],
   [/claude_code/, 'claude-code'],
 ];
 function newEntry(run, src) {
@@ -86,7 +86,7 @@ function newEntry(run, src) {
   if (!harness || !model) {
     throw new Error(`${run}: harness or model is not recorded; add its records/index.json entry by hand`);
   }
-  return { jobsDir: run, path: '', model, date, harness, k: 1, score: '', source: 'mixdog' };
+  return { jobsDir: run, path: '', model, date, harness, k: 1, score: '', source: 'cactuscode' };
 }
 
 // Score and attempt count from the verdicts that were exported.

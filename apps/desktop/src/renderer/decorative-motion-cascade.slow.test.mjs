@@ -96,7 +96,7 @@ async function launch(t) {
   await page.setViewport({ width: 1200, height: 900 });
   const rooms = await readFile(new URL('./agent-rooms.css', import.meta.url), 'utf8');
   await page.setContent(
-    `<!doctype html><html data-mixdog-theme="dark"><head><style>${await appStyles()}\n${rooms}</style></head><body>${PAGE}</body></html>`
+    `<!doctype html><html data-cactuscode-theme="dark"><head><style>${await appStyles()}\n${rooms}</style></head><body>${PAGE}</body></html>`
   );
   return page;
 }
@@ -122,10 +122,10 @@ test('every decorative loop holds still wherever it cannot be seen, desktop and 
       await page.evaluate(
         (phone, hidden) => {
           const root = document.documentElement;
-          if (phone) root.dataset.mixdogMobileTabs = 'true';
-          else delete root.dataset.mixdogMobileTabs;
+          if (phone) root.dataset.cactuscodeMobileTabs = 'true';
+          else delete root.dataset.cactuscodeMobileTabs;
           // A hidden document (motion-visibility.ts).
-          root.dataset.mixdogMotion = hidden ? 'paused' : 'running';
+          root.dataset.cactuscodeMotion = hidden ? 'paused' : 'running';
         },
         phone,
         hidden
@@ -355,9 +355,9 @@ test('the desktop text sweep steps at 24 fps: one pose per frame, a whole number
     const sweeps = await page.evaluate(
       (phone, FRAME_MS) => {
         const root = document.documentElement;
-        if (phone) root.dataset.mixdogMobileTabs = 'true';
-        else delete root.dataset.mixdogMobileTabs;
-        root.dataset.mixdogMotion = 'running';
+        if (phone) root.dataset.cactuscodeMobileTabs = 'true';
+        else delete root.dataset.cactuscodeMobileTabs;
+        root.dataset.cactuscodeMotion = 'running';
         return ['visible', 'dock: open, agents view'].map((name) => {
           const shimmer = document.querySelector(`[data-context="${name}"] [data-component="text-shimmer"]`);
           const glint = shimmer.querySelector('[data-slot="text-shimmer-glint"]');
@@ -458,9 +458,9 @@ test('every loop locks to the timeline origin when it mounts or resumes, and a h
     const result = await page.evaluate(
       async (phone, html, LOOP_NAMES) => {
         const root = document.documentElement;
-        if (phone) root.dataset.mixdogMobileTabs = 'true';
-        else delete root.dataset.mixdogMobileTabs;
-        root.dataset.mixdogMotion = 'running';
+        if (phone) root.dataset.cactuscodeMobileTabs = 'true';
+        else delete root.dataset.cactuscodeMobileTabs;
+        root.dataset.cactuscodeMotion = 'running';
         const stop = window.motionSync.installDecorativeMotionSync();
         const frame = () => new Promise((resolve) => requestAnimationFrame(() => resolve()));
         const wait = async (ms) => {
@@ -524,10 +524,10 @@ test('every loop locks to the timeline origin when it mounts or resumes, and a h
           'document hidden',
           host,
           () => {
-            root.dataset.mixdogMotion = 'paused';
+            root.dataset.cactuscodeMotion = 'paused';
           },
           () => {
-            root.dataset.mixdogMotion = 'running';
+            root.dataset.cactuscodeMotion = 'running';
           }
         );
         // A locked loop still follows its CSS play state.
@@ -570,8 +570,8 @@ test('loops recreated by a layout switch, reduced motion or anything else lock t
   await page.evaluate(
     async (html) => {
       const root = document.documentElement;
-      delete root.dataset.mixdogMobileTabs;
-      root.dataset.mixdogMotion = 'running';
+      delete root.dataset.cactuscodeMobileTabs;
+      root.dataset.cactuscodeMotion = 'running';
       window.__stopSync = window.motionSync.installDecorativeMotionSync();
       // Before the module's own listener (document before root, capture): the
       // start time a new loop had when its start was reported, one frame
@@ -666,8 +666,8 @@ test('loops recreated by a layout switch, reduced motion or anything else lock t
 
   const setPhone = (phone) =>
     page.evaluate((phone) => {
-      if (phone) document.documentElement.dataset.mixdogMobileTabs = 'true';
-      else delete document.documentElement.dataset.mixdogMobileTabs;
+      if (phone) document.documentElement.dataset.cactuscodeMobileTabs = 'true';
+      else delete document.documentElement.dataset.cactuscodeMobileTabs;
     }, phone);
   await setPhone(true);
   // The phone's masks are stepped from script: only the mark's loops remain,
@@ -741,8 +741,8 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 test('phone: the mask position at step k is the keyframe interpolation, -band to 100% + rest, at step k of the frames', async (t) => {
   const page = await launch(t);
   const sweeps = await page.evaluate((RUNNING) => {
-    document.documentElement.dataset.mixdogMobileTabs = 'true';
-    document.documentElement.dataset.mixdogMotion = 'running';
+    document.documentElement.dataset.cactuscodeMobileTabs = 'true';
+    document.documentElement.dataset.cactuscodeMotion = 'running';
     return RUNNING.map((name) => {
       const shimmer = document.querySelector(`[data-context="${name}"] [data-component="text-shimmer"]`);
       const glint = shimmer.querySelector('[data-slot="text-shimmer-glint"]');
@@ -845,9 +845,9 @@ async function drivenPage(t, { phone, virtualClock = false }) {
   await addMotionSync(page);
   const meta = await page.evaluate((phone) => {
     const root = document.documentElement;
-    if (phone) root.dataset.mixdogMobileTabs = 'true';
-    else delete root.dataset.mixdogMobileTabs;
-    root.dataset.mixdogMotion = 'running';
+    if (phone) root.dataset.cactuscodeMobileTabs = 'true';
+    else delete root.dataset.cactuscodeMobileTabs;
+    root.dataset.cactuscodeMotion = 'running';
     window.__stopSync = window.motionSync.installDecorativeMotionSync();
     window.__writes = [];
     const watch = new MutationObserver((records) => {
@@ -957,7 +957,7 @@ test('phone: every pause rule stops the writes and the resume lands on the beat'
     );
   const rootMotion = (value) =>
     page.evaluate((value) => {
-      document.documentElement.dataset.mixdogMotion = value;
+      document.documentElement.dataset.cactuscodeMotion = value;
     }, value);
   // Resolves once the page's listeners have seen the preference change.
   const reduced = async (value) => {
@@ -1015,11 +1015,11 @@ test('phone: every pause rule stops the writes and the resume lands on the beat'
       scope: RUNNING,
       hold: () =>
         page.evaluate(() => {
-          delete document.documentElement.dataset.mixdogMobileTabs;
+          delete document.documentElement.dataset.cactuscodeMobileTabs;
         }),
       release: () =>
         page.evaluate(() => {
-          document.documentElement.dataset.mixdogMobileTabs = 'true';
+          document.documentElement.dataset.cactuscodeMobileTabs = 'true';
         }),
     },
   ];
@@ -1085,11 +1085,11 @@ test('phone: one step timer while a glint runs; the last glint unmounting leaves
     };
     window.__pendingTimers = () => pending.size;
     // Pause and resume to re-arm the timer under the counting wrappers.
-    document.documentElement.dataset.mixdogMotion = 'paused';
+    document.documentElement.dataset.cactuscodeMotion = 'paused';
   });
   await sleep(100);
   await page.evaluate(() => {
-    document.documentElement.dataset.mixdogMotion = 'running';
+    document.documentElement.dataset.cactuscodeMotion = 'running';
   });
   await sleep(100);
   const unmount = (context) =>

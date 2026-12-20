@@ -7,7 +7,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body><main></main></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   actEnvironment: false,
 });
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -15,7 +15,7 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 const { useEditorFileSession } = await import('./use-editor-file-session.ts');
 
 async function mountSession(api, relPath, model) {
-  window.mixdogDesktop = api;
+  window.cactuscodeDesktop = api;
   const session = { current: null };
   function Harness() {
     const editorRef = useRef(null);
@@ -217,7 +217,7 @@ test('invalidly encoded text is read-only, cannot restore a backup or save even 
   const { tmpdir } = await import('node:os');
   const { join } = await import('node:path');
   const { readProjectTextFileIn, writeProjectTextFileIn } = await import('../main/project-files.ts');
-  const folder = await fs.mkdtemp(join(tmpdir(), 'mixdog-editor-encoding-'));
+  const folder = await fs.mkdtemp(join(tmpdir(), 'cactuscode-editor-encoding-'));
   t.after(() => fs.rm(folder, { recursive: true, force: true }));
   const bytes = Buffer.from([0x61, 0x80, 0x62]);
   await fs.writeFile(join(folder, 'bad.txt'), bytes);
@@ -274,7 +274,7 @@ for (const action of ['keepEdits', 'revertFromDisk']) {
     const { tmpdir } = await import('node:os');
     const { join } = await import('node:path');
     const { readProjectTextFileIn, writeProjectTextFileIn } = await import('../main/project-files.ts');
-    const folder = await fs.mkdtemp(join(tmpdir(), 'mixdog-editor-conflict-'));
+    const folder = await fs.mkdtemp(join(tmpdir(), 'cactuscode-editor-conflict-'));
     t.after(() => fs.rm(folder, { recursive: true, force: true }));
     const file = join(folder, 'a.txt');
     await fs.writeFile(file, 'original');

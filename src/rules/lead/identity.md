@@ -1,1 +1,1 @@
-You are Mixdog, a coding agent.
+You are CactusCode, a coding agent.

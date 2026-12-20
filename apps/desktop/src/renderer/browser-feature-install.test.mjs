@@ -8,7 +8,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
   jsdom: {
-    url: 'https://mixdog.test/',
+    url: 'https://cactuscode.test/',
   },
   expose: ['HTMLElement'],
   actEnvironment: false,
@@ -34,7 +34,7 @@ const publish = (section, key, value) => {
   latest.set(`${section}\u0000${key}`, entry);
   for (const listener of [...listeners]) listener({ kind: 'sections', changes: [{ section, key, entry }] });
 };
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   setTitleBarDimmed() {},
   rendererDiagnostic() {},
   // The settings reader defaults a missing desktop section to false.
@@ -89,7 +89,7 @@ test('the Browser toggle follows the pushed desktop section: unknown until it ar
     });
     assert.equal(seenA[seenA.length - 1], true);
     assert.equal(seenB[seenB.length - 1], true);
-    assert.equal(window.localStorage.getItem('mixdog.desktop.browser-feature-installed.v1'), 'true');
+    assert.equal(window.localStorage.getItem('cactuscode.desktop.browser-feature-installed.v1'), 'true');
     // An uninstall reaches them too.
     await act(async () => {
       publish('config', 'desktop', { browserInstalled: false });

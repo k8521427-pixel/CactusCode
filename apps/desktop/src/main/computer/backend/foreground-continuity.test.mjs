@@ -78,7 +78,7 @@ const windowsOnly = { skip: process.platform !== 'win32' && 'Windows only', time
 let focusRows;
 const focusScenarios = () =>
   (focusRows ??= runPowerShell(
-    'mixdog-foreground-focus-',
+    'cactuscode-foreground-focus-',
     { 'fake.cs': FAKE_USER32, 'foreground.cs': loadComputerSource('MixWin32Foreground.cs') },
     `
 $ErrorActionPreference = 'Stop'
@@ -122,7 +122,7 @@ test('an activation that landed late is not replayed', windowsOnly, async () => 
 let semanticRows;
 const semanticDeliveries = () =>
   (semanticRows ??= runPowerShell(
-    'mixdog-foreground-semantic-',
+    'cactuscode-foreground-semantic-',
     { 'input.ps1': PS_INPUT },
     `
 $ErrorActionPreference = 'Stop'

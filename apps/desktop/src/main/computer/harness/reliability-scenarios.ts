@@ -139,7 +139,7 @@ export async function nativeObservationSoak(ctx: ReliabilityContext): Promise<Sc
   await capture();
   const expectedHelper = (await capture()).helperPid;
   assert.ok(typeof expectedHelper === 'number', 'no helper serves the session');
-  const durationMs = Math.max(10_000, Math.min(600_000, Number(process.env.MIXDOG_RELIABILITY_SOAK_MS) || 300_000));
+  const durationMs = Math.max(10_000, Math.min(600_000, Number(process.env.CACTUSCODE_RELIABILITY_SOAK_MS) || 300_000));
   const started = performance.now();
   const samples: Array<{ seconds: number; privateKiB: number; helperPid: number }> = [];
   let commands = 0;

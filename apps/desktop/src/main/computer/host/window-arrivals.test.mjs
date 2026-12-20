@@ -326,12 +326,12 @@ test('a stop while the report reads app names refuses the reply instead of publi
   await assert.rejects(pending, /computer_session_aborted/);
 });
 
-// The pool's workers are the native `mixdog-computer` helper, which the fake spawn below stands in for: the pool only names its binary.
-process.env.MIXDOG_COMPUTER_BIN ||= 'mixdog-computer';
+// The pool's workers are the native `cactuscode-computer` helper, which the fake spawn below stands in for: the pool only names its binary.
+process.env.CACTUSCODE_COMPUTER_BIN ||= 'cactuscode-computer';
 test('a slow arrivals read never sits in front of the next command request', {
   skip: process.platform !== 'win32' && 'Windows only',
 }, async (t) => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-window-arrivals-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-window-arrivals-'));
   const workers = new Map();
   const pool = createWorkerPool({
     dataDirectory: () => directory,

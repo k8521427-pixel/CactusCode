@@ -29,7 +29,7 @@ export function useBrowserFullscreen(sessionId: string): boolean {
   const [fullscreen, setFullscreen] = useState(false);
   useEffect(
     () =>
-      window.mixdogDesktop?.onBrowserFullscreenChanged?.((change) => {
+      window.cactuscodeDesktop?.onBrowserFullscreenChanged?.((change) => {
         if (change.sessionId === sessionId) setFullscreen(change.active);
       }),
     [sessionId]

@@ -1,13 +1,13 @@
 // The server runtime manifest (`servers.json`) shared by the staging script
 // (scripts/stage-core.mjs) that writes it, the checks of the package and the
-// release that read it, and the ssh install (mixdog-ssh install_payload.rs):
+// release that read it, and the ssh install (cactuscode-ssh install_payload.rs):
 // one definition of what the release's `build` is and of what each bundle,
 // a release asset the app fetches when an install needs it, must be.
 import { createHash } from 'node:crypto';
 
 export const SERVER_MANIFEST_FILE = 'servers.json';
 
-/** Server platforms a desktop ships `mixdogd` for (LR §8.1) and the Rust
+/** Server platforms a desktop ships `cactusd` for (LR §8.1) and the Rust
  *  target each is built for: Linux x64/arm64 on glibc, macOS x64/arm64. */
 export const SERVER_PLATFORM_TARGETS = Object.freeze({
   'linux-x64': 'x86_64-unknown-linux-gnu',
@@ -16,7 +16,7 @@ export const SERVER_PLATFORM_TARGETS = Object.freeze({
   'darwin-arm64': 'aarch64-apple-darwin',
 });
 
-/** Every platform `mixdogd` is built for (the servers above plus Windows,
+/** Every platform `cactusd` is built for (the servers above plus Windows,
  *  where only a desktop or a terminal runs it) and the Rust target of each. */
 export const CORE_PLATFORM_TARGETS = Object.freeze({
   'win32-x64': 'x86_64-pc-windows-msvc',
@@ -36,10 +36,10 @@ export function manifestBuild(binaries) {
 }
 
 /** The name of the release asset that is the bundle of server platform `key`. */
-export const serverBundleAsset = (key) => `mixdog-server-${key}.tgz`;
+export const serverBundleAsset = (key) => `cactuscode-server-${key}.tgz`;
 
 const SHA256 = /^[0-9a-f]{64}$/;
-// mixdog-ssh `is_safe_segment`: the version and build name a folder on the server.
+// cactuscode-ssh `is_safe_segment`: the version and build name a folder on the server.
 const segment = (value) => typeof value === 'string' && /^[0-9A-Za-z][0-9A-Za-z.+_-]*$/.test(value);
 const positive = (value) => Number.isSafeInteger(value) && value > 0;
 
@@ -58,7 +58,7 @@ export function serverManifestProblems(manifest, { version } = {}) {
     const target = SERVER_PLATFORM_TARGETS[key];
     if (!target) continue;
     if (entry?.target !== target) problems.push(`${key}: the target is ${entry?.target}, not ${target}`);
-    if (!SHA256.test(entry?.sha256 ?? '') || !positive(entry?.size)) problems.push(`${key}: the mixdogd sha256 or size is missing`);
+    if (!SHA256.test(entry?.sha256 ?? '') || !positive(entry?.size)) problems.push(`${key}: the cactusd sha256 or size is missing`);
     const bundle = entry?.bundle;
     if (bundle?.asset !== serverBundleAsset(key))
       problems.push(`${key}: the bundle asset is ${bundle?.asset}, not ${serverBundleAsset(key)}`);

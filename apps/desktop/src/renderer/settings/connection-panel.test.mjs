@@ -142,7 +142,7 @@ const pressEscape = (document, window) =>
 
 test('a displayed device list and its cache survive until the relay answers again', async (t) => {
   const dom = installTestDom(t, DOM);
-  const old = readyInfo('aaaaaaaa', [client('c1', 'Fold', 'Mixdog App', true)]);
+  const old = readyInfo('aaaaaaaa', [client('c1', 'Fold', 'CactusCode App', true)]);
   const disconnected = Promise.withResolvers();
   const api = { getRemoteAccessInfo: () => disconnected.promise };
   setCachedConnectionInfo(api, old);
@@ -165,7 +165,7 @@ test('an open Connection panel follows relay descriptors and roster changes, inc
   });
   t.after(() => installSectionStore({ snapshot, subscribe: () => () => undefined }));
   const { document, state } = await mount(t, { info: null });
-  const phone = client('c1', 'Fold', 'Mixdog App', true);
+  const phone = client('c1', 'Fold', 'CactusCode App', true);
   let revision = 0;
   const publish = (clients, { connected = true, disabled = false } = {}) =>
     act(async () => {
@@ -230,7 +230,7 @@ test('a focus refresh supersedes a pending roster read and closing Connection st
   await act(async () => pages[1].resolve({ ...state, clients: [] }));
   assert.equal(pages.length, 3, 'the latest invalidation runs as soon as a slot opens');
   await act(async () => pages[2].resolve({ ...state, clients: [] }));
-  await act(async () => pages[0].resolve({ ...state, clients: [client('old', 'Old phone', 'Mixdog App', false)] }));
+  await act(async () => pages[0].resolve({ ...state, clients: [client('old', 'Old phone', 'CactusCode App', false)] }));
   assert.equal(dom.document.querySelector('.conn-empty').textContent, 'No connected devices.');
 
   await render(false);
@@ -273,9 +273,9 @@ test('the latest roster can land after both slow-read deadlines and resume readb
   assert.equal(pages.length, 2, 'a stalled replacement cannot start an unbounded chain');
 
   const state = { info: null, settings: null, disabled: false };
-  await act(async () => pages[0].resolve({ ...state, clients: [client('old', 'Old phone', 'Mixdog App', false)] }));
+  await act(async () => pages[0].resolve({ ...state, clients: [client('old', 'Old phone', 'CactusCode App', false)] }));
   assert.doesNotMatch(dom.document.body.textContent, /Old phone/);
-  await act(async () => pages[1].resolve({ ...state, clients: [client('new', 'New phone', 'Mixdog App', false)] }));
+  await act(async () => pages[1].resolve({ ...state, clients: [client('new', 'New phone', 'CactusCode App', false)] }));
   assert.match(dom.document.body.textContent, /New phone/);
 
   await elapse(10_000);
@@ -286,7 +286,7 @@ test('the latest roster can land after both slow-read deadlines and resume readb
 
 test('a paged roster stays manageable offline and a late page cannot restore removed devices', async (t) => {
   const listeners = new Set();
-  const pair = client('c1', 'Fold', 'Mixdog App', true);
+  const pair = client('c1', 'Fold', 'CactusCode App', true);
   const settings = { enabled: true, name: 'Desk', defaultName: 'Desk' };
   const ready = {
     clients: [pair],
@@ -357,7 +357,7 @@ test('a paged roster stays manageable offline and a late page cannot restore rem
 
 async function remoteNoteGroup(t, native) {
   const dom = installTestDom(t, DOM);
-  if (native) dom.window.mixdogNative = native;
+  if (native) dom.window.cactuscodeNative = native;
   await act(async () => dom.root.render(React.createElement(ConnectionPanel, { api: {} })));
   return dom.document.querySelector('.settings-connection-note')?.closest('.settings-group')?.textContent;
 }
@@ -374,9 +374,9 @@ test('the Android app titles its connection note "App", not "Web app"', async (t
 
 test('the page has no tabs or lede: identity card, two buttons, one device list, saved PCs', async (t) => {
   const info = readyInfo('bbbbbbbb', [
-    client('c1', 'Fold · Mixdog App', 'Mixdog App', true),
+    client('c1', 'Fold · CactusCode App', 'CactusCode App', true),
     client('c2', 'Laptop · Chrome', 'Chrome', false),
-    client('c3', 'Office', 'Mixdog Desktop', false, 0),
+    client('c3', 'Office', 'CactusCode Desktop', false, 0),
   ]);
   const { document } = await mount(t, {
     info,
@@ -415,7 +415,7 @@ test('the page has no tabs or lede: identity card, two buttons, one device list,
   );
   assert.deepEqual(
     rows.map((row) => row.querySelector('.conn-row-meta').textContent.split(' · ')[0]),
-    ['Mixdog app', 'Chrome', 'Mixdog PC'],
+    ['CactusCode app', 'Chrome', 'CactusCode PC'],
     'one list for every kind, each with its own kind label'
   );
   assert.equal(
@@ -488,7 +488,7 @@ test('a connected device can be given a local alias; the default label stays as 
 });
 
 test('the switch turns remote access off: the Connect button disables and the list dims with "Off" rows', async (t) => {
-  const info = readyInfo('cccccccc', [client('c1', 'Fold · Mixdog App', 'Mixdog App', true)]);
+  const info = readyInfo('cccccccc', [client('c1', 'Fold · CactusCode App', 'CactusCode App', true)]);
   const { document, calls } = await mount(t, { info });
   const toggle = document.querySelector('input[aria-label="Use this PC from other devices"]');
   await click(toggle);
@@ -512,7 +512,7 @@ test('the switch turns remote access off: the Connect button disables and the li
 
 test('Disconnect all (two or more devices) confirms with the count; a single device has no such link; per-row disconnect needs two clicks', async (t) => {
   const info = readyInfo('dddddddd', [
-    client('c1', 'Fold · Mixdog App', 'Mixdog App', true),
+    client('c1', 'Fold · CactusCode App', 'CactusCode App', true),
     client('c2', 'Laptop · Chrome', 'Chrome', false),
   ]);
   const { document, calls } = await mount(t, { info });
@@ -545,7 +545,7 @@ test('Disconnect all (two or more devices) confirms with the count; a single dev
 
 test('Disconnect all runs rotateRemoteAccess after the "Disconnect N" confirmation', async (t) => {
   const info = readyInfo('dedededede', [
-    client('c1', 'Fold · Mixdog App', 'Mixdog App', true),
+    client('c1', 'Fold · CactusCode App', 'CactusCode App', true),
     client('c2', 'Laptop · Chrome', 'Chrome', false),
   ]);
   const { document, calls } = await mount(t, { info });
@@ -575,7 +575,7 @@ test('Connect a device: the phone view shows the install QR, the code and the ap
   assert.deepEqual(
     [...dialog.querySelectorAll('.conn-steps li')].map((li) => [li.dataset.n, li.textContent]),
     [
-      ['1', 'Scan with your phone camera to install the Mixdog app'],
+      ['1', 'Scan with your phone camera to install the CactusCode app'],
       ['2', 'In the app, tap Connect with a code and enter this code'],
       ['3', 'Allow the request on this PC'],
     ]
@@ -744,7 +744,7 @@ const claim = (extra) => ({
   clientId: 'k1',
   name: 'Galaxy Z Fold7',
   platform: 'Android',
-  browser: 'Mixdog App',
+  browser: 'CactusCode App',
   desktop: false,
   method: 'code',
   requestedAt: Date.now(),
@@ -755,7 +755,7 @@ const claim = (extra) => ({
 test('a request arriving while the Connect dialog is open turns it into the approval; Allow shows Connected, Deny returns to connecting', async (t) => {
   const { document, window, calls } = await mount(t);
   const answers = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     resolveRemoteClientClaim: (id, approved) => {
       answers.push([id, approved]);
       return Promise.resolve(true);
@@ -772,7 +772,7 @@ test('a request arriving while the Connect dialog is open turns it into the appr
   assert.equal(dialog.querySelector('.conn-device b').textContent, 'Galaxy Z Fold7');
   assert.deepEqual(
     [...dialog.querySelectorAll('.conn-kv dd')].slice(0, 2).map((dd) => dd.textContent),
-    ['Mixdog app · Android', 'Code']
+    ['CactusCode app · Android', 'Code']
   );
   assert.ok(dialog.querySelector('.conn-note').textContent.includes('files, terminals and agents'));
   assert.deepEqual(
@@ -804,7 +804,7 @@ test('a request arriving while the Connect dialog is open turns it into the appr
 test('Escape denies a visible approval; Tab stays inside the dialog', async (t) => {
   const { document, window } = await mount(t);
   const answers = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     resolveRemoteClientClaim: (id, approved) => {
       answers.push([id, approved]);
       return Promise.resolve(true);
@@ -826,7 +826,7 @@ test('Escape denies a visible approval; Tab stays inside the dialog', async (t) 
 
 test('a request that lands while the dialog is closed leaves the dialog alone; View opens it in the approval state', async (t) => {
   const { document, window } = await mount(t);
-  window.mixdogDesktop = { resolveRemoteClientClaim: () => Promise.resolve(true) };
+  window.cactuscodeDesktop = { resolveRemoteClientClaim: () => Promise.resolve(true) };
   await act(async () => updateClaimQueue(() => [claim()]));
   assert.equal(document.querySelector('.conn-dialog'), null);
   await act(async () => requestConnectionDialog('connect'));
@@ -934,7 +934,7 @@ test('saved PCs: Open focuses via openRemoteHost, Forget confirms in a dialog, R
 
 test('a device whose revoke is pending shows "Removing…" and cannot be revoked again', async (t) => {
   const info = readyInfo('eeeeeeee', [
-    { ...client('c1', 'Fold · Mixdog App', 'Mixdog App', true), pendingRemoval: true },
+    { ...client('c1', 'Fold · CactusCode App', 'CactusCode App', true), pendingRemoval: true },
     client('c2', 'Laptop · Chrome', 'Chrome', false),
   ]);
   const { document, calls } = await mount(t, { info });
@@ -975,7 +975,7 @@ test('a phone’s Connection panel lists its recent connection waits, each copya
     configurable: true,
     value: { writeText: async (text) => void copied.push(text) },
   });
-  dom.window.mixdogNative = { platform: 'ios', version: '1.5.0' };
+  dom.window.cactuscodeNative = { platform: 'ios', version: '1.5.0' };
   const { connectionTimeline, installConnectionTimeline } = await import('../remote-connection-timeline.ts');
   installConnectionTimeline();
   const timeline = connectionTimeline();

@@ -1,7 +1,7 @@
 // Final-context metric: median context occupancy of each run's LAST model
 // call per task ("how full was the context when the task finished").
 // Sources, one extractor per harness (all from raw archived session logs):
-//   mixdog     <trial>/agent/session-transcript.json  .lastContextTokens
+//   cactuscode     <trial>/agent/session-transcript.json  .lastContextTokens
 //   ClaudeCode <trial>/agent/sessions/projects/*/*.jsonl
 //              last assistant usage: input + cache_read + cache_creation
 //   Codex CLI  <trial>/agent/sessions/**/*.jsonl
@@ -25,7 +25,7 @@ const stat = (a) => {
 const dirs = (p) => readdirSync(p, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => join(p, e.name));
 const trials = (root) => dirs(root).flatMap(dirs);
 
-function mixdogRun(root) {
+function cactuscodeRun(root) {
     return trials(root).map((t) => {
         try {
             const j = JSON.parse(readFileSync(join(t, 'agent', 'session-transcript.json'), 'utf8'));
@@ -77,8 +77,8 @@ function codexRun(root) {
 }
 
 const RUNS = [
-    ['mixdog opus5', mixdogRun, published.opus.jobsDir],
-    ['mixdog sol-xhigh', mixdogRun, published.sol.jobsDir],
+    ['cactuscode opus5', cactuscodeRun, published.opus.jobsDir],
+    ['cactuscode sol-xhigh', cactuscodeRun, published.sol.jobsDir],
     ['claude code', ccRun, 'jobs-full-cc-n8'],
     ['codex cli', codexRun, 'jobs-full-codex'],
 ];

@@ -249,7 +249,7 @@ export function AppShellOverlays({
             />
           );
         })}
-        {onboardingOpen && <OnboardingWizard api={window.mixdogDesktop} onDone={() => setOnboardingOpen(false)} />}
+        {onboardingOpen && <OnboardingWizard api={window.cactuscodeDesktop} onDone={() => setOnboardingOpen(false)} />}
       </Suspense>
       {updateDialogOpen && updaterState.status === 'ready' && (
         <DesktopUpdateDialog

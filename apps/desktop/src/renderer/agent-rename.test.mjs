@@ -18,7 +18,7 @@ async function setup(t, answer) {
   t.after(() => overridePromptAction(null));
   const calls = [];
   const definition = { name: 'Watcher', description: 'Watches', body: 'Body', revision: 'rev1' };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async ({ capability, args }) => {
       calls.push([capability, ...args]);
       if (capability === 'getAgentDefinition') return { value: definition };

@@ -84,7 +84,7 @@ export function useAppTabActions({
   // catalog a task session's bot (session-browser-policy surfaceOwnerChain).
   const ownerSources = (): SurfaceOwnerSources => ({
     sessions,
-    pool: agentPoolStore(window.mixdogDesktop).getSnapshot() ?? [],
+    pool: agentPoolStore(window.cactuscodeDesktop).getSnapshot() ?? [],
   });
 
   const openUtilityTab = (
@@ -133,7 +133,7 @@ export function useAppTabActions({
   const openBrowserTab = (url: string, title: string | undefined, leafId = paneWorkspace.focusedLeafId) => {
     // A server window has no browser pane (it drives this PC's browser).
     if (isSshConnectionWindow()) {
-      void window.mixdogDesktop?.openExternal?.(url)?.catch(() => {});
+      void window.cactuscodeDesktop?.openExternal?.(url)?.catch(() => {});
       return;
     }
     void prefetchBrowserPane().catch(() => {});
@@ -317,7 +317,7 @@ export function useAppTabActions({
       openQuickOpen();
       return;
     }
-    const picked = await window.mixdogDesktop?.chooseFiles?.(activeProjectPath || null);
+    const picked = await window.cactuscodeDesktop?.chooseFiles?.(activeProjectPath || null);
     if (!picked?.length) return;
     paneWorkspace.focusLeaf(leafId);
     for (const entry of picked) {
@@ -327,7 +327,7 @@ export function useAppTabActions({
   };
 
   const openDroppedPaths = useStableEvent(async (leafId: string, paths: string[]) => {
-    const entries = await window.mixdogDesktop?.resolveLocalPaths?.(paths);
+    const entries = await window.cactuscodeDesktop?.resolveLocalPaths?.(paths);
     if (!entries?.length) return;
     paneWorkspace.focusLeaf(leafId);
     for (const entry of entries) {
@@ -411,7 +411,7 @@ function useSessionSurfaceReveals({
       at: Date.now(),
     });
   });
-  useEffect(() => window.mixdogDesktop?.onTerminalRunRequested?.(observeTerminalRun), [observeTerminalRun]);
+  useEffect(() => window.cactuscodeDesktop?.onTerminalRunRequested?.(observeTerminalRun), [observeTerminalRun]);
 
   const revealSessionVisualize = useStableEvent((sessionId: string) => {
     sessionPaneSurfaces.setSessionPanelView(sessionId, 'visualize', { agent: true, front: true });

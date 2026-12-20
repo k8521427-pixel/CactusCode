@@ -1,6 +1,6 @@
-appId: io.mixdog.desktop
-productName: Mixdog
-artifactName: mixdog-desktop-${os}-${arch}.${ext}
+appId: io.cactuscode.desktop
+productName: CactusCode
+artifactName: cactuscode-desktop-${os}-${arch}.${ext}
 asar: true
 asarUnpack:
   # Remote UI assets stay readable without Electron's ASAR fs patch.
@@ -25,7 +25,7 @@ electronFuses:
   enableNodeOptionsEnvironmentVariable: true
   enableNodeCliInspectArguments: false
   # The executable carries the app.asar header hash: electron-builder embeds it, and FastDirect
-  # (scripts/dev-fast-direct.mjs) rewrites it in the Mixdog.exe it installs with each archive.
+  # (scripts/dev-fast-direct.mjs) rewrites it in the CactusCode.exe it installs with each archive.
   enableEmbeddedAsarIntegrityValidation: true
   onlyLoadAppFromAsar: true
   loadBrowserProcessSpecificV8Snapshot: false
@@ -34,12 +34,11 @@ electronFuses:
   # An unsigned arm64 macOS build keeps a valid ad-hoc signature after the flip.
   resetAdHocDarwinSignature: true
 extraMetadata:
-  name: mixdog-desktop
-  homepage: https://github.com/tribgames/mixdog#readme
+  name: cactuscode-desktop
 protocols:
-  name: Mixdog
+  name: CactusCode
   schemes:
-    - mixdog
+    - cactuscode
 directories:
   buildResources: build
 files:
@@ -50,23 +49,23 @@ files:
 extraResources:
   # BrowserWindow uses the same explicit icon as the executable/shortcut so
   # Windows taskbar rendering never depends on Explorer's embedded-icon cache.
-  - from: build/mixdog.ico
-    to: mixdog.ico
+  - from: build/cactuscode.ico
+    to: cactuscode.ico
   # Linux tray icon: Electron reads ICO only on Windows.
-  - from: build/mixdog.png
-    to: mixdog.png
-  # The Rust core's resource root (scripts/core-layout.mjs): the mixdog package
+  - from: build/cactuscode.png
+    to: cactuscode.png
+  # The Rust core's resource root (scripts/core-layout.mjs): the cactuscode package
   # (src/rules, output-styles, agents, defaults, ...) the core reads with plain
   # fs, the dependency closure of the pptxgenjs authoring script and the skill
   # launchers, and the ONNX Runtime library with its siblings, as real files.
   # No archive of it ships: nothing in the app opens one and the core refuses an
   # archive package root. electron-builder filters a source path containing
   # node_modules, so the preparation step stages the tree under this neutral
-  # root and it is mapped back to the path js-runtime.json and MIXDOG_ROOT name.
+  # root and it is mapped back to the path js-runtime.json and CACTUSCODE_ROOT name.
   # scripts/verify-staged-package.mjs checks the built resources for all of it.
   - from: .runtime/native-modules
     to: runtime.asar.unpacked/node_modules
-  # The core this app starts (`mixdogd`, built for the app's own platform) and
+  # The core this app starts (`cactusd`, built for the app's own platform) and
   # the manifest of the servers the SSH install uploads (servers.json: per
   # Linux/macOS x64/arm64 the release asset, its length and sha256). The
   # bundles themselves are assets of the GitHub release, fetched and checked
@@ -82,8 +81,8 @@ extraResources:
   # Product-native executables stay canonical GitHub release assets. Desktop
   # preparation downloads, verifies, and embeds only this platform's set,
   # plus the in-repo helpers built from source: the Computer Use helper
-  # (mixdog-computer, .exe on Windows) and the main-process Node-API module
-  # (mixdog_main_native.node) on every platform, and on Windows the browser
+  # (cactuscode-computer, .exe on Windows) and the main-process Node-API module
+  # (cactuscode_main_native.node) on every platform, and on Windows the browser
   # importer, the secure-desktop helper and the window library.
   - from: .runtime/native-tools
     to: native-tools
@@ -99,19 +98,19 @@ extraResources:
   - from: THIRD-PARTY-NOTICES.txt
     to: THIRD-PARTY-NOTICES.txt
 win:
-  icon: build/mixdog.ico
+  icon: build/cactuscode.ico
   verifyUpdateCodeSignature: false
   # Only .exe files are signed by default, which covers every native-tools
-  # executable (mixdog-computer.exe included); the main process also loads
+  # executable (cactuscode-computer.exe included); the main process also loads
   # these in-repo libraries (native-tools). Matched by file-name suffix.
   signExts:
-    - mixdog_window.node
-    - mixdog_main_native.node
+    - cactuscode_window.node
+    - cactuscode_main_native.node
   target:
     - nsis
 nsis:
-  installerIcon: build/mixdog.ico
-  installerHeaderIcon: build/mixdog.ico
+  installerIcon: build/cactuscode.ico
+  installerHeaderIcon: build/cactuscode.ico
   # One-click, per-user installation avoids elevation and machine-wide state.
   oneClick: true
   perMachine: false
@@ -136,41 +135,41 @@ mac:
   entitlements: build/entitlements.mac.plist
   entitlementsInherit: build/entitlements.mac.plist
   extendInfo:
-    NSMicrophoneUsageDescription: Mixdog uses the microphone for voice dictation.
-    NSAppleEventsUsageDescription: Mixdog uses AppleScript to show native folder pickers and read clipboard attachments.
+    NSMicrophoneUsageDescription: CactusCode uses the microphone for voice dictation.
+    NSAppleEventsUsageDescription: CactusCode uses AppleScript to show native folder pickers and read clipboard attachments.
 # The updater reads the zip and its blockmap; the dmg is only downloaded by hand, and its blockmap is never uploaded.
 dmg:
   writeUpdateInfo: false
 linux:
   category: Development
-  # hicolor sizes (16-256) generated from build/mixdog.png; the icon name is the
+  # hicolor sizes (16-256) generated from build/cactuscode.png; the icon name is the
   # executable name, which matches the desktop entry's Icon= key.
   icon: build/icons
   # GNOME Shell extension, copied for per-user install by the app (the .deb also
   # installs it system-wide, see deb.fpm).
   extraResources:
-    - from: ../../native/gnome-extension/mixdog-windows@mixdog.io
-      to: gnome-extension/mixdog-windows@mixdog.io
-  synopsis: Mixdog desktop host
-  maintainer: Mixdog <support@mixdog.ai>
+    - from: ../../native/gnome-extension/cactuscode-windows@cactuscode.io
+      to: gnome-extension/cactuscode-windows@cactuscode.io
+  synopsis: CactusCode desktop host
+  maintainer: CactusCode <cactuscode@localhost>
   desktop:
     entry:
-      # Electron reports the package name (mixdog-desktop) as WM_CLASS and the
+      # Electron reports the package name (cactuscode-desktop) as WM_CLASS and the
       # Wayland app_id; the entry must name the same class or docks and
       # alt-tab fall back to a generic icon.
-      StartupWMClass: mixdog-desktop
+      StartupWMClass: cactuscode-desktop
   target:
     - target: AppImage
     - target: deb
 deb:
-  # AppArmor profile + alternatives (electron-builder defaults) plus Mixdog's
+  # AppArmor profile + alternatives (electron-builder defaults) plus CactusCode's
   # uinput udev/modprobe setup for Computer Use; see build/linux/*.tpl.
   afterInstall: build/linux/after-install.tpl
   afterRemove: build/linux/after-remove.tpl
   fpm:
-    - build/linux/70-mixdog-uinput.rules=/usr/lib/udev/rules.d/70-mixdog-uinput.rules
-    - build/linux/mixdog-uinput.conf=/usr/lib/modules-load.d/mixdog-uinput.conf
-    - ../../native/gnome-extension/mixdog-windows@mixdog.io/=/usr/share/gnome-shell/extensions/mixdog-windows@mixdog.io
+    - build/linux/70-cactuscode-uinput.rules=/usr/lib/udev/rules.d/70-cactuscode-uinput.rules
+    - build/linux/cactuscode-uinput.conf=/usr/lib/modules-load.d/cactuscode-uinput.conf
+    - ../../native/gnome-extension/cactuscode-windows@cactuscode.io/=/usr/share/gnome-shell/extensions/cactuscode-windows@cactuscode.io
   recommends:
     - wl-clipboard
     - tesseract-ocr
@@ -189,8 +188,6 @@ deb:
 # Static AppImage runtime: starts without libfuse2 (absent on stock Ubuntu 24.04).
 toolsets:
   appimage: 1.0.3
-publish:
-  provider: github
-  owner: tribgames
-  repo: mixdog
-  channel: latest
+# CactusCode fork: no publish provider on purpose. Auto-update is disabled
+# (src/main/updater.ts) until the fork has its own release feed; it must
+# never pull releases from the upstream Mixdog repository.

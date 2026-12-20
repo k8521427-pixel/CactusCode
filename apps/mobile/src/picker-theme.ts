@@ -5,8 +5,8 @@ export const PICKER_NATIVE_THEME = {
 } as const;
 
 type NativeThemeScope = {
-  MixdogNativeTheme?: { postMessage?: (message: string) => void };
-  webkit?: { messageHandlers?: { mixdogTheme?: { postMessage?: (message: unknown) => void } } };
+  CactusCodeNativeTheme?: { postMessage?: (message: string) => void };
+  webkit?: { messageHandlers?: { cactuscodeTheme?: { postMessage?: (message: unknown) => void } } };
 };
 
 /** Keeps the native WebView/window backing aligned with the dark #181818
@@ -16,8 +16,8 @@ export function syncPickerNativeTheme(
 ): void {
   if (!scope) return;
   try {
-    scope.MixdogNativeTheme?.postMessage?.(JSON.stringify(PICKER_NATIVE_THEME));
-    scope.webkit?.messageHandlers?.mixdogTheme?.postMessage?.(PICKER_NATIVE_THEME);
+    scope.CactusCodeNativeTheme?.postMessage?.(JSON.stringify(PICKER_NATIVE_THEME));
+    scope.webkit?.messageHandlers?.cactuscodeTheme?.postMessage?.(PICKER_NATIVE_THEME);
   } catch {
     /* native theme bridge is absent outside the Capacitor shells */
   }

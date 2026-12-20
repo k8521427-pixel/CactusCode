@@ -138,7 +138,7 @@ async function mountPane(t, count, sessionId) {
   const cwd = `C:/${sessionId}`;
   const paths = Array.from({ length: count }, (_, index) => `src/f${index}.ts`);
   const batches = [];
-  view.window.mixdogDesktop = {
+  view.window.cactuscodeDesktop = {
     gitReview: async () => ({
       repository: true,
       root: cwd,

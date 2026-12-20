@@ -2,7 +2,7 @@
     "id": "5c9a820d-8f89-477c-b287-e9f30daf37cd",
     "task_name": "terminal-bench/extract-elf",
     "trial_name": "extract-elf__xFyBhWV",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/extract-elf__xFyBhWV",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/extract-elf__xFyBhWV",
     "task_id": {
         "org": "terminal-bench",
         "name": "extract-elf",

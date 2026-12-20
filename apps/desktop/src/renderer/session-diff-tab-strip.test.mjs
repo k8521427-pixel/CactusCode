@@ -15,7 +15,7 @@ test('a file being read is a busy placeholder, not a tab; when the read finishes
     rootId: 'root',
   });
   const gates = [];
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     invokeCapability: (request) => {
       if (request.capability !== 'getSessionReviewDiff') return Promise.resolve({ value: null });
       const gate = Promise.withResolvers();

@@ -6,7 +6,7 @@
 #   shadow-check.sh tls <host> <port> [connect-address]
 #
 # `run` copies DATA_DIR to a scratch directory WITHOUT feedback/ (so no queued mail
-# is sent twice), starts <binary> as the mixdog-relay user with the unit's environment
+# is sent twice), starts <binary> as the cactuscode-relay user with the unit's environment
 # except PORT (the shadow port, which ufw must not open), DATA_DIR (the scratch copy)
 # and SMTP_USER/SMTP_PASSWORD (unset), and checks:
 #   1. the start-up line names the shadow port and the unit's RENDERER_DIR;
@@ -17,14 +17,14 @@
 #      of the original, plus the one new device. That covers the device and client
 #      counts and every profile name Node clips (a cut inside an emoji included);
 #   4. web push is enabled with the public key of webpush-vapid.json;
-#   5. `mixdog-relay verify-release` passes against the shadow port;
+#   5. `cactuscode-relay verify-release` passes against the shadow port;
 #   6. the TLS protocols and suites the shadow port accepts, and the suites a
 #      baseline file (TLS_BASELINE, written by `tls` against the Node listener) accepted
 #      that it refuses.
 # It then stops the binary and removes the scratch directory. The live service, its
 # port and its DATA_DIR are never touched. Needs root (setpriv), systemctl, curl,
 # openssl, sha256sum. Step 3 needs node and the installed Node tree (NODE_TREE,
-# default /opt/mixdog-relay, else /opt/mixdog-relay.handover); without them it is
+# default /opt/cactuscode-relay, else /opt/cactuscode-relay.handover); without them it is
 # reported as NOT CHECKED, not as passed.
 #
 # Environment: NODE_TREE, TLS_BASELINE, KEEP_SCRATCH=1 (leave the scratch directory
@@ -33,8 +33,8 @@
 # openssl knows). The unit's own environment values are never printed.
 set -Eeuo pipefail
 
-UNIT=mixdog-relay
-RELAY_USER=mixdog-relay
+UNIT=cactuscode-relay
+RELAY_USER=cactuscode-relay
 FAILURES=0
 SCRATCH=""
 PID=""
@@ -187,7 +187,7 @@ json_public_key() {
 }
 
 run_shadow() {
-	local binary="${1:-}" domain="${2:-}" port="${3:-}" data="${4:-/var/lib/mixdog-relay}"
+	local binary="${1:-}" domain="${2:-}" port="${3:-}" data="${4:-/var/lib/cactuscode-relay}"
 	[[ -n "$binary" && -n "$domain" && -n "$port" ]] || usage
 	[[ "$(id -u)" = 0 ]] || die "run as root (the binary is started as $RELAY_USER)"
 	[[ -x "$binary" ]] || die "$binary is not an executable file"
@@ -205,7 +205,7 @@ run_shadow() {
 	fi
 
 	trap cleanup EXIT
-	SCRATCH="$(mktemp -d /var/tmp/mixdog-shadow.XXXXXX)"
+	SCRATCH="$(mktemp -d /var/tmp/cactuscode-shadow.XXXXXX)"
 	chmod 0700 "$SCRATCH"
 	mkdir "$SCRATCH/data"
 	tar -C "$data" --exclude=./feedback -cf - . | tar -C "$SCRATCH/data" -xpf -
@@ -219,9 +219,9 @@ run_shadow() {
 	# The relay user may not traverse the directory the candidate was uploaded to (/root is 0700), and the binary reads
 	# mobile-release.json beside itself: run a copy from the scratch directory, beside the installed tree's file.
 	mkdir -m 0755 "$SCRATCH/bin"
-	install -m 0755 "$binary" "$SCRATCH/bin/mixdog-relay"
-	if [[ -f /opt/mixdog-relay/mobile-release.json ]]; then
-		install -m 0644 /opt/mixdog-relay/mobile-release.json "$SCRATCH/bin/mobile-release.json"
+	install -m 0755 "$binary" "$SCRATCH/bin/cactuscode-relay"
+	if [[ -f /opt/cactuscode-relay/mobile-release.json ]]; then
+		install -m 0644 /opt/cactuscode-relay/mobile-release.json "$SCRATCH/bin/mobile-release.json"
 	fi
 
 	local -a envargs=()
@@ -250,7 +250,7 @@ run_shadow() {
 	(
 		cd "$SCRATCH/bin"
 		exec setpriv --reuid="$RELAY_USER" --regid="$RELAY_USER" --init-groups \
-			env -i "${envargs[@]}" "$SCRATCH/bin/mixdog-relay" >"$log" 2>&1
+			env -i "${envargs[@]}" "$SCRATCH/bin/cactuscode-relay" >"$log" 2>&1
 	) &
 	PID=$!
 
@@ -279,8 +279,8 @@ run_shadow() {
 	local -a curlbase=(curl -sS --max-time 10 --resolve "$domain:$port:127.0.0.1")
 
 	# 3 the device store
-	local tree="${NODE_TREE:-/opt/mixdog-relay}"
-	if [[ ! -f "$tree/lib/device-store-persistence.mjs" ]]; then tree=/opt/mixdog-relay.handover; fi
+	local tree="${NODE_TREE:-/opt/cactuscode-relay}"
+	if [[ ! -f "$tree/lib/device-store-persistence.mjs" ]]; then tree=/opt/cactuscode-relay.handover; fi
 	if [[ ! -s "$SCRATCH/devices.original.json" ]]; then
 		info "NOT CHECKED: $data has no devices.json (nothing to load)"
 	elif ! command -v node >/dev/null || [[ ! -f "$tree/lib/device-store-persistence.mjs" ]]; then

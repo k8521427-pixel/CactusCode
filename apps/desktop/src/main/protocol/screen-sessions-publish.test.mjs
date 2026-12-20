@@ -36,7 +36,7 @@ function harness() {
     },
     (listener) => onProtocolAttached(protocol, listener)
   );
-  const report = (ids) => ipc.emit('mixdog:report-screen-sessions', { sender: window.webContents }, ids);
+  const report = (ids) => ipc.emit('cactuscode:report-screen-sessions', { sender: window.webContents }, ids);
   const set = (patch, event) => {
     Object.assign(window.state, patch);
     window.emit(event);

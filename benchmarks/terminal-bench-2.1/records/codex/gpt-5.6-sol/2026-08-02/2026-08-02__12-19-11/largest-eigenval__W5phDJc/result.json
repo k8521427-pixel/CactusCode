@@ -2,7 +2,7 @@
     "id": "427511af-ec20-4ed5-abbd-8b1111735bce",
     "task_name": "terminal-bench/largest-eigenval",
     "trial_name": "largest-eigenval__W5phDJc",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex/2026-08-02__12-19-11/largest-eigenval__W5phDJc",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex/2026-08-02__12-19-11/largest-eigenval__W5phDJc",
     "task_id": {
         "org": "terminal-bench",
         "name": "largest-eigenval",

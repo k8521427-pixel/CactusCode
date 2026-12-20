@@ -8,7 +8,7 @@ test('blocked capabilities are flagged only on a remote surface', () => {
   try {
     globalThis.window = { dispatchEvent() {} };
     assert.equal(capabilityBlockedRemotely('saveMcpServer'), false);
-    globalThis.window = { mixdogRemoteServer: 'https://relay.test', dispatchEvent() {} };
+    globalThis.window = { cactuscodeRemoteServer: 'https://relay.test', dispatchEvent() {} };
     assert.equal(capabilityBlockedRemotely('saveMcpServer'), true, 'an older host still refuses it');
     assert.equal(capabilityBlockedRemotely('getSnapshot'), false);
   } finally {
@@ -20,7 +20,7 @@ test('blocked capabilities are flagged only on a remote surface', () => {
 test('a host announcing open access unblocks everything but the media resolver', () => {
   const saved = Object.getOwnPropertyDescriptor(globalThis, 'window');
   try {
-    globalThis.window = { mixdogRemoteServer: 'https://relay.test', dispatchEvent() {} };
+    globalThis.window = { cactuscodeRemoteServer: 'https://relay.test', dispatchEvent() {} };
     setRemoteHostOpenAccess(true);
     assert.equal(capabilityBlockedRemotely('saveMcpServer'), false);
     assert.equal(capabilityBlockedRemotely('saveProviderApiKey'), false);
@@ -36,7 +36,7 @@ test('a host announcing open access unblocks everything but the media resolver',
 });
 
 // The refusal itself was raised by the Node relay's assertRemoteCapabilityCall (remote-methods.ts, gone with the relay); the core
-// raises it now with this message (mixdog-core-config config/service.rs settings_call).  What stays here is the renderer's reading of the code.
+// raises it now with this message (cactuscode-core-config config/service.rs settings_call).  What stays here is the renderer's reading of the code.
 test('the coded Allow-all remote refusal becomes desktop-only guidance, by code not text', () => {
   const refusal = Object.assign(
     new Error('setDeveloperOption cannot turn on Allow all actions over remote access; use the desktop.'),

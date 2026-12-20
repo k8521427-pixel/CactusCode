@@ -21,7 +21,7 @@ export const externalScenarios: ScenarioGroup = {
               /Chrome_WidgetWin/i.test(line) &&
               (line.includes(`pid=${externalPid}`) ||
                 line.includes('"Electron"') ||
-                line.includes('"Mixdog External Electron Fixture"'))
+                line.includes('"CactusCode External Electron Fixture"'))
           );
         const listed = await eventually(
           async () => (await command({ action: 'list_windows' }, 'external-type')).text,

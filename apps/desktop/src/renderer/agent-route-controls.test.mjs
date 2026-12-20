@@ -8,7 +8,7 @@ import { installTestDom, toolModulesSource } from './test-support/test-dom.mjs';
 
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'Node'],
   actEnvironment: false,
 });
@@ -43,7 +43,7 @@ modules.publish({
   },
 });
 const sent = [];
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   rendererDiagnostic() {},
   sections: modules.sections,
   listProviderModels: async () => [],
@@ -124,8 +124,8 @@ test("an agent session names its agent's default model and leaves its model cont
 });
 
 test("the composer's trigger and the session panel's Info row name an agent's model as a provider's", async (t) => {
-  const listProviderModels = window.mixdogDesktop.listProviderModels;
-  window.mixdogDesktop.listProviderModels = async () =>
+  const listProviderModels = window.cactuscodeDesktop.listProviderModels;
+  window.cactuscodeDesktop.listProviderModels = async () =>
     [
       ['gemini-3.8-flash', 'Antigravity ACP · Gemini 3.8 Flash'],
       ['gpt-oss-120b', 'Antigravity ACP · GPT-OSS 120B'],
@@ -141,7 +141,7 @@ test("the composer's trigger and the session panel's Info row name an agent's mo
     }));
   invalidateSharedModelCatalogRequest();
   const { host, root } = mountHost(t, () => {
-    window.mixdogDesktop.listProviderModels = listProviderModels;
+    window.cactuscodeDesktop.listProviderModels = listProviderModels;
     window.localStorage.clear();
   });
   const settled = async (model, triggerRowLabel, expected) => {

@@ -1,18 +1,18 @@
 import CryptoKit
 import Foundation
 
-/// mixdog-native-push-v1 (compiled into BOTH the app and the Notification
+/// cactuscode-native-push-v1 (compiled into BOTH the app and the Notification
 /// Service Extension). Cross-checked against
 /// apps/mobile/test-vectors/native-push-v1.json and the TS reference
 /// apps/desktop/src/shared/native-push-payload.ts.
 ///
 /// mx = base64url(JSON { v: 1, epk, iv, ct })
-/// key = HKDF-SHA256(ECDH(device private, epk), salt: empty, info: "mixdog-native-push-v1", 32 bytes)
+/// key = HKDF-SHA256(ECDH(device private, epk), salt: empty, info: "cactuscode-native-push-v1", 32 bytes)
 /// ct  = AES-256-GCM ciphertext || 16-byte tag
 enum NativePushCrypto {
     enum Failure: Error { case malformed, unsupportedVersion }
 
-    private static let info = Data("mixdog-native-push-v1".utf8)
+    private static let info = Data("cactuscode-native-push-v1".utf8)
 
     static func base64URLDecode(_ text: String) -> Data? {
         var base64 = text.replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")

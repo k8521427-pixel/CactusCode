@@ -106,9 +106,9 @@ export function GoogleOwnKeyDialog({
               type="button"
               className="secondary"
               disabled={busy}
-              onClick={() => finish(() => revertGoogleOwnKey(invokeCapability), t('Back to the Mixdog key.'))}
+              onClick={() => finish(() => revertGoogleOwnKey(invokeCapability), t('Back to the CactusCode key.'))}
             >
-              {t('Switch back to the Mixdog key')}
+              {t('Switch back to the CactusCode key')}
             </button>
           )}
           <button type="button" className="secondary" disabled={busy} onClick={onClose}>
@@ -313,7 +313,7 @@ export function GmailAppPasswordDialog({
           <div className="connectors-step-body">
             <b>{t('Create an app password at Google')}</b>
             <p className="connectors-hint">
-              {t('Enter "Mixdog" as the app name and press Create. 2-Step Verification must be on.')}
+              {t('Enter "CactusCode" as the app name and press Create. 2-Step Verification must be on.')}
             </p>
             <ExtensionAction onClick={() => openExternalUrl(GMAIL_APP_PASSWORD.helpUrl)}>
               {t('Open the app password page')} ↗

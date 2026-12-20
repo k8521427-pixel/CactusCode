@@ -49,7 +49,7 @@ export function useTurnChangesMutation({
       .then((next) => {
         adopt(next);
         // The worktree moved: every Git surface (Source Control, the Changes chip) re-reads.
-        window.dispatchEvent(new Event('mixdog:git-changed'));
+        window.dispatchEvent(new Event('cactuscode:git-changed'));
         publishReviewInvalidation(sessionId);
         const summary = turnUndoSummary(next, capability === REAPPLY_TURN_CHANGES_CAPABILITY, success);
         if (mounted.current) setResult(summary);

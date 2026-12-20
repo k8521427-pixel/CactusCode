@@ -194,19 +194,19 @@ async function layout(page, html, { theme = 'dark', folded = false } = {}) {
     (markup, themeName, foldedOn, panel) => {
       const root = document.documentElement;
       for (const name of [
-        'data-mixdog-skin',
-        'data-mixdog-skin-plate',
-        'data-mixdog-theme',
-        'data-mixdog-mobile-tabs',
+        'data-cactuscode-skin',
+        'data-cactuscode-skin-plate',
+        'data-cactuscode-theme',
+        'data-cactuscode-mobile-tabs',
         'style',
       ]) {
         root.removeAttribute(name);
       }
-      if (themeName === 'light') root.setAttribute('data-mixdog-theme', 'light');
+      if (themeName === 'light') root.setAttribute('data-cactuscode-theme', 'light');
       if (themeName === 'skin') {
         // What desktop-skin.ts writes for a dark plate over a picture.
-        root.setAttribute('data-mixdog-skin', 'test');
-        root.setAttribute('data-mixdog-skin-plate', 'dark');
+        root.setAttribute('data-cactuscode-skin', 'test');
+        root.setAttribute('data-cactuscode-skin-plate', 'dark');
         root.style.cssText =
           '--mx-skin-tint: rgb(28, 40, 64); --mx-skin-ink: rgb(236, 240, 248); --mx-skin-chrome-ink: rgb(236, 240, 248); --mx-skin-edge-amount: 26%; --mx-skin-rule-amount: 16%; --mx-skin-edge-strong-amount: 40%; --mx-skin-fill-amount: 10%; --mx-skin-fill-strong-amount: 16%; --mx-skin-card-amount: 70%';
         document.body.style.background = 'rgb(120, 90, 60)';
@@ -640,7 +640,7 @@ test('a phone sheet mid-slide never scrolls the app: focus inside it keeps every
   const page = await launch(t);
   await page.setViewport({ width: 412, height: 915 });
   const result = await page.evaluate(() => {
-    document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+    document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
     document.getElementById('root').innerHTML = `
       <div class="app-shell"><main class="main-panel"><div class="pane-cell">
         <div id="chat" style="height:400px"></div>

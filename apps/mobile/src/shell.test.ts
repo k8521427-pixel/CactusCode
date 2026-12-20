@@ -92,14 +92,14 @@ test('bundled picker synchronizes its dark #181818 backing to Android and iOS br
   const androidMessages: unknown[] = [];
   const iosMessages: unknown[] = [];
   syncPickerNativeTheme({
-    MixdogNativeTheme: {
+    CactusCodeNativeTheme: {
       postMessage(message) {
         androidMessages.push(JSON.parse(message));
       },
     },
     webkit: {
       messageHandlers: {
-        mixdogTheme: {
+        cactuscodeTheme: {
           postMessage(payload) {
             iosMessages.push(payload);
           },

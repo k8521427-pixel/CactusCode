@@ -3,7 +3,7 @@ import { ChevronRight, X } from 'lucide-react';
 import type { Dispatch, PointerEvent as ReactPointerEvent, RefObject, SetStateAction } from 'react';
 import type { EditorCallHierarchyItem } from './editor-lsp-conversion';
 import type { CallHierarchyDirection, CallHierarchyState } from './editor-call-hierarchy-model';
-import { MIXDOG_EDITOR_SCROLLBAR } from './editor-monaco-bootstrap';
+import { CACTUSCODE_EDITOR_SCROLLBAR } from './editor-monaco-bootstrap';
 import type { CallHierarchyPreview, readCallHierarchyLayout } from './editor-pane-model';
 import { monaco, resolveThemeColor } from './monaco-setup';
 import { errorMessageText, errorSummary } from './ErrorNotice';
@@ -163,7 +163,7 @@ export function CallHierarchyPeek({
               key={preview.itemKey}
               defaultValue={preview.content}
               defaultLanguage={preview.languageId}
-              theme={lightTheme ? 'mixdog-light' : 'mixdog-dark'}
+              theme={lightTheme ? 'cactuscode-light' : 'cactuscode-dark'}
               options={{
                 readOnly: true,
                 domReadOnly: true,
@@ -171,7 +171,7 @@ export function CallHierarchyPeek({
                 lineHeight: 20,
                 fontFamily: '"JetBrains Mono Variable", "Cascadia Code", Consolas, monospace',
                 minimap: { enabled: false },
-                scrollbar: MIXDOG_EDITOR_SCROLLBAR,
+                scrollbar: CACTUSCODE_EDITOR_SCROLLBAR,
                 scrollBeyondLastLine: false,
                 overviewRulerLanes: 2,
                 fixedOverflowWidgets: true,

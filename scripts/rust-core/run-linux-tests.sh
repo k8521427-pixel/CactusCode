@@ -9,7 +9,7 @@
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/../.." && pwd)
-image=mixdog-k1-linux-test
+image=cactuscode-k1-linux-test
 docker build -q -t "$image" -f "$here/linux-test.Dockerfile" "$here"
 docker run --rm --memory 2g -v "$repo:/repo:ro" "$image" sh -c '
   set -eu
@@ -18,6 +18,6 @@ docker run --rm --memory 2g -v "$repo:/repo:ro" "$image" sh -c '
   export CARGO_TARGET_DIR=/work/tree-helper-target
   cargo build --release --locked --manifest-path scripts/rust-core/tree-helper/Cargo.toml
   cargo test --release --locked --manifest-path scripts/rust-core/tree-helper/Cargo.toml
-  export MIXDOG_TREE_HELPER=$CARGO_TARGET_DIR/release/treerun
+  export CACTUSCODE_TREE_HELPER=$CARGO_TARGET_DIR/release/treerun
   node --test --test-concurrency=1 scripts/rust-core/process-tree.test.mjs scripts/rust-core/tree-helper.test.mjs
 '

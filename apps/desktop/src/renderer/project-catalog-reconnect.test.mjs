@@ -11,7 +11,7 @@ test('initial connection keeps its catalog read and paired recovery events issue
     expose: ['navigator', 'HTMLElement'],
   });
   const reads = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listProjects: () => {
       const request = Promise.withResolvers();
       reads.push(request);
@@ -36,8 +36,8 @@ test('initial connection keeps its catalog read and paired recovery events issue
     });
     assert.equal(catalog.projects[0]?.path, 'initial');
     await act(async () => {
-      window.dispatchEvent(new window.Event('mixdog:remote-state-gap'));
-      window.dispatchEvent(new window.Event('mixdog:remote-reconnected'));
+      window.dispatchEvent(new window.Event('cactuscode:remote-state-gap'));
+      window.dispatchEvent(new window.Event('cactuscode:remote-reconnected'));
     });
     assert.equal(reads.length, 2);
     await act(async () => reads[1].resolve([]));
@@ -54,12 +54,12 @@ test('initial connection keeps its catalog read and paired recovery events issue
 test('a local window reads the catalog again when the core pushes its projects, after a first read that failed', async () => {
   const { restore } = installTestDom(null, {
     html: '<!doctype html><body><main></main></body>',
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
     expose: ['navigator', 'HTMLElement'],
   });
   const reads = [];
   let push = () => {};
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     sections: {
       snapshot: async () => ({ status: 'reconnecting', entries: [] }),
       subscribe: (listener) => {

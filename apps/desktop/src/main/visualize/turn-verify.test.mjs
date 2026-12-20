@@ -9,7 +9,7 @@ import { createVisualizeService } from './service.ts';
 const SESSION = 's1';
 
 function setup(overrides = {}) {
-  const cwd = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-turn-verify-')));
+  const cwd = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-turn-verify-')));
   mkdirSync(join(cwd, 'site'), { recursive: true });
   writeFileSync(join(cwd, 'site', 'a.html'), '<h1>a</h1>');
   writeFileSync(join(cwd, 'site', 'b.html'), '<h1>b</h1>');

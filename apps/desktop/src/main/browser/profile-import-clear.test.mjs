@@ -23,7 +23,7 @@ const VAULT = 'browser-password-vault.bin';
 const service = (userDataDirectory) =>
   new BrowserProfileImportService({ userDataDirectory, temporaryDirectory: tmpdir() });
 function tempDir(t) {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-import-clear-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-import-clear-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   return dir;
 }

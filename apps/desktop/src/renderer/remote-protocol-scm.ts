@@ -46,7 +46,7 @@ const platformFamily = (host: PhoneProtocolHost): string | undefined => host.cli
  *  overflow codes (git-runner.ts EGITTIMEOUT, EMAXBUFFER), and a child's system error (`spawn git ENOENT`, code ENOENT). */
 const NODE_CODE = /^(git-reset-dirty-worktree|EGITTIMEOUT|EMAXBUFFER|UNKNOWN|E[A-Z0-9]{3,})$/;
 
-/** The core names the same failures with codes of its own (mixdog-scm/src/error.rs); every other core code (`COMMAND_FAILED`,
+/** The core names the same failures with codes of its own (cactuscode-scm/src/error.rs); every other core code (`COMMAND_FAILED`,
  *  `NOT_A_REPOSITORY`, `IO_ERROR`, `NO_OPERATION`, ...) is bookkeeping where Node's error had no code, so it does not reach the page. */
 const CORE_CODE_AS_NODE: Readonly<Record<string, string>> = {
   GIT_TIMEOUT: 'EGITTIMEOUT',
@@ -264,7 +264,7 @@ const calls: Record<string, NodeCall> = {
   ]),
   gitGlobalConfig: operation('gitGlobalConfig'),
   // Empty is a real value here: it UNSETS the key. Node then announced `notifySettingsChanged('git')` to the desktop's
-  // windows; the core does not (Rust gap, native/core/crates/mixdog-scm/src/desktop.rs git_global_config_write).
+  // windows; the core does not (Rust gap, native/core/crates/cactuscode-scm/src/desktop.rs git_global_config_write).
   setGitGlobalConfig: operation('setGitGlobalConfig', ([key, value]) => {
     if (typeof value !== 'string' || value.length > 500) {
       throw new TypeError('value must be a string of at most 500 characters.');

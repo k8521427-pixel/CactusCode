@@ -771,9 +771,9 @@ test('a paste arriving makes again only the prompts that name it', async () => {
   const { findPass, FindReading } = await import('./conversation-find-model.ts');
   const { readBackStoredPastes } = await import('./transcript-attachments.tsx');
   const session = 'find-arrivals';
-  const previous = window.mixdogDesktop;
+  const previous = window.cactuscodeDesktop;
   const settle = {};
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readSessionAttachment: (_session, id) =>
       new Promise((resolve) => {
         settle[id] = () =>
@@ -811,7 +811,7 @@ test('a paste arriving makes again only the prompts that name it', async () => {
     settle.b?.();
     release?.();
     reading.clear();
-    window.mixdogDesktop = previous;
+    window.cactuscodeDesktop = previous;
   }
 });
 
@@ -823,8 +823,8 @@ test('a long paste read back from the store after a restart is counted where its
   const lines = Array.from({ length: 30 }, (_, index) => `line ${index}`);
   lines[25] = 'Error: ENOENT no such file';
   const body = Buffer.from(lines.join('\n')).toString('base64');
-  const previous = window.mixdogDesktop;
-  window.mixdogDesktop = {
+  const previous = window.cactuscodeDesktop;
+  window.cactuscodeDesktop = {
     readSessionAttachment: async () => ({ dataUrl: `data:text/plain;base64,${body}` }),
   };
   // Sent in an earlier run: this run's sent cache does not hold it.
@@ -873,7 +873,7 @@ test('a long paste read back from the store after a restart is counted where its
     await act(async () => root.unmount());
     host.remove();
     await view.dispose();
-    window.mixdogDesktop = previous;
+    window.cactuscodeDesktop = previous;
   }
 });
 

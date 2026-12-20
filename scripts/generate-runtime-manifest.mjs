@@ -28,7 +28,7 @@ const platforms = ['linux-x64', 'linux-arm64', 'darwin-x64', 'darwin-arm64', 'wi
     os,
     arch,
     buildHash,
-    tar: `mixdog-runtime-${suffix}.tar.gz`,
+    tar: `cactuscode-runtime-${suffix}.tar.gz`,
     marker: `build-success-${suffix}-${buildHash}.marker`,
   };
 });
@@ -149,7 +149,7 @@ async function publish() {
     readRelease(false, state.release.target_commitish);
     const names = expected.map(({ name }) => name);
     verifyAssets(
-      readAssets().filter(({ name }) => names.includes(name) || /^mixdog-runtime-/.test(name)),
+      readAssets().filter(({ name }) => names.includes(name) || /^cactuscode-runtime-/.test(name)),
       expected,
       names
     );

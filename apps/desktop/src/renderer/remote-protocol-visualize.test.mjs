@@ -221,7 +221,7 @@ test("a transcript tile mounted after the host's picture arrived shows it, after
     expose: ['HTMLElement', 'Node', 'Event', 'MouseEvent', 'CustomEvent'],
     rootId: 'root',
   });
-  dom.window.mixdogDesktop = { visualizeCommand: async () => {} };
+  dom.window.cactuscodeDesktop = { visualizeCommand: async () => {} };
   resetVisualizeCardMemory();
   resyncVisualizeStates([]);
   resetVisualizePanelMemory();

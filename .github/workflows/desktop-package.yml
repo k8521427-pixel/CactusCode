@@ -86,7 +86,7 @@ env:
 
 jobs:
   # Prepares the platform runtime fresh for this release (in parallel with
-  # mixdogd and server-cores) and hands it — plus the Windows join receipt — to
+  # cactusd and server-cores) and hands it — plus the Windows join receipt — to
   # `package` as same-run artifacts. Holds no signing secrets and touches no
   # macOS keychains: every signing step and its cleanup stays inside `package`.
   prepare:
@@ -103,7 +103,7 @@ jobs:
       # The toolchain installed for the macOS native builds.
       RUST_TOOLCHAIN: "1.99.1"
       # The release signer the Windows secure-desktop helper pins at build time
-      # (option_env! in native/mixdog-secure-desktop/src/signature.rs): its
+      # (option_env! in native/cactuscode-secure-desktop/src/signature.rs): its
       # elevated install stages only an image signed with this exact subject DN
       # and this Artifact Signing certificate-profile EKU. Both are read from
       # the signature Artifact Signing (profile tribgames-public, below) puts on
@@ -113,8 +113,8 @@ jobs:
       # changed identity fails the release instead of shipping a helper that
       # refuses every install. A build without them (local, FastDirect) is
       # unpinned and its install is refused.
-      MIXDOG_SECURE_DESKTOP_SIGNER_SUBJECT: 'CN=TRIBGAMES, O=TRIBGAMES, L="Suji-gu, Yongin-si", S=Gyeonggi, C=KR'
-      MIXDOG_SECURE_DESKTOP_SIGNER_EKU: "1.3.6.1.4.1.311.97.242221699.625311035.127201735.767223184"
+      CACTUSCODE_SECURE_DESKTOP_SIGNER_SUBJECT: 'CN=TRIBGAMES, O=TRIBGAMES, L="Suji-gu, Yongin-si", S=Gyeonggi, C=KR'
+      CACTUSCODE_SECURE_DESKTOP_SIGNER_EKU: "1.3.6.1.4.1.311.97.242221699.625311035.127201735.767223184"
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -153,11 +153,11 @@ jobs:
           echo "npm_key=$npm_key" >> "$GITHUB_OUTPUT"
           # The workspace version Deploy rewrites is left out of the main-process module's key (its sources, patches and
           # dependencies are all in it): prepare-runtime's own marker is version-neutral the same way.
-          echo "main_native_cargo=$(node scripts/cargo-cache-key.mjs native/core/Cargo.toml native/mixdog-main-native/Cargo.lock)" >> "$GITHUB_OUTPUT"
+          echo "main_native_cargo=$(node scripts/cargo-cache-key.mjs native/core/Cargo.toml native/cactuscode-main-native/Cargo.lock)" >> "$GITHUB_OUTPUT"
           echo "npm_cache=$(npm config get cache)" >> "$GITHUB_OUTPUT"
           # The pin is compiled into the helper, so it keys the helper's build
           # cache (a cache key cannot hold the DN's commas).
-          echo "signer_pin=$(node -e "process.stdout.write(require('node:crypto').createHash('sha256').update(process.env.MIXDOG_SECURE_DESKTOP_SIGNER_SUBJECT + '\n' + process.env.MIXDOG_SECURE_DESKTOP_SIGNER_EKU).digest('hex').slice(0, 16))")" >> "$GITHUB_OUTPUT"
+          echo "signer_pin=$(node -e "process.stdout.write(require('node:crypto').createHash('sha256').update(process.env.CACTUSCODE_SECURE_DESKTOP_SIGNER_SUBJECT + '\n' + process.env.CACTUSCODE_SECURE_DESKTOP_SIGNER_EKU).digest('hex').slice(0, 16))")" >> "$GITHUB_OUTPUT"
       - name: Download glibc 2.28 Linux native tools
         if: inputs.platform == 'linux'
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
@@ -201,7 +201,7 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: apps/desktop/.cache/browser-import
-          key: desktop-browser-import-v1-${{ inputs.arch }}-${{ inputs.runner }}-${{ hashFiles('rust-toolchain.toml', 'native/mixdog-browser-import/**', '!native/mixdog-browser-import/dist/**', '!native/mixdog-browser-import/target/**') }}
+          key: desktop-browser-import-v1-${{ inputs.arch }}-${{ inputs.runner }}-${{ hashFiles('rust-toolchain.toml', 'native/cactuscode-browser-import/**', '!native/cactuscode-browser-import/dist/**', '!native/cactuscode-browser-import/target/**') }}
       # The Windows secure-desktop helper (in-repo Rust, shipped in
       # native-tools and installed as a service only on the phone's request)
       # follows the same source-hash marker pattern.
@@ -211,7 +211,7 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: apps/desktop/.cache/secure-desktop
-          key: desktop-secure-desktop-v1-${{ inputs.arch }}-${{ inputs.runner }}-${{ hashFiles('rust-toolchain.toml', 'native/mixdog-secure-desktop/**', '!native/mixdog-secure-desktop/dist/**', '!native/mixdog-secure-desktop/target/**') }}-signer-${{ steps.runtime-dependencies.outputs.signer_pin }}
+          key: desktop-secure-desktop-v1-${{ inputs.arch }}-${{ inputs.runner }}-${{ hashFiles('rust-toolchain.toml', 'native/cactuscode-secure-desktop/**', '!native/cactuscode-secure-desktop/dist/**', '!native/cactuscode-secure-desktop/target/**') }}-signer-${{ steps.runtime-dependencies.outputs.signer_pin }}
       # The Mica window library (in-repo Rust, loaded by the main process)
       # follows the same source-hash marker pattern.
       - name: Restore built window library
@@ -220,8 +220,8 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: apps/desktop/.cache/window-library
-          key: desktop-window-library-v2-${{ inputs.arch }}-${{ inputs.runner }}-${{ hashFiles('rust-toolchain.toml', 'native/mixdog-window/**', '!native/mixdog-window/dist/**', '!native/mixdog-window/target/**') }}
-      # The main-process Node-API module (native/mixdog-main-native: the Browser
+          key: desktop-window-library-v2-${{ inputs.arch }}-${{ inputs.runner }}-${{ hashFiles('rust-toolchain.toml', 'native/cactuscode-window/**', '!native/cactuscode-window/dist/**', '!native/cactuscode-window/target/**') }}
+      # The main-process Node-API module (native/cactuscode-main-native: the Browser
       # Use URL and redaction rules) is built by prepare-runtime on macOS and
       # Windows for the target, with the same source-hash marker; Linux takes
       # the glibc 2.28 build from native-out below. Every package carries it:
@@ -232,11 +232,11 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: apps/desktop/.cache/main-native
-          key: desktop-main-native-v1-${{ inputs.platform }}-${{ inputs.arch }}-${{ inputs.runner }}-rust${{ env.RUST_TOOLCHAIN }}-${{ steps.runtime-dependencies.outputs.main_native_cargo }}-${{ hashFiles('rust-toolchain.toml', 'native/mixdog-main-native/**', '!native/mixdog-main-native/target/**', '!native/mixdog-main-native/Cargo.lock', 'native/core/crates/mixdog-browser-rules/**','native/core/crates/mixdog-js/**', 'native/core/vendor/icu_collator/**') }}
+          key: desktop-main-native-v1-${{ inputs.platform }}-${{ inputs.arch }}-${{ inputs.runner }}-rust${{ env.RUST_TOOLCHAIN }}-${{ steps.runtime-dependencies.outputs.main_native_cargo }}-${{ hashFiles('rust-toolchain.toml', 'native/cactuscode-main-native/**', '!native/cactuscode-main-native/target/**', '!native/cactuscode-main-native/Cargo.lock', 'native/core/crates/cactuscode-browser-rules/**','native/core/crates/cactuscode-js/**', 'native/core/vendor/icu_collator/**') }}
       # macOS and Windows bundle the native Computer Use helper, which
-      # prepare-runtime builds from native/mixdog-computer for the target
+      # prepare-runtime builds from native/cactuscode-computer for the target
       # (Windows with the runner's cargo, like the other in-repo helpers).
-      # Linux packages the glibc 2.28 build instead (MIXDOG_COMPUTER_NATIVE_BIN
+      # Linux packages the glibc 2.28 build instead (CACTUSCODE_COMPUTER_NATIVE_BIN
       # below), and prepare-runtime returns before any cargo call when that is
       # set, so Linux needs no toolchain.
       # prepare-runtime keeps a source-hash marker beside the built binary and
@@ -249,7 +249,7 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: apps/desktop/.cache/computer-native
-          key: desktop-computer-native-v1-${{ inputs.platform }}-${{ inputs.arch }}-${{ inputs.runner }}-rust${{ env.RUST_TOOLCHAIN }}-${{ hashFiles('rust-toolchain.toml', 'native/mixdog-computer/**', '!native/mixdog-computer/target/**') }}
+          key: desktop-computer-native-v1-${{ inputs.platform }}-${{ inputs.arch }}-${{ inputs.runner }}-rust${{ env.RUST_TOOLCHAIN }}-${{ hashFiles('rust-toolchain.toml', 'native/cactuscode-computer/**', '!native/cactuscode-computer/target/**') }}
       # An exact backend hit means prepare-runtime's marker matches and it never
       # calls rustc or cargo, so the toolchain installs only on a miss.
       - name: Install Rust for the Computer Use backend
@@ -273,7 +273,7 @@ jobs:
           done
           exit 1
         working-directory: apps/desktop
-      # Linux ships mixdog-computer/-graph (and mixdog_main_native.node) built in manylinux_2_28
+      # Linux ships cactuscode-computer/-graph (and cactuscode_main_native.node) built in manylinux_2_28
       # (native tools glibc 2.28; the package floor is 2.31 because of the
       # runtime); graph must come from there, never from the pinned release
       # download, which is built against a newer glibc. (The patch engine and
@@ -283,11 +283,11 @@ jobs:
         if: inputs.platform == 'linux'
         shell: bash
         run: |
-          chmod +x native-out/mixdog-*
-          echo "MIXDOG_COMPUTER_NATIVE_BIN=$PWD/native-out/mixdog-computer" >> "$GITHUB_ENV"
-          echo "MIXDOG_NATIVE_TOOLS_OVERRIDE_DIR=$PWD/native-out" >> "$GITHUB_ENV"
-          echo "MIXDOG_NATIVE_TOOLS_REQUIRE_OVERRIDE=graph" >> "$GITHUB_ENV"
-      # Prepared fresh on every release (runs beside mixdogd and server-cores).
+          chmod +x native-out/cactuscode-*
+          echo "CACTUSCODE_COMPUTER_NATIVE_BIN=$PWD/native-out/cactuscode-computer" >> "$GITHUB_ENV"
+          echo "CACTUSCODE_NATIVE_TOOLS_OVERRIDE_DIR=$PWD/native-out" >> "$GITHUB_ENV"
+          echo "CACTUSCODE_NATIVE_TOOLS_REQUIRE_OVERRIDE=graph" >> "$GITHUB_ENV"
+      # Prepared fresh on every release (runs beside cactusd and server-cores).
       # The network-bound parts (the trimmed npm ci of what the core and the
       # script interpreter load, native tool and importer source downloads) are
       # retried. A failed attempt removes its partial state; a deterministic
@@ -297,7 +297,7 @@ jobs:
         working-directory: apps/desktop
         run: |
           for attempt in 1 2 3; do
-            MIXDOG_RUNTIME_NPM_CACHE="$(npm config get cache)" \
+            CACTUSCODE_RUNTIME_NPM_CACHE="$(npm config get cache)" \
             npm run prepare:runtime -- --platform=${{ inputs.platform }} --arch=${{ inputs.arch }} && exit 0
             echo "prepare:runtime failed (attempt ${attempt}/3)" >&2
             sleep $((attempt * 15))
@@ -347,15 +347,15 @@ jobs:
         shell: bash
         working-directory: apps/desktop
         env:
-          MIXDOG_RECEIPT: ${{ runner.temp }}/join-receipts/windows-runtime.json
-          MIXDOG_LEG: windows/desktop-prepare/1of1
-          MIXDOG_LEG_OS: windows
-          MIXDOG_SLOT: windows-runtime
+          CACTUSCODE_RECEIPT: ${{ runner.temp }}/join-receipts/windows-runtime.json
+          CACTUSCODE_LEG: windows/desktop-prepare/1of1
+          CACTUSCODE_LEG_OS: windows
+          CACTUSCODE_SLOT: windows-runtime
         run: |
           node ../../scripts/test.mjs --import ./scripts/test-env.mjs --import ./scripts/test-tsx.mjs computer-native-package
           # The receipt must exist, be complete and hold a test that ran; a skip here means the runtime this step exists to check was
           # not prepared (the suite skips without one), which is not a pass: --strict accepts no skip, whatever the reviewed list holds.
-          node ../../scripts/ci/check-skips.mjs receipts --strict "$MIXDOG_RECEIPT"
+          node ../../scripts/ci/check-skips.mjs receipts --strict "$CACTUSCODE_RECEIPT"
       # Packed as a tar stream so executable bits, symlinks and hidden files
       # survive the artifact zip verbatim across macOS, Linux and Windows.
       - name: Pack the prepared runtime
@@ -503,10 +503,10 @@ jobs:
         with:
           name: native-tools-glibc228-${{ inputs.arch }}
           path: native-out
-      # What the packaged-core smoke needs (scripts/rust-core/smoke-mixdogd.mjs loads the pure-JS, dependency-free `ws`):
+      # What the packaged-core smoke needs (scripts/rust-core/smoke-cactusd.mjs loads the pure-JS, dependency-free `ws`):
       # the copy the desktop install above already holds, where the script's own module resolution finds it, instead of a
       # second install of the whole root tree. The helper it starts every child through is built once per run
-      # (mixdogd-build.yml, artifact treerun-<target>).
+      # (cactusd-build.yml, artifact treerun-<target>).
       - name: Put the desktop install's ws where the core smoke runner resolves it
         if: inputs.platform != 'darwin'
         shell: bash
@@ -528,7 +528,7 @@ jobs:
           echo "target=$target" >> "$GITHUB_OUTPUT"
           echo "exe=$exe" >> "$GITHUB_OUTPUT"
       # The caller runs this job after build-desktop-once, its prepare job, and server-cores (which waited for the four Unix
-      # mixdogd builds; each uploads its process-tree helper before its mixdogd), and the Windows one after mixdogd too, so
+      # cactusd builds; each uploads its process-tree helper before its cactusd), and the Windows one after cactusd too, so
       # every artifact below exists.
       - name: Download common desktop output
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
@@ -547,15 +547,15 @@ jobs:
           helper="$PWD/treerun-in/treerun${{ steps.helper.outputs.exe }}"
           # Git Bash's /d/a/... form is not a path node can open.
           if command -v cygpath > /dev/null; then helper=$(cygpath -m "$helper"); fi
-          echo "MIXDOG_TREE_HELPER=$helper" >> "$GITHUB_ENV"
-      # The release's mixdogd for this package's target (mixdogd-build.yml, called by release.yml), laid out where
+          echo "CACTUSCODE_TREE_HELPER=$helper" >> "$GITHUB_ENV"
+      # The release's cactusd for this package's target (cactusd-build.yml, called by release.yml), laid out where
       # stage-core.mjs takes it, and the manifest of the four server bundles built once for the whole run
       # (server-cores-build.yml). electron-builder packs .runtime/core (this app's core) and the manifest
       # .runtime/server-cores/servers.json as extraResources; the bundles are release assets the SSH install fetches
-      # against that manifest. A package takes neither the bundles nor the other platforms' mixdogd: the job that uploads
-      # the bundles checks them against the manifest and against every mixdogd of the run (release.yml
+      # against that manifest. A package takes neither the bundles nor the other platforms' cactusd: the job that uploads
+      # the bundles checks them against the manifest and against every cactusd of the run (release.yml
       # server-bundle-assets), and publish waits for it.
-      - uses: ./.github/actions/stage-mixdogd
+      - uses: ./.github/actions/stage-cactusd
         with:
           target: ${{ steps.helper.outputs.target }}
       - name: Download the server manifest
@@ -687,21 +687,21 @@ jobs:
         working-directory: apps/desktop
         run: |
           # Every program the package carries is signed: the Rust core
-          # (mixdogd.exe is the app's backend; mixdog-askpass.exe runs on the
+          # (cactusd.exe is the app's backend; cactuscode-askpass.exe runs on the
           # user's machine), the secure-desktop helper (runs as LocalSystem once
           # installed), the Computer Use helper, the importers and the app. The
           # window library and the main-process module are signed through
           # win.signExts (electron-builder.yml). The ONNX Runtime libraries are
           # the vendor's own signed files and are not ours to sign.
           $required = @(
-            'dist/win-unpacked/Mixdog.exe',
-            'dist/mixdog-desktop-win-x64.exe',
-            'dist/win-unpacked/resources/core/mixdogd.exe',
-            'dist/win-unpacked/resources/core/mixdog-askpass.exe',
-            'dist/win-unpacked/resources/native-tools/mixdog-secure-desktop.exe',
-            'dist/win-unpacked/resources/native-tools/mixdog-computer.exe',
-            'dist/win-unpacked/resources/native-tools/mixdog_window.node',
-            'dist/win-unpacked/resources/native-tools/mixdog_main_native.node'
+            'dist/win-unpacked/CactusCode.exe',
+            'dist/cactuscode-desktop-win-x64.exe',
+            'dist/win-unpacked/resources/core/cactusd.exe',
+            'dist/win-unpacked/resources/core/cactuscode-askpass.exe',
+            'dist/win-unpacked/resources/native-tools/cactuscode-secure-desktop.exe',
+            'dist/win-unpacked/resources/native-tools/cactuscode-computer.exe',
+            'dist/win-unpacked/resources/native-tools/cactuscode_window.node',
+            'dist/win-unpacked/resources/native-tools/cactuscode_main_native.node'
           )
           # Every other program the app directory holds is checked too, so a program
           # added to the package cannot ship unsigned behind a hand-kept list.
@@ -719,7 +719,7 @@ jobs:
           # The helper's own pinned-signer check, exactly as its elevated
           # install runs it: a signer that no longer matches the pin above
           # fails the release here, not every user's install.
-          & 'dist/win-unpacked/resources/native-tools/mixdog-secure-desktop.exe' verify-image
+          & 'dist/win-unpacked/resources/native-tools/cactuscode-secure-desktop.exe' verify-image
           if ($LASTEXITCODE -ne 0) {
             throw "the packaged secure-desktop helper does not match its release signer pin (exit $LASTEXITCODE)"
           }
@@ -838,7 +838,7 @@ jobs:
         if: inputs.platform == 'linux'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: mixdog-linux-packages-${{ inputs.arch }}-${{ github.run_attempt }}
+          name: cactuscode-linux-packages-${{ inputs.arch }}-${{ github.run_attempt }}
           path: |
             apps/desktop/dist/*.AppImage
             apps/desktop/dist/*.deb
@@ -852,10 +852,10 @@ jobs:
         shell: bash
         working-directory: apps/desktop
         env:
-          MIXDOG_PACKAGED_OUTPUT: ${{ steps.package-output.outputs.name }}
+          CACTUSCODE_PACKAGED_OUTPUT: ${{ steps.package-output.outputs.name }}
         run: |
           set -euo pipefail
-          app="dist/$MIXDOG_PACKAGED_OUTPUT/Mixdog.app"
+          app="dist/$CACTUSCODE_PACKAGED_OUTPUT/CactusCode.app"
           test -d "$app"
           codesign --verify --deep --strict --verbose=2 "$app"
           # notarize-mac.cjs stapled the ticket and fails the build when that does not succeed; `stapler validate` would
@@ -863,7 +863,7 @@ jobs:
           # below reads the stapled ticket offline, so a missing or invalid one still fails here.
           spctl --assess --type execute --verbose=4 "$app"
           if [ "${{ inputs.arch }}" = x64 ]; then
-            hdiutil verify dist/mixdog-desktop-mac-x64.dmg
+            hdiutil verify dist/cactuscode-desktop-mac-x64.dmg
           fi
       - name: Verify Linux package payloads (native-tool hashes, glibc floor <= 2.31)
         if: inputs.platform == 'linux'
@@ -874,15 +874,15 @@ jobs:
         working-directory: apps/desktop
       # Source-shape packaging invariants (packaging.test.mjs) run in the
       # release gate on every push; only the built artifact is checked here.
-      # The Google OAuth client is compiled into mixdogd (mixdogd-build.yml checks
+      # The Google OAuth client is compiled into cactusd (cactusd-build.yml checks
       # it there), so no secret is passed here.
       - name: Verify this platform's packaged runtime layout
         if: inputs.platform != 'win32'
         run: npm run verify:packaging-artifact
         working-directory: apps/desktop
         env:
-          MIXDOG_PACKAGED_OUTPUT: ${{ steps.package-output.outputs.name }}
-          MIXDOG_PACKAGED_BUILD_STARTED_AT: ${{ steps.package-output.outputs.started_at }}
+          CACTUSCODE_PACKAGED_OUTPUT: ${{ steps.package-output.outputs.name }}
+          CACTUSCODE_PACKAGED_BUILD_STARTED_AT: ${{ steps.package-output.outputs.started_at }}
       # The same check on Windows leaves the receipt of the join slot windows/desktop-package/1of1#packaged-artifact, which release.yml's
       # `prepared-runtime-join` requires before any release sink (the plan's runs-after-packaging class). A skip is no pass.
       - name: Verify this platform's packaged runtime layout (Windows, with its join receipt)
@@ -890,15 +890,15 @@ jobs:
         shell: bash
         working-directory: apps/desktop
         env:
-          MIXDOG_PACKAGED_OUTPUT: ${{ steps.package-output.outputs.name }}
-          MIXDOG_PACKAGED_BUILD_STARTED_AT: ${{ steps.package-output.outputs.started_at }}
-          MIXDOG_RECEIPT: ${{ runner.temp }}/join-receipts/packaged-artifact.json
-          MIXDOG_LEG: windows/desktop-package/1of1
-          MIXDOG_LEG_OS: windows
-          MIXDOG_SLOT: packaged-artifact
+          CACTUSCODE_PACKAGED_OUTPUT: ${{ steps.package-output.outputs.name }}
+          CACTUSCODE_PACKAGED_BUILD_STARTED_AT: ${{ steps.package-output.outputs.started_at }}
+          CACTUSCODE_RECEIPT: ${{ runner.temp }}/join-receipts/packaged-artifact.json
+          CACTUSCODE_LEG: windows/desktop-package/1of1
+          CACTUSCODE_LEG_OS: windows
+          CACTUSCODE_SLOT: packaged-artifact
         run: |
           npm run verify:packaging-artifact
-          node ../../scripts/ci/check-skips.mjs receipts --strict "$MIXDOG_RECEIPT"
+          node ../../scripts/ci/check-skips.mjs receipts --strict "$CACTUSCODE_RECEIPT"
       - name: Upload the evidence of the prepared Windows runtime and the packaged artifact
         if: inputs.platform == 'win32'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -911,10 +911,10 @@ jobs:
           retention-days: ${{ github.event.inputs.rehearsal == 'true' && 1 || 14 }}
       # The core this package ships (the file electron-builder packed from
       # .runtime/core) boots on a fresh profile and answers a first call.
-      # Its runner (root `ws`) and process-tree helper (MIXDOG_TREE_HELPER) were prepared before the wait above.
+      # Its runner (root `ws`) and process-tree helper (CACTUSCODE_TREE_HELPER) were prepared before the wait above.
       - name: Smoke the packaged core
         if: inputs.platform == 'linux'
-        run: node scripts/rust-core/smoke-mixdogd.mjs --mixdogd apps/desktop/.runtime/core/mixdogd
+        run: node scripts/rust-core/smoke-cactusd.mjs --cactusd apps/desktop/.runtime/core/cactusd
       # The release is still a hidden draft here. Uploading while the packaged
       # runtime smoke runs is safe: either failure keeps finalization blocked.
       - name: Smoke and upload verified Windows assets in parallel
@@ -930,15 +930,15 @@ jobs:
         run: |
           set -uo pipefail
           assets=(
-            apps/desktop/dist/mixdog-desktop-win-x64.exe
-            apps/desktop/dist/mixdog-desktop-win-x64.exe.blockmap
+            apps/desktop/dist/cactuscode-desktop-win-x64.exe
+            apps/desktop/dist/cactuscode-desktop-win-x64.exe.blockmap
             apps/desktop/dist/latest.yml
           )
           for asset in "${assets[@]}"; do test -f "$asset"; done
           bash .github/scripts/upload-release-assets.sh "${assets[@]}" &
           upload_pid=$!
           smoke_status=0
-          node scripts/rust-core/smoke-mixdogd.mjs --mixdogd apps/desktop/.runtime/core/mixdogd.exe || smoke_status=$?
+          node scripts/rust-core/smoke-cactusd.mjs --cactusd apps/desktop/.runtime/core/cactusd.exe || smoke_status=$?
           upload_status=0
           wait "$upload_pid" || upload_status=$?
           test "$smoke_status" -eq 0
@@ -959,10 +959,10 @@ jobs:
         run: |
           set -uo pipefail
           assets=(
-            "apps/desktop/dist/mixdog-desktop-mac-${{ inputs.artifact_arch }}.dmg"
-            "apps/desktop/dist/mixdog-desktop-mac-${{ inputs.artifact_arch }}.zip"
+            "apps/desktop/dist/cactuscode-desktop-mac-${{ inputs.artifact_arch }}.dmg"
+            "apps/desktop/dist/cactuscode-desktop-mac-${{ inputs.artifact_arch }}.zip"
             # The differential updater downloads <zip>.blockmap next to the zip.
-            "apps/desktop/dist/mixdog-desktop-mac-${{ inputs.artifact_arch }}.zip.blockmap"
+            "apps/desktop/dist/cactuscode-desktop-mac-${{ inputs.artifact_arch }}.zip.blockmap"
           )
           for asset in "${assets[@]}"; do test -f "$asset" || exit 1; done
           # latest-mac.yml is not uploaded here: each architecture builds its
@@ -972,7 +972,7 @@ jobs:
           node scripts/ci/release-assets.mjs stage "${assets[@]}" &
           upload_pid=$!
           smoke_status=0
-          node scripts/rust-core/smoke-mixdogd.mjs --mixdogd apps/desktop/.runtime/core/mixdogd || smoke_status=$?
+          node scripts/rust-core/smoke-cactusd.mjs --cactusd apps/desktop/.runtime/core/cactusd || smoke_status=$?
           upload_status=0
           wait "$upload_pid" || upload_status=$?
           test "$smoke_status" -eq 0 || exit 1
@@ -998,7 +998,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          asset="apps/desktop/dist/mixdog-desktop-linux-${{ inputs.artifact_arch }}.AppImage"
+          asset="apps/desktop/dist/cactuscode-desktop-linux-${{ inputs.artifact_arch }}.AppImage"
           # electron-updater on Linux reads latest-linux.yml (x64) or latest-linux-arm64.yml (arm64).
           feed=apps/desktop/dist/latest-linux.yml
           [ "${{ inputs.artifact_arch }}" = arm64 ] && feed=apps/desktop/dist/latest-linux-arm64.yml
@@ -1006,7 +1006,7 @@ jobs:
           # named in the feed, so the .deb is a release asset too.
           deb_arch=amd64
           [ "${{ inputs.arch }}" = arm64 ] && deb_arch=arm64
-          deb="apps/desktop/dist/mixdog-desktop-linux-${deb_arch}.deb"
+          deb="apps/desktop/dist/cactuscode-desktop-linux-${deb_arch}.deb"
           test -f "$asset"
           test -f "$deb"
           test -f "$feed"

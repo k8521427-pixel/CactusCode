@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 //   node apps/desktop/scripts/direct-core-smoke.mjs --core <daemon.json> [--workspace <dir>] [--route <provider>:<model>]
-//   node apps/desktop/scripts/direct-core-smoke.mjs --mixdogd <built mixdogd>
+//   node apps/desktop/scripts/direct-core-smoke.mjs --cactusd <built cactusd>
 //
 // --core      the discovery file of an isolated core already serving (<runtime root>/daemon.json: core.rpc.port and
 //             endpoints.session.token, as dev-isolated.mjs reads them). The model steps need --route and --workspace there;
-//             the approval steps need a model that calls a tool, so they only run with --mixdogd.
-// --mixdogd   a built mixdogd: it is started on a fresh profile under the temp dir with three scripted model endpoints (one
+//             the approval steps need a model that calls a tool, so they only run with --cactusd.
+// --cactusd   a built cactusd: it is started on a fresh profile under the temp dir with three scripted model endpoints (one
 //             answers the large prompt, two call `bash` so the core asks for an approval), and stopped at the end.
-// A step whose input is missing (model steps without --route and --workspace, approval steps without --mixdogd) is
+// A step whose input is missing (model steps without --route and --workspace, approval steps without --cactusd) is
 // printed `skip` and counted as not run: neither a pass nor a failure.
 // Exit 0 when no step failed, 1 when one failed, 2 on a bad command line or an unreachable core.
 import { randomBytes } from 'node:crypto';
@@ -17,7 +17,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import WebSocket from 'ws';
 
-// The client library imports TypeScript from the workspace package @mixdog/protocol, which Node's own type stripping refuses
+// The client library imports TypeScript from the workspace package @cactuscode/protocol, which Node's own type stripping refuses
 // under node_modules: tsx is loaded first, as core-terminal-smoke.mjs does.
 await import('tsx');
 const { connect } = await import('../../../packages/protocol-client/src/index.ts');
@@ -51,12 +51,12 @@ function parseArgs(argv) {
     const arg = argv[i];
     if (!arg.startsWith('--')) throw new Error(`unexpected argument ${arg}`);
     const name = arg.slice(2);
-    if (!['core', 'mixdogd', 'workspace', 'route'].includes(name)) throw new Error(`unknown option --${name}`);
+    if (!['core', 'cactusd', 'workspace', 'route'].includes(name)) throw new Error(`unknown option --${name}`);
     const value = argv[++i];
     if (value === undefined || value.startsWith('--')) throw new Error(`--${name} needs a value`);
     out[name] = value;
   }
-  if (!out.core === !out.mixdogd) throw new Error('give exactly one of --core and --mixdogd');
+  if (!out.core === !out.cactusd) throw new Error('give exactly one of --core and --cactusd');
   return out;
 }
 
@@ -67,7 +67,7 @@ function connectorFor(doc, windowId) {
   const url = `ws://127.0.0.1:${doc.core.rpc.port}/rpc`;
   const headers = {
     Authorization: `Bearer ${doc.endpoints.session.token}`,
-    ...(windowId ? { 'Mixdog-Window': windowId } : {}),
+    ...(windowId ? { 'CactusCode-Window': windowId } : {}),
   };
   return {
     open(_target, sink) {
@@ -150,7 +150,7 @@ class Link {
 
 // ───────────────────────────── the core under test ─────────────────────────────
 
-/** Starts mixdogd on a fresh profile with three scripted model endpoints; resolves with what the steps need. */
+/** Starts cactusd on a fresh profile with three scripted model endpoints; resolves with what the steps need. */
 async function startOwnCore(bin) {
   const { startCore, within } = await import('../../../scripts/rust-core/lib/core-session.mjs');
   const { startScriptedProvider } = await import('../../../scripts/rust-core/lib/scripted-provider.mjs');
@@ -174,7 +174,7 @@ async function startOwnCore(bin) {
     models: [{ id: 'smoke' }],
   });
   const config = { agent: { providers: Object.fromEntries(Object.keys(ids).map((key) => [ids[key], entry(key)])) } };
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-direct-smoke-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-direct-smoke-'));
   let core;
   try {
     core = await startCore({ bin, root, config, readyTimeoutMs: 120_000, clientName: 'direct-core-smoke' });
@@ -210,7 +210,7 @@ async function run() {
   } catch (error) {
     console.error(`direct-core-smoke: ${message(error)}`);
     console.error(
-      'usage: direct-core-smoke.mjs --core <daemon.json> [--workspace <dir>] [--route <provider>:<model>] | --mixdogd <binary>'
+      'usage: direct-core-smoke.mjs --core <daemon.json> [--workspace <dir>] [--route <provider>:<model>] | --cactusd <binary>'
     );
     return 2;
   }
@@ -219,8 +219,8 @@ async function run() {
   let workspace = args.workspace ? resolve(args.workspace) : null;
   let routes = {};
   try {
-    if (args.mixdogd) {
-      own = await startOwnCore(resolve(args.mixdogd));
+    if (args.cactusd) {
+      own = await startOwnCore(resolve(args.cactusd));
       ({ doc, workspace, routes } = own);
     } else {
       doc = JSON.parse(readFileSync(resolve(args.core), 'utf8'));
@@ -450,7 +450,7 @@ async function run() {
   const decided = (link, thread) => link.resolved.find((resolved) => resolved.threadId === thread);
 
   await check('approval answered by a window', async () => {
-    needs('--mixdogd (a scripted model that calls a tool)', own);
+    needs('--cactusd (a scripted model that calls a tool)', own);
     const { thread, offered } = await askApproval(routes.approve, [windowA]);
     windowA.client.respond(offered(windowA).id, { result: { approved: false } });
     const resolved = await waitFor('the approval resolved', STEP_MS, () => decided(windowA, thread));
@@ -460,7 +460,7 @@ async function run() {
   });
 
   await check('two windows on one thread, the first answer wins', async () => {
-    needs('--mixdogd (a scripted model that calls a tool)', own);
+    needs('--cactusd (a scripted model that calls a tool)', own);
     const { thread, offered } = await askApproval(routes.race, [windowA, windowB]);
     windowA.client.respond(offered(windowA).id, { result: { approved: false } });
     windowB.client.respond(offered(windowB).id, { result: { approved: true } });
@@ -480,7 +480,7 @@ async function run() {
   const failed = results.filter((ok) => ok === false).length;
   const skipped = results.filter((ok) => ok === null).length;
   const ran = results.length - skipped;
-  const unrun = skipped ? `; ${skipped} not run (give --route and --workspace, or --mixdogd)` : '';
+  const unrun = skipped ? `; ${skipped} not run (give --route and --workspace, or --cactusd)` : '';
   console.log(
     failed
       ? `direct-core-smoke: ${failed} of ${ran} steps FAILED${unrun}`

@@ -5,7 +5,7 @@ import { createRoot } from 'react-dom/client';
 import { installTestDom } from './test-support/test-dom.mjs';
 import { PaneSideDock } from './pane-side-dock.tsx';
 
-const POSITION_KEY = 'mixdog.desktop.side-panel-position.v1';
+const POSITION_KEY = 'cactuscode.desktop.side-panel-position.v1';
 /** What the frame rules matched before the flag: `.main-panel:has(INLINE)`. */
 const INLINE = '.pane-side-dock[data-open="true"]:not([data-overlay="true"]):not([data-expanded="true"])';
 

@@ -9,7 +9,7 @@ let nextFrameId = 0;
 
 const { dom, restore } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['Node', 'Element', 'HTMLElement', 'Event', 'MutationObserver', 'getComputedStyle', 'navigator'],
   globals: {
     ResizeObserver: class {

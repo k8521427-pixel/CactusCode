@@ -49,7 +49,7 @@ test('bridge callers cannot impersonate internal sessions or supply input author
   for (const value of [
     null,
     [],
-    { action: 'key', session_id: '__mixdog_browser_chrome_setup__' },
+    { action: 'key', session_id: '__cactuscode_browser_chrome_setup__' },
     { action: 'wait', session_id: '__computer_host_warmup__' },
     { action: 'key', known_injection_tick: 123 },
     { action: 'restore_input_state' },

@@ -9,7 +9,7 @@ export interface TerminalViewState {
 
 type TerminalViewStateSource = { term: Terminal };
 
-const TERMINAL_VIEW_STATE_KEY = 'mixdog.desktop-terminal-view.v1';
+const TERMINAL_VIEW_STATE_KEY = 'cactuscode.desktop-terminal-view.v1';
 
 /** Each tab's state as this window last wrote it, so an unchanged state never touches storage. */
 const persistedTerminalViewStates = new Map<string, TerminalViewState>();

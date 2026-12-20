@@ -1,6 +1,6 @@
 // A tool row the core cut for the phone (`toolOutput`) shows the card facts of its whole output: summaries (line counts), failures and
 // the rest, as the facts the whole row gives. The core's cut is stood in for here by its rule (the first lines, at most the characters,
-// with the whole output's line counts said on the row, `mixdog-app-server-transport` `tool_output_cut.rs`).
+// with the whole output's line counts said on the row, `cactuscode-app-server-transport` `tool_output_cut.rs`).
 import assert from 'node:assert/strict';
 import test from 'node:test';
 

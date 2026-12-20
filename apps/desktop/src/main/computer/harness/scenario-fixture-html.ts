@@ -1,6 +1,6 @@
 export const fixtureHtml = `<!doctype html>
 <meta charset="utf-8">
-<title>Mixdog Scenario Renderer</title>
+<title>CactusCode Scenario Renderer</title>
 <style>
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f5f7fb}
 canvas{display:block;width:100%;height:100%;outline:none}
@@ -47,8 +47,8 @@ canvas.addEventListener('pointerdown',(event)=>{
  if(inside(point,send))clickCount+=1;
  if(inside(point,input))setTimeout(()=>sink.focus(),0);
  if(inside(point,popup)){
-   const body='<meta charset="utf-8"><title>Mixdog Scenario Popup</title><body style="font:32px Arial;background:white">POPUP READY<script>addEventListener("keydown",event=>{if(event.key==="Escape")close()})<\\/script><\\/body>';
-   window.open('data:text/html,'+encodeURIComponent(body),'mixdog-scenario-popup','width=420,height=260');
+   const body='<meta charset="utf-8"><title>CactusCode Scenario Popup</title><body style="font:32px Arial;background:white">POPUP READY<script>addEventListener("keydown",event=>{if(event.key==="Escape")close()})<\\/script><\\/body>';
+   window.open('data:text/html,'+encodeURIComponent(body),'cactuscode-scenario-popup','width=420,height=260');
  }
  draw();
 });
@@ -64,12 +64,12 @@ canvas.addEventListener('dblclick',(event)=>{
 canvas.addEventListener('wheel',(event)=>{wheelDelta+=event.deltaY;event.preventDefault()},{passive:false});
 addEventListener('keydown',()=>{keyDowns+=1});
 sink.addEventListener('input',()=>{typed=sink.value.toUpperCase();draw()});
-globalThis.mixdogMotorState=()=>({clickCount,pointerMoves,doubleClicks,dragDistance,wheelDelta,keyDowns});
+globalThis.cactuscodeMotorState=()=>({clickCount,pointerMoves,doubleClicks,dragDistance,wheelDelta,keyDowns});
 addEventListener('resize',resize);resize();
 </script>`;
 
 export const koreanFixtureHtml = `<!doctype html>
-<meta charset="utf-8"><title>Mixdog Korean OCR Fixture</title>
+<meta charset="utf-8"><title>CactusCode Korean OCR Fixture</title>
 <style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#eef7ff}canvas{width:100%;height:100%;display:block}</style>
 <canvas id="surface" aria-label="한국어 OCR 캔버스"></canvas>
 <script>
@@ -81,7 +81,7 @@ addEventListener('resize',draw);draw();
 </script>`;
 
 export const clutterFixtureHtml = `<!doctype html>
-<meta charset="utf-8"><title>Mixdog OCR Clutter Fixture</title>
+<meta charset="utf-8"><title>CactusCode OCR Clutter Fixture</title>
 <style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:white}canvas{width:100%;height:100%;display:block}</style>
 <canvas id="surface" aria-label="OCR clutter canvas"></canvas>
 <script>
@@ -91,11 +91,11 @@ addEventListener('resize',draw);draw();
 </script>`;
 
 export const blackFixtureHtml =
-  '<!doctype html><meta charset="utf-8"><title>Mixdog Black Frame Fixture</title><body style="margin:0;background:#000;width:100vw;height:100vh"><button style="position:absolute;left:20px;top:20px;color:black;background:black;border:0">Accessible</button>';
+  '<!doctype html><meta charset="utf-8"><title>CactusCode Black Frame Fixture</title><body style="margin:0;background:#000;width:100vw;height:100vh"><button style="position:absolute;left:20px;top:20px;color:black;background:black;border:0">Accessible</button>';
 export const whiteFixtureHtml =
-  '<!doctype html><meta charset="utf-8"><title>Mixdog White Frame Fixture</title><body style="margin:0;background:#fff;width:100vw;height:100vh"><button style="position:absolute;left:20px;top:20px;color:white;background:white;border:0">Accessible</button>';
+  '<!doctype html><meta charset="utf-8"><title>CactusCode White Frame Fixture</title><body style="margin:0;background:#fff;width:100vw;height:100vh"><button style="position:absolute;left:20px;top:20px;color:white;background:white;border:0">Accessible</button>';
 export const denseFixtureHtml = `<!doctype html>
-<meta charset="utf-8"><title>Mixdog Dense Accessibility Fixture</title>
+<meta charset="utf-8"><title>CactusCode Dense Accessibility Fixture</title>
 <style>
 html,body{margin:0;width:100%;height:100%;background:#f8fafc;color:#172554;font:16px Arial}
 main{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));gap:6px;padding:16px}
@@ -105,9 +105,9 @@ button{height:44px;border:1px solid #93c5fd;border-radius:5px;background:#eff6ff
   { length: 400 },
   (_, index) => `<button>Dense Control ${String(index + 1).padStart(3, '0')}</button>`
 ).join('')}</main>
-<script>document.querySelector('button').addEventListener('click',()=>{document.title='Mixdog Dense Activated'})</script>`;
+<script>document.querySelector('button').addEventListener('click',()=>{document.title='CactusCode Dense Activated'})</script>`;
 
-export const FOCUS_LOCK_TARGET_TITLE = 'Mixdog Focus Lock Target';
+export const FOCUS_LOCK_TARGET_TITLE = 'CactusCode Focus Lock Target';
 
 export function focusLockTargetProgram(statePath: string, userDataPath: string): string {
   const html = `<!doctype html><meta charset="utf-8"><title>${FOCUS_LOCK_TARGET_TITLE}</title>
@@ -117,7 +117,7 @@ export function focusLockTargetProgram(statePath: string, userDataPath: string):
   <input id="toggle" type="checkbox" aria-label="Focus Lock Toggle">
   <script>
   let sequence=0;
-  const report=(kind,detail)=>{document.title='mixdog-focus-lock|'+kind+'|'+detail+'|'+(++sequence)};
+  const report=(kind,detail)=>{document.title='cactuscode-focus-lock|'+kind+'|'+detail+'|'+(++sequence)};
   const field=document.querySelector('#field');
   document.querySelector('#invoke').addEventListener('click',()=>report('invoke',''));
   for(const type of ['input','change'])field.addEventListener(type,()=>report('set_value',field.value));
@@ -145,7 +145,7 @@ void app.whenReady().then(async () => {
   window.webContents.on('page-title-updated', (event, title) => {
     event.preventDefault();
     const [tag, kind, detail] = title.split('|');
-    if (tag !== 'mixdog-focus-lock') return;
+    if (tag !== 'cactuscode-focus-lock') return;
     if (kind === 'key') state.keys.push(detail);
     else {
       if (kind === 'set_value') state.value = detail;
@@ -189,7 +189,7 @@ app.on('window-all-closed', () => app.quit());
 }
 
 export function externalFixtureProgram(statePath: string, userDataPath: string): string {
-  const html = `<!doctype html><meta charset="utf-8"><title>Mixdog External Electron Fixture</title>
+  const html = `<!doctype html><meta charset="utf-8"><title>CactusCode External Electron Fixture</title>
   <style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f0fff4}canvas{width:100%;height:100%;display:block}textarea{position:fixed;left:-10000px;opacity:0}</style>
   <canvas id="surface"></canvas><textarea id="sink"></textarea><script>
   const canvas=document.querySelector('#surface');const sink=document.querySelector('#sink');const c=canvas.getContext('2d');const box={x:70,y:120,width:500,height:90};
@@ -202,7 +202,7 @@ app.setPath('userData', ${JSON.stringify(userDataPath)});
 writeFileSync(${JSON.stringify(statePath)}, JSON.stringify({ phase: 'entry' }));
 void app.whenReady().then(async () => {
   writeFileSync(${JSON.stringify(statePath)}, JSON.stringify({ phase: 'ready' }));
-  const window = new BrowserWindow({ width: 760, height: 430, show: true, title: 'Mixdog External Electron Fixture', webPreferences: { backgroundThrottling: false, contextIsolation: true, sandbox: true } });
+  const window = new BrowserWindow({ width: 760, height: 430, show: true, title: 'CactusCode External Electron Fixture', webPreferences: { backgroundThrottling: false, contextIsolation: true, sandbox: true } });
   await window.loadURL(${JSON.stringify(`data:text/html;base64,${Buffer.from(html).toString('base64')}`)});
   window.show();
   writeFileSync(${JSON.stringify(statePath)}, JSON.stringify({ phase: 'window' }));

@@ -1,7 +1,7 @@
 exclude = [
     "native/core/vendor/**",
     "benchmarks/terminal-bench-2.1/**",
-    "native/mixdog-graph/tests/fixtures/**",
+    "native/cactuscode-graph/tests/fixtures/**",
 ]
 
 [formatting]
@@ -22,15 +22,15 @@ indent_string = "    "
 include = [
     "native/core/.config/hakari.toml",
     "native/core/clippy.toml",
-    "native/core/crates/mixdog-askpass/clippy.toml",
-    "native/core/crates/mixdog-fsio/clippy.toml",
-    "native/core/crates/mixdog-office-com/Cargo.toml",
-    "native/core/crates/mixdog-rt/clippy.toml",
-    "native/core/crates/mixdog-secure-desktop/Cargo.toml",
-    "native/core/crates/mixdog-testkit/clippy.toml",
-    "native/mixdog-browser-import/Cargo.toml",
-    "native/mixdog-computer/Cargo.toml",
-    "native/mixdog-secure-desktop/Cargo.toml",
+    "native/core/crates/cactuscode-askpass/clippy.toml",
+    "native/core/crates/cactuscode-fsio/clippy.toml",
+    "native/core/crates/cactuscode-office-com/Cargo.toml",
+    "native/core/crates/cactuscode-rt/clippy.toml",
+    "native/core/crates/cactuscode-secure-desktop/Cargo.toml",
+    "native/core/crates/cactuscode-testkit/clippy.toml",
+    "native/cactuscode-browser-import/Cargo.toml",
+    "native/cactuscode-computer/Cargo.toml",
+    "native/cactuscode-secure-desktop/Cargo.toml",
 ]
 
 [rule.formatting]

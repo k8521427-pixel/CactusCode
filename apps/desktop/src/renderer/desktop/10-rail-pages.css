@@ -102,7 +102,7 @@
 .session-sidebar {
   --mx-rail-pin-bg: var(--mx-window-band);
 }
-html:is([data-window-material="mica"], [data-mixdog-skin]) .session-sidebar {
+html:is([data-window-material="mica"], [data-cactuscode-skin]) .session-sidebar {
   --mx-rail-pin-bg: var(--mx-mica-panel-solid);
 }
 .sidebar.session-sidebar > .session-panel-header {
@@ -152,7 +152,7 @@ html:is([data-window-material="mica"], [data-mixdog-skin]) .session-sidebar {
 .workbench-side-panel {
   --mx-side-panel-surface: var(--mx-sheet-surface);
 }
-html:is([data-window-material="mica"], [data-mixdog-skin]):not([data-mixdog-theme="light"], [data-mixdog-mobile-tabs])
+html:is([data-window-material="mica"], [data-cactuscode-skin]):not([data-cactuscode-theme="light"], [data-cactuscode-mobile-tabs])
   .workbench-side-panel[data-side="left"] {
   --mx-side-panel-surface: var(--mx-mica-panel-solid);
 }
@@ -165,7 +165,7 @@ html:is([data-window-material="mica"], [data-mixdog-skin]):not([data-mixdog-them
 }
 /* Touch tabs (44px) outgrow the 30px bar; the bar grows with them so its
    fill covers the whole control instead of rows showing under its lower half. */
-html[data-mixdog-mobile-tabs] .session-sidebar-panels .schedules-page > .sidebar-section-toolbar {
+html[data-cactuscode-mobile-tabs] .session-sidebar-panels .schedules-page > .sidebar-section-toolbar {
   height: auto;
 }
 /* Rail pages list flat rows on a 4px
@@ -438,7 +438,7 @@ html[data-mixdog-mobile-tabs] .session-sidebar-panels .schedules-page > .sidebar
 }
 /* The Agents header is the Sessions header (.session-panel-header): its
    trailing icon lands on the Sessions header's ⋯ axis. */
-html:not([data-mixdog-mobile-tabs]) .utility-dock > .utility-dock-header.session-panel-header {
+html:not([data-cactuscode-mobile-tabs]) .utility-dock > .utility-dock-header.session-panel-header {
   padding-right: 6px;
 }
 /* Agent titles and overflow triggers share the group's inner frame. */
@@ -719,10 +719,10 @@ html:not([data-mixdog-mobile-tabs]) .utility-dock > .utility-dock-header.session
 .utility-dock .agent-chat-row.selected {
   background: var(--mx-pressed);
 }
-:root[data-mixdog-theme="light"] .utility-dock .agent-chat-row:hover {
+:root[data-cactuscode-theme="light"] .utility-dock .agent-chat-row:hover {
   background: var(--mx-hover-opaque);
 }
-:root[data-mixdog-theme="light"] .utility-dock .agent-chat-row.selected {
+:root[data-cactuscode-theme="light"] .utility-dock .agent-chat-row.selected {
   background: var(--mx-pressed-opaque);
 }
 .utility-dock .agent-chat-row:has(> .agent-chat-row-main:focus-visible) {
@@ -1523,12 +1523,12 @@ html:not([data-mixdog-mobile-tabs]) .utility-dock > .utility-dock-header.session
    gradients rendered a visible rectangle around the row actions. Use opaque
    tones (light interaction tokens) and keep the action surface identical to
    the row surface. */
-:root[data-mixdog-theme="light"] .session-sidebar .task-link:hover,
-:root[data-mixdog-theme="light"] .session-sidebar .session-row:hover {
+:root[data-cactuscode-theme="light"] .session-sidebar .task-link:hover,
+:root[data-cactuscode-theme="light"] .session-sidebar .session-row:hover {
   --session-row-action-surface: var(--mx-hover-opaque);
   background: var(--mx-hover-opaque);
 }
-:root[data-mixdog-theme="light"] .session-sidebar .session-row.selected {
+:root[data-cactuscode-theme="light"] .session-sidebar .session-row.selected {
   --session-row-action-surface: var(--mx-pressed-opaque);
   background: var(--mx-pressed-opaque);
 }
@@ -1600,13 +1600,13 @@ html:not([data-mixdog-mobile-tabs]) .utility-dock > .utility-dock-header.session
 .session-sidebar-panels:has(.schedules-pane[data-surface-active="true"] > .schedules-page > .schedules-search) {
   --sidebar-pin-clear: 32px;
 }
-html[data-mixdog-mobile-tabs]
+html[data-cactuscode-mobile-tabs]
   .session-sidebar-panels:has(
     .schedules-pane[data-surface-active="true"] > .schedules-page > .sidebar-section-toolbar
   ) {
   --sidebar-pin-clear: calc(var(--mx-touch-min) + 17px);
 }
-html[data-mixdog-mobile-tabs]
+html[data-cactuscode-mobile-tabs]
   .session-sidebar-panels:has(.schedules-pane[data-surface-active="true"] > .schedules-page > .schedules-search) {
   --sidebar-pin-clear: calc(var(--mx-touch) + 12px);
 }

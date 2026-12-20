@@ -95,7 +95,7 @@ function readSelection(scope: string) {
   if (!selections.has(scope)) {
     let value = '';
     try {
-      value = sessionStorage.getItem(`mixdog:composer-skill:${scope}`) || '';
+      value = sessionStorage.getItem(`cactuscode:composer-skill:${scope}`) || '';
     } catch {
       /* memory-only host */
     }
@@ -108,8 +108,8 @@ function writeSelection(scope: string, name: string) {
   if (name) selections.set(scope, name);
   else selections.delete(scope);
   try {
-    if (name) sessionStorage.setItem(`mixdog:composer-skill:${scope}`, name);
-    else sessionStorage.removeItem(`mixdog:composer-skill:${scope}`);
+    if (name) sessionStorage.setItem(`cactuscode:composer-skill:${scope}`, name);
+    else sessionStorage.removeItem(`cactuscode:composer-skill:${scope}`);
   } catch {
     /* memory-only host */
   }
@@ -119,7 +119,7 @@ function writeSelection(scope: string, name: string) {
 export function releaseComposerSkill(scope: string): void {
   selections.delete(scope);
   try {
-    sessionStorage.removeItem(`mixdog:composer-skill:${scope}`);
+    sessionStorage.removeItem(`cactuscode:composer-skill:${scope}`);
   } catch {
     /* memory-only host */
   }

@@ -7,12 +7,12 @@ const WM_NCACTIVATE = 0x0086;
 const WM_THEMECHANGED = 0x031a;
 const WM_DWMCOLORIZATIONCOLORCHANGED = 0x0320;
 
-/** The Node-API module built from native/mixdog-window; packaged in
+/** The Node-API module built from native/cactuscode-window; packaged in
  *  resources/native-tools. */
-export const MICA_LIBRARY_FILE = 'mixdog_window.node';
-/** What cargo names the same library in native/mixdog-window/target (the
+export const MICA_LIBRARY_FILE = 'cactuscode_window.node';
+/** What cargo names the same library in native/cactuscode-window/target (the
  *  packaged copy is renamed by build.ps1); a dev build loads it from there. */
-export const MICA_BUILD_FILE = 'mixdog_window.dll';
+export const MICA_BUILD_FILE = 'cactuscode_window.dll';
 
 type MicaWindow = Pick<
   BrowserWindow,
@@ -39,7 +39,7 @@ export function micaLibraryPath(environment: { isPackaged: boolean; resourcesPat
   return environment.isPackaged
     ? join(environment.resourcesPath, 'native-tools', MICA_LIBRARY_FILE)
     : join(
-        process.env.CARGO_TARGET_DIR ?? join(environment.appPath, '..', '..', 'native', 'mixdog-window', 'target'),
+        process.env.CARGO_TARGET_DIR ?? join(environment.appPath, '..', '..', 'native', 'cactuscode-window', 'target'),
         'release',
         MICA_BUILD_FILE
       );
@@ -67,7 +67,7 @@ export function nativeMica(
   } catch (error) {
     const message = errorMessage(error);
     console.error(
-      `[mixdog-window] The Mica window module could not be loaded from ${library}: ${message}. ` +
+      `[cactuscode-window] The Mica window module could not be loaded from ${library}: ${message}. ` +
         'Windows start without the active Mica appearance.'
     );
     report('mica-native-unavailable', { library, message });

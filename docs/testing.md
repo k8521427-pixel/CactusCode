@@ -9,7 +9,7 @@ test lives in the built-in `test-suite` skill, not here.
 `*.test.mjs` and `*-test.mjs` under `src/` and `scripts/` of the invoking
 package. A file joins the suite by existing; `package.json` lists no test
 paths. The root package also discovers `packages/**` (the workspace packages,
-`*.test.ts` included, run through tsx) and `apps/mixdogd-npm`, so those tests
+`*.test.ts` included, run through tsx) and `apps/cactusd-npm`, so those tests
 run in the root fast and slow lanes. The lane comes from the file name:
 
 | Name                  | Lane     | Runs                                                                                                             |
@@ -58,11 +58,11 @@ the lane discovers (one shard per 250 files, at most three; one today).
 - The console summary omits passing test names; failures, warnings, skip/todo
   reasons, totals and slow-file timings remain. `Full test log:` points to an
   unfiltered report in a unique temporary directory.
-- The runner supplies a temporary `MIXDOG_TEST_OOXML_CACHE_DIR` for the pinned
+- The runner supplies a temporary `CACTUSCODE_TEST_OOXML_CACHE_DIR` for the pinned
   Office schema validator; downloads are lazy and serialized across processes.
 - The desktop tests that bundle the renderer call `build` from
   `apps/desktop/src/renderer/test-support/cached-build.mjs`, not esbuild's: one
-  entry per build's options in `MIXDOG_TEST_BUNDLE_CACHE_DIR` (the runner gives
+  entry per build's options in `CACTUSCODE_TEST_BUNDLE_CACHE_DIR` (the runner gives
   each run a temporary one; without it every call is a plain esbuild build),
   served only while every file the metafile lists,
   every plugin-loaded module and the package/tsconfig files beside them are
@@ -72,7 +72,7 @@ the lane discovers (one shard per 250 files, at most three; one today).
 
 `npm run gate:local` shares one worker budget across the four test lanes,
 desktop build and type checks. The default is half the available cores, up to
-eight workers; `MIXDOG_TEST_CONCURRENCY` sets the total. All lanes run, including
+eight workers; `CACTUSCODE_TEST_CONCURRENCY` sets the total. All lanes run, including
 after one fails. Local file timings take precedence over CI weights when
 planning desktop shards. Shards share a renderer bundle cache for this gate
 only, removed when all shards finish. Each runner still has private test data.
@@ -86,7 +86,7 @@ builds, and type checks still run; only matching fast and slow test files
 files is preserved. Output is labeled `partial; NOT a full pass`, skipped lanes
 are printed, and each lane's selector diagnostics (unaccounted paths and preload
 notices) are forwarded verbatim on stderr. A partial run **never touches**
-`.git/mixdog-gate-passes.json`—it neither writes a pass nor modifies or
+`.git/cactuscode-gate-passes.json`—it neither writes a pass nor modifies or
 withdraws an existing one, even on failure. Reachability is limited to relative
 imports, literal file URLs, and `// @test-input` (`import type` is erased);
 `live`/`electron` lanes and CI-only jobs are not run. Run `npm run gate:local`
@@ -131,13 +131,13 @@ cargo nextest run -p <crate>                           # one crate, `default` pr
 cargo nextest run --profile agent --workspace         # the build gate's profile; runs what `default` runs
 ```
 
-For a single package with `test-features` in `[package.metadata.mixdog]`, add the listed features to the command
-(for example, `-p mixdog-ai --features count-work,replay-bytes,test-support,virtual-clock`). The local Cargo gate and
+For a single package with `test-features` in `[package.metadata.cactuscode]`, add the listed features to the command
+(for example, `-p cactuscode-ai --features count-work,replay-bytes,test-support,virtual-clock`). The local Cargo gate and
 the lane runner supply them automatically. A workspace build gets them from the other packages.
 
 The commands above run exactly the tracked suite in any working tree that holds no untracked test file (see above).
 
-The tests need no network. The tracked tests that run `node` need it on the search path, and `mixdog-office`'s
+The tests need no network. The tracked tests that run `node` need it on the search path, and `cactuscode-office`'s
 `tests/pptx_script.rs` also reads `node_modules/pptxgenjs` and `jszip` of the repository root: it returns early (a pass)
 without them, so run `npm ci` at the root before a run you want to count.
 
@@ -150,22 +150,22 @@ The list at the top of `native/core/.config/nextest.toml` is the one place that 
 | `default`                                                                 | every test that is not `#[ignore]`d                                                  | locally; the merge check |
 | `ci`                                                                      | `default` with no retries and a log that names slow and failing tests                | CI `core-tests-*`        |
 | `agent`                                                                   | the build gate's profile; runs what `default` runs                                   | locally                  |
-| `pg`                                                                      | `#[ignore]`d composed-core tests of `mixdog-app-server-daemon` (needs Postgres)      | CI `core-pg*`, locally   |
-| `services-pg`                                                             | `#[ignore]`d memory tests of `mixdog-services` (needs Postgres)                      | CI `core-pg*`, locally   |
+| `pg`                                                                      | `#[ignore]`d composed-core tests of `cactuscode-app-server-daemon` (needs Postgres)      | CI `core-pg*`, locally   |
+| `services-pg`                                                             | `#[ignore]`d memory tests of `cactuscode-services` (needs Postgres)                      | CI `core-pg*`, locally   |
 | `services-models`, `migration-corpus`, `office-throughput`, `pwsh-50-mib` | `#[ignore]`d tests that need models, a user's data, LibreOffice or a 414 MiB command | by hand only             |
 
 ### The Postgres profiles
 
 `pg` and `services-pg` run `#[ignore]`d tests, so they take `--run-ignored only`; they need an unpacked PostgreSQL
-runtime named by `MIXDOG_PG_RUNTIME` (with it unset or broken they fail, they do not skip). The runtime is the asset the
+runtime named by `CACTUSCODE_PG_RUNTIME` (with it unset or broken they fail, they do not skip). The runtime is the asset the
 repository manifest `src/runtime/memory/data/runtime-manifest.json` names for the platform (the one the product downloads).
 
 ```sh
-node scripts/ci/provision-pg-runtime.mjs <folder>                 # downloads, hash-checks and unpacks it; prints MIXDOG_PG_RUNTIME=<folder>
-export MIXDOG_PG_RUNTIME=<folder>
+node scripts/ci/provision-pg-runtime.mjs <folder>                 # downloads, hash-checks and unpacks it; prints CACTUSCODE_PG_RUNTIME=<folder>
+export CACTUSCODE_PG_RUNTIME=<folder>
 cd native/core
-cargo nextest run --profile services-pg --run-ignored only -p mixdog-services --features assigned-pg-port,test-support
-cargo nextest run --profile pg --run-ignored only -p mixdog-app-server-daemon --features replay-controls,test-hooks
+cargo nextest run --profile services-pg --run-ignored only -p cactuscode-services --features assigned-pg-port,test-support
+cargo nextest run --profile pg --run-ignored only -p cactuscode-app-server-daemon --features replay-controls,test-hooks
 ```
 
 The postmaster refuses to run as root or as an elevated user. Tests of both profiles share the `pg-cluster` group, so the tests
@@ -186,7 +186,7 @@ path. The handoff downloads the worker's manifest by artifact ID and stages the 
 `src/runtime/memory/data/runtime-manifest.json` in the handoff artifact, without updating a branch.
 
 - **Order of writes.** No release-visible effect (default branch, tags, releases, packages, stores, deploys) happens before evidence; private candidate transport refs are written and cleaned outside it. `deploy.yml`
-  `native-commit` and `prepare-app` make their commits locally and push them only to `refs/mixdog-candidates/<run>/...`, a ref
+  `native-commit` and `prepare-app` make their commits locally and push them only to `refs/cactuscode-candidates/<run>/...`, a ref
   no workflow, release or feed uses as a publication source (`candidate-cleanup` deletes them after a successful release and retains
   them after failure for retries; after a rehearsal it deletes them however it ended). Candidate commits and changelog dates derive from the dispatch commit, not the current clock or branch tip. Those refs are pushed before their
   SHA is gated only because the gate needs a remote ref to check out: they are transport, not release refs. The jobs that
@@ -204,7 +204,7 @@ path. The handoff downloads the worker's manifest by artifact ID and stages the 
   `recover-relay.yml` is restricted to the public v1.5.6 release while it is Latest. It gates the recovery commit and verifies the original tag and archive digest before restaging the web client. It never republishes desktop, npm or mobile artifacts.
   A finished Deploy run's candidate refs are deleted seven days after it
   ended, with its staging artifacts (`candidate-refs-cleanup.yml`). Every artifact a gate
-  call produces or consumes (manifest, evidence, listings, the core-tests archive, `mixdogd-dev`) is scoped to the run and named by
+  call produces or consumes (manifest, evidence, listings, the core-tests archive, `cactusd-dev`) is scoped to the run and named by
   `artifacts.mjs`: kind, the caller's `gate` name and the SHA. A rerun producer replaces its own named artifact; consumers reuse
   successful producers' artifacts without merging downloads. Distinct calls in one run never share evidence. The join
   evidence has its one exact name at both ends. A hidden draft is staged from the list of releases (`release-state.mjs`): a public
@@ -313,7 +313,7 @@ It runs the same `deploy.yml`, `release.yml` and called workflows a release runs
 asking for more access than its caller, a version bump that misses a lock file the gate checks) fails it the way it would fail a
 release. What it runs: the plan (without the default-branch requirement), the native version commit and its full gate, the Linux
 tools warm-up, the release commit, and in `release.yml` the identity and source checks, the full gate of the release commit and
-its prepared-runtime join, mixdogd, the server bundles signed with the Developer ID, the npm package and its installs, the five
+its prepared-runtime join, cactusd, the server bundles signed with the Developer ID, the npm package and its installs, the five
 desktop packages (Windows signed through Artifact Signing, macOS signed and notarized) uploaded to a draft, the Linux
 verification, `push-release-refs` up to its ancestry check, `publish` up to the verification of the complete draft and the release
 notes, `npm publish --dry-run` after the registry lookup of the version (`publish-npm.mjs dry-run`), the relay staging, and the
@@ -325,7 +325,7 @@ rules (two strings compared as strings without regard to case, ordered only wher
 as strings, so a "false" output is true and a value known only to be falsy is of unknown truth; a composite action's input default
 evaluated as an expression; after a step that may run, the job's and the workflow's env values unknown, since a step may replace
 them through `$GITHUB_ENV`; what it cannot evaluate exactly is unknown, and a job or step behind it may run), and every job or
-step that pushes a ref outside `refs/mixdog-candidates/` (`git push` with any options before it, every refspec of the line counted)
+step that pushes a ref outside `refs/cactuscode-candidates/` (`git push` with any options before it, every refspec of the line counted)
 or writes one through `gh api` to `git/refs`, makes a release public, publishes to npm, holds the npm token, the relay's SSH key or
 the iOS distribution certificate (in its own, its job's or its workflow's environment, read by its name in any case, dotted or
 indexed, or through any other access to `secrets`, and followed through a calling job's `secrets:` under any name), attaches the
@@ -354,12 +354,12 @@ change has to catch it:
   run id from the digits right after `rehearsal-`.
 
 What it leaves: nothing a release reads. `remove-rehearsal-draft` deletes its draft and the draft's assets, and `candidate-cleanup`
-its `refs/mixdog-candidates/<run>/` refs, both jobs of the same run that run however it ended once it gets that far: the first
+its `refs/cactuscode-candidates/<run>/` refs, both jobs of the same run that run however it ended once it gets that far: the first
 needs every job that may write the draft and fails the run if a tag of the draft's name exists. A force-cancel, or a failure of
 one of those jobs itself (its checkout, the API), leaves the draft, with its signed assets for as long as it stays, and the refs;
 the next rehearsal's `remove-rehearsal-draft` removes them. What it deletes it chooses from a listing of the releases and one of
 the candidate refs, taken when it runs: the releases that are drafts there under its own tag (by exact name), and those under a
-`rehearsal-<run id>-` tag and the refs under `refs/mixdog-candidates/<run id>/` whose run the Actions API shows as a completed
+`rehearsal-<run id>-` tag and the refs under `refs/cactuscode-candidates/<run id>/` whose run the Actions API shows as a completed
 `deploy.yml` run titled "Release rehearsal" other than its own (`release-state.mjs rehearsalLeftovers`); it deletes each draft by
 its release id and each ref by its name, and deletes no tag. A release of such a tag that the listing shows public fails the job
 before it deletes what that listing found. The choice holds for the listing: a draft made public after it would still be deleted
@@ -398,15 +398,15 @@ the same commit builds.
 
 ## Kept build folders
 
-The project's own machines keep the Rust build folder between runs (`release-gate.yml` core-build, `mixdogd-linux` and `mixdogd-windows`, `mixdogd-build.yml`), emptied
+The project's own machines keep the Rust build folder between runs (`release-gate.yml` core-build, `cactusd-linux` and `cactusd-windows`, `cactusd-build.yml`), emptied
 only when the compiler or the third-party packages change, so a version-only commit compiles the workspace's crates and none of
-the 941 packages. cargo names an MSVC program of the workspace without the hash of its build (`deps/mixdog.exe`), while the
+the 941 packages. cargo names an MSVC program of the workspace without the hash of its build (`deps/cactuscode.exe`), while the
 fingerprint that calls it fresh is kept per build: a build whose fingerprint survived takes whatever another build wrote over that
-file since. Run 46204864593 (1.5.0) archived the `mixdog` its machine had built for 1.5.1 the day before (run 46198890570) beside
-its own `mixdogd`. The collision is MSVC's: on Linux and macOS cargo names every program by its build's hash.
+file since. Run 46204864593 (1.5.0) archived the `cactuscode` its machine had built for 1.5.1 the day before (run 46198890570) beside
+its own `cactusd`. The collision is MSVC's: on Linux and macOS cargo names every program by its build's hash.
 
-Still, the jobs that keep a folder outside a Linux-only build (`release-gate.yml` `core-build-linux`, `core-build-macos`, `core-tests-windows`, `mixdogd-linux` and `mixdogd-windows`,
-`mixdogd-build.yml`'s Windows and macOS legs) run `scripts/ci/forget-kept-programs.mjs` after the folder's stamp and before they build: it removes the
+Still, the jobs that keep a folder outside a Linux-only build (`release-gate.yml` `core-build-linux`, `core-build-macos`, `core-tests-windows`, `cactusd-linux` and `cactusd-windows`,
+`cactusd-build.yml`'s Windows and macOS legs) run `scripts/ci/forget-kept-programs.mjs` after the folder's stamp and before they build: it removes the
 workspace's programs (the bin and example targets of the members, the MSVC executables and the copies cargo places) from every
 profile folder of the manifest's target folder, and each is built again by that build; the libraries, the test binaries and the
 third-party packages stay. Every profile folder means each that holds cargo's fingerprints, `<target>/<profile>` and
@@ -421,7 +421,7 @@ on every platform, and none exists today), a target kind it does not know, a lin
 target folder or a folder of it that is not a profile folder, such as a triple's; never followed), a link where a program is
 written, or a file it cannot remove (on Windows the error names the processes running it). The cost is the programs' own compile and link
 where nothing else of theirs changed (none on a version change, which rebuilds every workspace crate). The Linux release
-container's kept `/tmp/target` (`mixdogd-build.yml`) and `linux-arm-push.yml`'s core keep their folders without it, safe because
+container's kept `/tmp/target` (`cactusd-build.yml`) and `linux-arm-push.yml`'s core keep their folders without it, safe because
 the names there are hashed. A hosted runner never has the case: its checkout is new and the dependency cache holds no workspace
 file (`prune-core-target.mjs`).
 
@@ -435,16 +435,16 @@ build step's own env or written to `$GITHUB_ENV` between the removal and a build
 action of the repository fails the test, since what it builds cannot be read there, and the two Linux-only builds above are named
 as exempt. It reads commands as written: a build whose command comes from a variable is not seen.
 
-What ships is checked as well. `mixdog` hands a line that names a helper subcommand to the `mixdogd` beside it only when that
-one's `--version` is its own; the run is then that `mixdogd`'s, with `mixdog`'s streams and exit status, and anything else is
-`mixdog`'s refusal (exit 1, a line on stderr, nothing on stdout). `scripts/ci/check-program-pair.mjs` runs `search-worker --help`,
-which `mixdogd`'s argument parser answers on stdout with exit 0 before anything starts, on both programs, and passes the pair only
-when `mixdog`'s exit status and stdout are those of the `mixdogd` beside it run directly: no wording of either program is part of
-the check, and stderr is not read (a container under emulation adds lines there). A `mixdogd` of another version, or none,
-leaves `mixdog`'s refusal and fails it. It runs on the built programs of every leg of `mixdogd-build.yml` (Windows, both macOS
+What ships is checked as well. `cactuscode` hands a line that names a helper subcommand to the `cactusd` beside it only when that
+one's `--version` is its own; the run is then that `cactusd`'s, with `cactuscode`'s streams and exit status, and anything else is
+`cactuscode`'s refusal (exit 1, a line on stderr, nothing on stdout). `scripts/ci/check-program-pair.mjs` runs `search-worker --help`,
+which `cactusd`'s argument parser answers on stdout with exit 0 before anything starts, on both programs, and passes the pair only
+when `cactuscode`'s exit status and stdout are those of the `cactusd` beside it run directly: no wording of either program is part of
+the check, and stderr is not read (a container under emulation adds lines there). A `cactusd` of another version, or none,
+leaves `cactuscode`'s refusal and fails it. It runs on the built programs of every leg of `cactusd-build.yml` (Windows, both macOS
 architectures, both Linux ones; arm64 Linux in its emulated container) and, in `check-npm-packages.mjs`, on the installed npm
 package of Linux x64 (`pack-npm`), Linux arm64, macOS arm64 and Windows x64 (`verify-npm-install`); macOS x64 has the build-side
-check only, its package is listed but not installed and started. `mixdog-askpass` reports no version, so nothing tells which
+check only, its package is listed but not installed and started. `cactuscode-askpass` reports no version, so nothing tells which
 build made it; the forced rebuild is what keeps it current.
 
 ## CI coverage
@@ -498,8 +498,8 @@ consumes it (the test runs the selection over a table of paths).
   Each system's archive is one build on one runner; the workspace crates compile with the parallel front end
   (`-Zthreads=4` through `scripts/ci/rustc-threads.rs`, the test archive only), and `core-lint` compiles the same selection on
   plain stable. A build of part of the workspace unifies the features of fewer crates, so on its own it would compile some
-  crates otherwise than the whole: `mixdog-protocol`, `mixdog-app-protocol`, `mixdog-app-wire`, `mixdog-app-protocol-params`, and `mixdog-app-protocol-host` without `codegen`, `mixdog-imaging` without
-  `test-support`, `mixdog-cli` with optional dependencies the whole leaves off. So `changes` resolves a push's or a pull
+  crates otherwise than the whole: `cactuscode-protocol`, `cactuscode-app-protocol`, `cactuscode-app-wire`, `cactuscode-app-protocol-params`, and `cactuscode-app-protocol-host` without `codegen`, `cactuscode-imaging` without
+  `test-support`, `cactuscode-cli` with optional dependencies the whole leaves off. So `changes` resolves a push's or a pull
   request's selection once (`scripts/ci/core-align.mjs`), and the archive and `core-lint` both take that result: it compares
   `cargo tree` of the selection with `cargo tree --workspace`, each crate in each of its roles (built for the host, as a build
   dependency or proc macro, or for the target), selects with its features each workspace crate it resolves otherwise (no list:
@@ -513,18 +513,18 @@ consumes it (the test runs the selection over a table of paths).
   the whole dependency graph, and nextest runs each test in a process of its own whatever binary holds it. A test's name
   carries its suite (`perf_pty::first_frame_is_not_slower_than_node`), and a test that starts its own executable on
   another test names that test with the path. A new suite file is a module of the root: the inventory fails a file no
-  target reaches. `mixdog-workspace`'s `tests/read_admission.rs` (it boots and fills the process-wide executors) and
+  target reaches. `cactuscode-workspace`'s `tests/read_admission.rs` (it boots and fills the process-wide executors) and
   `tests/no_polling.rs` (it counts every lane job of its process) stay binaries of their own, which
-  need a process of their own under a plain `cargo test` too. The development `mixdogd` (dev controls, with the `mixdog` terminal
-  program and the ssh helper) is built by `mixdogd-linux` when a slow Node lane or the entry scenarios need it, and by
-  `mixdogd-windows` for the app boot in `desktop-computer`: runners of their own beside the archive builds, checking their
+  need a process of their own under a plain `cargo test` too. The development `cactusd` (dev controls, with the `cactuscode` terminal
+  program and the ssh helper) is built by `cactusd-linux` when a slow Node lane or the entry scenarios need it, and by
+  `cactusd-windows` for the app boot in `desktop-computer`: runners of their own beside the archive builds, checking their
   checkout the same way, so `desktop-slow`, `runtime-slow` and `core-entry` start when the Linux daemon is done and
   `desktop-computer` when the Windows one is, not when the slowest system's archive or the other system's daemon is. The archive
   builds alone compile the workspace crates with rustc's parallel front end (`.github/actions/rustc-threads`,
   `scripts/ci/rustc-threads.rs`, the CI form of the local `rustc-slot` wrapper): `-Zthreads=4` with `RUSTC_BOOTSTRAP` for that
   compiler process alone, which would therefore accept a `#![feature]`; the dependencies and every build-script probe on the
   plain compiler; a compile again without the flag when the compiler crashes (exit 101), with a warning in the log and a line in
-  the job summary. Nothing a release ships, nor the mixdogd `core-real` or the dev daemon jobs build, goes through it, and
+  the job summary. Nothing a release ships, nor the cactusd `core-real` or the dev daemon jobs build, goes through it, and
   `core-lint` compiles the archive's selection, every target, on plain stable on each system the archive is built for
   (`release-gate-wiring.slow.test.mjs` pins both). `core-lint` runs on Linux for a pull request and on the three systems in
   the full gate; the format check (`rustfmt`) runs inside `changes` before downstream jobs fan out (selected by the files it
@@ -539,22 +539,22 @@ consumes it (the test runs the selection over a table of paths).
   and on Linux the lane-filter check) are produced by `core-list-linux` on Linux, `core-tests-windows` on Windows and
   `core-pg-macos` on macOS (list legs `<os>/core-list/1of1` in `plan.json` `listLegs`), beside the legs rather than on the first of
   them. The
-  ignored interactive scenarios of `mixdog-entry` (`tests/node_free.rs`) drive the dev daemon (built with
+  ignored interactive scenarios of `cactuscode-entry` (`tests/node_free.rs`) drive the dev daemon (built with
   `--features dev-controls`, so its provider requests take the stand-in's pin), so `core-entry` (leg
   `linux/core-entry/1of1`, the Linux variant's `entry` profile) runs them from the Linux archive against the Linux daemon. Its
   hand-off scenarios (`tests/handoff.rs`, and the `exec_` scenarios of `tests/node_free.rs`, which a terminal program hands to
-  the `mixdogd` beside it) need a built `mixdogd` beside `mixdog` and are every variant's `handoff` profile:
+  the `cactusd` beside it) need a built `cactusd` beside `cactuscode` and are every variant's `handoff` profile:
   `core-entry` runs them against the same daemon (slot `handoff`), `core-tests-windows` (slot `handoff` of
-  `windows/core-tests/1of1`) and `core-pg-macos` (slot `handoff` of `macos/core-pg/1of1`) against the `mixdogd` of the full
+  `windows/core-tests/1of1`) and `core-pg-macos` (slot `handoff` of `macos/core-pg/1of1`) against the `cactusd` of the full
   gate's own build. Every scenario's
-  proxy variables name a loopback fence that closes what it takes, so a `mixdogd` that ignores the pin fails the scenario
-  instead of reaching a provider, the ACP agents are off (`MIXDOG_FEATURE_ACP_AGENTS=0`), so a daemon runs no agent CLI
-  of the host's, and the daemon has no memory runtime (`MIXDOG_DAEMON_SKIP_MEMORY=1`), so a turn downloads no PostgreSQL
+  proxy variables name a loopback fence that closes what it takes, so a `cactusd` that ignores the pin fails the scenario
+  instead of reaching a provider, the ACP agents are off (`CACTUSCODE_FEATURE_ACP_AGENTS=0`), so a daemon runs no agent CLI
+  of the host's, and the daemon has no memory runtime (`CACTUSCODE_DAEMON_SKIP_MEMORY=1`), so a turn downloads no PostgreSQL
   runtime. A pull
   request and a push archive the changed crates and their reverse dependencies (the whole workspace for a core input outside
   the crates); the full gate archives the whole workspace. Only a build of every crate on main writes the dependency cache. The
-  doctests (`cargo test --doc` of `mixdog-core-api` and `mixdog-image-egress`, `run-doctest.mjs`) are `core-doctests`, leg
-  `linux/core-doctests/1of1`, beside the build on its dependency cache. The development `mixdogd`, the release `mixdogd` of
+  doctests (`cargo test --doc` of `cactuscode-core-api` and `cactuscode-image-egress`, `run-doctest.mjs`) are `core-doctests`, leg
+  `linux/core-doctests/1of1`, beside the build on its dependency cache. The development `cactusd`, the release `cactusd` of
   `core-real` and the relay of `relay-rust` are kept in a store (`actions/cache`) keyed by their inputs (`core-select.mjs`
   `STORES`, `store_key_*`: the mode, object and path of every tracked core input, without the files of the crates that build does
   not compile, a crate compiled being a normal or build dependency, optional ones included, or a crate a compiled crate's source
@@ -571,11 +571,11 @@ consumes it (the test runs the selection over a table of paths).
   dependency libraries/build scripts to plain-stable `clippy-driver` and every other target to plain `rustc`, without
   `RUSTC_BOOTSTRAP` or `-Z` flags, failing after the pass if any `clippy-driver` unit emitted a warning. The `rustfmt` step in `changes` checks the whole workspace (`cargo fmt --all -- --check` for `native/core` and for each
   standalone tool under `native/` that has a `Cargo.lock`, configured by `native/rustfmt.toml`; `native/core/vendor` and the
-  generated tables marked `#[rustfmt::skip]` are left alone) before downstream jobs start. `core-real` starts directly from `changes` (never waiting on `mixdogd-linux`), builds the process-tree helper and
+  generated tables marked `#[rustfmt::skip]` are left alone) before downstream jobs start. `core-real` starts directly from `changes` (never waiting on `cactusd-linux`), builds the process-tree helper and
   runs its suites and the harness suites, and on Linux and macOS in a full gate (manual `full_gate` or a gate call)
-  also builds (or on a `release` call downloads from `release.yml` `mixdogd`) and boots the shipping `mixdogd` — the same binary
-  the npm packages ship. Separately, `core-real-dev` waits only for `changes` and `mixdogd-linux`, builds the small
-  process-tree helper from the same commit instead of waiting for the shipping builds, and smokes the development `mixdogd` on Linux for
+  also builds (or on a `release` call downloads from `release.yml` `cactusd`) and boots the shipping `cactusd` — the same binary
+  the npm packages ship. Separately, `core-real-dev` waits only for `changes` and `cactusd-linux`, builds the small
+  process-tree helper from the same commit instead of waiting for the shipping builds, and smokes the development `cactusd` on Linux for
   non-PR runs. `core-real` runs on a push or in the full gate whenever the core or `scripts/rust-core` and its neighbours changed (everything, in
   the full gate). On a pull request it runs only when `scripts/rust-core`, `benchmarks/token-lang`, the harness's Rust-core suites, the
   toolchain pin, the core's `Cargo.toml`/`Cargo.lock` or the workflow changed, and then it skips the release build and the boot.
@@ -584,7 +584,7 @@ consumes it (the test runs the selection over a table of paths).
   for the root tree; `desktop`, `desktop-tests` (three shards plus Windows) and `desktop-slow`; `relay`, `relay-rust`,
   `packages`, and the standalone native crates (`patch`, `graph`, `spawn`, `window`, `browser-import`,
   `secure-desktop`, `computer-backend`).
-- **Guards.** See "What each layer guarantees" below. `--build` in the `core-build-*` jobs, `mixdogd` and `core-lint` fails a Rust build that has
+- **Guards.** See "What each layer guarantees" below. `--build` in the `core-build-*` jobs, `cactusd` and `core-lint` fails a Rust build that has
   a Cargo test target (`tests/<name>.rs`, `tests/<name>/main.rs`) git does not track. `core-tests-*` installs only `pptxgenjs` and `jszip` (`scripts/ci/lock-subset.mjs`) because
   that is all the tracked Rust tests read from `node_modules`.
 
@@ -606,14 +606,14 @@ third only points.
      carries. Several commands in one step (the Windows Computer Use suites, `core-real`) have one receipt each.
    - Node lanes: `scripts/test.mjs` (`npm test`, `test:slow`, `test:electron`, the desktop and relay lanes), the direct runs
      through `scripts/ci/node-runner.mjs` (`core-real`, `packages/protocol-client`) and `apps/mobile/scripts/run-tests.mjs`
-     (`npm test` and `test:e2e`), selected by `MIXDOG_RECEIPT=<file>`.
+     (`npm test` and `test:e2e`), selected by `CACTUSCODE_RECEIPT=<file>`.
    - A runner a test starts for a suite whose result counts (today `web-push-electron-runtime.slow.test.mjs`, which runs
-     `web-push.test.mjs` under Electron through `node-runner.mjs`) finds `MIXDOG_CHILD_RECEIPTS` and leaves a receipt in
+     `web-push.test.mjs` under Electron through `node-runner.mjs`) finds `CACTUSCODE_CHILD_RECEIPTS` and leaves a receipt in
      `<receipt>.children/`, which the check reads with its parent. Runners that tests start over throw-away fixtures
      (`scripts/test-runner*.slow.test.mjs`, `gate-local.test.mjs`, `node-runner.test.mjs`, `check-skips.test.mjs`) are deliberately
      synthetic: `scripts/test.mjs` drops the receipt variable from the tests' environment and only `node-runner.mjs` and the mobile
      runner look for the children folder, so a fixture's skips never reach a lane.
-   - Standalone Rust (`native/mixdog-{computer,spawn,patch,graph,secure-desktop,window}`, the process-tree helper) runs through
+   - Standalone Rust (`native/cactuscode-{computer,spawn,patch,graph,secure-desktop,window}`, the process-tree helper) runs through
      `scripts/ci/run-nextest.mjs`, whose receipt records nextest's own JUnit testcases and listing; the workspace partitions and
      profile legs do the same, and `run-doctest.mjs` records the doctests. The Python `unittest` suites (mobile scripts, the
      benchmark harness) run through `scripts/ci/run-receipt.mjs` and `py-runner.py`. `check-skips.mjs --strict` accepts no skip at
@@ -635,7 +635,7 @@ third only points.
    dropping the code beside them. It reads source text: a path joined from pieces, taken from a variable or the environment is
    invisible to it, a read it flags may be harmless, and a read guarded by `existsSync` that returns quietly passes it and passes
    layer 2. It is advice because layer 1 is the guarantee: the same tests run on a clean checkout and fail there, or skip and are
-   reviewed. `check-clean-checkout.mjs --build` (`core-build-*`, `mixdogd`, `core-lint`) is a different check: it fails a Rust build that has
+   reviewed. `check-clean-checkout.mjs --build` (`core-build-*`, `cactusd`, `core-lint`) is a different check: it fails a Rust build that has
    an untracked Cargo test target, by looking at the files themselves.
 
 - `rust-core-unix.yml` is a manual Linux and macOS run of the daemon's unit tests, the `pg` profile and clippy; `release.yml`
@@ -643,8 +643,8 @@ third only points.
 - Built-artifact checks run after their build: `verify:packaging-artifact`
   (`packaging-artifact.live.test.mjs`) in the desktop build job. A local run
   needs the same handoff: before packaging, ensure the lane's unpacked output
-  does not exist and record `Date.now()` as `MIXDOG_PACKAGED_BUILD_STARTED_AT`.
-  Set `MIXDOG_PACKAGED_OUTPUT` to the exact Electron Builder output directory
+  does not exist and record `Date.now()` as `CACTUSCODE_PACKAGED_BUILD_STARTED_AT`.
+  Set `CACTUSCODE_PACKAGED_OUTPUT` to the exact Electron Builder output directory
   name under `apps/desktop/dist` (for example, `win-unpacked` on Windows x64).
   The smoke rejects a missing handoff or an output created before that build.
 - `npm run typecheck:packages` type-checks `packages/protocol-client` and

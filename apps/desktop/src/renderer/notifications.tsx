@@ -82,7 +82,7 @@ export function DesktopUpdateDialog({
         data-desktop-update-dialog
       >
         <header>
-          <h3 id="desktop-update-title">{t('Install Mixdog {{version}}?', { version })}</h3>
+          <h3 id="desktop-update-title">{t('Install CactusCode {{version}}?', { version })}</h3>
           <button type="button" aria-label={t('Close update confirmation')} onClick={onCancel}>
             <X aria-hidden="true" size={16} />
           </button>
@@ -90,7 +90,7 @@ export function DesktopUpdateDialog({
         <p id="desktop-update-description">
           {held
             ? updaterBusyNotice(busyTasks)
-            : t('Mixdog will close while the update is installed, then reopen automatically.')}
+            : t('CactusCode will close while the update is installed, then reopen automatically.')}
         </p>
         <footer>
           <button ref={cancelRef} type="button" onClick={onCancel}>

@@ -10,7 +10,7 @@ const environment = { platform: 'win32', appVersion: '1.3.1', electronVersion: '
 const MARKER = 'gpu-rendering-fallback.json';
 
 function profile(t) {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-gpu-recovery-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-gpu-recovery-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   return dir;
 }

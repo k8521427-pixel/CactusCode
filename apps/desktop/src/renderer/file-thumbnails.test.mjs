@@ -28,7 +28,7 @@ function mount(api) {
     jsdom: { url: 'http://localhost/' },
     expose: ['navigator'],
   });
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     resolveLocalPaths: async ([absolutePath]) => [
       { absolutePath, dir: false, projectPath: 'C:/work', relPath: absolutePath.slice('C:/work/'.length) },
     ],

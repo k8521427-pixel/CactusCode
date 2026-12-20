@@ -26,7 +26,7 @@ const {
 
 function ledgerFixture() {
   const ledger = createBrowserDownloadLedger({
-    downloadsDirectory: () => process.env.MIXDOG_DATA_DIR,
+    downloadsDirectory: () => process.env.CACTUSCODE_DATA_DIR,
     sessionIdForGuest: (guest) => guest.session,
     defaultSessionId: 'default',
   });

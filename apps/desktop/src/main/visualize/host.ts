@@ -63,7 +63,7 @@ export const REMOTE_ONLY_ANNOTATE = 'the tab is shown only on a paired remote de
 /** inspect on a tab only a paired remote device is showing: the reading runs
  *  in the desktop window's panes. */
 const REMOTE_ONLY_INSPECT =
-  'inspect reads the page in the Mixdog desktop window, and this tab is shown only on a paired remote device; ask the user to open the visualize panel on the desktop, then retry';
+  'inspect reads the page in the CactusCode desktop window, and this tab is shown only on a paired remote device; ask the user to open the visualize panel on the desktop, then retry';
 
 /** Races `promise` against `signal`; swallows late rejections after abort. */
 async function raceAbort<T>(promise: Promise<T>, signal: AbortSignal): Promise<{ ok: true; value: T } | { ok: false }> {

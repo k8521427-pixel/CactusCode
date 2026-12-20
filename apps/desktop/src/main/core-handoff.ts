@@ -76,7 +76,7 @@ export async function adoptServingCore(
   return adoptedCore(serving.pid, () => waitExit(serving), onWaitFailed);
 }
 
-/** A core this app did not start but owns: its end is reported by `waitExit` (the OS wait of `mixdogd ctl wait-exit`,
+/** A core this app did not start but owns: its end is reported by `waitExit` (the OS wait of `cactusd ctl wait-exit`,
  *  which holds a handle opened on the pid and its start time). That wait is also what proves the pid is still the core:
  *  once it fails, nothing may be sent to the pid by number (`identityProven`). */
 export function adoptedCore(

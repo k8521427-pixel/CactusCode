@@ -204,7 +204,7 @@ function gateJobProblems(workflows, plan, fail) {
     toleranceProblems(name, job, fail);
     const uploads = (job.steps ?? []).some((step) => step.uses === './.github/actions/upload-evidence');
     if (!uploads) fail(`job ${name} has declared legs and no upload-evidence step`);
-    if (!job.env?.MIXDOG_LEG) fail(`job ${name} does not set MIXDOG_LEG`);
+    if (!job.env?.CACTUSCODE_LEG) fail(`job ${name} does not set CACTUSCODE_LEG`);
     if (!needsOf(gate.jobs.complete).includes(name))
       fail(`release-gate.yml complete does not need ${name}, a job of declared legs`);
   }
@@ -264,11 +264,11 @@ function releaseProblems(workflows, fail) {
 /** The one name a release's join evidence has: uploaded by the Windows package job, downloaded by name by the join. */
 const JOIN_EVIDENCE = 'join-evidence-release-${{ inputs.ref }}-windows-desktop-package-1of1';
 
-/** The release's own build of mixdogd, which core-real boots on the release's call instead of building it again. */
-export const SHIPPED_MIXDOGD = 'mixdogd-${{ matrix.target }}';
+/** The release's own build of cactusd, which core-real boots on the release's call instead of building it again. */
+export const SHIPPED_CACTUSD = 'cactusd-${{ matrix.target }}';
 
-/** The release's own build of mixdog-relay, which relay-rust runs on the release's call instead of building it again. */
-export const SHIPPED_RELAY = 'mixdog-relay-x86_64-unknown-linux-gnu';
+/** The release's own build of cactuscode-relay, which relay-rust runs on the release's call instead of building it again. */
+export const SHIPPED_RELAY = 'cactuscode-relay-x86_64-unknown-linux-gnu';
 
 function artifactProblems(workflows, fail) {
   for (const [file, workflow] of Object.entries(workflows)) {
@@ -286,7 +286,7 @@ function artifactProblems(workflows, fail) {
             fail(`${where}: only producers replace their run-scoped artifact; downloads never merge`);
           const shipped =
             !upload &&
-            ((name === 'core-real' && given === SHIPPED_MIXDOGD) ||
+            ((name === 'core-real' && given === SHIPPED_CACTUSD) ||
               (name === 'relay-rust' && given === SHIPPED_RELAY));
           if (!shipped && !KINDS.some((kind) => given.startsWith(artifactTemplate(kind))))
             fail(`${where}: the artifact ${JSON.stringify(given)} is not named by kind, gate and SHA (artifacts.mjs)`);
@@ -361,7 +361,7 @@ function legUploadProblems(gate, plan, fail) {
     if (upload < 0) continue;
     const writers = steps
       .map((step, index) =>
-        step.env?.MIXDOG_RECEIPT !== undefined || /MIXDOG_RECEIPT=/.test(RUN_OF(step)) ? index : -1
+        step.env?.CACTUSCODE_RECEIPT !== undefined || /CACTUSCODE_RECEIPT=/.test(RUN_OF(step)) ? index : -1
       )
       .filter((index) => index >= 0);
     if (writers.some((index) => index > upload))

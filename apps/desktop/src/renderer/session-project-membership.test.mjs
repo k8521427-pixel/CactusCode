@@ -159,7 +159,7 @@ test('reordering folders shows the insertion state, never the session outline', 
 // The host's stored list, as the desktop bridge serves it (getBotOrder / setBotOrder).
 const hostOrder = (window, stored) => {
   const writes = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     async invokeCapability({ capability, args }) {
       if (capability === 'setBotOrder') writes.push(args[0]);
       return { value: { order: writes.at(-1) ?? stored } };
@@ -222,7 +222,7 @@ test("a drop made before the host's list is read keeps the bot order that list h
   const writes = [];
   let answer;
   const { document, window } = await mount(t, [row('free'), row('inA', { cwd: 'C:\\Work\\Alpha' })], {}, (win) => {
-    win.mixdogDesktop = {
+    win.cactuscodeDesktop = {
       invokeCapability({ capability, args }) {
         if (capability === 'setBotOrder') return Promise.resolve(void writes.push(args[0]));
         return new Promise((resolve) => (answer = () => resolve({ value: { order: ['bot-a', 'bot-b'] } })));
@@ -248,7 +248,7 @@ test("a drop made before the host's list is read keeps the bot order that list h
 test('the order a desktop kept for itself reaches the host that holds none, so its phones follow it', async (t) => {
   let writes;
   const { document, window } = await mount(t, [row('free'), row('inA', { cwd: 'C:\\Work\\Alpha' })], {}, (win) => {
-    win.localStorage.setItem('mixdog:session-sidebar-section-order', JSON.stringify(['projects', 'recent']));
+    win.localStorage.setItem('cactuscode:session-sidebar-section-order', JSON.stringify(['projects', 'recent']));
     writes = hostOrder(win, []);
   });
   const { resetBotOrder } = await import('./bot-order-store.ts');

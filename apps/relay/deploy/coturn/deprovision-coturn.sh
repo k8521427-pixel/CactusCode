@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
 # Undoes provision-coturn.sh ON the VPS (as root):
 #   bash deprovision-coturn.sh
-# Stops and removes the mixdog-coturn services and their egress policy, the
+# Stops and removes the cactuscode-coturn services and their egress policy, the
 # certbot hook that would restart coturn, the relay drop-in and its secret, the
 # generated coturn config and TLS copy, the part of the relay-port reservation it
 # added, and the ufw rules it added. The coturn package stays installed and its
-# stock unit stays masked. It does not restart the relay: until mixdog-relay
+# stock unit stays masked. It does not restart the relay: until cactuscode-relay
 # restarts it still holds the old settings in memory and keeps advertising TURN
 # to desktops.
 set -Eeuo pipefail
 [[ "$(id -u)" = 0 ]]
 
-CONF_DIR=/etc/mixdog-coturn
-ENV_FILE=/etc/mixdog-relay/turn.env
+CONF_DIR=/etc/cactuscode-coturn
+ENV_FILE=/etc/cactuscode-relay/turn.env
 UFW_OWNED="$CONF_DIR/ufw-owned"
 
 # The ufw rules provision-coturn.sh added (one `ufw allow` argument per line),
@@ -25,21 +25,21 @@ fi
 
 # Stopping the egress service takes back exactly the ports it added to
 # ip_local_reserved_ports (reserved-ports.mjs release), and its table.
-for unit in mixdog-coturn mixdog-coturn-egress; do
+for unit in cactuscode-coturn cactuscode-coturn-egress; do
 	if [[ -f "/etc/systemd/system/$unit.service" ]]; then
 		systemctl disable --now "$unit.service"
 		rm -f "/etc/systemd/system/$unit.service"
 	fi
 done
 # The egress unit's stop removes its table; this covers a table left behind.
-if nft list table inet mixdog_coturn >/dev/null 2>&1; then nft delete table inet mixdog_coturn; fi
+if nft list table inet cactuscode_coturn >/dev/null 2>&1; then nft delete table inet cactuscode_coturn; fi
 
 # A renewal must not bring coturn back.
-rm -f /etc/letsencrypt/renewal-hooks/deploy/mixdog-coturn
-rm -f /etc/systemd/system/mixdog-relay.service.d/turn.conf
+rm -f /etc/letsencrypt/renewal-hooks/deploy/cactuscode-coturn
+rm -f /etc/systemd/system/cactuscode-relay.service.d/turn.conf
 rm -rf "$CONF_DIR"
 rm -f "$ENV_FILE"
-for dir in /etc/systemd/system/mixdog-relay.service.d "$(dirname "$ENV_FILE")"; do
+for dir in /etc/systemd/system/cactuscode-relay.service.d "$(dirname "$ENV_FILE")"; do
 	if [[ -d "$dir" ]]; then rmdir --ignore-fail-on-non-empty "$dir"; fi
 done
 
@@ -56,4 +56,4 @@ fi
 echo "[coturn] if you opened ports on the provider firewall / security group (3478/udp, 3478/tcp, 5349/tcp, 49152-65535/udp), close them there."
 
 systemctl daemon-reload
-echo "[coturn] removed. Restart the relay so it stops advertising TURN: systemctl restart mixdog-relay"
+echo "[coturn] removed. Restart the relay so it stops advertising TURN: systemctl restart cactuscode-relay"

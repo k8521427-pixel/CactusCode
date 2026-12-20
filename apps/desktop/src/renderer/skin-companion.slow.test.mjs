@@ -810,7 +810,7 @@ async function mountOverlay(t, { api = {}, query = '' } = {}) {
   const calls = { interactive: [], focusInput: [] };
   const noop = () => {};
   const page = { showView: null, readied: false };
-  dom.window.mixdogPet = {
+  dom.window.cactuscodePet = {
     onView: (listener) => {
       page.showView = listener;
       return noop;
@@ -1929,7 +1929,7 @@ test('the pet window paints nothing but the pet: html and body stay transparent 
     return [name, value];
   });
   assert.ok(
-    states.some(([name]) => name === 'data-mixdog-theme'),
+    states.some(([name]) => name === 'data-cactuscode-theme'),
     JSON.stringify(states)
   );
   for (const state of [...states.map((one) => [one]), states]) {
@@ -1984,11 +1984,11 @@ test("the app's chat look lands on the pet window: light/dark and the composer t
   const { applyPetTheme } = await import('./desktop-pet-menu');
   const root = dom.document.documentElement;
   applyPetTheme({ scheme: 'light', vars: { '--mx-composer-surface': '#fafafa', '--mx-accent': '#3b82f6' } }, root);
-  assert.equal(root.dataset.mixdogTheme, 'light');
+  assert.equal(root.dataset.cactuscodeTheme, 'light');
   assert.equal(root.style.getPropertyValue('--mx-composer-surface'), '#fafafa');
   assert.equal(root.style.getPropertyValue('--mx-accent'), '#3b82f6');
   applyPetTheme({ scheme: 'dark', vars: { '--mx-composer-surface': '#1c1c1f' } }, root);
-  assert.equal(root.dataset.mixdogTheme, undefined);
+  assert.equal(root.dataset.cactuscodeTheme, undefined);
   assert.equal(root.style.colorScheme, 'dark');
   assert.equal(root.style.getPropertyValue('--mx-composer-surface'), '#1c1c1f');
   assert.equal(root.style.getPropertyValue('--mx-accent'), '', 'a token the app no longer sets is dropped');
@@ -2105,9 +2105,9 @@ async function mountSettings(t, desktop, { legacy = null, remote = false, mixy =
     expose: ['MouseEvent', 'Event', 'HTMLElement', 'MutationObserver'],
     globals: { ResizeObserver: FakeResizeObserver },
   });
-  dom.window.mixdogDesktop = desktop?.api;
-  if (remote) dom.window.mixdogRemoteServer = 'wss://relay.test';
-  if (legacy !== null) dom.window.localStorage.setItem('mixdog.desktop.skin-buddy.v1', legacy);
+  dom.window.cactuscodeDesktop = desktop?.api;
+  if (remote) dom.window.cactuscodeRemoteServer = 'wss://relay.test';
+  if (legacy !== null) dom.window.localStorage.setItem('cactuscode.desktop.skin-buddy.v1', legacy);
   const publisher = await import('./desktop-pet-publisher');
   publisher.resetDesktopPetConfigForTests();
   t.after(() => publisher.resetDesktopPetConfigForTests());
@@ -2398,7 +2398,7 @@ test('Settings → Bots: the overlay is on by default; the switch turns it off a
   // Main pushes a change (the overlay's own "Turn off overlay"): the switch follows.
   await act(async () => desktop.push({ enabled: false }));
   assert.equal(switchOf(document).checked, false);
-  assert.equal(window.localStorage.getItem('mixdog.desktop.skin-buddy.v1'), null);
+  assert.equal(window.localStorage.getItem('cactuscode.desktop.skin-buddy.v1'), null);
 });
 
 // Main's overlay is off unless stored on (DEFAULT_DESKTOP_PET_PREFS).
@@ -2407,7 +2407,7 @@ test('the old corner-mascot flag migrates once: an explicit on is kept as a stor
   const { document, window } = await mountSettings(t, unset, { legacy: 'on' });
   assert.deepEqual(unset.calls.enabled, [true]);
   assert.equal(switchOf(document).checked, true);
-  assert.equal(window.localStorage.getItem('mixdog.desktop.skin-buddy.v1'), null, 'migrated once');
+  assert.equal(window.localStorage.getItem('cactuscode.desktop.skin-buddy.v1'), null, 'migrated once');
 });
 
 test('an old off leaves the default off without writing anything', async (t) => {
@@ -2415,7 +2415,7 @@ test('an old off leaves the default off without writing anything', async (t) => 
   const first = await mountSettings(t, unset, { legacy: 'off' });
   assert.deepEqual(unset.calls.enabled, []);
   assert.equal(switchOf(first.document).checked, false);
-  assert.equal(first.window.localStorage.getItem('mixdog.desktop.skin-buddy.v1'), null);
+  assert.equal(first.window.localStorage.getItem('cactuscode.desktop.skin-buddy.v1'), null);
 });
 
 test('a stored off in main stays off (no old flag)', async (t) => {
@@ -3015,7 +3015,7 @@ test("while on, the publisher sends the app's chat look and resends it when the 
   assert.equal(first.vars['--mx-text'], '#eeeeee');
   // Light theme with a skin accent: <html> changes, the look goes out again.
   await act(async () => {
-    html.dataset.mixdogTheme = 'light';
+    html.dataset.cactuscodeTheme = 'light';
     html.style.setProperty('--mx-composer-surface', '#ffffff');
     html.style.setProperty('--mx-accent', '#e11d48');
     await nextFrame();

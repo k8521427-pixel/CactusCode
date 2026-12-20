@@ -4,7 +4,7 @@ import type { EditorViewMode, editorViewKindForPath } from './editor-delimited';
 type MarkdownDefaultView = DesktopEditorSettings['markdownDefaultView'];
 
 export const EDITOR_VIEW_MODE_LIMIT = 200;
-const MODES_KEY = 'mixdog.desktop.editor-view-modes.v1';
+const MODES_KEY = 'cactuscode.desktop.editor-view-modes.v1';
 
 const MODE_OF_VIEW: Record<MarkdownDefaultView, EditorViewMode> = {
   preview: 'rendered',

@@ -1,5 +1,5 @@
 import type { DesktopEditorSettings } from '../shared/contract';
-import { MIXDOG_EDITOR_SCROLLBAR } from './editor-monaco-bootstrap';
+import { CACTUSCODE_EDITOR_SCROLLBAR } from './editor-monaco-bootstrap';
 import { editorSurfaceOptions } from './editor-side-options';
 import { monaco } from './monaco-setup';
 
@@ -24,7 +24,7 @@ function monacoEditorOptions(
       showSlider: 'mouseover',
     },
     stickyScroll: { enabled: editorSettings.stickyScrollEnabled },
-    scrollbar: MIXDOG_EDITOR_SCROLLBAR,
+    scrollbar: CACTUSCODE_EDITOR_SCROLLBAR,
     automaticLayout: false,
     scrollBeyondLastLine: true,
     renderWhitespace: editorSettings.renderWhitespace,

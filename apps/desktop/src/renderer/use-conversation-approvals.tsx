@@ -159,7 +159,7 @@ export function useConversationApprovals(
   if (answeredHere && !held) setAnsweredHere(null);
   if (pendingApproval && pendingApprovalId !== answeredElsewhere?.id) {
     const resolveDecision = async (decision: ToolApprovalDecision) => {
-      const host = window.mixdogDesktop;
+      const host = window.cactuscodeDesktop;
       const sessionId = routeSessionIdRef.current;
       const approvalId = pendingApprovalId;
       if (!sessionId) return false;

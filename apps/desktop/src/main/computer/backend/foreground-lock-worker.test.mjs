@@ -166,7 +166,7 @@ const windowsOnly = { skip: process.platform !== 'win32' && 'Windows only', time
 let session;
 function runSession() {
   session ??= (async () => {
-    const directory = await mkdtemp(join(tmpdir(), 'mixdog-lease-worker-'));
+    const directory = await mkdtemp(join(tmpdir(), 'cactuscode-lease-worker-'));
     try {
       await writeFile(join(directory, 'lock.cs'), loadComputerSource('MixForegroundLock.cs'));
       await writeFile(join(directory, 'test.ps1'), SCRIPT);

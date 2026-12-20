@@ -2362,7 +2362,7 @@ test('a dismissed recovered failed tile stays dismissed across Studio reopen and
   await drain();
   assert.deepEqual(state.current.jobs, [], 'dismissing removes the recovered tile');
 
-  const dismissedKey = catalogStorageKey('mixdog.studio-dismissed-jobs');
+  const dismissedKey = catalogStorageKey('cactuscode.studio-dismissed-jobs');
   const persisted = window.localStorage.getItem(dismissedKey);
   assert.ok(persisted?.includes('rec-lost-1'), 'dismissed id is persisted in localStorage');
 
@@ -2406,7 +2406,7 @@ test('a dismissed recovered failed tile stays dismissed across Studio reopen and
   const { restore: restoreReload } = installTestDom(null, { html: '<!doctype html><main></main>' });
   const reloadRoot = createRoot(document.querySelector('main'));
   try {
-    window.localStorage.setItem(catalogStorageKey('mixdog.studio-dismissed-jobs'), persisted);
+    window.localStorage.setItem(catalogStorageKey('cactuscode.studio-dismissed-jobs'), persisted);
     const reloadedCore = mediaCore({ initial: [recoveredJob, freshRecoveredJob] });
     const reloadedState = { current: null };
     const reloadApi = {
@@ -2471,7 +2471,7 @@ test('a dismissed recovered failure is not evicted by 200+ ordinary job removals
   }
   await drain();
 
-  const dismissedKey = catalogStorageKey('mixdog.studio-dismissed-jobs');
+  const dismissedKey = catalogStorageKey('cactuscode.studio-dismissed-jobs');
   const storedAfterOrdinaries = JSON.parse(window.localStorage.getItem(dismissedKey) || '[]');
   assert.ok(storedAfterOrdinaries.includes('rec-keep-1'), 'dismissed recovered failure survives 220 ordinary removals');
   assert.ok(

@@ -1,4 +1,4 @@
-# mixdogd release build notes
+# cactusd release build notes
 
 Owner: WP-INTEGRATE. Release version: the root `package.json` `version` (checked by
 `scripts/check-release-version.mjs`).
@@ -8,13 +8,13 @@ Owner: WP-INTEGRATE. Release version: the root `package.json` `version` (checked
 - `stage-core.mjs` stages prebuilt binaries and never builds them. Each target (including Linux
   for the bootstrap and the docker e2e) is built per target in CI; no cross-compiling from Windows.
 - **libvpx.** `shiguredo_libvpx = "=2026.2.0-canary.3"` (`native/core/Cargo.toml`, used by
-  `mixdog-remote`, via WP-WEBRTC) has a build script that downloads a prebuilt static libvpx
+  `cactuscode-remote`, via WP-WEBRTC) has a build script that downloads a prebuilt static libvpx
   (v1.17.0) with `curl` from
   `https://github.com/shiguredo/libvpx-rs/releases/download/<crate version>/libvpx-<target>.tar.gz`
   at build time; no `--features source-build` is set. The `.sha256` file it checks the archive
   against is downloaded from the same release, so it detects a corrupt download, not a
   substituted release. **Today the release builds fetch from GitHub at build time:**
-  `.github/workflows/mixdogd-build.yml` and `release-gate.yml` neither cache nor vendor the
+  `.github/workflows/cactusd-build.yml` and `release-gate.yml` neither cache nor vendor the
   archive (only the cargo registry is cached). To make release builds independent
   of GitHub, the plan is:
   1. Workflow plan: the core release job restores a CI cache (`actions/cache`) of the archive
@@ -27,15 +27,15 @@ Owner: WP-INTEGRATE. Release version: the root `package.json` `version` (checked
      The archive holds only the library and its bindings; libvpx's licence and patent grant are in
      `LICENSES/libvpx-BSD-3-Clause.txt` (see `NOTICE.md`).
 - **JS runtime (desktop and remote alike).** The core finds its interpreter and package through
-  `js-runtime.json` next to `mixdogd` (`js_runtime::resolve_current`); only the manifest differs.
+  `js-runtime.json` next to `cactusd` (`js_runtime::resolve_current`); only the manifest differs.
   - Desktop: `resources/core/js-runtime.json` points at the app executable in node mode
-    (`electron: true`) and at `runtime.asar/node_modules/mixdog`.
-  - Remote: each `mixdog-server-<os>-<arch>.tgz` (an asset of the GitHub release; the desktop carries only its
-    manifest `server-cores/servers.json` and fetches the one a server needs) holds `mixdogd` and `payload/`: the pinned
+    (`electron: true`) and at `runtime.asar/node_modules/cactuscode`.
+  - Remote: each `cactuscode-server-<os>-<arch>.tgz` (an asset of the GitHub release; the desktop carries only its
+    manifest `server-cores/servers.json` and fetches the one a server needs) holds `cactusd` and `payload/`: the pinned
     Node binary (`js/node`, `js/LICENSE-node`), the production package root
-    (`js/pkg/node_modules/mixdog`, with `src/skill-script-entry.mjs`, the pptxgenjs authoring entry under `src/runtime/office/` and
+    (`js/pkg/node_modules/cactuscode`, with `src/skill-script-entry.mjs`, the pptxgenjs authoring entry under `src/runtime/office/` and
     the production dependencies they reach) and `js-runtime.json`
-    (`{"program":"js/node","packageRoot":"js/pkg/node_modules/mixdog","electron":false}`).
+    (`{"program":"js/node","packageRoot":"js/pkg/node_modules/cactuscode","electron":false}`).
     `server-ensure` publishes the binary and `payload/` as one `versions/<id>/` directory, so
     install, gc and version handling stay one path. No system Node is used or installed.
   - Pins: the Node version and per-platform sha256 are in `apps/desktop/scripts/node-pin.json`;
@@ -43,7 +43,7 @@ Owner: WP-INTEGRATE. Release version: the root `package.json` `version` (checked
     --omit=dev --ignore-scripts` per target platform), the same sources the desktop runtime.asar
     is built from. Bumping either pin changes the build id (`manifestBuild` hashes the bundle
     content), so servers reinstall.
-  - Workflow plan (WP-INTEGRATE): after the per-target `mixdogd` builds, the release job runs
+  - Workflow plan (WP-INTEGRATE): after the per-target `cactusd` builds, the release job runs
     `node apps/desktop/scripts/stage-core.mjs` once on a runner with network access to
     nodejs.org and the npm registry. It downloads the pinned Node archives (cache
     `actions/cache` keyed on `node-pin.json`), runs the per-platform production install and writes
@@ -54,7 +54,7 @@ Owner: WP-INTEGRATE. Release version: the root `package.json` `version` (checked
   `remote-bootstrap.test.mjs` shell test asserts `drwx------` on the unpacked tree only where the
   filesystem has POSIX modes. The Linux (and macOS) test job must run that test with a real `sh`
   and not skip it; a Windows-only green run does not cover this property.
-- Existing standalone native crates (`mixdog-spawn`, `-patch`, `-graph`, `-computer`) keep their
+- Existing standalone native crates (`cactuscode-spawn`, `-patch`, `-graph`, `-computer`) keep their
   own `cargo build --locked --manifest-path` jobs.
 
 ## Unix CI (WP-OWN)
@@ -64,12 +64,12 @@ One job on `ubuntu-latest` and `macos-latest`, in `native/core`, as a non-root u
 asserts `id -u != 0`). Environment: `CARGO_BUILD_JOBS=3`, a job-unique `TMPDIR`, Node 22.19.0 on
 PATH (inside `^22.19.0 || >=24.0.0`; the `node-pin.json` version).
 
-1. Unit tests: `cargo test -p mixdog-app-server-daemon --features replay-controls,test-hooks --lib -- ownership:: barrier:: verdict:: discovery::`
+1. Unit tests: `cargo test -p cactuscode-app-server-daemon --features replay-controls,test-hooks --lib -- ownership:: barrier:: verdict:: discovery::`
 2. Tag tree: `fetch-depth: 0`; `git archive 69fe41b05` into `$RUNNER_TEMP/tag145`, plus that tag's
-   `package-lock.json`; `npm ci --omit=dev --ignore-scripts` there. `MIXDOG_TAG_TREE` names it.
-3. Tag gates 1, 2, 4, 5: `cargo test -p mixdog-app-server-daemon --features replay-controls,test-hooks --lib verdict::tag_gates:: -- --ignored --test-threads=1 --skip gate_3`
+   `package-lock.json`; `npm ci --omit=dev --ignore-scripts` there. `CACTUSCODE_TAG_TREE` names it.
+3. Tag gates 1, 2, 4, 5: `cargo test -p cactuscode-app-server-daemon --features replay-controls,test-hooks --lib verdict::tag_gates:: -- --ignored --test-threads=1 --skip gate_3`
    (step timeout 15 min; gate 4 suspends the core for 61 s).
-4. Gates 3a and 3b: `MIXDOG_TAG_GATE_REPS=200 cargo test -p mixdog-app-server-daemon --features replay-controls,test-hooks --lib verdict::tag_gates::gate_3 -- --ignored --test-threads=1 --nocapture`
-5. Clippy: `cargo clippy -p mixdog-app-server-daemon --features replay-controls,test-hooks --all-targets -- -D warnings`
+4. Gates 3a and 3b: `CACTUSCODE_TAG_GATE_REPS=200 cargo test -p cactuscode-app-server-daemon --features replay-controls,test-hooks --lib verdict::tag_gates::gate_3 -- --ignored --test-threads=1 --nocapture`
+5. Clippy: `cargo clippy -p cactuscode-app-server-daemon --features replay-controls,test-hooks --all-targets -- -D warnings`
 6. linux-x64 only: WP-INSTALL's `apps/desktop/src/main/ssh/remote-trimmed-bundle.slow.test.mjs`
    (`npm run test:slow -- remote-trimmed-bundle.slow` in `apps/desktop`) under the pinned Node.

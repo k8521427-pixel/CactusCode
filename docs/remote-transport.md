@@ -128,7 +128,7 @@ derived legacy key.
 
 **Present, off in 1.5.6.** Everything in this section is in the code and its
 tests, behind one switch per side, both off: `DEVICE_KEYS`
-(`native/core/crates/mixdog-remote/src/lib.rs`) on the PC and
+(`native/core/crates/cactuscode-remote/src/lib.rs`) on the PC and
 `RELAY_DEVICE_KEYS` (`apps/desktop/src/shared/remote-device-keys.ts`) on the
 phone page. Neither is a setting; only the tests of this code turn them on
 (`RemoteRuntime::with_device_keys`, `Roster::load_with`, a page context's
@@ -178,9 +178,9 @@ the phone's own proof.
 - **Key.** Each pairing on the phone has an ECDSA P-256 key whose private
   half cannot be exported, made on first use (when a challenge offers it). It
   is kept as a CryptoKey in the pairing's own durable record (IndexedDB
-  `mixdog-remote-pairing`, `deviceKey`), so the pairing and its key are kept
+  `cactuscode-remote-pairing`, `deviceKey`), so the pairing and its key are kept
   or lost together; localStorage holds only its public half, after the id of
-  the pairing it was made for (`mixdog.remote-device-key`: `<browserId>
+  the pairing it was made for (`cactuscode.remote-device-key`: `<browserId>
   <publicKey>`), as a sign one was made for that pairing. A 1.5.5 page (served
   while the PC is rolled back) that pairs the container again writes a record
   without a key under a new id and leaves the sign as it was; the sign then
@@ -203,7 +203,7 @@ the phone's own proof.
     drop (localStorage lost it, or the read at start failed): the pairing is
     restored from the record and the page reloads with it
     (`claimDurableDeviceKey`, `DurablePairingHeldError`). A browser tab, which
-    runs as the app only with its direct-browser mark (`mixdog.directBrowser`,
+    runs as the app only with its direct-browser mark (`cactuscode.directBrowser`,
     gone with the rest of localStorage), is marked again before that reload,
     so the next boot dials instead of asking to pair again.
   - A record that cannot be read or written when the PC takes the pairing
@@ -476,7 +476,7 @@ the phone's own proof.
 
 The keys come from the same ECDH secret, with the pairing secret as HKDF salt.
 They are separated by HKDF info:
-`mixdog-relay-e2ee-v1\0transport\0<domain>\0<direction>\0<challenge>\0<serverPublicKey>\0<clientPublicKey>`.
+`cactuscode-relay-e2ee-v1\0transport\0<domain>\0<direction>\0<challenge>\0<serverPublicKey>\0<clientPublicKey>`.
 Each key is per direction, and the AAD names the domain, the direction and the
 sequence.
 
@@ -508,8 +508,8 @@ message, or the data of one binary relay frame (never marked `droppable`).
 
 ### Channels on the direct carrier
 
-- **`mixdog-transport`** (reliable, ordered) carries kinds 1 and 2 only.
-- **`mixdog-transport-control`** carries kind 3 only: acks, repair, ping and
+- **`cactuscode-transport`** (reliable, ordered) carries kinds 1 and 2 only.
+- **`cactuscode-transport-control`** carries kind 3 only: acks, repair, ping and
   pong.
   - It is reliable and **ordered**, and sits on the same peer connection; its
     own order makes it a FIFO control lane.
@@ -520,7 +520,7 @@ message, or the data of one binary relay frame (never marked `droppable`).
     rides one SCTP association over one DTLS/UDP flow (RFC 8831 §5), so control
     shares the congestion window and the association's send buffer with bulk.
     The desktop's association sends its streams by fair queueing over bytes,
-    a whole message at a time (`native/core/vendor/rtc-sctp/MIXDOG.md`), so a
+    a whole message at a time (`native/core/vendor/rtc-sctp/CACTUSCODE.md`), so a
     control message waits for the app message already being transmitted
     (≤ `MAX_MESSAGE_BYTES`, 65 466 bytes; no I-DATA in browsers, RFC 8260),
     not for the app channel's whole queue. The browser's own stream scheduler
@@ -536,7 +536,7 @@ message, or the data of one binary relay frame (never marked `droppable`).
     `bufferedAmountLowThreshold`; on the relay it is `BUFFER_LOW_BYTES`. What
     the app channel holds counts its `bufferedAmount` and what its writer still
     holds, and its low event follows that count
-    (`native/core/vendor/rtc/MIXDOG.md`); the writer reports again when it
+    (`native/core/vendor/rtc/CACTUSCODE.md`); the writer reports again when it
     empties. A part of a large message (`PART_BYTES`, fixed on the wire), or an
     attached reply of one record, is admitted whole, so the wait is at most that
     bound plus one record, and nothing is written while the two channels'
@@ -546,7 +546,7 @@ message, or the data of one binary relay frame (never marked `droppable`).
     admission of its own: it sends no media stream), so a message it sends
     waits for the messages it sent earlier by design.
 - **Where the carrier runs.** The coordinator and the peer connections both
-  run in the core daemon (`mixdog-remote`: `transport/session.rs` owns the
+  run in the core daemon (`cactuscode-remote`: `transport/session.rs` owns the
   coordinator, `webrtc/carrier.rs` one task per connection). A carrier message
   goes from the coordinator to the connection's channel writer in the same
   process; nothing crosses to the desktop app, and the direct carrier does not
@@ -633,10 +633,10 @@ different, so the behaviour is not RFC 9002's. The differences:
 
 Not from RFC 9002:
 
-- the **post-switch hold** of one PTO (`carrierFailed`) is a Mixdog
+- the **post-switch hold** of one PTO (`carrierFailed`) is a CactusCode
   optimization that waits for the receiver's resume ack; RFC 9002 prescribes
   nothing like it and only supplies the PTO as the wait;
-- the **`no-progress`** demotion is a Mixdog application-progress policy
+- the **`no-progress`** demotion is a CactusCode application-progress policy
   (§5), bounded by the relay's existing 6 s.
 
 ### Sender (`RemoteTransportSender`)
@@ -964,7 +964,7 @@ of them, charged 8 MiB, however small they really are.
 
 - `offer` (desktop → client), `answer` (client → desktop), `candidate`, `close`.
 - Each one carries `v, sessionId, connectionId, generation`.
-- The desktop always offers. It creates the `mixdog-transport` channel, mints
+- The desktop always offers. It creates the `cactuscode-transport` channel, mints
   `connectionId`, and raises `generation` with every offer. Anything below the
   current generation is stale.
 - The client requests a new offer with `close{reason:'restart'}`.
@@ -1026,10 +1026,10 @@ reads above as attached messages: their bytes raw, in one record up to 1 MiB
 and in parts beyond. A phone's `blob/put` crosses as an attached message of
 one record (§3).
 
-Measurement behind "measured" (`~/.mixdog/data/daemon.log`, 2026-10-27): 49
-`[mixdog-remote-meter]` windows, largest per-lane mean frame ≈ 96 KiB
+Measurement behind "measured" (`~/.cactuscode/data/daemon.log`, 2026-10-27): 49
+`[cactuscode-remote-meter]` windows, largest per-lane mean frame ≈ 96 KiB
 (`viewBaseline`), largest single-frame sample 78 KiB; 34
-`[mixdog-remote-first-transcript]` samples, largest 243 KB; no oversize
+`[cactuscode-remote-first-transcript]` samples, largest 243 KB; no oversize
 refusal.
 
 **Known limits shared with the legacy path (follow-up, not this release).**
@@ -1111,7 +1111,7 @@ at most 193,536 bytes, one record the PC takes whole (§3). PC: `tests/it/transp
 `prepare_attached`, to send; unpack, reassembly and the splice to receive. The
 core's own base64 of the bytes is the same either way and is not counted.
 Phone: `renderer/remote-transport-binary-records.test.mjs` with
-`MIXDOG_TRANSPORT_MEASURE=1` (Node 22), through the real peer, AES-GCM
+`CACTUSCODE_TRANSPORT_MEASURE=1` (Node 22), through the real peer, AES-GCM
 included. Receive runs from the records on the relay to the page's bytes.
 Send runs from the client's frame to the records on the relay, base64 and
 the frame's text included for the base64 row. Fastest of three; a second run
@@ -1272,7 +1272,7 @@ the PC's 30 ms saved per 2 MiB stands either way.
    - **Taken up.** The phone dials a new leg at once, or at its wake. On the
      leg's fresh challenge it sends, in clear,
      `e2ee-resume{challenge, session, proof}`, where `proof` is
-     `HMAC(resumeKey, "mixdog-relay-e2ee-v1\0resume\0client\0<session>\0<challenge>")`.
+     `HMAC(resumeKey, "cactuscode-relay-e2ee-v1\0resume\0client\0<session>\0<challenge>")`.
      The PC answers `e2ee-resumed` with the `server` proof over the same
      words, and the phone checks it before anything of the session goes on
      that leg. The PC takes the session up only in the step that queues that
@@ -1367,7 +1367,7 @@ Per session:
 - retransmits;
 - receiver duplicates, discards, evictions, and head and future bytes.
 
-Log lines (prefix `[mixdog-remote-transport]`):
+Log lines (prefix `[cactuscode-remote-transport]`):
 
 - **PC** — `session=<8> offered=1 negotiated=0|1` per phone handshake (did the
   phone take the offer); `path=direct|turn reason=channel-open` and
@@ -1377,7 +1377,7 @@ Log lines (prefix `[mixdog-remote-transport]`):
   share is what really moved on the direct path). The daemon has no
   diagnostics file, so these lines also reach the app as the
   `remote-transport-log` desktop event and are written to
-  `%APPDATA%\mixdog-desktop\logs\desktop-diagnostics.jsonl` as
+  `%APPDATA%\cactuscode-desktop\logs\desktop-diagnostics.jsonl` as
   `{"event":"remote-transport-pc","line":"…"}`.
 - **Phone** (its browser console, `chrome://inspect` / Safari Web Inspector) —
   `session=<8> offered=1 opt-in=0|1 negotiated=0|1`, the same `path=` lines,
@@ -1461,7 +1461,7 @@ Every path is listed explicitly; no stage owns a glob. Paths are relative to
 | 1A Main coordinator          | `src/main/index.ts`                                                                                                                                                                                                                 | (1) Transport-mode boxes go through split → `canAdmit` → seal → sender, and carrier messages go through receiver → open → commit or discard → assembler. (2) A pre-seal refusal leaves `nextSequence()` unchanged (tested). (3) The transcript confirmation: every `e2ee-ready` of a server that offered carries `handshakeConfirmation()`. In a transport session it is app record 1, sent through the sender core as an `MXT` kind-1 record on the relay, with nothing sealed in the app domain before it; otherwise the legacy `e2ee-ready` (§1) (tested). (4) Acks, repair rounds and pings are on the control domain; control boxes are handed to their lane in seal order and opened with `openControl(raw, lane)` (`relay` or `direct:<connectionId>`); a box sealed for a direct carrier that failed before sending is dropped and regenerated, never moved to the relay; signaling only uses the relay lane (tested). Control-lane lifecycle: `registerControlLane({kind:'direct', epoch, connectionId})` when a new connection's offer is sent (1A) or received (1C), with epoch = that offer's `generation`; `activateControlLane` on promotion; `retireControlLane` when the connection closes; nothing on an ICE restart (same `connectionId`); every `sealControl(value, lane)` names the lane the box will be sent on (tested: a retired epoch is refused, churn stays bounded). A pong is accepted only if it matches a locally timed, outstanding ping id sent on the CURRENT carrier, and each id is consumed once; unsolicited pongs, repeats and pongs that arrive for an old carrier are rejected, and only matched pongs feed `rttSample` (tested). (5) Promotion and demotion follow §5. (6) Relay-only mode works without a peer host. (7) Record expiry (`sender.expired`) ends the session and fails unacked RPCs as ambiguous (tested). (8) Demotion only from `RemoteTransportPathMonitor.stalled` or a hard failure; one monitor per carrier, `reset` on every change; resume via `carrierFailed(…, monitor.ptoMs())` + `carrierChanged`; no timer re-sends (tested: a slow but draining carrier is never demoted or re-sent to). (9) Loss recovery: `receiver.repairDue(now, monitor)` on every tick, `sender.probeDue(now, monitor.ptoMs())` → probe ping, `receiver.sweep(now, monitor.idleTimeoutMs())` → ONE sealed `remoteTransportRepair(sequences)` per non-empty round → `sender.repair`; every ping carries `sent: sender.probeThrough(carrier, bufferedAmount)`, and an authenticated ping's `sent` goes to `receiver.probe`; `monitor.outstanding(bytes, now)` after every push and ack (tested: a dropped middle record and a dropped final record are both recovered). (10) Promotion gated by path validation (a fresh ping/pong) and `remoteTransportCarrierFits`; no hold-down. (11) One cached ICE/TURN credential set serves both peers of the session (live view and transport); TURN allocations are logged per session (count, relayed path, never credentials). (12) On the relay delivery path, every sealed transport message goes on the non-droppable relay path (`droppable: false`, never through the droppable `broadcastEncrypted` fan-out); dropping and coalescing happen only before sealing (tested: a busy relay leg never loses a sealed record). (13) Messages are split with `splitRemoteTransportPayload` (64 MiB cap, refused before sealing through the existing oversize refusal); the desktop uses the shared process pool (`new RemoteTransportMessageAssembler()`), holds a `wait` payload without pulling further records, and ends a `stalled` assembly's session with `close()`. The daemon ↔ app hop (§3 "Where the carrier runs"): the daemon's stand-in bridge implements `RemoteTransportPeerBridge` with `queued` = unacknowledged hop bytes + the app's last reported load, and `BUFFER_HIGH_BYTES` holds end to end across both hops (tested with the real `peer-window` and a fake Electron); no app, a detach, a restart or a silent app fails to the relay as `peer-host-unavailable`, and a later attach serves the next offer (tested); the app accepts commands only from this PC's daemon connection; with the rollout switch off there is no stand-in, no attach, no window and no traffic (tested). |
 | 1B Hidden transport renderer | `src/preload/remote-transport-peer.ts`, `src/renderer/remote-transport-peer.html`, `src/renderer/remote-transport-peer-host/main.ts`, `electron.vite.config.ts`                                                                     | A dedicated hidden renderer, brokered by window main like `sender-window.ts`. It offers, applies the answer and candidates, checks fingerprints, exposes the channel with `bufferedAmountLowThreshold` and the high-water mark, and reports a crash as `peer-host-unavailable`. Plus:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 
-- It creates both channels (`mixdog-transport` and `mixdog-transport-control`, both reliable and ordered) and reports `pc.sctp.maxMessageSize` after connect.
+- It creates both channels (`cactuscode-transport` and `cactuscode-transport-control`, both reliable and ordered) and reports `pc.sctp.maxMessageSize` after connect.
 - It sets `bufferedAmountLowThreshold` before the first send, and re-checks `bufferedAmount` right after registering the low listener (a drain that happened in between is not missed).
 - Bytes queued on the main → hidden-renderer IPC hop count toward the high-water mark together with `bufferedAmount`.
 - Fast-LAN throughput is measured and recorded (MB/s, CPU), and the bounds hold there.
@@ -1490,7 +1490,7 @@ Every path is listed explicitly; no stage owns a glob. Paths are relative to
 
 ## 10. Constants and their sources
 
-Sources: **(a)** a standard and the cited section (where the standard is adapted, §3 lists how); **(b)** an existing Mixdog
+Sources: **(a)** a standard and the cited section (where the standard is adapted, §3 lists how); **(b)** an existing CactusCode
 limit the relay path already enforces (`file:line`); **(c)** a measurement;
 **derived** means computed only from (a)/(b) rows above it. Constant names
 drop the `REMOTE_TRANSPORT_` prefix (`apps/desktop/src/shared/remote-transport.ts`).
@@ -1520,18 +1520,18 @@ drop the `REMOTE_TRANSPORT_` prefix (`apps/desktop/src/shared/remote-transport.t
 | `BUFFER_HIGH_BYTES`                                        | 8 MiB                                                                                                                              | (b) per-leg queue `relay-transport.mjs:198-199`                                                                                                                                                                                                           | Stop writing; pause readers                                                                                              |
 | `MAX_APPLICATION_MESSAGE_BYTES`                            | 64 MiB                                                                                                                             | (b) `MAX_FRAME_BYTES` `relay-transport.mjs:13` (`RELAY_DEFAULT_MAX_FRAME_BYTES`, `shared/remote-payload-limit.ts:140`)                                                                                                                                    | Message cap, both directions                                                                                             |
 | `FRAGMENT_BYTES` / `MAX_FRAGMENTS`                         | 786 348 / 86                                                                                                                       | derived: largest multiple of 3 whose base64url plus the largest envelope fits one record                                                                                                                                                                  | Fragmentation                                                                                                            |
-| `PART_BYTES` / `MAX_PARTS` / `LARGE_OUTSTANDING_BYTES`     | 262 144 / 256 / 4 MiB                                                                                                              | Mixdog choice: a part small enough that an overtaking message waits for at most one part's seal; half the window kept free for the messages that overtake                                                                                                 | Binary records (§3)                                                                                                      |
+| `PART_BYTES` / `MAX_PARTS` / `LARGE_OUTSTANDING_BYTES`     | 262 144 / 256 / 4 MiB                                                                                                              | CactusCode choice: a part small enough that an overtaking message waits for at most one part's seal; half the window kept free for the messages that overtake                                                                                                 | Binary records (§3)                                                                                                      |
 | `ASSEMBLY_POOL_BYTES`                                      | 72 MiB                                                                                                                             | (b) 64 MiB frame `relay-transport.mjs:13` + 8 MiB queue `:198-199`                                                                                                                                                                                        | Large-message assembly of the PC's replies; the PC takes none of a phone's (`AssemblyPool::for_phones`)                  |
 | `ASSEMBLY_IDLE_MS` / `RECORD_EXPIRY_MS`                    | 60 s / 60 s                                                                                                                        | (b) `INGRESS_WAIT_TIMEOUT_MS` `relay-transport.mjs:249`                                                                                                                                                                                                   | Stalled large message; no ack progress ends the session                                                                  |
 | `INITIAL_RTT_MS`                                           | 333 ms                                                                                                                             | (a) RFC 9002 §6.2.2 kInitialRtt                                                                                                                                                                                                                           | RTT before a sample                                                                                                      |
 | `GRANULARITY_MS`                                           | 1 ms                                                                                                                               | (a) RFC 9002 §6.1.2 kGranularity                                                                                                                                                                                                                          | Loss delay, PTO                                                                                                          |
 | `PACKET_THRESHOLD`                                         | 3                                                                                                                                  | (a) RFC 9002 §6.1.1 kPacketThreshold (value as in the RFC; counted on receiver evidence, §3)                                                                                                                                                              | Loss declaration                                                                                                         |
 | `TIME_THRESHOLD_NUM` / `_DEN`                              | 9 / 8                                                                                                                              | (a) RFC 9002 §6.1.2 kTimeThreshold (value as in the RFC; timed from receiver evidence, §3)                                                                                                                                                                | Loss declaration                                                                                                         |
-| PTO                                                        | `smoothed_rtt` + max(4·`rttvar`, 1 ms) + 25 ms; 1 024 ms initially; ×2 per expiry                                                  | (a) RFC 9002 §6.2.1 formula, adapted (§3: receiver-driven, reset on delivery commit)                                                                                                                                                                      | Repair re-requests, sender probe; also the post-switch hold, a Mixdog optimization                                       |
+| PTO                                                        | `smoothed_rtt` + max(4·`rttvar`, 1 ms) + 25 ms; 1 024 ms initially; ×2 per expiry                                                  | (a) RFC 9002 §6.2.1 formula, adapted (§3: receiver-driven, reset on delivery commit)                                                                                                                                                                      | Repair re-requests, sender probe; also the post-switch hold, a CactusCode optimization                                       |
 | `PTO_PROBES`                                               | 2                                                                                                                                  | (a) RFC 9002 §6.2.4 ("up to two"), applied to repair re-requests                                                                                                                                                                                          | Re-requests per PTO expiry                                                                                               |
 | `MAX_ACK_DELAY_MS`                                         | 25 ms                                                                                                                              | (a) RFC 9000 §18.2 default `max_ack_delay`                                                                                                                                                                                                                | Delayed ack; PTO term                                                                                                    |
 | `ACK_ELICITING_THRESHOLD`                                  | 2                                                                                                                                  | (a) RFC 9000 §13.2.2                                                                                                                                                                                                                                      | Ack after two records                                                                                                    |
-| `MAX_IDLE_TIMEOUT_MS`                                      | 6 s                                                                                                                                | (b) `DESKTOP_HANDSHAKE_STALL_MS` 4 s `apps/relay/lib/relay-legs.mjs:58` + `DESKTOP_LIVENESS_PROBE_MS` 2 s `:61`; effective = max(6 s, 3 × PTO), (a) RFC 9000 §10.1                                                                                        | `silent`; incomplete-assembly eviction; the `no-progress` application-progress policy (a Mixdog policy, not an RFC rule) |
+| `MAX_IDLE_TIMEOUT_MS`                                      | 6 s                                                                                                                                | (b) `DESKTOP_HANDSHAKE_STALL_MS` 4 s `apps/relay/lib/relay-legs.mjs:58` + `DESKTOP_LIVENESS_PROBE_MS` 2 s `:61`; effective = max(6 s, 3 × PTO), (a) RFC 9000 §10.1                                                                                        | `silent`; incomplete-assembly eviction; the `no-progress` application-progress policy (a CactusCode policy, not an RFC rule) |
 | `PING_MS`                                                  | 2 s                                                                                                                                | (b) `DESKTOP_LIVENESS_PROBE_MS` `relay-legs.mjs:61` (RFC 9000 §10.1.2 keep-alive sets no interval)                                                                                                                                                        | Keep-alive ping                                                                                                          |
 | `FOREGROUND_STALE_MS`                                      | 35 s                                                                                                                               | (b) the phone's liveness probe: 25 s silence + 10 s pong wait                                                                                                                                                                                             | Push foreground eligibility                                                                                              |
 | `NEGOTIATION_TIMEOUT_MS`                                   | 39.5 s                                                                                                                             | (a) RFC 5389 §7.2.1 (Rc = 7, RTO = 500 ms, Rm = 16); same value as `main/remote-webrtc/viewer.ts:38`                                                                                                                                                      | Offer to channel open                                                                                                    |
@@ -1574,7 +1574,7 @@ size (64, 1 024 or any other) keeps it, which is the failure the review found.
 
 - the relay lane: one WebSocket (TCP) per leg, forwarded FIFO by the relay
   (1E done-when 5);
-- a direct lane: the ordered `mixdog-transport-control` SCTP stream
+- a direct lane: the ordered `cactuscode-transport-control` SCTP stream
   (RFC 9260 §6.6);
 - the sender hands boxes to a lane in seal order (`sealControl` resolves in
   sequence order).

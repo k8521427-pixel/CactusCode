@@ -2,12 +2,12 @@
 //! plain-stable `cargo check` pass so the daemon (all targets) and its workspace dependency libraries/build scripts run
 //! through `clippy-driver`, while every other workspace target runs through plain `rustc`. Neither sets `RUSTC_BOOTSTRAP`
 //! nor passes `-Z` flags. Warnings emitted by `clippy-driver` are forwarded verbatim to Cargo's stderr and recorded in
-//! `MIXDOG_CLIPPY_WARNINGS_FILE` so every crate is linted before the step fails on any warning.
+//! `CACTUSCODE_CLIPPY_WARNINGS_FILE` so every crate is linted before the step fails on any warning.
 //!
-//!   MIXDOG_CLIPPY_DRIVER: path to `clippy-driver`
-//!   MIXDOG_CLIPPY_ALL_TARGETS: comma-separated package names linted on all targets
-//!   MIXDOG_CLIPPY_LIB_TARGETS: comma-separated package names linted on non-test library/build-script targets
-//!   MIXDOG_CLIPPY_WARNINGS_FILE: file to append `<pkg> (<crate>)` lines when `clippy-driver` emits a warning
+//!   CACTUSCODE_CLIPPY_DRIVER: path to `clippy-driver`
+//!   CACTUSCODE_CLIPPY_ALL_TARGETS: comma-separated package names linted on all targets
+//!   CACTUSCODE_CLIPPY_LIB_TARGETS: comma-separated package names linted on non-test library/build-script targets
+//!   CACTUSCODE_CLIPPY_WARNINGS_FILE: file to append `<pkg> (<crate>)` lines when `clippy-driver` emits a warning
 use std::env;
 use std::ffi::OsString;
 use std::fs::OpenOptions;
@@ -237,10 +237,10 @@ fn forward_stderr(child_stderr: impl io::Read) -> io::Result<bool> {
 }
 
 fn record_warning(label: &str) -> Result<(), String> {
-    let path = env::var("MIXDOG_CLIPPY_WARNINGS_FILE").unwrap_or_default();
+    let path = env::var("CACTUSCODE_CLIPPY_WARNINGS_FILE").unwrap_or_default();
     let path = path.trim();
     if path.is_empty() {
-        return Err(format!("warning in {label} but MIXDOG_CLIPPY_WARNINGS_FILE is not set"));
+        return Err(format!("warning in {label} but CACTUSCODE_CLIPPY_WARNINGS_FILE is not set"));
     }
     OpenOptions::new()
         .create(true)
@@ -264,8 +264,8 @@ fn main() {
     let pkg = env::var("CARGO_PKG_NAME").unwrap_or_default();
     let (is_test, crate_name, crate_types) = target_info(&rest);
     let use_clippy = !probe
-        && (has_pkg("MIXDOG_CLIPPY_ALL_TARGETS", &pkg)
-            || (has_pkg("MIXDOG_CLIPPY_LIB_TARGETS", &pkg)
+        && (has_pkg("CACTUSCODE_CLIPPY_ALL_TARGETS", &pkg)
+            || (has_pkg("CACTUSCODE_CLIPPY_LIB_TARGETS", &pkg)
                 && is_lib_or_build_script(is_test, &crate_name, &crate_types)));
 
     if !use_clippy {
@@ -278,10 +278,10 @@ fn main() {
         }
     }
 
-    let driver = env::var("MIXDOG_CLIPPY_DRIVER").unwrap_or_default();
+    let driver = env::var("CACTUSCODE_CLIPPY_DRIVER").unwrap_or_default();
     let driver = driver.trim();
     if driver.is_empty() {
-        eprintln!("clippy-dispatch: MIXDOG_CLIPPY_DRIVER is not set");
+        eprintln!("clippy-dispatch: CACTUSCODE_CLIPPY_DRIVER is not set");
         exit(2);
     }
 

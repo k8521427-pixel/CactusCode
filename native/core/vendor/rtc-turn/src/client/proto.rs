@@ -33,7 +33,7 @@ impl sansio::Protocol<TaggedBytesMut, TaggedBytesMut, ()> for Client {
 
     fn poll_event(&mut self) -> Option<Self::Eout> {
         while let Some(event) = self.tr_map.poll_event() {
-            // mixdog
+            // cactuscode
             let event = self.complete_allocate_timeout(event);
             self.events.push_back(event);
         }
@@ -83,7 +83,7 @@ impl sansio::Protocol<TaggedBytesMut, TaggedBytesMut, ()> for Client {
 
     fn close(&mut self) -> Result<(), Self::Error> {
         self.tr_map.delete_all();
-        // mixdog
+        // cactuscode
         self.allocate_flows.clear();
         Ok(())
     }

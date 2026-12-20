@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Sets the release version of the Rust workspace: `native/core/Cargo.toml` [workspace.package] `version` (inherited only
-// by the version-bearing shipped binaries `mixdog-cli` and `mixdog-entry`; library crates stay pinned at `0.0.0` so a
+// by the version-bearing shipped binaries `cactuscode-cli` and `cactuscode-entry`; library crates stay pinned at `0.0.0` so a
 // release bump does not recompile them) and their entries in `native/core/Cargo.lock`, so a `--locked` build accepts it.
 // Deploy runs it beside `npm version`; `scripts/check-release-version.mjs` checks that the versions agree afterwards.
 //   node scripts/set-core-version.mjs 1.4.6
@@ -12,8 +12,8 @@ import { workspaceVersion } from './check-release-version.mjs';
 
 const DEFAULT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const STRICT = /^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/;
-// Every lock that carries workspace-versioned crates: only `native/core/Cargo.lock` carries `mixdog-cli` and
-// `mixdog-entry`. Library crates linked by path from outside locks (`native/mixdog-main-native`, `native/mixdog-spawn`)
+// Every lock that carries workspace-versioned crates: only `native/core/Cargo.lock` carries `cactuscode-cli` and
+// `cactuscode-entry`. Library crates linked by path from outside locks (`native/cactuscode-main-native`, `native/cactuscode-spawn`)
 // stay pinned at `0.0.0`.
 export const CORE_VERSION_LOCKS = ['native/core/Cargo.lock'];
 const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

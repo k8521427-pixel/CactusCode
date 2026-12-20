@@ -144,7 +144,7 @@ test('scriptless fallback shows images, srcset, poster, and CSS url() without re
       fallbackDoc.querySelector('style').textContent,
       new RegExp(`url\\("data:image/png;base64,${Buffer.from('PAREN').toString('base64')}"\\)`)
     );
-    assert.doesNotMatch(frame.srcdoc, /data-mixdog-/);
+    assert.doesNotMatch(frame.srcdoc, /data-cactuscode-/);
   } finally {
     stop();
     frame.remove();
@@ -522,7 +522,7 @@ test('VisualizePane reports undeliverable sibling resources and surfaces whole-p
   );
 
   let loadImpl = async () => source;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     visualizeCommand: async () => ({}),
     visualizePaneSource: (...args) => loadImpl(...args),
   };

@@ -2,7 +2,7 @@
     "id": "e1c05431-2381-4494-ad09-f2ff7d265980",
     "task_name": "terminal-bench/dna-assembly",
     "trial_name": "dna-assembly__Mcppqbe",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/dna-assembly__Mcppqbe",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/dna-assembly__Mcppqbe",
     "task_id": {
         "org": "terminal-bench",
         "name": "dna-assembly",

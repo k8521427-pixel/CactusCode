@@ -12,11 +12,11 @@ test('daemon-owned desktop children never inherit service identity', () => {
   const source = {
     PATH: 'C:\\Windows',
     NODE_ENV: 'production',
-    MIXDOG_ROOT: 'C:\\runtime.asar',
-    MIXDOG_DAEMON_HOST: '1',
-    MIXDOG_WORKER_MODE: '1',
-    MIXDOG_DAEMON_SPAWNED_FOR: 'session',
-    MIXDOG_SUPERVISOR_PID: '1234',
+    CACTUSCODE_ROOT: 'C:\\runtime.asar',
+    CACTUSCODE_DAEMON_HOST: '1',
+    CACTUSCODE_WORKER_MODE: '1',
+    CACTUSCODE_DAEMON_SPAWNED_FOR: 'session',
+    CACTUSCODE_SUPERVISOR_PID: '1234',
   };
   const env = childEnvironment({ CUSTOM_CHILD_VALUE: 'kept' }, source);
   assert.equal(env.PATH, source.PATH);
@@ -24,11 +24,11 @@ test('daemon-owned desktop children never inherit service identity', () => {
   for (const key of Object.keys(source).filter((key) => key !== 'PATH')) {
     assert.equal(env[key], undefined, `${key} must not cross the service child boundary`);
   }
-  assert.equal(source.MIXDOG_DAEMON_HOST, '1', 'the source environment is immutable');
+  assert.equal(source.CACTUSCODE_DAEMON_HOST, '1', 'the source environment is immutable');
 });
 
 test('browser password import trusts only the packaged native-tools importer', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-browser-import-trust-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-browser-import-trust-'));
   try {
     const resourcesPath = join(root, 'resources');
     const nativeTools = join(resourcesPath, 'native-tools');
@@ -38,7 +38,7 @@ test('browser password import trusts only the packaged native-tools importer', a
       resourcesPath,
       cwd: join(root, 'source'),
     });
-    const foreign = join(root, 'foreign', 'mixdog-browser-import.exe');
+    const foreign = join(root, 'foreign', 'cactuscode-browser-import.exe');
     const environment = {
       isPackaged: true,
       platform: 'win32',
@@ -86,7 +86,7 @@ test('browser password import trusts only the packaged native-tools importer', a
         resourcesPath,
         cwd: join(root, 'source'),
       }),
-      join(root, 'source', 'native', 'mixdog-browser-import', 'target', 'release', 'mixdog-browser-import.exe')
+      join(root, 'source', 'native', 'cactuscode-browser-import', 'target', 'release', 'cactuscode-browser-import.exe')
     );
   } finally {
     await rm(root, { recursive: true, force: true });
@@ -136,14 +136,14 @@ test('Windows Crashpad starts locally in the instance that holds the lock, befor
   assert.match(main.slice(reporter, window), /uploadToServer:\s*false/);
 });
 
-test('production desktop starts the packaged mixdogd and tells it where its resources are', async () => {
+test('production desktop starts the packaged cactusd and tells it where its resources are', async () => {
   const main = await text('./index.ts');
   assert.match(main, /coreBinaryPath\(app\.isPackaged, process\.resourcesPath\)/);
   assert.match(main, /coreEnvironment\(app\.isPackaged, process\.resourcesPath, app\.getPath\('userData'\)\)/);
-  assert.doesNotMatch(main, /daemon\.cjs|MIXDOG_SUPERVISOR_BIN/);
+  assert.doesNotMatch(main, /daemon\.cjs|CACTUSCODE_SUPERVISOR_BIN/);
 });
 
-// The mixdog:// registration per OS: session-link-scheme.test.mjs.
+// The cactuscode:// registration per OS: session-link-scheme.test.mjs.
 test('Windows installer is one-click and per-user', async () => {
   const builder = await text('../../electron-builder.yml');
   assert.match(builder, /oneClick:\s*true/);
@@ -151,7 +151,7 @@ test('Windows installer is one-click and per-user', async () => {
 });
 
 test('the capture harness stays out of the production entry and the package', async () => {
-  assert.doesNotMatch(await text('./index.ts'), /desktopCapturer|captureProductionWindow|MIXDOG_DESKTOP_CAPTURE_PATH/);
+  assert.doesNotMatch(await text('./index.ts'), /desktopCapturer|captureProductionWindow|CACTUSCODE_DESKTOP_CAPTURE_PATH/);
   assert.match(await text('../../electron-builder.yml'), /!out\/main\/capture-window\.js/);
 });
 
@@ -162,7 +162,7 @@ test('runtime preparation reads back the architecture of every native artifact i
 });
 
 // Nothing in the app opens an archive of the root package's runtime (the core reads real files through
-// js-runtime.json and MIXDOG_ROOT: local-core.ts); the package ships the real-file tree only.
+// js-runtime.json and CACTUSCODE_ROOT: local-core.ts); the package ships the real-file tree only.
 test("the package ships the core's dependency closure as real files and no runtime archive", async () => {
   const builder = await text('../../electron-builder.yml');
   assert.doesNotMatch(builder, /runtime\.asar\s*$/m);

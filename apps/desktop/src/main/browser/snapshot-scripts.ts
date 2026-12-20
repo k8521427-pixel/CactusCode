@@ -47,7 +47,7 @@ function snapshotStateSource(config: ReturnType<typeof snapshotConfig>): string 
   return `    const config = ${JSON.stringify(config)};
     const rankMatch = (${BROWSER_SEMANTIC_MATCH_SOURCE});
     const refs = new Map();
-    window.__mixdogAgentSnapshot = { id: config.snapshotId, refs };
+    window.__cactuscodeAgentSnapshot = { id: config.snapshotId, refs };
     let unfilteredElements = 0;
     const compact = (value, max) => String(value == null ? '' : value)
       .replace(/\\s+/g, ' ').trim().slice(0, max);
@@ -346,7 +346,7 @@ const SNAPSHOT_RESULT_SOURCE = `    candidates.sort((left, right) => right.match
 
 export function browserRefPointExpression(ref: string): string {
   return `(async () => {
-    const snapshot = window.__mixdogAgentSnapshot;
+    const snapshot = window.__cactuscodeAgentSnapshot;
     const record = snapshot?.refs?.get(${JSON.stringify(ref)});
     const el = record?.element || record;
     const frames = Array.isArray(record?.frames) ? record.frames : [];

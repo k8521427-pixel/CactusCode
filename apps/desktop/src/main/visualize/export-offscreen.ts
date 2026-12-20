@@ -15,7 +15,7 @@ const HTML = 'text/html; charset=utf-8';
 const JS = 'text/javascript; charset=utf-8';
 const PAGE = 'index.html';
 const MERMAID_FILE = 'mermaid.js';
-const MERMAID_ERROR = 'data-mixdog-render-error';
+const MERMAID_ERROR = 'data-cactuscode-render-error';
 
 /** Pane width the side-by-side page gives each pane (the export window's). */
 const PANE_WIDTH = 1280;
@@ -51,7 +51,7 @@ const MERMAID_SCRIPT = `(function () {
     var source = JSON.parse(document.getElementById('source').textContent);
     mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'default' });
     mermaid.parse(source)
-      .then(function () { return mermaid.render('mixdog-export', source); })
+      .then(function () { return mermaid.render('cactuscode-export', source); })
       .then(function (result) {
         document.getElementById('out').innerHTML = result.svg;
         root.setAttribute('${INLINE_CHART_RENDERED}', '');

@@ -100,7 +100,7 @@ function RemoteScreenOverlay() {
   // biome-ignore lint/correctness/useExhaustiveDependencies: `listing` re-lists the displays (a removed display, a retry).
   useEffect(() => {
     let current = true;
-    const api = window.mixdogDesktop;
+    const api = window.cactuscodeDesktop;
     setPhase({ kind: 'loading' });
     if (!remoteWebrtcHost(api) || !api.remoteScreenDisplays) {
       setPhase({ kind: 'error', reason: new WordedError(t('This PC does not offer screen viewing.')) });

@@ -23,9 +23,9 @@ async function mount(t, sessionId, extra = {}, { phone = false, listed = () => F
   });
   if (phone) {
     Object.defineProperty(dom.window.navigator, 'userAgent', { configurable: true, get: () => PHONE_UA });
-    document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+    document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
   }
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     invokeCapability: async (request) => {
       if (request.capability !== 'getSessionReviewDiff') return { value: null };
       const files = listed();

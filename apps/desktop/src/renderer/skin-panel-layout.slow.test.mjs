@@ -41,7 +41,7 @@ test('panel color segmented group never overlaps its description and drops below
       format: 'iife',
       jsx: 'automatic',
       loader,
-      define: { 'process.env.NODE_ENV': '"production"', 'import.meta.url': '"http://mixdog.test/assets/index.js"' },
+      define: { 'process.env.NODE_ENV': '"production"', 'import.meta.url': '"http://cactuscode.test/assets/index.js"' },
     }),
     build({
       stdin: {
@@ -68,10 +68,10 @@ test('panel color segmented group never overlaps its description and drops below
   page.on('request', (request) =>
     request.respond({
       contentType: 'text/html',
-      body: '<!doctype html><html lang="ko"><head></head><body><div class="mixdog-settings-v2"><div id="root"></div></div></body></html>',
+      body: '<!doctype html><html lang="ko"><head></head><body><div class="cactuscode-settings-v2"><div id="root"></div></div></body></html>',
     })
   );
-  await page.goto('http://mixdog.test/');
+  await page.goto('http://cactuscode.test/');
   await page.addStyleTag({ content: styles.outputFiles[0].text });
   for (const file of bundle.outputFiles.filter((file) => file.path.endsWith('.css'))) {
     await page.addStyleTag({ content: file.text });

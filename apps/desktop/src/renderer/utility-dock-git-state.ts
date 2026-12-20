@@ -97,7 +97,7 @@ export function useDockGitReady(projectPath: string): boolean {
 }
 
 function loadDockGitState(projectPath: string): Promise<DockGitState> {
-  const gitStatus = window.mixdogDesktop?.gitStatus;
+  const gitStatus = window.cactuscodeDesktop?.gitStatus;
   if (typeof gitStatus !== 'function') {
     return Promise.resolve({ projectPath, status: null, ready: true, error: '' });
   }

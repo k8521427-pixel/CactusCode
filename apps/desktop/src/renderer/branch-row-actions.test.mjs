@@ -22,7 +22,7 @@ async function fixture(t, over = {}) {
     kind: 'managed',
     ...over,
   };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     async invokeCapability(request) {
       calls.push(request);
       return { value: request.capability === 'inspectProjectBranch' ? view : { merged: true }, snapshot: null };
@@ -34,8 +34,8 @@ async function fixture(t, over = {}) {
   };
   const toasts = [];
   const onToast = (event) => toasts.push(event.detail.text);
-  window.addEventListener('mixdog:desktop-toast', onToast);
-  t.after(() => window.removeEventListener('mixdog:desktop-toast', onToast));
+  window.addEventListener('cactuscode:desktop-toast', onToast);
+  t.after(() => window.removeEventListener('cactuscode:desktop-toast', onToast));
   const node = document.createElement('div');
   document.body.append(node);
   const root = createRoot(node);
@@ -101,12 +101,12 @@ test('refusals read exactly like the runtime (TUI, remote) in English and are tr
   assert.deepEqual([...DESKTOP_WORKTREE_REFUSAL_REASONS].sort(), Object.keys(WORKTREE_REFUSAL_REASONS).sort());
   const f = await fixture(t);
   overrideConfirmAction(() => true);
-  const inspect = window.mixdogDesktop.invokeCapability;
+  const inspect = window.cactuscodeDesktop.invokeCapability;
   const shown = async (reason) => {
-    window.mixdogDesktop.invokeCapability = inspect;
+    window.cactuscodeDesktop.invokeCapability = inspect;
     if (!document.body.querySelector('[role="menu"]')) await f.open();
     const merge = document.body.querySelector('[data-action-id="merge"]');
-    window.mixdogDesktop.invokeCapability = async () => {
+    window.cactuscodeDesktop.invokeCapability = async () => {
       throw new Error(
         `Error invoking remote method: WORKTREE_BUSY_JOBS: ${WORKTREE_REFUSAL_REASONS[reason]}\n[worktree-details] ${JSON.stringify({ reason })}`
       );

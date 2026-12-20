@@ -7,7 +7,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['Element', 'HTMLElement', 'KeyboardEvent', 'MouseEvent', 'Event', 'CustomEvent', 'navigator'],
 });
 window.requestAnimationFrame = (callback) => window.setTimeout(callback, 0);
@@ -227,7 +227,7 @@ async function render(element) {
 
 test('session tabs show the strongest status, each with its own mark', async () => {
   let push = () => {};
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listAgentPool: async () => [],
     subscribeAgentPool: (listener) => {
       push = listener;
@@ -294,7 +294,7 @@ test('session tabs show the strongest status, each with its own mark', async () 
 });
 
 test('a background tab whose session waits on approval shows needs you from the catalog alone', async () => {
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listAgentPool: async () => [],
     subscribeAgentPool: () => () => {},
   };
@@ -339,7 +339,7 @@ test('a background tab whose session waits on approval shows needs you from the 
 });
 
 test('a pane left behind keeps no stale needs-you: an answer elsewhere or a lost daemon clears it', async () => {
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listAgentPool: async () => [],
     subscribeAgentPool: () => () => {},
   };
@@ -413,7 +413,7 @@ test('a pane left behind keeps no stale needs-you: an answer elsewhere or a lost
 });
 
 test('a just-opened pane keeps the catalog mark until its lane receives a frame', async () => {
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listAgentPool: async () => [],
     subscribeAgentPool: () => () => {},
   };
@@ -487,7 +487,7 @@ test('a just-opened pane keeps the catalog mark until its lane receives a frame'
 });
 
 test('a daemon disconnect drops a shown lane’s approval authority until its next real frame', async () => {
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listAgentPool: async () => [],
     subscribeAgentPool: () => () => {},
   };
@@ -545,7 +545,7 @@ test('a daemon disconnect drops a shown lane’s approval authority until its ne
 });
 
 test('a background session reads asking from the catalog question kind; a live lane still wins', async () => {
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listAgentPool: async () => [],
     subscribeAgentPool: () => () => {},
   };

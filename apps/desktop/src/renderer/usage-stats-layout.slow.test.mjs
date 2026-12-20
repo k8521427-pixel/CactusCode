@@ -64,7 +64,7 @@ test('token usage stays centered and scrollable with titlebar insets, empty resu
       jsx: 'automatic',
       define: {
         'process.env.NODE_ENV': '"production"',
-        'import.meta.url': '"http://mixdog.test/assets/index.js"',
+        'import.meta.url': '"http://cactuscode.test/assets/index.js"',
       },
       plugins: [lazyChunkBoundary],
     }),
@@ -97,7 +97,7 @@ test('token usage stays centered and scrollable with titlebar insets, empty resu
   // caption and above the bottom edge by the window's margin.
   await page.addStyleTag({
     content: `
-      html:not([data-mixdog-mobile-tabs]) .mixdog-settings-layer {
+      html:not([data-cactuscode-mobile-tabs]) .cactuscode-settings-layer {
         --settings-layer-safe-top: calc(35px + var(--settings-layer-margin));
       }
     `,
@@ -114,7 +114,7 @@ test('token usage stays centered and scrollable with titlebar insets, empty resu
   ]) {
     await page.setViewport({ width: viewport.width, height: viewport.height });
     await page.evaluate(({ mobile }) => {
-      document.documentElement.toggleAttribute('data-mixdog-mobile-tabs', Boolean(mobile));
+      document.documentElement.toggleAttribute('data-cactuscode-mobile-tabs', Boolean(mobile));
     }, viewport);
     for (const state of ['loading', 'populated', 'empty']) {
       await page.evaluate((state) => window.renderStats(state), state);
@@ -141,7 +141,7 @@ test('token usage stays centered and scrollable with titlebar insets, empty resu
             .map((animation) => animation.finished.catch(() => undefined))
         );
         const dialog = document.querySelector('.command-surface');
-        const body = dialog.querySelector('.mixdog-settings__body');
+        const body = dialog.querySelector('.cactuscode-settings__body');
         const layer = dialog.parentElement;
         const rect = dialog.getBoundingClientRect();
         body.scrollTop = body.scrollHeight;

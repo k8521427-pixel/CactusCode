@@ -271,7 +271,7 @@ export function useSessionCatalog(
 
   const refreshSessions = useCallback(
     async (lowPriority = false) => {
-      const host = window.mixdogDesktop;
+      const host = window.cactuscodeDesktop;
       if (!host?.listSessions) return [];
       const version = ++refreshVersion.current;
       let next = await host.listSessions();
@@ -316,15 +316,15 @@ export function useSessionCatalog(
     document.addEventListener('visibilitychange', refreshOnReturn);
     // Schedule surfaces (Run now / save) announce new background sessions
     // immediately instead of waiting out the poll interval.
-    window.addEventListener('mixdog:sessions-refresh', refresh);
+    window.addEventListener('cactuscode:sessions-refresh', refresh);
     return () => {
       document.removeEventListener('visibilitychange', refreshOnReturn);
-      window.removeEventListener('mixdog:sessions-refresh', refresh);
+      window.removeEventListener('cactuscode:sessions-refresh', refresh);
     };
   }, [refreshSessions]);
 
   useEffect(() => {
-    const host = window.mixdogDesktop;
+    const host = window.cactuscodeDesktop;
     if (typeof host?.subscribeSessions !== 'function') return;
     return host.subscribeSessions((next) => {
       refreshVersion.current += 1; // in-flight polls must not overwrite
@@ -333,7 +333,7 @@ export function useSessionCatalog(
   }, [commitProjectedRows, projectSessionRows]);
 
   useEffect(() => {
-    const host = window.mixdogDesktop;
+    const host = window.cactuscodeDesktop;
     if (typeof host?.subscribeSessionDeleted !== 'function') return;
     return host.subscribeSessionDeleted((sessionId) => {
       deletedSessions.add(sessionId);

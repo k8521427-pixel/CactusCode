@@ -334,7 +334,7 @@ function wire(host: PhoneProtocolHost, client: Client): () => void {
   readTabs();
 
   const onGap = () => output.gap();
-  window.addEventListener('mixdog:remote-terminal-gap', onGap);
+  window.addEventListener('cactuscode:remote-terminal-gap', onGap);
   const watchDirs = (): Map<string, string> =>
     new Map([...(watches.get(ctx) ?? [])].map(([, watch]) => [watch.watchId, watch.dir]));
   const offEvents = client.on((event) => {
@@ -363,7 +363,7 @@ function wire(host: PhoneProtocolHost, client: Client): () => void {
   return () => {
     offEvents();
     offStore();
-    window.removeEventListener('mixdog:remote-terminal-gap', onGap);
+    window.removeEventListener('cactuscode:remote-terminal-gap', onGap);
     remembered.delete(ctx);
     output.stop();
   };

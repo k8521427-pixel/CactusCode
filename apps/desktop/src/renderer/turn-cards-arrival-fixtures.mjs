@@ -97,7 +97,7 @@ async function evicted(view, sessionId, read) {
   await act(async () => applyVisualizeEvent({ sessionId, state: panel(sessionId) }));
   enforceRendererCacheBudget(0);
   assert.equal(isVisualizeStateRehydrating(sessionId), true, 'the state is let go');
-  view.dom.window.mixdogDesktop.visualizeState = read;
+  view.dom.window.cactuscodeDesktop.visualizeState = read;
 }
 /** Resolves once `ready()` holds, told by the store. */
 const storeSays = (ready) =>

@@ -215,14 +215,14 @@ public sealed class MixCursorTheme : System.IDisposable
     {
         string assembly = typeof(MixCursorTheme).Assembly.Location;
         if (System.String.IsNullOrEmpty(assembly)) throw new System.Exception("computer_cursor_unavailable: cached native assembly required");
-        string name = "mixdog-cursor-" + System.Guid.NewGuid().ToString("N");
+        string name = "cactuscode-cursor-" + System.Guid.NewGuid().ToString("N");
         var pipe = new System.IO.Pipes.NamedPipeServerStream(name, System.IO.Pipes.PipeDirection.InOut, 1,
           System.IO.Pipes.PipeTransmissionMode.Byte, System.IO.Pipes.PipeOptions.Asynchronous);
         try
         {
             int parent = System.Diagnostics.Process.GetCurrentProcess().Id;
             string marker = unchecked((uint)MixInputObservation.Marker.ToInt64()).ToString(System.Globalization.CultureInfo.InvariantCulture);
-            string helper = "$ErrorActionPreference='Stop'; $env:MIXDOG_COMPUTER_INPUT_MARKER=" + Quote(marker)
+            string helper = "$ErrorActionPreference='Stop'; $env:CACTUSCODE_COMPUTER_INPUT_MARKER=" + Quote(marker)
               + "; Add-Type -AssemblyName System.Drawing; [void][Reflection.Assembly]::LoadFrom(" + Quote(assembly)
               + "); [MixCursorTheme]::Watch(" + parent + "," + Quote(name) + ")";
             LaunchDetachedWatchdog(helper);
@@ -286,7 +286,7 @@ public sealed class MixCursorTheme : System.IDisposable
     public static void Watch(int parentPid, string pipeName)
     {
         MixNativeInput.InitializeOwnership(MixInputObservation.Marker);
-        using (var mutex = new System.Threading.Mutex(false, @"Local\MixdogCursorTheme"))
+        using (var mutex = new System.Threading.Mutex(false, @"Local\CactusCodeCursorTheme"))
         using (var parent = System.Diagnostics.Process.GetProcessById(parentPid))
         using (var pipe = new System.IO.Pipes.NamedPipeClientStream(".", pipeName, System.IO.Pipes.PipeDirection.InOut,
           System.IO.Pipes.PipeOptions.Asynchronous))

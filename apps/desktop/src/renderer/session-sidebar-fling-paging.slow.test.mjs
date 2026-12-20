@@ -125,7 +125,7 @@ async function openPhoneList(browser, harness) {
   page.on('request', (request) =>
     request.respond({
       contentType: 'text/html',
-      body: '<!doctype html><html data-mixdog-mobile-tabs><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><div id="root"></div></body></html>',
+      body: '<!doctype html><html data-cactuscode-mobile-tabs><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><div id="root"></div></body></html>',
     })
   );
   await page.goto('http://sidebar.test/');

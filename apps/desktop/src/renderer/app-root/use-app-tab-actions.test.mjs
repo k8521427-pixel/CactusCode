@@ -153,10 +153,10 @@ test('openDiffTab adds a diff tab and opens it in the focused pane', async () =>
  *  pane whose tabs and shown tab the test sets. */
 async function mountShell(t, { tabs, active, host = {} }) {
   const { dom } = installTestDom(null, {
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
     expose: ['navigator', 'HTMLElement', 'Event', 'CustomEvent', 'localStorage'],
   });
-  window.mixdogDesktop = host;
+  window.cactuscodeDesktop = host;
   const { useSessionPaneSurfaces } = await import('../use-session-pane-surfaces.ts');
   const { usePaneSideDocks } = await import('../pane-side-dock-state.ts');
   const { sessionSideDockEntryForSession } = await import('../session-side-surface-policy.ts');

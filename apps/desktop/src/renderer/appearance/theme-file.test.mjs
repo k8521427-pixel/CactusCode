@@ -15,7 +15,7 @@ import {
 import { drawnContrast, inkBackdrops } from './reading-surfaces';
 import { roleTokenValues, themeStyleText, themeTokens } from './theme-tokens';
 
-const schema = JSON.parse(readFileSync(new URL('./schema/mixdog-theme/v1.json', import.meta.url), 'utf8'));
+const schema = JSON.parse(readFileSync(new URL('./schema/cactuscode-theme/v1.json', import.meta.url), 'utf8'));
 const file = (body) => JSON.stringify({ $schema: THEME_SCHEMA_URL, name: 'Test', ...body });
 const parsed = (body) => {
   const result = parseThemeFile(file(body));
@@ -31,7 +31,7 @@ const failure = (text) => {
 test('the shipped schema lists exactly the role contract and is the exported $schema', () => {
   assert.deepEqual(Object.keys(schema.properties.roles.properties), [...THEME_ROLES]);
   assert.equal(schema.$id, THEME_SCHEMA_URL);
-  assert.match(THEME_SCHEMA_URL, /mixdog-theme\/v1\.json$/);
+  assert.match(THEME_SCHEMA_URL, /cactuscode-theme\/v1\.json$/);
   assert.ok(THEME_ROLES.length >= 20 && THEME_ROLES.length <= 30);
   for (const mode of ['dark', 'light']) assert.deepEqual(Object.keys(BUILTIN_ROLES[mode]), [...THEME_ROLES]);
 });
@@ -54,12 +54,12 @@ test('hex only: #rgb, #rrggbb and #rrggbbaa, normalized', () => {
 test('file shape, version and name are checked; unknown keys are ignored with a warning', () => {
   assert.deepEqual(failure('{not json'), { code: 'json' });
   assert.deepEqual(failure('[]'), { code: 'shape' });
-  assert.deepEqual(failure(JSON.stringify({ $schema: 'https://x.test/mixdog-theme/v2.json', name: 'A' })), {
+  assert.deepEqual(failure(JSON.stringify({ $schema: 'https://x.test/cactuscode-theme/v2.json', name: 'A' })), {
     code: 'version',
-    detail: 'https://x.test/mixdog-theme/v2.json',
+    detail: 'https://x.test/cactuscode-theme/v2.json',
   });
   assert.deepEqual(failure(JSON.stringify({ $schema: 'https://json.test/other.json', name: 'A' })).code, 'version');
-  assert.equal(parseThemeFile(JSON.stringify({ $schema: 'mixdog-theme/v1', name: 'A' })).ok, true);
+  assert.equal(parseThemeFile(JSON.stringify({ $schema: 'cactuscode-theme/v1', name: 'A' })).ok, true);
   assert.equal(parseThemeFile(JSON.stringify({ name: 'No schema' })).ok, true);
   assert.deepEqual(failure(JSON.stringify({ name: '  ' })), { code: 'name' });
   assert.deepEqual(failure(JSON.stringify({ name: 'x'.repeat(65) })), { code: 'name' });
@@ -287,10 +287,10 @@ test('the token sheet: specificity over the light block, skin-owned tokens step 
     assert.ok(at >= 0, selector);
     return css.slice(at, css.indexOf('}', at));
   };
-  const base = ':root[data-mixdog-user-theme][data-mixdog-theme]';
+  const base = ':root[data-cactuscode-user-theme][data-cactuscode-theme]';
   // A skin re-declares the window's ink with its paper (every plate, the
   // portaled dialogs too), so the theme's ink and paper step aside under it.
-  const skinned = block(`${base}:not([data-mixdog-skin])`);
+  const skinned = block(`${base}:not([data-cactuscode-skin])`);
   assert.match(skinned, /--mx-workspace-sheet: #101820;/);
   assert.match(skinned, /--mx-bg-deep: #101820;/);
   assert.match(skinned, /--mx-text: #e0e6ee;/);
@@ -315,10 +315,10 @@ test('the token sheet: specificity over the light block, skin-owned tokens step 
 // sheet's skin-owned set). jsdom computes no cascade for custom properties across both, so the sheets are parsed.
 test('every token a skin plate re-declares on the root is skin-owned in the theme sheet', () => {
   const skinCss = readFileSync(new URL('../desktop/33-skin.css', import.meta.url), 'utf8');
-  const start = skinCss.indexOf(':root[data-mixdog-skin][data-mixdog-skin-plate] {');
+  const start = skinCss.indexOf(':root[data-cactuscode-skin][data-cactuscode-skin-plate] {');
   assert.ok(start >= 0);
   const tint = skinCss.slice(start, skinCss.indexOf('}', start));
-  const skinRoot = skinCss.slice(skinCss.indexOf('html[data-mixdog-skin],\n.skin-preview {'));
+  const skinRoot = skinCss.slice(skinCss.indexOf('html[data-cactuscode-skin],\n.skin-preview {'));
   const skinTokens = new Set([
     ...[...tint.matchAll(/(--mx-[\w-]+):/g)].map((m) => m[1]),
     ...[...skinRoot.slice(0, skinRoot.indexOf('}')).matchAll(/(--mx-[\w-]+):/g)].map((m) => m[1]),
@@ -338,7 +338,7 @@ test('the starter file is the built-in theme, references the shipped schema and 
   const text = builtinThemeFile();
   const data = JSON.parse(text);
   assert.equal(data.$schema, THEME_SCHEMA_URL);
-  assert.equal(data.name, 'Mixdog');
+  assert.equal(data.name, 'CactusCode');
   assert.deepEqual(Object.keys(data.roles), [...THEME_ROLES]);
   const result = parseThemeFile(text);
   assert.ok(result.ok);
@@ -347,6 +347,6 @@ test('the starter file is the built-in theme, references the shipped schema and 
     resolveTheme(result.theme, 'dark').adjustments.map((entry) => entry.role),
     ['skill-mention', 'danger', 'danger-bg']
   );
-  assert.equal(themeFileName('Solarized Light!'), 'solarized-light.mixdog-theme.json');
-  assert.equal(themeFileName('???'), 'theme.mixdog-theme.json');
+  assert.equal(themeFileName('Solarized Light!'), 'solarized-light.cactuscode-theme.json');
+  assert.equal(themeFileName('???'), 'theme.cactuscode-theme.json');
 });

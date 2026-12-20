@@ -2,7 +2,7 @@
     "id": "1d604e6e-74d7-42fd-92b2-4d2d9deed222",
     "task_name": "terminal-bench/path-tracing",
     "trial_name": "path-tracing__gBxe94T",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-codex-sol61-xhigh-full/2026-10-15__13-09-29/path-tracing__gBxe94T",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-codex-sol61-xhigh-full/2026-10-15__13-09-29/path-tracing__gBxe94T",
     "task_id": {
         "org": "terminal-bench",
         "name": "path-tracing",

@@ -14,10 +14,10 @@ export const GOOGLE_SCOPES = Object.freeze({
   drive: Object.freeze(['openid', 'email', `${GOOGLE_SCOPE}/drive.file`]),
 });
 const google = (service, scopes, askTools) =>
-  oauth(`https://${service}.mixdog.invalid/mcp`, { oauthClient: 'google', scopes, askTools });
+  oauth(`https://${service}.cactuscode.invalid/mcp`, { oauthClient: 'google', scopes, askTools });
 export const GMAIL_APP_PASSWORD = Object.freeze({
-  url: 'https://gmail-imap.mixdog.invalid/mcp',
-  accountHeader: 'X-Mixdog-Gmail-Account',
+  url: 'https://gmail-imap.cactuscode.invalid/mcp',
+  accountHeader: 'X-CactusCode-Gmail-Account',
   helpUrl: 'https://myaccount.google.com/apppasswords',
 });
 const apiKey = (spec) => Object.freeze({ kind: 'apiKey', ...spec });
@@ -195,7 +195,7 @@ const ACCOUNT_FIELDS = ['type', 'url', 'headers', 'oauthClientId', 'oauthKey', '
 
 /** The reserved (never resolvable) address of connector `id`'s accounts server. */
 export function connectorAccountsUrl(id) {
-  return `https://connectors.mixdog.invalid/${encodeURIComponent(id)}/mcp`;
+  return `https://connectors.cactuscode.invalid/${encodeURIComponent(id)}/mcp`;
 }
 
 const isRecord = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
@@ -352,7 +352,7 @@ export function connectorAppPasswordOnly(entry) {
   return entry?.appPasswordOnly === true;
 }
 
-/** Whether `entry` signs in with Mixdog's built-in Google client (or the
+/** Whether `entry` signs in with CactusCode's built-in Google client (or the
  *  user's own Google client in its place). */
 export function connectorUsesGoogleClient(entry) {
   return entry?.backend?.kind === 'oauth' && entry.backend.oauthClient === 'google';

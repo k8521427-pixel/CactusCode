@@ -12,7 +12,7 @@
 //   (never another agent's) and automatically rebuild if any file read by the build changed.
 //   Clients reach CDP through the supervisor, so any attached CDP client pauses idle shutdown and its
 //   disconnect starts the backstop idle period (10 min, matching runtime IDLE_RELEASE_MS in
-//   native/core/crates/mixdog-agent/src/agent_tool/idle_release.rs).
+//   native/core/crates/cactuscode-agent/src/agent_tool/idle_release.rs).
 //
 // Every start hands the instance the provider sign-ins kept in the kept dev profile's dev-isolated-auth folder,
 // refresh tokens included, and its stop (or the start or sweep that reclaims it) saves the instance's provider
@@ -21,8 +21,8 @@
 // --copy-auth also copies the kept dev profile's own sign-ins and model routes without their refresh tokens: refresh
 // tokens rotate, so an instance that refreshed one would sign the kept profile out.
 //   --config-overlay=<json file>  deep-merged into the seeded config before the core starts
-//   --pass-env=NAME,NAME          MIXDOG_* names of this shell kept in the instance env (never a name the
-//                                 isolation sets itself); MIXDOGD_TEST_HOOKS and MIXDOG_DEV_COMPUTER_RUN reach
+//   --pass-env=NAME,NAME          CACTUSCODE_* names of this shell kept in the instance env (never a name the
+//                                 isolation sets itself); CACTUSD_TEST_HOOKS and CACTUSCODE_DEV_COMPUTER_RUN reach
 //                                 only a dev core: a packaged app strips them (src/main/protocol/local-core.ts)
 //   --inspect-main=<port>         V8 inspector of the Electron main process
 //   --hmr                         run electron-vite dev for live renderer HMR (default: static dev build with production React & bundled CSS)
@@ -77,7 +77,7 @@ import {
 import { electronBinary } from './electron-binary.mjs';
 import { expiryFromAccessToken, normalizeExpiresAtMs } from './oauth-token-expiry.mjs';
 
-// The onboarding marker version mixdogd writes (native/core/crates/mixdog-core-config/src/workflow/onboarding.rs).
+// The onboarding marker version cactusd writes (native/core/crates/cactuscode-core-config/src/workflow/onboarding.rs).
 const ONBOARDING_VERSION = 1;
 
 import {
@@ -97,7 +97,7 @@ const NAME = /^[a-z0-9][a-z0-9-]{0,47}$/i;
 const DEFAULT_TTL_MS = 2 * 60 * 60 * 1000;
 const DEFAULT_START_TIMEOUT_MS = 300_000;
 /** Where the runtime defines the idle-agent parking period (`IDLE_RELEASE_MS`). */
-export const RUNTIME_IDLE_RELEASE_SOURCE = 'native/core/crates/mixdog-agent/src/agent_tool/idle_release.rs';
+export const RUNTIME_IDLE_RELEASE_SOURCE = 'native/core/crates/cactuscode-agent/src/agent_tool/idle_release.rs';
 const FALLBACK_IDLE_MS = 600_000;
 
 /** Reads the runtime's `IDLE_RELEASE_MS` (the time after which an idle agent is parked and cannot use
@@ -165,8 +165,8 @@ Session isolation & lifecycle:
 
 /** Every isolated instance lives below this root; nothing else is ever deleted. */
 export function isolatedRoot(env = process.env) {
-  if (env.MIXDOG_DEV_ISOLATED_ROOT) return resolve(env.MIXDOG_DEV_ISOLATED_ROOT);
-  return env.LOCALAPPDATA ? join(env.LOCALAPPDATA, 'mixdog-dev-isolated') : join(homedir(), '.mixdog-dev-isolated');
+  if (env.CACTUSCODE_DEV_ISOLATED_ROOT) return resolve(env.CACTUSCODE_DEV_ISOLATED_ROOT);
+  return env.LOCALAPPDATA ? join(env.LOCALAPPDATA, 'cactuscode-dev-isolated') : join(homedir(), '.cactuscode-dev-isolated');
 }
 
 const leasesDir = (root) => join(root, 'leases');
@@ -328,7 +328,7 @@ export const insideDir = (path, parent) => {
 };
 
 /** The variables that make the core read a provider's own credential from another file than its data folder's
- *  (native/core/crates/mixdog-ai/src/accounts/mod.rs OWN_FILES). */
+ *  (native/core/crates/cactuscode-ai/src/accounts/mod.rs OWN_FILES). */
 const CREDENTIAL_PATH_VARIABLES = [
   'OPENAI_OAUTH_CREDENTIALS_PATH',
   'ANTHROPIC_OAUTH_CREDENTIALS_PATH',
@@ -348,22 +348,22 @@ export function assertIsolation(env, { instanceDir, cdpPort, rendererPort, paren
     throw new Error(`Port ${cdpPort}/${rendererPort} belongs to the shared 9342 dev app.`);
   }
   const forbidden = [
-    join(homedir(), '.mixdog'),
-    parent.APPDATA && join(parent.APPDATA, 'mixdog-desktop'),
-    parent.APPDATA && join(parent.APPDATA, 'Mixdog'),
+    join(homedir(), '.cactuscode'),
+    parent.APPDATA && join(parent.APPDATA, 'cactuscode-desktop'),
+    parent.APPDATA && join(parent.APPDATA, 'CactusCode'),
     persistentDevProfileDir('default', parent),
     desktopDir,
   ].filter(Boolean);
   const keys = [
-    'MIXDOG_DESKTOP_USER_DATA',
-    'MIXDOG_HOME',
-    'MIXDOG_CONFIG_DIR',
-    'MIXDOG_DATA_DIR',
-    'MIXDOG_RUNTIME_ROOT',
-    'MIXDOG_BRIDGE_DISCOVERY_DIR',
-    'MIXDOG_PROJECTS_FILE',
-    'MIXDOG_USER_DATA_BACKUP_ROOT',
-    'MIXDOG_DEV_VITE_CACHE_DIR',
+    'CACTUSCODE_DESKTOP_USER_DATA',
+    'CACTUSCODE_HOME',
+    'CACTUSCODE_CONFIG_DIR',
+    'CACTUSCODE_DATA_DIR',
+    'CACTUSCODE_RUNTIME_ROOT',
+    'CACTUSCODE_BRIDGE_DISCOVERY_DIR',
+    'CACTUSCODE_PROJECTS_FILE',
+    'CACTUSCODE_USER_DATA_BACKUP_ROOT',
+    'CACTUSCODE_DEV_VITE_CACHE_DIR',
   ];
   for (const key of keys) {
     const value = env[key];
@@ -377,7 +377,7 @@ export function assertIsolation(env, { instanceDir, cdpPort, rendererPort, paren
     const shared = forbidden.find((path) => insideDir(value, path) || insideDir(path, value));
     if (shared) throw new Error(`${key} names a credential file in a shared location: ${shared}`);
   }
-  if (env.MIXDOG_RELAY_URL !== 'off' && !LOOPBACK_RELAY.test(env.MIXDOG_RELAY_URL || '')) {
+  if (env.CACTUSCODE_RELAY_URL !== 'off' && !LOOPBACK_RELAY.test(env.CACTUSCODE_RELAY_URL || '')) {
     throw new Error('An isolated instance must not dial the relay (only a loopback --relay).');
   }
 }
@@ -683,7 +683,7 @@ export async function sweep(
 // ── start ────────────────────────────────────────────────────────────────────
 
 const POOL_FILE = 'provider-accounts.json';
-const CONFIG_FILE = 'mixdog-config.json';
+const CONFIG_FILE = 'cactuscode-config.json';
 /** Developer-only providers and their `agent.developer` option: hidden while it is off (ai_account/oauth_status.rs
  *  `oauth_available`). */
 const DEVELOPER_OPTION = {
@@ -747,7 +747,7 @@ async function readDevSource(lookup, path, { optional = false } = {}) {
 }
 
 /** The directory holding the kept-profile root (LOCALAPPDATA or the home directory) for a
- *  `<base>/mixdog-dev/<name>` profile. It is the user's own location, so it is where trust starts. */
+ *  `<base>/cactuscode-dev/<name>` profile. It is the user's own location, so it is where trust starts. */
 const devTrustedRoot = (devProfileDir) => resolve(devProfileDir, '..', '..');
 
 const foldCase = (path) => (process.platform === 'win32' ? path.toLowerCase() : path);
@@ -812,7 +812,7 @@ async function copyCredential(source, destination, label, ttlMs) {
   await writeFile(destination, JSON.stringify(withoutRefreshTokens(credential)), { mode: 0o600 });
 }
 
-/** Opt-in: copy provider sign-ins from the kept dev profile (never ~/.mixdog), without their
+/** Opt-in: copy provider sign-ins from the kept dev profile (never ~/.cactuscode), without their
  *  refresh tokens, and refuse a GPT sign-in whose access token expires within `ttlMs`.
  *  Source is only read. A missing or unreadable profile, or any link from the trusted root down
  *  to a source, fails instead of copying nothing or copying from outside the kept dev tree. */
@@ -884,7 +884,7 @@ const CARRY_DIR = 'dev-isolated-auth';
 const HOLDER_FILE = 'holder.json';
 const CARRY_ENTRY = /^[a-z0-9-]+\.json$/;
 const ACCOUNT_FILE = /^provider-accounts\/([a-z0-9-]+)\/([a-z0-9-]+)\.json$/;
-// native/core/crates/mixdog-ai/src/accounts/mod.rs MAX_ACCOUNTS: a longer list makes the core read the roster as damaged.
+// native/core/crates/cactuscode-ai/src/accounts/mod.rs MAX_ACCOUNTS: a longer list makes the core read the roster as damaged.
 const MAX_ACCOUNTS = 20;
 
 /** Where instances keep sign-ins: always the kept profile's own folder, which the kept dev app never reads. */
@@ -1251,16 +1251,16 @@ async function carryAuthOut(root, lease, devProfileDir) {
   });
 }
 
-const PASS_ENV_NAME = /^MIXDOGD?_[A-Z0-9_]+$/;
+const PASS_ENV_NAME = /^CACTUSD?_[A-Z0-9_]+$/;
 
-/** The names of a --pass-env value; anything outside the MIXDOG_/MIXDOGD_ prefix is refused. */
+/** The names of a --pass-env value; anything outside the CACTUSCODE_/CACTUSD_ prefix is refused. */
 export function parsePassEnv(value) {
   const names = String(value ?? '')
     .split(',')
     .map((name) => name.trim())
     .filter(Boolean);
   for (const name of names) {
-    if (!PASS_ENV_NAME.test(name)) throw new Error(`--pass-env accepts only MIXDOG_* names (got "${name}").`);
+    if (!PASS_ENV_NAME.test(name)) throw new Error(`--pass-env accepts only CACTUSCODE_* names (got "${name}").`);
   }
   return [...new Set(names)];
 }
@@ -1294,7 +1294,7 @@ export function mergeConfigOverlay(base, overlay) {
 export async function applyConfigOverlay(dataDir, overlayPath) {
   const overlay = JSON.parse(await readFile(resolve(overlayPath), 'utf8'));
   if (!isPlainObject(overlay)) throw new Error('--config-overlay must name a JSON file holding an object.');
-  const file = join(dataDir, 'mixdog-config.json');
+  const file = join(dataDir, 'cactuscode-config.json');
   const seeded = await readJson(file);
   await writeFile(file, JSON.stringify(mergeConfigOverlay(seeded, overlay), null, 2));
 }
@@ -1307,17 +1307,17 @@ export async function seedReadyConfig(
   { withRoutes = false, skipOnboarding = true, devDataDir = join(persistentDevProfileDir('default'), 'data') } = {}
 ) {
   if (withRoutes) {
-    await assertDevFile(devTrustedRoot(resolve(devDataDir, '..')), join(devDataDir, 'mixdog-config.json'), {
+    await assertDevFile(devTrustedRoot(resolve(devDataDir, '..')), join(devDataDir, 'cactuscode-config.json'), {
       optional: true,
     });
   }
-  const source = withRoutes ? await readJson(join(devDataDir, 'mixdog-config.json')) : null;
+  const source = withRoutes ? await readJson(join(devDataDir, 'cactuscode-config.json')) : null;
   const config = source && typeof source === 'object' ? source : {};
   const agent = config.agent && typeof config.agent === 'object' ? config.agent : {};
   if (!skipOnboarding) {
     const { onboarding: _done, ...rest } = agent;
     config.agent = rest;
-    await writeFile(join(dataDir, 'mixdog-config.json'), JSON.stringify(config, null, 2));
+    await writeFile(join(dataDir, 'cactuscode-config.json'), JSON.stringify(config, null, 2));
     return;
   }
   config.agent = {
@@ -1331,7 +1331,7 @@ export async function seedReadyConfig(
       starterGuide: { closed: true, welcomed: true, visited: [] },
     },
   };
-  await writeFile(join(dataDir, 'mixdog-config.json'), JSON.stringify(config, null, 2));
+  await writeFile(join(dataDir, 'cactuscode-config.json'), JSON.stringify(config, null, 2));
 }
 
 // The unpackaged main resolves the runtime as <appPath>/../../src and helpers as <appPath>/../../native.
@@ -1361,9 +1361,9 @@ export async function prepareAppDir(instanceDir) {
 export async function instanceEnv({ instanceDir, cdpPort, rendererPort, appDir, parent = process.env, relay = 'off' }) {
   const env = await createPersistentDevEnv(parent, join(instanceDir, 'profile'));
   Object.assign(env, {
-    MIXDOG_RELAY_URL: relay,
-    MIXDOG_DEV_RENDERER_PORT: String(rendererPort),
-    MIXDOG_DEV_VITE_CACHE_DIR: join(instanceDir, 'vite-cache'),
+    CACTUSCODE_RELAY_URL: relay,
+    CACTUSCODE_DEV_RENDERER_PORT: String(rendererPort),
+    CACTUSCODE_DEV_VITE_CACHE_DIR: join(instanceDir, 'vite-cache'),
     ELECTRON_ENTRY: appDir,
   });
   assertIsolation(env, { instanceDir, cdpPort, rendererPort, parent });
@@ -1386,10 +1386,10 @@ function readDepInfoRule(text) {
   return { target: text.slice(0, colon).trim().replaceAll('\\ ', ' '), sources };
 }
 
-/** Records the native desktop crate outputs and their Cargo dep-info inputs (`mixdog-main-native`,
- *  and `mixdog-window` on Windows) into `build-inputs.json` so native edits invalidate reuse. */
+/** Records the native desktop crate outputs and their Cargo dep-info inputs (`cactuscode-main-native`,
+ *  and `cactuscode-window` on Windows) into `build-inputs.json` so native edits invalidate reuse. */
 export async function recordNativeBuildInputs(manifestPath, { repo = repoDir, platform = process.platform } = {}) {
-  const crates = ['mixdog-main-native', ...(platform === 'win32' ? ['mixdog-window'] : [])];
+  const crates = ['cactuscode-main-native', ...(platform === 'win32' ? ['cactuscode-window'] : [])];
   const fold = pathFold(platform);
   const repoPrefix = fold(repo) + (platform === 'win32' ? '\\' : '/');
   const files = {};
@@ -1506,9 +1506,9 @@ export function findCargoGateScript(
   } = {}
 ) {
   if (platform !== 'win32') return null;
-  if (env.MIXDOG_CARGO_GATE && fileExists(env.MIXDOG_CARGO_GATE)) return resolve(env.MIXDOG_CARGO_GATE);
-  if (env.MIXDOG_CARGO) {
-    const match = /([A-Za-z]:[^"'\s]*cargo-gate\.ps1)/i.exec(env.MIXDOG_CARGO);
+  if (env.CACTUSCODE_CARGO_GATE && fileExists(env.CACTUSCODE_CARGO_GATE)) return resolve(env.CACTUSCODE_CARGO_GATE);
+  if (env.CACTUSCODE_CARGO) {
+    const match = /([A-Za-z]:[^"'\s]*cargo-gate\.ps1)/i.exec(env.CACTUSCODE_CARGO);
     if (match && fileExists(match[1])) return resolve(match[1]);
   }
   const cargoConfig = join(cargoHome, 'config.toml');
@@ -1545,12 +1545,12 @@ function queryCargoGateTarget(gatePath, { repo = repoDir, run = execFileSync } =
 
 function formatCoreBuildCommand({ gatePath, platform = process.platform }) {
   if (gatePath && platform === 'win32') {
-    return `cd native/core && pwsh -NoProfile -File ${gatePath} build -p mixdog-cli --bin mixdogd`;
+    return `cd native/core && pwsh -NoProfile -File ${gatePath} build -p cactuscode-cli --bin cactusd`;
   }
-  return 'cd native/core && cargo build -p mixdog-cli --bin mixdogd';
+  return 'cd native/core && cargo build -p cactuscode-cli --bin cactusd';
 }
 
-/** Checks a dev `mixdogd` binary against cargo's `<bin>.d` dep-info, the workspace manifests, and every
+/** Checks a dev `cactusd` binary against cargo's `<bin>.d` dep-info, the workspace manifests, and every
  *  local crate `Cargo.toml` in its dependency closure, using the newest of `<bin>`, `<bin>.d`, and
  *  cargo-gate's `<bin>.checked` stamp (cargo leaves `<bin>` and unchanged `<bin>.d` untouched on no-op builds).
  *  Returns `null` when up to date, or a structured warning describing the newer sources and build command. */
@@ -1676,8 +1676,8 @@ const canRunOn = (platform) => (path) => {
   }
 };
 
-/** Resolves a dev-build `mixdogd` binary (taking target placement from cargo-gate's own configuration, never
- *  hard-coding machine paths and never auto-picking `native/core/target/release/mixdogd`).
+/** Resolves a dev-build `cactusd` binary (taking target placement from cargo-gate's own configuration, never
+ *  hard-coding machine paths and never auto-picking `native/core/target/release/cactusd`).
  *  Returns `{ binary, staleWarning }` by default; throws when `requireFreshCore: true` and the binary is stale. */
 export function resolveDevCore(
   env,
@@ -1697,12 +1697,12 @@ export function resolveDevCore(
     if (staleWarning && requireFreshCore) throw new Error(staleWarning.message);
     return { binary, staleWarning };
   };
-  if (env.MIXDOGD_BIN) {
-    return checkFreshness && canRun(env.MIXDOGD_BIN)
-      ? checked(env.MIXDOGD_BIN)
-      : { binary: env.MIXDOGD_BIN, staleWarning: null };
+  if (env.CACTUSD_BIN) {
+    return checkFreshness && canRun(env.CACTUSD_BIN)
+      ? checked(env.CACTUSD_BIN)
+      : { binary: env.CACTUSD_BIN, staleWarning: null };
   }
-  const exe = platform === 'win32' ? 'mixdogd.exe' : 'mixdogd';
+  const exe = platform === 'win32' ? 'cactusd.exe' : 'cactusd';
   const gateTarget = targetDir !== undefined ? targetDir : queryCargoGateTarget(resolvedGate, { repo });
   const candidates = [
     ...(gateTarget ? [join(gateTarget, 'debug', exe)] : []),
@@ -1729,7 +1729,7 @@ function findOrtLibrary(repo = repoDir, desktop = desktopDir, platform = process
   return null;
 }
 
-/** Stages a per-instance copy of `mixdogd` under `<instanceDir>/core/` (with `js-runtime.json` and Office
+/** Stages a per-instance copy of `cactusd` under `<instanceDir>/core/` (with `js-runtime.json` and Office
  *  templates) so running the instance never locks cargo's target binary and its command line carries `instanceDir`. */
 export async function stageInstanceCore({
   sourceExe,
@@ -1793,7 +1793,7 @@ export async function stageInstanceCore({
   };
 }
 
-/** The core the instance's app will start (src/main/protocol/local-core.ts `coreBinaryPath`): `MIXDOGD_BIN`, else `mixdogd` on
+/** The core the instance's app will start (src/main/protocol/local-core.ts `coreBinaryPath`): `CACTUSD_BIN`, else `cactusd` on
  *  PATH. An instance's profile is new, so no core can already serve it: with no binary it can run, the app builds, opens and
  *  never starts. */
 export function assertCoreBinary(
@@ -1805,7 +1805,7 @@ export function assertCoreBinary(
     canRun = canRunOn(platform),
   } = {}
 ) {
-  const bin = env.MIXDOGD_BIN || 'mixdogd';
+  const bin = env.CACTUSD_BIN || 'cactusd';
   const names = platform === 'win32' && !/\.[^\\/.]+$/.test(bin) ? [bin, `${bin}.exe`, `${bin}.com`] : [bin];
   const pathKey = Object.keys(env).find((key) => key.toUpperCase() === 'PATH');
   const searched = /[\\/]/.test(bin)
@@ -1823,10 +1823,10 @@ export function assertCoreBinary(
     }
   }
   throw new Error(
-    env.MIXDOGD_BIN
-      ? `MIXDOGD_BIN names no file that can be run (${env.MIXDOGD_BIN}): the app could not start its core. Name a built mixdogd and start again.`
-      : 'No core to start: MIXDOGD_BIN is not set and PATH has no mixdogd that can be run, so the app could not start its core. ' +
-          'Set MIXDOGD_BIN to a built dev mixdogd (laid out by apps/desktop/scripts/dev-core-install.mjs) and start again.'
+    env.CACTUSD_BIN
+      ? `CACTUSD_BIN names no file that can be run (${env.CACTUSD_BIN}): the app could not start its core. Name a built cactusd and start again.`
+      : 'No core to start: CACTUSD_BIN is not set and PATH has no cactusd that can be run, so the app could not start its core. ' +
+          'Set CACTUSD_BIN to a built dev cactusd (laid out by apps/desktop/scripts/dev-core-install.mjs) and start again.'
   );
 }
 
@@ -1870,9 +1870,9 @@ function buildIsolatedDevBundle(appDir, env, { rendererOnly = false, logPath, bu
   return new Promise((resolveBuild, rejectBuild) => {
     const buildEnv = {
       ...env,
-      MIXDOG_DEV_UNMINIFIED: '1',
-      ...(rendererOnly ? { MIXDOG_ELECTRON_BUILD_TARGETS: 'renderer' } : {}),
-      ...(buildInputsPath ? { MIXDOG_BUILD_INPUTS_MANIFEST: buildInputsPath } : {}),
+      CACTUSCODE_DEV_UNMINIFIED: '1',
+      ...(rendererOnly ? { CACTUSCODE_ELECTRON_BUILD_TARGETS: 'renderer' } : {}),
+      ...(buildInputsPath ? { CACTUSCODE_BUILD_INPUTS_MANIFEST: buildInputsPath } : {}),
     };
     let output = '';
     const child = spawn(
@@ -2564,33 +2564,33 @@ export async function startInstance({
     const env = await instanceEnv({ instanceDir, cdpPort, rendererPort, appDir, relay });
     applyPassEnv(env, passEnv);
     const holder = { root: resolve(root), name, startedAt: lease.startedAt };
-    const kept = await seedInstanceAuth(env.MIXDOG_DATA_DIR, { devProfileDir, ttlMs, holder, copyAuth });
+    const kept = await seedInstanceAuth(env.CACTUSCODE_DATA_DIR, { devProfileDir, ttlMs, holder, copyAuth });
     const { copied: copiedAuth, carried: carriedAuth, heldBy: keptAuthHeldBy } = kept;
     current = { ...current, authCarry: { seeded: kept.seeded } };
     await replaceJson(leasePath(root, name), current);
     if (keptAuthHeldBy) console.error(`Started without the kept sign-ins: ${keptAuthHeldBy}.`);
     if (copyAuth || skipOnboarding) {
-      await seedReadyConfig(env.MIXDOG_DATA_DIR, {
+      await seedReadyConfig(env.CACTUSCODE_DATA_DIR, {
         withRoutes: copyAuth,
         skipOnboarding,
         devDataDir: join(devProfileDir, 'data'),
       });
     }
-    await restoreProviderConfig(env.MIXDOG_DATA_DIR, kept.providerConfigs, kept.developerOptions);
-    if (configOverlay) await applyConfigOverlay(env.MIXDOG_DATA_DIR, configOverlay);
+    await restoreProviderConfig(env.CACTUSCODE_DATA_DIR, kept.providerConfigs, kept.developerOptions);
+    if (configOverlay) await applyConfigOverlay(env.CACTUSCODE_DATA_DIR, configOverlay);
     const { binary: resolvedCore, staleWarning: coreStaleWarning } = resolveDevCore(env, {
       checkFreshness: true,
       requireFreshCore,
     });
     if (coreStaleWarning) console.error(`Warning: ${coreStaleWarning.message}`);
-    if (resolvedCore) env.MIXDOGD_BIN = resolvedCore;
+    if (resolvedCore) env.CACTUSD_BIN = resolvedCore;
     const sourceCoreBinary = assertCoreBinary(env);
     assertSupportedUnitPlatform();
     const { stagedExe: coreBinary, sourceStamp: coreSourceStamp } = await stageInstanceCore({
       sourceExe: sourceCoreBinary,
       instanceDir,
     });
-    env.MIXDOGD_BIN = coreBinary;
+    env.CACTUSD_BIN = coreBinary;
     // Source checkouts prefer native/*/target/release over the pinned download;
     // never launch against a binary older than its sources.
     await refreshStaleLocalBinaries();

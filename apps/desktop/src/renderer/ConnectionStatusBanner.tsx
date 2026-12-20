@@ -122,7 +122,7 @@ function LinkBanner({ view, serverName }: { view: DesktopConnectionLinkView; ser
             <button
               type="button"
               className="conn-btn conn-btn--sm"
-              onClick={() => void window.mixdogDesktop?.closeConnectionWindow?.()}
+              onClick={() => void window.cactuscodeDesktop?.closeConnectionWindow?.()}
             >
               {t('Close window')}
             </button>

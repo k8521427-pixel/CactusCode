@@ -2,9 +2,9 @@ import { useCallback, useRef, useState, type MutableRefObject } from 'react';
 
 import type { DesktopSessionSummary } from '../shared/contract';
 
-const SEEN_COUNTS_KEY = 'mixdog.desktop.session-seen-counts';
-const SEEN_EPOCHS_KEY = 'mixdog.desktop.session-seen-epochs';
-const LEGACY_TIMESTAMP_KEY = 'mixdog.desktop.session-last-seen';
+const SEEN_COUNTS_KEY = 'cactuscode.desktop.session-seen-counts';
+const SEEN_EPOCHS_KEY = 'cactuscode.desktop.session-seen-epochs';
+const LEGACY_TIMESTAMP_KEY = 'cactuscode.desktop.session-last-seen';
 // Counts are small; a timestamp mistakenly stored as a count (~1.7e12) would
 // suppress the dot forever, so absurd values are dropped and re-baselined.
 const MAX_PLAUSIBLE_COUNT = 1e7;
@@ -197,7 +197,7 @@ export function useUnreadSessions({
   }, []);
 
   const publishRead = useCallback((row: DesktopSessionSummary, messageCount: number, consumedUnread: boolean) => {
-    const markSessionRead = window.mixdogDesktop?.markSessionRead;
+    const markSessionRead = window.cactuscodeDesktop?.markSessionRead;
     if (typeof markSessionRead !== 'function' || !shouldPublishSessionRead(row, messageCount, consumedUnread)) return;
     try {
       void Promise.resolve(markSessionRead(row.id, messageCount, consumedUnread)).catch(() => undefined);

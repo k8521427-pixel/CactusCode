@@ -2,7 +2,7 @@
     "id": "394e445a-54f9-4ef7-9d2c-67bad3686e91",
     "task_name": "terminal-bench/write-compressor",
     "trial_name": "write-compressor__Wx3nsFc",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-codex-sol61-xhigh-full/2026-10-15__13-09-29/write-compressor__Wx3nsFc",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-codex-sol61-xhigh-full/2026-10-15__13-09-29/write-compressor__Wx3nsFc",
     "task_id": {
         "org": "terminal-bench",
         "name": "write-compressor",

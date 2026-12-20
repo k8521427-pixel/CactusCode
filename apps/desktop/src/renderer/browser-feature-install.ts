@@ -8,7 +8,7 @@ import { useDesktopStatus } from './settings/use-desktop-status';
 
 /** The last known marker outlives the renderer, so the first paint of the next
  *  start already draws every Browser Use entry. It only stands in while the section is unknown. */
-const BROWSER_FEATURE_INSTALLED_KEY = 'mixdog.desktop.browser-feature-installed.v1';
+const BROWSER_FEATURE_INSTALLED_KEY = 'cactuscode.desktop.browser-feature-installed.v1';
 
 function readStoredBrowserFeatureInstalled(): boolean | null {
   try {
@@ -33,7 +33,7 @@ export function useBrowserFeatureInstalled(): boolean | null {
     desktop && typeof desktop === 'object' && !Array.isArray(desktop)
       ? desktopSettingsFromConfig({ desktop }).browserInstalled
       : null;
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   const fallbackNeeded = !browserPaneUnavailable && !windowSectionStore();
   const settings = useDesktopStatus(api, 'settings', fallbackNeeded);
   // biome-ignore lint/correctness/useExhaustiveDependencies: api is the window bridge read each render, listed so the listeners follow a replaced bridge
@@ -41,10 +41,10 @@ export function useBrowserFeatureInstalled(): boolean | null {
     if (!fallbackNeeded) return;
     const refresh = () => void readDesktopStatus(api, 'settings')?.catch(() => undefined);
     window.addEventListener(REMOTE_CONNECTION_READY_EVENT, refresh);
-    window.addEventListener('mixdog:built-in-features-changed', refresh);
+    window.addEventListener('cactuscode:built-in-features-changed', refresh);
     return () => {
       window.removeEventListener(REMOTE_CONNECTION_READY_EVENT, refresh);
-      window.removeEventListener('mixdog:built-in-features-changed', refresh);
+      window.removeEventListener('cactuscode:built-in-features-changed', refresh);
     };
   }, [api, fallbackNeeded]);
   const installed = held ?? (fallbackNeeded ? settings?.browserInstalled : null) ?? null;

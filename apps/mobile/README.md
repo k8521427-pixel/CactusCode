@@ -1,6 +1,6 @@
-# Mixdog phone app (iOS + Android)
+# CactusCode phone app (iOS + Android)
 
-A thin Capacitor shell (`io.mixdog.app`) around the relay web app. The only
+A thin Capacitor shell (`io.cactuscode.app`) around the relay web app. The only
 bundled UI is the first-run screen (`src/`): scan the desktop's QR code with the
 camera, or paste the pairing link, and the WebView navigates to
 `https://<relay>/d/<deviceId>/`. Paired hosts are remembered. Everything after
@@ -11,21 +11,21 @@ The reason the app exists is **reliable native push**:
 - The shell registers for APNs (iOS) / FCM (Android) and generates a per-install
   P-256 key pair. The private key never leaves the Keychain (iOS, shared access
   group) / Android Keystore (wraps the key).
-- It exposes `window.mixdogNative` (iOS) / `window.MixdogNativeHost` (Android) and
-  a `MixdogApp/1` user-agent token (`apps/desktop/src/shared/native-app.ts`), so
+- It exposes `window.cactuscodeNative` (iOS) / `window.CactusCodeNativeHost` (Android) and
+  a `CactusCodeApp/1` user-agent token (`apps/desktop/src/shared/native-app.ts`), so
   the relay web app treats it as an installed surface (pairing/claim + E2EE run
   as usual).
 - The web app (`apps/desktop/src/renderer/native-push-bridge.ts`) hands
   `{ platform, token, publicKey, sandbox? }` to the host with `registerNativePush`
   over the E2EE channel — only if the host advertises `nativePush: 1`.
-- Push payloads are the encrypted `mx` field (`mixdog-native-push-v1`, see
+- Push payloads are the encrypted `mx` field (`cactuscode-native-push-v1`, see
   `apps/desktop/src/shared/native-push-crypto.ts`). iOS: the Notification Service
-  Extension decrypts and rewrites the alert. Android: `MixdogMessagingService`
+  Extension decrypts and rewrites the alert. Android: `CactusCodeMessagingService`
   decrypts the FCM data message and posts a local notification.
 - Approval notifications carry **Allow** / **Deny**; they open the app on that
   session and resolve the approval with `resolveToolApprovalForSession`. A plain
   tap opens the session through the web app's notification navigation.
-- Android updates itself in-app (`MixdogAppUpdater`): it looks up GitHub Releases
+- Android updates itself in-app (`CactusCodeAppUpdater`): it looks up GitHub Releases
   (`mobile-v*` with an `.apk` asset). Every 10 minutes and on a manual check it
   asks the relay's public `GET /app/latest.json` (`{"version","url"}`, default
   origin as the desktop); only when that version is newer than the installed one
@@ -38,7 +38,7 @@ The reason the app exists is **reliable native push**:
   signing certificate against the installed app, and hands it to the system
   installer. Web pages drive it through the native bridge (`getAppUpdate`,
   `startAppUpdate`, `cancelAppUpdate`, `installAppUpdate`, `dismissAppUpdate`,
-  `openAppUpdateInBrowser`; state changes fire `mixdognativeupdate`). iOS updates
+  `openAppUpdateInBrowser`; state changes fire `cactuscodenativeupdate`). iOS updates
   come through TestFlight.
 
 ## Origin allow-list (security)
@@ -50,15 +50,15 @@ in the WebView; every other link opens in the system browser (no wildcard
 
 - The pairing screen reports the saved origins (`setAllowedOrigins`, accepted
   from the bundled screen only); each platform persists them.
-- Android: `MixdogNativeHost` is an AndroidX `WebMessageListener` registered with
+- Android: `CactusCodeNativeHost` is an AndroidX `WebMessageListener` registered with
   those origins as rules and re-checks main frame + origin on every message;
-  `MixdogWebViewClient` guards top-level navigation.
-- iOS: the user script defines `window.mixdogNative` only where
+  `CactusCodeWebViewClient` guards top-level navigation.
+- iOS: the user script defines `window.cactuscodeNative` only where
   `location.origin` is allowed, the message handler checks
-  `frameInfo.securityOrigin` (main frame), and `MixdogNavigationDelegate` guards
+  `frameInfo.securityOrigin` (main frame), and `CactusCodeNavigationDelegate` guards
   top-level navigation.
 - One rule set in three implementations (`src/origins.ts`, `OriginPolicy.java`,
-  `MixdogOriginPolicy`), pinned by `test-vectors/origin-policy.json`;
+  `CactusCodeOriginPolicy`), pinned by `test-vectors/origin-policy.json`;
   `npm test` runs the TS side and `npm run test:java` the Android side.
 
 Settings → Connection in the relay web app shows **Switch PC** on the native app,
@@ -69,7 +69,7 @@ which calls `openHostPicker` to return to the pairing screen.
 | Path                               | What                                                                                                                             |
 | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | `src/`                             | Bundled pairing screen (`main.ts`, `hosts.ts`) + tests                                                                           |
-| `android/`                         | Gradle project; `io.mixdog.app` Java sources (`MixdogNativeHost`, `MixdogMessagingService`, `MixdogKeys`, `NativePushCrypto`, …) |
+| `android/`                         | Gradle project; `io.cactuscode.app` Java sources (`CactusCodeNativeHost`, `CactusCodeMessagingService`, `CactusCodeKeys`, `NativePushCrypto`, …) |
 | `ios/App/`                         | Xcode project (CocoaPods); `App` target, `NotificationService` extension, `Shared/` (compiled into both)                         |
 | `test-vectors/native-push-v1.json` | Cross-check vector for the native decryptors (mirrors `NATIVE_PUSH_TEST_VECTOR`)                                                 |
 | `scripts/`                         | `build-web.mjs`, `verify-native-config.mjs` (static native-config checks)                                                        |
@@ -80,7 +80,7 @@ which calls `openHostPicker` to return to the pairing screen.
 npm ci
 npm run check          # shell typecheck + unit tests + native config checks + web build
 npm run check:source   # the same without the web build (what the Android release runs: sync:android builds it)
-npm run test:e2e       # phone <-> relay over the Rust relay binary (cargo build -p mixdog-relay first)
+npm run test:e2e       # phone <-> relay over the Rust relay binary (cargo build -p cactuscode-relay first)
 npm run typecheck      # the whole source, the end to end tests and their relay harness included
 npm run sync:android   # build web, cap sync android
 npm run apk:debug      # needs the Android SDK
@@ -137,12 +137,12 @@ npm run sync:ios       # build web, cap sync ios (+ pod install, macOS)
 | `IOS_DIST_P12_PASSWORD`             | iOS     | password of that `.p12`                                                                                     |
 | `ANDROID_KEYSTORE_B64`              | Android | base64 of the release keystore                                                                              |
 | `ANDROID_KEYSTORE_PASSWORD`         | Android | keystore password                                                                                           |
-| `ANDROID_KEY_ALIAS`                 | Android | key alias (`mixdog`)                                                                                        |
+| `ANDROID_KEY_ALIAS`                 | Android | key alias (`cactuscode`)                                                                                        |
 | `ANDROID_KEY_PASSWORD`              | Android | key password                                                                                                |
-| `FIREBASE_GOOGLE_SERVICES_JSON_B64` | Android | base64 of `google-services.json` (project `mixdog-app`, app `1:72037110974:android:fe585242b693ba891a7aef`) |
+| `FIREBASE_GOOGLE_SERVICES_JSON_B64` | Android | base64 of `google-services.json` (project `cactuscode-app`, app `1:72037110974:android:fe585242b693ba891a7aef`) |
 
 Apple identifiers: team `Q6C35DQU78`, App Store Connect app `6821430566`, bundle
-`io.mixdog.app`, extension `io.mixdog.app.NotificationService`.
+`io.cactuscode.app`, extension `io.cactuscode.app.NotificationService`.
 
 ### Renewing the iOS distribution certificate
 
@@ -164,9 +164,9 @@ with it (a revoked signature fails processing with ITMS-90035).
 
 ## One-time manual steps
 
-1. **Apple**: the App ID `io.mixdog.app` already has Push Notifications. Issue the
+1. **Apple**: the App ID `io.cactuscode.app` already has Push Notifications. Issue the
    distribution certificate (_Renewing the iOS distribution certificate_); the
-   first CI run then creates the `io.mixdog.app.NotificationService` App ID and
+   first CI run then creates the `io.cactuscode.app.NotificationService` App ID and
    the profiles (the API key needs the _App Manager_/_Admin_ role). If it cannot, create the
    extension App ID in the developer portal by hand (no capabilities needed).
 2. **APNs key**: the host sender needs an APNs auth key (`.p8`) enabled for the
@@ -175,7 +175,7 @@ with it (a revoked signature fails processing with ITMS-90035).
 3. **TestFlight**: after the first upload answer the export-compliance prompt
    (the app declares `ITSAppUsesNonExemptEncryption = false`), then add internal
    testers.
-4. **Firebase**: in project `mixdog-app` enable Cloud Messaging for the Android
+4. **Firebase**: in project `cactuscode-app` enable Cloud Messaging for the Android
    app; the host sender needs a service-account key to call FCM HTTP v1.
 5. **Android**: keep the release keystore safe — updates must be signed by the
    same key. First install is a sideload (allow "install unknown apps").

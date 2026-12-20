@@ -34,7 +34,7 @@ const ENTRY = `
       name: 'Writer', description: 'Drafts posts', persona: 'Calm', body: 'Write.', route: {}, revision: 'r1',
     },
   };
-  window.mixdogDesktop = new Proxy({
+  window.cactuscodeDesktop = new Proxy({
     invokeCapability: async ({ capability }) => ({ value: values[capability] ?? [] }),
   }, {
     // No pushed-section source: the host's sections is a store source (subscribe/read), not a method.
@@ -178,7 +178,7 @@ async function launch(t, { phone }) {
     await page.setViewport({ width: 1400, height: 900 });
   }
   await page.setContent(
-    `<!doctype html><html${phone ? ' data-mixdog-mobile-tabs' : ''}><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><div id="root"></div></body></html>`
+    `<!doctype html><html${phone ? ' data-cactuscode-mobile-tabs' : ''}><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><div id="root"></div></body></html>`
   );
   await page.addStyleTag({ content: styles });
   // A bundled dependency reads Node's `process` (the renderer build defines it).

@@ -41,7 +41,7 @@ import { holdStartupReads } from './startup-reads';
 import { announceShellPainted } from './remote-first-screen-hold';
 
 markBootStage('renderer-entry');
-if (import.meta.env?.DEV) performance.mark('mixdog:startup:renderer-entry');
+if (import.meta.env?.DEV) performance.mark('cactuscode:startup:renderer-entry');
 const removeGlobalRendererDiagnostics = installGlobalRendererDiagnostics();
 window.addEventListener('beforeunload', removeGlobalRendererDiagnostics, { once: true });
 const removeRendererPerfProbe = installRendererPerfProbe();
@@ -112,13 +112,13 @@ try {
 // A timer or navigation signal must not expose unfinished catalogs, layout or
 // onboarding. DesktopBootGate owns readiness and its bounded recovery path.
 function revealInstalledWebApp(): void {
-  const reveal = (window as typeof window & { mixdogRevealApp?: () => void }).mixdogRevealApp;
+  const reveal = (window as typeof window & { cactuscodeRevealApp?: () => void }).cactuscodeRevealApp;
   if (typeof reveal !== 'function') return;
   window.requestAnimationFrame(() => reveal());
 }
 
 const reactCommitted = new Promise<void>((resolve) => {
-  window.addEventListener('mixdog:react-committed', () => resolve(), { once: true });
+  window.addEventListener('cactuscode:react-committed', () => resolve(), { once: true });
 });
 void reactCommitted.then(() => announceShellPainted());
 createRoot(document.getElementById('root')!).render(
@@ -127,7 +127,7 @@ createRoot(document.getElementById('root')!).render(
     <App />
     <RemoteClaimPrompt />
     <AppUpdateBanner />
-    {window.mixdogDesktop?.connection ? (
+    {window.cactuscodeDesktop?.connection ? (
       <Suspense fallback={null}>
         <ConnectionStatusBanner />
       </Suspense>
@@ -156,7 +156,7 @@ void reactCommitted.then(() => {
   ]);
   void fontsSettled.then(() => {
     markBootStage('fonts-settled');
-    window.mixdogDesktop?.rendererReady?.();
+    window.cactuscodeDesktop?.rendererReady?.();
     revealInstalledWebApp();
     // With the launch faces settled and the window revealed, warm UI text
     // faces without fetching fonts that only equations use.
@@ -164,8 +164,8 @@ void reactCommitted.then(() => {
   });
 });
 
-if ((window as { __mixdogStartupSettled?: boolean }).__mixdogStartupSettled) {
+if ((window as { __cactuscodeStartupSettled?: boolean }).__cactuscodeStartupSettled) {
   markBootStage('startup-restored');
 } else {
-  window.addEventListener('mixdog:startup-settled', () => markBootStage('startup-restored'), { once: true });
+  window.addEventListener('cactuscode:startup-settled', () => markBootStage('startup-restored'), { once: true });
 }

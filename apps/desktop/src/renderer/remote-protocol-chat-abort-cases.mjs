@@ -1,4 +1,4 @@
-// The Stop scenarios both abort recordings (Node's real daemon behind its SessionHost; a running mixdogd) are driven through, one fresh thread
+// The Stop scenarios both abort recordings (Node's real daemon behind its SessionHost; a running cactusd) are driven through, one fresh thread
 // each. `prompt` is the first prompt (its HOLD marker picks the provider's answer: remote-protocol-chat-abort-provider.mjs), `output` waits
 // for the streamed text to reach the client before the Stop, `then` is a second prompt sent while the first still runs (a queued
 // steering prompt), `pasted` rides the first prompt, `stop` is what the phone sends, `again` stops a second time once the first Stop settled,

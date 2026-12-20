@@ -1,4 +1,4 @@
-//! mixdog: the client-to-server leg of TURN over TCP and TLS (RFC 8656 §2.1).
+//! cactuscode: the client-to-server leg of TURN over TCP and TLS (RFC 8656 §2.1).
 //!
 //! One outbound connection per offered `turn:…?transport=tcp` or `turns:` endpoint. Each is one
 //! task on the runtime: it resolves, connects through the system's route, runs the TLS handshake

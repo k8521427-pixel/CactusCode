@@ -97,13 +97,13 @@ test('artifact images open in the shared lightbox and navigate within the strip'
   dom.window.HTMLDialogElement.prototype.showModal = function showModal() {
     this.open = true;
   };
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     statProjectFile: async () => ({ mtimeMs: 0, size: 1 }),
     resolveLocalPaths: async ([absolutePath]) => [
       { absolutePath, dir: false, projectPath: 'C:/work', relPath: absolutePath.slice('C:/work/'.length) },
     ],
     previewProjectFile: async (_project, relPath) => ({
-      url: `mixdog-media://preview/token/${relPath}`,
+      url: `cactuscode-media://preview/token/${relPath}`,
       kind: 'image',
     }),
   };
@@ -128,9 +128,9 @@ test('artifact images open in the shared lightbox and navigate within the strip'
     await act(async () => new Promise((resolve) => setTimeout(resolve, 0)));
     const doc = dom.window.document;
     await act(async () => doc.querySelector('.transcript-artifact-frame').click());
-    assert.equal(doc.querySelector('dialog img').getAttribute('src'), 'mixdog-media://preview/token/one.svg');
+    assert.equal(doc.querySelector('dialog img').getAttribute('src'), 'cactuscode-media://preview/token/one.svg');
     await act(async () => doc.querySelector('dialog button[aria-label="Next image"]').click());
-    assert.equal(doc.querySelector('dialog img').getAttribute('src'), 'mixdog-media://preview/token/two.svg');
+    assert.equal(doc.querySelector('dialog img').getAttribute('src'), 'cactuscode-media://preview/token/two.svg');
   } finally {
     await act(async () => root.unmount());
     restore();
@@ -149,7 +149,7 @@ async function renderCollapsedActivity(t) {
   dom.window.HTMLDialogElement.prototype.showModal = function showModal() {
     this.open = true;
   };
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     mediaUrl: (id, variant) => `http://localhost/media/${id}/${variant}`,
     openLocalFileLink: async (...args) => {
       launched.push(args);
@@ -163,7 +163,7 @@ async function renderCollapsedActivity(t) {
       return [{ absolutePath, dir: false, projectPath: 'C:/work', relPath: absolutePath.slice('C:/work/'.length) }];
     },
     previewProjectFile: async (_project, relPath) => ({
-      url: `mixdog-media://preview/token/${relPath}`,
+      url: `cactuscode-media://preview/token/${relPath}`,
       kind: 'image',
       mime: 'image/svg+xml',
     }),
@@ -213,7 +213,7 @@ test('collapsed activity shows a document whose file is gone as deleted', async 
 test('collapsed activity renders a written SVG as an image through the file preview lane', async (t) => {
   const { dom } = await renderCollapsedActivity(t);
   assert.ok(dom.window.document.querySelector('.transcript-artifacts img'));
-  const svg = dom.window.document.querySelector('img[src="mixdog-media://preview/token/chart.svg"]');
+  const svg = dom.window.document.querySelector('img[src="cactuscode-media://preview/token/chart.svg"]');
   assert.equal(svg?.closest('figure')?.querySelector('figcaption > span')?.textContent, 'chart.svg');
 });
 
@@ -243,8 +243,8 @@ test('remote transcript video and audio cards without a byte lane never request 
     expose: ['navigator'],
   });
   const reads = [];
-  dom.window.mixdogRemoteServer = 'https://relay.test';
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeRemoteServer = 'https://relay.test';
+  dom.window.cactuscodeDesktop = {
     mediaUrl: () => '',
     invokeCapability: async ({ capability, args = [] }) => {
       reads.push([capability, args]);
@@ -257,7 +257,7 @@ test('remote transcript video and audio cards without a byte lane never request 
   const root = createRoot(dom.window.document.getElementById('root'));
   t.after(async () => {
     await act(async () => root.unmount());
-    delete dom.window.mixdogRemoteServer;
+    delete dom.window.cactuscodeRemoteServer;
     restore();
   });
 

@@ -19,8 +19,8 @@ async function composerStates(t, mobile) {
   });
   let failTranscription = null;
   let transcriptions = 0;
-  const invoke = pane.window.mixdogDesktop.invokeCapability;
-  pane.window.mixdogDesktop.invokeCapability = (request, options) => {
+  const invoke = pane.window.cactuscodeDesktop.invokeCapability;
+  pane.window.cactuscodeDesktop.invokeCapability = (request, options) => {
     if (request.capability !== 'transcribeAudio') return invoke(request, options);
     transcriptions += 1;
     return new Promise((_, reject) => {

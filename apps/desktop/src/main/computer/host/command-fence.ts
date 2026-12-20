@@ -34,7 +34,7 @@ export function switchEndpoint(signal: AbortSignal, enabled: () => boolean): Com
     signal,
     commit() {
       if (!enabled())
-        throw new Error('computer use is unavailable; open the Mixdog desktop app and enable Computer Use in settings');
+        throw new Error('computer use is unavailable; open the CactusCode desktop app and enable Computer Use in settings');
     },
     track() {},
   };

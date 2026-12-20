@@ -11,7 +11,7 @@ test('update toast fires only for a download finishing or failing, never at star
   assert.equal(updaterOutcomeToast(downloading, { ...downloading, percent: 50 }), null);
   assert.equal(updaterOutcomeToast({ status: 'installing', version: '2.0.0' }, ready), null);
   assert.deepEqual(updaterOutcomeToast(downloading, ready), {
-    text: 'Mixdog v2.0.0 downloaded. Restart to apply the update.',
+    text: 'CactusCode v2.0.0 downloaded. Restart to apply the update.',
     tone: 'success',
   });
   // The download failure reads as the update banner's headline; the cause is the toast's details only.

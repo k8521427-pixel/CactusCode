@@ -156,7 +156,7 @@ function build(overrides = {}) {
       },
       exportForDevice: async (command) => {
         calls.exported.push(command);
-        return { path: '/tmp/mixdog-visualize-export-a/pane.png' };
+        return { path: '/tmp/cactuscode-visualize-export-a/pane.png' };
       },
       snapshot: () => [{ sessionId: 's1', tabs: [], active: null }],
     }),
@@ -603,7 +603,7 @@ test("a device export draws through the service's exportForDevice and answers it
   const { wire, calls } = build();
   const input = { sessionId: 's1', tabId: 'v1', format: 'png', pane: 0, forDevice: true };
   assert.deepEqual(await wire.call('host/visualize/command', { sessionId: 's1', cwd: '/p', action: 'export', input }), {
-    path: '/tmp/mixdog-visualize-export-a/pane.png',
+    path: '/tmp/cactuscode-visualize-export-a/pane.png',
   });
   assert.deepEqual(calls.exported, [{ sessionId: 's1', tabId: 'v1', action: 'export', format: 'png', pane: 0 }]);
   // The project export has no device form (remote-visualize.ts: 'export format is invalid.').

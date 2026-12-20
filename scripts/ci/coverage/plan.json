@@ -688,8 +688,8 @@
         "lib/**/*-test.mjs",
         "deploy/**/*.test.mjs",
         "deploy/**/*-test.mjs",
-        "apps/mixdogd-npm/**/*.test.mjs",
-        "apps/mixdogd-npm/**/*-test.mjs",
+        "apps/cactusd-npm/**/*.test.mjs",
+        "apps/cactusd-npm/**/*-test.mjs",
         "packages/**/*.test.mjs",
         "packages/**/*-test.mjs",
         "benchmarks/terminal-bench-2.1/analysis/**/*.test.mjs",
@@ -714,9 +714,9 @@
         "deploy/**/*.slow.test.mjs",
         "deploy/**/*.live.test.mjs",
         "deploy/**/*.electron.test.mjs",
-        "apps/mixdogd-npm/**/*.slow.test.mjs",
-        "apps/mixdogd-npm/**/*.live.test.mjs",
-        "apps/mixdogd-npm/**/*.electron.test.mjs",
+        "apps/cactusd-npm/**/*.slow.test.mjs",
+        "apps/cactusd-npm/**/*.live.test.mjs",
+        "apps/cactusd-npm/**/*.electron.test.mjs",
         "packages/**/*.slow.test.mjs",
         "packages/**/*.live.test.mjs",
         "packages/**/*.electron.test.mjs",
@@ -764,7 +764,7 @@
       "name": "office-page",
       "family": "node",
       "owner": "release-engineering",
-      "include": ["native/core/crates/mixdog-office-author/assets/page/*.test.mjs"],
+      "include": ["native/core/crates/cactuscode-office-author/assets/page/*.test.mjs"],
       "requires": [
         {
           "anyOf": ["linux/root-fast/1of1#office-page"]
@@ -781,7 +781,7 @@
         "scripts/**/*.slow.test.mjs",
         "lib/**/*.slow.test.mjs",
         "deploy/**/*.slow.test.mjs",
-        "apps/mixdogd-npm/**/*.slow.test.mjs",
+        "apps/cactusd-npm/**/*.slow.test.mjs",
         "packages/**/*.slow.test.mjs",
         "benchmarks/terminal-bench-2.1/analysis/**/*.slow.test.mjs",
         "benchmarks/terminal-bench-2.1/harness/**/*.slow.test.mjs"
@@ -1099,7 +1099,7 @@
       "name": "core-real-session",
       "family": "node",
       "owner": "release-engineering",
-      "include": ["scripts/rust-core/core-session.test.mjs", "scripts/rust-core/smoke-mixdogd.test.mjs"],
+      "include": ["scripts/rust-core/core-session.test.mjs", "scripts/rust-core/smoke-cactusd.test.mjs"],
       "requires": [
         {
           "anyOf": ["linux/core-real/1of1#core-session"]
@@ -1179,13 +1179,13 @@
   ],
   "classes": [
     {
-      "glob": "native/mixdog-graph/tests/fixtures/**",
+      "glob": "native/cactuscode-graph/tests/fixtures/**",
       "class": "fixture",
       "reason": "source files in many languages that the graph engine's parser tests read as input; no framework runs them",
       "owner": "release-engineering"
     },
     {
-      "glob": "native/core/crates/mixdog-office-com/tests/support/host-app.ps1",
+      "glob": "native/core/crates/cactuscode-office-com/tests/support/host-app.ps1",
       "class": "helper",
       "reason": "the PowerShell host application the office-com live tests start; it is not a test",
       "owner": "release-engineering"
@@ -1205,61 +1205,61 @@
     {
       "glob": "native/core/vendor/regress/**",
       "class": "vendor",
-      "reason": "third-party crate vendored for a [patch]; its upstream suite is not Mixdog's and no workspace member depends on running it",
+      "reason": "third-party crate vendored for a [patch]; its upstream suite is not CactusCode's and no workspace member depends on running it",
       "owner": "release-engineering"
     },
     {
       "glob": "native/core/vendor/secret-service/**",
       "class": "vendor",
-      "reason": "third-party crate vendored for a [patch]; its upstream suite needs a running Secret Service and is not Mixdog's",
+      "reason": "third-party crate vendored for a [patch]; its upstream suite needs a running Secret Service and is not CactusCode's",
       "owner": "release-engineering"
     },
     {
       "glob": "native/core/vendor/fancy-regex/**",
       "class": "vendor",
-      "reason": "third-party crate vendored for a [patch]; its upstream suite is not Mixdog's and no workspace member depends on running it",
+      "reason": "third-party crate vendored for a [patch]; its upstream suite is not CactusCode's and no workspace member depends on running it",
       "owner": "release-engineering"
     },
     {
       "glob": "native/core/vendor/icu_collator/**",
       "class": "vendor",
-      "reason": "third-party crate vendored for a [patch]; its upstream suite is not Mixdog's and no workspace member depends on running it",
+      "reason": "third-party crate vendored for a [patch]; its upstream suite is not CactusCode's and no workspace member depends on running it",
       "owner": "release-engineering"
     },
     {
       "glob": "native/core/vendor/ast-grep-core/**",
       "class": "vendor",
-      "reason": "third-party crate vendored for a [patch]; its upstream suite is not Mixdog's and no workspace member depends on running it",
+      "reason": "third-party crate vendored for a [patch]; its upstream suite is not CactusCode's and no workspace member depends on running it",
       "owner": "release-engineering"
     },
     {
       "glob": "native/core/vendor/webrtc/**",
       "class": "vendor",
-      "reason": "third-party crate vendored for a [patch]; its upstream suite is not Mixdog's and no workspace member depends on running it",
+      "reason": "third-party crate vendored for a [patch]; its upstream suite is not CactusCode's and no workspace member depends on running it",
       "owner": "release-engineering"
     },
     {
       "glob": "native/core/vendor/rtc/**",
       "class": "vendor",
-      "reason": "third-party crate vendored for a [patch]; its upstream suite is not Mixdog's and no workspace member depends on running it",
+      "reason": "third-party crate vendored for a [patch]; its upstream suite is not CactusCode's and no workspace member depends on running it",
       "owner": "release-engineering"
     },
     {
       "glob": "native/core/vendor/rtc-ice/**",
       "class": "vendor",
-      "reason": "third-party crate vendored for a [patch]; its upstream suite is not Mixdog's and no workspace member depends on running it",
+      "reason": "third-party crate vendored for a [patch]; its upstream suite is not CactusCode's and no workspace member depends on running it",
       "owner": "release-engineering"
     },
     {
       "glob": "native/core/vendor/rtc-turn/**",
       "class": "vendor",
-      "reason": "third-party crate vendored for a [patch]; its upstream suite is not Mixdog's and no workspace member depends on running it",
+      "reason": "third-party crate vendored for a [patch]; its upstream suite is not CactusCode's and no workspace member depends on running it",
       "owner": "release-engineering"
     },
     {
       "glob": "native/core/vendor/rtc-sctp/**",
       "class": "vendor",
-      "reason": "third-party crate vendored for a [patch]; its upstream suite is not Mixdog's and no workspace member depends on running it",
+      "reason": "third-party crate vendored for a [patch]; its upstream suite is not CactusCode's and no workspace member depends on running it",
       "owner": "release-engineering"
     },
     {
@@ -1275,9 +1275,9 @@
       "owner": "release-engineering"
     },
     {
-      "glob": "native/mixdog-computer/tests/windows_backend.rs",
+      "glob": "native/cactuscode-computer/tests/windows_backend.rs",
       "class": "not-run-in-ci",
-      "reason": "live: every test is #[ignore] and creates windows and injects input on a Windows desktop (MIXDOG_COMPUTER_LIVE_TESTS=1); a hosted runner has none",
+      "reason": "live: every test is #[ignore] and creates windows and injects input on a Windows desktop (CACTUSCODE_COMPUTER_LIVE_TESTS=1); a hosted runner has none",
       "owner": "release-engineering"
     },
     {
@@ -1306,37 +1306,37 @@
       "owner": "release-engineering"
     },
     {
-      "glob": "native/core/crates/mixdog-office-com/tests/*_live.rs",
+      "glob": "native/core/crates/cactuscode-office-com/tests/*_live.rs",
       "class": "not-run-in-ci",
       "reason": "live: every test is #[ignore] and drives real Microsoft Office on a Windows desktop; no hosted runner has Office",
       "owner": "release-engineering"
     },
     {
-      "glob": "native/core/crates/mixdog-core-replays/src/lib.rs",
+      "glob": "native/core/crates/cactuscode-core-replays/src/lib.rs",
       "class": "non-test-target",
       "reason": "helper library of the replay package: [lib] test = false, its replays are the tests/<area> targets",
       "owner": "release-engineering"
     },
     {
-      "glob": "native/core/crates/mixdog-core-session-replays/src/lib.rs",
+      "glob": "native/core/crates/cactuscode-core-session-replays/src/lib.rs",
       "class": "non-test-target",
       "reason": "helper library of the replay package: [lib] test = false, its replays are the tests/<area> targets",
       "owner": "release-engineering"
     },
     {
-      "glob": "native/core/crates/mixdog-mcp/mock/server.rs",
+      "glob": "native/core/crates/cactuscode-mcp/mock/server.rs",
       "class": "helper",
       "reason": "the stdio MCP server binary ([[bin]] test = false) the integration suite starts; it defines no test",
       "owner": "release-engineering"
     },
     {
-      "glob": "native/mixdog-graph/build_rules.rs",
+      "glob": "native/cactuscode-graph/build_rules.rs",
       "class": "helper",
       "reason": "the build script part both graph builds include (build.rs and the core crate); not a test target",
       "owner": "release-engineering"
     },
     {
-      "glob": "native/mixdog-main-native/Cargo.toml",
+      "glob": "native/cactuscode-main-native/Cargo.toml",
       "class": "non-test-target",
       "reason": "Node-API cdylib of the desktop main process; it defines no Rust test",
       "owner": "release-engineering"
@@ -1348,27 +1348,27 @@
       "owner": "release-engineering"
     },
     {
-      "glob": "native/core/crates/mixdog-spawn/Cargo.toml",
+      "glob": "native/core/crates/cactuscode-spawn/Cargo.toml",
       "class": "non-test-target",
-      "reason": "the core's build of native/mixdog-spawn's sources ([lib] test = false); its tests run in the standalone package",
+      "reason": "the core's build of native/cactuscode-spawn's sources ([lib] test = false); its tests run in the standalone package",
       "owner": "release-engineering"
     },
     {
-      "glob": "native/core/crates/mixdog-patch/Cargo.toml",
+      "glob": "native/core/crates/cactuscode-patch/Cargo.toml",
       "class": "non-test-target",
-      "reason": "the core's build of native/mixdog-patch's sources ([lib] test = false); its tests run in the standalone package",
+      "reason": "the core's build of native/cactuscode-patch's sources ([lib] test = false); its tests run in the standalone package",
       "owner": "release-engineering"
     },
     {
-      "glob": "native/core/crates/mixdog-graph/Cargo.toml",
+      "glob": "native/core/crates/cactuscode-graph/Cargo.toml",
       "class": "non-test-target",
-      "reason": "the core's build of native/mixdog-graph's sources ([lib] test = false); its tests run in the standalone package",
+      "reason": "the core's build of native/cactuscode-graph's sources ([lib] test = false); its tests run in the standalone package",
       "owner": "release-engineering"
     },
     {
-      "glob": "native/core/crates/mixdog-secure-desktop/Cargo.toml",
+      "glob": "native/core/crates/cactuscode-secure-desktop/Cargo.toml",
       "class": "non-test-target",
-      "reason": "the core's build of native/mixdog-secure-desktop's sources ([lib] test = false); its tests run in the standalone package",
+      "reason": "the core's build of native/cactuscode-secure-desktop's sources ([lib] test = false); its tests run in the standalone package",
       "owner": "release-engineering"
     },
     {
@@ -1453,7 +1453,7 @@
     ],
     "standalone": [
       {
-        "manifestDir": "native/mixdog-computer",
+        "manifestDir": "native/cactuscode-computer",
         "requires": [
           {
             "anyOf": ["linux/computer/1of1"]
@@ -1467,7 +1467,7 @@
         ]
       },
       {
-        "manifestDir": "native/mixdog-spawn",
+        "manifestDir": "native/cactuscode-spawn",
         "requires": [
           {
             "anyOf": ["linux/spawn/1of1"]
@@ -1481,7 +1481,7 @@
         ]
       },
       {
-        "manifestDir": "native/mixdog-patch",
+        "manifestDir": "native/cactuscode-patch",
         "requires": [
           {
             "anyOf": ["linux/patch/1of1"]
@@ -1489,7 +1489,7 @@
         ]
       },
       {
-        "manifestDir": "native/mixdog-graph",
+        "manifestDir": "native/cactuscode-graph",
         "requires": [
           {
             "anyOf": ["linux/graph/1of1"]
@@ -1497,7 +1497,7 @@
         ]
       },
       {
-        "manifestDir": "native/mixdog-browser-import",
+        "manifestDir": "native/cactuscode-browser-import",
         "requires": [
           {
             "anyOf": ["windows/browser-import/1of1"]
@@ -1505,7 +1505,7 @@
         ]
       },
       {
-        "manifestDir": "native/mixdog-secure-desktop",
+        "manifestDir": "native/cactuscode-secure-desktop",
         "requires": [
           {
             "anyOf": ["windows/secure-desktop/1of1"]
@@ -1513,7 +1513,7 @@
         ]
       },
       {
-        "manifestDir": "native/mixdog-window",
+        "manifestDir": "native/cactuscode-window",
         "requires": [
           {
             "anyOf": ["windows/window/1of1"]
@@ -1537,7 +1537,7 @@
     ],
     "doctests": [
       {
-        "manifestDir": "native/core/crates/mixdog-core-api",
+        "manifestDir": "native/core/crates/cactuscode-core-api",
         "requires": [
           {
             "anyOf": ["linux/core-doctests/1of1#doc"]
@@ -1545,7 +1545,7 @@
         ]
       },
       {
-        "manifestDir": "native/core/crates/mixdog-image-egress",
+        "manifestDir": "native/core/crates/cactuscode-image-egress",
         "requires": [
           {
             "anyOf": ["linux/core-doctests/1of1#doc-image-egress"]
@@ -1570,8 +1570,8 @@
     "core-tests-linux",
     "core-pg",
     "core-build-linux",
-    "mixdogd-linux",
-    "mixdogd-windows",
+    "cactusd-linux",
+    "cactusd-windows",
     "core-lint",
     "core-real"
   ],
@@ -1847,7 +1847,7 @@
       ],
       "uses": [{ "pattern": "^softprops/action-gh-release@", "operation": "create or publish a release" }]
     },
-    "candidateRefs": "refs/mixdog-candidates/",
+    "candidateRefs": "refs/cactuscode-candidates/",
     "draftCleanup": "release.yml#remove-rehearsal-draft",
     "draftWriters": [
       "node scripts/ci/release-state\\.mjs",
@@ -1926,25 +1926,25 @@
     },
     {
       "workflow": "release.yml",
-      "job": "mixdogd-linux-x64",
+      "job": "cactusd-linux-x64",
       "reason": "builds the Linux x64 daemon and relay into run artifacts",
       "owner": "release-engineering"
     },
     {
       "workflow": "release.yml",
-      "job": "mixdogd-macos-arm64",
+      "job": "cactusd-macos-arm64",
       "reason": "builds the macOS arm64 daemon into run artifacts",
       "owner": "release-engineering"
     },
     {
       "workflow": "release.yml",
-      "job": "mixdogd-unix-extra",
+      "job": "cactusd-unix-extra",
       "reason": "builds the Linux arm64 and macOS x64 daemon binaries into run artifacts",
       "owner": "release-engineering"
     },
     {
       "workflow": "release.yml",
-      "job": "mixdogd-windows",
+      "job": "cactusd-windows",
       "reason": "builds the Windows daemon binaries into run artifacts",
       "owner": "release-engineering"
     },
@@ -2029,7 +2029,7 @@
     {
       "workflow": "deploy.yml",
       "job": "native-commit",
-      "reason": "no release-visible effect: writes or deletes only private candidate transport refs (refs/mixdog-candidates/), outside the gate because the gate needs a remote ref to check out; pinned whole in wiring.pinnedJobs",
+      "reason": "no release-visible effect: writes or deletes only private candidate transport refs (refs/cactuscode-candidates/), outside the gate because the gate needs a remote ref to check out; pinned whole in wiring.pinnedJobs",
       "owner": "release-engineering"
     },
     {
@@ -2041,13 +2041,13 @@
     {
       "workflow": "deploy.yml",
       "job": "prepare-app",
-      "reason": "no release-visible effect: writes or deletes only private candidate transport refs (refs/mixdog-candidates/), outside the gate because the gate needs a remote ref to check out; pinned whole in wiring.pinnedJobs",
+      "reason": "no release-visible effect: writes or deletes only private candidate transport refs (refs/cactuscode-candidates/), outside the gate because the gate needs a remote ref to check out; pinned whole in wiring.pinnedJobs",
       "owner": "release-engineering"
     },
     {
       "workflow": "deploy.yml",
       "job": "candidate-cleanup",
-      "reason": "no release-visible effect: writes or deletes only private candidate transport refs (refs/mixdog-candidates/), outside the gate because the gate needs a remote ref to check out; pinned whole in wiring.pinnedJobs",
+      "reason": "no release-visible effect: writes or deletes only private candidate transport refs (refs/cactuscode-candidates/), outside the gate because the gate needs a remote ref to check out; pinned whole in wiring.pinnedJobs",
       "owner": "release-engineering"
     },
     {
@@ -2076,7 +2076,7 @@
     },
     {
       "workflow": "linux-desktop-verify.yml",
-      "job": "mixdogd",
+      "job": "cactusd",
       "reason": "calls a build workflow that makes run artifacts; no release-visible effect",
       "owner": "release-engineering"
     },

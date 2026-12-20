@@ -8,7 +8,7 @@ import test from 'node:test';
 import { createWorkerPool } from './worker-pool.ts';
 import { RESPONSE_MARKER } from './program.ts';
 
-process.env.MIXDOG_COMPUTER_BIN ||= 'mixdog-computer';
+process.env.CACTUSCODE_COMPUTER_BIN ||= 'cactuscode-computer';
 
 const fakeChild = (pid) =>
   Object.assign(new EventEmitter(), {
@@ -26,7 +26,7 @@ const fakeChild = (pid) =>
   });
 
 async function fakePool(t) {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-worker-pool-sessions-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-worker-pool-sessions-'));
   const workers = [];
   const retired = [];
   const pool = createWorkerPool({

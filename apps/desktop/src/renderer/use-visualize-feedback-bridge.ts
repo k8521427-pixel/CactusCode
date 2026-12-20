@@ -197,7 +197,7 @@ export function useVisualizeFeedbackBridge({
   // Desktop: main runs the page script in each loaded HTML pane (a remote
   // client inlines it into the pane's document instead).
   useEffect(() => {
-    const attach = window.mixdogDesktop?.visualizeFeedbackAttach;
+    const attach = window.cactuscodeDesktop?.visualizeFeedbackAttach;
     if (!body || !attach) return;
     const onLoad = (event: Event) => {
       const frame = event.target;

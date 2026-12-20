@@ -22,9 +22,9 @@ const SNAPSHOT = {
   inputs: '',
   themeId: 'basic',
   skin: {
-    attributes: { 'data-mixdog-skin': 'spring-window', 'data-mixdog-skin-plate': 'light' },
+    attributes: { 'data-cactuscode-skin': 'spring-window', 'data-cactuscode-skin-plate': 'light' },
     vars: VARS,
-    image: { custom: 'mixdog.desktop.skin-custom-image.v1' },
+    image: { custom: 'cactuscode.desktop.skin-custom-image.v1' },
   },
   userTheme: null,
 };
@@ -50,7 +50,7 @@ test('the first screenshot after a reload is already skinned: the picture is nev
   await page.setViewport({ width: 320, height: 240 });
   await page.setRequestInterception(true);
   page.on('request', (request) =>
-    request.url() === 'https://mixdog.test/'
+    request.url() === 'https://cactuscode.test/'
       ? request.respond({ status: 200, contentType: 'text/html', body: html })
       : request.respond({ status: 404, body: '' })
   );
@@ -74,29 +74,29 @@ test('the first screenshot after a reload is already skinned: the picture is nev
     );
     return dataUrl;
   };
-  await page.goto('https://mixdog.test/', { waitUntil: 'domcontentloaded' });
+  await page.goto('https://cactuscode.test/', { waitUntil: 'domcontentloaded' });
   await page.evaluate(
     (snapshot, picture) => {
       // boot.js resolves the appearance inputs itself (the browser's colour scheme included).
       localStorage.setItem(
-        'mixdog.desktop.skin-boot.v1',
-        JSON.stringify({ ...snapshot, inputs: window.mixdogThemeInputs() })
+        'cactuscode.desktop.skin-boot.v1',
+        JSON.stringify({ ...snapshot, inputs: window.cactuscodeThemeInputs() })
       );
-      localStorage.setItem('mixdog.desktop.skin-custom-image.v1', picture);
+      localStorage.setItem('cactuscode.desktop.skin-custom-image.v1', picture);
     },
     SNAPSHOT,
     RED
   );
 
   await page.reload({ waitUntil: 'domcontentloaded' });
-  const skinned = await page.evaluate(() => document.documentElement.dataset.mixdogSkin);
+  const skinned = await page.evaluate(() => document.documentElement.dataset.cactuscodeSkin);
   assert.equal(skinned, 'spring-window', 'boot.js painted the skin before anything else ran');
   const [r, g, b] = await pixel();
   // Red picture under a white wash (frame 40% + veil 22%): clearly lifted, not the bare picture.
   assert.ok(r > 200 && g > 90 && b > 90, `first frame is picture under its plates, got ${r},${g},${b}`);
 
   // Sensitivity: the same page without the boot wash shows the picture bare.
-  await page.evaluate(() => document.getElementById('mixdog-boot-skin').remove());
+  await page.evaluate(() => document.getElementById('cactuscode-boot-skin').remove());
   const [bareR, bareG] = await pixel();
   assert.ok(bareR > 240 && bareG < 20, `without the wash the picture is bare, got ${bareR},${bareG}`);
 });

@@ -1,7 +1,7 @@
 /** Sites treat the app and Electron tokens as an unsupported or automated browser. The brands stay the engine's own: Cloudflare Turnstile fails verification (error 600010) when they disagree with the user agent. */
 export function browserPartitionUserAgent(defaultAgent: string): string {
   return defaultAgent
-    .replace(/\s*\b(?:mixdog[\w-]*|Electron)\/\S+/gi, '')
+    .replace(/\s*\b(?:cactuscode[\w-]*|Electron)\/\S+/gi, '')
     .replace(/\bChrome\/(\d+)[\d.]*/, 'Chrome/$1.0.0.0')
     .replace(/\s{2,}/g, ' ')
     .trim();

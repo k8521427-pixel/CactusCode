@@ -1,0 +1,65 @@
+[
+  {
+    "name": "socket.http",
+    "symbolType": "module",
+    "isImport": true,
+    "isExported": false,
+    "cactuscodeKind": "import"
+  },
+  {
+    "name": "json",
+    "symbolType": "module",
+    "isImport": true,
+    "isExported": false,
+    "cactuscodeKind": "import"
+  },
+  {
+    "name": "config.loader",
+    "symbolType": "module",
+    "isImport": true,
+    "isExported": false,
+    "cactuscodeKind": "import"
+  },
+  {
+    "name": "greet",
+    "symbolType": "function",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "function"
+  },
+  {
+    "name": "helper",
+    "symbolType": "function",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "function"
+  },
+  {
+    "name": "encode",
+    "symbolType": "function",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "function"
+  },
+  {
+    "name": "reset",
+    "symbolType": "function",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "function"
+  },
+  {
+    "name": "deep",
+    "symbolType": "function",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "function"
+  },
+  {
+    "name": "run",
+    "symbolType": "function",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "function"
+  }
+]

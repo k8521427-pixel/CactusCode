@@ -16,7 +16,7 @@ test('a profile the process made is removed, so a failed run leaves nothing behi
 });
 
 test('a runner-owned profile is left to the runner, which removes it when the process is killed', async () => {
-  const owned = mkdtempSync(join(tmpdir(), 'mixdog-profile-owner-'));
+  const owned = mkdtempSync(join(tmpdir(), 'cactuscode-profile-owner-'));
   try {
     const profile = disposableProfile({ [PROFILE_DIR_ENV]: owned });
     assert.equal(profile.dir, owned);

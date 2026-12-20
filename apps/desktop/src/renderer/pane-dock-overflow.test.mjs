@@ -6,14 +6,14 @@ import { installTestDom } from './test-support/test-dom.mjs';
 const ANDROID_PHONE =
   'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36';
 const ELECTRON_DESKTOP =
-  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) mixdog/1.0.0 Chrome/130.0.0.0 Electron/33.0.0 Safari/537.36';
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) cactuscode/1.0.0 Chrome/130.0.0.0 Electron/33.0.0 Safari/537.36';
 const LABELS = { visualize: 'Visualize', browser: 'Browser', terminal: 'Terminal' };
 const LEAF = 'leaf-overflow';
 
 function install(userAgent) {
   const installed = installTestDom(null, {
     html: '<!doctype html><html><body><div id="root"></div></body></html>',
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
     expose: ['Element', 'HTMLElement', 'Node', 'KeyboardEvent', 'MouseEvent', 'Event', 'CustomEvent'],
     globals: { navigator: { userAgent, platform: 'Linux armv8l', maxTouchPoints: 5 } },
   });
@@ -117,10 +117,10 @@ test('the phone header shows find, Visualize and ⋯; the other panels open and 
 test('a panel the user hid stays out of ⋯, a session without Visualize has no slot, and nothing under ⋯ drops it', async () => {
   const hidden = await mountStrip({ groups: [['browser'], ['terminal']] });
   try {
-    hidden.document.defaultView.localStorage.setItem('mixdog.desktop.hidden-dock-icons.v1', '["browser"]');
+    hidden.document.defaultView.localStorage.setItem('cactuscode.desktop.hidden-dock-icons.v1', '["browser"]');
     await act(async () =>
       hidden.document.defaultView.dispatchEvent(
-        new hidden.document.defaultView.StorageEvent('storage', { key: 'mixdog.desktop.hidden-dock-icons.v1' })
+        new hidden.document.defaultView.StorageEvent('storage', { key: 'cactuscode.desktop.hidden-dock-icons.v1' })
       )
     );
     assert.deepEqual(hidden.strip(), ['Find in conversation', 'More']);

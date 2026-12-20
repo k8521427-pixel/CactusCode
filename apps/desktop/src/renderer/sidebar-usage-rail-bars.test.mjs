@@ -169,7 +169,7 @@ test('the rail defaults to the longest period only without a stored choice', asy
   installTestDom(t, { expose: ['HTMLElement', 'Node'], rootId: 'root' });
   const { readRailPrefs } = await import('./use-usage-rail-pin.ts');
   assert.equal(readRailPrefs().bars, 'long');
-  window.localStorage.setItem('mixdog.desktop.usage-rail-prefs.v2', JSON.stringify({ bars: 'short-long' }));
+  window.localStorage.setItem('cactuscode.desktop.usage-rail-prefs.v2', JSON.stringify({ bars: 'short-long' }));
   assert.equal(readRailPrefs().bars, 'short-long');
 });
 

@@ -206,7 +206,7 @@ jobs:
           }
 
           // The graph search binary is the one native tool still released on
-          // its own. mixdog-patch and mixdog-spawn are libraries of the core
+          // its own. cactuscode-patch and cactuscode-spawn are libraries of the core
           // (the Rust workspace links them; nothing starts a binary of theirs),
           // so no release is cut for them. Their last releases and manifests
           // stay as published: an installed app of an older version fetches
@@ -215,9 +215,9 @@ jobs:
           const graph = component({
             name: 'graph',
             manifestPath: 'src/runtime/agent/orchestrator/tools/graph-manifest.json',
-            cargoPath: 'native/mixdog-graph/Cargo.toml',
+            cargoPath: 'native/cactuscode-graph/Cargo.toml',
             tagPrefix: 'graph-v',
-            paths: ['native/mixdog-graph'],
+            paths: ['native/cactuscode-graph'],
           });
           // native=skip reuses the pinned manifest. That is only safe while no
           // native source moved since the release the manifest pins; otherwise
@@ -288,7 +288,7 @@ jobs:
         run: node scripts/mobile-release.mjs plan
 
   # The commit the native release workers publish from: the deploy's commit with the native version bump, made here and written to no
-  # branch and no tag. When it differs from the deploy's commit it is pushed to refs/mixdog-candidates/<run>/native only, a ref no
+  # branch and no tag. When it differs from the deploy's commit it is pushed to refs/cactuscode-candidates/<run>/native only, a ref no
   # workflow, release or update feed reads, so the workers can check it out by SHA. The commit is deterministic (the bot
   # identity and the deploy commit's date), so a deploy re-run from the same commit makes the same SHA and finds its own graph tag.
   native-commit:
@@ -297,7 +297,7 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 15
     permissions:
-      contents: write # the candidate ref only (scripts/ci/coverage/wiring.mjs: a candidate writer pushes refs/mixdog-candidates/ and nothing else)
+      contents: write # the candidate ref only (scripts/ci/coverage/wiring.mjs: a candidate writer pushes refs/cactuscode-candidates/ and nothing else)
     outputs:
       sha: ${{ steps.bump.outputs.sha || steps.keep.outputs.sha }}
     steps:
@@ -332,7 +332,7 @@ jobs:
           // The core builds the tool's library through a mirror package of the
           // same name inside its workspace (native/core/crates/<name>), which
           // restates [package] version; both are bumped together or the
-          // mixdog-testkit native_mirrors test fails and mixdogd is compiled with
+          // cactuscode-testkit native_mirrors test fails and cactusd is compiled with
           // a CARGO_PKG_VERSION that is not the released tool's.
           function setCargoVersion(name, directory, version) {
             const tomlPath = `${directory}/Cargo.toml`;
@@ -352,12 +352,12 @@ jobs:
             setLockVersion(coreLockPath);
           }
           if (process.env.GRAPH_BUMP === 'true') {
-            setCargoVersion('mixdog-graph', 'native/mixdog-graph', process.env.GRAPH_VERSION);
+            setCargoVersion('cactuscode-graph', 'native/cactuscode-graph', process.env.GRAPH_VERSION);
           }
           NODE
 
-          git add native/mixdog-graph/Cargo.toml native/mixdog-graph/Cargo.lock \
-            native/core/crates/mixdog-graph/Cargo.toml native/core/Cargo.lock
+          git add native/cactuscode-graph/Cargo.toml native/cactuscode-graph/Cargo.lock \
+            native/core/crates/cactuscode-graph/Cargo.toml native/core/Cargo.lock
           if ! git diff --cached --quiet; then
             DATE=$(git show -s --format=%cI "$BASE")
             GIT_AUTHOR_DATE="$DATE" GIT_COMMITTER_DATE="$DATE" \
@@ -365,7 +365,7 @@ jobs:
               commit -m "chore(native): prepare incremental release assets"
           fi
           SHA=$(git rev-parse HEAD)
-          if [[ "$SHA" != "$BASE" ]]; then git push origin "${SHA}:refs/mixdog-candidates/${GITHUB_RUN_ID}/native"; fi
+          if [[ "$SHA" != "$BASE" ]]; then git push origin "${SHA}:refs/cactuscode-candidates/${GITHUB_RUN_ID}/native"; fi
           echo "sha=$SHA" >> "$GITHUB_OUTPUT"
 
   # The native version bump above changes the native sources the old-glibc
@@ -432,7 +432,7 @@ jobs:
       sha: ${{ needs.native-commit.outputs.sha }}
 
   # The app's release commit: the native commit with the manifests the workers left, the synchronized app version and the stamped
-  # changelogs. Like native-commit it writes no branch and no tag: it is pushed to refs/mixdog-candidates/<run>/app only, and
+  # changelogs. Like native-commit it writes no branch and no tag: it is pushed to refs/cactuscode-candidates/<run>/app only, and
   # release.yml gates exactly this SHA before it moves the default branch and creates the app tag (push-release-refs). A worker is
   # accepted as skipped only when the plan did not ask for it, or in a rehearsal, which runs none.
   prepare-app:
@@ -450,7 +450,7 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 15
     permissions:
-      contents: write # the candidate ref only (scripts/ci/coverage/wiring.mjs: a candidate writer pushes refs/mixdog-candidates/ and nothing else)
+      contents: write # the candidate ref only (scripts/ci/coverage/wiring.mjs: a candidate writer pushes refs/cactuscode-candidates/ and nothing else)
     outputs:
       sha: ${{ steps.release.outputs.sha }}
     steps:
@@ -513,7 +513,7 @@ jobs:
             npm --prefix apps/desktop version "$VERSION" --no-git-tag-version --ignore-scripts
             npm --prefix apps/relay version "$VERSION" --no-git-tag-version --ignore-scripts
           fi
-          # The Rust workspace carries the release version too (`mixdogd --version`,
+          # The Rust workspace carries the release version too (`cactusd --version`,
           # the server manifest); one script sets it and the check proves the three agree.
           node scripts/set-core-version.mjs "$VERSION"
           node scripts/check-release-version.mjs
@@ -552,7 +552,7 @@ jobs:
           git add package.json package-lock.json CHANGELOG.md changelog \
             apps/desktop/package.json apps/desktop/package-lock.json \
             apps/relay/package.json apps/relay/package-lock.json \
-            native/core/Cargo.toml native/core/Cargo.lock native/mixdog-main-native/Cargo.lock native/mixdog-spawn/Cargo.lock \
+            native/core/Cargo.toml native/core/Cargo.lock native/cactuscode-main-native/Cargo.lock native/cactuscode-spawn/Cargo.lock \
             src/runtime/memory/data/runtime-manifest.json \
             src/runtime/channels/data/voice-runtime-manifest.json \
             src/runtime/agent/orchestrator/tools/graph-manifest.json
@@ -560,7 +560,7 @@ jobs:
             DATE=$(git show -s --format=%cI "$BASE")
             GIT_AUTHOR_DATE="$DATE" GIT_COMMITTER_DATE="$DATE" \
               git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-              commit -m "mixdog ${TAG}"
+              commit -m "cactuscode ${TAG}"
           fi
           test -z "$(git status --porcelain)"
           SHA=$(git rev-parse HEAD)
@@ -571,7 +571,7 @@ jobs:
             echo "::error::${TAG} already names ${REMOTE}, not this release commit ${SHA}; a release tag is never moved. Release the next version instead."
             exit 1
           fi
-          if [[ "$SHA" != "$BASE" ]]; then git push origin "${SHA}:refs/mixdog-candidates/${GITHUB_RUN_ID}/app"; fi
+          if [[ "$SHA" != "$BASE" ]]; then git push origin "${SHA}:refs/cactuscode-candidates/${GITHUB_RUN_ID}/app"; fi
           echo "sha=$SHA" >> "$GITHUB_OUTPUT"
 
   release:
@@ -605,7 +605,7 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 5
     permissions:
-      contents: write # deletes refs/mixdog-candidates/<run>/* only
+      contents: write # deletes refs/cactuscode-candidates/<run>/* only
     steps:
       - name: Delete this run's candidate refs
         env:
@@ -613,11 +613,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          gh api "repos/${GITHUB_REPOSITORY}/git/matching-refs/mixdog-candidates/${GITHUB_RUN_ID}/" --jq '.[].ref' > /tmp/candidates
+          gh api "repos/${GITHUB_REPOSITORY}/git/matching-refs/cactuscode-candidates/${GITHUB_RUN_ID}/" --jq '.[].ref' > /tmp/candidates
           while IFS= read -r ref; do
-            name=${ref#"refs/mixdog-candidates/${GITHUB_RUN_ID}/"}
+            name=${ref#"refs/cactuscode-candidates/${GITHUB_RUN_ID}/"}
             [[ "$name" != "$ref" && "$name" != */* ]]
-            gh api --method DELETE "repos/${GITHUB_REPOSITORY}/git/refs/mixdog-candidates/${GITHUB_RUN_ID}/${name}"
+            gh api --method DELETE "repos/${GITHUB_REPOSITORY}/git/refs/cactuscode-candidates/${GITHUB_RUN_ID}/${name}"
           done < /tmp/candidates
 
   # Last job: confirm what users will actually see once publish and the relay

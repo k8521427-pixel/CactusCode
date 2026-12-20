@@ -63,7 +63,7 @@ test('invocations clear stale errors, retain results, and report failures withou
   await hook.render({ ...options, error: 'request failed', connected: false });
   assert.deepEqual(hook.current.errors, ['request failed']);
   await hook.render({ ...options, connected: false });
-  assert.deepEqual(hook.current.errors, ['Desktop bridge is unavailable. Open this renderer inside Mixdog Desktop.']);
+  assert.deepEqual(hook.current.errors, ['Desktop bridge is unavailable. Open this renderer inside CactusCode Desktop.']);
 });
 
 test('session activity preserves pinned titles, reconciles readiness, and does not re-render on resume', async (t) => {

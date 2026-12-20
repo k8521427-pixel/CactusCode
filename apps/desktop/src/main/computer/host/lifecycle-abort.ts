@@ -37,13 +37,13 @@ export async function cleanupAbortedInput(
   if (!sweep && !recovery?.targetWindowId && ledgers.length === 0) return true;
   const confirmed = await new Promise<boolean>((resolve) => {
     const abortEnvironment = {
-      MIXDOG_ABORT_LEDGERS: ledgers.join('|'),
-      MIXDOG_ABORT_TARGET: restoreDesktop ? recovery?.targetWindowId || '' : '',
-      MIXDOG_ABORT_RESTORE: restoreDesktop ? recovery?.restoreWindowId || '' : '',
-      MIXDOG_ABORT_CURSOR_X: String(recovery?.cursorX ?? 0),
-      MIXDOG_ABORT_CURSOR_Y: String(recovery?.cursorY ?? 0),
+      CACTUSCODE_ABORT_LEDGERS: ledgers.join('|'),
+      CACTUSCODE_ABORT_TARGET: restoreDesktop ? recovery?.targetWindowId || '' : '',
+      CACTUSCODE_ABORT_RESTORE: restoreDesktop ? recovery?.restoreWindowId || '' : '',
+      CACTUSCODE_ABORT_CURSOR_X: String(recovery?.cursorX ?? 0),
+      CACTUSCODE_ABORT_CURSOR_Y: String(recovery?.cursorY ?? 0),
     };
-    // The release runs from a fresh mixdog-computer process.
+    // The release runs from a fresh cactuscode-computer process.
     const child = spawn(computerNativeBinary(), ['--abort-cleanup'], {
       windowsHide: true,
       stdio: 'ignore',

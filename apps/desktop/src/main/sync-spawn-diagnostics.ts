@@ -3,7 +3,7 @@ import { join } from 'node:path';
 const SLOW_SYNC_SPAWN_MS = 150;
 const SPAWN_NAMES = ['spawnSync', 'execSync', 'execFileSync'] as const;
 
-/** Perf triage (MIXDOG_DESKTOP_PERF=1): any synchronous child process spawned
+/** Perf triage (CACTUSCODE_DESKTOP_PERF=1): any synchronous child process spawned
  *  on the MAIN thread freezes the event loop (timers, IPC, transitions) for its
  *  full runtime while showing near-zero CPU. Attributes every long sync spawn
  *  to its caller in `desktop-perf.log` under the profile directory. */
@@ -48,8 +48,8 @@ export function installSyncSpawnDiagnostics(userDataPath: () => string): void {
       }
     };
     const installed = SPAWN_NAMES.map(wrap).some(Boolean);
-    if (!installed) console.warn('Mixdog desktop sync-spawn diagnostics disabled: exports are read-only.');
+    if (!installed) console.warn('CactusCode desktop sync-spawn diagnostics disabled: exports are read-only.');
   })().catch((error) => {
-    console.warn('Mixdog desktop sync-spawn diagnostics disabled:', error instanceof Error ? error.name : 'Error');
+    console.warn('CactusCode desktop sync-spawn diagnostics disabled:', error instanceof Error ? error.name : 'Error');
   });
 }

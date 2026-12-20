@@ -42,7 +42,7 @@ function mount(t, { sessions, pool = [], stored = [] }) {
   window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
   // The Agents section is hidden by default; these tests opt in like a user.
   const host = { order: ['shown:agents', ...stored], calls: [] };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listAgentPool: async () => pool,
     subscribeAgentPool: () => () => {},
     invokeCapability: async ({ capability, args }) => {

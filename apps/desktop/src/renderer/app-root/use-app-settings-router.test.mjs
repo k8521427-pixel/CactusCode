@@ -12,7 +12,7 @@ async function mountRouter() {
     expose: ['navigator', 'HTMLElement', 'Event', 'CustomEvent'],
     actEnvironment: false,
   });
-  globalThis.window.mixdogDesktop = {
+  globalThis.window.cactuscodeDesktop = {
     getRemoteAccessInfo: async () => null,
   };
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -25,7 +25,7 @@ async function mountRouter() {
     mountedPanel: null,
     loadedPanel: null,
   };
-  window.__mixdogSidebarPanelLoader = () => new Promise(() => {});
+  window.__cactuscodeSidebarPanelLoader = () => new Promise(() => {});
 
   const hook = { current: null };
   function TestHarness() {

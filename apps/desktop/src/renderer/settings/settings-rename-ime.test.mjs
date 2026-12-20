@@ -34,7 +34,7 @@ async function openRenamePromptInSettings(t) {
     expose: ['HTMLElement', 'Node', 'Element', 'KeyboardEvent', 'MutationObserver'],
   });
   window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
-  window.mixdogDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {} };
+  window.cactuscodeDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {} };
   globalThis.React = React;
   const { SettingsView } = await import('./SettingsView');
   const { SettingsConfirmDialog } = await import('./capability-controls');
@@ -51,7 +51,7 @@ async function openRenamePromptInSettings(t) {
     )
   );
   // The prompt mounts inside the settings dialog, as a rename prompt does.
-  const slot = document.querySelector('.mixdog-settings').appendChild(document.createElement('div'));
+  const slot = document.querySelector('.cactuscode-settings').appendChild(document.createElement('div'));
   const promptRoot = createRoot(slot);
   await act(async () =>
     promptRoot.render(

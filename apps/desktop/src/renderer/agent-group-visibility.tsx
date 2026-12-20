@@ -4,10 +4,10 @@ import { t } from './i18n';
 import { sectionLabel } from './agent-section-order';
 import { PANE_TOGGLE_IDS, RETAIN_CHOICES, type PaneToggleId, type RetainChoice } from './bot-order-store';
 
-const STORAGE_KEY = 'mixdog.agent-hidden-groups';
+const STORAGE_KEY = 'cactuscode.agent-hidden-groups';
 const stores = new WeakMap<Window, ReturnType<typeof createStore>>();
 /** The dock header and the title-less pane toolbar control the same tree. */
-export const AGENT_GROUP_EXPANSION_EVENT = 'mixdog:agent-group-expansion';
+export const AGENT_GROUP_EXPANSION_EVENT = 'cactuscode:agent-group-expansion';
 
 function parseIds(value: string | null): ReadonlySet<string> {
   try {

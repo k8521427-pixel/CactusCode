@@ -1,9 +1,9 @@
-// Records what a RUNNING mixdogd answers to the phone's chat requests that Node answers with a refusal or an "unknown" (the cases of
+// Records what a RUNNING cactusd answers to the phone's chat requests that Node answers with a refusal or an "unknown" (the cases of
 // remote-protocol-chat.recorded.json whose core side was only scripted): an abort of an idle thread, a submit of an empty prompt, a start of
 // an unregistered Project, the home of an unknown agent, a secret for a request the core never minted. Each case keeps the request the
 // phone's adapter sends (the route it takes) and the core's whole reply or error body, as the core sent it.
 //
-// Usage: node remote-protocol-chat-refusals.record.mjs <mixdogd.exe> <out file>   (MIXDOG_PG_RUNTIME_ARCHIVE = the win32-x64 PostgreSQL runtime tar.gz)
+// Usage: node remote-protocol-chat-refusals.record.mjs <cactusd.exe> <out file>   (CACTUSCODE_PG_RUNTIME_ARCHIVE = the win32-x64 PostgreSQL runtime tar.gz)
 // The out file is installed as the fixture by remote-protocol-chat-fixtures.mjs (`refusals`).
 // Every wait has a deadline that names what it waits for (the harness deadline), and nothing waits for time.
 import { mkdirSync } from 'node:fs';
@@ -15,7 +15,7 @@ import { CLIENT_VERSION, openRecording } from './remote-protocol-chat-record-cor
 const [bin, outFile] = process.argv.slice(2);
 if (!outFile)
   throw new Error(
-    'usage: <mixdogd.exe> <out file> (MIXDOG_PG_RUNTIME_ARCHIVE names the win32-x64 PostgreSQL runtime tar.gz)'
+    'usage: <cactusd.exe> <out file> (CACTUSCODE_PG_RUNTIME_ARCHIVE names the win32-x64 PostgreSQL runtime tar.gz)'
   );
 // One run, one owned storage folder, one teardown (remote-protocol-chat-record-core.mjs): a dev core of THIS checkout, the public harness, and
 // everything started is ended on every path, the ones before the core serves included.
@@ -124,7 +124,7 @@ try {
     // The capture's identities (binary, its sources, recorder, public harness), refused if any moved during the run.
     manifest: recording.finish({
       source:
-        'running mixdogd serve, isolated env (the public harness remote-protocol-chat-harness/lib, pinned above), driven over the WebSocket JSON-RPC protocol',
+        'running cactusd serve, isolated env (the public harness remote-protocol-chat-harness/lib, pinned above), driven over the WebSocket JSON-RPC protocol',
     }),
     thread: threadId,
     project,

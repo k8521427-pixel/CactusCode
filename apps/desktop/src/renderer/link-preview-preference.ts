@@ -1,5 +1,5 @@
-const LINK_PREVIEW_KEY = 'mixdog.desktop.link-preview.v1';
-const CHANGE_EVENT = 'mixdog:link-preview-changed';
+const LINK_PREVIEW_KEY = 'cactuscode.desktop.link-preview.v1';
+const CHANGE_EVENT = 'cactuscode:link-preview-changed';
 let fallbackEnabled = true;
 
 export function getLinkPreview(): boolean {

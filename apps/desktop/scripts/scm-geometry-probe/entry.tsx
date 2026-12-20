@@ -96,7 +96,7 @@ const MANY_BRANCHES = [
 /** Switched per scenario by `measure`. */
 let branchMode: 'few' | 'many' = 'few';
 
-(window as unknown as { mixdogDesktop: unknown }).mixdogDesktop = {
+(window as unknown as { cactuscodeDesktop: unknown }).cactuscodeDesktop = {
   gitStatus: async () => (rowMode === 'many' ? manyStatus : status),
   // History surface: long subjects, ref badges and an unpushed head — the
   // exact content that used to wrap the rows into 3-4 lines.
@@ -130,7 +130,7 @@ let branchMode: 'few' | 'many' = 'few';
         hash: 'ccccccccccccddddddddddddeeeeeeeeeeeeffff',
         shortHash: 'ccccccc',
         subject: 'Fix',
-        author: 'mixdog-bot',
+        author: 'cactuscode-bot',
         when: 'yesterday',
         authoredAt: '2026-07-30T10:00:00.000Z',
         pushed: true,
@@ -182,7 +182,7 @@ function Probe() {
         <span className="utility-dock-header-actions utility-dock-scm-actions" ref={setSlot} />
       </header>
       <SourceControlDock
-        projectPath="C:\\work\\mixdog"
+        projectPath="C:\\work\\cactuscode"
         status={rows === 'many' ? manyStatus : status}
         statusReady={true}
         loading={false}
@@ -196,9 +196,9 @@ function Probe() {
           <OpenSelect
             ariaLabel="Switch project"
             className="dock-project-select"
-            value="C:\\work\\mixdog"
+            value="C:\\work\\cactuscode"
             options={[
-              { value: 'C:\\work\\mixdog', label: 'mixdog' },
+              { value: 'C:\\work\\cactuscode', label: 'cactuscode' },
               { value: 'C:\\work\\other', label: 'other' },
             ]}
             onChange={() => {}}

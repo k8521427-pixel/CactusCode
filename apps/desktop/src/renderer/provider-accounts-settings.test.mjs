@@ -210,7 +210,7 @@ test('model filtering accepts every advertised provider kind and removes disable
       'cursor-oauth',
       'antigravity-oauth',
     ],
-    local: ['mixdog-local'],
+    local: ['cactuscode-local'],
   };
   const models = Object.values(groups)
     .flat()

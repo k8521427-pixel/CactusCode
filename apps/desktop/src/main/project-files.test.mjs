@@ -36,7 +36,7 @@ import {
 } from './project-files.ts';
 
 test('stat tells a folder from a file', async (t) => {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-project-stat-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-project-stat-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   await mkdir(join(root, 'dir'));
   await writeFile(join(root, 'file.txt'), 'x');
@@ -47,7 +47,7 @@ test('stat tells a folder from a file', async (t) => {
 });
 
 test('project file operations reject symlink and junction escapes', async (t) => {
-  const fixture = await mkdtemp(join(tmpdir(), 'mixdog-project-path-'));
+  const fixture = await mkdtemp(join(tmpdir(), 'cactuscode-project-path-'));
   t.after(() => rm(fixture, { recursive: true, force: true }));
   const root = join(fixture, 'project');
   const outside = join(fixture, 'outside');
@@ -69,13 +69,13 @@ test('a drive or filesystem root accepts its children, and a folder root still r
   assert.equal(projectEntryPathIn(driveRoot, top), join(driveRoot, top));
   assert.equal(projectEntryPathIn(driveRoot, ''), driveRoot);
   assert.equal((await statProjectFileIn(driveRoot, top)).directory, true);
-  const fixture = await mkdtemp(join(tmpdir(), 'mixdog-project-driveroot-'));
+  const fixture = await mkdtemp(join(tmpdir(), 'cactuscode-project-driveroot-'));
   t.after(() => rm(fixture, { recursive: true, force: true }));
   assert.throws(() => projectEntryPathIn(fixture, '../elsewhere'), /outside the project/);
 });
 
 test('the project-root guard holds when the caller passes an unresolved root', async (t) => {
-  const fixture = await mkdtemp(join(tmpdir(), 'mixdog-project-root-'));
+  const fixture = await mkdtemp(join(tmpdir(), 'cactuscode-project-root-'));
   t.after(() => rm(fixture, { recursive: true, force: true }));
   const root = join(fixture, 'project');
   await mkdir(join(root, 'dir'), { recursive: true });
@@ -86,7 +86,7 @@ test('the project-root guard holds when the caller passes an unresolved root', a
 });
 
 test('text over 1 MB opens read-only up to 10 MB; beyond that it falls back', async (t) => {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-project-large-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-project-large-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   await writeFile(join(root, 'small.txt'), 'x'.repeat(1_048_576));
   await writeFile(join(root, 'mid.txt'), 'y'.repeat(1_048_577));
@@ -113,7 +113,7 @@ test('text over 1 MB opens read-only up to 10 MB; beyond that it falls back', as
 });
 
 test('project directory listing does not hide entries after 500', async (t) => {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-project-list-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-project-list-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   await Promise.all(
     Array.from({ length: 501 }, (_, index) => writeFile(join(root, `file-${String(index).padStart(3, '0')}.txt`), ''))
@@ -137,7 +137,7 @@ function faultyHandle(handle, fault) {
 }
 
 test('a failure after the current file was modified restores it with the earlier files', async (t) => {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-project-batch-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-project-batch-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   await writeFile(join(root, 'a.txt'), 'alpha');
   await writeFile(join(root, 'b.txt'), 'bravo');
@@ -166,7 +166,7 @@ test('a failure after the current file was modified restores it with the earlier
 });
 
 test('a single-file save that fails part-way leaves the original intact', async (t) => {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-project-single-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-project-single-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const original = 'a much longer original text';
   await writeFile(join(root, 'a.txt'), original);
@@ -193,7 +193,7 @@ test('a single-file save that fails part-way leaves the original intact', async 
 });
 
 test('a single-file save whose restore also fails says so', async (t) => {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-project-single-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-project-single-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   await writeFile(join(root, 'a.txt'), 'alpha');
   const openFile = async (absolute) =>
@@ -209,7 +209,7 @@ test('a single-file save whose restore also fails says so', async (t) => {
 });
 
 test('a restore that fails is reported', async (t) => {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-project-batch-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-project-batch-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   await writeFile(join(root, 'a.txt'), 'alpha');
   const openFile = async (absolute) =>
@@ -225,7 +225,7 @@ test('a restore that fails is reported', async (t) => {
 });
 
 test('a partial write is completed before the file is truncated', async (t) => {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-project-short-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-project-short-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const file = join(root, 'a.txt');
   await writeFile(file, 'a much longer original text');
@@ -247,7 +247,7 @@ test('a partial write is completed before the file is truncated', async (t) => {
 });
 
 test('a save is flushed through the file own handle before it is reported committed', async (t) => {
-  const fixture = await mkdtemp(join(tmpdir(), 'mixdog-project-sync-'));
+  const fixture = await mkdtemp(join(tmpdir(), 'cactuscode-project-sync-'));
   t.after(() => rm(fixture, { recursive: true, force: true }));
   const file = join(fixture, 'source.ts');
   await writeFile(file, 'old');
@@ -273,7 +273,7 @@ test('a save is flushed through the file own handle before it is reported commit
 const OLD_TEXT = 'a much longer old content';
 
 async function identityFixture(t) {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-project-identity-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-project-identity-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   return root;
 }

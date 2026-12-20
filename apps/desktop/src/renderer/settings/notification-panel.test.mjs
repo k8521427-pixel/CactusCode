@@ -145,7 +145,7 @@ test('a paired device starts on itself', async (t) => {
     {},
     {
       prepare: (window) => {
-        window.mixdogRemoteServer = 'relay';
+        window.cactuscodeRemoteServer = 'relay';
       },
     }
   );
@@ -165,11 +165,11 @@ test('an SSH window does not load or offer notification preferences', async (t) 
     {},
     {
       prepare: (window) => {
-        window.mixdogDesktop = made.api;
+        window.cactuscodeDesktop = made.api;
       },
     }
   );
-  await act(async () => window.dispatchEvent(new window.CustomEvent('mixdog:setup-changed')));
+  await act(async () => window.dispatchEvent(new window.CustomEvent('cactuscode:setup-changed')));
   assert.equal(read.mock.callCount(), 0);
   assert.equal(document.getElementById('root').textContent, '');
   assert.deepEqual(made.calls, []);
@@ -471,7 +471,7 @@ test('the Connection tab lists devices without a notification line', async (t) =
     id,
     name,
     platform: 'Android',
-    browser: 'Mixdog App',
+    browser: 'CactusCode App',
     createdAt: 1,
     lastSeenAt: 2,
     online: true,

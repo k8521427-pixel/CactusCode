@@ -13,18 +13,18 @@ import {
   backupUserDataAsync,
   ensureUserDataInitialized,
   hasUserDataInitMarker,
-  loadLatestMixdogConfigFromBackup,
+  loadLatestCactusCodeConfigFromBackup,
   markUserDataInitialized,
 } from './user-data-guard.mjs';
 
-process.env.MIXDOG_SETUP_QUIET = '1';
-delete process.env.MIXDOG_SKIP_USER_DATA_BACKUP;
+process.env.CACTUSCODE_SETUP_QUIET = '1';
+delete process.env.CACTUSCODE_SKIP_USER_DATA_BACKUP;
 
 function sandbox(t) {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-user-data-guard-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-user-data-guard-'));
   const saved = {
-    MIXDOG_DATA_DIR: process.env.MIXDOG_DATA_DIR,
-    MIXDOG_USER_DATA_BACKUP_ROOT: process.env.MIXDOG_USER_DATA_BACKUP_ROOT,
+    CACTUSCODE_DATA_DIR: process.env.CACTUSCODE_DATA_DIR,
+    CACTUSCODE_USER_DATA_BACKUP_ROOT: process.env.CACTUSCODE_USER_DATA_BACKUP_ROOT,
   };
   t.after(() => {
     for (const [key, value] of Object.entries(saved)) {
@@ -34,7 +34,7 @@ function sandbox(t) {
     rmSync(root, { recursive: true, force: true });
   });
   const backupRoot = join(root, 'backups');
-  process.env.MIXDOG_USER_DATA_BACKUP_ROOT = backupRoot;
+  process.env.CACTUSCODE_USER_DATA_BACKUP_ROOT = backupRoot;
   const dir = (name) => {
     const path = join(root, name);
     mkdirSync(path, { recursive: true });
@@ -45,9 +45,9 @@ function sandbox(t) {
 }
 
 const use = (dataDir) => {
-  process.env.MIXDOG_DATA_DIR = dataDir;
+  process.env.CACTUSCODE_DATA_DIR = dataDir;
 };
-const configFile = (dataDir) => join(dataDir, 'mixdog-config.json');
+const configFile = (dataDir) => join(dataDir, 'cactuscode-config.json');
 const complete = (tag) => ({ agent: { tag }, ui: { theme: tag } });
 const write = (tag) => updateConfig(() => complete(tag));
 const tag = () => readConfig().agent?.tag;
@@ -55,7 +55,7 @@ const tag = () => readConfig().agent?.tag;
 function writeLegacyBackup(backupRoot, name, config, manifest) {
   const dir = join(backupRoot, name);
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, 'mixdog-config.json'), JSON.stringify(config));
+  writeFileSync(join(dir, 'cactuscode-config.json'), JSON.stringify(config));
   if (manifest) writeFileSync(join(dir, 'backup.json'), JSON.stringify(manifest));
   return dir;
 }
@@ -87,7 +87,7 @@ test('two data dirs sharing a backup root never restore each other', async (t) =
   const c = dir('c');
   markUserDataInitialized(c);
   use(c);
-  assert.equal(loadLatestMixdogConfigFromBackup(c), null);
+  assert.equal(loadLatestCactusCodeConfigFromBackup(c), null);
   assert.deepEqual(readConfig(), {});
 });
 
@@ -113,7 +113,7 @@ test('a recreated profile at the same path is fresh, never a restore case', (t) 
   rmSync(b, { recursive: true, force: true });
   mkdirSync(b);
   markUserDataInitialized(b);
-  assert.equal(loadLatestMixdogConfigFromBackup(b), null);
+  assert.equal(loadLatestCactusCodeConfigFromBackup(b), null);
   assert.deepEqual(readConfig(), {});
 });
 
@@ -201,7 +201,7 @@ test('upgrade with config missing and only non-matching legacy backups refuses R
   assert.deepEqual(readConfig(), {});
   assert.throws(
     () => updateSection('ui', { theme: 'fresh' }),
-    (err) => err.code === 'EUSERDATARECOVERY' && /older Mixdog build/.test(err.message)
+    (err) => err.code === 'EUSERDATARECOVERY' && /older CactusCode build/.test(err.message)
   );
   assert.throws(() => updateConfig(() => complete('fresh')), { code: 'EUSERDATARECOVERY' });
   assert.equal(existsSync(configFile(a)), false);
@@ -272,7 +272,7 @@ test('a plain read restores a deleted config once, persists it and later reads h
     process.stderr.write = originalWrite;
   }
   assert.equal(lines.length, 1, lines.join(''));
-  assert.match(lines[0], /restored mixdog-config\.json .* and saved it/);
+  assert.match(lines[0], /restored cactuscode-config\.json .* and saved it/);
   const backups = readdirSync(join(backupRoot, scopes()[0]));
   assert.ok(
     backups.some((name) => name.endsWith('-post-restore')),
@@ -315,9 +315,9 @@ for (const [firstKind, secondKind] of [
     for (const backup of [first, second]) {
       assert.match(basename(backup.dir), /^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z-\d+-snapshot$/);
     }
-    assert.equal(JSON.parse(readFileSync(join(first.dir, 'mixdog-config.json'), 'utf8')).agent.tag, 'v1');
-    assert.equal(JSON.parse(readFileSync(join(second.dir, 'mixdog-config.json'), 'utf8')).agent.tag, 'v2');
-    assert.equal(loadLatestMixdogConfigFromBackup(a).agent.tag, 'v2');
+    assert.equal(JSON.parse(readFileSync(join(first.dir, 'cactuscode-config.json'), 'utf8')).agent.tag, 'v1');
+    assert.equal(JSON.parse(readFileSync(join(second.dir, 'cactuscode-config.json'), 'utf8')).agent.tag, 'v2');
+    assert.equal(loadLatestCactusCodeConfigFromBackup(a).agent.tag, 'v2');
   });
 }
 
@@ -333,7 +333,7 @@ for (const kind of ['sync', 'async']) {
     t.mock.timers.setTime(now - 1_000);
     writeFileSync(configFile(a), JSON.stringify(complete('v2')));
     await writeBackup(a, 'a-reason');
-    assert.equal(loadLatestMixdogConfigFromBackup(a).agent.tag, 'v2');
+    assert.equal(loadLatestCactusCodeConfigFromBackup(a).agent.tag, 'v2');
   });
 }
 
@@ -347,9 +347,9 @@ for (const kind of ['sync', 'async']) {
     const backups = await Promise.all([backupUserDataAsync(a, 'snapshot'), writeBackup(a, 'snapshot')]);
     assert.notEqual(backups[0].dir, backups[1].dir);
     for (const backup of backups) {
-      assert.equal(JSON.parse(readFileSync(join(backup.dir, 'mixdog-config.json'), 'utf8')).agent.tag, 'v1');
+      assert.equal(JSON.parse(readFileSync(join(backup.dir, 'cactuscode-config.json'), 'utf8')).agent.tag, 'v1');
     }
-    assert.equal(loadLatestMixdogConfigFromBackup(a).agent.tag, 'v1');
+    assert.equal(loadLatestCactusCodeConfigFromBackup(a).agent.tag, 'v1');
   });
 }
 
@@ -371,8 +371,8 @@ for (const kind of ['sync', 'async']) {
       const later = await otherProcess();
       writeFileSync(configFile(a), JSON.stringify(complete('v2')));
       await (kind === 'sync' ? later.backupUserData : later.backupUserDataAsync)(a, 'a-reason');
-      assert.equal(later.loadLatestMixdogConfigFromBackup(a).agent.tag, 'v2');
-      assert.equal(loadLatestMixdogConfigFromBackup(a, { fresh: true }).agent.tag, 'v2');
+      assert.equal(later.loadLatestCactusCodeConfigFromBackup(a).agent.tag, 'v2');
+      assert.equal(loadLatestCactusCodeConfigFromBackup(a, { fresh: true }).agent.tag, 'v2');
     });
   }
 
@@ -389,7 +389,7 @@ for (const kind of ['sync', 'async']) {
     const written = await (kind === 'sync' ? later.backupUserData : later.backupUserDataAsync)(a, 'snapshot');
     assert.equal(existsSync(written.dir), true);
     assert.equal(backupsOf(backupRoot, scopes).length, 40);
-    assert.equal(later.loadLatestMixdogConfigFromBackup(a).agent.tag, 'v2');
+    assert.equal(later.loadLatestCactusCodeConfigFromBackup(a).agent.tag, 'v2');
   });
 }
 
@@ -413,7 +413,7 @@ test('ordering follows an older build name and ignores names that are no backup'
   writeFileSync(configFile(a), JSON.stringify(complete('v2')));
   const written = writer.backupUserData(a, 'snapshot');
   assert.match(basename(written.dir), /^2026-01-01T00-00-00-001Z-/);
-  assert.equal(loadLatestMixdogConfigFromBackup(a).agent.tag, 'v2');
+  assert.equal(loadLatestCactusCodeConfigFromBackup(a).agent.tag, 'v2');
   assert.ok(backupsOf(backupRoot, scopes).includes(basename(written.dir)));
 });
 
@@ -427,14 +427,14 @@ test('a fresh restore lookup sees a newer backup another writer made after a cac
   const a = dir('a');
   writeFileSync(configFile(a), JSON.stringify(complete('v1')));
   backupUserData(a, 'snapshot');
-  assert.equal(loadLatestMixdogConfigFromBackup(a).agent.tag, 'v1');
+  assert.equal(loadLatestCactusCodeConfigFromBackup(a).agent.tag, 'v1');
   const other = await otherProcess();
   writeFileSync(configFile(a), JSON.stringify(complete('v2')));
   other.backupUserData(a, 'snapshot');
   // A plain read may reuse this process's lookup; an RMW write never does.
-  assert.equal(loadLatestMixdogConfigFromBackup(a).agent.tag, 'v1');
-  assert.equal(loadLatestMixdogConfigFromBackup(a, { fresh: true }).agent.tag, 'v2');
-  assert.equal(loadLatestMixdogConfigFromBackup(a).agent.tag, 'v2');
+  assert.equal(loadLatestCactusCodeConfigFromBackup(a).agent.tag, 'v1');
+  assert.equal(loadLatestCactusCodeConfigFromBackup(a, { fresh: true }).agent.tag, 'v2');
+  assert.equal(loadLatestCactusCodeConfigFromBackup(a).agent.tag, 'v2');
 
   // The RMW path: a write over a missing config builds on the newest backup.
   const third = await otherProcess();
@@ -468,7 +468,7 @@ function failingFs(t, method, matches) {
 for (const [label, method, target] of [
   ['listing the scope', 'readdirSync', (path, { scope }) => path === scope],
   ['reading the newest manifest', 'readFileSync', (path, { newest }) => path === join(newest, 'backup.json')],
-  ['reading the newest config', 'readFileSync', (path, { newest }) => path === join(newest, 'mixdog-config.json')],
+  ['reading the newest config', 'readFileSync', (path, { newest }) => path === join(newest, 'cactuscode-config.json')],
 ]) {
   test(`a transient failure ${label} is never taken for an older or a missing backup`, (t) => {
     const { dir } = sandbox(t);
@@ -479,7 +479,7 @@ for (const [label, method, target] of [
     const newest = backupDir(backupUserData(a, 'snapshot'));
     const scope = join(newest, '..');
     const restore = failingFs(t, method, (path) => target(path, { scope, newest }));
-    assert.throws(() => loadLatestMixdogConfigFromBackup(a, { fresh: true }), { code: 'EIO' });
+    assert.throws(() => loadLatestCactusCodeConfigFromBackup(a, { fresh: true }), { code: 'EIO' });
     // A plain read stays empty instead of restoring v1, and caches nothing.
     use(a);
     rmSync(configFile(a));
@@ -491,7 +491,7 @@ for (const [label, method, target] of [
 
 const configAsides = (dataDir) =>
   readdirSync(dataDir)
-    .filter((name) => name.startsWith('mixdog-config.json.corrupt-'))
+    .filter((name) => name.startsWith('cactuscode-config.json.corrupt-'))
     .map((name) => join(dataDir, name));
 
 for (const [order, trigger] of [
@@ -590,7 +590,7 @@ test('backup copies and their manifest are flushed through the handle that wrote
     syncBuiltinESMExports();
   }
   assert.ok(syncs >= 3, `config copy, init marker and manifest are each flushed (saw ${syncs})`);
-  assert.equal(JSON.parse(readFileSync(join(backup.dir, 'mixdog-config.json'), 'utf8')).agent.tag, 'v1');
+  assert.equal(JSON.parse(readFileSync(join(backup.dir, 'cactuscode-config.json'), 'utf8')).agent.tag, 'v1');
   assert.equal(JSON.parse(readFileSync(join(backup.dir, 'backup.json'), 'utf8')).dataDir, resolve(a));
 });
 
@@ -644,7 +644,7 @@ test('a first snapshot whose manifest failed is taken again by the next initiali
   const restore = failCall(t, fs, 'renameSync', ([, to]) => basename(to) === 'backup.json', error);
   assert.throws(() => ensureUserDataInitialized(a), isError(error));
   assert.equal(hasUserDataInitMarker(a), true, 'the marker survives the failed publication');
-  const marker = readFileSync(join(a, '.mixdog-user-data.json'));
+  const marker = readFileSync(join(a, '.cactuscode-user-data.json'));
   const scope = join(backupRoot, scopes()[0]);
   assert.deepEqual(completedIn(scope), []);
 
@@ -652,7 +652,7 @@ test('a first snapshot whose manifest failed is taken again by the next initiali
   ensureUserDataInitialized(a);
   ensureUserDataInitialized(a);
   assert.equal(completedIn(scope).length, 1, 'retried once, no duplicate snapshot');
-  assert.deepEqual(readFileSync(join(a, '.mixdog-user-data.json')), marker, 'same instanceId');
+  assert.deepEqual(readFileSync(join(a, '.cactuscode-user-data.json')), marker, 'same instanceId');
 
   rmSync(configFile(a));
   use(a);
@@ -666,7 +666,7 @@ function backedUp(t) {
   const config = JSON.stringify(complete('kept'));
   writeFileSync(configFile(a), config);
   const first = backupDir(backupUserData(a, 'first'));
-  const marker = join(a, '.mixdog-user-data.json');
+  const marker = join(a, '.cactuscode-user-data.json');
   return { a, config, first, scope: dirname(first), marker, markerBytes: readFileSync(marker) };
 }
 
@@ -701,7 +701,7 @@ for (const { kind, backup, owner, read, remove } of modes) {
     await assert.rejects(async () => backup(a, 'copy'), isError(error));
     assert.deepEqual(readdirSync(scope).sort(), before);
     assert.equal(readFileSync(join(foreign, 'pending.txt'), 'utf8'), 'someone else\n');
-    assert.equal(readFileSync(join(first, 'mixdog-config.json'), 'utf8'), config);
+    assert.equal(readFileSync(join(first, 'cactuscode-config.json'), 'utf8'), config);
     assertSourceIntact(state);
 
     restore();
@@ -753,7 +753,7 @@ for (const { kind, backup, owner, read, remove } of modes) {
     kept.push((await backup(a, 'kept')).dir);
     for (const path of kept) assert.equal(existsSync(path), true, 'an unfinished dir must not evict history');
     assert.equal(completedIn(scope).length, 40);
-    assert.deepEqual(loadLatestMixdogConfigFromBackup(a, { fresh: true }), complete('kept'));
+    assert.deepEqual(loadLatestCactusCodeConfigFromBackup(a, { fresh: true }), complete('kept'));
 
     // Schedule-only backups complete too, and each takes exactly one slot.
     rmSync(configFile(a));
@@ -761,7 +761,7 @@ for (const { kind, backup, owner, read, remove } of modes) {
     writeFileSync(join(a, 'schedules', 'job.json'), '{"job":1}');
     for (let i = 0; i < 2; i++) {
       const only = await backup(a, 'schedules-only');
-      assert.equal(existsSync(join(only.dir, 'mixdog-config.json')), false);
+      assert.equal(existsSync(join(only.dir, 'cactuscode-config.json')), false);
       assert.equal(readFileSync(join(only.dir, 'schedules', 'job.json'), 'utf8'), '{"job":1}');
       assert.equal(existsSync(kept[i]), false);
       assert.equal(existsSync(kept[i + 1]), true);
@@ -772,10 +772,10 @@ for (const { kind, backup, owner, read, remove } of modes) {
 
   test(`${kind} backup: a reporting error after completion keeps the backup`, async (t) => {
     const { a, config, first, scope } = backedUp(t);
-    const quiet = process.env.MIXDOG_SETUP_QUIET;
-    process.env.MIXDOG_SETUP_QUIET = '0';
+    const quiet = process.env.CACTUSCODE_SETUP_QUIET;
+    process.env.CACTUSCODE_SETUP_QUIET = '0';
     t.after(() => {
-      process.env.MIXDOG_SETUP_QUIET = quiet;
+      process.env.CACTUSCODE_SETUP_QUIET = quiet;
     });
     const error = new Error('report failed');
     const stderrWrite = process.stderr.write;
@@ -787,7 +787,7 @@ for (const { kind, backup, owner, read, remove } of modes) {
     await assert.rejects(async () => backup(a, 'published'), isError(error));
     const [published] = completedIn(scope).filter((name) => name !== basename(first));
     assert.equal(JSON.parse(readFileSync(join(scope, published, 'backup.json'), 'utf8')).reason, 'published');
-    assert.equal(readFileSync(join(scope, published, 'mixdog-config.json'), 'utf8'), config);
+    assert.equal(readFileSync(join(scope, published, 'cactuscode-config.json'), 'utf8'), config);
     assert.equal(existsSync(first), true);
   });
 }
@@ -819,5 +819,5 @@ test('async backup: a marker damaged during the copy removes only that reservati
   assert.equal(readFileSync(marker, 'utf8'), damaged, 'the damaged marker is left as found');
   assert.equal(readFileSync(configFile(a), 'utf8'), config);
   assert.deepEqual(readdirSync(scope), [basename(first)]);
-  assert.equal(readFileSync(join(first, 'mixdog-config.json'), 'utf8'), config);
+  assert.equal(readFileSync(join(first, 'cactuscode-config.json'), 'utf8'), config);
 });

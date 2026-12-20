@@ -4,7 +4,7 @@ import { visualizeOverlayScript } from './overlay-script';
 
 /** A cascade layer: any unlayered rule of the page beats a layered one
  *  whatever its specificity or order. */
-const PANE_SCROLLBAR_CSS = `@layer mixdog-scrollbar {
+const PANE_SCROLLBAR_CSS = `@layer cactuscode-scrollbar {
   *::-webkit-scrollbar { width: 8px; height: 8px; }
   *::-webkit-scrollbar-track { background: transparent; }
   *::-webkit-scrollbar-thumb {

@@ -444,7 +444,7 @@ async function saveAgentProfile(
 export function AgentProfilePane({
   sessionId,
   active,
-  api = window.mixdogDesktop,
+  api = window.cactuscodeDesktop,
   confirm,
   models: givenModels,
   leafId,

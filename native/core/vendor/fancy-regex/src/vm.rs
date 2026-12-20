@@ -269,7 +269,7 @@ impl CaseiLiteral {
     /// can differ from the literal's own length under folding). `None` on no
     /// match or end of input.
     ///
-    /// mixdog: counts `CHUNK` characters per step, so that a literal of any length stays inside the bound between two
+    /// cactuscode: counts `CHUNK` characters per step, so that a literal of any length stays inside the bound between two
     /// reads of the stop ([`crate::interrupt`]); the outer `None` is a stop that was set.
     fn match_len<S: HaystackInput + ?Sized>(&self, s: &S, ix: usize, steps: &mut Steps) -> Option<Option<usize>> {
         let bytes = s.as_bytes();
@@ -327,7 +327,7 @@ pub struct Delegate {
     pub pattern: String,
     /// The range of capture groups. None if there are no capture groups.
     pub capture_groups: Option<CaptureGroupRange>,
-    /// The regex as a lazy DFA the VM steps itself (mixdog, [`crate::interrupt`]).
+    /// The regex as a lazy DFA the VM steps itself (cactuscode, [`crate::interrupt`]).
     pub(crate) stepped: Stepped,
 }
 
@@ -349,7 +349,7 @@ impl core::fmt::Debug for Delegate {
 }
 
 /// A lazy DFA with its caches, which the VM runs one byte at a time so that it counts the steps and reads the stop of
-/// [`crate::interrupt`] every `CHUNK` bytes (mixdog). Its answers are those of regex-automata's own search loops; it
+/// [`crate::interrupt`] every `CHUNK` bytes (cactuscode). Its answers are those of regex-automata's own search loops; it
 /// never gives up on its cache, and only a quit byte (a Unicode word boundary on a non-ASCII byte) sends a search to
 /// the meta engine, in one call.
 pub(crate) struct Stepped(
@@ -378,7 +378,7 @@ impl Clone for Stepped {
     }
 }
 
-/// What a stepped search found (mixdog).
+/// What a stepped search found (cactuscode).
 enum Stepping {
     /// The end (forward) or start (reverse) of the match.
     Found(usize),
@@ -449,7 +449,7 @@ fn search_fwd_stepped(stepped: &Stepped, input: &Input<'_>, steps: &mut Steps) -
     }
 }
 
-/// `is_match` of a wrapped pattern (mixdog): its lazy DFA stepped over `input` with the stop of this thread read every
+/// `is_match` of a wrapped pattern (cactuscode): its lazy DFA stepped over `input` with the stop of this thread read every
 /// `CHUNK` bytes; the meta engine answers where the DFA cannot search.
 pub(crate) fn is_match_stepped(stepped: &Stepped, meta: &Regex, input: &Input<'_>) -> Result<bool> {
     let mut steps = Steps::new();
@@ -1051,7 +1051,7 @@ fn matches_literal_casei<S: HaystackInput + ?Sized>(
     false
 }
 
-/// `bytes` as UTF-8 in parts of about `CHUNK` bytes, one step each (mixdog): `None` once the stop is set, `Some(None)`
+/// `bytes` as UTF-8 in parts of about `CHUNK` bytes, one step each (cactuscode): `None` once the stop is set, `Some(None)`
 /// when they are not UTF-8. A part ends where the next byte starts a character, so a part is valid exactly when the
 /// whole is.
 fn utf8_stepped<'a>(bytes: &'a [u8], steps: &mut Steps) -> Option<Option<Vec<&'a str>>> {
@@ -1077,7 +1077,7 @@ fn utf8_stepped<'a>(bytes: &'a [u8], steps: &mut Steps) -> Option<Option<Vec<&'a
 }
 
 /// `matches_literal` or `matches_literal_casei` read `CHUNK` bytes (characters, where cases are folded by Unicode) per
-/// step (mixdog, [`crate::interrupt`]); `None` once the stop is set.
+/// step (cactuscode, [`crate::interrupt`]); `None` once the stop is set.
 fn matches_literal_stepped<S: HaystackInput + ?Sized>(
     s: &S,
     ix: usize,
@@ -1149,7 +1149,7 @@ fn matches_literal_stepped<S: HaystackInput + ?Sized>(
     }
 }
 
-/// What a stepped reverse search found (mixdog).
+/// What a stepped reverse search found (cactuscode).
 #[cfg(feature = "variable-lookbehinds")]
 enum Reverse {
     /// The start of the match.
@@ -1161,7 +1161,7 @@ enum Reverse {
 }
 
 /// `try_search_rev` of an anchored reverse search, run here one byte at a time so the steps are counted and the stop
-/// is read every `CHUNK` bytes (mixdog, [`crate::interrupt`]); its answers are those of regex-automata's own loop.
+/// is read every `CHUNK` bytes (cactuscode, [`crate::interrupt`]); its answers are those of regex-automata's own loop.
 #[cfg(feature = "variable-lookbehinds")]
 fn search_rev_stepped(
     dfa: &regex_automata::hybrid::dfa::DFA,
@@ -1334,7 +1334,7 @@ fn run_with<S: HaystackInput + ?Sized, T>(
         println!("pos\tinstruction");
     }
     let mut backtrack_count = 0;
-    // mixdog: every instruction and backtrack is counted, and the stop set on this thread is read as `Steps` says.
+    // cactuscode: every instruction and backtrack is counted, and the stop set on this thread is read as `Steps` says.
     let mut steps = Steps::new();
     macro_rules! take {
         ($weight:expr) => {
@@ -1434,7 +1434,7 @@ fn run_with<S: HaystackInput + ?Sized, T>(
                     }
                 }
                 Insn::Lit(ref val) => {
-                    // mixdog: compared `CHUNK` bytes per step, so that a literal of any length stays inside the bound
+                    // cactuscode: compared `CHUNK` bytes per step, so that a literal of any length stays inside the bound
                     // between two reads of the stop (`crate::interrupt`).
                     let ix_end = ix + val.len();
                     if ix_end > haystack.len() {
@@ -1485,7 +1485,7 @@ fn run_with<S: HaystackInput + ?Sized, T>(
                         }
                         Assertion::EndTextIgnoreTrailingNewlines { crlf } => {
                             let bytes = haystack.as_bytes();
-                            // mixdog: the rest of the haystack is read `CHUNK` bytes per step.
+                            // cactuscode: the rest of the haystack is read `CHUNK` bytes per step.
                             let mut matched = true;
                             for chunk in bytes[ix..].chunks(crate::interrupt::CHUNK) {
                                 take!(chunk.len());
@@ -1700,7 +1700,7 @@ fn run_with<S: HaystackInput + ?Sized, T>(
                     }
                     let ref_text = &haystack.as_bytes()[lo..hi];
                     let ix_end = ix + ref_text.len();
-                    // mixdog: a reference longer than `CHUNK` bytes is compared `CHUNK` bytes per step.
+                    // cactuscode: a reference longer than `CHUNK` bytes is compared `CHUNK` bytes per step.
                     let matched = if ref_text.len() <= crate::interrupt::CHUNK {
                         take!(ref_text.len());
                         if casei {
@@ -1746,7 +1746,7 @@ fn run_with<S: HaystackInput + ?Sized, T>(
                         .anchored(Anchored::Yes)
                         .range(0..ix);
 
-                    // mixdog: the reverse automaton is stepped here, `CHUNK` bytes per step, where
+                    // cactuscode: the reverse automaton is stepped here, `CHUNK` bytes per step, where
                     // `try_search_rev` would run it to the start of the haystack in one call.
                     match search_rev_stepped(dfa, &mut cache_guard, &input, &mut steps) {
                         Reverse::Stopped => {
@@ -1763,7 +1763,7 @@ fn run_with<S: HaystackInput + ?Sized, T>(
                                         .anchored(Anchored::Yes);
                                     inner_slots.resize((range.end() - range.start() + 1) * 2, None);
 
-                                    // mixdog: one search over what the reverse scan just stepped through.
+                                    // cactuscode: one search over what the reverse scan just stepped through.
                                     read_now!();
                                     let found = inner.search_slots(&forward_input, inner_slots).is_some();
                                     take!(ix - match_start);
@@ -1802,7 +1802,7 @@ fn run_with<S: HaystackInput + ?Sized, T>(
                     let input = Input::new(haystack.as_bytes())
                         .span(ix..haystack.len())
                         .anchored(Anchored::Yes);
-                    // mixdog: the lazy DFA finds where the match ends, `CHUNK` bytes per counted step; the meta
+                    // cactuscode: the lazy DFA finds where the match ends, `CHUNK` bytes per counted step; the meta
                     // engine then reads the groups of that match only.
                     read_now!();
                     let end = match search_fwd_stepped(stepped, &input, &mut steps) {
@@ -1858,7 +1858,7 @@ fn run_with<S: HaystackInput + ?Sized, T>(
                         .anchored(Anchored::Yes)
                         .earliest(true);
                     // capture groups in the delegate are always ignored, so we can use the quicker search_half method
-                    // (mixdog: its lazy DFA stepped here, the stop read before; each advance below comes back here
+                    // (cactuscode: its lazy DFA stepped here, the stop read before; each advance below comes back here
                     // as a new step)
                     read_now!();
                     let delegate_matches_here = match search_fwd_stepped(&delegate.stepped, &input, &mut steps) {
@@ -1932,7 +1932,7 @@ fn run_with<S: HaystackInput + ?Sized, T>(
                         // TODO: ideally we would be able to use .earliest(true) as an extra optimization
                         //       as we only care about the start of the match, but unfortunately this doesn't
                         //       always return the correct start position, perhaps a bug in regex-automata
-                        // mixdog: never compiled (`lib.rs` passes no seek filter): this search is unbounded.
+                        // cactuscode: never compiled (`lib.rs` passes no seek filter): this search is unbounded.
                         read_now!();
                         let seek_input = Input::new(haystack.as_bytes()).span(ix..match_range.end);
                         match inner.search(&seek_input) {

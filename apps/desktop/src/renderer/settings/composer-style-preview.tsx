@@ -147,10 +147,10 @@ export function ComposerStyleGroup({ pending }: Pick<PanelContext, 'pending'>) {
   return (
     <Group title={t('Composer')}>
       <ComposerStylePreview style={hover ?? style} />
-      <div className="mixdog-settings__row">
-        <div className="mixdog-settings__copy">
-          <span className="mixdog-settings__row-title">{t('Composer style')}</span>
-          <span className="mixdog-settings__row-desc">{t('Choose how many controls appear in the composer.')}</span>
+      <div className="cactuscode-settings__row">
+        <div className="cactuscode-settings__copy">
+          <span className="cactuscode-settings__row-title">{t('Composer style')}</span>
+          <span className="cactuscode-settings__row-desc">{t('Choose how many controls appear in the composer.')}</span>
         </div>
         <div className="settings-row-control">
           <Segmented<ComposerStyle>

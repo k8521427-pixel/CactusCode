@@ -14,7 +14,7 @@
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-const HACK = 'mixdog-workspace-hack';
+const HACK = 'cactuscode-workspace-hack';
 
 /**
  * `<role> <name> <version>` -> the feature lists cargo tree printed for the crate in that role (four columns a level): a crate is

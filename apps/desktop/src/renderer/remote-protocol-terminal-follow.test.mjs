@@ -434,7 +434,7 @@ test('the adapter judges the terminals its ensure and attach answer name by the 
   /** The tabs a gap replay attaches. */
   const gap = async () => {
     attached.length = 0;
-    window.dispatchEvent(new window.Event('mixdog:remote-terminal-gap'));
+    window.dispatchEvent(new window.Event('cactuscode:remote-terminal-gap'));
     await tick();
     return [...attached].sort();
   };

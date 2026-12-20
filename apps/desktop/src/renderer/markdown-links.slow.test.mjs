@@ -44,7 +44,7 @@ async function mount(t, render, text, project = 'C:/Project/conversation', confi
   // What main reports back: documents launch ('file'), folders open
   // ('folder'), anything else is handed to the editor ('editor').
   const openResult = (href) => (/[\\/]$/.test(href) || !/\.[a-z0-9]+$/i.test(href) ? 'folder' : 'file');
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     openLocalFileLink: async (...args) => {
       local.push(args);
       return openResult(args[1]);
@@ -114,7 +114,7 @@ for (const [pipeline, render] of Object.entries(renderers)) {
       '[MDN fetch](https://developer.mozilla.org/en-US/docs/Web/API/fetch) and [new site](https://example.org/doc)',
       PROJECT,
       (fixture) => {
-        fixture.dom.window.mixdogDesktop.browserPageIdentity = async (url) => {
+        fixture.dom.window.cactuscodeDesktop.browserPageIdentity = async (url) => {
           asked.push(url);
           return url === 'https://developer.mozilla.org/' ? { url, favicon: FAVICON } : null;
         };
@@ -149,7 +149,7 @@ test('hovering a document link prefetches its first page once; other links and t
     PROJECT,
     (fixture) => {
       fixture.prefetched = [];
-      fixture.dom.window.mixdogDesktop.previewDocumentPages = async (...args) => {
+      fixture.dom.window.cactuscodeDesktop.previewDocumentPages = async (...args) => {
         fixture.prefetched.push(args);
         throw new Error('ignored');
       };
@@ -176,7 +176,7 @@ test('hovering a document link prefetches its first page once; other links and t
 });
 
 function installProjectFiles(f, entries) {
-  const api = f.dom.window.mixdogDesktop;
+  const api = f.dom.window.cactuscodeDesktop;
   api.listProjects = async () => Object.keys(entries).map((path) => ({ path, name: path.split('/').at(-1) }));
   api.statProjectFile = async (project, path) => {
     if (entries[project]?.includes(path)) return { size: 10, mtimeMs: 1 };
@@ -257,10 +257,10 @@ test('previewable local files open in the session Visualize panel; the rest keep
   const setup = (fixture) => {
     installProjectFiles(fixture, { [PROJECT]: files });
     fixture.sent = [];
-    fixture.dom.window.mixdogDesktop.visualizeCommand = async (command) => {
+    fixture.dom.window.cactuscodeDesktop.visualizeCommand = async (command) => {
       fixture.sent.push(command);
     };
-    fixture.dom.window.mixdogDesktop.localPageUrl = async (_project, rel) => `http://127.0.0.1:9/token/${rel}`;
+    fixture.dom.window.cactuscodeDesktop.localPageUrl = async (_project, rel) => `http://127.0.0.1:9/token/${rel}`;
   };
   const f = await mount(
     t,
@@ -290,7 +290,7 @@ test('previewable local files open in the session Visualize panel; the rest keep
   await f.click(1, { ctrlKey: true });
   assert.equal(f.sent.length, 4);
   // A refused open falls back to the regular route (the side file tab).
-  f.dom.window.mixdogDesktop.visualizeCommand = async () => {
+  f.dom.window.cactuscodeDesktop.visualizeCommand = async () => {
     throw new Error('refused');
   };
   await f.click(1);
@@ -310,7 +310,7 @@ test('Visualize gets the exact file wherever the session working directory is', 
     (fixture) => {
       installProjectFiles(fixture, { [PROJECT]: ['a.pdf', 'sub/a.pdf', 'docs/b.pdf'] });
       fixture.sent = [];
-      fixture.dom.window.mixdogDesktop.visualizeCommand = async (command) => {
+      fixture.dom.window.cactuscodeDesktop.visualizeCommand = async (command) => {
         fixture.sent.push(command.targets[0]);
       };
     }
@@ -328,12 +328,12 @@ test('previewable links of a paired device or behind an access token keep their 
   const f = await mount(t, withSession, '[p](docs/a.pdf)', PROJECT, (fixture) => {
     installProjectFiles(fixture, { [PROJECT]: ['docs/a.pdf'] });
     fixture.sent = [];
-    fixture.dom.window.mixdogDesktop.visualizeCommand = async (command) => {
+    fixture.dom.window.cactuscodeDesktop.visualizeCommand = async (command) => {
       fixture.sent.push(command);
     };
-    fixture.dom.window.mixdogRemoteServer = 'wss://relay.example';
+    fixture.dom.window.cactuscodeRemoteServer = 'wss://relay.example';
   });
-  t.after(() => delete f.dom.window.mixdogRemoteServer);
+  t.after(() => delete f.dom.window.cactuscodeRemoteServer);
   await f.click();
   assert.deepEqual(f.sent, []);
 });
@@ -347,16 +347,16 @@ test('a paired device opens a web page link in the session Visualize panel, else
     installProjectFiles(fixture, { [PROJECT]: ['site/index.html'] });
     fixture.sent = [];
     fixture.pageUrls = [];
-    fixture.dom.window.mixdogDesktop.visualizeCommand = async (command) => {
+    fixture.dom.window.cactuscodeDesktop.visualizeCommand = async (command) => {
       fixture.sent.push(command);
     };
-    fixture.dom.window.mixdogDesktop.localPageUrl = async (_project, rel) => {
+    fixture.dom.window.cactuscodeDesktop.localPageUrl = async (_project, rel) => {
       fixture.pageUrls.push(rel);
       return `http://127.0.0.1:9/token/${rel}`;
     };
-    fixture.dom.window.mixdogRemoteServer = 'wss://relay.example';
+    fixture.dom.window.cactuscodeRemoteServer = 'wss://relay.example';
   });
-  t.after(() => delete f.dom.window.mixdogRemoteServer);
+  t.after(() => delete f.dom.window.cactuscodeRemoteServer);
   await f.click();
   assert.deepEqual(
     f.sent.map(({ action, targets }) => [action, targets]),
@@ -365,7 +365,7 @@ test('a paired device opens a web page link in the session Visualize panel, else
   assert.deepEqual(f.pageUrls, []);
   // A host that does not serve the panel to devices refuses the open: the
   // page keeps loading in the PC's browser pane.
-  f.dom.window.mixdogDesktop.visualizeCommand = async () => {
+  f.dom.window.cactuscodeDesktop.visualizeCommand = async () => {
     throw new Error('This desktop does not serve the visualize panel to remote devices.');
   };
   await f.click();
@@ -384,11 +384,11 @@ test('a previewable file outside every Project opens in the Visualize panel like
     PROJECT,
     (fixture) => {
       fixture.sent = [];
-      fixture.dom.window.mixdogDesktop.visualizeCommand = async (command) => {
+      fixture.dom.window.cactuscodeDesktop.visualizeCommand = async (command) => {
         fixture.sent.push(command.targets);
       };
       // An outside file is addressed inside its own folder, with no token.
-      fixture.dom.window.mixdogDesktop.resolveLocalPaths = async ([absolutePath]) => [
+      fixture.dom.window.cactuscodeDesktop.resolveLocalPaths = async ([absolutePath]) => [
         {
           absolutePath,
           projectPath: absolutePath.slice(0, absolutePath.lastIndexOf('/')),
@@ -413,15 +413,15 @@ test('a paired device keeps its own route for an outside previewable file', asyn
     React.createElement(MarkdownSessionContext.Provider, { value: 'sess-viz4' }, renderers.settled(text));
   const f = await mount(t, withSession, '[p](C:/private/report.pdf)', PROJECT, (fixture) => {
     fixture.sent = [];
-    fixture.dom.window.mixdogDesktop.visualizeCommand = async (command) => {
+    fixture.dom.window.cactuscodeDesktop.visualizeCommand = async (command) => {
       fixture.sent.push(command);
     };
-    fixture.dom.window.mixdogDesktop.resolveLocalPaths = async ([absolutePath]) => [
+    fixture.dom.window.cactuscodeDesktop.resolveLocalPaths = async ([absolutePath]) => [
       { absolutePath, projectPath: 'C:/private', relPath: 'report.pdf', accessToken: 'grant', dir: false },
     ];
-    fixture.dom.window.mixdogRemoteServer = 'wss://relay.example';
+    fixture.dom.window.cactuscodeRemoteServer = 'wss://relay.example';
   });
-  t.after(() => delete f.dom.window.mixdogRemoteServer);
+  t.after(() => delete f.dom.window.cactuscodeRemoteServer);
   await f.click();
   assert.deepEqual(f.sent, []);
 });
@@ -436,7 +436,7 @@ test('a Project folder link reveals the dock Files tree, never the file manager'
       fixture.dockFolders = true;
       installProjectFiles(fixture, { [PROJECT]: ['assets', 'assets/', 'output', 'Makefile'] });
       // Only directories list; a file fails like a real ENOTDIR.
-      fixture.dom.window.mixdogDesktop.listProjectDir = async (_project, rel) => {
+      fixture.dom.window.cactuscodeDesktop.listProjectDir = async (_project, rel) => {
         if (rel === 'output') return [];
         throw new Error('ENOTDIR');
       };
@@ -459,7 +459,7 @@ test('an absolute folder opens the dock tree through its deepest registered Proj
   const nested = 'D:/work/app/docs/';
   const f = await mount(t, renderers.settled, `[x](${nested})`, PROJECT, (fixture) => {
     fixture.dockFolders = true;
-    const api = fixture.dom.window.mixdogDesktop;
+    const api = fixture.dom.window.cactuscodeDesktop;
     api.listProjects = async () => [
       { path: 'D:/work', name: 'work' },
       { path: 'D:/work/app', name: 'app' },
@@ -475,7 +475,7 @@ test('an absolute folder in no registered Project opens as its own tree in the d
   const asked = [];
   const f = await mount(t, renderers.settled, '[x](C:/unregistered/docs/) [y](D:/elsewhere/)', PROJECT, (fixture) => {
     fixture.dockFolders = true;
-    const api = fixture.dom.window.mixdogDesktop;
+    const api = fixture.dom.window.cactuscodeDesktop;
     api.listProjects = async () => [{ path: PROJECT, name: 'conversation' }];
     api.resolveLocalPaths = async ([absolutePath], ...rest) => {
       asked.push([absolutePath, ...rest]);
@@ -498,7 +498,7 @@ test('a server window keeps its own route for a folder outside every Project', a
     React.createElement(MarkdownSessionContext.Provider, { value: 'sess-ssh' }, renderers.settled(text));
   const f = await mount(t, withSession, '[x](/srv/data/)', PROJECT, (fixture) => {
     fixture.dockFolders = true;
-    const api = fixture.dom.window.mixdogDesktop;
+    const api = fixture.dom.window.cactuscodeDesktop;
     api.connection = { kind: 'ssh' };
     api.listProjects = async () => [{ path: '/srv/app', name: 'app' }];
     api.resolveLocalPaths = async ([absolutePath]) => [
@@ -514,7 +514,7 @@ test('a server window keeps its own route for a folder outside every Project', a
 
 test('a folder link outside every Project with no dock keeps the file manager', async (t) => {
   const f = await mount(t, renderers.settled, '[x](D:/elsewhere/)', PROJECT, (fixture) => {
-    fixture.dom.window.mixdogDesktop.resolveLocalPaths = async ([absolutePath]) => [
+    fixture.dom.window.cactuscodeDesktop.resolveLocalPaths = async ([absolutePath]) => [
       { absolutePath: absolutePath.replace(/\/+$/, ''), dir: true, name: 'elsewhere', size: 0 },
     ];
   });
@@ -526,12 +526,12 @@ test('a folder link outside every Project with no dock keeps the file manager', 
 test('a paired device keeps its own route for a folder outside every Project', async (t) => {
   const outside = await mount(t, renderers.settled, '[x](D:/elsewhere/)', PROJECT, (fixture) => {
     fixture.dockFolders = true;
-    fixture.dom.window.mixdogDesktop.resolveLocalPaths = async ([absolutePath]) => [
+    fixture.dom.window.cactuscodeDesktop.resolveLocalPaths = async ([absolutePath]) => [
       { absolutePath, dir: true, name: 'elsewhere', size: 0 },
     ];
-    fixture.dom.window.mixdogRemoteServer = 'wss://relay.example';
+    fixture.dom.window.cactuscodeRemoteServer = 'wss://relay.example';
   });
-  t.after(() => delete outside.dom.window.mixdogRemoteServer);
+  t.after(() => delete outside.dom.window.cactuscodeRemoteServer);
   await outside.click();
   assert.deepEqual(outside.folders, []);
   assert.equal(outside.local.length, 1);
@@ -548,7 +548,7 @@ test('a folder link without a dock keeps the file manager', async (t) => {
 
 test('a path outside the Project opens in the side editor with its access token', async (t) => {
   const f = await mount(t, renderers.settled, '[x](C:/private/source.ts:7)', PROJECT, (fixture) => {
-    fixture.dom.window.mixdogDesktop.resolveLocalPaths = async ([absolutePath]) => [
+    fixture.dom.window.cactuscodeDesktop.resolveLocalPaths = async ([absolutePath]) => [
       { absolutePath, projectPath: 'C:/private', relPath: 'source.ts', accessToken: 'grant', dir: false },
     ];
   });
@@ -569,7 +569,7 @@ test('html and local http(s) go to the side browser; remote http(s) goes to the 
     PROJECT,
     (fixture) => {
       installProjectFiles(fixture, { [PROJECT]: ['site/index.html'] });
-      fixture.dom.window.mixdogDesktop.localPageUrl = async (_project, rel) => `http://127.0.0.1:9/token/${rel}`;
+      fixture.dom.window.cactuscodeDesktop.localPageUrl = async (_project, rel) => `http://127.0.0.1:9/token/${rel}`;
     }
   );
   const loaded = [];
@@ -660,7 +660,7 @@ for (const [pipeline, render] of Object.entries(renderers)) {
           [PROJECT]: ['src/app.ts'],
           [other]: ['favicon.svg', 'src/only-there.ts'],
         });
-        const api = f.dom.window.mixdogDesktop;
+        const api = f.dom.window.cactuscodeDesktop;
         for (const method of ['listProjects', 'statProjectFile', 'searchProjectFiles']) {
           const original = api[method];
           api[method] = (...args) => {
@@ -728,7 +728,7 @@ for (const [pipeline, render] of Object.entries(renderers)) {
           [`${outside}/run.ps1`, ['run.ps1', outside]],
           ['/tmp/outside.ts', ['outside.ts', '/tmp']],
         ]);
-        f.dom.window.mixdogDesktop.resolveLocalPaths = async ([absolutePath]) => {
+        f.dom.window.cactuscodeDesktop.resolveLocalPaths = async ([absolutePath]) => {
           if (absolutePath === `${outside}/output/`) {
             return [{ absolutePath: `${outside}/output`, dir: true, name: 'output', size: 0 }];
           }
@@ -736,7 +736,7 @@ for (const [pipeline, render] of Object.entries(renderers)) {
           const [relPath, projectPath] = externalFiles.get(absolutePath);
           return [{ absolutePath, dir: false, projectPath, relPath, accessToken: `grant:${relPath}` }];
         };
-        f.dom.window.mixdogDesktop.statProjectFile = async (project, path, token) => {
+        f.dom.window.cactuscodeDesktop.statProjectFile = async (project, path, token) => {
           if (externalFiles.has(`${project}/${path}`) && token === `grant:${path}`) return { size: 10, mtimeMs: 1 };
           throw Object.assign(new Error('ENOENT'), { code: 'ENOENT' });
         };
@@ -756,21 +756,21 @@ for (const [pipeline, render] of Object.entries(renderers)) {
   });
 
   test(`${pipeline}: an extension-less drive path in inline code is a folder link once it exists`, async (t) => {
-    const folder = 'C:/Users/me/AppData/Local/Temp/mixdog-refs-9a64';
+    const folder = 'C:/Users/me/AppData/Local/Temp/cactuscode-refs-9a64';
     const f = await mount(
       t,
       render,
-      'See `C:\\Users\\me\\AppData\\Local\\Temp\\mixdog-refs-9a64` or `C:\\missing\\refs`.',
+      'See `C:\\Users\\me\\AppData\\Local\\Temp\\cactuscode-refs-9a64` or `C:\\missing\\refs`.',
       PROJECT,
       (f) => {
         installProjectFiles(f, { [PROJECT]: [] });
-        f.dom.window.mixdogDesktop.resolveLocalPaths = async ([absolutePath]) => {
+        f.dom.window.cactuscodeDesktop.resolveLocalPaths = async ([absolutePath]) => {
           if (absolutePath !== `${folder}/`) throw Object.assign(new Error('ENOENT'), { code: 'ENOENT' });
-          return [{ absolutePath: folder, dir: true, name: 'mixdog-refs-9a64', size: 0 }];
+          return [{ absolutePath: folder, dir: true, name: 'cactuscode-refs-9a64', size: 0 }];
         };
       }
     );
-    const source = 'C:\\Users\\me\\AppData\\Local\\Temp\\mixdog-refs-9a64';
+    const source = 'C:\\Users\\me\\AppData\\Local\\Temp\\cactuscode-refs-9a64';
     assert.equal(f.dom.window.document.querySelector('p').textContent, `See ${source} or C:\\missing\\refs.`);
     assert.deepEqual(f.labels(), [source]);
     assert.equal(f.dom.window.document.querySelector('.seti-icon'), null);
@@ -782,7 +782,7 @@ for (const [pipeline, render] of Object.entries(renderers)) {
   test(`${pipeline}: an external absolute path works without a conversation Project`, async (t) => {
     const f = await mount(t, render, '[source](C:/private/source.ts)', '', (f) => {
       installProjectFiles(f, {});
-      f.dom.window.mixdogDesktop.resolveLocalPaths = async ([absolutePath]) => {
+      f.dom.window.cactuscodeDesktop.resolveLocalPaths = async ([absolutePath]) => {
         assert.equal(absolutePath, 'C:/private/source.ts');
         return [{ absolutePath, projectPath: 'C:/private', relPath: 'source.ts', accessToken: 'grant', dir: false }];
       };
@@ -837,7 +837,7 @@ for (const [pipeline, render] of Object.entries(renderers)) {
       PROJECT,
       (f) => {
         installProjectFiles(f, { [PROJECT]: ['src/missing.ts'] });
-        f.dom.window.mixdogDesktop.resolveLocalPaths = async (paths) => {
+        f.dom.window.cactuscodeDesktop.resolveLocalPaths = async (paths) => {
           requests.push(paths);
           throw Object.assign(new Error('ENOENT: external file is missing'), { code: 'ENOENT' });
         };
@@ -887,7 +887,7 @@ for (const [pipeline, render] of Object.entries(renderers)) {
   test(`${pipeline}: access failures are reported rather than redirected to another Project`, async (t) => {
     const f = await mount(t, render, '[favicon.svg](./favicon.svg)');
     installProjectFiles(f, { [PROJECT]: [], 'C:/Project/other': ['favicon.svg'] });
-    f.dom.window.mixdogDesktop.statProjectFile = async () => {
+    f.dom.window.cactuscodeDesktop.statProjectFile = async () => {
       throw new Error('Path resolves outside the project.');
     };
     await f.click();
@@ -898,7 +898,7 @@ for (const [pipeline, render] of Object.entries(renderers)) {
   test(`${pipeline}: documents, media and text open in the editor and OS-only files launch, in the owning Project`, async (t) => {
     const paths = [
       'output/ai-work-proposal-20260907/ai-work-proposal-delivery.pptx',
-      'output/ai-work-proposal-20260907/ai-work-proposal-delivery.mixdog-preview.pdf',
+      'output/ai-work-proposal-20260907/ai-work-proposal-delivery.cactuscode-preview.pdf',
       'output/ai-work-proposal-20260907/verification-summary.md',
       'output/archive.zip',
       'output/scan.tiff',
@@ -1066,7 +1066,7 @@ for (const [pipeline, render] of Object.entries(renderers)) {
       [
         '산출물은 output/report-2026/ 폴더에 있고 입력/출력 구분은 링크가 아닙니다.',
         '`Dockerfile`과 `.gitignore`를 수정했고 `src/app.ts`:42 및 `src/util.ts` 269번 줄, `src/x.ts` (7줄)도 봤습니다.',
-        '`output/제안서 최종.pptx`와 `output/` 참고. `python scripts/run.py`, `@mixdog/desktop`, `npm run build`는 아닙니다.',
+        '`output/제안서 최종.pptx`와 `output/` 참고. `python scripts/run.py`, `@cactuscode/desktop`, `npm run build`는 아닙니다.',
         '선택자 `.workspace`, `.main-panel`도 파일이 아니지만 `.env.local`은 파일입니다.',
         '![차트](output/chart.png)',
       ].join('\n\n'),
@@ -1178,7 +1178,7 @@ for (const [pipeline, render] of Object.entries(renderers)) {
     const f = await mount(t, render, 'See `scripts/Dockerfile` and `docs/` here.', PROJECT, (f) =>
       installProjectFiles(f, { [PROJECT]: ['scripts/Dockerfile', 'docs'] })
     );
-    f.dom.window.mixdogDesktop.openLocalFileLink = async (...args) => {
+    f.dom.window.cactuscodeDesktop.openLocalFileLink = async (...args) => {
       f.local.push(args);
       return args[1] === 'scripts/Dockerfile' ? 'editor' : 'folder';
     };
@@ -1232,7 +1232,7 @@ for (const [pipeline, render] of Object.entries(renderers)) {
       release = resolve;
     });
     const f = await mount(t, render, 'See `src/app.ts` (line 12, col 4).', PROJECT, (f) => {
-      f.dom.window.mixdogDesktop.statProjectFile = () => pending;
+      f.dom.window.cactuscodeDesktop.statProjectFile = () => pending;
     });
     assert.equal(f.links().length, 0);
     const pendingLink = f.dom.window.document.querySelector('.markdown-path-pending');
@@ -1271,7 +1271,7 @@ for (const [pipeline, render] of Object.entries(renderers)) {
   test(`${pipeline}: stale file-search results do not become automatic links`, async (t) => {
     const f = await mount(t, render, '`stale.ts`', PROJECT, (f) => {
       installProjectFiles(f, { [PROJECT]: [] });
-      f.dom.window.mixdogDesktop.searchProjectFiles = async () => ['src/stale.ts'];
+      f.dom.window.cactuscodeDesktop.searchProjectFiles = async () => ['src/stale.ts'];
     });
     assert.equal(f.links().length, 0);
     assert.equal(readableText(f.dom.window.document.querySelector('.markdown-path-missing')), 'stale.ts');
@@ -1281,7 +1281,7 @@ for (const [pipeline, render] of Object.entries(renderers)) {
   test(`${pipeline}: inaccessible automatic mentions remain text without error toasts or redirection`, async (t) => {
     const f = await mount(t, render, '`favicon.svg` and `C:/private/secret.svg`', PROJECT, (f) => {
       installProjectFiles(f, { [PROJECT]: [], 'C:/Project/other': ['favicon.svg'] });
-      f.dom.window.mixdogDesktop.statProjectFile = async () => {
+      f.dom.window.cactuscodeDesktop.statProjectFile = async () => {
         throw new Error('Path resolves outside the project.');
       };
     });
@@ -1303,7 +1303,7 @@ for (const [pipeline, render] of Object.entries(renderers)) {
       });
       const f = await mount(t, render, '`src/app.ts`', PROJECT, (f) => {
         installProjectFiles(f, {});
-        f.dom.window.mixdogDesktop.statProjectFile = async (project, path) => {
+        f.dom.window.cactuscodeDesktop.statProjectFile = async (project, path) => {
           if (project === PROJECT && path === 'src/app.ts') return pending;
           throw Object.assign(new Error(`ENOENT: ${project}/${path}`), { code: 'ENOENT' });
         };
@@ -1334,18 +1334,18 @@ for (const [pipeline, render] of Object.entries(renderers)) {
 
   test(`${pipeline}: local errors, absent desktop support and absent Project are visible, never navigated`, async (t) => {
     const f = await mount(t, render, '[file](output/archive.zip)');
-    f.dom.window.mixdogDesktop.openLocalFileLink = async () => {
+    f.dom.window.cactuscodeDesktop.openLocalFileLink = async () => {
       throw new Error(
-        "Error invoking remote method 'mixdog:open-local-file-link': Error: The file no longer exists: output/archive.zip"
+        "Error invoking remote method 'cactuscode:open-local-file-link': Error: The file no longer exists: output/archive.zip"
       );
     };
     assert.equal((await f.click()).defaultPrevented, true);
     assert.match(f.toasts.at(-1).details, /The file no longer exists: output\/archive\.zip/);
     assert.doesNotMatch(f.toasts.at(-1).details, /invoking remote method|Error:/);
-    delete f.dom.window.mixdogDesktop.openLocalFileLink;
+    delete f.dom.window.cactuscodeDesktop.openLocalFileLink;
     await f.click();
     assert.equal(f.toasts.length, 2);
-    f.dom.window.mixdogDesktop.openLocalFileLink = async (...args) => {
+    f.dom.window.cactuscodeDesktop.openLocalFileLink = async (...args) => {
       f.local.push(args);
     };
     await f.update('');
@@ -1358,8 +1358,8 @@ for (const [pipeline, render] of Object.entries(renderers)) {
   async function mountContextMenu(t) {
     const f = await mount(t, render, ['[deck](output/deck.pptx)', '[web](https://example.com/a)'].join('\n\n'));
     const calls = [];
-    f.dom.window.mixdogDesktop.openFilePath = async (...args) => calls.push(['open', ...args]);
-    f.dom.window.mixdogDesktop.revealFile = async (...args) => calls.push(['reveal', ...args]);
+    f.dom.window.cactuscodeDesktop.openFilePath = async (...args) => calls.push(['open', ...args]);
+    f.dom.window.cactuscodeDesktop.revealFile = async (...args) => calls.push(['reveal', ...args]);
     const copied = [];
     const menuItems = () => [...f.dom.window.document.querySelectorAll('[role="menu"] [role="menuitem"]')];
     const labelsOf = () => menuItems().map((item) => item.textContent);
@@ -1378,14 +1378,14 @@ for (const [pipeline, render] of Object.entries(renderers)) {
 
   test(`${pipeline}: a paired browser's context menu on a web link has no dead save entry`, async (t) => {
     const { f, labelsOf, contextMenu } = await mountContextMenu(t);
-    f.dom.window.mixdogRemoteServer = 'https://relay.test';
+    f.dom.window.cactuscodeRemoteServer = 'https://relay.test';
     assert.equal((await contextMenu(1)).defaultPrevented, true);
     assert.deepEqual(labelsOf(), ['System Browser', 'Copy link']);
   });
 
   test(`${pipeline}: a remote browser's context menu on a local file link has in-app actions plus download`, async (t) => {
     const { f, labelsOf, contextMenu } = await mountContextMenu(t);
-    f.dom.window.mixdogRemoteServer = 'https://relay.test';
+    f.dom.window.cactuscodeRemoteServer = 'https://relay.test';
     assert.equal((await contextMenu(0)).defaultPrevented, true);
     assert.deepEqual(labelsOf(), ['Open', 'Download / Share', 'Copy path']);
   });
@@ -1463,7 +1463,7 @@ for (const [pipeline, render] of Object.entries(renderers)) {
     assert.equal(f.external.length, 2);
     assert.equal(f.popups.length, 0);
     assert.notEqual(f.dom.window.document.querySelector('img')?.getAttribute('src'), 'file:///C:/private/secret.png');
-    f.dom.window.mixdogDesktop.openExternal = async () => {
+    f.dom.window.cactuscodeDesktop.openExternal = async () => {
       throw new Error('browser unavailable');
     };
     await f.click();
@@ -1473,7 +1473,7 @@ for (const [pipeline, render] of Object.entries(renderers)) {
     assert.equal(f.toasts[0].text, 'Unable to open file');
     assert.match(f.toasts[0].details, /browser unavailable/);
     // Only a surface without the bridge opens a tab itself.
-    delete f.dom.window.mixdogDesktop.openExternal;
+    delete f.dom.window.cactuscodeDesktop.openExternal;
     await f.click();
     assert.deepEqual(f.popups, [['https://example.com/report', '_blank', 'noopener']]);
   });
@@ -1503,7 +1503,7 @@ for (const [pipeline, render] of Object.entries(streamingRenderers)) {
         release = resolve;
       });
       const f = await mount(t, render, format('src/'), PROJECT, (f) => {
-        f.dom.window.mixdogDesktop.statProjectFile = () => pending;
+        f.dom.window.cactuscodeDesktop.statProjectFile = () => pending;
       });
       for (const path of [
         'src/',
@@ -1567,9 +1567,9 @@ for (const [pipeline, render] of Object.entries(streamingRenderers)) {
     const f = await mount(t, render, 'See https://example.com/docs');
     for (const [source, href, text] of [
       [
-        '페이지(https://aiscroll.io/ko/mixdog/)와 비교',
-        'https://aiscroll.io/ko/mixdog/',
-        '페이지(https://aiscroll.io/ko/mixdog/)와 비교',
+        '페이지(https://aiscroll.io/ko/cactuscode/)와 비교',
+        'https://aiscroll.io/ko/cactuscode/',
+        '페이지(https://aiscroll.io/ko/cactuscode/)와 비교',
       ],
       ['주소는 https://example.com/a_(b)입니다', 'https://example.com/a_(b)', '주소는 https://example.com/a_(b)입니다'],
       ['주소는 https://example.com/docs.에서', 'https://example.com/docs', '주소는 https://example.com/docs.에서'],
@@ -1585,14 +1585,14 @@ for (const [pipeline, render] of Object.entries(streamingRenderers)) {
   });
 
   test(`${pipeline}: a parenthesised bare URL before Korean prose keeps prose and inline code outside the link`, async (t) => {
-    const release = 'https://github.com/tribgames/mixdog/releases/tag/untagged-3c4969055a3702501c68';
+    const release = 'https://github.com/k8521427-pixel/CactusCode/releases/tag/untagged-3c4969055a3702501c68';
     const f = await mount(t, render, 'See https://example.com/docs');
     for (const [source, href, caption, text] of [
       [
-        `1. **폴드7:** 초안 릴리스(${release})에서 \`Mixdog-0.1.3.apk\`를 받아 설치합니다.`,
+        `1. **폴드7:** 초안 릴리스(${release})에서 \`CactusCode-0.1.3.apk\`를 받아 설치합니다.`,
         release,
         release,
-        `폴드7: 초안 릴리스(${release})에서 Mixdog-0.1.3.apk를 받아 설치합니다.`,
+        `폴드7: 초안 릴리스(${release})에서 CactusCode-0.1.3.apk를 받아 설치합니다.`,
       ],
       ['페이지(https://a.io/x)와', 'https://a.io/x', 'https://a.io/x', '페이지(https://a.io/x)와'],
       ['https://a.io/x에서', 'https://a.io/x', 'https://a.io/x', 'https://a.io/x에서'],
@@ -1673,7 +1673,7 @@ for (const [pipeline, render] of Object.entries(streamingRenderers)) {
       React.createElement(MarkdownSessionContext.Provider, { value: 'sess-page' }, render(text));
     const f = await mount(t, inSession, '[page](site/index.html) and [draft](site/draft.htm)', PROJECT, (f) => {
       installProjectFiles(f, { [PROJECT]: ['site/index.html', 'site/draft.htm'] });
-      f.dom.window.mixdogDesktop.localPageUrl = async (_project, rel) => `http://127.0.0.1:9/token/${rel}`;
+      f.dom.window.cactuscodeDesktop.localPageUrl = async (_project, rel) => `http://127.0.0.1:9/token/${rel}`;
     });
     // No pane to reveal: the system browser takes the loopback address.
     await f.click(1);
@@ -1695,11 +1695,11 @@ for (const [pipeline, render] of Object.entries(streamingRenderers)) {
       React.createElement(MarkdownSessionContext.Provider, { value: 'sess-remote' }, render(text));
     const f = await mount(t, inSession, '[page](site/index.html)', PROJECT, (f) => {
       installProjectFiles(f, { [PROJECT]: ['site/index.html'] });
-      f.dom.window.mixdogRemoteServer = 'wss://relay.example';
-      f.dom.window.mixdogDesktop.localPageUrl = async (_project, rel) => `http://127.0.0.1:9/token/${rel}`;
-      f.dom.window.mixdogDesktop.localPageSource = async () => '<html></html>';
+      f.dom.window.cactuscodeRemoteServer = 'wss://relay.example';
+      f.dom.window.cactuscodeDesktop.localPageUrl = async (_project, rel) => `http://127.0.0.1:9/token/${rel}`;
+      f.dom.window.cactuscodeDesktop.localPageSource = async () => '<html></html>';
     });
-    t.after(() => delete f.dom.window.mixdogRemoteServer);
+    t.after(() => delete f.dom.window.cactuscodeRemoteServer);
     const stopReveal = onBrowserPageRevealRequested(() => {});
     t.after(stopReveal);
     await f.click(0);
@@ -1716,13 +1716,13 @@ for (const [pipeline, render] of Object.entries(streamingRenderers)) {
       React.createElement(MarkdownSessionContext.Provider, { value: 'sess-old' }, render(text));
     const f = await mount(t, inSession, '[page](site/index.html)', PROJECT, (f) => {
       installProjectFiles(f, { [PROJECT]: ['site/index.html'] });
-      f.dom.window.mixdogRemoteServer = 'wss://relay.example';
-      f.dom.window.mixdogDesktop.localPageUrl = async () => {
+      f.dom.window.cactuscodeRemoteServer = 'wss://relay.example';
+      f.dom.window.cactuscodeDesktop.localPageUrl = async () => {
         throw new Error('unknown method: localPageUrl');
       };
-      f.dom.window.mixdogDesktop.localPageSource = async () => '<html></html>';
+      f.dom.window.cactuscodeDesktop.localPageSource = async () => '<html></html>';
     });
-    t.after(() => delete f.dom.window.mixdogRemoteServer);
+    t.after(() => delete f.dom.window.cactuscodeRemoteServer);
     const stopReveal = onBrowserPageRevealRequested(() => {});
     t.after(stopReveal);
     await f.click(0);
@@ -1736,7 +1736,7 @@ for (const [pipeline, render] of Object.entries(streamingRenderers)) {
       React.createElement(MarkdownSessionContext.Provider, { value: 'sess-source' }, render(text));
     const f = await mount(t, inSession, '[source](site/index.html:12)', PROJECT, (f) => {
       installProjectFiles(f, { [PROJECT]: ['site/index.html'] });
-      f.dom.window.mixdogDesktop.localPageUrl = async (_project, rel) => `http://127.0.0.1:9/token/${rel}`;
+      f.dom.window.cactuscodeDesktop.localPageUrl = async (_project, rel) => `http://127.0.0.1:9/token/${rel}`;
     });
     const stopReveal = onBrowserPageRevealRequested(() => {});
     t.after(stopReveal);
@@ -1784,7 +1784,7 @@ for (const [pipeline, render] of Object.entries(streamingRenderers)) {
       React.createElement(MarkdownSessionContext.Provider, { value: 'sess-ext' }, render(text));
     const f = await mount(t, inSession, '[web](https://example.com/docs)\n\n[page](site/index.html)', PROJECT, (f) => {
       installProjectFiles(f, { [PROJECT]: ['site/index.html'] });
-      f.dom.window.mixdogDesktop.localPageUrl = async (_project, rel) => `http://127.0.0.1:9/token/${rel}`;
+      f.dom.window.cactuscodeDesktop.localPageUrl = async (_project, rel) => `http://127.0.0.1:9/token/${rel}`;
     });
     const revealed = [];
     const stopReveal = onBrowserPageRevealRequested(({ sessionId }) => revealed.push(sessionId));

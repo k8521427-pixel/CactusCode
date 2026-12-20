@@ -8,7 +8,7 @@ import { notificationSoundPath, scaledNotificationSound } from './notification-s
 
 test('scaled notification sound multiplies PCM samples, clamps, and caches per volume', async () => {
   const source = fileURLToPath(new URL('../renderer/public/notification-sounds/soft-rise.wav', import.meta.url));
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-notification-volume-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-notification-volume-'));
   try {
     assert.equal(scaledNotificationSound(source, 100, directory), source);
     const original = await readFile(source);

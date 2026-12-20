@@ -1,5 +1,5 @@
-# Builds mixdog-computer and mixdog-graph (and the main-process module
-# mixdog_main_native.node) inside manylinux_2_28 (glibc 2.28) so the native tools'
+# Builds cactuscode-computer and cactuscode-graph (and the main-process module
+# cactuscode_main_native.node) inside manylinux_2_28 (glibc 2.28) so the native tools'
 # floor does not follow the glibc of the CI runner. (The patch engine and the
 # process manager are libraries of the core: no standalone binary of either is
 # built, packaged or run by the app.) (The packaged Linux app's overall floor is glibc 2.31, set by the
@@ -8,7 +8,7 @@
 # per run. Deploy also calls it with upload_artifact: false right after a
 # native version bump, only to warm the per-tool caches the release's own call
 # then hits. Consumers download the native-tools-glibc228-<arch> artifact and point
-# MIXDOG_NATIVE_TOOLS_OVERRIDE_DIR / MIXDOG_COMPUTER_NATIVE_BIN at it.
+# CACTUSCODE_NATIVE_TOOLS_OVERRIDE_DIR / CACTUSCODE_COMPUTER_NATIVE_BIN at it.
 name: linux-native-tools
 
 on:
@@ -58,12 +58,12 @@ jobs:
             /rust-toolchain.toml
             /apps/desktop/scripts/linux-build-native-old-glibc.sh
             /scripts/cargo-cache-key.mjs
-            /native/mixdog-computer/
-            /native/mixdog-graph/
-            /native/mixdog-main-native/
+            /native/cactuscode-computer/
+            /native/cactuscode-graph/
+            /native/cactuscode-main-native/
             /native/core/Cargo.toml
-            /native/core/crates/mixdog-browser-rules/
-            /native/core/crates/mixdog-js/
+            /native/core/crates/cactuscode-browser-rules/
+            /native/core/crates/cactuscode-js/
             /native/core/vendor/icu_collator/
       - uses: ./.github/actions/assert-sha
         with:
@@ -72,29 +72,29 @@ jobs:
       # binary built from other sources). A tool's key follows its own crate,
       # the build script and the digest-pinned build image, so a change to one
       # tool rebuilds just that tool and a new image rebuilds all. Release cargo target dirs are deliberately not cached.
-      - name: Cache built mixdog-computer
+      - name: Cache built cactuscode-computer
         id: cache-computer
         uses: actions/cache@v4
         with:
-          path: native-out/mixdog-computer
-          key: native-glibc228-${{ matrix.arch }}-computer-${{ matrix.image }}-${{ hashFiles('native/mixdog-computer/**', 'apps/desktop/scripts/linux-build-native-old-glibc.sh') }}
-      - name: Cache built mixdog-graph
+          path: native-out/cactuscode-computer
+          key: native-glibc228-${{ matrix.arch }}-computer-${{ matrix.image }}-${{ hashFiles('native/cactuscode-computer/**', 'apps/desktop/scripts/linux-build-native-old-glibc.sh') }}
+      - name: Cache built cactuscode-graph
         id: cache-graph
         uses: actions/cache@v4
         with:
-          path: native-out/mixdog-graph
-          key: native-glibc228-${{ matrix.arch }}-graph-${{ matrix.image }}-${{ hashFiles('native/mixdog-graph/**', 'apps/desktop/scripts/linux-build-native-old-glibc.sh') }}
+          path: native-out/cactuscode-graph
+          key: native-glibc228-${{ matrix.arch }}-graph-${{ matrix.image }}-${{ hashFiles('native/cactuscode-graph/**', 'apps/desktop/scripts/linux-build-native-old-glibc.sh') }}
       # Deploy rewrites the workspace version in native/core/Cargo.toml and in the lock files on every release; the digest
       # (scripts/cargo-cache-key.mjs) keeps every dependency, feature and patch but not that number.
       - name: Resolve the version-neutral main-native Cargo key
         id: main-native-cargo
-        run: echo "key=$(node scripts/cargo-cache-key.mjs native/core/Cargo.toml native/mixdog-main-native/Cargo.lock)" >> "$GITHUB_OUTPUT"
-      - name: Cache built mixdog_main_native.node
+        run: echo "key=$(node scripts/cargo-cache-key.mjs native/core/Cargo.toml native/cactuscode-main-native/Cargo.lock)" >> "$GITHUB_OUTPUT"
+      - name: Cache built cactuscode_main_native.node
         id: cache-main-native
         uses: actions/cache@v4
         with:
-          path: native-out/mixdog_main_native.node
-          key: native-glibc228-${{ matrix.arch }}-main-native-${{ matrix.image }}-${{ steps.main-native-cargo.outputs.key }}-${{ hashFiles('native/mixdog-main-native/**', '!native/mixdog-main-native/Cargo.lock', 'native/core/crates/mixdog-browser-rules/**', 'native/core/crates/mixdog-js/**', 'native/core/vendor/icu_collator/**', 'apps/desktop/scripts/linux-build-native-old-glibc.sh') }}
+          path: native-out/cactuscode_main_native.node
+          key: native-glibc228-${{ matrix.arch }}-main-native-${{ matrix.image }}-${{ steps.main-native-cargo.outputs.key }}-${{ hashFiles('native/cactuscode-main-native/**', '!native/cactuscode-main-native/Cargo.lock', 'native/core/crates/cactuscode-browser-rules/**', 'native/core/crates/cactuscode-js/**', 'native/core/vendor/icu_collator/**', 'apps/desktop/scripts/linux-build-native-old-glibc.sh') }}
       - name: Select the tools that missed their cache
         id: missing
         env:
@@ -111,14 +111,14 @@ jobs:
         if: steps.missing.outputs.tools != ''
         run: |
           mkdir -p native-out
-          docker run --rm -e MIXDOG_NATIVE_TOOLS="${{ steps.missing.outputs.tools }}" -v "$PWD:/w" ${{ matrix.image }} bash /w/apps/desktop/scripts/linux-build-native-old-glibc.sh 2>&1 | tee native-out/build.log
+          docker run --rm -e CACTUSCODE_NATIVE_TOOLS="${{ steps.missing.outputs.tools }}" -v "$PWD:/w" ${{ matrix.image }} bash /w/apps/desktop/scripts/linux-build-native-old-glibc.sh 2>&1 | tee native-out/build.log
           test "${PIPESTATUS[0]}" -eq 0
       - name: Require both tools and the main-process module
         run: |
           for tool in computer graph; do
-            test -f "native-out/mixdog-$tool"
+            test -f "native-out/cactuscode-$tool"
           done
-          test -f native-out/mixdog_main_native.node
+          test -f native-out/cactuscode_main_native.node
       - uses: actions/upload-artifact@v5
         if: inputs.upload_artifact
         with:

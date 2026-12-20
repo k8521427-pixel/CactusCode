@@ -1,0 +1,93 @@
+[package]
+name = "cactuscode-daemon-lifecycle"
+version = "0.0.0"
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+doctest = false
+
+[features]
+test-support = ["dep:tempfile"]
+
+[dependencies]
+arc-swap = { workspace = true }
+base64 = { workspace = true }
+bytes = { workspace = true }
+cactuscode-app-protocol = { workspace = true }
+cactuscode-app-server-client = { workspace = true }
+cactuscode-app-server-transport = { workspace = true }
+cactuscode-core-api = { workspace = true }
+cactuscode-core-base = { workspace = true }
+cactuscode-exthost = { workspace = true }
+cactuscode-fsio = { workspace = true }
+cactuscode-js = { workspace = true }
+cactuscode-launch = { workspace = true }
+cactuscode-protocol = { workspace = true }
+cactuscode-rt = { workspace = true }
+cactuscode-spawn = { workspace = true, features = ["core"] }
+cactuscode-statefile = { workspace = true }
+cactuscode-store = { workspace = true }
+cactuscode-workspace = { workspace = true }
+notify = { workspace = true }
+rand = { workspace = true }
+semver = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+tempfile = { workspace = true, optional = true }
+thiserror = { workspace = true }
+tokio = { workspace = true, features = ["sync", "signal", "rt", "time", "io-util"] }
+tokio-util = { workspace = true }
+tracing = { workspace = true }
+cactuscode-workspace-hack = { version = "0.1", path = "../cactuscode-workspace-hack" }
+
+[target.'cfg(unix)'.dependencies]
+libc = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = [
+    "Wdk_System_Threading",
+    "Win32_Foundation",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_Networking_WinSock",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_IO",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Threading",
+] }
+
+[dev-dependencies]
+cactuscode-rt = { workspace = true, features = ["test-support", "virtual-clock"] }
+cactuscode-ssh = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time", "test-util", "net", "io-util"] }
+# Every workspace crate this crate's tests build, with its test-only features, so a test build has one feature set
+# whatever packages are selected (<build-tools>\unify-test-features.py).
+fancy-regex = { workspace = true, features = ["probe"] }
+cactuscode-agent = { workspace = true, features = ["test-support"] }
+cactuscode-ai = { workspace = true, features = ["count-work", "replay-bytes", "test-support", "virtual-clock"] }
+cactuscode-app-server-client = { workspace = true, features = ["test-support"] }
+cactuscode-browser-engine = { workspace = true, features = ["test-support"] }
+cactuscode-core-api = { workspace = true, features = ["mock"] }
+cactuscode-core-base = { workspace = true, features = ["test-support"] }
+cactuscode-daemon-lifecycle = { path = ".", features = ["test-support"] }
+cactuscode-exthost = { workspace = true, features = ["test-support"] }
+cactuscode-fsio = { workspace = true, features = ["elide-syncs"] }
+cactuscode-graph-host = { workspace = true, features = ["test-support"] }
+cactuscode-image-egress = { workspace = true, features = ["test-support"] }
+cactuscode-imaging = { workspace = true, features = ["test-support"] }
+cactuscode-js = { workspace = true, features = ["prefilter-probe"] }
+cactuscode-launch = { workspace = true, features = ["fake-core"] }
+cactuscode-scm = { workspace = true, features = ["write-queue-hook"] }
+cactuscode-secrets = { workspace = true, features = ["count-work", "test-support"] }
+cactuscode-spawn = { workspace = true, features = ["core", "core-test", "lease-clock", "scripted-shell"] }
+cactuscode-store = { workspace = true, features = ["crash-hook", "test-support"] }
+cactuscode-tools = { workspace = true, features = ["policy-observer", "test-support"] }
+cactuscode-workspace = { workspace = true, features = ["count-jobs", "kill-points", "replay-controls", "test-support"] }

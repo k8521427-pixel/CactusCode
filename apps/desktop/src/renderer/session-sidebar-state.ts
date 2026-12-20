@@ -31,7 +31,7 @@ import { usePersistedListOrder } from './use-persisted-list-order';
 /** Whether the session lists include agent sessions (persisted; Lead
  *  sessions only by default). */
 export function useSidebarSessionFilter() {
-  const key = 'mixdog:session-sidebar-show-agents';
+  const key = 'cactuscode:session-sidebar-show-agents';
   const [showAgents, setShowAgents] = useState(() => {
     try {
       return window.localStorage.getItem(key) === 'true';
@@ -50,7 +50,7 @@ export function useSidebarSessionFilter() {
   return { showAgents, updateShowAgents };
 }
 
-const HIDDEN_SECTIONS_KEY = 'mixdog:session-sidebar-hidden-sections';
+const HIDDEN_SECTIONS_KEY = 'cactuscode:session-sidebar-hidden-sections';
 
 /** Sidebar sections the user hid from the ⋯ menu (persisted; none by default). */
 export function useSidebarHiddenSections() {
@@ -238,7 +238,7 @@ export function useSessionRowReorder({
   const visibleOrderIds = [...orderLists].flatMap(([listKey, list]) =>
     visibleForkRootIds(list.rows, list.visible).map((sessionId) => listOrderId(listKey, sessionId))
   );
-  return usePersistedListOrder('mixdog:session-sidebar-session-rows', visibleOrderIds, {
+  return usePersistedListOrder('cactuscode:session-sidebar-session-rows', visibleOrderIds, {
     accepts: (sourceId, targetId) => splitListOrderId(sourceId).listKey === splitListOrderId(targetId).listKey,
     onCommit: (next, sourceId) => {
       const { listKey } = splitListOrderId(sourceId);

@@ -17,7 +17,7 @@ test('AppWorkspaceMain renders PaneWorkspace with conversation header and contro
   dom.window.requestAnimationFrame = globalThis.requestAnimationFrame;
   dom.window.cancelAnimationFrame = globalThis.cancelAnimationFrame;
   const registered = [];
-  globalThis.window.mixdogDesktop = {
+  globalThis.window.cactuscodeDesktop = {
     invokeCapability: async () => ({}),
     setVisibleSessions: async (ids) => {
       registered.push(ids);

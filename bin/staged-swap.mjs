@@ -1,14 +1,14 @@
 // The swap half of the staged update of an npm install, as 1.4.5's cli.mjs did it before it imported anything.
 //
 // The core (the daemon's update service) checks the npm registry, and with auto-update on stages the newer version:
-// `npm install mixdog@<version>` into `<data>/staging/<version>/install`, relocated into a self-contained
-// `<data>/staging/<version>/mixdog` (its dependencies nested beneath), its native runtime fetched and verified into the
+// `npm install cactuscode@<version>` into `<data>/staging/<version>/install`, relocated into a self-contained
+// `<data>/staging/<version>/cactuscode` (its dependencies nested beneath), its native runtime fetched and verified into the
 // user's runtime cache (bin/runtime.mjs), and only then `.staged-complete.json` is written. Nothing of the installed
 // package is touched while a session runs.
 //
-// This runs in the launcher (`bin/mixdog.mjs`) at the next start, the one process that holds no file of the package open:
-// when a completed staged version is newer than the installed one, its runtime is ready, and no other mixdog session runs
-// (`<data>/live-sessions/<pid>.pid`, written by the program), `node_modules/mixdog` is renamed aside and the staged folder
+// This runs in the launcher (`bin/cactuscode.mjs`) at the next start, the one process that holds no file of the package open:
+// when a completed staged version is newer than the installed one, its runtime is ready, and no other cactuscode session runs
+// (`<data>/live-sessions/<pid>.pid`, written by the program), `node_modules/cactuscode` is renamed aside and the staged folder
 // renamed into its place; the runtime of the version it replaced is removed from the cache. Any obstacle (a locked or
 // unwritable folder, another session, a runtime that is not ready) leaves the installed version running and the swap tries
 // again at the next start. Dependency-free: the launcher ships alone.
@@ -21,7 +21,7 @@ import { dataDir, resolveRuntime, runtimeCacheRoot } from './runtime.mjs';
 export { dataDir, nextRenameDelayMs, renameWithRetry };
 
 const MARKER_NAME = '.staged-complete.json';
-const PKG_SUBDIR = 'mixdog';
+const PKG_SUBDIR = 'cactuscode';
 const STALE_INPROGRESS_MS = 10 * 60 * 1000;
 const INCOMPLETE_MAX_AGE_MS = 60 * 60 * 1000;
 const LOCK_WAIT_MS = 5000;
@@ -94,7 +94,7 @@ const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 
 /** The package folder holds something the launcher can start from: its manifest and the launcher both there. */
 export function packagePopulated(root) {
-  return existsSync(join(root, 'package.json')) && existsSync(join(root, 'bin', 'mixdog.mjs'));
+  return existsSync(join(root, 'package.json')) && existsSync(join(root, 'bin', 'cactuscode.mjs'));
 }
 
 /**
@@ -368,7 +368,7 @@ export function performPendingSwap({
 } = {}) {
   const host = { platform, arch, data };
   try {
-    if (env.MIXDOG_SWAP_REEXEC || env.MIXDOG_DISABLE_STAGED_SWAP || isDevInstall(packageRoot)) return false;
+    if (env.CACTUSCODE_SWAP_REEXEC || env.CACTUSCODE_DISABLE_STAGED_SWAP || isDevInstall(packageRoot)) return false;
     const staging = join(data, 'staging');
     const liveDir = join(data, 'live-sessions');
     const lock = join(staging, '.swap.lock');
@@ -395,7 +395,7 @@ export function performPendingSwap({
           }
         }
         if (result.stranded) {
-          stderr.write(`mixdog: update swap failed and could not be rolled back - backup preserved at ${result.stranded}\n`);
+          stderr.write(`cactuscode: update swap failed and could not be rolled back - backup preserved at ${result.stranded}\n`);
           exit(1);
           return false;
         }
@@ -409,7 +409,7 @@ export function performPendingSwap({
       // anything in a half-renamed tree.
       if (!waitLockClear(lock, alive, lockWaitMs)) {
         if (installSettles(packageRoot, stableWaitMs) && packagePopulated(packageRoot)) return false;
-        stderr.write('mixdog: update in progress - retry in a moment.\n');
+        stderr.write('cactuscode: update in progress - retry in a moment.\n');
         exit(1);
         return false;
       }

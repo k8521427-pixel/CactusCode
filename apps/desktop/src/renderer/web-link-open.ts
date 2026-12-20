@@ -23,7 +23,7 @@ export async function openWebLink(
     requestBrowserPage(sessionId as string, url, newTab ? { newTab: true } : undefined);
     return;
   }
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   if (api?.openExternal) {
     await api.openExternal(url);
     return;
@@ -53,10 +53,10 @@ export function webLinkMenu(
     items: [
       ...(pane
         ? [
-            { id: 'open-mixdog-browser', label: t('Mixdog Browser'), onSelect: () => run(openWebLink(sessionId, url)) },
+            { id: 'open-cactuscode-browser', label: t('CactusCode Browser'), onSelect: () => run(openWebLink(sessionId, url)) },
             {
-              id: 'open-mixdog-browser-new-tab',
-              label: t('Mixdog Browser (New Tab)'),
+              id: 'open-cactuscode-browser-new-tab',
+              label: t('CactusCode Browser (New Tab)'),
               onSelect: () => run(openWebLink(sessionId, url, false, true)),
             },
           ]
@@ -79,7 +79,7 @@ export function webLinkMenu(
               onSelect: () =>
                 run(
                   (async () => {
-                    const save = window.mixdogDesktop?.saveFileAs;
+                    const save = window.cactuscodeDesktop?.saveFileAs;
                     if (!save) throw new Error(t('Desktop file access is unavailable.'));
                     await save(url, linkFileName(url));
                   })()

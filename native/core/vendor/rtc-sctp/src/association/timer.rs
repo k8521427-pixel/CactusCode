@@ -168,7 +168,7 @@ impl TimerTable {
 // RFC 9260 §16 recommends a one-second initial RTO.  This value is used by
 // both T1-init and T1-cookie before an RTT measurement is available.
 const RTO_INITIAL: u64 = 1000; // msec
-// mixdog: RFC 9260 §16 suggests 1 s; 400 ms stays above a peer's 200 ms delayed SACK plus a round trip (../../MIXDOG.md).
+// cactuscode: RFC 9260 §16 suggests 1 s; 400 ms stays above a peer's 200 ms delayed SACK plus a round trip (../../CACTUSCODE.md).
 const RTO_MIN: u64 = 400; // msec
 const RTO_MAX: u64 = 60000; // msec
 const RTO_ALPHA: u64 = 1;

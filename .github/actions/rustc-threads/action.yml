@@ -1,7 +1,7 @@
 name: Parallel rustc front end for the workspace crates
 description: >-
   Builds scripts/ci/rustc-threads.rs with the repository toolchain and makes it the RUSTC_WORKSPACE_WRAPPER of the job's later
-  cargo builds: each workspace crate compiles with `-Zthreads` (MIXDOG_RUSTC_THREADS, default 4), dependencies and build-script
+  cargo builds: each workspace crate compiles with `-Zthreads` (CACTUSCODE_RUSTC_THREADS, default 4), dependencies and build-script
   probes as they are. After the toolchain step.
 runs:
   using: composite
@@ -13,13 +13,13 @@ runs:
         exe=""
         if [[ "$RUNNER_OS" == Windows ]]; then exe=.exe; fi
         src="$GITHUB_WORKSPACE/scripts/ci/rustc-threads.rs"
-        if [[ "$RUNNER_OS" == Windows && -n "${MIXDOG_BUILD_ROOT:-}" ]]; then
+        if [[ "$RUNNER_OS" == Windows && -n "${CACTUSCODE_BUILD_ROOT:-}" ]]; then
           # Cargo hashes RUSTC_WORKSPACE_WRAPPER into every workspace member's -C metadata/-C extra-filename, so every
           # self-hosted Windows runner must share the exact same wrapper path. Key by toolchain + source hash and publish
           # via a private temp file + atomic hardlink so concurrent jobs never tear or race on a running .exe.
           src_hash="$(sha256sum < "$src" | awk '{print $1}')"
           key="$(printf '%s|%s' "$(rustc --version)" "$src_hash" | sha256sum | awk '{print $1}' | cut -c1-16)"
-          wrapper_dir="$(cygpath -m "$MIXDOG_BUILD_ROOT/rustc-threads/$key")"
+          wrapper_dir="$(cygpath -m "$CACTUSCODE_BUILD_ROOT/rustc-threads/$key")"
           mkdir -p "$wrapper_dir"
           wrapper="$wrapper_dir/rustc-threads$exe"
           if [[ ! -x "$wrapper" ]]; then

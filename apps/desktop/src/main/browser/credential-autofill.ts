@@ -456,7 +456,7 @@ function createIsolatedWorldOpener(cdp: BrowserCdpPort, redactText: BrowserCrede
     if (bound.document !== undefined && frame.document !== bound.document) throw new BrowserPageChangedError();
     const world = await dispatch<{ executionContextId?: number }>('Page.createIsolatedWorld', {
       frameId: frame.frameId,
-      worldName: 'mixdog-browser-credential-fill',
+      worldName: 'cactuscode-browser-credential-fill',
       grantUniveralAccess: false,
     });
     check();
@@ -469,7 +469,7 @@ function createIsolatedWorldOpener(cdp: BrowserCdpPort, redactText: BrowserCrede
         (error) => error instanceof BrowserPageChangedError
       );
     if (pinned && (await documentChanged())) throw new BrowserPageChangedError();
-    const objectGroup = `mixdog-browser-credential-fill-${++objectGroups}`;
+    const objectGroup = `cactuscode-browser-credential-fill-${++objectGroups}`;
     const run = async <T>(functionDeclaration: string, args: unknown[], returnByValue = true) => {
       const response = await dispatch<{
         result?: { value?: T; objectId?: string };

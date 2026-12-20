@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the latest release of Mixdog receives security fixes. Update before
+Only the latest release of CactusCode receives security fixes. Update before
 reporting, and check whether the problem still occurs.
 
 ## Reporting a vulnerability
@@ -10,7 +10,7 @@ reporting, and check whether the problem still occurs.
 **Do not report vulnerabilities in public issues, discussions, or pull requests.**
 
 Report privately through
-[GitHub private vulnerability reporting](https://github.com/tribgames/mixdog/security/advisories/new).
+[GitHub private vulnerability reporting](https://github.com/k8521427-pixel/CactusCode/security/advisories/new).
 Include:
 
 - What an attacker can do, and what they need first (local access, a crafted
@@ -23,7 +23,7 @@ release notes unless you ask us not to.
 
 ## Out of scope
 
-- A dependency with a known CVE, without showing that Mixdog actually reaches
+- A dependency with a known CVE, without showing that CactusCode actually reaches
   the vulnerable code.
 - Actions that need the user to run commands or approve tools they were warned
   about.

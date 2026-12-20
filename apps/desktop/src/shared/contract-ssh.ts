@@ -58,7 +58,7 @@ export interface DesktopSshConfigSummary {
   proxyJump: string | null;
   /** A ProxyCommand is configured (its text is not shown). */
   proxyCommand: boolean;
-  /** Only when Mixdog could not set them aside: the LocalForward / RemoteForward / DynamicForward lines of the user's ssh config that will apply while connected. */
+  /** Only when CactusCode could not set them aside: the LocalForward / RemoteForward / DynamicForward lines of the user's ssh config that will apply while connected. */
   forwards?: string[];
 }
 
@@ -76,7 +76,7 @@ export type DesktopSshHostKeyCheck =
       host: string;
       /** The exact command that forgets the old key. */
       removeCommand: string;
-      /** The old key is in Mixdog's own known_hosts, so Mixdog may replace it; false: only the command above does. */
+      /** The old key is in CactusCode's own known_hosts, so CactusCode may replace it; false: only the command above does. */
       replaceable: boolean;
       hops?: DesktopSshHopKey[];
     }
@@ -115,9 +115,9 @@ type DesktopSshFailureKind =
   | { kind: 'unsupported-platform'; message: string }
   | { kind: 'install-failed'; message: string }
   | { kind: 'install-locked' }
-  /** The server's Mixdog speaks another protocol version: reconnecting reinstalls the matching one. */
+  /** The server's CactusCode speaks another protocol version: reconnecting reinstalls the matching one. */
   | { kind: 'protocol-mismatch'; message: string }
-  /** An unexpected error inside Mixdog (bootstrap/protocol), not something the user's server setup caused. */
+  /** An unexpected error inside CactusCode (bootstrap/protocol), not something the user's server setup caused. */
   | { kind: 'internal'; message: string }
   /** The login shell or home directory of the server answered in a way the bootstrap cannot use. */
   | { kind: 'remote-shell'; message: string }
@@ -130,7 +130,7 @@ type DesktopSshFailureKind =
   | { kind: 'npm-missing'; command: string }
   | { kind: 'deps-install'; message: string }
   | { kind: 'daemon-stop' | 'daemon-replace' | 'daemon-unproven'; message: string }
-  /** The server's own (non-desktop) Mixdog is in the way, or another daemon holds the data folder: it is left running and there is nothing to restart. */
+  /** The server's own (non-desktop) CactusCode is in the way, or another daemon holds the data folder: it is left running and there is nothing to restart. */
   | { kind: 'daemon-unmanaged' | 'daemon-data-in-use'; message: string }
   | { kind: 'daemon-running'; pid: number }
   | { kind: 'failed'; message: string };

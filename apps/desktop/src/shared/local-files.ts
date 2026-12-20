@@ -49,7 +49,7 @@ export function localFileMimeTypeForPath(path: string): string {
 }
 
 // Documents/media/archives open directly; executable packages require an
-// explicit Mixdog confirmation before main hands them to the OS. OS launch
+// explicit CactusCode confirmation before main hands them to the OS. OS launch
 // prompts are not a security boundary (locally created EXEs may show none).
 const EXECUTABLE_PACKAGE_EXTENSIONS = ['exe', 'msi', 'msix', 'msixbundle', 'appx', 'appxbundle', 'dmg', 'pkg', 'app'];
 const FILE_LAUNCH_EXTENSIONS = new Set([
@@ -129,7 +129,7 @@ const OS_DOCUMENT_EXTENSIONS = new Set([
 type LocalFileOpener = 'editor' | 'os';
 /** What the main process did with a chat link: launched the OS app for a
  *  document, opened a folder in the file manager, or handed a text file back
- *  for Mixdog's editor without launching anything. */
+ *  for CactusCode's editor without launching anything. */
 export type LocalLinkOpened = 'file' | 'folder' | 'editor';
 
 export function isOsDocumentExtension(extension: string): boolean {
@@ -148,7 +148,7 @@ export function isLocalWebPage(path: string): boolean {
   return WEB_PAGE_EXTENSIONS.has(fileExtension(path));
 }
 
-/** Which surface a chat file link opens: Mixdog's editor or the OS default app.
+/** Which surface a chat file link opens: CactusCode's editor or the OS default app.
  *  Files whose primary useful representation is editable text stay in the editor;
  *  binary documents/media go to the OS even when Monaco could decode arbitrary
  *  bytes into replacement characters. */

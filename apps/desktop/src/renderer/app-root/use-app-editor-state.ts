@@ -30,7 +30,7 @@ export function useAppEditorState({
       const key = `${selection.project}\u0000${selection.rel}\u0000${selection.accessToken || ''}`;
       if (primed.has(key)) return;
       primed.add(key);
-      void primeEditorFileLoad(window.mixdogDesktop, selection.project, selection.rel, selection.accessToken)?.catch(
+      void primeEditorFileLoad(window.cactuscodeDesktop, selection.project, selection.rel, selection.accessToken)?.catch(
         () => {}
       );
     };
@@ -43,8 +43,8 @@ export function useAppEditorState({
       if (bottomPanel.open) bottomPanel.setOpen(false);
       else bottomPanel.setTab('problems');
     };
-    window.addEventListener('mixdog:show-problems', showProblems);
-    return () => window.removeEventListener('mixdog:show-problems', showProblems);
+    window.addEventListener('cactuscode:show-problems', showProblems);
+    return () => window.removeEventListener('cactuscode:show-problems', showProblems);
   }, [bottomPanel.open, bottomPanel.setOpen, bottomPanel.setTab]);
 
   const editorCommandCapabilities = useSyncExternalStore(

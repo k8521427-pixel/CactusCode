@@ -35,14 +35,14 @@ class RustTempDirTests(unittest.TestCase):
 
     @unittest.skipIf(os.name == "nt", "the uid suffix exists on Unix only")
     def test_the_root_is_the_clients(self) -> None:
-        self.assertEqual(runtime_root({"MIXDOG_RUNTIME_ROOT": "/r"}, "darwin", _never), Path("/r"))
+        self.assertEqual(runtime_root({"CACTUSCODE_RUNTIME_ROOT": "/r"}, "darwin", _never), Path("/r"))
         self.assertEqual(
             runtime_root({}, "darwin", lambda: "/var/folders/xy/T"),
-            Path("/var/folders/xy/T") / f"mixdog-{os.getuid()}",
+            Path("/var/folders/xy/T") / f"cactuscode-{os.getuid()}",
         )
 
     def test_windows_root(self) -> None:
-        self.assertEqual(runtime_root({"TMP": "A"}, "win32"), Path("A") / "mixdog")
+        self.assertEqual(runtime_root({"TMP": "A"}, "win32"), Path("A") / "cactuscode")
 
 
 if __name__ == "__main__":

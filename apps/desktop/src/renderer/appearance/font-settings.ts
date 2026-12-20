@@ -23,8 +23,8 @@ export const DEFAULT_FONT_SETTINGS: Readonly<FontSettings> = {
   ligatures: true,
 };
 
-const FONTS_KEY = 'mixdog.desktop.fonts.v1';
-const CHANGE_EVENT = 'mixdog:fonts-changed';
+const FONTS_KEY = 'cactuscode.desktop.fonts.v1';
+const CHANGE_EVENT = 'cactuscode:fonts-changed';
 const FAMILY_MAX = 64;
 /** CSS generic and wide keywords: quoted they name no real font, so they are refused. */
 const RESERVED = new Set([
@@ -116,8 +116,8 @@ export function applyFontSettings(settings: FontSettings = getFontSettings()): v
     '--mx-code-scale',
     settings.codeSize === BASE_CODE_SIZE ? '' : String(Math.round((settings.codeSize / BASE_CODE_SIZE) * 1e4) / 1e4)
   );
-  if (settings.ligatures) delete root.dataset.mixdogMonoLigatures;
-  else root.dataset.mixdogMonoLigatures = 'off';
+  if (settings.ligatures) delete root.dataset.cactuscodeMonoLigatures;
+  else root.dataset.cactuscodeMonoLigatures = 'off';
 }
 
 export function setFontSettings(patch: Partial<FontSettings>): FontSettings {

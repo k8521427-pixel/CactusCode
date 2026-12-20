@@ -120,7 +120,7 @@ function installDom() {
 
 async function mountPeek(t, desktop = {}) {
   const { dom, restore } = installDom();
-  dom.window.mixdogDesktop = desktop;
+  dom.window.cactuscodeDesktop = desktop;
   const revealed = [];
   const addresses = [];
   const paneReveals = [];

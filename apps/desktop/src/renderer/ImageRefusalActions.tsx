@@ -57,7 +57,7 @@ function useImageRecovery(sessionId: string, poll = false) {
     [sessionId]
   );
   const { state, busy, problem } = useSyncExternalStore(subscribe, () => entryOf(sessionId).snapshot);
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   // biome-ignore lint/correctness/useExhaustiveDependencies: api is the window bridge read each render, listed so the callback follows a replaced bridge
   const call = useCallback(
     async (request: ImageRecoveryRequest) => {

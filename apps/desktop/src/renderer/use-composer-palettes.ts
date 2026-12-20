@@ -66,11 +66,11 @@ function useMentionRecentFiles(
     let current = true;
     const mentioned = verifiedMentionedFiles(mentionedFilePaths(userMessagesRef.current || [], projectScope), (path) =>
       Promise.resolve().then(
-        () => window.mixdogDesktop.statProjectFile?.(projectScope, path) ?? Promise.reject(new Error('no stat'))
+        () => window.cactuscodeDesktop.statProjectFile?.(projectScope, path) ?? Promise.reject(new Error('no stat'))
       )
     );
     const changed = Promise.resolve()
-      .then(() => window.mixdogDesktop.gitStatus?.(projectScope, { skipLineStats: true }))
+      .then(() => window.cactuscodeDesktop.gitStatus?.(projectScope, { skipLineStats: true }))
       .then(
         (status) => changedFilePaths(status, projectScope),
         () => []
@@ -198,7 +198,7 @@ export function useComposerPalettes({
     // not collapse to the status line and grow back on every keystroke.
     setMentionLoading(true);
     const timer = window.setTimeout(() => {
-      void window.mixdogDesktop
+      void window.cactuscodeDesktop
         .searchProjectFiles(projectScope, mentionMatch.query, 100, false, true)
         .then((paths) => {
           if (mentionSearchGeneration.current !== generation) return;

@@ -48,10 +48,10 @@ const BROWSER_DOCUMENT_TEXT = `(() => {
  *  across a gesture is how a reply can say the page did not react. `scroll`
  *  also tracks nested scrollers whose movement leaves scrollX/scrollY unchanged. */
 export const BROWSER_OBSERVATION_REVISION = `(() => {
-  let state = globalThis.__mixdogObservationRevision;
+  let state = globalThis.__cactuscodeObservationRevision;
   if (!state) {
     state = { version: 0, dom: 0, scroll: 0, roots: new WeakSet() };
-    globalThis.__mixdogObservationRevision = state;
+    globalThis.__cactuscodeObservationRevision = state;
     const positions = new WeakMap();
     state.recordScroll = node => {
       const scroller = node === document ? document.scrollingElement : node;

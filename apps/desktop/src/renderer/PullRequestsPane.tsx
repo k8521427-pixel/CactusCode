@@ -56,7 +56,7 @@ export function PullRequestsPane({
   /** Opens the extension-style overview or changes surface in an editor group. */
   onOpenPullRequest?: PullRequestOpenHandler;
 }) {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   const [actionError, setActionError] = useState('');
   const [listView, setListView] = useState<PullRequestListView>('open');
   const [filter, setFilter] = useState('');

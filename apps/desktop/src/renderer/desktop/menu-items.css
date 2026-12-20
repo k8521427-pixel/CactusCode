@@ -1,6 +1,6 @@
 /* Shared row grammar for select and overflow menus.
    Imported by layer 16; each owner keeps only its positioning and semantics. */
-html[data-mixdog-mobile-tabs] {
+html[data-cactuscode-mobile-tabs] {
   --mx-menu-row-height: 44px;
 }
 .mx-menu-item,

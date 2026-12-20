@@ -238,8 +238,8 @@ export async function connectPhone(options: PhoneClientOptions): Promise<PhoneCl
     target: { id: options.deviceId },
     connector,
     clientInfo: {
-      name: 'mixdog-phone',
-      title: 'Mixdog Phone',
+      name: 'cactuscode-phone',
+      title: 'CactusCode Phone',
       version: options.version,
       kind: 'phone' as const,
       build: options.build,

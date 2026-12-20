@@ -85,13 +85,13 @@ const change = (ratio) => {
     return pct >= 0 ? `${pct}% fewer` : `${-pct}% more`;
 };
 const pairSection = pairRows.length === 0 ? [] : [
-    `## ${published.sol.modelLabel} — mixdog vs ${published.sol.baselineLabel}, per task`,
+    `## ${published.sol.modelLabel} — cactuscode vs ${published.sol.baselineLabel}, per task`,
     '',
     'Each row sums the paired trials of one task. Tokens are input (cached',
     'included) plus output; requests are model requests per trial. Sorted by',
     'token change, largest saving first.',
     '',
-    `| task | mixdog pass | ${published.sol.baselineLabel} pass | mixdog tokens | ${published.sol.baselineLabel} tokens | change | requests per trial |`,
+    `| task | cactuscode pass | ${published.sol.baselineLabel} pass | cactuscode tokens | ${published.sol.baselineLabel} tokens | change | requests per trial |`,
     '|---|---|---|---|---|---|---|',
     ...pairRows.map((r) => `| ${r.task} | ${r.ours.pass}/${r.trials} | ${r.baseline.pass}/${r.trials} | ${millions(r.ours.tokens)} | ${millions(r.baseline.tokens)} | ${change(r.ratio)} | ${Math.round(r.ours.requests / r.trials)} vs ${Math.round(r.baseline.requests / r.trials)} |`),
     '',
@@ -102,8 +102,8 @@ const md = [
     '',
     `Matched-model solo runs, ${runDate(RUNS.opus5) ?? 'unknown date'}.`,
     '',
-    `- **opus5**: mixdog · Claude Opus 5 high — \`${RUNS.opus5}\` — \`k=${kOf('opus5')}\` — **${scores.opus5.passed}/${scores.opus5.total}**`,
-    `- **sol-xhigh**: mixdog · GPT-5.6 Sol xhigh — \`${RUNS['sol-xhigh']}\` — \`k=${kOf('sol-xhigh')}\` — **${scores['sol-xhigh'].passed}/${scores['sol-xhigh'].total}**`,
+    `- **opus5**: cactuscode · Claude Opus 5 high — \`${RUNS.opus5}\` — \`k=${kOf('opus5')}\` — **${scores.opus5.passed}/${scores.opus5.total}**`,
+    `- **sol-xhigh**: cactuscode · GPT-5.6 Sol xhigh — \`${RUNS['sol-xhigh']}\` — \`k=${kOf('sol-xhigh')}\` — **${scores['sol-xhigh'].passed}/${scores['sol-xhigh'].total}**`,
     '',
     'A `k>1` cell shows how many of that task\'s trials passed.',
     '',

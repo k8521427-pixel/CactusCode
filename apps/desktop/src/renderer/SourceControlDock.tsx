@@ -119,10 +119,10 @@ export function SourceControlDock({
   projectSelect?: React.ReactNode;
   /** `changes` is the Git panel; `prs` is the separate pull-request panel. */
   surface?: 'changes' | 'prs';
-  /** Opens the Mixdog session whose worktree holds a branch. */
+  /** Opens the CactusCode session whose worktree holds a branch. */
   onOpenSession?(sessionId: string): void;
 }) {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   const remoteHost = isRemoteHostRenderer();
   const downloadSessionId = useContext(DownloadSessionContext);
   const prOnly = surface === 'prs';

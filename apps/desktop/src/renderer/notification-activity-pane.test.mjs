@@ -23,7 +23,7 @@ test('bot page menu: mute, then reopen offers Unmute; a scope change refreshes t
   const { document } = window;
   window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
   const host = { overrides: [], scope: 'all', writes: [] };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listAgentPool: async () => [],
     subscribeAgentPool: () => () => {},
     invokeCapability: async ({ capability }) => ({ value: capability === 'listAgents' ? AGENTS : null }),

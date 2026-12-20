@@ -3,7 +3,7 @@ import { useSyncExternalStore } from 'react';
 import { t } from './i18n';
 import type { DockAction } from './pane-dock-chrome';
 
-export const ZOOM_BAR_STORAGE_KEY = 'mixdog:zoom-bar-visible';
+export const ZOOM_BAR_STORAGE_KEY = 'cactuscode:zoom-bar-visible';
 
 const listeners = new Set<() => void>();
 

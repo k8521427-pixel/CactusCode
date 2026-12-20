@@ -26,7 +26,7 @@ export function loginSiteLabel(url: string): string {
 }
 
 /** Registrable origin (`scheme://registrable-domain[:port]`) of an `http`/`https`
- *  URL, matching `mixdog_tools::policy::action::registrable_origin`. Subdomains
+ *  URL, matching `cactuscode_tools::policy::action::registrable_origin`. Subdomains
  *  under the same registrable domain share one origin; non-http(s) URLs return ''. */
 export function registrableOrigin(raw: string): string {
   let parsed: URL;

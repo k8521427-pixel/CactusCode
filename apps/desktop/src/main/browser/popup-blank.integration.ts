@@ -107,7 +107,7 @@ const suite: CoreHarnessSuite = async (harness) => {
   const server = pageServer();
   try {
     const origin = `http://127.0.0.1:${await listen(server)}`;
-    await scenario(harness, origin, process.env.MIXDOG_BROWSER_NATIVE_VIEW === '1');
+    await scenario(harness, origin, process.env.CACTUSCODE_BROWSER_NATIVE_VIEW === '1');
     progress('popup blank integration passed');
   } finally {
     server.close();

@@ -3,8 +3,8 @@ import test from 'node:test';
 
 import { planRuntimeReleaseTag, selectRuntimeRelease } from './plan-runtime-release-tag.mjs';
 
-const WIN = 'mixdog-runtime-win32-x64-pg16.4-pgvector0.8.2.tar.gz';
-const LINUX = 'mixdog-runtime-linux-x64-pg16.4-pgvector0.8.2.tar.gz';
+const WIN = 'cactuscode-runtime-win32-x64-pg16.4-pgvector0.8.2.tar.gz';
+const LINUX = 'cactuscode-runtime-linux-x64-pg16.4-pgvector0.8.2.tar.gz';
 
 test('a rebuild that would replace an asset of a shipped tag moves to the next patch tag', () => {
   const plan = (requestedTag) =>

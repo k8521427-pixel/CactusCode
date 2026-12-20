@@ -44,10 +44,10 @@ test('/app/latest.json is 404 when only the releases page is known', () => {
   assert.equal(missing.head['Cache-Control'], 'no-store');
 });
 
-const RELEASE_URL = 'https://github.com/tribgames/mixdog/releases/download/mobile-v0.1.13/Mixdog-0.1.13.apk';
+const RELEASE_URL = 'https://github.com/k8521427-pixel/CactusCode/releases/download/mobile-v0.1.13/CactusCode-0.1.13.apk';
 
 function withConfig(contents, check) {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-app-page-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-app-page-'));
   try {
     const file = join(dir, 'mobile-release.json');
     if (contents !== undefined) writeFileSync(file, contents);
@@ -66,7 +66,7 @@ test('/app links the Android release recorded at deploy time', () => {
   });
   assert.match(
     renderAppPage(RELEASE_URL),
-    /<a class="mxp-btn" id="androidBtn" href="https:\/\/github\.com\/tribgames\/mixdog\/releases\/download\/mobile-v0\.1\.13\/Mixdog-0\.1\.13\.apk"/
+    /<a class="mxp-btn" id="androidBtn" href="https:\/\/github\.com\/tribgames\/cactuscode\/releases\/download\/mobile-v0\.1\.13\/CactusCode-0\.1\.13\.apk"/
   );
 });
 
@@ -108,11 +108,11 @@ test('/app falls back to the releases list without a usable deployed link', () =
       JSON.stringify({ androidUrl: 'javascript:alert(1)' }),
       JSON.stringify({ androidUrl: 'https://evil.example/releases/tag/mobile-v1.0.0' }),
       JSON.stringify({ androidUrl: `${RELEASE_URL}"><script>` }),
-      JSON.stringify({ androidUrl: 'https://github.com/tribgames/mixdog/releases/tag/mobile-v0.1.13' }),
+      JSON.stringify({ androidUrl: 'https://github.com/k8521427-pixel/CactusCode/releases/tag/mobile-v0.1.13' }),
       JSON.stringify({ androidUrl: 'https://github.com/other/repo/releases/download/mobile-v0.1.13/a.apk' }),
-      JSON.stringify({ androidUrl: 'https://github.com/tribgames/mixdog/releases/download/v1.2.3/a.apk' }),
-      JSON.stringify({ androidUrl: 'https://github.com/tribgames/mixdog/releases/download/mobile-v0.1.13/a.zip' }),
-      JSON.stringify({ androidUrl: 'https://github.com/tribgames/mixdog/releases/tag/v1.2.3' }),
+      JSON.stringify({ androidUrl: 'https://github.com/k8521427-pixel/CactusCode/releases/download/v1.2.3/a.apk' }),
+      JSON.stringify({ androidUrl: 'https://github.com/k8521427-pixel/CactusCode/releases/download/mobile-v0.1.13/a.zip' }),
+      JSON.stringify({ androidUrl: 'https://github.com/k8521427-pixel/CactusCode/releases/tag/v1.2.3' }),
     ]) {
       withConfig(contents, (file) => assert.equal(readAndroidUrl(file), ANDROID_FALLBACK_URL, contents));
     }

@@ -1,1 +1,1 @@
-"""Harbor installed-agent adapters for mixdog (local Terminal-Bench runs)."""
+"""Harbor installed-agent adapters for cactuscode (local Terminal-Bench runs)."""

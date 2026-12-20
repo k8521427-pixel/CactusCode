@@ -13,7 +13,7 @@ function readRowDiff(sessionId: string, row: TurnReviewRowRef): Promise<string> 
   const key = `${sessionId}\0${row.id}\0${row.revision}`;
   const held = rowDiffs.get(key);
   if (held !== undefined) return Promise.resolve(held);
-  const read = window.mixdogDesktop?.readTranscriptItem;
+  const read = window.cactuscodeDesktop?.readTranscriptItem;
   const pending = Promise.resolve(read ? read(sessionId, row.id) : null).then((output) => {
     if (!output || output.withheld || typeof output.uiDiff !== 'string') throw new Error('diff unavailable');
     return output.uiDiff;

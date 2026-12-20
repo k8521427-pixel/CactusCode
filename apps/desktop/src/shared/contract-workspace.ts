@@ -34,7 +34,7 @@ export interface DesktopRemoteAccessInfo {
   /** The pairing URL the QR encodes. Never shown in the UI. */
   relayBrowserUrl: string;
   relayBrowserQrSvg: string;
-  /** QR of `<relay origin>/app`: the Mixdog app install page. The Phone
+  /** QR of `<relay origin>/app`: the CactusCode app install page. The Phone
    *  segment shows it beside the 6-digit code. */
   relayAppQrSvg: string;
   /** Where a browser enters a 6-digit code (relay origin + /connect). Shown as
@@ -86,7 +86,7 @@ export interface DesktopRemoteClientClaim {
   name: string;
   platform: string;
   browser: string;
-  /** Another Mixdog desktop app's remote window is asking. */
+  /** Another CactusCode desktop app's remote window is asking. */
   desktop?: boolean;
   /** QR/route, or a relay-redeemed 6-digit code. Absent from older hosts. */
   method?: 'qr' | 'code' | 'retry';
@@ -332,7 +332,7 @@ export interface DesktopLspCapabilities {
   inlayHint: boolean;
   inlayHintResolve: boolean;
   callHierarchy: boolean;
-  /** LSP `workspace/symbol` — project-wide symbol search (Mixdog is
+  /** LSP `workspace/symbol` — project-wide symbol search (CactusCode is
    *  project-scoped; "workspace" is wire-protocol naming only). */
   workspaceSymbol: boolean;
   executeCommand: boolean;

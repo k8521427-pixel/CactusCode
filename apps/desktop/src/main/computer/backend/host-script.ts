@@ -54,7 +54,7 @@ export function createHostScriptPublisher(dataDirectory: () => string) {
     try {
       const cacheDirectory = join(directory, HOST_ASSEMBLY_CACHE_DIRECTORY);
       mkdirSync(cacheDirectory, { recursive: true });
-      const current = `mixdog-computer-host-${build}.dll`;
+      const current = `cactuscode-computer-host-${build}.dll`;
       for (const name of readdirSync(cacheDirectory)) {
         if (name === current) continue;
         try {

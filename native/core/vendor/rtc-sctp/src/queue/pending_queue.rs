@@ -168,11 +168,11 @@ enum PendingEntry {
     Reset(ResetMarker),
 }
 
-/// mixdog: one stream's ordered entries, each with its finish tag: the queued bytes, counted across streams, by which it is
+/// cactuscode: one stream's ordered entries, each with its finish tag: the queued bytes, counted across streams, by which it is
 /// sent under fair queueing.
 type StreamQueue = VecDeque<(u64, PendingEntry)>;
 
-/// mixdog: ordered messages and reset markers wait in one queue per stream, and the streams share the association by
+/// cactuscode: ordered messages and reset markers wait in one queue per stream, and the streams share the association by
 /// self-clocked fair queueing over bytes, a whole message at a time: a message's tag is the later of the virtual time
 /// and its stream's last tag, plus its length, and the stream with the lowest head tag goes next. A small message on
 /// one stream so waits for the message another stream is sending, not for everything written there before it, and two
@@ -180,11 +180,11 @@ type StreamQueue = VecDeque<(u64, PendingEntry)>;
 #[derive(Debug, Default)]
 pub(crate) struct PendingQueue {
     unordered_queue: VecDeque<PendingEntry>,
-    /// mixdog: only streams with something queued have an entry.
+    /// cactuscode: only streams with something queued have an entry.
     ordered: BTreeMap<u16, StreamQueue>,
-    /// mixdog: the tag of the ordered message started last.
+    /// cactuscode: the tag of the ordered message started last.
     virtual_time: u64,
-    /// mixdog: the stream of the ordered message part sent.
+    /// cactuscode: the stream of the ordered message part sent.
     selected_stream: u16,
     queue_len: usize,
     n_bytes: usize,
@@ -219,7 +219,7 @@ impl PendingQueue {
         self.queue_len += 1;
     }
 
-    /// mixdog: queues `entry` on its stream with its finish tag. A stream with nothing queued has sent everything it
+    /// cactuscode: queues `entry` on its stream with its finish tag. A stream with nothing queued has sent everything it
     /// had, so its last tag is at most the virtual time.
     fn push_ordered(&mut self, stream: u16, bytes: usize, entry: PendingEntry) {
         let queue = self.ordered.entry(stream).or_default();
@@ -229,7 +229,7 @@ impl PendingQueue {
         queue.push_back((start + bytes as u64, entry));
     }
 
-    /// mixdog: the stream whose ordered entry goes next: the one whose message is part sent, else the lowest head tag
+    /// cactuscode: the stream whose ordered entry goes next: the one whose message is part sent, else the lowest head tag
     /// (the lower stream identifier on a tie).
     fn ordered_turn(&self) -> Option<u16> {
         if self.selected && !self.unordered_is_selected {
@@ -254,7 +254,7 @@ impl PendingQueue {
             .map(|(_, entry)| entry)
     }
 
-    /// mixdog: removes the front entry of the unordered queue (`None`) or of a stream's, dropping a stream's queue once
+    /// cactuscode: removes the front entry of the unordered queue (`None`) or of a stream's, dropping a stream's queue once
     /// it is empty so every entry of `ordered` has something to send.
     fn pop_front_entry(&mut self, stream: Option<u16>) -> Option<PendingEntry> {
         let Some(stream) = stream else {

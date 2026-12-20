@@ -121,7 +121,7 @@ export const WorkflowSelect = memo(function WorkflowSelect({
     setSwitching(true);
     try {
       const result = await invokeResult(() =>
-        window.mixdogDesktop.invokeCapability<string>(
+        window.cactuscodeDesktop.invokeCapability<string>(
           sessionId
             ? { capability: 'setWorkflow', args: [id, { scope: 'session' }], sessionId }
             : { capability: 'setWorkflow', args: [id] }
@@ -171,7 +171,7 @@ function useWorkflowOptions() {
     void (async () => {
       try {
         // The host-scoped shared loader: concurrent pickers share one read.
-        await loadSidebarReferences(window.mixdogDesktop, ['workflows']);
+        await loadSidebarReferences(window.cactuscodeDesktop, ['workflows']);
         const loaded = workflowOptions(readSidebarReference('workflows'));
         if (!cancelled && loaded.length) {
           storeWorkflowOptions(loaded);
@@ -194,12 +194,12 @@ function useWorkflowOptions() {
       reload();
     };
     const unsubscribe = subscribeWorkflowOptions(reload);
-    window.addEventListener('mixdog:remote-state-gap', retry);
-    window.addEventListener('mixdog:remote-reconnected', retry);
+    window.addEventListener('cactuscode:remote-state-gap', retry);
+    window.addEventListener('cactuscode:remote-reconnected', retry);
     return () => {
       unsubscribe();
-      window.removeEventListener('mixdog:remote-state-gap', retry);
-      window.removeEventListener('mixdog:remote-reconnected', retry);
+      window.removeEventListener('cactuscode:remote-state-gap', retry);
+      window.removeEventListener('cactuscode:remote-reconnected', retry);
     };
   }, []);
   return { options, optionsSettled };
@@ -250,7 +250,7 @@ export function useSessionRouteChoices({
     if (!sessionId) return [];
     const send = (capability: 'setWorkflow' | 'setOrchestrationMode', value: string) =>
       void invokeResult(() =>
-        window.mixdogDesktop.invokeCapability({ capability, args: [value, { scope: 'session' }], sessionId })
+        window.cactuscodeDesktop.invokeCapability({ capability, args: [value, { scope: 'session' }], sessionId })
       ).then((result) => {
         if (result !== undefined) applySnapshot(result.snapshot);
       });
@@ -392,7 +392,7 @@ export const OrchestrationModeSelect = memo(function OrchestrationModeSelect({
     setSwitching(true);
     try {
       const result = await invokeResult(() =>
-        window.mixdogDesktop.invokeCapability({
+        window.cactuscodeDesktop.invokeCapability({
           capability: 'setOrchestrationMode',
           args: [next],
         })
@@ -756,7 +756,7 @@ export const ModelSelector = memo(function ModelSelector({
   const route = async (
     selection: DesktopModelSelection,
     modelChoice = false,
-    write = () => window.mixdogDesktop.setModelRoute(selection, sessionId) as Promise<unknown>
+    write = () => window.cactuscodeDesktop.setModelRoute(selection, sessionId) as Promise<unknown>
   ) => {
     if (modelDisabled) return false;
     if (onDraftModelSelection) {
@@ -799,7 +799,7 @@ export const ModelSelector = memo(function ModelSelector({
   // The /model row menu saves through Model management's own capability; the
   // list updates at once and the re-read that follows confirms it.
   const setModelPreference = async (option: DesktopModelOption, change: Omit<ModelPreferenceChange, 'model'>) => {
-    const api = window.mixdogDesktop;
+    const api = window.cactuscodeDesktop;
     const saved: ModelPreferenceChange = { model: option.model, ...change };
     setModels((current) => applyModelPreferenceToModels(current, option.provider, saved));
     setProviderSetup((current: unknown) => applyModelPreferenceToSetup(current, option.provider, saved));
@@ -827,7 +827,7 @@ export const ModelSelector = memo(function ModelSelector({
         ...ownContextFields,
       },
       false,
-      offersTier ? undefined : () => window.mixdogDesktop.setFast(next.fast, sessionId)
+      offersTier ? undefined : () => window.cactuscodeDesktop.setFast(next.fast, sessionId)
     );
   };
   const changeEffort = async (effort: string) => {
@@ -850,7 +850,7 @@ export const ModelSelector = memo(function ModelSelector({
       pickerModel !== model || (nextFast === false && fast)
         ? undefined
         : async () => {
-            const result = await window.mixdogDesktop.invokeCapability<string | false>({
+            const result = await window.cactuscodeDesktop.invokeCapability<string | false>({
               capability: 'setEffort',
               args: [effort],
               ...(sessionId ? { sessionId } : {}),

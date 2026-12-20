@@ -1,125 +1,125 @@
-# Mixdog Rust core workspace. Owner: WP-INTEGRATE (WORK-PACKAGES §1 rule 3).
-# Crate list and layering: SPEC §3.2. Edition 2024, one [[bin]] `mixdogd` in `mixdog-cli`.
+# CactusCode Rust core workspace. Owner: WP-INTEGRATE (WORK-PACKAGES §1 rule 3).
+# Crate list and layering: SPEC §3.2. Edition 2024, one [[bin]] `cactusd` in `cactuscode-cli`.
 #
-# The existing native tools (native/mixdog-spawn, -patch, -graph, -computer,
+# The existing native tools (native/cactuscode-spawn, -patch, -graph, -computer,
 # -secure-desktop) are NOT members: each is a standalone edition-2021 package with its
 # own Cargo.lock, `--locked --manifest-path` CI/release builds and per-crate target/ dirs
 # (see .github/workflows/{spawn,patch,graph}-release.yml, release-gate.yml). The core links
 # the libraries of four of them through packages inside this root that build their sources
-# (crates/mixdog-{spawn,patch,graph,secure-desktop}): a path package outside the root is
+# (crates/cactuscode-{spawn,patch,graph,secure-desktop}): a path package outside the root is
 # identified by its absolute path, which made every crate above it named differently in
 # each checkout, so no checkout could reuse another's compiled libraries. Every package of
 # the core's build stays inside this root.
 [workspace]
 resolver = "3"
 members = [
-    "crates/mixdog-protocol",
-    "crates/mixdog-app-wire",
-    "crates/mixdog-app-protocol-params",
-    "crates/mixdog-app-protocol-host",
-    "crates/mixdog-app-protocol",
-    "crates/mixdog-core-api",
-    "crates/mixdog-rt",
-    "crates/mixdog-rt/feature-off",
-    "crates/mixdog-fsio",
-    "crates/mixdog-fonts",
-    "crates/mixdog-testkit",
-    "crates/mixdog-js",
-    "crates/mixdog-browser-policy",
-    "crates/mixdog-browser-rules",
-    "crates/mixdog-browser-engine",
-    "crates/mixdog-trace",
-    "crates/mixdog-statefile",
-    "crates/mixdog-store",
-    "crates/mixdog-ledger",
-    "crates/mixdog-migrate",
-    "crates/mixdog-ai",
-    "crates/mixdog-sandboxing",
-    "crates/mixdog-tools",
-    "crates/mixdog-agent",
-    "crates/mixdog-mcp",
-    "crates/mixdog-secrets",
-    "crates/mixdog-services",
-    "crates/mixdog-workspace",
-    "crates/mixdog-scm",
-    "crates/mixdog-remote",
-    "crates/mixdog-exthost",
-    "crates/mixdog-graph-host",
-    "crates/mixdog-search-host",
-    "crates/mixdog-core-base",
-    "crates/mixdog-core-review",
-    "crates/mixdog-core-config",
-    "crates/mixdog-core-files",
-    "crates/mixdog-core-ports",
-    "crates/mixdog-core-rooms",
-    "crates/mixdog-core-goal",
-    "crates/mixdog-core-domains",
-    "crates/mixdog-core-run",
-    "crates/mixdog-core-agents",
-    "crates/mixdog-core-session",
-    "crates/mixdog-core-session-replays",
-    "crates/mixdog-core-session-input",
-    "crates/mixdog-acp",
-    "crates/mixdog-core-prompt",
-    "crates/mixdog-core-host-media",
-    "crates/mixdog-core-host-adapters",
-    "crates/mixdog-core",
-    "crates/mixdog-core-replays",
-    "crates/mixdog-app-server",
-    "crates/mixdog-app-server-transport",
-    "crates/mixdog-daemon-lifecycle",
-    "crates/mixdog-daemon-domain-hosts",
-    "crates/mixdog-app-server-daemon",
-    "crates/mixdog-app-server-client",
-    "crates/mixdog-askpass",
-    "crates/mixdog-relay",
-    "crates/mixdog-ssh",
-    "crates/mixdog-connections",
-    "crates/mixdog-exthost-worker",
-    "crates/mixdog-highlight",
-    "crates/mixdog-imaging",
-    "crates/mixdog-image-egress",
-    "crates/mixdog-image-vault",
-    "crates/mixdog-jssyntax",
-    "crates/mixdog-launch",
-    "crates/mixdog-markdown-ansi",
-    "crates/mixdog-office",
-    "crates/mixdog-office-com",
-    "crates/mixdog-office-crypto",
-    "crates/mixdog-ooxml-text",
-    "crates/mixdog-pdf-codec",
-    "crates/mixdog-session-view",
-    "crates/mixdog-skill-scripts",
-    "crates/mixdog-term",
-    "crates/mixdog-termtext",
-    "crates/mixdog-tui-style",
-    "crates/mixdog-view-model",
-    "crates/mixdog-office-base",
-    "crates/mixdog-office-pdf",
-    "crates/mixdog-office-design",
-    "crates/mixdog-office-quality",
-    "crates/mixdog-ooxml",
-    "crates/mixdog-raster",
-    "crates/mixdog-entry",
-    "crates/mixdog-repl",
-    "crates/mixdog-tui-widgets",
-    "crates/mixdog-tui",
-    "crates/mixdog-office-author",
-    "crates/mixdog-xlsx-formula",
-    "crates/mixdog-pdf",
-    "crates/mixdog-cli",
-    "crates/mixdog-alloc-report",
-    "crates/mixdog-workspace-hack",
+    "crates/cactuscode-protocol",
+    "crates/cactuscode-app-wire",
+    "crates/cactuscode-app-protocol-params",
+    "crates/cactuscode-app-protocol-host",
+    "crates/cactuscode-app-protocol",
+    "crates/cactuscode-core-api",
+    "crates/cactuscode-rt",
+    "crates/cactuscode-rt/feature-off",
+    "crates/cactuscode-fsio",
+    "crates/cactuscode-fonts",
+    "crates/cactuscode-testkit",
+    "crates/cactuscode-js",
+    "crates/cactuscode-browser-policy",
+    "crates/cactuscode-browser-rules",
+    "crates/cactuscode-browser-engine",
+    "crates/cactuscode-trace",
+    "crates/cactuscode-statefile",
+    "crates/cactuscode-store",
+    "crates/cactuscode-ledger",
+    "crates/cactuscode-migrate",
+    "crates/cactuscode-ai",
+    "crates/cactuscode-sandboxing",
+    "crates/cactuscode-tools",
+    "crates/cactuscode-agent",
+    "crates/cactuscode-mcp",
+    "crates/cactuscode-secrets",
+    "crates/cactuscode-services",
+    "crates/cactuscode-workspace",
+    "crates/cactuscode-scm",
+    "crates/cactuscode-remote",
+    "crates/cactuscode-exthost",
+    "crates/cactuscode-graph-host",
+    "crates/cactuscode-search-host",
+    "crates/cactuscode-core-base",
+    "crates/cactuscode-core-review",
+    "crates/cactuscode-core-config",
+    "crates/cactuscode-core-files",
+    "crates/cactuscode-core-ports",
+    "crates/cactuscode-core-rooms",
+    "crates/cactuscode-core-goal",
+    "crates/cactuscode-core-domains",
+    "crates/cactuscode-core-run",
+    "crates/cactuscode-core-agents",
+    "crates/cactuscode-core-session",
+    "crates/cactuscode-core-session-replays",
+    "crates/cactuscode-core-session-input",
+    "crates/cactuscode-acp",
+    "crates/cactuscode-core-prompt",
+    "crates/cactuscode-core-host-media",
+    "crates/cactuscode-core-host-adapters",
+    "crates/cactuscode-core",
+    "crates/cactuscode-core-replays",
+    "crates/cactuscode-app-server",
+    "crates/cactuscode-app-server-transport",
+    "crates/cactuscode-daemon-lifecycle",
+    "crates/cactuscode-daemon-domain-hosts",
+    "crates/cactuscode-app-server-daemon",
+    "crates/cactuscode-app-server-client",
+    "crates/cactuscode-askpass",
+    "crates/cactuscode-relay",
+    "crates/cactuscode-ssh",
+    "crates/cactuscode-connections",
+    "crates/cactuscode-exthost-worker",
+    "crates/cactuscode-highlight",
+    "crates/cactuscode-imaging",
+    "crates/cactuscode-image-egress",
+    "crates/cactuscode-image-vault",
+    "crates/cactuscode-jssyntax",
+    "crates/cactuscode-launch",
+    "crates/cactuscode-markdown-ansi",
+    "crates/cactuscode-office",
+    "crates/cactuscode-office-com",
+    "crates/cactuscode-office-crypto",
+    "crates/cactuscode-ooxml-text",
+    "crates/cactuscode-pdf-codec",
+    "crates/cactuscode-session-view",
+    "crates/cactuscode-skill-scripts",
+    "crates/cactuscode-term",
+    "crates/cactuscode-termtext",
+    "crates/cactuscode-tui-style",
+    "crates/cactuscode-view-model",
+    "crates/cactuscode-office-base",
+    "crates/cactuscode-office-pdf",
+    "crates/cactuscode-office-design",
+    "crates/cactuscode-office-quality",
+    "crates/cactuscode-ooxml",
+    "crates/cactuscode-raster",
+    "crates/cactuscode-entry",
+    "crates/cactuscode-repl",
+    "crates/cactuscode-tui-widgets",
+    "crates/cactuscode-tui",
+    "crates/cactuscode-office-author",
+    "crates/cactuscode-xlsx-formula",
+    "crates/cactuscode-pdf",
+    "crates/cactuscode-cli",
+    "crates/cactuscode-alloc-report",
+    "crates/cactuscode-workspace-hack",
 ]
 # Inside the root but not members, as the tools were before (see the header): a member is selected by `--workspace`
-# with its default features (mixdog-patch's `resource`, which the core turns off), so a workspace build and a `-p`
+# with its default features (cactuscode-patch's `resource`, which the core turns off), so a workspace build and a `-p`
 # build would compile it, and every crate above it, twice. Cargo names a path package by its path relative to the root
 # whether or not it is a member.
 exclude = [
-    "crates/mixdog-spawn",
-    "crates/mixdog-patch",
-    "crates/mixdog-graph",
-    "crates/mixdog-secure-desktop",
+    "crates/cactuscode-spawn",
+    "crates/cactuscode-patch",
+    "crates/cactuscode-graph",
+    "crates/cactuscode-secure-desktop",
     "vendor/ast-grep-core",
     "vendor/fancy-regex",
     "vendor/icu_collator",
@@ -133,14 +133,14 @@ exclude = [
 
 [workspace.package]
 # == root package.json version; scripts/check-release-version.mjs enforces it.
-# Only the version-bearing binaries (mixdog-cli, mixdog-entry) inherit this; library crates pin
+# Only the version-bearing binaries (cactuscode-cli, cactuscode-entry) inherit this; library crates pin
 # `version = "0.0.0"` so a version-only release commit does not re-key and recompile the workspace.
 version = "1.5.7"
 edition = "2024"
 publish = false
 
-# RL §13 bans (WP-RT): the ban list is in clippy.toml. A crate that owns a banned item (mixdog-fsio,
-# mixdog-testkit) carries a crate-local clippy.toml; other crates route through mixdog-fsio, no #[allow].
+# RL §13 bans (WP-RT): the ban list is in clippy.toml. A crate that owns a banned item (cactuscode-fsio,
+# cactuscode-testkit) carries a crate-local clippy.toml; other crates route through cactuscode-fsio, no #[allow].
 [workspace.lints.rust]
 unsafe_op_in_unsafe_fn = "deny"
 unused_must_use = "deny"
@@ -160,17 +160,17 @@ dbg_macro = "deny"
 debug = false
 incremental = false
 
-# The programs mixdogd-build.yml ships (mixdogd, mixdog, mixdog-askpass; mixdog-relay through `release-relay`) are release
-# builds with the symbol tables stripped. They are not LTO linked: a thin-LTO link of mixdogd took about 30 minutes of a four-core runner, twice a
-# target (mixdog links the same core), and the Windows binary it made was 382 MB against 386 MB without it (measured
+# The programs cactusd-build.yml ships (cactusd, cactuscode, cactuscode-askpass; cactuscode-relay through `release-relay`) are release
+# builds with the symbol tables stripped. They are not LTO linked: a thin-LTO link of cactusd took about 30 minutes of a four-core runner, twice a
+# target (cactuscode links the same core), and the Windows binary it made was 382 MB against 386 MB without it (measured
 # 2026-11-27). codegen-units stays at cargo's release default (16): one unit would cost a multiple of the wall time of a
 # cold build for a few percent of size. Nothing reads a symbol table of these binaries (the build id kept by the Linux
 # link argument is a note, not a symbol).
 #
-# A panic aborts the process: the unwind paths (landing pads, unwind tables, .pdata) were 158 MiB of the Windows mixdogd,
+# A panic aborts the process: the unwind paths (landing pads, unwind tables, .pdata) were 158 MiB of the Windows cactusd,
 # 404.5 MB unwinding against 238.8 MB aborting (release-local, 2026-11-28). The panic hook still runs first, so the crash
-# record names the panic (mixdog-app-server-daemon crash_record.rs), and a development build ends the same way
-# (`mixdog_rt::abort_on_panic`). The test profile unwinds whatever this says, as the test harness needs.
+# record names the panic (cactuscode-app-server-daemon crash_record.rs), and a development build ends the same way
+# (`cactuscode_rt::abort_on_panic`). The test profile unwinds whatever this says, as the test harness needs.
 [profile.release]
 strip = "symbols"
 codegen-units = 16
@@ -190,18 +190,18 @@ opt-level = 3
 
 # These three hosts compile nearly end to end. Keep the release feature boundary but skip LLVM optimisation
 # on this path through a local refresh. The libraries doing the work keep their normal optimisation.
-[profile.release-local.package.mixdog-core-session]
+[profile.release-local.package.cactuscode-core-session]
 opt-level = 0
 
-[profile.release-local.package.mixdog-core]
+[profile.release-local.package.cactuscode-core]
 opt-level = 0
 
-[profile.release-local.package.mixdog-app-server-daemon]
+[profile.release-local.package.cactuscode-app-server-daemon]
 opt-level = 0
 
 # The relay is one server for every user: a panic in one connection's handler is answered (500, a dead socket, a logged
 # frame) and the others go on, so it unwinds. Every build of the shipped relay names this profile
-# (apps/desktop/scripts/linux-build-core-old-glibc.sh for mixdogd-build.yml and deploy-remote.ps1 -LocalRelayBuild, and
+# (apps/desktop/scripts/linux-build-core-old-glibc.sh for cactusd-build.yml and deploy-remote.ps1 -LocalRelayBuild, and
 # release-gate.yml relay-rust).
 [profile.release-relay]
 inherits = "release"
@@ -234,115 +234,115 @@ opt-level = 3
 debug-assertions = false
 
 # The statistical functions are certified interval arithmetic: unoptimised, their suite runs 4-8 times slower.
-[profile.dev.package.mixdog-xlsx-formula]
+[profile.dev.package.cactuscode-xlsx-formula]
 opt-level = 3
 
 # Pixel loops (Lanczos3 resampling, AVIF 10-bit YCbCr conversion) run over 12-16.7 MP canvases in tests; unoptimised, they time out at 120 s on 4-core CI runners.
-[profile.dev.package.mixdog-imaging]
+[profile.dev.package.cactuscode-imaging]
 opt-level = 3
 
 [workspace.dependencies]
 # Internal crates (layering: SPEC §3.2; protocol/api crates at the bottom).
-mixdog-protocol = { path = "crates/mixdog-protocol" }
-mixdog-app-wire = { path = "crates/mixdog-app-wire" }
-mixdog-app-protocol-params = { path = "crates/mixdog-app-protocol-params" }
-mixdog-app-protocol-host = { path = "crates/mixdog-app-protocol-host" }
-mixdog-app-protocol = { path = "crates/mixdog-app-protocol" }
-mixdog-core-api = { path = "crates/mixdog-core-api" }
-mixdog-rt = { path = "crates/mixdog-rt" }
-mixdog-fsio = { path = "crates/mixdog-fsio" }
-mixdog-fonts = { path = "crates/mixdog-fonts" }
-mixdog-testkit = { path = "crates/mixdog-testkit" }
-mixdog-js = { path = "crates/mixdog-js" }
-mixdog-browser-policy = { path = "crates/mixdog-browser-policy" }
-mixdog-browser-engine = { path = "crates/mixdog-browser-engine" }
-mixdog-trace = { path = "crates/mixdog-trace" }
+cactuscode-protocol = { path = "crates/cactuscode-protocol" }
+cactuscode-app-wire = { path = "crates/cactuscode-app-wire" }
+cactuscode-app-protocol-params = { path = "crates/cactuscode-app-protocol-params" }
+cactuscode-app-protocol-host = { path = "crates/cactuscode-app-protocol-host" }
+cactuscode-app-protocol = { path = "crates/cactuscode-app-protocol" }
+cactuscode-core-api = { path = "crates/cactuscode-core-api" }
+cactuscode-rt = { path = "crates/cactuscode-rt" }
+cactuscode-fsio = { path = "crates/cactuscode-fsio" }
+cactuscode-fonts = { path = "crates/cactuscode-fonts" }
+cactuscode-testkit = { path = "crates/cactuscode-testkit" }
+cactuscode-js = { path = "crates/cactuscode-js" }
+cactuscode-browser-policy = { path = "crates/cactuscode-browser-policy" }
+cactuscode-browser-engine = { path = "crates/cactuscode-browser-engine" }
+cactuscode-trace = { path = "crates/cactuscode-trace" }
 # The patch engine Node runs, linked as a library (WP-TOOLS-FS apply_patch). Default features off:
 # the Windows version resource belongs to the standalone helper executable, not to the core.
-mixdog-patch = { path = "crates/mixdog-patch", default-features = false }
+cactuscode-patch = { path = "crates/cactuscode-patch", default-features = false }
 # The process manager, PTY and terminal tabs (WP-PROC), the resident search engine (WP-GRAPH-GIT) and the secure-desktop
-# bridge (WP-COMPUTER): the core's builds of native/mixdog-{spawn,graph,secure-desktop} (see `exclude` above).
-mixdog-spawn = { path = "crates/mixdog-spawn" }
-mixdog-graph = { path = "crates/mixdog-graph" }
-mixdog-secure-desktop = { path = "crates/mixdog-secure-desktop" }
-mixdog-statefile = { path = "crates/mixdog-statefile" }
-mixdog-store = { path = "crates/mixdog-store" }
-mixdog-ledger = { path = "crates/mixdog-ledger" }
-mixdog-migrate = { path = "crates/mixdog-migrate" }
-mixdog-ai = { path = "crates/mixdog-ai" }
-mixdog-sandboxing = { path = "crates/mixdog-sandboxing" }
-mixdog-tools = { path = "crates/mixdog-tools" }
-mixdog-agent = { path = "crates/mixdog-agent" }
-mixdog-mcp = { path = "crates/mixdog-mcp" }
-mixdog-secrets = { path = "crates/mixdog-secrets" }
-mixdog-services = { path = "crates/mixdog-services" }
-mixdog-workspace = { path = "crates/mixdog-workspace" }
-mixdog-scm = { path = "crates/mixdog-scm" }
-mixdog-remote = { path = "crates/mixdog-remote" }
-mixdog-exthost = { path = "crates/mixdog-exthost" }
-mixdog-graph-host = { path = "crates/mixdog-graph-host" }
-mixdog-search-host = { path = "crates/mixdog-search-host" }
-mixdog-core-base = { path = "crates/mixdog-core-base" }
-mixdog-core-review = { path = "crates/mixdog-core-review" }
-mixdog-core-config = { path = "crates/mixdog-core-config" }
-mixdog-core-files = { path = "crates/mixdog-core-files" }
-mixdog-core-ports = { path = "crates/mixdog-core-ports" }
-mixdog-core-rooms = { path = "crates/mixdog-core-rooms" }
-mixdog-core-goal = { path = "crates/mixdog-core-goal" }
-mixdog-core-domains = { path = "crates/mixdog-core-domains" }
-mixdog-core-run = { path = "crates/mixdog-core-run" }
-mixdog-core-agents = { path = "crates/mixdog-core-agents" }
-mixdog-core-session = { path = "crates/mixdog-core-session" }
-mixdog-core-session-input = { path = "crates/mixdog-core-session-input" }
-mixdog-acp = { path = "crates/mixdog-acp" }
-mixdog-core-prompt = { path = "crates/mixdog-core-prompt" }
-mixdog-core-host-media = { path = "crates/mixdog-core-host-media" }
-mixdog-core-host-adapters = { path = "crates/mixdog-core-host-adapters" }
-mixdog-core = { path = "crates/mixdog-core" }
-mixdog-app-server = { path = "crates/mixdog-app-server" }
-mixdog-app-server-transport = { path = "crates/mixdog-app-server-transport" }
-mixdog-daemon-lifecycle = { path = "crates/mixdog-daemon-lifecycle" }
-mixdog-daemon-domain-hosts = { path = "crates/mixdog-daemon-domain-hosts" }
-mixdog-app-server-daemon = { path = "crates/mixdog-app-server-daemon" }
-mixdog-app-server-client = { path = "crates/mixdog-app-server-client" }
+# bridge (WP-COMPUTER): the core's builds of native/cactuscode-{spawn,graph,secure-desktop} (see `exclude` above).
+cactuscode-spawn = { path = "crates/cactuscode-spawn" }
+cactuscode-graph = { path = "crates/cactuscode-graph" }
+cactuscode-secure-desktop = { path = "crates/cactuscode-secure-desktop" }
+cactuscode-statefile = { path = "crates/cactuscode-statefile" }
+cactuscode-store = { path = "crates/cactuscode-store" }
+cactuscode-ledger = { path = "crates/cactuscode-ledger" }
+cactuscode-migrate = { path = "crates/cactuscode-migrate" }
+cactuscode-ai = { path = "crates/cactuscode-ai" }
+cactuscode-sandboxing = { path = "crates/cactuscode-sandboxing" }
+cactuscode-tools = { path = "crates/cactuscode-tools" }
+cactuscode-agent = { path = "crates/cactuscode-agent" }
+cactuscode-mcp = { path = "crates/cactuscode-mcp" }
+cactuscode-secrets = { path = "crates/cactuscode-secrets" }
+cactuscode-services = { path = "crates/cactuscode-services" }
+cactuscode-workspace = { path = "crates/cactuscode-workspace" }
+cactuscode-scm = { path = "crates/cactuscode-scm" }
+cactuscode-remote = { path = "crates/cactuscode-remote" }
+cactuscode-exthost = { path = "crates/cactuscode-exthost" }
+cactuscode-graph-host = { path = "crates/cactuscode-graph-host" }
+cactuscode-search-host = { path = "crates/cactuscode-search-host" }
+cactuscode-core-base = { path = "crates/cactuscode-core-base" }
+cactuscode-core-review = { path = "crates/cactuscode-core-review" }
+cactuscode-core-config = { path = "crates/cactuscode-core-config" }
+cactuscode-core-files = { path = "crates/cactuscode-core-files" }
+cactuscode-core-ports = { path = "crates/cactuscode-core-ports" }
+cactuscode-core-rooms = { path = "crates/cactuscode-core-rooms" }
+cactuscode-core-goal = { path = "crates/cactuscode-core-goal" }
+cactuscode-core-domains = { path = "crates/cactuscode-core-domains" }
+cactuscode-core-run = { path = "crates/cactuscode-core-run" }
+cactuscode-core-agents = { path = "crates/cactuscode-core-agents" }
+cactuscode-core-session = { path = "crates/cactuscode-core-session" }
+cactuscode-core-session-input = { path = "crates/cactuscode-core-session-input" }
+cactuscode-acp = { path = "crates/cactuscode-acp" }
+cactuscode-core-prompt = { path = "crates/cactuscode-core-prompt" }
+cactuscode-core-host-media = { path = "crates/cactuscode-core-host-media" }
+cactuscode-core-host-adapters = { path = "crates/cactuscode-core-host-adapters" }
+cactuscode-core = { path = "crates/cactuscode-core" }
+cactuscode-app-server = { path = "crates/cactuscode-app-server" }
+cactuscode-app-server-transport = { path = "crates/cactuscode-app-server-transport" }
+cactuscode-daemon-lifecycle = { path = "crates/cactuscode-daemon-lifecycle" }
+cactuscode-daemon-domain-hosts = { path = "crates/cactuscode-daemon-domain-hosts" }
+cactuscode-app-server-daemon = { path = "crates/cactuscode-app-server-daemon" }
+cactuscode-app-server-client = { path = "crates/cactuscode-app-server-client" }
 # Wired by CORE-WIRE-G1 (s2b-scaffold); not members yet: their module files land in later waves (see members above).
-mixdog-ssh = { path = "crates/mixdog-ssh" }
-mixdog-connections = { path = "crates/mixdog-connections" }
-mixdog-office-base = { path = "crates/mixdog-office-base" }
-mixdog-office-pdf = { path = "crates/mixdog-office-pdf" }
-mixdog-office-design = { path = "crates/mixdog-office-design" }
-mixdog-office-quality = { path = "crates/mixdog-office-quality" }
-mixdog-ooxml = { path = "crates/mixdog-ooxml" }
-mixdog-raster = { path = "crates/mixdog-raster" }
-mixdog-entry = { path = "crates/mixdog-entry" }
-mixdog-repl = { path = "crates/mixdog-repl" }
-mixdog-tui-widgets = { path = "crates/mixdog-tui-widgets" }
-mixdog-tui = { path = "crates/mixdog-tui" }
-mixdog-office-author = { path = "crates/mixdog-office-author" }
-mixdog-cli = { path = "crates/mixdog-cli" }
-mixdog-xlsx-formula = { path = "crates/mixdog-xlsx-formula" }
-mixdog-pdf = { path = "crates/mixdog-pdf" }
-mixdog-exthost-worker = { path = "crates/mixdog-exthost-worker" }
-mixdog-highlight = { path = "crates/mixdog-highlight" }
-mixdog-imaging = { path = "crates/mixdog-imaging" }
-mixdog-image-egress = { path = "crates/mixdog-image-egress" }
-mixdog-image-vault = { path = "crates/mixdog-image-vault" }
-mixdog-jssyntax = { path = "crates/mixdog-jssyntax" }
-mixdog-launch = { path = "crates/mixdog-launch" }
-mixdog-markdown-ansi = { path = "crates/mixdog-markdown-ansi" }
-mixdog-office = { path = "crates/mixdog-office" }
-mixdog-office-com = { path = "crates/mixdog-office-com" }
-mixdog-office-crypto = { path = "crates/mixdog-office-crypto" }
-mixdog-ooxml-text = { path = "crates/mixdog-ooxml-text" }
-mixdog-pdf-codec = { path = "crates/mixdog-pdf-codec" }
-mixdog-session-view = { path = "crates/mixdog-session-view" }
-mixdog-skill-scripts = { path = "crates/mixdog-skill-scripts" }
-mixdog-term = { path = "crates/mixdog-term" }
-mixdog-termtext = { path = "crates/mixdog-termtext" }
-mixdog-tui-style = { path = "crates/mixdog-tui-style" }
-mixdog-view-model = { path = "crates/mixdog-view-model" }
-mixdog-askpass = { path = "crates/mixdog-askpass" }
-mixdog-relay = { path = "crates/mixdog-relay" }
+cactuscode-ssh = { path = "crates/cactuscode-ssh" }
+cactuscode-connections = { path = "crates/cactuscode-connections" }
+cactuscode-office-base = { path = "crates/cactuscode-office-base" }
+cactuscode-office-pdf = { path = "crates/cactuscode-office-pdf" }
+cactuscode-office-design = { path = "crates/cactuscode-office-design" }
+cactuscode-office-quality = { path = "crates/cactuscode-office-quality" }
+cactuscode-ooxml = { path = "crates/cactuscode-ooxml" }
+cactuscode-raster = { path = "crates/cactuscode-raster" }
+cactuscode-entry = { path = "crates/cactuscode-entry" }
+cactuscode-repl = { path = "crates/cactuscode-repl" }
+cactuscode-tui-widgets = { path = "crates/cactuscode-tui-widgets" }
+cactuscode-tui = { path = "crates/cactuscode-tui" }
+cactuscode-office-author = { path = "crates/cactuscode-office-author" }
+cactuscode-cli = { path = "crates/cactuscode-cli" }
+cactuscode-xlsx-formula = { path = "crates/cactuscode-xlsx-formula" }
+cactuscode-pdf = { path = "crates/cactuscode-pdf" }
+cactuscode-exthost-worker = { path = "crates/cactuscode-exthost-worker" }
+cactuscode-highlight = { path = "crates/cactuscode-highlight" }
+cactuscode-imaging = { path = "crates/cactuscode-imaging" }
+cactuscode-image-egress = { path = "crates/cactuscode-image-egress" }
+cactuscode-image-vault = { path = "crates/cactuscode-image-vault" }
+cactuscode-jssyntax = { path = "crates/cactuscode-jssyntax" }
+cactuscode-launch = { path = "crates/cactuscode-launch" }
+cactuscode-markdown-ansi = { path = "crates/cactuscode-markdown-ansi" }
+cactuscode-office = { path = "crates/cactuscode-office" }
+cactuscode-office-com = { path = "crates/cactuscode-office-com" }
+cactuscode-office-crypto = { path = "crates/cactuscode-office-crypto" }
+cactuscode-ooxml-text = { path = "crates/cactuscode-ooxml-text" }
+cactuscode-pdf-codec = { path = "crates/cactuscode-pdf-codec" }
+cactuscode-session-view = { path = "crates/cactuscode-session-view" }
+cactuscode-skill-scripts = { path = "crates/cactuscode-skill-scripts" }
+cactuscode-term = { path = "crates/cactuscode-term" }
+cactuscode-termtext = { path = "crates/cactuscode-termtext" }
+cactuscode-tui-style = { path = "crates/cactuscode-tui-style" }
+cactuscode-view-model = { path = "crates/cactuscode-view-model" }
+cactuscode-askpass = { path = "crates/cactuscode-askpass" }
+cactuscode-relay = { path = "crates/cactuscode-relay" }
 
 # External crates. Versions match codex-rs/Cargo.toml wherever Codex uses the same crate;
 # the few not in Codex are marked. Declared once here, referenced with `workspace = true`.
@@ -360,13 +360,13 @@ tokio-postgres = { version = "0.7", features = ["with-serde_json-1"] } # not in 
 unicode-normalization = "0.1" # NFKC for the embedding tokenizer normalizer and import folding
 unicode-segmentation = "1" # grapheme clusters for the Goal title clip (Intl.Segmenter)
 chrono-tz = "0.10" # not in Codex (schedule timezones)
-iana-time-zone = "0.1.65" # the OS zone for mixdog_js::time (JS Date local time)
+iana-time-zone = "0.1.65" # the OS zone for cactuscode_js::time (JS Date local time)
 clap = "4"
 crossbeam-channel = "0.5.15"
 dirs = "6"
-secret-service = "4" # not in Codex's pins; the pure-Rust (zbus) Secret Service client behind the Linux keychain (mixdog-secrets)
-security-framework = "3" # not in Codex's pins; the macOS keychain items `security add-generic-password` reads and writes (mixdog-secrets)
-zbus = { version = "4.4", default-features = false } # not in Codex's pins; D-Bus error types behind the Linux keychain (mixdog-secrets)
+secret-service = "4" # not in Codex's pins; the pure-Rust (zbus) Secret Service client behind the Linux keychain (cactuscode-secrets)
+security-framework = "3" # not in Codex's pins; the macOS keychain items `security add-generic-password` reads and writes (cactuscode-secrets)
+zbus = { version = "4.4", default-features = false } # not in Codex's pins; D-Bus error types behind the Linux keychain (cactuscode-secrets)
 dom_query = "0.29" # not in Codex (web extraction)
 dom_smoothie = "0.19" # not in Codex (web extraction)
 encoding_rs = "0.8" # not in Codex (web charset decoding)
@@ -375,7 +375,7 @@ flate2 = "1.1.8"
 futures = { version = "0.3", default-features = false }
 gix = { version = "0.89.0", default-features = false, features = ["sha1"] }
 globset = "0.4"
-nucleo-matcher = "0.3.1" # find: the fuzzy path ranking mixdog-graph's search server uses (same version)
+nucleo-matcher = "0.3.1" # find: the fuzzy path ranking cactuscode-graph's search server uses (same version)
 hkdf = "0.12.4" # not in Codex (WP-REMOTE)
 jsonschema = { version = "0.60", default-features = false } # not in Codex (WP-AI-COMPAT: tool input schema acceptance, 2020-12 meta-schema + $ref resolution)
 x25519-dalek = { version = "3", features = ["static_secrets"] } # not in Codex (WP-AI-COMPAT: MiMo login payload key agreement)
@@ -400,7 +400,7 @@ tiny-skia = "=0.11.4"
 rustybuzz = "=0.20.1"
 unicode-script = "0.5"
 unicode-bidi = "0.3"
-rayon = "1" # not in Codex; WP-GRAPH-GIT parallel graph parse (same major as mixdog-graph)
+rayon = "1" # not in Codex; WP-GRAPH-GIT parallel graph parse (same major as cactuscode-graph)
 pulldown-cmark = { version = "0.13", default-features = false }
 rcgen = "0.14" # dev only: throwaway TLS certificates for fake-server tests
 regex = "1.12.3"
@@ -441,7 +441,7 @@ tokio-test = "0.4"
 # Each crate names the features it uses (client connect, server handshake, TLS).
 tokio-tungstenite = { version = "0.28.0", default-features = false }
 tokio-util = "0.7.18"
-httparse = "1.10" # the response head of the Node-equal HTTP/1.1 client (`mixdog-ai` `transport::node_http`)
+httparse = "1.10" # the response head of the Node-equal HTTP/1.1 client (`cactuscode-ai` `transport::node_http`)
 brotli = { version = "9.1", default-features = false, features = ["std"] } # `content-encoding: br`, which undici's fetch decodes
 toml = "1.2"
 tracing = "0.1.44"
@@ -460,7 +460,7 @@ zstd = "0.13"
 zlib-rs = "0.6" # already in the tree as flate2's backend; strategies flate2 does not expose
 zip = { version = "9", default-features = false, features = ["deflate"] } # WP-SVC-MISC: tidy engine archives
 oem_cp = { version = "2", default-features = false, features = ["alloc"] } # CP437 entry names of ZIPs without the UTF-8 flag, as zip 2 decoded them
-zeroize = "1" # s2b-scaffold: mixdog-ssh (1.9.1 already in the lock and the workspace-hack)
+zeroize = "1" # s2b-scaffold: cactuscode-ssh (1.9.1 already in the lock and the workspace-hack)
 # WP-WEBRTC: sans-I/O WebRTC stack and its async layer (same release, pinned together), libvpx
 # VP8 encoder (prebuilt static libvpx, checksum-verified at build), pure-Rust JPEG decoder.
 webrtc = "=0.21.1" # not in Codex
@@ -486,23 +486,23 @@ libwebp-sys = "=0.9.6"
 
 [patch.crates-io]
 # The same 0.19.2 with a stop a thread may set that a match reads at bounded intervals of counted steps
-# (native/core/vendor/fancy-regex/MIXDOG.md): an MCP output schema's pattern ends when its call is cancelled.
+# (native/core/vendor/fancy-regex/CACTUSCODE.md): an MCP output schema's pattern ends when its call is cancelled.
 fancy-regex = { path = "vendor/fancy-regex" }
-# ast-grep-core 0.45.3 whose composite matchers do not copy an unchanged capture environment (native/core/vendor/ast-grep-core/MIXDOG.md).
+# ast-grep-core 0.45.3 whose composite matchers do not copy an unchanged capture environment (native/core/vendor/ast-grep-core/CACTUSCODE.md).
 ast-grep-core = { path = "vendor/ast-grep-core" }
 icu_collator = { path = "vendor/icu_collator" }
-# regress 0.10.5 with a start-anchored match tried at one position under the `utf16` feature (native/core/vendor/regress/MIXDOG.md).
+# regress 0.10.5 with a start-anchored match tried at one position under the `utf16` feature (native/core/vendor/regress/CACTUSCODE.md).
 regress = { path = "vendor/regress" }
 # webrtc 0.21.1 that gathers TURN relay candidates over TCP and TLS as well as UDP, each connection owned with its TURN
-# client (native/core/vendor/webrtc/MIXDOG.md). `webrtc = "=0.21.1"` above pins the base the four copies are of.
+# client (native/core/vendor/webrtc/CACTUSCODE.md). `webrtc = "=0.21.1"` above pins the base the four copies are of.
 webrtc = { path = "vendor/webrtc" }
 # rtc 0.21.1 whose local relay candidate keeps the transport of its TURN allocation in its event and stats entry
-# (native/core/vendor/rtc/MIXDOG.md).
+# (native/core/vendor/rtc/CACTUSCODE.md).
 rtc = { path = "vendor/rtc" }
-# rtc-turn 0.21.1 whose Allocate completes under one id across its wire transactions (native/core/vendor/rtc-turn/MIXDOG.md).
+# rtc-turn 0.21.1 whose Allocate completes under one id across its wire transactions (native/core/vendor/rtc-turn/CACTUSCODE.md).
 rtc-turn = { path = "vendor/rtc-turn" }
-# rtc-ice 0.21.1 whose agent can take back a local candidate whose transport is gone (native/core/vendor/rtc-ice/MIXDOG.md).
+# rtc-ice 0.21.1 whose agent can take back a local candidate whose transport is gone (native/core/vendor/rtc-ice/CACTUSCODE.md).
 rtc-ice = { path = "vendor/rtc-ice" }
 # rtc-sctp 0.21.1 whose association reports its counters and congestion state, with a 400 ms RTO floor and fair queueing
-# across streams (native/core/vendor/rtc-sctp/MIXDOG.md).
+# across streams (native/core/vendor/rtc-sctp/CACTUSCODE.md).
 rtc-sctp = { path = "vendor/rtc-sctp" }

@@ -1,5 +1,5 @@
 {
-  "description": "Origin allow-list cases shared by src/origins.ts, android OriginPolicy.java and ios MixdogOriginPolicy.swift. bundled = https://localhost on Android, capacitor://localhost on iOS (both always allowed).",
+  "description": "Origin allow-list cases shared by src/origins.ts, android OriginPolicy.java and ios CactusCodeOriginPolicy.swift. bundled = https://localhost on Android, capacitor://localhost on iOS (both always allowed).",
   "saved": ["https://relay.example.com", "https://other.example.com:8443", "http://localhost:8787"],
   "origin": [
     { "url": "https://relay.example.com/d/abc/", "origin": "https://relay.example.com" },

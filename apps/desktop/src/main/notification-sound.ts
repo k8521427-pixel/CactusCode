@@ -15,12 +15,12 @@ function Skip([string] $reason) {
 [void][Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime]
 $manager = [Windows.UI.Notifications.ToastNotificationManager]::GetDefault()
 if ($manager.NotificationMode.ToString() -ne 'Unrestricted') { Skip 'do-not-disturb' }
-$notifier = [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($env:MIXDOG_NOTIFICATION_APP_ID)
+$notifier = [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($env:CACTUSCODE_NOTIFICATION_APP_ID)
 if ($notifier.Setting.ToString() -ne 'Enabled') { Skip 'notifications-disabled' }
 $settings = 'HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Notifications\Settings'
 $globalSound = [Microsoft.Win32.Registry]::GetValue($settings, 'NOC_GLOBAL_SETTING_ALLOW_NOTIFICATION_SOUND', $null)
 if ($null -ne $globalSound -and $globalSound -eq 0) { Skip 'global-sound-disabled' }
-$appSettings = $settings + '\' + $env:MIXDOG_NOTIFICATION_APP_ID
+$appSettings = $settings + '\' + $env:CACTUSCODE_NOTIFICATION_APP_ID
 $sound = [Microsoft.Win32.Registry]::GetValue($appSettings, 'SoundFile', $null)
 if ($null -ne $sound -and [string]$sound -eq '') { Skip 'app-sound-disabled' }
 $banner = [Microsoft.Win32.Registry]::GetValue($appSettings, 'ShowBanner', $null)
@@ -32,7 +32,7 @@ if ($null -ne $defaultSound -and [string]$defaultSound -eq '') { Skip 'notificat
 Add-Type -TypeDefinition @'
 using System;
 using System.Runtime.InteropServices;
-public static class MixdogNotificationAudio {
+public static class CactusCodeNotificationAudio {
   [DllImport("winmm.dll", CharSet = CharSet.Unicode, SetLastError = true)]
   public static extern bool PlaySound(string sound, IntPtr module, uint flags);
   [DllImport("winmm.dll")]
@@ -42,19 +42,19 @@ public static class MixdogNotificationAudio {
 }
 '@
 $state = 0
-$hr = [MixdogNotificationAudio]::SHQueryUserNotificationState([ref]$state)
+$hr = [CactusCodeNotificationAudio]::SHQueryUserNotificationState([ref]$state)
 if ($hr -ne 0) { throw "Notification state query failed: $hr" }
 if ($state -ne 5) { Skip 'desktop-not-accepting-notifications' }
-if ($env:MIXDOG_NOTIFICATION_SOUND_CHECK_ONLY -eq '1') {
+if ($env:CACTUSCODE_NOTIFICATION_SOUND_CHECK_ONLY -eq '1') {
   @{ status = 'allowed' } | ConvertTo-Json -Compress
   exit 0
 }
 # PlaySound has no output to open without a wave device and then only returns FALSE: a named
 # condition (all outputs unplugged/disabled), not a playback fault.
-if ([MixdogNotificationAudio]::waveOutGetNumDevs() -eq 0) { Skip 'no-audio-output-device' }
+if ([CactusCodeNotificationAudio]::waveOutGetNumDevs() -eq 0) { Skip 'no-audio-output-device' }
 # SND_SYSTEM | SND_FILENAME | SND_NODEFAULT, synchronous until the short WAV ends.
-if (-not [MixdogNotificationAudio]::PlaySound($env:MIXDOG_NOTIFICATION_SOUND_FILE, [IntPtr]::Zero, 0x00220002)) {
-  throw "Notification sound playback failed: PlaySound refused $env:MIXDOG_NOTIFICATION_SOUND_FILE (exists: $(Test-Path -LiteralPath $env:MIXDOG_NOTIFICATION_SOUND_FILE))"
+if (-not [CactusCodeNotificationAudio]::PlaySound($env:CACTUSCODE_NOTIFICATION_SOUND_FILE, [IntPtr]::Zero, 0x00220002)) {
+  throw "Notification sound playback failed: PlaySound refused $env:CACTUSCODE_NOTIFICATION_SOUND_FILE (exists: $(Test-Path -LiteralPath $env:CACTUSCODE_NOTIFICATION_SOUND_FILE))"
 }
 @{ status = 'played' } | ConvertTo-Json -Compress
 `;
@@ -102,7 +102,7 @@ export function scaledNotificationSound(sourcePath: string, volume: number, dire
 export async function playWindowsNotificationSound(
   filePath: string,
   checkOnly = false,
-  appId = 'io.mixdog.desktop'
+  appId = 'io.cactuscode.desktop'
 ): Promise<string> {
   const { stdout } = await execute(
     'powershell.exe',
@@ -119,9 +119,9 @@ export async function playWindowsNotificationSound(
       maxBuffer: 16 * 1024,
       env: {
         ...process.env,
-        MIXDOG_NOTIFICATION_APP_ID: appId,
-        MIXDOG_NOTIFICATION_SOUND_FILE: filePath,
-        MIXDOG_NOTIFICATION_SOUND_CHECK_ONLY: checkOnly ? '1' : '0',
+        CACTUSCODE_NOTIFICATION_APP_ID: appId,
+        CACTUSCODE_NOTIFICATION_SOUND_FILE: filePath,
+        CACTUSCODE_NOTIFICATION_SOUND_CHECK_ONLY: checkOnly ? '1' : '0',
       },
     }
   );

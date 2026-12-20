@@ -29,7 +29,7 @@ export interface ScenarioContext {
   nativeDialogChild: ChildProcess | null;
   nativeTextFixturePath: string;
   externalStatePath: string;
-  liveAppWindows: { mixdog?: string; chrome?: string };
+  liveAppWindows: { cactuscode?: string; chrome?: string };
   /** The OS window a turn's end must hand focus back to. */
   turnEndHome: () => Promise<bigint>;
   inputHeld: (sessionId: string) => Promise<boolean | undefined>;
@@ -51,10 +51,10 @@ export function createTurnEndHelpers(
         width: 360,
         height: 220,
         show: true,
-        title: 'Mixdog Focus Guard',
+        title: 'CactusCode Focus Guard',
       });
       windows.push(guard);
-      await guard.loadURL('data:text/html,<title>Mixdog Focus Guard</title><body>FOCUS GUARD</body>');
+      await guard.loadURL('data:text/html,<title>CactusCode Focus Guard</title><body>FOCUS GUARD</body>');
       guard.show();
       guard.focus();
       let home = 0n;

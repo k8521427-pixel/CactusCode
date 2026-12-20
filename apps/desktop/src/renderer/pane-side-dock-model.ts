@@ -74,15 +74,15 @@ export function paneDockOwnerOf(selection: WorkspaceSelection | null | undefined
   return '';
 }
 
-export const PANE_SIDE_DOCK_KEY = 'mixdog.desktop.pane-side-dock.v1';
+export const PANE_SIDE_DOCK_KEY = 'cactuscode.desktop.pane-side-dock.v1';
 /** The session panel's one width for every pane. */
-export const SESSION_RAIL_WIDTH_KEY = 'mixdog.desktop.session-rail-width.v1';
+export const SESSION_RAIL_WIDTH_KEY = 'cactuscode.desktop.session-rail-width.v1';
 /** One shared width preference for every side-dock surface (panel, browser/
  *  file, terminal): resizing any of them sets the width the next one opens at.
  *  v2 replaces the per-surface v1 keys, which are no longer read except the
  *  browser one below as the first-run seed. */
-export const PANE_SIDE_DOCK_WIDTH_KEY = 'mixdog.desktop.pane-side-dock-width.v2';
-const PANE_SIDE_DOCK_LEGACY_BROWSER_WIDTH_KEY = 'mixdog.desktop.pane-side-dock-browser-width.v1';
+export const PANE_SIDE_DOCK_WIDTH_KEY = 'cactuscode.desktop.pane-side-dock-width.v2';
+const PANE_SIDE_DOCK_LEGACY_BROWSER_WIDTH_KEY = 'cactuscode.desktop.pane-side-dock-browser-width.v1';
 /** Every side-dock surface opens at this width. */
 export const PANE_SIDE_DOCK_DEFAULT_WIDTH = 500;
 /** Every side-dock surface floors at the same width (Claude stops at ~282px);
@@ -96,7 +96,7 @@ export const PANE_SIDE_DOCK_AGENT_SESSION_MIN_WIDTH = DESKTOP_WORKSPACE_MIN_WIDT
 export const PANE_SIDE_DOCK_MAX_WIDTH = 1160;
 /** Diff pair column OPENS readable; its width is a preference separate from
  *  the browser's. */
-export const PANE_SIDE_DOCK_DIFF_WIDTH_KEY = 'mixdog.desktop.pane-side-dock-diff-width.v1';
+export const PANE_SIDE_DOCK_DIFF_WIDTH_KEY = 'cactuscode.desktop.pane-side-dock-diff-width.v1';
 export const PANE_SIDE_DOCK_DIFF_DEFAULT_WIDTH = PANE_SIDE_DOCK_DEFAULT_WIDTH;
 /** The dock is its own floating sheet: its left gap plus the two 1px borders
  *  come on top of the measured column width on desktop. Keep in step with
@@ -191,9 +191,9 @@ export function paneDiffStacks(
 /** Retired stores: the split beside-the-panel surface region, and the short-
  *  lived width pref the browser and diff briefly shared. */
 export const LEGACY_SIDE_SURFACE_KEYS = [
-  'mixdog.desktop.pane-side-surfaces.v1',
-  'mixdog.desktop.pane-side-surface-width.v1',
-  'mixdog.desktop.pane-side-dock-surface-width.v1',
+  'cactuscode.desktop.pane-side-surfaces.v1',
+  'cactuscode.desktop.pane-side-surface-width.v1',
+  'cactuscode.desktop.pane-side-dock-surface-width.v1',
 ] as const;
 
 export const CLOSED_ENTRY: PaneSideDockEntry = {

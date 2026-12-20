@@ -7,14 +7,14 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { restore } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['Node', 'HTMLElement', 'Event', 'KeyboardEvent', 'navigator'],
 });
 window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
 window.requestAnimationFrame = (callback) => window.setTimeout(callback, 0);
 window.cancelAnimationFrame = (handle) => window.clearTimeout(handle);
 window.HTMLElement.prototype.scrollIntoView = () => {};
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   routeAutoEffort: true,
   async invokeCapability() {
     return { value: { autoEffort: { installed: true, enabled: true, supported: true } } };

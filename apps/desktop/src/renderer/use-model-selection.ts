@@ -25,7 +25,7 @@ const sameModel = (a: RouteModel, b: RouteModel) => a.provider === b.provider &&
  *  a publication between the answer and this read cannot make it unreachable). Null without a followed session. */
 export async function streamMarkAfterCall(sessionId: string | undefined): Promise<DesktopStreamPosition | null> {
   if (!sessionId) return null;
-  return window.mixdogDesktop.sessionStreamPosition(sessionId);
+  return window.cactuscodeDesktop.sessionStreamPosition(sessionId);
 }
 
 /** The pick of each conversation still being previewed, by session: every picker of a conversation and its

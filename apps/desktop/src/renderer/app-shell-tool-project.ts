@@ -4,7 +4,7 @@ import { displayProject } from './text-format';
 import type { NavigationSelection } from './navigation';
 import type { paneActiveSelection } from './pane-layout';
 
-export const LAST_PROJECT_KEY = 'mixdog.desktop-last-project.v1';
+export const LAST_PROJECT_KEY = 'cactuscode.desktop-last-project.v1';
 
 interface AppToolProjectProps {
   navigationSelection: NavigationSelection;

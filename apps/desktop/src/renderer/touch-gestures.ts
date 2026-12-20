@@ -217,7 +217,7 @@ const FLING_PX_PER_MS = 0.4;
 const SAMPLE_WINDOW_MS = 100;
 /** Inline end-state hold, so the snap animates before the class takes over. */
 const SETTLE_HOLD_MS = 400;
-const PHONE_MARKER = 'data-mixdog-mobile-tabs';
+const PHONE_MARKER = 'data-cactuscode-mobile-tabs';
 /** Surfaces that own horizontal drags: terminals, the browser pane, and
  *  dialogs over the page (the media viewer pages by swipe). */
 const OWN_DRAG_SELECTOR = [
@@ -271,7 +271,7 @@ const SWIPE_GRIP_SELECTOR = '[data-edge-swipe-grip]';
 /** Dispatched (cancelable, not bubbling) at a sheet that Back or its swipe
  *  is about to close; content inside it listens on the document. Cancelled:
  *  the content went back instead and the sheet stays open. */
-export const SHEET_BACK_EVENT = 'mixdog:sheet-back';
+export const SHEET_BACK_EVENT = 'cactuscode:sheet-back';
 
 /** Ask the content of `sheet` to go back instead of the sheet closing; true when it did. */
 export function sheetWentBack(sheet: Element | null): boolean {

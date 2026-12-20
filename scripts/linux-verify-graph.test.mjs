@@ -146,7 +146,7 @@ test('release call (native_tools_prebuilt, full): native-tools skipped, every pr
   assert.equal(testResults['native-tools'], 'skipped');
   assert.equal(testResults.plan, 'success');
   assert.equal(testResults.tests, 'success');
-  for (const name of ['mixdogd', 'server-cores', 'verify', 'build-next', 'update-path', 'container-smoke'])
+  for (const name of ['cactusd', 'server-cores', 'verify', 'build-next', 'update-path', 'container-smoke'])
     assert.equal(testResults[name], 'skipped', `${name} must stay skipped in tests-only call`);
 
   const results = asCalledByRelease();
@@ -373,8 +373,8 @@ test('release graph with the pre-fix conditions: publish would have proceeded wi
 test('a release builds server bundles once and verifies its actual Linux packages', () => {
   assert.equal(release.jobs['server-cores'].uses, './.github/workflows/server-cores-build.yml');
   assert.deepEqual(
-    needsOf(release.jobs['server-cores']).filter((job) => job.startsWith('mixdogd')),
-    ['mixdogd-linux-x64', 'mixdogd-macos-arm64', 'mixdogd-unix-extra'],
+    needsOf(release.jobs['server-cores']).filter((job) => job.startsWith('cactusd')),
+    ['cactusd-linux-x64', 'cactusd-macos-arm64', 'cactusd-unix-extra'],
     'server cores need all four Unix legs and no Windows programs'
   );
   assert.ok(needsOf(release.jobs['seal-release']).includes('server-cores'));
@@ -393,7 +393,7 @@ test('a release builds server bundles once and verifies its actual Linux package
     assert.equal(prepareJob.secrets, undefined, `${prepareName} receives no signing secrets`);
     assert.ok(needsOf(prepareJob).includes('identity'), `${prepareName} starts after identity`);
     assert.ok(!needsOf(prepareJob).includes('server-cores'), `${prepareName} does not wait on server-cores`);
-    assert.ok(!needsOf(prepareJob).some((job) => job.startsWith('mixdogd')), `${prepareName} does not wait on mixdogd`);
+    assert.ok(!needsOf(prepareJob).some((job) => job.startsWith('cactusd')), `${prepareName} does not wait on cactusd`);
     if (name.startsWith('desktop-linux-'))
       assert.ok(needsOf(prepareJob).includes(`linux-native-tools-${prepareJob.with.arch}`), `${prepareName} waits for glibc 2.28 native tools`);
     for (const dep of ['prepare-github-release', 'desktop-build', 'server-cores', prepareName])
@@ -401,20 +401,20 @@ test('a release builds server bundles once and verifies its actual Linux package
     assert.equal(packageJob.with.phase, 'package', name);
     assert.equal(packageJob.with.prepared_runtime_id, `\${{ needs.${prepareName}.outputs.prepared_runtime_id }}`, name);
     if (name === 'desktop-windows') {
-      assert.ok(needsOf(packageJob).includes('mixdogd-windows'), 'Windows package waits for Windows mixdogd');
+      assert.ok(needsOf(packageJob).includes('cactusd-windows'), 'Windows package waits for Windows cactusd');
       assert.equal(
         packageJob.with.windows_runtime_receipt_id,
         `\${{ needs.${prepareName}.outputs.windows_runtime_receipt_id }}`
       );
     } else {
-      assert.ok(!needsOf(packageJob).includes('mixdogd'), `${name} does not wait on Windows mixdogd`);
+      assert.ok(!needsOf(packageJob).includes('cactusd'), `${name} does not wait on Windows cactusd`);
     }
   }
   assert.ok(needsOf(release.jobs['linux-verify-full']).includes('server-cores'));
-  assert.ok(!needsOf(release.jobs['linux-verify-full']).includes('mixdogd'), 'linux-verify-full never waits for Windows mixdogd');
-  // The four Unix legs upload their process-tree helper before the mixdogd server-cores waits for.
-  const uploads = load('mixdogd-build.yml').jobs.build.steps.map((step) => step.with?.name);
-  assert.ok(uploads.indexOf('treerun-${{ matrix.target }}') < uploads.indexOf('mixdogd-${{ matrix.target }}'));
+  assert.ok(!needsOf(release.jobs['linux-verify-full']).includes('cactusd'), 'linux-verify-full never waits for Windows cactusd');
+  // The four Unix legs upload their process-tree helper before the cactusd server-cores waits for.
+  const uploads = load('cactusd-build.yml').jobs.build.steps.map((step) => step.with?.name);
+  assert.ok(uploads.indexOf('treerun-${{ matrix.target }}') < uploads.indexOf('cactusd-${{ matrix.target }}'));
   const desktopPkg = load('desktop-package.yml');
   for (const [name, job] of Object.entries(desktopPkg.jobs))
     assert.doesNotMatch(JSON.stringify(job.steps ?? []), /wait-for-artifact/, `${name} polls for an artifact`);
@@ -455,7 +455,7 @@ test('a release builds server bundles once and verifies its actual Linux package
   const rustupPathIdx = prepSteps.findIndex((step) => /rustup/i.test(step.name ?? '') && /GITHUB_PATH/.test(step.run ?? ''));
   const rustInstallIdx = prepSteps.findIndex((step) => /^dtolnay\/rust-toolchain@/.test(step.uses ?? ''));
   assert.ok(macPathIdx >= 0 && rustupPathIdx > macPathIdx && rustupPathIdx < rustInstallIdx, 'rustup shims precede Homebrew on PATH before Rust setup');
-  const stage = desktopPkg.jobs.package.steps.find((step) => step.uses === './.github/actions/stage-mixdogd');
+  const stage = desktopPkg.jobs.package.steps.find((step) => step.uses === './.github/actions/stage-cactusd');
   assert.deepEqual(stage.with, { target: '${{ steps.helper.outputs.target }}' });
   assert.equal(release.jobs['linux-verify-full'].with.server_cores_prebuilt, true);
   assert.equal(release.jobs['linux-verify-full'].with.packages_prebuilt, true);
@@ -513,8 +513,8 @@ test('release: Linux proofs use the packagers’ immutable artifacts and do not 
   assert.equal(verify.on.workflow_call.inputs.arm64_tests_only.default, false);
 });
 
-test('release: the process-tree helper is built beside mixdogd and the packagers take it', () => {
-  const build = load('mixdogd-build.yml').jobs.build;
+test('release: the process-tree helper is built beside cactusd and the packagers take it', () => {
+  const build = load('cactusd-build.yml').jobs.build;
   const upload = build.steps.find((step) => step.with?.name === 'treerun-${{ matrix.target }}');
   assert.match(upload.uses, /^actions\/upload-artifact@/);
   assert.match(JSON.stringify(build.steps), /scripts\/rust-core\/tree-helper\/Cargo\.toml/);
@@ -527,7 +527,7 @@ test('release: the process-tree helper is built beside mixdogd and the packagers
   const serverCores = JSON.stringify(load('server-cores-build.yml').jobs['server-cores'].steps);
   assert.doesNotMatch(serverCores, /wait-for-artifact/, 'server-cores starts after the Unix builds, it does not poll');
   assert.doesNotMatch(serverCores, /pc-windows/);  // Only the x86_64 relay is built and used.
-  const include = Object.values(load('mixdogd-build.yml').jobs).flatMap((job) => job.strategy?.matrix.include ?? []);
+  const include = Object.values(load('cactusd-build.yml').jobs).flatMap((job) => job.strategy?.matrix.include ?? []);
   assert.deepEqual(
     include.filter((leg) => leg.relay).map((leg) => leg.target),
     ['x86_64-unknown-linux-gnu']

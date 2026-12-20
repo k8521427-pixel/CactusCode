@@ -106,8 +106,8 @@ function overallLevel(summary: Record<DoctorLevel, number>): DoctorLevel {
 
 function checkLabel(check: DoctorCheck): string {
   switch (check.id) {
-    case 'mixdog':
-      return t('Mixdog');
+    case 'cactuscode':
+      return t('CactusCode');
     case 'node':
       return t('Node.js');
     case 'providers':

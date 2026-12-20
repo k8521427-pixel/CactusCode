@@ -45,7 +45,7 @@ const handlers = {
 };
 
 // The submit is interrupted the way a lost reply is: the call fails with the connection-interrupted code.
-const lostReply = () => Object.assign(new Error('interrupted'), { code: 'MIXDOG_REMOTE_CONNECTION_INTERRUPTED' });
+const lostReply = () => Object.assign(new Error('interrupted'), { code: 'CACTUSCODE_REMOTE_CONNECTION_INTERRUPTED' });
 
 test('an old host (no remoteParity) keeps the inert members, and still sends with a stable id and replay', async () => {
   const submitted = [];

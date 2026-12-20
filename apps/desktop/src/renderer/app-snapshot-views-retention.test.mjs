@@ -207,7 +207,7 @@ test('PaneConversation settled streaming rows and context prefetch release histo
   publishSessionRailSlot(PANE, { element: railHost, sessionId, draftId: '' });
   pane.defaultSessionLaneStore.setShownSessionIds([sessionId]);
   const prefetchedCapabilities = [];
-  pane.dom.window.mixdogDesktop = {
+  pane.dom.window.cactuscodeDesktop = {
     invokeCapability: async (request) => {
       prefetchedCapabilities.push(String(request?.capability ?? ''));
       return { value: { ok: true, sections: [] } };
@@ -218,7 +218,7 @@ test('PaneConversation settled streaming rows and context prefetch release histo
     publishSessionRailSlot(PANE, null);
     pane.defaultSessionLaneStore.setShownSessionIds([]);
     voidReaderPlace(PANE, sessionId);
-    delete pane.dom.window.mixdogDesktop;
+    delete pane.dom.window.cactuscodeDesktop;
   });
 
   const presentation = { preparing: true, visit: 1, ready: () => {}, keep: () => {} };

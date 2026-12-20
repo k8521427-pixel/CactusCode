@@ -205,7 +205,7 @@
 }
 /* A phone toast's dismiss takes the 44px tier hung into the toast's 12px
    padding, so the copy keeps its line. */
-html[data-mixdog-mobile-tabs] .mx-toast .error-notice .error-notice-dismiss {
+html[data-cactuscode-mobile-tabs] .mx-toast .error-notice .error-notice-dismiss {
   min-width: var(--mx-touch);
   min-height: var(--mx-touch);
   justify-content: center;

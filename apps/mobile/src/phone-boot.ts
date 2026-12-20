@@ -1,5 +1,5 @@
 // The relay web app's connection to the PC, on `phone-client`. Credentials and registration run before the dial, the
-// protocol client carries everything after it, and the connection indicator (`data-mixdog-remote-connection` / `-phase`, read by the
+// protocol client carries everything after it, and the connection indicator (`data-cactuscode-remote-connection` / `-phase`, read by the
 // banner and the gates) is driven from the client's status.
 import { ladderDelay, type ProtocolClient, type SessionFold } from '../../../packages/protocol-client/src/index.ts';
 import { earlyUiT } from '../../desktop/src/renderer/early-ui-i18n.ts';
@@ -373,7 +373,7 @@ export function bootPhone(ctx: RemoteShimContext, env: PhoneEnv): PhoneBoot {
             /* no storage */
           }
         }
-        if (!ctx.approvalVerificationInFlight) document.getElementById('mixdog-remote-pairing')?.remove();
+        if (!ctx.approvalVerificationInFlight) document.getElementById('cactuscode-remote-pairing')?.remove();
         window.dispatchEvent(new Event(REMOTE_SECURE_CHANNEL_READY_EVENT));
         return;
       case 'pairing-lost':
@@ -424,12 +424,12 @@ export function bootPhone(ctx: RemoteShimContext, env: PhoneEnv): PhoneBoot {
     phone?.screen?.synced();
     if (gapGeneration === pairingGeneration) {
       gapGeneration = undefined;
-      window.dispatchEvent(new Event('mixdog:remote-state-gap'));
+      window.dispatchEvent(new Event('cactuscode:remote-state-gap'));
     }
     // Terminal panes can hold PTY ids from the connection that died: told only after the replacement settled.
     if (ctx.pendingReconnectNotification) {
       ctx.pendingReconnectNotification = false;
-      window.dispatchEvent(new Event('mixdog:remote-reconnected'));
+      window.dispatchEvent(new Event('cactuscode:remote-reconnected'));
     }
   };
 
@@ -589,7 +589,7 @@ export function bootPhone(ctx: RemoteShimContext, env: PhoneEnv): PhoneBoot {
       syncing: () => setRemoteConnectionState('syncing'),
       error: (error) => {
         reportRemoteConnectionIssue('sync-failed', error);
-        console.warn('[mixdog-remote] view synchronization failed; retrying', error);
+        console.warn('[cactuscode-remote] view synchronization failed; retrying', error);
       },
       recycle: () => connected.link.retire(),
       probe: () => probe(),
@@ -597,7 +597,7 @@ export function bootPhone(ctx: RemoteShimContext, env: PhoneEnv): PhoneBoot {
     });
     lanes = createLaneFeeds(connected.client, {
       redraw: () => {
-        if (generation === pairingGeneration) window.dispatchEvent(new Event('mixdog:remote-terminal-gap'));
+        if (generation === pairingGeneration) window.dispatchEvent(new Event('cactuscode:remote-terminal-gap'));
       },
       retire: () => connected.link.retire(),
     });

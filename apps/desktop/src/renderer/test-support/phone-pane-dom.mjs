@@ -165,7 +165,7 @@ const paneProps = (sessionId) => ({
 export async function installPhonePaneDom(t, { mobile = true } = {}) {
   const { dom, root } = installTestDom(t, {
     html: mobile
-      ? '<!doctype html><html data-mixdog-mobile-tabs><body><main id="root"></main></body></html>'
+      ? '<!doctype html><html data-cactuscode-mobile-tabs><body><main id="root"></main></body></html>'
       : '<!doctype html><html><body><main id="root"></main></body></html>',
     expose: ['navigator', 'Element', 'HTMLElement', 'MutationObserver'],
     globals: { ResizeObserver: PaneResizeObserver },

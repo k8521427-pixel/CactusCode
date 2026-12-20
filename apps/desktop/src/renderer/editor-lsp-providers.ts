@@ -18,9 +18,9 @@ const lspProviderFeaturesByLanguage = new Map<string, Set<string>>();
 let lspWorkspaceEditCommandInstalled = false;
 let lspCodeActionCommandInstalled = false;
 let lspCommandInstalled = false;
-const APPLY_LSP_WORKSPACE_EDIT = 'mixdog.editor.applyLspWorkspaceEdit';
-const APPLY_LSP_CODE_ACTION = 'mixdog.editor.applyLspCodeAction';
-const EXECUTE_LSP_COMMAND = 'mixdog.editor.executeLspCommand';
+const APPLY_LSP_WORKSPACE_EDIT = 'cactuscode.editor.applyLspWorkspaceEdit';
+const APPLY_LSP_CODE_ACTION = 'cactuscode.editor.applyLspCodeAction';
+const EXECUTE_LSP_COMMAND = 'cactuscode.editor.executeLspCommand';
 
 function signatureParameterLabel(rawLabel: unknown): string | [number, number] | null {
   if (typeof rawLabel === 'string') return rawLabel;

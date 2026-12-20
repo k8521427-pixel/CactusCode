@@ -21,7 +21,7 @@ const SPAN = { '5H': 5 * HOUR, '7D': 7 * 24 * HOUR };
 function harness(context) {
   const { dom } = installTestDom(null, {
     html: '<!doctype html><html><body><main></main></body></html>',
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
     expose: ['HTMLElement', 'Node', 'history'],
     actEnvironment: false,
   });
@@ -266,7 +266,7 @@ async function openClaudeFiveHour(context) {
   await render(props);
   return { ...world, render, props };
 }
-/** A window where Mixdog's records moved the meter 20 % and the readings left `unattributed` % unassigned. */
+/** A window where CactusCode's records moved the meter 20 % and the readings left `unattributed` % unassigned. */
 async function openUnattributed(context, unattributed) {
   const render = harness(context);
   const model = { model: 'model-priced', consumed: 20, turns: 10, input: 1000, output: 100, tokens: 1100, costUsd: 10 };

@@ -176,7 +176,7 @@ enum RegexImpl {
         explicit_capture_group_0: bool,
         /// The actual pattern passed to regex-automata for delegation
         delegated_pattern: String,
-        /// The lazy DFA `is_match` steps itself (mixdog, [`interrupt`]).
+        /// The lazy DFA `is_match` steps itself (cactuscode, [`interrupt`]).
         stepped: vm::Stepped,
     },
     Fancy {
@@ -1275,7 +1275,7 @@ impl Regex {
             CompileOptions {
                 anchored: can_compile_as_anchored(&tree.expr),
                 contains_subroutines: tree.contains_subroutines,
-                // mixdog: a seek searches the rest of the haystack unanchored in one call (see `interrupt`).
+                // cactuscode: a seek searches the rest of the haystack unanchored in one call (see `interrupt`).
                 seek_filter: None,
                 disallow_empty_match_at_eof_after_newline,
                 bytes_mode: options.bytes_mode,
@@ -1345,7 +1345,7 @@ impl Regex {
                 if input.is_done() {
                     Ok(false)
                 } else {
-                    // mixdog: the lazy DFA is stepped here, so the stop of `interrupt` is read as it runs.
+                    // cactuscode: the lazy DFA is stepped here, so the stop of `interrupt` is read as it runs.
                     vm::is_match_stepped(stepped, inner, &ra_input(&input).earliest(true))
                 }
             }

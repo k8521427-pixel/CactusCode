@@ -15,7 +15,7 @@ const ENV = {
   GITHUB_WORKFLOW_REF: 'o/r/.github/workflows/w.yml@refs/heads/main',
   GITHUB_RUN_ID: '1',
   GITHUB_RUN_ATTEMPT: '1',
-  MIXDOG_LEG: 'linux/x/1of1',
+  CACTUSCODE_LEG: 'linux/x/1of1',
 };
 const PLATFORM = process.platform;
 const OS = { linux: 'linux', darwin: 'macos', win32: 'windows' }[PLATFORM];

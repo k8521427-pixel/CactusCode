@@ -5,8 +5,8 @@ import { importBrowserCookies } from './profile-import-cookies';
 import { createBrowserSessionStore } from './browser-session-store';
 import { createBrowserCookieJar } from './cookie-jar';
 
-const directory = process.env.MIXDOG_COOKIE_PERSISTENCE_TEST_ROOT;
-const phase = process.env.MIXDOG_COOKIE_PERSISTENCE_TEST_PHASE;
+const directory = process.env.CACTUSCODE_COOKIE_PERSISTENCE_TEST_ROOT;
+const phase = process.env.CACTUSCODE_COOKIE_PERSISTENCE_TEST_PHASE;
 if (!directory || !['write', 'read'].includes(phase || '')) {
   throw new Error('The persistence fixture requires an isolated directory and an explicit phase.');
 }

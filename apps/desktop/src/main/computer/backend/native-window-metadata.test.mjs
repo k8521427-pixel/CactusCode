@@ -5,14 +5,14 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import test from 'node:test';
-import { MIXDOG_HOST_CSHARP } from './native-source.ts';
+import { CACTUSCODE_HOST_CSHARP } from './native-source.ts';
 
 test('native metadata identifies the process parent and reads OBJID_MENU without traversing a client provider', {
   skip: process.platform !== 'win32' && 'Windows only',
 }, async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-native-window-metadata-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-native-window-metadata-'));
   try {
-    await writeFile(join(directory, 'native.cs'), MIXDOG_HOST_CSHARP);
+    await writeFile(join(directory, 'native.cs'), CACTUSCODE_HOST_CSHARP);
     const script = `
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms

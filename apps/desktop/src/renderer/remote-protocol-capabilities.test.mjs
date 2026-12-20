@@ -328,7 +328,7 @@ test('transcribeAudio refreshes its call watch on voice/transcription/progress a
   );
   silentWatch.transmitted();
   fireDue(now + 25_000);
-  assert.equal(silentError?.message, 'mixdog remote call timed out.');
+  assert.equal(silentError?.message, 'cactuscode remote call timed out.');
   await client.close();
 });
 

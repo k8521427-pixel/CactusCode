@@ -15,7 +15,7 @@ const check = (ok, message) => {
   if (!ok) failures.push(message);
 };
 
-const APP_ID = 'io.mixdog.app';
+const APP_ID = 'io.cactuscode.app';
 const config = JSON.parse(read('capacitor.config.json'));
 check(config.appId === APP_ID, 'capacitor.config.json appId');
 
@@ -25,25 +25,25 @@ check(gradle.includes(`namespace "${APP_ID}"`) && gradle.includes(`applicationId
 check(gradle.includes('firebase-messaging'), 'gradle firebase-messaging dependency');
 const manifest = read('android/app/src/main/AndroidManifest.xml');
 check(
-  manifest.includes('.MixdogMessagingService') && manifest.includes('com.google.firebase.MESSAGING_EVENT'),
+  manifest.includes('.CactusCodeMessagingService') && manifest.includes('com.google.firebase.MESSAGING_EVENT'),
   'manifest FCM service'
 );
 check(manifest.includes('android.permission.POST_NOTIFICATIONS'), 'manifest POST_NOTIFICATIONS');
 for (const name of [
   'MainActivity',
-  'MixdogMessagingService',
-  'MixdogNativeHost',
-  'MixdogKeys',
+  'CactusCodeMessagingService',
+  'CactusCodeNativeHost',
+  'CactusCodeKeys',
   'NativePushCrypto',
-  'MixdogFileSave',
+  'CactusCodeFileSave',
   'FileSaveSessions',
 ]) {
-  check(existsSync(join(root, `android/app/src/main/java/io/mixdog/app/${name}.java`)), `android ${name}.java`);
+  check(existsSync(join(root, `android/app/src/main/java/io/cactuscode/app/${name}.java`)), `android ${name}.java`);
 }
-check(existsSync(join(root, 'android/app/src/main/res/drawable/ic_stat_mixdog.xml')), 'android notification icon');
+check(existsSync(join(root, 'android/app/src/main/res/drawable/ic_stat_cactuscode.xml')), 'android notification icon');
 check(
-  existsSync(join(root, 'android/app/src/main/java/io/mixdog/app/MixdogAppUpdater.java')),
-  'android MixdogAppUpdater.java'
+  existsSync(join(root, 'android/app/src/main/java/io/cactuscode/app/CactusCodeAppUpdater.java')),
+  'android CactusCodeAppUpdater.java'
 );
 check(manifest.includes('android.permission.REQUEST_INSTALL_PACKAGES'), 'manifest REQUEST_INSTALL_PACKAGES');
 check(
@@ -59,7 +59,7 @@ check(pbx.includes(`PRODUCT_BUNDLE_IDENTIFIER = ${APP_ID};`), 'pbxproj app bundl
 check(pbx.includes(`PRODUCT_BUNDLE_IDENTIFIER = ${APP_ID}.NotificationService;`), 'pbxproj extension bundle id');
 check(pbx.includes('DEVELOPMENT_TEAM = Q6C35DQU78;'), 'pbxproj team id');
 check(
-  /MIXDOG_APS_ENVIRONMENT = production;/u.test(pbx) && /MIXDOG_APS_ENVIRONMENT = development;/u.test(pbx),
+  /CACTUSCODE_APS_ENVIRONMENT = production;/u.test(pbx) && /CACTUSCODE_APS_ENVIRONMENT = development;/u.test(pbx),
   'aps environments'
 );
 const defined = new Set([...pbx.matchAll(/^\t\t([0-9A-F]{24}) /gmu)].map((match) => match[1]));
@@ -67,11 +67,11 @@ const used = new Set([...pbx.matchAll(/\b([0-9A-F]{24})\b/gu)].map((match) => ma
 for (const id of used) check(defined.has(id), `pbxproj references undefined object ${id}`);
 check(pbx.split('{').length === pbx.split('}').length, 'pbxproj braces balance');
 for (const file of [
-  'App/MixdogNativeBridge.swift',
-  'App/MixdogViewController.swift',
+  'App/CactusCodeNativeBridge.swift',
+  'App/CactusCodeViewController.swift',
   'App/AppDelegate.swift',
   'Shared/NativePushCrypto.swift',
-  'Shared/MixdogKeychain.swift',
+  'Shared/CactusCodeKeychain.swift',
   'NotificationService/NotificationService.swift',
   'NotificationService/Info.plist',
   'NotificationService/NotificationService.entitlements',
@@ -81,10 +81,10 @@ for (const file of [
   check(pbx.includes(`path = ${file.split('/').pop()};`), `pbxproj lists ${file}`);
 }
 check(
-  read('ios/App/App/Base.lproj/Main.storyboard').includes('customClass="MixdogViewController"'),
+  read('ios/App/App/Base.lproj/Main.storyboard').includes('customClass="CactusCodeViewController"'),
   'storyboard controller'
 );
-const group = '$(AppIdentifierPrefix)io.mixdog.app.shared';
+const group = '$(AppIdentifierPrefix)io.cactuscode.app.shared';
 for (const file of [
   'ios/App/App/Info.plist',
   'ios/App/NotificationService/Info.plist',
@@ -93,7 +93,7 @@ for (const file of [
 ]) {
   check(read(file).includes(group), `${file} keychain group`);
 }
-check(read('ios/App/App/App.entitlements').includes('$(MIXDOG_APS_ENVIRONMENT)'), 'app aps-environment');
+check(read('ios/App/App/App.entitlements').includes('$(CACTUSCODE_APS_ENVIRONMENT)'), 'app aps-environment');
 check(
   read('ios/App/NotificationService/Info.plist').includes('com.apple.usernotifications.service'),
   'extension point'
@@ -102,9 +102,9 @@ check(read('ios/App/App/Info.plist').includes('remote-notification'), 'remote-no
 
 // Origin allow-list: no wildcard navigation, bridge restricted to allowed origins.
 check(!('allowNavigation' in (config.server ?? {})), 'capacitor.config.json must not set server.allowNavigation');
-const javaDir = 'android/app/src/main/java/io/mixdog/app/';
+const javaDir = 'android/app/src/main/java/io/cactuscode/app/';
 const mainActivity = read(`${javaDir}MainActivity.java`);
-const nativeHost = read(`${javaDir}MixdogNativeHost.java`);
+const nativeHost = read(`${javaDir}CactusCodeNativeHost.java`);
 check(!/addJavascriptInterface/u.test(mainActivity + nativeHost), 'android must not use addJavascriptInterface');
 check(
   nativeHost.includes('addWebMessageListener') && nativeHost.includes('OriginPolicy.isAllowed'),
@@ -114,27 +114,27 @@ check(
   nativeHost.includes('isMainFrame') && nativeHost.includes('OriginPolicy.isBundled(origin)'),
   'android main-frame / bundled-only setAllowedOrigins'
 );
-const webViewClientJava = read(`${javaDir}MixdogWebViewClient.java`);
+const webViewClientJava = read(`${javaDir}CactusCodeWebViewClient.java`);
 check(
-  mainActivity.includes('MixdogWebViewClient') && webViewClientJava.includes('shouldOverrideUrlLoading'),
+  mainActivity.includes('CactusCodeWebViewClient') && webViewClientJava.includes('shouldOverrideUrlLoading'),
   'android navigation guard'
 );
 // A failed relay page is brought back under a cover, not left on the browser's
 // error page; the network trigger needs the network-state permission. The cover
 // is the app's background alone (#111): no text, no spinner, no button.
 check(
-  webViewClientJava.includes('onReceivedError') && mainActivity.includes('MixdogReconnect'),
+  webViewClientJava.includes('onReceivedError') && mainActivity.includes('CactusCodeReconnect'),
   'android reconnect hooks'
 );
-const reconnectJava = read(`${javaDir}MixdogReconnect.java`);
+const reconnectJava = read(`${javaDir}CactusCodeReconnect.java`);
 check(
   existsSync(join(root, `${javaDir}NetworkSwitchTracker.java`)) &&
     mainActivity.includes('onStop()') &&
     mainActivity.includes('nativeHost.onBackground()') &&
     mainActivity.includes('notifyNetworkChanged()') &&
-    nativeHost.includes('"mixdognativebackground"') &&
-    nativeHost.includes('"mixdognativeforeground"') &&
-    nativeHost.includes('"mixdognativenetwork"') &&
+    nativeHost.includes('"cactuscodenativebackground"') &&
+    nativeHost.includes('"cactuscodenativeforeground"') &&
+    nativeHost.includes('"cactuscodenativenetwork"') &&
     reconnectJava.includes('registerDefaultNetworkCallback') &&
     reconnectJava.includes('NET_CAPABILITY_VALIDATED') &&
     reconnectJava.includes('activity.notifyNetworkChanged()'),
@@ -144,10 +144,10 @@ check(manifest.includes('android.permission.ACCESS_NETWORK_STATE'), 'manifest AC
 const lightColors = read('android/app/src/main/res/values/colors.xml');
 const darkColors = read('android/app/src/main/res/values-night/colors.xml');
 check(
-  /<color name="mixdogWebViewSurface">#fcfcfc<\/color>/iu.test(lightColors) &&
-    /<color name="mixdogWebViewBand">#f7f7f7<\/color>/iu.test(lightColors) &&
-    /<color name="mixdogWebViewSurface">#111111<\/color>/iu.test(darkColors) &&
-    /<color name="mixdogWebViewBand">#181818<\/color>/iu.test(darkColors),
+  /<color name="cactuscodeWebViewSurface">#fcfcfc<\/color>/iu.test(lightColors) &&
+    /<color name="cactuscodeWebViewBand">#f7f7f7<\/color>/iu.test(lightColors) &&
+    /<color name="cactuscodeWebViewSurface">#111111<\/color>/iu.test(darkColors) &&
+    /<color name="cactuscodeWebViewBand">#181818<\/color>/iu.test(darkColors),
   'android light/dark WebView backing colors match renderer themes'
 );
 check(
@@ -155,20 +155,20 @@ check(
     mainActivity.includes('applyWebViewThemeColors(this, webView)') &&
     mainActivity.includes('webView.setBackgroundColor(surface)') &&
     mainActivity.includes('((View) webView.getParent()).setBackgroundColor(band)') &&
-    mainActivity.includes('R.color.mixdogWebViewSurface') &&
-    mainActivity.includes('R.color.mixdogWebViewBand') &&
+    mainActivity.includes('R.color.cactuscodeWebViewSurface') &&
+    mainActivity.includes('R.color.cactuscodeWebViewBand') &&
     mainActivity.includes('onConfigurationChanged'),
   'android MainActivity programmatically applies DayNight backing colors to WebView and its parent'
 );
 check(
-  mainActivity.includes('"MixdogNativeTheme"') &&
+  mainActivity.includes('"CactusCodeNativeTheme"') &&
     mainActivity.includes('addWebMessageListener') &&
     mainActivity.includes('isMainFrame') &&
     mainActivity.includes('OriginPolicy.isAllowed') &&
     mainActivity.includes('explicitWebViewSurfaceColor') &&
     mainActivity.includes('explicitWebViewBandColor') &&
     mainActivity.includes('followSystem'),
-  'android WebView synchronizes explicit Mixdog theme backing without overwriting onConfigurationChanged'
+  'android WebView synchronizes explicit CactusCode theme backing without overwriting onConfigurationChanged'
 );
 const androidPickerBody = sliceSection(mainActivity, 'void applyPickerThemeBacking()', '\n  void openHostPicker()');
 const androidOpenPickerBody = sliceSection(
@@ -177,7 +177,7 @@ const androidOpenPickerBody = sliceSection(
   '\n  private void applyWebViewThemeColors('
 );
 check(
-  androidPickerBody.includes('ContextCompat.getColor(this, R.color.mixdogBand)') &&
+  androidPickerBody.includes('ContextCompat.getColor(this, R.color.cactuscodeBand)') &&
     androidPickerBody.includes('explicitWebViewSurfaceColor = pickerBg;') &&
     androidPickerBody.includes('explicitWebViewBandColor = pickerBg;') &&
     androidPickerBody.includes('applyWebViewThemeColors(this, webView);') &&
@@ -190,7 +190,7 @@ check(
     webViewClientJava.includes('activity.applyPickerThemeBacking()'),
   'android resets dark #181818 picker backing and system bars when returning to the bundled saved-PC picker'
 );
-const viewController = read('ios/App/App/MixdogViewController.swift');
+const viewController = read('ios/App/App/CactusCodeViewController.swift');
 const applyBackingBody = sliceSection(viewController, 'private func applyBackingColors(', '\n    func ');
 const storedSurfaceIdx = applyBackingBody.indexOf('currentSurfaceColor = surface');
 const storedBandIdx = applyBackingBody.indexOf('currentBandColor = band');
@@ -218,15 +218,15 @@ check(
   'ios WKWebView stores and preserves distinct window band and non-opaque WebView surface backing colors'
 );
 check(
-  viewController.includes('"mixdogTheme"') &&
+  viewController.includes('"cactuscodeTheme"') &&
     viewController.includes('WKScriptMessageHandler') &&
     viewController.includes('frameInfo.isMainFrame') &&
-    viewController.includes('MixdogOriginPolicy.isAllowed(origin)') &&
+    viewController.includes('CactusCodeOriginPolicy.isAllowed(origin)') &&
     viewController.includes('applyThemeBacking') &&
     viewController.includes('followSystem'),
-  'ios WKWebView synchronizes explicit Mixdog theme backing with origin checks'
+  'ios WKWebView synchronizes explicit CactusCode theme backing with origin checks'
 );
-const swiftBridge = read('ios/App/App/MixdogNativeBridge.swift');
+const swiftBridge = read('ios/App/App/CactusCodeNativeBridge.swift');
 const swiftDidCommitBody = sliceSection(
   swiftBridge,
   'func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!)',
@@ -240,16 +240,16 @@ check(
     swiftOpenPickerBody.includes('controller.webView?.load') &&
     swiftOpenPickerBody.indexOf('applyPickerThemeBacking()') <
       swiftOpenPickerBody.indexOf('controller.webView?.load') &&
-    swiftDidCommitBody.includes('MixdogOriginPolicy.bundled.contains(origin)') &&
+    swiftDidCommitBody.includes('CactusCodeOriginPolicy.bundled.contains(origin)') &&
     swiftDidCommitBody.includes('applyPickerThemeBacking()'),
   'ios resets dark #181818 picker backing when returning to the bundled saved-PC picker'
 );
-const offlineCover = read('android/app/src/main/res/layout/mixdog_reconnect.xml');
+const offlineCover = read('android/app/src/main/res/layout/cactuscode_reconnect.xml');
 check(
-  offlineCover.includes('android:background="@color/mixdogOfflineFrame"') &&
+  offlineCover.includes('android:background="@color/cactuscodeOfflineFrame"') &&
     !/<(TextView|ProgressBar|Button|ImageView)\b/u.test(offlineCover) &&
-    /<color name="mixdogOfflineFrame">#111111<\/color>/u.test(
-      read('android/app/src/main/res/values/mixdog_colors.xml')
+    /<color name="cactuscodeOfflineFrame">#111111<\/color>/u.test(
+      read('android/app/src/main/res/values/cactuscode_colors.xml')
     ),
   'android offline cover is the app background alone'
 );
@@ -270,11 +270,11 @@ check(
   'ios handler checks calling frame'
 );
 check(
-  swiftBridge.includes('window.location.origin') && swiftBridge.includes('MixdogOriginPolicy.isAllowed(origin)'),
+  swiftBridge.includes('window.location.origin') && swiftBridge.includes('CactusCodeOriginPolicy.isAllowed(origin)'),
   'ios user script / handler origin checks'
 );
 check(
-  swiftBridge.includes('decidePolicyFor') && viewController.includes('MixdogNavigationDelegate'),
+  swiftBridge.includes('decidePolicyFor') && viewController.includes('CactusCodeNavigationDelegate'),
   'ios navigation guard'
 );
 const policyCases = JSON.parse(read('test-vectors/origin-policy.json'));

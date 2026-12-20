@@ -2,7 +2,7 @@
 
 | Benchmark | What it measures | How to run | Records |
 |---|---|---|---|
-| [`terminal-bench-2.1/`](terminal-bench-2.1/) | Mixdog against the native harnesses (Claude Code, Codex CLI) on all 89 Terminal-Bench 2.1 tasks, same model on both sides | [Reproduce](terminal-bench-2.1/README.md#reproduce) | [`terminal-bench-2.1/records/`](terminal-bench-2.1/records/) |
+| [`terminal-bench-2.1/`](terminal-bench-2.1/) | CactusCode against the native harnesses (Claude Code, Codex CLI) on all 89 Terminal-Bench 2.1 tasks, same model on both sides | [Reproduce](terminal-bench-2.1/README.md#reproduce) | [`terminal-bench-2.1/records/`](terminal-bench-2.1/records/) |
 | [`token-lang/`](token-lang/) | Input-token inflation of ten languages against English, per model | `node benchmarks/token-lang/measure.mjs`, then `node benchmarks/token-lang/chart.mjs` | [`token-lang/results/`](token-lang/results/) |
 
 Each benchmark keeps the same split: its README or script header says how to
@@ -13,7 +13,7 @@ folder.
 
 Results accumulate under `terminal-bench-2.1/records/<harness>/<model>/<date>[-k5]/`,
 one folder per run, each listed in `terminal-bench-2.1/records/index.json`.
-For a local Mixdog run, add its `jobs-*` directory to `RUNS` in
+For a local CactusCode run, add its `jobs-*` directory to `RUNS` in
 `terminal-bench-2.1/analysis/export-raw.mjs` and run it from the repo root:
 
 ```powershell

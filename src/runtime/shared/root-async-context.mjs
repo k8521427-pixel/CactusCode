@@ -2,7 +2,7 @@ import { AsyncLocalStorage, AsyncResource } from 'node:async_hooks';
 
 // Shared by every copy of this module in the process, so a second copy (a late
 // or duplicated import) sees the same root and the same stores.
-const STATE_KEY = Symbol.for('mixdog.rootAsyncContext');
+const STATE_KEY = Symbol.for('cactuscode.rootAsyncContext');
 globalThis[STATE_KEY] ??= { root: null, stores: new Set() };
 const state = globalThis[STATE_KEY];
 
@@ -28,7 +28,7 @@ function activeStores() {
 export function initRootAsyncContext() {
   if (state.root) return true;
   if (activeStores().length > 0) return false;
-  state.root = new AsyncResource('MixdogRootContext');
+  state.root = new AsyncResource('CactusCodeRootContext');
   return true;
 }
 

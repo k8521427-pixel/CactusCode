@@ -4,7 +4,7 @@
 // The package is the launcher and its manifest of the runtime archives, which are release assets (scripts/npm-platforms.mjs):
 // both are checked against each other, the archives the way the launcher reads them, and with --run the package is
 // installed, the archive of a platform imported into a scratch data folder and every program started through the launcher, and
-// mixdog hands a helper's line to the mixdogd beside it, which it does only to the mixdogd of its own version.
+// cactuscode hands a helper's line to the cactusd beside it, which it does only to the cactusd of its own version.
 import { spawnSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -69,8 +69,8 @@ export const runtimeManifestOf = (entries) => jsonOf(entries, `bin/${RUNTIME_MAN
 export const LAUNCHER_FILES = Object.freeze([
   'bin/download.mjs',
   'bin/invocation.mjs',
-  'bin/mixdog-runtime.mjs',
-  'bin/mixdog.mjs',
+  'bin/cactuscode-runtime.mjs',
+  'bin/cactuscode.mjs',
   'bin/native-layout.mjs',
   'bin/rename.mjs',
   `bin/${RUNTIME_MANIFEST}`,
@@ -80,7 +80,7 @@ export const LAUNCHER_FILES = Object.freeze([
   'src/skill-script-entry.mjs',
 ]);
 
-const PROGRAM_NAMES = new Set(['mixdog', 'mixdogd', 'mixdog-askpass', 'mixdog.exe', 'mixdogd.exe', 'mixdog-askpass.exe']);
+const PROGRAM_NAMES = new Set(['cactuscode', 'cactusd', 'cactuscode-askpass', 'cactuscode.exe', 'cactusd.exe', 'cactuscode-askpass.exe']);
 
 /**
  * The problems of the tarball of the package: a list of sentences, empty when it is what the release publishes. Its runtime
@@ -90,11 +90,11 @@ const PROGRAM_NAMES = new Set(['mixdog', 'mixdogd', 'mixdog-askpass', 'mixdog.ex
 export function mainProblems({ entries, version, platforms = PLATFORMS.map(({ key }) => key), buildId, repository, tag }) {
   const problems = [];
   const manifest = jsonOf(entries, 'package.json', 'the package');
-  if (manifest.name !== 'mixdog') problems.push(`the package is named ${manifest.name}`);
+  if (manifest.name !== 'cactuscode') problems.push(`the package is named ${manifest.name}`);
   if (manifest.version !== version) problems.push(`the package is version ${manifest.version}, the release is ${version}`);
   if (manifest.optionalDependencies !== undefined)
     problems.push(`the package lists optional dependencies: ${JSON.stringify(manifest.optionalDependencies)}`);
-  const bin = { mixdog: 'bin/mixdog.mjs', 'mixdog-runtime': 'bin/mixdog-runtime.mjs' };
+  const bin = { cactuscode: 'bin/cactuscode.mjs', 'cactuscode-runtime': 'bin/cactuscode-runtime.mjs' };
   if (JSON.stringify(manifest.bin) !== JSON.stringify(bin)) problems.push(`the package's bin is ${JSON.stringify(manifest.bin)}, not ${JSON.stringify(bin)}`);
   for (const path of LAUNCHER_FILES) if (!fileOf(entries, path)) problems.push(`the package lacks package/${path}`);
   const legacy = fileOf(entries, LEGACY_ENTRY);
@@ -136,7 +136,7 @@ export async function runtimeProblems({ manifest, dir }) {
       problems.push(`${dir} holds no ${entry.asset}`);
       continue;
     }
-    const scratch = mkdtempSync(join(tmpdir(), 'mixdog-runtime-check-'));
+    const scratch = mkdtempSync(join(tmpdir(), 'cactuscode-runtime-check-'));
     try {
       await verifyArchive(file, entry);
       await extractArchive(file, scratch, entry.files, platformOf(key).platform);
@@ -178,26 +178,26 @@ const run = (program, args, options = {}) =>
  */
 export function runInstall({ main, archive, key, version, tmp }) {
   const problems = [];
-  const packageRoot = join(tmp, 'node_modules', 'mixdog');
+  const packageRoot = join(tmp, 'node_modules', 'cactuscode');
   extractTarball(main, packageRoot);
   const data = join(tmp, 'data');
   // A data folder of its own, and no npm settings: this install never reaches the network.
-  const env = Object.fromEntries(Object.entries({ ...process.env, MIXDOG_DATA_DIR: data }).filter(([name]) => !/^npm_config_/i.test(name)));
-  const imported = run(process.execPath, [join(packageRoot, 'bin', 'mixdog-runtime.mjs'), 'import', archive], { env });
+  const env = Object.fromEntries(Object.entries({ ...process.env, CACTUSCODE_DATA_DIR: data }).filter(([name]) => !/^npm_config_/i.test(name)));
+  const imported = run(process.execPath, [join(packageRoot, 'bin', 'cactuscode-runtime.mjs'), 'import', archive], { env });
   if (imported.status !== 0) {
-    problems.push(`mixdog-runtime import exited ${imported.status}: ${imported.stderr.trim()}`);
+    problems.push(`cactuscode-runtime import exited ${imported.status}: ${imported.stderr.trim()}`);
     return problems;
   }
-  const status = run(process.execPath, [join(packageRoot, 'bin', 'mixdog-runtime.mjs'), 'status'], { env });
-  if (status.status !== 0) problems.push(`mixdog-runtime status exited ${status.status} after the import: ${status.stdout.trim()}`);
+  const status = run(process.execPath, [join(packageRoot, 'bin', 'cactuscode-runtime.mjs'), 'status'], { env });
+  if (status.status !== 0) problems.push(`cactuscode-runtime status exited ${status.status} after the import: ${status.stdout.trim()}`);
   for (const [label, entry, extra] of [
-    ['the launcher', join(packageRoot, 'bin', 'mixdog.mjs'), {}],
+    ['the launcher', join(packageRoot, 'bin', 'cactuscode.mjs'), {}],
     // 1.4.5 starts its swapped-in package this way.
-    ['the command of an install made by 1.4.5', join(packageRoot, LEGACY_ENTRY), { MIXDOG_SWAP_REEXEC: '1' }],
+    ['the command of an install made by 1.4.5', join(packageRoot, LEGACY_ENTRY), { CACTUSCODE_SWAP_REEXEC: '1' }],
   ]) {
     const help = run(process.execPath, [entry, '--help'], { env: { ...env, ...extra } });
     if (help.status !== 0) problems.push(`${label} exited ${help.status} on --help: ${help.stderr.trim()}`);
-    else if (!help.stdout.startsWith('mixdog')) problems.push(`the --help of ${label} does not begin with "mixdog": ${help.stdout.slice(0, 80)}`);
+    else if (!help.stdout.startsWith('cactuscode')) problems.push(`the --help of ${label} does not begin with "cactuscode": ${help.stdout.slice(0, 80)}`);
   }
   const runtime = JSON.parse(readFileSync(join(packageRoot, 'bin', RUNTIME_MANIFEST), 'utf8'));
   const folder = runtimeFolder(runtimeCacheRoot(data), key, runtime.targets[key]);
@@ -208,22 +208,22 @@ export function runInstall({ main, archive, key, version, tmp }) {
     const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
     if (manifest.program !== 'node') problems.push(`js-runtime.json names ${manifest.program} as the interpreter`);
     if (!existsSync(resolve(folder, manifest.packageRoot, 'src', 'skill-script-entry.mjs')))
-      problems.push(`js-runtime.json packageRoot ${manifest.packageRoot} is not the mixdog package`);
+      problems.push(`js-runtime.json packageRoot ${manifest.packageRoot} is not the cactuscode package`);
     if (manifest.ortLibrary !== undefined && !existsSync(resolve(folder, manifest.ortLibrary)))
       problems.push(`js-runtime.json ortLibrary ${manifest.ortLibrary} does not exist`);
   }
-  const core = run(join(folder, programFile('mixdogd', platform)), ['--version'], { env });
+  const core = run(join(folder, programFile('cactusd', platform)), ['--version'], { env });
   const reported = core.status === 0 ? core.stdout.trim().split(/\s+/).pop() : undefined;
-  if (reported !== version) problems.push(`mixdogd reports ${reported ?? `exit ${core.status}: ${core.stderr.trim()}`}, the release is ${version}`);
-  // mixdog hands a helper's line over only to a mixdogd of its own version (scripts/ci/check-program-pair.mjs).
+  if (reported !== version) problems.push(`cactusd reports ${reported ?? `exit ${core.status}: ${core.stderr.trim()}`}, the release is ${version}`);
+  // cactuscode hands a helper's line over only to a cactusd of its own version (scripts/ci/check-program-pair.mjs).
   const pair = pairProblem({
-    mixdog: run(join(folder, programFile('mixdog', platform)), PAIR_CHECK_ARGS, { env, cwd: tmp }),
-    mixdogd: run(join(folder, programFile('mixdogd', platform)), PAIR_CHECK_ARGS, { env, cwd: tmp }),
+    cactuscode: run(join(folder, programFile('cactuscode', platform)), PAIR_CHECK_ARGS, { env, cwd: tmp }),
+    cactusd: run(join(folder, programFile('cactusd', platform)), PAIR_CHECK_ARGS, { env, cwd: tmp }),
   });
   if (pair) problems.push(pair);
-  const { MIXDOG_ASKPASS_ENDPOINT: _endpoint, MIXDOG_ASKPASS_TOKEN: _token, ...askpassEnv } = env;
-  const askpass = run(join(folder, programFile('mixdog-askpass', platform)), ['prompt'], { env: askpassEnv });
-  if (askpass.status !== 2) problems.push(`mixdog-askpass exited ${askpass.status} with no endpoint, not 2`);
+  const { CACTUSCODE_ASKPASS_ENDPOINT: _endpoint, CACTUSCODE_ASKPASS_TOKEN: _token, ...askpassEnv } = env;
+  const askpass = run(join(folder, programFile('cactuscode-askpass', platform)), ['prompt'], { env: askpassEnv });
+  if (askpass.status !== 2) problems.push(`cactuscode-askpass exited ${askpass.status} with no endpoint, not 2`);
   return problems;
 }
 
@@ -247,7 +247,7 @@ export async function checkPackages({
   if (runKey) {
     if (!manifest.targets[runKey]) problems.push(`cannot start ${runKey}: the package has no runtime for it`);
     else if (problems.length === 0) {
-      const tmp = mkdtempSync(join(tmpdir(), 'mixdog-npm-check-'));
+      const tmp = mkdtempSync(join(tmpdir(), 'cactuscode-npm-check-'));
       try {
         problems.push(...runInstall({ main, archive: join(runtime, manifest.targets[runKey].asset), key: runKey, version, tmp }));
       } finally {
@@ -275,7 +275,7 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
     const next = value('--run');
     runKey = next && !next.startsWith('--') ? next : nativeCandidates().find((key) => platforms.includes(key));
     if (!runKey) {
-      process.stderr.write(`mixdog-check: no staged platform runs on ${process.platform}-${process.arch}\n`);
+      process.stderr.write(`cactuscode-check: no staged platform runs on ${process.platform}-${process.arch}\n`);
       process.exit(1);
     }
   }
@@ -288,7 +288,7 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
     repository: value('--repository'),
     tag: value('--tag'),
   });
-  for (const problem of problems) process.stderr.write(`mixdog-check: ${problem}\n`);
+  for (const problem of problems) process.stderr.write(`cactuscode-check: ${problem}\n`);
   if (problems.length > 0) process.exit(1);
-  process.stdout.write(`mixdog-check: the package and the runtime archives of ${platforms.length} platform(s) are as released${runKey ? `; ${runKey} starts` : ''}\n`);
+  process.stdout.write(`cactuscode-check: the package and the runtime archives of ${platforms.length} platform(s) are as released${runKey ? `; ${runKey} starts` : ''}\n`);
 }

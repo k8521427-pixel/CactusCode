@@ -49,7 +49,7 @@ export function useSessionDiffRevert({
     setTurnReview(null);
     if (!active || !sessionId || busy) return;
     let stale = false;
-    void window.mixdogDesktop
+    void window.cactuscodeDesktop
       .invokeCapability?.({ capability: 'getTurnReviewDiff', args: [{ summary: true }], sessionId })
       .then((reply) => {
         const value = reply?.value as { checkpointId?: unknown; files?: unknown } | null | undefined;
@@ -73,7 +73,7 @@ export function useSessionDiffRevert({
     ).then((approved) => {
       if (!approved) return;
       setRevertError('');
-      return window.mixdogDesktop
+      return window.cactuscodeDesktop
         .invokeCapability?.({
           capability: 'revertTurnReviewFile',
           args: [path, checkpointId],
@@ -84,7 +84,7 @@ export function useSessionDiffRevert({
           if (leftAlone) setRevertError(leftAlone);
           publishReviewInvalidation(sessionId);
           // Every Git surface (Source Control, the Changes chip) re-reads.
-          window.dispatchEvent(new Event('mixdog:git-changed'));
+          window.dispatchEvent(new Event('cactuscode:git-changed'));
           return refresh(true);
         })
         .catch((reason: unknown) => setRevertError(reason instanceof Error ? reason.message : String(reason)));

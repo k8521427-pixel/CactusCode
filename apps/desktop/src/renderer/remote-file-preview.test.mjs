@@ -471,7 +471,7 @@ test('the viewer frame is sandboxed to scripts only, hands the document over on 
   const posted = [];
   const frameWindow = frame.contentWindow;
   frameWindow.postMessage = (message, target) => posted.push([message, target]);
-  const ready = { type: 'mixdog-preview-ready' };
+  const ready = { type: 'cactuscode-preview-ready' };
   // A message from anything but the frame is ignored.
   dom.window.dispatchEvent(new dom.window.MessageEvent('message', { data: ready, source: dom.window }));
   assert.equal(posted.length, 0);
@@ -479,7 +479,7 @@ test('the viewer frame is sandboxed to scripts only, hands the document over on 
   // Only one document is ever delivered.
   dom.window.dispatchEvent(new dom.window.MessageEvent('message', { data: ready, source: frameWindow }));
   // The document arrives with the storage shim ahead of the page's own markup.
-  assert.deepEqual(posted, [[{ type: 'mixdog-preview-document', html: sandboxedPageDocument('<p>x</p>') }, '*']]);
+  assert.deepEqual(posted, [[{ type: 'cactuscode-preview-document', html: sandboxedPageDocument('<p>x</p>') }, '*']]);
   assert.ok(posted[0][0].html.startsWith(`<script>${sandboxStorageShimScript()}</script>`));
   assert.ok(posted[0][0].html.endsWith('<p>x</p>'));
   close();

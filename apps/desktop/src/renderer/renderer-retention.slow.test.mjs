@@ -69,7 +69,7 @@ async function measureCycles(t) {
     };
   }
   const encoded = Buffer.from(pasteText).toString('base64');
-  win.mixdogDesktop = {
+  win.cactuscodeDesktop = {
     prefetchSession: () => new Promise(() => {}),
     invokeCapability: async () => ({
       value: { supported: true, authoritative: true, snapshotKind: 'worktree', patch: '', files: [], agents: [] },
@@ -77,7 +77,7 @@ async function measureCycles(t) {
     readSessionAttachment: async () => ({ dataUrl: `data:text/plain;base64,${encoded}` }),
   };
   t.after(() => {
-    delete win.mixdogDesktop;
+    delete win.cactuscodeDesktop;
   });
   await (await import('./markdown-body-loader.ts')).preloadMarkdownBody();
   const { useVisibleSessions, currentVisibleSessionIds } = await import('./use-visible-sessions.ts');

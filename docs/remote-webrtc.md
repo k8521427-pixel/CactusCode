@@ -15,7 +15,7 @@ this page explains how its pieces fit.
 | Window main                                       | Capture, geometry lock, the per-viewer transport state machine, input dispatch through the relay path's own guard.                                                                              | `main/remote-webrtc/viewer.ts`, `main/remote-webrtc/host.ts`, `main/browser/remote-geometry.ts`, `main/browser/remote-stream-engine.ts`             |
 | Sender renderer (hidden, trusted)                 | Every `RTCPeerConnection`, one canvas-generated track per source, encoder settings, sender stats.                                                                                               | `main/remote-webrtc/sender-window.ts`, `preload/remote-webrtc-sender.ts`, `renderer/remote-webrtc-sender/main.ts`, `shared/remote-webrtc-sender.ts` |
 | Phone (projected renderer)                        | The receiving `RTCPeerConnection`, presentation (zoom, pan, keyboard), input routing per epoch, receiver stats.                                                                                 | phone-side work                                                                                                                                     |
-| `native/core/crates/mixdog-remote/src/ice/mod.rs` | STUN + TURN servers with short-lived credentials from the relay.                                                                                                                                |                                                                                                                                                     |
+| `native/core/crates/cactuscode-remote/src/ice/mod.rs` | STUN + TURN servers with short-lived credentials from the relay.                                                                                                                                |                                                                                                                                                     |
 
 A host advertises the contract with `browserWebrtc: 1` in its E2EE challenge.
 A phone without it, or a host without it, stays on JPEG.
@@ -193,7 +193,7 @@ source the client does not stream (`browserRemoteStream` subscription).
    for every geometry it adopts (from `geometry` or from an offer).
 2. The desktop answers with `offer`: SDP, its DTLS fingerprints, the ICE
    servers, the ICE transport policy, the locked geometry and the current relay epoch.
-   The desktop created the data channel `mixdog-input` before the offer.
+   The desktop created the data channel `cactuscode-input` before the offer.
 3. The phone sends `answer` with its fingerprints; both sides trickle
    `candidate` (`null` = end of candidates).
 4. Either side may `close` with a reason. When the phone closes a viewer in
@@ -374,7 +374,7 @@ to 256, the per-client outstanding-frame budget of the relay path.
 
 ## Data channel
 
-One reliable, ordered channel (`mixdog-input`), JSON text:
+One reliable, ordered channel (`cactuscode-input`), JSON text:
 
 - phone → desktop `input`: `{epoch, seq, geometryGeneration, sentAt, control}`;
   `control` is the relay's document-bound page input (pointer, wheel, key,

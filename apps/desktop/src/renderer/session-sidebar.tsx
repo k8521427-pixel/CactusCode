@@ -484,7 +484,7 @@ function useProjectGroups({
   const activityProjectKeys = useMemo(() => activityProjectGroups.map((group) => group.key), [activityProjectGroups]);
   const projectOrder = useSharedSidebarOrder(
     SIDEBAR_PROJECT_PREFIX,
-    'mixdog:session-sidebar-project-order',
+    'cactuscode:session-sidebar-project-order',
     activityProjectKeys,
     { dropAnchor: ':scope > .project-folder', accepts: (_source, target) => folderShown(target) }
   );
@@ -1022,7 +1022,7 @@ export const SessionSidebar = React.memo(function SessionSidebar({
   });
   const sectionOrder = useSharedSidebarOrder(
     SIDEBAR_SECTION_PREFIX,
-    'mixdog:session-sidebar-section-order',
+    'cactuscode:session-sidebar-section-order',
     SIDEBAR_SECTIONS,
     {
       dropAnchor: ':scope > .sidebar-category-header',

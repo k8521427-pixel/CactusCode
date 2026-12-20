@@ -297,7 +297,7 @@ test('zoom gestures inside a pane frame are forwarded to the renderer, once per 
 
   // Focus inside a PDF / Office viewer (a frame under the preview pane frame):
   // the viewer zooms itself, so the key reaches it and the panel hears nothing.
-  const viewerPane = { url: 'mixdog-media://preview/tok/a.pdf', parent: mainFrame };
+  const viewerPane = { url: 'cactuscode-media://preview/tok/a.pdf', parent: mainFrame };
   contents.focusedFrame = { url: 'chrome-extension://viewer/index.html', parent: viewerPane };
   assert.equal(press(key('=')), false);
   contents.focusedFrame = viewerPane;

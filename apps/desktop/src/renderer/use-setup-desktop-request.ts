@@ -367,8 +367,8 @@ export function useSetupDesktopRequest(
           sessionId,
           assertActive
         );
-        window.dispatchEvent(new Event('mixdog:built-in-features-changed'));
-        window.dispatchEvent(new Event('mixdog:voice-runtime-changed'));
+        window.dispatchEvent(new Event('cactuscode:built-in-features-changed'));
+        window.dispatchEvent(new Event('cactuscode:voice-runtime-changed'));
         receipt = { result };
       } catch (error) {
         receipt = { error: error instanceof Error ? error.message : String(error) };

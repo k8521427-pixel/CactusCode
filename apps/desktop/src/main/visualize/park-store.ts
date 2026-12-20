@@ -199,7 +199,7 @@ export function createVisualizeParkStore(directory?: string, fsOverrides?: Parti
         rootPath = directory;
         return directory;
       }
-      const dir = await fsOps.mkdtemp(join(tmpdir(), 'mixdog-visualize-park-'));
+      const dir = await fsOps.mkdtemp(join(tmpdir(), 'cactuscode-visualize-park-'));
       ownedTemp = true;
       rootPath = dir;
       if (disposed) await fsOps.rm(dir, { recursive: true, force: true }).catch(() => undefined);

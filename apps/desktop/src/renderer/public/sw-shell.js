@@ -1,15 +1,15 @@
 // Document cache and release handoff. Kept outside the push/share worker so
 // startup recovery has one owner and can be exercised without those features.
-const SHELL_CACHE = 'mixdog-shell-v1';
-const SHELL_UPDATE_MESSAGE = 'mixdog:shell-updated';
-const SHELL_CHECK_MESSAGE = 'mixdog:shell-check';
+const SHELL_CACHE = 'cactuscode-shell-v1';
+const SHELL_UPDATE_MESSAGE = 'cactuscode:shell-updated';
+const SHELL_CHECK_MESSAGE = 'cactuscode:shell-check';
 // A page returning to the foreground asks for a fresh document: an installed
 // app kept open is never navigated, so a deploy never reached it otherwise.
-const SHELL_REFRESH_MESSAGE = 'mixdog:shell-refresh';
+const SHELL_REFRESH_MESSAGE = 'cactuscode:shell-refresh';
 const MAX_SHELL_ENTRIES = 16;
 const MAX_SHELL_BYTES = 4 * 1024 * 1024;
 const MAX_SHELL_ENTRY_BYTES = 512 * 1024;
-const SHELL_STORED_BYTES_HEADER = 'x-mixdog-shell-bytes';
+const SHELL_STORED_BYTES_HEADER = 'x-cactuscode-shell-bytes';
 let shellWrites = Promise.resolve();
 
 // Shared tokens and notification query parameters do not change the shell.
@@ -36,9 +36,9 @@ function isTransientDocument(response) {
 // shell the answer is the app's background alone, which reloads itself once
 // its server answers: any answer is shown, and only a gateway that cannot
 // reach the server (502/503/504) keeps it waiting, as ReconnectState does.
-// Android Back reads `data-mixdog-offline` (MainActivity) to leave for the PC list.
+// Android Back reads `data-cactuscode-offline` (MainActivity) to leave for the PC list.
 const OFFLINE_FRAME =
-  '<!doctype html><html data-mixdog-offline style="background:#111"><head><meta charset="utf-8">' +
+  '<!doctype html><html data-cactuscode-offline style="background:#111"><head><meta charset="utf-8">' +
   '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">' +
   '<meta name="color-scheme" content="dark"><meta name="theme-color" content="#111111">' +
   '<style>html,body{margin:0;height:100%;background:#111}</style></head><body><script>' +
@@ -111,9 +111,9 @@ async function announceShellUpdate(version = '') {
  *  device-route document names /d/<deviceId>/assets/..., exactly what the page
  *  requests and the asset cache keys. */
 async function shellAssetsReady(body, documentUrl) {
-  const assets = shellMeta(body, 'mixdog-shell-assets').split(',').filter(Boolean);
+  const assets = shellMeta(body, 'cactuscode-shell-assets').split(',').filter(Boolean);
   // A pre-protocol document has no proof its bootstrap is still available.
-  if (!shellMeta(body, 'mixdog-shell-version') || assets.length === 0) return false;
+  if (!shellMeta(body, 'cactuscode-shell-version') || assets.length === 0) return false;
   const cache = await caches.open(ASSET_CACHE);
   for (const asset of assets) {
     const url = new URL(asset, documentUrl);
@@ -146,7 +146,7 @@ async function shellFirst(request) {
       /* quota/private mode */
     }
     if (stored && cachedBody !== null && cachedBody !== body) {
-      await announceShellUpdate(shellMeta(body, 'mixdog-shell-version'));
+      await announceShellUpdate(shellMeta(body, 'cactuscode-shell-version'));
     }
     return response;
   });
@@ -189,7 +189,7 @@ self.addEventListener('message', (event) => {
       if (!key) return;
       const response = await cache.match(key, { ignoreVary: true });
       if (!response) return;
-      const version = shellMeta(await response.text(), 'mixdog-shell-version');
+      const version = shellMeta(await response.text(), 'cactuscode-shell-version');
       if (version && version !== event.data.version) {
         event.source.postMessage({ type: SHELL_UPDATE_MESSAGE, version });
       }
@@ -216,6 +216,6 @@ async function recoverMissingAsset(clientId) {
   } catch {
     return;
   }
-  const version = shellMeta(body, 'mixdog-shell-version');
+  const version = shellMeta(body, 'cactuscode-shell-version');
   if (version) client.postMessage({ type: SHELL_UPDATE_MESSAGE, version });
 }

@@ -2,7 +2,7 @@
 // per target; the renderer holds a read-only mirror of its section store and asks the core for detail through
 // a closed list of methods. Nothing here is polled.
 
-/** One `(section, key)` of the store; the shape of `@mixdog/protocol-client`'s `SectionEntry`. */
+/** One `(section, key)` of the store; the shape of `@cactuscode/protocol-client`'s `SectionEntry`. */
 export interface DesktopSectionEntry {
   readonly section: string;
   readonly key: string | null;

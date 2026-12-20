@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { app, BrowserWindow, ipcMain, sharedTexture } from 'electron';
 
-const directory = process.env.MIXDOG_TEXTURE_DIRECTORY!;
+const directory = process.env.CACTUSCODE_TEXTURE_DIRECTORY!;
 app.setPath('userData', join(directory, 'profile'));
 const deadline = setTimeout(() => {
   console.error('Shared texture probe timed out.');

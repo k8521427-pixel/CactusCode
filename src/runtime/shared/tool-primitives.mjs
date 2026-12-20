@@ -33,7 +33,7 @@ export function isMcpToolName(name) {
   return Boolean(parseMcpToolName(name));
 }
 
-const SELF_MCP_SERVER = 'plugin_mixdog_mixdog';
+const SELF_MCP_SERVER = 'plugin_cactuscode_cactuscode';
 
 export function isSelfMcpToolName(name) {
   const mcp = parseMcpToolName(name);

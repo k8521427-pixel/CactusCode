@@ -14,7 +14,7 @@ export function useEditorSettings({
   workspaceFile,
   editorRef,
 }: {
-  api: typeof window.mixdogDesktop;
+  api: typeof window.cactuscodeDesktop;
   accessToken?: string;
   projectPath: string;
   relPath: string;
@@ -63,14 +63,14 @@ export function useEditorSettings({
   return editorSettings;
 }
 
-/** Follows the app theme (default dark; :root[data-mixdog-theme="light"]). */
+/** Follows the app theme (default dark; :root[data-cactuscode-theme="light"]). */
 export function useLightTheme(): boolean {
-  const [lightTheme, setLightTheme] = useState(() => document.documentElement.dataset.mixdogTheme === 'light');
+  const [lightTheme, setLightTheme] = useState(() => document.documentElement.dataset.cactuscodeTheme === 'light');
   useEffect(() => {
     const observer = new MutationObserver(() =>
-      setLightTheme(document.documentElement.dataset.mixdogTheme === 'light')
+      setLightTheme(document.documentElement.dataset.cactuscodeTheme === 'light')
     );
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-mixdog-theme'] });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-cactuscode-theme'] });
     return () => observer.disconnect();
   }, []);
   return lightTheme;

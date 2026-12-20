@@ -10,7 +10,7 @@ async function mountCard(t, entries, fallback) {
   const { window, root } = installTestDom(t, { rootId: 'root' });
   let push = () => {};
   const asked = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async (request) => {
       asked.push(request);
       return { value: {} };

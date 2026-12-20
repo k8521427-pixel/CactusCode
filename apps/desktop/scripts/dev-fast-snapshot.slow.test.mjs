@@ -49,7 +49,7 @@ public static class LinkHold {
   public static extern SafeFileHandle CreateFileW(string name, uint access, uint share, IntPtr security, uint disposition, uint flags, IntPtr template);
 }
 '@
-$handle = [LinkHold]::CreateFileW($env:MIXDOG_HOLD_LINK, 1, 3, [IntPtr]::Zero, 3, 0x02200000, [IntPtr]::Zero)
+$handle = [LinkHold]::CreateFileW($env:CACTUSCODE_HOLD_LINK, 1, 3, [IntPtr]::Zero, 3, 0x02200000, [IntPtr]::Zero)
 if ($handle.IsInvalid) { throw "open failed: $([Runtime.InteropServices.Marshal]::GetLastWin32Error())" }
 [Console]::Out.WriteLine('held')
 [void][Console]::In.ReadLine()
@@ -58,7 +58,7 @@ $handle.Dispose()
 /** Holds `link` open until the returned release is awaited. */
 async function holdLink(link) {
   const holder = spawn('powershell.exe', ['-NoLogo', '-NoProfile', '-NonInteractive', '-Command', HOLD], {
-    env: { ...process.env, MIXDOG_HOLD_LINK: link },
+    env: { ...process.env, CACTUSCODE_HOLD_LINK: link },
     windowsHide: true,
     stdio: ['pipe', 'pipe', 'pipe'],
   });
@@ -91,7 +91,7 @@ const SHELLS = ['powershell.exe', 'pwsh.exe'].map((exe) => ({
 
 /** A throwaway repository with a copy of the script and a real dependency tree its snapshots link to. */
 function fixture(t) {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-snapsweep-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-snapsweep-'));
   const cleanups = [];
   t.after(async () => {
     for (const cleanup of cleanups.reverse()) await cleanup();
@@ -100,8 +100,8 @@ function fixture(t) {
   const repo = join(root, 'repo');
   mkdirSync(join(repo, 'apps', 'desktop', 'scripts'), { recursive: true });
   git(repo, 'init', '-q', '-b', 'main');
-  git(repo, 'config', 'user.name', 'Mixdog Test');
-  git(repo, 'config', 'user.email', 'mixdog@example.com');
+  git(repo, 'config', 'user.name', 'CactusCode Test');
+  git(repo, 'config', 'user.email', 'cactuscode@example.com');
   writeFileSync(join(repo, 'README.md'), 'hello\n');
   git(repo, 'add', 'README.md');
   git(repo, 'commit', '-q', '-m', 'initial');

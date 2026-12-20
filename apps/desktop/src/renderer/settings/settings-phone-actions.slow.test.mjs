@@ -55,7 +55,7 @@ test('a phone Settings page lines its actions up: an icon action square, one hei
       },
       format: 'iife',
       jsx: 'automatic',
-      define: { 'process.env.NODE_ENV': '"production"', 'import.meta.url': '"http://mixdog.test/assets/index.js"' },
+      define: { 'process.env.NODE_ENV': '"production"', 'import.meta.url': '"http://cactuscode.test/assets/index.js"' },
       plugins: [lazyChunkBoundary],
     }),
     build({
@@ -81,7 +81,7 @@ test('a phone Settings page lines its actions up: an icon action square, one hei
   await page.setUserAgent(ANDROID_UA);
   await page.setViewport({ width: 412, height: 915, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await page.setContent(
-    '<!doctype html><html data-mixdog-mobile-tabs><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><div id="root"></div></body></html>'
+    '<!doctype html><html data-cactuscode-mobile-tabs><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><div id="root"></div></body></html>'
   );
   await page.addStyleTag({ content: 'html, body { margin: 0; }' });
   await page.addStyleTag({ content: styles.outputFiles[0].text });
@@ -90,8 +90,8 @@ test('a phone Settings page lines its actions up: an icon action square, one hei
   }
   await page.addScriptTag({ content: bundle.outputFiles.find((file) => file.path.endsWith('.js')).text });
 
-  await page.waitForSelector('.mixdog-settings__rail-group button[aria-label="Worktrees"]', { timeout: 5000 });
-  await page.tap('.mixdog-settings__rail-group button[aria-label="Worktrees"]');
+  await page.waitForSelector('.cactuscode-settings__rail-group button[aria-label="Worktrees"]', { timeout: 5000 });
+  await page.tap('.cactuscode-settings__rail-group button[aria-label="Worktrees"]');
   await page.waitForSelector('.worktree-list-actions .settings-action', { timeout: 5000 });
   const actions = await page.evaluate(async () => {
     await document.fonts.ready;

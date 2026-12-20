@@ -14,7 +14,7 @@ export async function runComputerProbe(probe) {
   const insertionPoint = script.match(requestLoop)?.[0];
   if (!insertionPoint) throw new Error('native request-loop insertion point is missing');
   script = script.replace(requestLoop, () => `${probe}\n${insertionPoint}`);
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-computer-safety-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-computer-safety-'));
   const path = join(directory, 'probe.ps1');
   try {
     // Windows PowerShell needs a BOM for literal non-ASCII fixture text.
@@ -29,7 +29,7 @@ export async function runComputerProbe(probe) {
         encoding: 'utf8',
         timeout: 180_000,
         windowsHide: true,
-        env: { ...process.env, MIXDOG_COMPUTER_INACTIVE_LEDGER: ledger },
+        env: { ...process.env, CACTUSCODE_COMPUTER_INACTIVE_LEDGER: ledger },
       }
     );
     const line = stdout.split(/\r?\n/).find((value) => value.startsWith('@@MIXCU@@'));

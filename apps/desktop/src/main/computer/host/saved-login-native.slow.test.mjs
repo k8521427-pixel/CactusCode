@@ -5,7 +5,7 @@ import { runComputerProbe } from './fixtures/probe-runner.mjs';
 // The probe inherits this process's environment: this live node process's
 // image (node.exe, embedded-signed by its publisher, not a browser vendor) is a
 // real signed process the per-fill image verification can bind to.
-process.env.MIXDOG_SIGTEST_PID = String(process.pid);
+process.env.CACTUSCODE_SIGTEST_PID = String(process.pid);
 
 // The generated Windows worker's own saved-login checks (runtime-saved-login.ps1):
 // the decisions on plain facts, then a real window that is no browser. Nothing
@@ -75,7 +75,7 @@ $form.StartPosition = [System.Windows.Forms.FormStartPosition]::Manual
 $form.Location = New-Object System.Drawing.Point(-30000, -30000)
 $form.Size = New-Object System.Drawing.Size(400, 200)
 $form.ShowInTaskbar = $false
-$form.Text = 'mixdog-saved-login-probe-' + $PID
+$form.Text = 'cactuscode-saved-login-probe-' + $PID
 $secretBox = New-Object System.Windows.Forms.TextBox
 $secretBox.UseSystemPasswordChar = $true
 $secretBox.Location = New-Object System.Drawing.Point(10, 10)
@@ -128,7 +128,7 @@ catch { $results.document = "$($_.Exception.Message)" }
 # process by its creation time: the test's node process verifies (signed by its
 # own publisher) twice, each time afresh, and is refused as Chrome; pid 0 and a
 # gone process refuse. The trust call never touches the network.
-$sigPid = [uint32]$env:MIXDOG_SIGTEST_PID
+$sigPid = [uint32]$env:CACTUSCODE_SIGTEST_PID
 $first = [MixWin32]::VerifiedProcessImage($sigPid)
 $second = [MixWin32]::VerifiedProcessImage($sigPid)
 function SignedAs($app, $processId) {

@@ -6,7 +6,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { dom, restore } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'Node'],
   actEnvironment: false,
 });
@@ -42,7 +42,7 @@ const asked = [];
 /** What the next reads answer; a test swaps them to hold an answer back. */
 let listAnswer = () => Promise.resolve([route]);
 let setupAnswer = () => Promise.resolve({ value: setupValue, snapshot: null });
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   rendererDiagnostic() {},
   listProviderModels: async ({ quick }) => {
     asked.push(quick ? 'model/list quick' : 'model/list');
@@ -164,8 +164,8 @@ test('a route the cache cannot name shows the loading control until the live rea
 
 test('provider setup comes from the held section at boot, so the first picker open is already filtered by it', async (t) => {
   const gone = { ...route, provider: 'anthropic', model: 'claude-gone', display: 'Gone model' };
-  const plain = window.mixdogDesktop;
-  window.mixdogDesktop = {
+  const plain = window.cactuscodeDesktop;
+  window.cactuscodeDesktop = {
     ...plain,
     sections: {
       core: async () => true,
@@ -178,7 +178,7 @@ test('provider setup comes from the held section at boot, so the first picker op
     },
   };
   t.after(() => {
-    window.mixdogDesktop = plain;
+    window.cactuscodeDesktop = plain;
   });
   const live = deferred();
   freshCatalog(t, [route, gone], { listed: () => live.promise });

@@ -12,25 +12,25 @@ import {
 
 // Independent literals: the published asset names for the complete kind x platform matrix.
 const GRAPH_FILES = {
-  'darwin-arm64': 'mixdog-graph-darwin-arm64',
-  'darwin-x64': 'mixdog-graph-darwin-x64',
-  'linux-arm64': 'mixdog-graph-linux-arm64',
-  'linux-x64': 'mixdog-graph-linux-x64',
-  'win32-x64': 'mixdog-graph-win32-x64.exe',
+  'darwin-arm64': 'cactuscode-graph-darwin-arm64',
+  'darwin-x64': 'cactuscode-graph-darwin-x64',
+  'linux-arm64': 'cactuscode-graph-linux-arm64',
+  'linux-x64': 'cactuscode-graph-linux-x64',
+  'win32-x64': 'cactuscode-graph-win32-x64.exe',
 };
 const PATCH_FILES = {
-  'darwin-arm64': 'mixdog-patch-darwin-arm64',
-  'darwin-x64': 'mixdog-patch-darwin-x64',
-  'linux-arm64': 'mixdog-patch-linux-arm64',
-  'linux-x64': 'mixdog-patch-linux-x64',
-  'win32-x64': 'mixdog-patch-win32-x64.exe',
+  'darwin-arm64': 'cactuscode-patch-darwin-arm64',
+  'darwin-x64': 'cactuscode-patch-darwin-x64',
+  'linux-arm64': 'cactuscode-patch-linux-arm64',
+  'linux-x64': 'cactuscode-patch-linux-x64',
+  'win32-x64': 'cactuscode-patch-win32-x64.exe',
 };
 const SPAWN_FILES = {
-  'darwin-arm64': 'mixdog-spawn-darwin-arm64',
-  'darwin-x64': 'mixdog-spawn-darwin-x64',
-  'linux-arm64': 'mixdog-spawn-linux-arm64',
-  'linux-x64': 'mixdog-spawn-linux-x64',
-  'win32-x64': 'mixdog-spawn-win32-x64.exe',
+  'darwin-arm64': 'cactuscode-spawn-darwin-arm64',
+  'darwin-x64': 'cactuscode-spawn-darwin-x64',
+  'linux-arm64': 'cactuscode-spawn-linux-arm64',
+  'linux-x64': 'cactuscode-spawn-linux-x64',
+  'win32-x64': 'cactuscode-spawn-win32-x64.exe',
 };
 const PUBLISHED = { graph: GRAPH_FILES, patch: PATCH_FILES, spawn: SPAWN_FILES };
 
@@ -47,12 +47,12 @@ test('native tool asset names match the published matrix for every kind and plat
 });
 
 test('native tool install names, asset names and URLs follow the release layout', () => {
-  assert.equal(nativeToolAssetName('patch', { platform: 'win32', arch: 'x64' }), 'mixdog-patch-win32-x64.exe');
-  assert.equal(nativeToolAssetName('graph', { platform: 'darwin', arch: 'arm64' }), 'mixdog-graph-darwin-arm64');
-  assert.equal(nativeToolInstalledName('spawn', { platform: 'linux', arch: 'x64' }), 'mixdog-spawn');
-  assert.equal(nativeToolInstalledName('spawn', { platform: 'win32', arch: 'x64' }), 'mixdog-spawn.exe');
+  assert.equal(nativeToolAssetName('patch', { platform: 'win32', arch: 'x64' }), 'cactuscode-patch-win32-x64.exe');
+  assert.equal(nativeToolAssetName('graph', { platform: 'darwin', arch: 'arm64' }), 'cactuscode-graph-darwin-arm64');
+  assert.equal(nativeToolInstalledName('spawn', { platform: 'linux', arch: 'x64' }), 'cactuscode-spawn');
+  assert.equal(nativeToolInstalledName('spawn', { platform: 'win32', arch: 'x64' }), 'cactuscode-spawn.exe');
   assert.equal(
     nativeToolAssetUrl('patch', '1.2.3', { platform: 'linux', arch: 'arm64' }),
-    'https://github.com/tribgames/mixdog/releases/download/patch-v1.2.3/mixdog-patch-linux-arm64'
+    'https://github.com/k8521427-pixel/CactusCode/releases/download/patch-v1.2.3/cactuscode-patch-linux-arm64'
   );
 });

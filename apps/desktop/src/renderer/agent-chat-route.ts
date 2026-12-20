@@ -30,7 +30,7 @@ export function subscribeAgentRouteChange(listener: (agentId: string) => void): 
 export async function backfillAgentChatRoute(
   sessionId: string,
   selection: DesktopModelSelection,
-  api: RouteApi | undefined = window.mixdogDesktop
+  api: RouteApi | undefined = window.cactuscodeDesktop
 ): Promise<boolean> {
   const agentId = agentOfChatSession(sessionId);
   if (!agentId || !selection.provider || !selection.model || !api?.invokeCapability) return false;
@@ -47,7 +47,7 @@ export async function backfillAgentChatRoute(
 export async function persistAgentChatRoute(
   sessionId: string,
   selection: DesktopModelSelection,
-  api: RouteApi | undefined = window.mixdogDesktop
+  api: RouteApi | undefined = window.cactuscodeDesktop
 ): Promise<boolean> {
   const agentId = agentOfChatSession(sessionId);
   if (!agentId || !selection.provider || !selection.model || !api) return false;

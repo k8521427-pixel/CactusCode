@@ -9,7 +9,7 @@ const ANDROID_PHONE =
 function installPhone() {
   return installTestDom(null, {
     html: '<!doctype html><html><body><div id="root"></div></body></html>',
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
     expose: ['Element', 'HTMLElement', 'Node', 'Event', 'CustomEvent'],
     globals: { navigator: { userAgent: ANDROID_PHONE, platform: 'Linux armv8l', maxTouchPoints: 5 } },
   });

@@ -211,7 +211,7 @@ export const inputScenarios: ScenarioGroup = {
         )
       );
       const clicksBeforeInvalidSequence = Number(
-        await fixture.webContents.executeJavaScript('globalThis.mixdogMotorState().clickCount')
+        await fixture.webContents.executeJavaScript('globalThis.cactuscodeMotorState().clickCount')
       );
       await assert.rejects(
         command(
@@ -228,7 +228,7 @@ export const inputScenarios: ScenarioGroup = {
         /sequence step 2 cannot override root field.*app/
       );
       assert.equal(
-        Number(await fixture.webContents.executeJavaScript('globalThis.mixdogMotorState().clickCount')),
+        Number(await fixture.webContents.executeJavaScript('globalThis.cactuscodeMotorState().clickCount')),
         clicksBeforeInvalidSequence
       );
       await assert.rejects(
@@ -319,7 +319,7 @@ export const inputScenarios: ScenarioGroup = {
         /blocked_input/
       );
       const clicksBeforeInvalidSequence = Number(
-        await fixture.webContents.executeJavaScript('globalThis.mixdogMotorState().clickCount')
+        await fixture.webContents.executeJavaScript('globalThis.cactuscodeMotorState().clickCount')
       );
       await assert.rejects(
         command(
@@ -337,7 +337,7 @@ export const inputScenarios: ScenarioGroup = {
         /blocked_input/
       );
       assert.equal(
-        Number(await fixture.webContents.executeJavaScript('globalThis.mixdogMotorState().clickCount')),
+        Number(await fixture.webContents.executeJavaScript('globalThis.cactuscodeMotorState().clickCount')),
         clicksBeforeInvalidSequence
       );
     });
@@ -446,7 +446,7 @@ export const inputScenarios: ScenarioGroup = {
     const { fixture, fixtureWindowId, command } = ctx;
     await runScenario('S32', 'remaining pointer actions reach the observed canvas', 'motor-coverage', async () => {
       const motorState = async () =>
-        (await fixture.webContents.executeJavaScript('globalThis.mixdogMotorState()')) as {
+        (await fixture.webContents.executeJavaScript('globalThis.cactuscodeMotorState()')) as {
           pointerMoves: number;
           doubleClicks: number;
           dragDistance: number;
@@ -568,7 +568,7 @@ export const inputScenarios: ScenarioGroup = {
     const { fixture, fixtureWindowId, command } = ctx;
     await runScenario('S36', 'OCR key target uses one foreground click-key sequence', 'keyboard-coverage', async () => {
       const keyState = async () =>
-        (await fixture.webContents.executeJavaScript('globalThis.mixdogMotorState()')) as {
+        (await fixture.webContents.executeJavaScript('globalThis.cactuscodeMotorState()')) as {
           clickCount: number;
           keyDowns: number;
         };
@@ -651,7 +651,7 @@ export const inputScenarios: ScenarioGroup = {
       core.call('config/value/write', { path: 'desktop.computerObserveOnly', value: enabled });
     await runScenario('S38', 'observation-only allows capture and blocks input before dispatch', 'safety', async () => {
       const clickCountBefore = Number(
-        await fixture.webContents.executeJavaScript('globalThis.mixdogMotorState().clickCount')
+        await fixture.webContents.executeJavaScript('globalThis.cactuscodeMotorState().clickCount')
       );
       await assert.rejects(
         command(
@@ -737,7 +737,7 @@ export const inputScenarios: ScenarioGroup = {
         );
         assert.equal(recaptured.ok, true, JSON.stringify(recaptured));
         assert.equal(
-          Number(await fixture.webContents.executeJavaScript('globalThis.mixdogMotorState().clickCount')),
+          Number(await fixture.webContents.executeJavaScript('globalThis.cactuscodeMotorState().clickCount')),
           clickCountBefore
         );
       } finally {
@@ -884,7 +884,7 @@ export const inputScenarios: ScenarioGroup = {
                 throw error;
               }
             };
-          // Mixdog stops foreground input on any keyboard or mouse input, the
+          // CactusCode stops foreground input on any keyboard or mouse input, the
           // user's included; the foreground is taken only on a quiet desktop.
           progress(
             `S48 waiting for ${FOCUS_LOCK_QUIET_MS} ms without keyboard or mouse input before taking the foreground`

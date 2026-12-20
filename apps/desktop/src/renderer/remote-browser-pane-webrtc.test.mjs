@@ -7,7 +7,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'KeyboardEvent', 'CustomEvent', 'navigator'],
 });
 window.requestAnimationFrame = (callback) => window.setTimeout(callback, 0);
@@ -33,7 +33,7 @@ function webrtcHostApi({ fit = false } = {}) {
     return 1;
   };
   window.clearInterval = () => {};
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     remoteBrowserDrive: true,
     remoteBrowserWebrtc: 1,
     remoteBrowserFit: fit,
@@ -493,13 +493,13 @@ test('a pending release survives a disconnect: resent after reconnect; dropped o
       await flush();
       assert.equal(p.state.streams.at(-1)[1].fit, null);
       // …a renewal runs while disconnected (no host: capability unknown)…
-      window.mixdogDesktop.remoteBrowserFit = null;
+      window.cactuscodeDesktop.remoteBrowserFit = null;
       await act(async () => p.state.renew());
       await flush();
       assert.equal(p.state.streams.at(-1)[1].fit, null, 'still pending while unknown');
       // …then the socket reconnects.
       p.state.fail = null;
-      window.mixdogDesktop.remoteBrowserFit = reconnectFit;
+      window.cactuscodeDesktop.remoteBrowserFit = reconnectFit;
       const before = p.state.streams.length;
       await act(async () => window.dispatchEvent(new window.Event(REMOTE_CONNECTION_READY_EVENT)));
       await flush();
@@ -608,7 +608,7 @@ test('regression: after a relay drop the stream renewal and the unmount never th
       await act(async () => root.render(React.createElement(RemoteBrowserPane, { sessionId: 's', active: true })));
       await flush();
       assert.equal(state.streams.length, 1, 'streaming');
-      drop(window.mixdogDesktop);
+      drop(window.cactuscodeDesktop);
       await act(async () => state.renew());
       await flush();
       await act(async () => root.unmount());

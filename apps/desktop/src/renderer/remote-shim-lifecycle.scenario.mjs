@@ -48,7 +48,7 @@ async function main() {
       const { installPhoneShim } = await import('./remote-shim-boot.ts');
       installPhoneShim([adapter]);
     },
-    api: () => globalThis.window.mixdogDesktop,
+    api: () => globalThis.window.cactuscodeDesktop,
   };
   const trace = await play(world, driver, ops);
   process.stdout.write(`\n@@TRACE@@${JSON.stringify(trace)}\n`);

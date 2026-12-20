@@ -5,7 +5,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { dom, restore } = installTestDom(null, {
   html: '<!doctype html><html><body><div id="host"><div id="slot"></div></div><div id="other"></div></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
 });
 test.after(() => restore());
 const { default: React, act } = await import('react');

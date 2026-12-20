@@ -20,14 +20,14 @@ async function stagedRenderer(dir, label) {
   await mkdir(dir, { recursive: true });
   await writeFile(
     join(dir, 'index.html'),
-    `<!doctype html><meta name="mixdog-shell-version" content="${shell}"><body>${label}</body>`
+    `<!doctype html><meta name="cactuscode-shell-version" content="${shell}"><body>${label}</body>`
   );
   await writeFile(join(dir, 'app.js'), `// ${label}`);
   return shell;
 }
 
 async function sandbox() {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-renderer-releases-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-renderer-releases-'));
   return { root, releases: join(root, 'renderer-releases'), now: Date.UTC(2026, 0, 1) };
 }
 

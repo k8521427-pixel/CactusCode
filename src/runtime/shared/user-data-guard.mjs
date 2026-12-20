@@ -11,19 +11,19 @@ import { homedir } from 'node:os';
 import { createHash, randomUUID } from 'node:crypto';
 import { writeFileAtomicAsync, writeFileAtomicSync, writeJsonAtomicSync } from './atomic-file.mjs';
 import { isPlainObject } from './object.mjs';
-import { mixdogHome } from './plugin-paths.mjs';
+import { cactuscodeHome } from './plugin-paths.mjs';
 
-// The root follows the isolated home (MIXDOG_HOME, then the legacy
-// MIXDOG_CONFIG_DIR), so a dev profile keeps its backups inside its own
-// profile; the installed app resolves to ~/.mixdog/backups/user-data.
+// The root follows the isolated home (CACTUSCODE_HOME, then the legacy
+// CACTUSCODE_CONFIG_DIR), so a dev profile keeps its backups inside its own
+// profile; the installed app resolves to ~/.cactuscode/backups/user-data.
 function getBackupRoot() {
   return (
-    process.env.MIXDOG_USER_DATA_BACKUP_ROOT ||
-    join(process.env.MIXDOG_HOME || process.env.MIXDOG_CONFIG_DIR || mixdogHome(), 'backups', 'user-data')
+    process.env.CACTUSCODE_USER_DATA_BACKUP_ROOT ||
+    join(process.env.CACTUSCODE_HOME || process.env.CACTUSCODE_CONFIG_DIR || cactuscodeHome(), 'backups', 'user-data')
   );
 }
 
-const USER_DATA_FILES = ['mixdog-config.json'];
+const USER_DATA_FILES = ['cactuscode-config.json'];
 
 const USER_DATA_DIRS = ['schedules', 'webhooks', 'workflows'];
 
@@ -34,7 +34,7 @@ const BACKUP_MANIFEST = 'backup.json';
 // Lives INSIDE the data dir: deleting or recreating the profile drops it, so a
 // recreated profile at the same path is fresh. Its instanceId ties backups to
 // this incarnation of the data dir.
-const INIT_MARKER = '.mixdog-user-data.json';
+const INIT_MARKER = '.cactuscode-user-data.json';
 export const USER_DATA_INIT_MARKER = INIT_MARKER;
 
 const SCOPE_PREFIX = 'scope-';
@@ -176,11 +176,11 @@ export function hasUserDataInitMarker(dataDir) {
 }
 
 // Older builds kept one unscoped ring plus `.initialized-<hash>.json` markers
-// under MIXDOG_CONFIG_DIR (or ~/.mixdog), ignoring MIXDOG_HOME.
+// under CACTUSCODE_CONFIG_DIR (or ~/.cactuscode), ignoring CACTUSCODE_HOME.
 function legacyBackupRoots() {
   const legacy =
-    process.env.MIXDOG_USER_DATA_BACKUP_ROOT ||
-    join(process.env.MIXDOG_CONFIG_DIR || join(homedir(), '.mixdog'), 'backups', 'user-data');
+    process.env.CACTUSCODE_USER_DATA_BACKUP_ROOT ||
+    join(process.env.CACTUSCODE_CONFIG_DIR || join(homedir(), '.cactuscode'), 'backups', 'user-data');
   const current = getBackupRoot();
   return normalizeDataDir(legacy) === normalizeDataDir(current) ? [current] : [current, legacy];
 }
@@ -262,7 +262,7 @@ export function isUserDataRecoveryExpected(dataDir, options) {
 }
 
 /** Skip single-section wipe remnants (e.g. `{ search: … }` only). */
-function isStructurallyCompleteMixdogConfigBackup(parsed) {
+function isStructurallyCompleteCactusCodeConfigBackup(parsed) {
   if (!isPlainObject(parsed)) return false;
   if (Object.keys(parsed).length <= 1) return false;
   if (!parsed.agent && !parsed.channels) return false;
@@ -303,8 +303,8 @@ function readRestorableConfig(backupDir, dataDirKey, instanceId) {
     const manifest = JSON.parse(readFileSync(join(backupDir, BACKUP_MANIFEST), 'utf8'));
     if (typeof manifest?.dataDir !== 'string' || normalizeDataDir(manifest.dataDir) !== dataDirKey) return null;
     if (manifest.instanceId !== instanceId) return null;
-    const parsed = JSON.parse(readFileSync(join(backupDir, 'mixdog-config.json'), 'utf8'));
-    return isStructurallyCompleteMixdogConfigBackup(parsed) ? parsed : null;
+    const parsed = JSON.parse(readFileSync(join(backupDir, 'cactuscode-config.json'), 'utf8'));
+    return isStructurallyCompleteCactusCodeConfigBackup(parsed) ? parsed : null;
   } catch (error) {
     if (isAbsentBackupError(error)) return null;
     throw error;
@@ -330,14 +330,14 @@ function findRestorableConfig(dataDir, instanceId) {
 const restoreLookupCache = new Map();
 
 /**
- * Newest structurally complete mixdog-config.json backed up from THIS data
+ * Newest structurally complete cactuscode-config.json backed up from THIS data
  * dir (skips degenerate single-section snapshots from a prior failed RMW).
  * Never another data dir's config, and nothing for an uninitialized one.
  * Throws on a transient read failure, which is never cached.
  */
-export function loadLatestMixdogConfigFromBackup(dataDir, options) {
+export function loadLatestCactusCodeConfigFromBackup(dataDir, options) {
   const instanceId = readInitInstanceId(dataDir);
-  if (!instanceId) return loadLegacyMixdogConfigFromBackup(dataDir, options);
+  if (!instanceId) return loadLegacyCactusCodeConfigFromBackup(dataDir, options);
   const key = normalizeDataDir(dataDir);
   const root = getBackupRoot();
   let hit = restoreLookupCache.get(key);
@@ -349,12 +349,12 @@ export function loadLatestMixdogConfigFromBackup(dataDir, options) {
   return hit.config ? structuredClone(hit.config) : null;
 }
 
-function loadLegacyMixdogConfigFromBackup(dataDir, options) {
+function loadLegacyCactusCodeConfigFromBackup(dataDir, options) {
   const evidence = findLegacyUserDataEvidence(dataDir, options);
   for (const backupDir of evidence?.backups || []) {
     try {
-      const parsed = JSON.parse(readFileSync(join(backupDir, 'mixdog-config.json'), 'utf8'));
-      if (isStructurallyCompleteMixdogConfigBackup(parsed)) return parsed;
+      const parsed = JSON.parse(readFileSync(join(backupDir, 'cactuscode-config.json'), 'utf8'));
+      if (isStructurallyCompleteCactusCodeConfigBackup(parsed)) return parsed;
     } catch {}
   }
   return null;
@@ -460,7 +460,7 @@ function hasPublishedBackup(dataDir) {
 }
 
 function skipBackups() {
-  return process.env.MIXDOG_SKIP_USER_DATA_BACKUP === '1' || process.env.MIXDOG_SKIP_USER_DATA_BACKUP === 'true';
+  return process.env.CACTUSCODE_SKIP_USER_DATA_BACKUP === '1' || process.env.CACTUSCODE_SKIP_USER_DATA_BACKUP === 'true';
 }
 
 // Mark first so the manifest carries this incarnation's instanceId; the
@@ -505,7 +505,7 @@ export function backupUserData(dataDir, reason = 'snapshot', { dirs = [] } = {})
   }
   if (copied.length > 0) {
     pruneBackups(scopeDir, names, basename(backupDir));
-    if (process.env.MIXDOG_SETUP_QUIET !== '1') {
+    if (process.env.CACTUSCODE_SETUP_QUIET !== '1') {
       process.stderr.write(`[user-data-backup] ${reason}: copied ${copied.length} file(s) to ${backupDir}\n`);
     }
   } else {
@@ -565,7 +565,7 @@ export async function backupUserDataAsync(dataDir, reason = 'snapshot') {
   }
   if (copied.length > 0) {
     await pruneBackupsAsync(scopeDir, names, basename(backupDir));
-    if (process.env.MIXDOG_SETUP_QUIET !== '1') {
+    if (process.env.CACTUSCODE_SETUP_QUIET !== '1') {
       process.stderr.write(`[user-data-backup] ${reason}: copied ${copied.length} file(s) to ${backupDir}\n`);
     }
   } else {

@@ -17,7 +17,7 @@ interface SessionTerminalTabsState {
   nextN: number;
 }
 
-const STORAGE_KEY = 'mixdog.desktop-terminal-tabs.v1';
+const STORAGE_KEY = 'cactuscode.desktop-terminal-tabs.v1';
 
 /** The terminal a conversation session owns in its side dock (its first tab). */
 export const sessionTerminalId = (sessionId: string): string => `session-terminal:${sessionId}`;

@@ -7,7 +7,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { restore } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['navigator', 'Node', 'HTMLElement', 'Event', 'CustomEvent', 'KeyboardEvent'],
 });
 after(restore);
@@ -63,7 +63,7 @@ test('the open tab switcher keeps its listeners across re-renders and commits th
       )
     )
   );
-  await act(async () => window.dispatchEvent(new CustomEvent('mixdog:tab-switcher', { detail: 1 })));
+  await act(async () => window.dispatchEvent(new CustomEvent('cactuscode:tab-switcher', { detail: 1 })));
   assert.deepEqual(switcher, { keys: ['session:a', 'session:b'], index: 1 });
 
   const keyupBindings = [];

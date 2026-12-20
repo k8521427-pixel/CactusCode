@@ -400,7 +400,7 @@ async function lastTurnRows(decoded: { files: TurnReviewFile[]; leadPatch: strin
 }
 
 async function readTurnReview(sessionId: string, summary: boolean, background: boolean) {
-  const reply = await window.mixdogDesktop?.invokeCapability?.({
+  const reply = await window.cactuscodeDesktop?.invokeCapability?.({
     capability: TURN_REVIEW_CAPABILITY,
     args: [{ refresh: true, ...(summary ? { summary } : {}), ...(background ? { poll: 'background' } : {}) }],
     sessionId,
@@ -409,7 +409,7 @@ async function readTurnReview(sessionId: string, summary: boolean, background: b
 }
 
 async function readChanges({ cwd, source, sessionId }: ChangesTarget, mode: LoadMode): Promise<ChangesRead> {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   const background = mode !== 'foreground';
   if (source === 'uncommitted' || source === 'branch') {
     if (!api?.gitReview) return NO_REPOSITORY;
@@ -857,7 +857,7 @@ function readFilePatch(
   entry: ChangesEntry,
   row: SessionDiffRow
 ): Promise<SessionDiffFilePatch> {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   const root = entry.root || target.cwd;
   const { path } = row;
   const untracked = entry.untracked.has(path);
@@ -1063,7 +1063,7 @@ function gitPatchStamp(target: ChangesTarget, entry: ChangesEntry, row: SessionD
 /** Asks for these Git files' patches (single-flight per file and stamp, so the
  *  pane's own request for the same files joins a prefetch instead of repeating it). */
 function requestGitPatches(target: ChangesTarget, key: string, entry: ChangesEntry, rows: readonly SessionDiffRow[]) {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   const root = entry.root || target.cwd;
   const source = target.source;
   const cacheKeyOf = (row: SessionDiffRow) => `${key}\0${row.path}`;

@@ -2,7 +2,7 @@
     "id": "c9d50d85-7680-4598-8f37-9ef9879ba315",
     "task_name": "terminal-bench/sqlite-with-gcov",
     "trial_name": "sqlite-with-gcov__t6mokdg",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/sqlite-with-gcov__t6mokdg",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/sqlite-with-gcov__t6mokdg",
     "task_id": {
         "org": "terminal-bench",
         "name": "sqlite-with-gcov",

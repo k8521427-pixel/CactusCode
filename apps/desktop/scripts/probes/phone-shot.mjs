@@ -75,7 +75,7 @@ try {
   // and if the relay leg is still registering, wait for the next `remote` section update carrying relayBrowserUrl.
   // Core link close or CDP disconnect rejects immediately.
   const url = await home.evaluate(async () => {
-    const api = window.mixdogDesktop;
+    const api = window.cactuscodeDesktop;
     const hasRemoteSection = (entries) =>
       Array.isArray(entries) && entries.some((entry) => entry.section === 'remote' && entry.key === null);
     const waitForRemoteSection = () =>
@@ -174,16 +174,16 @@ try {
   await page.goto(url, { waitUntil: 'domcontentloaded' });
 
   const phoneUi = () =>
-    document.documentElement.hasAttribute('data-mixdog-mobile-tabs') &&
+    document.documentElement.hasAttribute('data-cactuscode-mobile-tabs') &&
     Boolean(document.querySelector('.workspace-tab-home'));
   // The desktop must approve a browser it has not seen; do it over the instance's own IPC. The profile keeps the
   // approval, so only the instance's first run waits here.
   const deadline = Date.now() + 90_000;
   let ready = false;
   while (!ready && Date.now() < deadline) {
-    const claims = (await home.evaluate(() => window.mixdogDesktop.listRemoteClientClaims())) || [];
+    const claims = (await home.evaluate(() => window.cactuscodeDesktop.listRemoteClientClaims())) || [];
     for (const claim of claims)
-      await home.evaluate((id) => window.mixdogDesktop.resolveRemoteClientClaim(id, true), claim.claimId);
+      await home.evaluate((id) => window.cactuscodeDesktop.resolveRemoteClientClaim(id, true), claim.claimId);
     // The page reloads once when the approval lands; a destroyed context just means "poll again".
     ready = await page.evaluate(phoneUi).catch(() => false);
     if (!ready) await sleep(500);

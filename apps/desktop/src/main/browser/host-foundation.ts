@@ -402,9 +402,9 @@ export function createBrowserHostFoundation(
   const state = new BrowserGuestStateStore(sameProcessGuests);
   const approvals = createBrowserActionApproval({
     ask: options.requestApproval || ((request, signal) => requestBrowserApproval(window, request, signal)),
-    confirmActions: process.env.MIXDOG_BROWSER_CONFIRM_ACTIONS,
-    denyActions: process.env.MIXDOG_BROWSER_DENY_ACTIONS,
-    confirmSubmit: !/^(?:0|false|no|off)$/i.test(String(process.env.MIXDOG_BROWSER_CONFIRM_SUBMIT || '').trim()),
+    confirmActions: process.env.CACTUSCODE_BROWSER_CONFIRM_ACTIONS,
+    denyActions: process.env.CACTUSCODE_BROWSER_DENY_ACTIONS,
+    confirmSubmit: !/^(?:0|false|no|off)$/i.test(String(process.env.CACTUSCODE_BROWSER_CONFIRM_SUBMIT || '').trim()),
   });
   const sessions = new BrowserSessionRegistry(options.onDiagnostic);
   /** Foreground gestures serialize together; named background pages get their
@@ -429,7 +429,7 @@ export function createBrowserHostFoundation(
 
   const urlPolicy = browserUrlPolicyFromEnvironment({ remote: options.remoteSession });
   const urls = createBrowserUrlAdmission({ policy: urlPolicy });
-  const nativeView = /^(?:1|true|yes)$/i.test(String(process.env.MIXDOG_BROWSER_NATIVE_VIEW || ''));
+  const nativeView = /^(?:1|true|yes)$/i.test(String(process.env.CACTUSCODE_BROWSER_NATIVE_VIEW || ''));
   const storage = createBrowserHostStorage(
     window.webContents.session,
     state,

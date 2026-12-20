@@ -8,9 +8,9 @@ import { resolve } from 'node:path';
 // history dir of --data-dir, else the current project's and the user's data dir.
 export function defaultTraceFiles({ pathArg = null, dataDir = null } = {}) {
   if (pathArg) return [resolve(pathArg)];
-  const mixdogHome = process.env.MIXDOG_HOME || resolve(homedir(), '.mixdog');
-  const mixdogDataDir = process.env.MIXDOG_DATA_DIR || resolve(mixdogHome, 'data');
-  const dirs = dataDir ? [resolve(dataDir)] : [resolve(process.cwd(), '.mixdog', 'data'), mixdogDataDir];
+  const cactuscodeHome = process.env.CACTUSCODE_HOME || resolve(homedir(), '.cactuscode');
+  const cactuscodeDataDir = process.env.CACTUSCODE_DATA_DIR || resolve(cactuscodeHome, 'data');
+  const dirs = dataDir ? [resolve(dataDir)] : [resolve(process.cwd(), '.cactuscode', 'data'), cactuscodeDataDir];
   const files = dirs.flatMap((dir) => [
     resolve(dir, 'history', 'agent-trace.jsonl.1'),
     resolve(dir, 'history', 'agent-trace.jsonl'),

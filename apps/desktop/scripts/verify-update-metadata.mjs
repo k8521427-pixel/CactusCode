@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 const REQUIRED_FIELDS = Object.freeze({
   provider: 'github',
   owner: 'tribgames',
-  repo: 'mixdog',
+  repo: 'cactuscode',
 });
 
 async function findMetadataFiles(directory) {

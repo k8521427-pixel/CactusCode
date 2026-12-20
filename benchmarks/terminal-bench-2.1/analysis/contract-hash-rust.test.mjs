@@ -52,7 +52,7 @@ test('the digest has the shape of contract-hash.mjs, per route, and says where i
     { id: 'leadFallback', provider: 'anthropic-oauth', model: 'claude-opus-4-8', snapshot: snapshot({ active: [grep], body: { tools: [{ name: 'grep' }] } }) },
   ]);
   assert.equal(digest.schemaVersion, 2);
-  assert.equal(digest.source, 'mixdogd');
+  assert.equal(digest.source, 'cactusd');
   assert.deepEqual(Object.keys(digest.routeContracts), ['lead', 'leadFallback']);
   assert.equal(digest.toolCount, 2);
   assert.equal(digest.activeToolCount, 1);
@@ -63,7 +63,7 @@ test('the digest has the shape of contract-hash.mjs, per route, and says where i
   }
 });
 
-test('the thread a route is snapshotted on starts as mixdogd exec starts it', () => {
+test('the thread a route is snapshotted on starts as cactusd exec starts it', () => {
   const params = execThreadParams({ provider: 'openai-oauth', model: 'gpt-5.6-sol' }, '/work', 'headless');
   assert.deepEqual(params.session, { toolProfile: 'headless', toolMode: 'full', approvalMode: 'implicit', disallowDelegation: true, autoWakeCompletions: false, webSearch: true, memory: false });
   assert.deepEqual(params.draft.route, { provider: 'openai-oauth', model: 'gpt-5.6-sol' });

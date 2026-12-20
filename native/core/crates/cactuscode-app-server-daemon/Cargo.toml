@@ -1,0 +1,192 @@
+[package]
+name = "cactuscode-app-server-daemon"
+version = "0.0.0"
+edition.workspace = true
+publish.workspace = true
+autotests = false
+
+[lints]
+workspace = true
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+
+[features]
+# Replay-only: the service answering `replay/storesSettled` (replay_stores_settled.rs) over the session directory's
+# `durability_settled`. For development builds only (build.rs fails a release-profile build with it).
+replay-controls = ["cactuscode-app-server/replay-controls", "cactuscode-core-session/test-support"]
+# Test hooks: `dev/computer/run` (dev_computer.rs) and, with s4, `test/browserEngine/run`. Registered only when cactusd starts with CACTUSD_TEST_HOOKS=1; build.rs fails a release-profile build with it.
+test-hooks = ["cactuscode-browser-engine/test-support"]
+
+[dependencies]
+notify = { workspace = true }
+cactuscode-app-protocol = { workspace = true }
+cactuscode-app-server = { workspace = true }
+cactuscode-app-server-transport = { workspace = true }
+cactuscode-app-server-client = { workspace = true }
+cactuscode-daemon-lifecycle = { workspace = true }
+cactuscode-daemon-domain-hosts = { workspace = true }
+# The OS process table the verdicts read, and the crash captures' directory, exit words and retention, which the launcher
+# that starts a core keeps with the same implementation.
+cactuscode-launch = { workspace = true }
+cactuscode-browser-engine = { workspace = true }
+cactuscode-browser-policy = { workspace = true }
+cactuscode-connections = { workspace = true }
+cactuscode-core-base = { workspace = true }
+cactuscode-core = { workspace = true }
+cactuscode-core-run = { workspace = true }
+cactuscode-core-session = { workspace = true }
+cactuscode-acp = { workspace = true }
+cactuscode-core-goal = { workspace = true }
+cactuscode-core-prompt = { workspace = true }
+cactuscode-core-review = { workspace = true }
+cactuscode-core-rooms = { workspace = true }
+cactuscode-core-domains = { workspace = true }
+cactuscode-core-config = { workspace = true }
+cactuscode-agent = { workspace = true }
+cactuscode-core-agents = { workspace = true }
+cactuscode-core-ports = { workspace = true }
+cactuscode-js = { workspace = true }
+cactuscode-remote = { workspace = true }
+cactuscode-tools = { workspace = true }
+# The code graph helper's host: the composition's one, shared by the tool, the prewarm, the worktree cleanup and the stop.
+cactuscode-graph-host = { workspace = true }
+# The search helper's host: the file service's walks and text searches, and the last stop step.
+cactuscode-search-host = { workspace = true }
+cactuscode-workspace = { workspace = true }
+cactuscode-ssh = { workspace = true }
+cactuscode-fsio = { workspace = true }
+cactuscode-scm = { workspace = true }
+cactuscode-exthost = { workspace = true }
+cactuscode-services = { workspace = true }
+cactuscode-ai = { workspace = true }
+chrono = { workspace = true, features = ["clock"] }
+chrono-tz = { workspace = true }
+reqwest = { workspace = true }
+tokio-util = { workspace = true }
+bytes = { workspace = true }
+cactuscode-mcp = { workspace = true }
+cactuscode-migrate = { workspace = true }
+cactuscode-secrets = { workspace = true }
+cactuscode-spawn = { workspace = true, features = ["core"] }
+cactuscode-store = { workspace = true }
+cactuscode-fonts = { workspace = true }
+cactuscode-statefile = { workspace = true }
+async-trait = { workspace = true }
+futures = { workspace = true, features = ["alloc"] }
+cactuscode-protocol = { workspace = true }
+cactuscode-core-api = { workspace = true }
+cactuscode-rt = { workspace = true }
+arc-swap = { workspace = true }
+base64 = { workspace = true }
+rand = { workspace = true }
+semver = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true, features = ["sync", "signal", "rt", "time", "io-util"] }
+tracing = { workspace = true }
+uuid = { workspace = true, features = ["v7"] }
+cactuscode-workspace-hack = { version = "0.1", path = "../cactuscode-workspace-hack" }
+
+[target.'cfg(unix)'.dependencies]
+libc = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = [
+    "Wdk_System_Threading",
+    "Win32_Foundation",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_Networking_WinSock",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_IO",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Threading",
+] }
+
+[dev-dependencies]
+cactuscode-daemon-lifecycle = { workspace = true, features = ["test-support"] }
+cactuscode-testkit = { workspace = true }
+# The credential-read counter (`cactuscode_ai::work`) seen from a crate that only depends on the crates that read: the
+# `credential_reads_tests` integration test. Only this crate's test builds turn the features on.
+cactuscode-core = { workspace = true, features = ["count-work", "replay-bytes", "test-support"] }
+cactuscode-core-domains = { workspace = true, features = ["count-work"] }
+cactuscode-ai = { workspace = true, features = ["count-work", "replay-bytes", "test-support", "virtual-clock"] }
+# The mock seams and the inline lane backend are test fixtures only; the daemon runs on `cactuscode_rt::exec`.
+cactuscode-core-api = { workspace = true, features = ["mock"] }
+cactuscode-rt = { workspace = true, features = ["test-support", "virtual-clock"] }
+# The unpair replay drives the downloads' clock by file, which only a build with this feature reads.
+cactuscode-workspace = { workspace = true, features = ["count-jobs", "kill-points", "replay-controls", "test-support"] }
+# The real session directory (real threads and connections).
+cactuscode-core-session = { workspace = true, features = ["crash-gates", "replay-settled", "test-support", "virtual-clock"] }
+# The core's turn review, as the composition holds it (`compose_flip.rs`, `turn_review`).
+cactuscode-core-review = { workspace = true, features = ["test-support"] }
+# The op scopes of the remote access service in the composed test (support::testing::scopes).
+cactuscode-core-base = { workspace = true, features = ["test-support"] }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time", "test-util", "net", "io-util"] }
+# The scripted relay of `domain_seams/remote/e2e.rs` (shared with cactuscode-remote's integration tests).
+tokio-tungstenite = { workspace = true, features = ["handshake"] }
+# Every workspace crate this crate's tests build, with its test-only features, so a test build has one feature set
+# whatever packages are selected (<build-tools>\unify-test-features.py).
+cactuscode-app-protocol = { workspace = true }
+cactuscode-js = { workspace = true, features = ["prefilter-probe"] }
+cactuscode-mcp = { workspace = true, features = ["test-support"] }
+cactuscode-migrate = { workspace = true, features = ["crash-hook"] }
+cactuscode-secrets = { workspace = true, features = ["count-work", "test-support"] }
+cactuscode-spawn = { workspace = true, features = ["core", "core-test", "lease-clock", "scripted-shell"] }
+cactuscode-store = { workspace = true, features = ["crash-hook", "test-support"] }
+# Every workspace crate this crate's tests build, with its test-only features, so a test build has one feature set
+# whatever packages are selected (<build-tools>\unify-test-features.py).
+cactuscode-core-config = { workspace = true, features = ["count-work"] }
+cactuscode-protocol = { workspace = true }
+cactuscode-core-run = { workspace = true, features = ["replay-controls", "test-support"] }
+# Every workspace crate this crate's tests build, with its test-only features, so a test build has one feature set
+# whatever packages are selected (<build-tools>\unify-test-features.py).
+cactuscode-acp = { workspace = true, features = ["test-support"] }
+cactuscode-agent = { workspace = true, features = ["test-support"] }
+# Every workspace crate this crate's tests build, with its test-only features, so a test build has one feature set
+# whatever packages are selected (<build-tools>\unify-test-features.py).
+cactuscode-scm = { workspace = true, features = ["write-queue-hook"] }
+# Every workspace crate this crate's tests build, with its test-only features, so a test build has one feature set
+# whatever packages are selected (<build-tools>\unify-test-features.py).
+cactuscode-tools = { workspace = true, features = ["policy-observer", "test-support"] }
+cactuscode-graph-host = { workspace = true, features = ["test-support"] }
+cactuscode-fsio = { workspace = true, features = ["elide-syncs"] }
+# Every workspace crate this crate's tests build, with its test-only features, so a test build has one feature set
+# whatever packages are selected (<build-tools>\unify-test-features.py).
+fancy-regex = { workspace = true, features = ["perf", "probe", "std", "unicode", "variable-lookbehinds"] }
+cactuscode-core-rooms = { workspace = true, features = ["test-support"] }
+# A ledger pricer for the replay barrier's test (`replay_stores_settled_tests`).
+cactuscode-ledger = { workspace = true }
+# Every workspace crate this crate's tests build, with its test-only features, so a test build has one feature set
+# whatever packages are selected (<build-tools>\unify-test-features.py).
+cactuscode-app-server = { workspace = true, features = ["replay-controls"] }
+cactuscode-services = { workspace = true, features = ["assigned-pg-port", "test-support"] }
+# Every workspace crate this crate's tests build, with its test-only features, so a test build has one feature set
+# whatever packages are selected (<build-tools>\unify-test-features.py).
+cactuscode-exthost = { workspace = true, features = ["test-support"] }
+# Every workspace crate this crate's tests build, with its test-only features, so a test build has one feature set
+# whatever packages are selected (<build-tools>\unify-test-features.py).
+cactuscode-trace = { workspace = true, features = ["flush-probe"] }
+# Every workspace crate this crate's tests build, with its test-only features, so a test build has one feature set
+# whatever packages are selected (<build-tools>\unify-test-features.py).
+cactuscode-browser-engine = { workspace = true, features = ["test-support"] }
+cactuscode-app-server-client = { workspace = true, features = ["test-support"] }
+cactuscode-image-egress = { workspace = true, features = ["test-support"] }
+cactuscode-imaging = { workspace = true, features = ["test-support"] }
+cactuscode-launch = { workspace = true, features = ["fake-core"] }
+
+[target.'cfg(windows)'.dev-dependencies]
+# The composed tests' child process and what it starts, in a job object of the test (`compose_test_support::Tree`).
+windows-sys = { workspace = true, features = ["Win32_System_JobObjects"] }
+
+[package.metadata.cactuscode]
+# What a test build of this crate needs on it: cargo-gate passes them with --features, lib.rs refuses a lib test
+# build without them (<build-tools>\unify-test-features.py writes it).
+test-features = ["replay-controls", "test-hooks"]

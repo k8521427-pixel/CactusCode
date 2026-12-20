@@ -43,7 +43,7 @@ export function useEditorFileSession({
   onSaveHandle?(handle: EditorFileHandle | null, released?: EditorFileHandle): void;
   syncLspRef: RefObject<(kind?: 'change' | 'save', savedContent?: string) => Promise<boolean>>;
 }) {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   const readModel = useCallback(
     () => editorRef.current?.getModel() ?? modelRef?.current ?? null,
     [editorRef, modelRef]

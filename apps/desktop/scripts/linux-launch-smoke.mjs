@@ -22,7 +22,7 @@ const BOOT_TIMEOUT_MS = 180_000;
 const READY_EVENT = 'daemon-service-ready';
 const FAILED_EVENT = 'daemon-service-start-failed';
 await mkdir(outDir, { recursive: true });
-const profile = await mkdtemp(join(tmpdir(), 'mixdog-smoke-'));
+const profile = await mkdtemp(join(tmpdir(), 'cactuscode-smoke-'));
 const log = createWriteStream(join(outDir, 'app-stderr.log'));
 const diagnosticsFile = join(profile, 'user-data', 'logs', 'desktop-diagnostics.jsonl');
 const diagnosticEvents = async () => {
@@ -45,7 +45,7 @@ const child = spawn(
   {
     env: {
       ...process.env,
-      MIXDOG_DESKTOP_USER_DATA: join(profile, 'user-data'),
+      CACTUSCODE_DESKTOP_USER_DATA: join(profile, 'user-data'),
       HOME: join(profile, 'home'),
       XDG_CACHE_HOME: join(profile, 'home', '.cache'),
     },

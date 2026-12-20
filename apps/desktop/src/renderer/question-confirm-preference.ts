@@ -1,5 +1,5 @@
-const QUESTION_CONFIRM_KEY = 'mixdog.desktop.question-confirm.v1';
-const CHANGE_EVENT = 'mixdog:question-confirm-changed';
+const QUESTION_CONFIRM_KEY = 'cactuscode.desktop.question-confirm.v1';
+const CHANGE_EVENT = 'cactuscode:question-confirm-changed';
 let fallbackEnabled = false;
 
 export function getQuestionConfirm(): boolean {

@@ -87,7 +87,7 @@ function localGitUnavailableMessage(entry: Record<string, unknown>, enabled: boo
       // A card that is off already reads Disabled.
       return enabled ? t('Git was not found on PATH. Local Git and worktrees are unavailable.') : '';
     case 'envDisabled':
-      return t('Disabled by {{name}}.', { name: 'MIXDOG_FEATURE_GIT' });
+      return t('Disabled by {{name}}.', { name: 'CACTUSCODE_FEATURE_GIT' });
     default:
       return typeof entry.localGitUnavailableReason === 'string' ? entry.localGitUnavailableReason : '';
   }
@@ -555,7 +555,7 @@ function useVoiceStatus(read: unknown) {
   const voice = voiceAnswer ?? record(read);
   const adoptVoiceAnswer = (answer: RecordValue) => {
     setVoiceAnswer(answer);
-    window.dispatchEvent(new CustomEvent('mixdog:voice-runtime-changed', { detail: answer }));
+    window.dispatchEvent(new CustomEvent('cactuscode:voice-runtime-changed', { detail: answer }));
   };
   return { voice, setVoiceAnswer, adoptVoiceAnswer };
 }
@@ -675,7 +675,7 @@ export function BuiltInFeaturesPanel({
     // The newest value held: an answer overtaken by a newer read is not shown.
     setSettings(getCachedDesktopStatus(api, 'settings') ?? saved);
     // Session Browser surfaces follow the install markers live instead of polling.
-    window.dispatchEvent(new Event('mixdog:built-in-features-changed'));
+    window.dispatchEvent(new Event('cactuscode:built-in-features-changed'));
     return saved[key] === next;
   };
 

@@ -14,7 +14,7 @@ import {
 import { REMOTE_WEBRTC_SENDER_CSP, remoteWebrtcSenderCspPlugin } from './remote-webrtc-sender-csp.mjs';
 
 await withTempWorkspace(
-  'mixdog-sender-',
+  'cactuscode-sender-',
   async (staging) => {
     const entry = join(staging, 'sender-window.mjs');
     await bundleElectronEntry({
@@ -46,7 +46,7 @@ await withTempWorkspace(
       },
     });
     const child = spawnElectron(entry, {
-      env: electronProcessEnv({ MIXDOG_SENDER_ROOT: staging, MIXDOG_SENDER_CSP: REMOTE_WEBRTC_SENDER_CSP }),
+      env: electronProcessEnv({ CACTUSCODE_SENDER_ROOT: staging, CACTUSCODE_SENDER_CSP: REMOTE_WEBRTC_SENDER_CSP }),
     });
     const code = await waitForChildExit(child, {
       timeoutMs: 60_000,

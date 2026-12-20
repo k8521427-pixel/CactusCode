@@ -50,7 +50,7 @@ export const runningTurnNotice = () =>
  *  session re-reads. A running turn's refusal reads as runningTurnNotice. */
 export async function clearSessionChangeHistory(sessionId: string | undefined): Promise<void> {
   try {
-    await window.mixdogDesktop?.invokeCapability?.({
+    await window.cactuscodeDesktop?.invokeCapability?.({
       capability: 'clearSessionChangeHistory',
       args: [],
       sessionId,

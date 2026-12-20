@@ -65,7 +65,7 @@ test('D1: opens at the server home with the server named, git folders marked', a
   const { document, asked } = await mountPicker(t);
   assert.deepEqual(asked, ['']);
   const dialog = document.querySelector('.conn-dialog');
-  assert.equal(dialog.querySelector('h3').textContent, 'Choose a Mixdog project folder');
+  assert.equal(dialog.querySelector('h3').textContent, 'Choose a CactusCode project folder');
   assert.equal(dialog.querySelector('header p').textContent, 'These folders are on My VPS.');
   assert.equal(dialog.querySelector('input.conn-input').value, '/home/me');
   assert.deepEqual(

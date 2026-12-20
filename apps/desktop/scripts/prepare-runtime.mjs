@@ -30,17 +30,17 @@ const desktopDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const rootDir = resolve(desktopDir, '../..');
 const runtimeDir = join(desktopDir, '.runtime');
 const stagingDir = join(runtimeDir, 'staging');
-const runtimePackageDir = join(stagingDir, 'node_modules', 'mixdog');
+const runtimePackageDir = join(stagingDir, 'node_modules', 'cactuscode');
 const builderNativeModulesDir = join(runtimeDir, 'native-modules');
 // The tools the app executes (native_tools.rs resolves only these): the patch engine and the process
 // manager are libraries of the core now, so their standalone binaries are neither downloaded nor packaged.
 const DESKTOP_NATIVE_TOOL_KINDS = Object.freeze(['graph']);
 
 const desktopNativeToolsDir = join(runtimeDir, 'native-tools');
-const configuredBrowserImportNativeSourceDir = String(process.env.MIXDOG_BROWSER_IMPORT_NATIVE_DIR ?? '').trim();
+const configuredBrowserImportNativeSourceDir = String(process.env.CACTUSCODE_BROWSER_IMPORT_NATIVE_DIR ?? '').trim();
 let browserImportNativeSourceDir = '';
 const browserImportNativeFileNames = [
-  'mixdog-browser-import.exe',
+  'cactuscode-browser-import.exe',
   'bitwarden_chromium_import_helper.exe',
   'LICENSE_GPL.txt',
   'browser-import-NOTICE.txt',
@@ -48,18 +48,18 @@ const browserImportNativeFileNames = [
 // The Windows secure-desktop helper (UAC / lock / sign-in screens for the
 // paired phone). Shipped with every Windows build; installed as a service only
 // on the phone's request (apps/desktop/src/main/secure-desktop/).
-const configuredSecureDesktopNativeSourceDir = String(process.env.MIXDOG_SECURE_DESKTOP_NATIVE_DIR ?? '').trim();
-const secureDesktopNativeFileNames = ['mixdog-secure-desktop.exe', 'secure-desktop-NOTICE.txt'];
+const configuredSecureDesktopNativeSourceDir = String(process.env.CACTUSCODE_SECURE_DESKTOP_NATIVE_DIR ?? '').trim();
+const secureDesktopNativeFileNames = ['cactuscode-secure-desktop.exe', 'secure-desktop-NOTICE.txt'];
 let secureDesktopNativeSourceDir = '';
 let secureDesktopInputIdentity = null;
 // The Windows window library that keeps the Mica frame painted active
 // (apps/desktop/src/main/window-mica.ts). Shipped with every Windows build.
-const windowLibraryFileNames = ['mixdog_window.node'];
+const windowLibraryFileNames = ['cactuscode_window.node'];
 let windowLibrarySourceDir = '';
 let windowLibraryInputIdentity = null;
-// The Node-API module of the main process on every platform (native/mixdog-main-native; the Browser Use URL and
+// The Node-API module of the main process on every platform (native/cactuscode-main-native; the Browser Use URL and
 // redaction rules, loaded by src/main/native-module.ts). Shipped with every build; a build without it fails.
-const mainNativeFileName = 'mixdog_main_native.node';
+const mainNativeFileName = 'cactuscode_main_native.node';
 let mainNativeBinary = '';
 let mainNativeInputIdentity = null;
 const NATIVE_BINARY_NAME = /\.(?:node|dll|dylib|so(?:\.\d+)*)$/i;
@@ -68,11 +68,11 @@ const NATIVE_BINARY_NAME = /\.(?:node|dll|dylib|so(?:\.\d+)*)$/i;
 // WINDOWS_ONNX_VC_RUNTIME_DLLS (core-layout.mjs) are deployed app-local beside onnxruntime.dll.
 const runtimeManifestPath = join(runtimeDir, 'manifest.json');
 const preparedRuntimeSchema = 3;
-const configuredNpmCacheDir = String(process.env.MIXDOG_RUNTIME_NPM_CACHE ?? '').trim();
+const configuredNpmCacheDir = String(process.env.CACTUSCODE_RUNTIME_NPM_CACHE ?? '').trim();
 const npmCacheDir = configuredNpmCacheDir ? resolve(configuredNpmCacheDir) : join(runtimeDir, 'npm-cache');
 const ownsNpmCache = !configuredNpmCacheDir;
 if (!ownsNpmCache && (npmCacheDir === runtimeDir || npmCacheDir.startsWith(`${runtimeDir}${sep}`))) {
-  throw new Error('MIXDOG_RUNTIME_NPM_CACHE must point outside the disposable .runtime directory.');
+  throw new Error('CACTUSCODE_RUNTIME_NPM_CACHE must point outside the disposable .runtime directory.');
 }
 const npmCli = process.env.npm_execpath;
 if (!npmCli) throw new Error('prepare-runtime must be run from npm.');
@@ -102,6 +102,8 @@ function sha256(value) {
 
 /** The Visual Studio redistributable CRT directory for one Windows architecture. */
 async function windowsVcRuntimeDir(arch) {
+  const override = String(process.env.CACTUSCODE_VC_RUNTIME_DIR ?? '').trim();
+  if (override) return resolve(override);
   if (process.platform !== 'win32') {
     throw new Error('Windows runtime packaging requires a Windows host with Visual Studio C++ Build Tools.');
   }
@@ -170,7 +172,7 @@ async function sourceTreeHash(sourceRoot) {
 
 // The name cargo writes for the target, which is also the name the core and the
 // desktop look for in native-tools (native_tools.rs `file_name`, index.ts).
-const computerNativeFileName = `mixdog-computer${embeddingTarget.platform === 'win32' ? '.exe' : ''}`;
+const computerNativeFileName = `cactuscode-computer${embeddingTarget.platform === 'win32' ? '.exe' : ''}`;
 const computerRustTargets = Object.freeze({
   'darwin-arm64': 'aarch64-apple-darwin',
   'darwin-x64': 'x86_64-apple-darwin',
@@ -183,19 +185,19 @@ let computerNativeBinary = '';
 let computerInputIdentity = null;
 // The Rust crates the module is built from: its own package and the rule crates it links by path.
 const mainNativeSourceRoots = [
-  join('native', 'mixdog-main-native'),
-  join('native', 'core', 'crates', 'mixdog-browser-rules'),
-  join('native', 'core', 'crates', 'mixdog-js'),
-  // [patch.crates-io] of native/mixdog-main-native/Cargo.toml: the collator the module links is this vendored copy.
+  join('native', 'cactuscode-main-native'),
+  join('native', 'core', 'crates', 'cactuscode-browser-rules'),
+  join('native', 'core', 'crates', 'cactuscode-js'),
+  // [patch.crates-io] of native/cactuscode-main-native/Cargo.toml: the collator the module links is this vendored copy.
   join('native', 'core', 'vendor', 'icu_collator'),
 ];
 // The workspace manifest those crates inherit their versions, features and lints from.
 const mainNativeSourceFiles = [join('native', 'core', 'Cargo.toml')];
 // What cargo names the library of the crate for the target.
 const mainNativeBuiltFileName = {
-  win32: 'mixdog_main_native.dll',
-  darwin: 'libmixdog_main_native.dylib',
-  linux: 'libmixdog_main_native.so',
+  win32: 'cactuscode_main_native.dll',
+  darwin: 'libcactuscode_main_native.dylib',
+  linux: 'libcactuscode_main_native.so',
 }[embeddingTarget.platform];
 
 const explicitCargoTargetDir = String(process.env.CARGO_TARGET_DIR ?? '').trim();
@@ -204,10 +206,10 @@ const explicitCargoTargetDir = String(process.env.CARGO_TARGET_DIR ?? '').trim()
  *  and independent helper crates can compile concurrently without sharing a Cargo target lock. */
 function nativeToolCargoTargetDir(toolName) {
   if (explicitCargoTargetDir) return resolve(explicitCargoTargetDir);
-  // MIXDOG_BUILD_ROOT: the volume a machine keeps its build folders on.
-  const buildRoot = String(process.env.MIXDOG_BUILD_ROOT ?? '').trim();
+  // CACTUSCODE_BUILD_ROOT: the volume a machine keeps its build folders on.
+  const buildRoot = String(process.env.CACTUSCODE_BUILD_ROOT ?? '').trim();
   const persistentRoot = buildRoot
-    ? join(buildRoot, 'mixdog-build', 'pool', 'mixdog-tools-target')
+    ? join(buildRoot, 'cactuscode-build', 'pool', 'cactuscode-tools-target')
     : join(desktopDir, '.cache', 'native-cargo-target');
   return join(persistentRoot, toolName);
 }
@@ -266,8 +268,8 @@ async function prepareMainNative() {
     sourceHashes.push(sha256(neutralCargoManifest(await readFile(join(rootDir, file), 'utf8'))));
   }
   const identity = { schemaVersion: 1, target: embeddingTarget.key, sourceHash: sha256(sourceHashes.join('\n')) };
-  const overrideDir = String(process.env.MIXDOG_NATIVE_TOOLS_OVERRIDE_DIR ?? '').trim();
-  if (overrideDir && embeddingTarget.platform === 'linux') {
+  const overrideDir = String(process.env.CACTUSCODE_NATIVE_TOOLS_OVERRIDE_DIR ?? '').trim();
+  if (overrideDir) {
     const override = join(resolve(overrideDir), mainNativeFileName);
     await access(override).catch(() => {
       throw new Error(`The main-process native module is required from ${overrideDir} but ${override} does not exist.`);
@@ -283,7 +285,7 @@ async function prepareMainNative() {
   }
   const outputDirectory = join(desktopDir, '.cache', 'main-native', embeddingTarget.key);
   const output = join(outputDirectory, mainNativeFileName);
-  const cacheMarker = join(outputDirectory, '.mixdog-main-native-cache.json');
+  const cacheMarker = join(outputDirectory, '.cactuscode-main-native-cache.json');
   try {
     const cached = JSON.parse(await readFile(cacheMarker, 'utf8'));
     if (cached.sourceHash === identity.sourceHash && cached.target === identity.target) {
@@ -293,7 +295,7 @@ async function prepareMainNative() {
   } catch (error) {
     if (error?.code !== 'ENOENT' && !(error instanceof SyntaxError)) throw error;
   }
-  const crateRoot = join(rootDir, 'native', 'mixdog-main-native');
+  const crateRoot = join(rootDir, 'native', 'cactuscode-main-native');
   await ensureRustTargetInstalled(triple);
   const targetRoot = nativeToolCargoTargetDir('main-native');
   // The crate's own folder is the working directory: its .cargo/config.toml sets the Windows linker and static CRT.
@@ -309,9 +311,9 @@ async function prepareMainNative() {
 }
 
 async function prepareComputerNative() {
-  const sourceRoot = join(rootDir, 'native', 'mixdog-computer');
+  const sourceRoot = join(rootDir, 'native', 'cactuscode-computer');
   const identity = { schemaVersion: 1, target: embeddingTarget.key, sourceHash: await sourceTreeHash(sourceRoot) };
-  const configured = String(process.env.MIXDOG_COMPUTER_NATIVE_BIN ?? '').trim();
+  const configured = String(process.env.CACTUSCODE_COMPUTER_NATIVE_BIN ?? '').trim();
   if (configured) return { binary: resolve(configured), identity };
   const triple = computerRustTargets[embeddingTarget.key];
   if (!triple) throw new Error(`No Computer Use backend target exists for ${embeddingTarget.key}.`);
@@ -322,7 +324,7 @@ async function prepareComputerNative() {
   }
   const outputDirectory = join(desktopDir, '.cache', 'computer-native', embeddingTarget.key);
   const output = join(outputDirectory, computerNativeFileName);
-  const cacheMarker = join(outputDirectory, '.mixdog-computer-cache.json');
+  const cacheMarker = join(outputDirectory, '.cactuscode-computer-cache.json');
   try {
     const cached = JSON.parse(await readFile(cacheMarker, 'utf8'));
     if (cached.sourceHash === identity.sourceHash && cached.target === identity.target) {
@@ -346,6 +348,7 @@ async function prepareComputerNative() {
 }
 
 async function prepareBrowserImportNativeSource() {
+  if (process.env.CACTUSCODE_SKIP_BROWSER_IMPORT === '1') return '';
   if (embeddingTarget.platform !== 'win32') {
     if (configuredBrowserImportNativeSourceDir) {
       throw new Error('Chrome password importer inputs are supported only for Windows targets.');
@@ -356,7 +359,7 @@ async function prepareBrowserImportNativeSource() {
     return resolve(configuredBrowserImportNativeSourceDir);
   }
   return buildWindowsNativeCrate({
-    crate: 'mixdog-browser-import',
+    crate: 'cactuscode-browser-import',
     cacheName: 'browser-import',
     label: 'Chrome password importer',
     schemaVersion: 3,
@@ -374,7 +377,7 @@ async function prepareSecureDesktopNativeSource() {
   }
   if (configuredSecureDesktopNativeSourceDir) return resolve(configuredSecureDesktopNativeSourceDir);
   return buildWindowsNativeCrate({
-    crate: 'mixdog-secure-desktop',
+    crate: 'cactuscode-secure-desktop',
     cacheName: 'secure-desktop',
     label: 'secure-desktop helper',
     schemaVersion: 2,
@@ -382,8 +385,8 @@ async function prepareSecureDesktopNativeSource() {
     // The release signer pin is compiled in (option_env!), so a cached build
     // is reusable only under the same pin; local builds have none.
     buildInputs: {
-      signerSubject: process.env.MIXDOG_SECURE_DESKTOP_SIGNER_SUBJECT ?? '',
-      signerEku: process.env.MIXDOG_SECURE_DESKTOP_SIGNER_EKU ?? '',
+      signerSubject: process.env.CACTUSCODE_SECURE_DESKTOP_SIGNER_SUBJECT ?? '',
+      signerEku: process.env.CACTUSCODE_SECURE_DESKTOP_SIGNER_EKU ?? '',
     },
   });
 }
@@ -391,8 +394,10 @@ async function prepareSecureDesktopNativeSource() {
 /** The Mica window library for a Windows target; '' for other targets. */
 async function prepareWindowLibrarySource() {
   if (embeddingTarget.platform !== 'win32') return '';
+  const configured = String(process.env.CACTUSCODE_WINDOW_NATIVE_DIR ?? '').trim();
+  if (configured) return resolve(configured);
   return buildWindowsNativeCrate({
-    crate: 'mixdog-window',
+    crate: 'cactuscode-window',
     cacheName: 'window-library',
     label: 'window library',
     schemaVersion: 2,
@@ -486,7 +491,7 @@ async function resolveRuntimePackageManifest() {
     useRuntimeCache: false,
   });
   const [manifest] = JSON.parse(stdout);
-  if (!manifest?.files?.length) throw new Error('npm pack returned no Mixdog runtime files.');
+  if (!manifest?.files?.length) throw new Error('npm pack returned no CactusCode runtime files.');
   return manifest;
 }
 
@@ -574,18 +579,18 @@ async function prepareDesktopNativeTools() {
   // Linux packaging may supply graph built against an older glibc
   // baseline (see linux-build-native-old-glibc.sh); a tool present in that
   // directory replaces the pinned release download for this build.
-  const overrideDir = String(process.env.MIXDOG_NATIVE_TOOLS_OVERRIDE_DIR ?? '').trim();
+  const overrideDir = String(process.env.CACTUSCODE_NATIVE_TOOLS_OVERRIDE_DIR ?? '').trim();
   // Kinds that must come from the override directory: a missing file is an
   // error instead of a silent fall back to the pinned (newer-glibc) download.
   const requiredOverrides = new Set(
-    String(process.env.MIXDOG_NATIVE_TOOLS_REQUIRE_OVERRIDE ?? '')
+    String(process.env.CACTUSCODE_NATIVE_TOOLS_REQUIRE_OVERRIDE ?? '')
       .split(',')
       .map((kind) => kind.trim())
       .filter(Boolean)
   );
   const sources = await Promise.all(
     DESKTOP_NATIVE_TOOL_KINDS.map(async (kind) => {
-      if (overrideDir && embeddingTarget.platform === 'linux') {
+      if (overrideDir) {
         const override = join(resolve(overrideDir), nativeToolInstalledName(kind, embeddingTarget));
         if (
           await access(override).then(
@@ -776,7 +781,7 @@ async function prepareRuntime(manifest, fingerprint) {
     );
     prepared = true;
     console.log(
-      `Prepared ${embeddingTarget.key} runtime: ${manifest.files.length} Mixdog package files and the ` +
+      `Prepared ${embeddingTarget.key} runtime: ${manifest.files.length} CactusCode package files and the ` +
         `core's dependency closure as real files (${nativeBinaries.length} native file(s)).`
     );
   } finally {

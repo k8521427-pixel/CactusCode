@@ -464,7 +464,7 @@ export const DESKTOP_API_COMPLETE: [Unclassified, NotAMember] extends [never, ne
 export interface DesktopHostExtras {
   enableAllowAllActions(): Promise<DesktopCapabilityResult>;
   observeSignIn(capability: string, args: unknown[], value: unknown): void;
-  /** A document's converted PDF as a `mixdog-media` preview URL. The main process owns the conversion: a PDF the core's cache
+  /** A document's converted PDF as a `cactuscode-media` preview URL. The main process owns the conversion: a PDF the core's cache
    *  evicted is converted again under the same URL. */
   previewConvertedDocument(
     projectPath: string,
@@ -478,5 +478,5 @@ export interface DesktopHostExtras {
   onEditorBackupFlush(flush: () => Promise<void>): () => void;
 }
 
-/** What window.mixdogDesktopHost exposes: the HOST half of DesktopApi plus the extras. */
+/** What window.cactuscodeDesktopHost exposes: the HOST half of DesktopApi plus the extras. */
 export type DesktopHostApi = Pick<DesktopApi, HostKey> & DesktopHostExtras;

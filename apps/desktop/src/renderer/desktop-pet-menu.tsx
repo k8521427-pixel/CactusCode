@@ -55,8 +55,8 @@ export function petArea(root: ParentNode): { x: number; y: number; width: number
 /** The app's chat look on the pet window: light/dark and the composer's tokens. */
 export function applyPetTheme(theme: DesktopPetTheme | null, root: HTMLElement = document.documentElement): void {
   if (!theme) return;
-  if (theme.scheme === 'light') root.dataset.mixdogTheme = 'light';
-  else delete root.dataset.mixdogTheme;
+  if (theme.scheme === 'light') root.dataset.cactuscodeTheme = 'light';
+  else delete root.dataset.cactuscodeTheme;
   root.style.colorScheme = theme.scheme;
   for (const name of DESKTOP_PET_THEME_VARS) {
     const value = theme.vars[name];

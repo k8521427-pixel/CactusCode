@@ -11,7 +11,7 @@ function host(t) {
   Date.now = () => clock.now;
   const reads = [];
   const sessions = new Set();
-  clock.win.mixdogDesktop = {
+  clock.win.cactuscodeDesktop = {
     async readCapabilities(batch) {
       reads.push(batch[0].capability);
       return [{ ok: true, value: { rows: [{ id: 'openai-oauth', authenticated: true }] } }];

@@ -6,7 +6,7 @@ import test from 'node:test';
 import { CookieSignOutScopes, signOutCookieMatcher } from './cookie-sign-out-scopes.ts';
 
 test('a saved logout suppresses cookies that can reach the site without suppressing unrelated hosts', async (t) => {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-cookie-signout-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-cookie-signout-'));
   t.after(() => rm(root, { force: true, recursive: true }));
   const file = join(root, 'scopes.json');
   await new CookieSignOutScopes(file).add('login.example.test');

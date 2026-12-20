@@ -6,7 +6,7 @@ import { JSDOM } from 'jsdom';
 // became of the control they last used, and the card keeps its own Esc rule otherwise.
 const dom = new JSDOM(
   '<!doctype html><section class="conversation"><div class="transcript" id="transcript"></div><div id="root"></div></section>',
-  { url: 'https://mixdog.test/' }
+  { url: 'https://cactuscode.test/' }
 );
 dom.window.Element.prototype.scrollIntoView = () => {};
 dom.window.document.hasFocus = () => true;
@@ -45,7 +45,7 @@ const approval = {
   remember: ['once', 'agent'],
   outbound: {
     category: 'comment',
-    target: '22nsuk/mixdog#120',
+    target: '22nsuk/cactuscode#120',
     account: 'github.com',
     payload: 'LGTM',
     editable: ['body'],

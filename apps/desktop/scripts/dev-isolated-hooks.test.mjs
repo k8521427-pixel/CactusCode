@@ -37,12 +37,12 @@ test('applyConfigOverlay lays the file over the seeded config, or makes one', as
     const overlay = join(dir, 'overlay.json');
     await writeFile(overlay, JSON.stringify({ agent: { provider: 'local' } }));
     await applyConfigOverlay(dir, overlay);
-    assert.deepEqual(JSON.parse(await readFile(join(dir, 'mixdog-config.json'), 'utf8')), {
+    assert.deepEqual(JSON.parse(await readFile(join(dir, 'cactuscode-config.json'), 'utf8')), {
       agent: { provider: 'local' },
     });
     await writeFile(overlay, JSON.stringify({ agent: { model: 'm' } }));
     await applyConfigOverlay(dir, overlay);
-    assert.deepEqual(JSON.parse(await readFile(join(dir, 'mixdog-config.json'), 'utf8')), {
+    assert.deepEqual(JSON.parse(await readFile(join(dir, 'cactuscode-config.json'), 'utf8')), {
       agent: { provider: 'local', model: 'm' },
     });
     await writeFile(overlay, '[1]');
@@ -52,24 +52,24 @@ test('applyConfigOverlay lays the file over the seeded config, or makes one', as
   }
 });
 
-test('parsePassEnv accepts MIXDOG_ names only', () => {
-  assert.deepEqual(parsePassEnv('MIXDOG_DIAGNOSTICS, MIXDOG_AGENT_TRACE_TIMING,MIXDOG_DIAGNOSTICS'), [
-    'MIXDOG_DIAGNOSTICS',
-    'MIXDOG_AGENT_TRACE_TIMING',
+test('parsePassEnv accepts CACTUSCODE_ names only', () => {
+  assert.deepEqual(parsePassEnv('CACTUSCODE_DIAGNOSTICS, CACTUSCODE_AGENT_TRACE_TIMING,CACTUSCODE_DIAGNOSTICS'), [
+    'CACTUSCODE_DIAGNOSTICS',
+    'CACTUSCODE_AGENT_TRACE_TIMING',
   ]);
   assert.deepEqual(parsePassEnv(undefined), []);
-  assert.throws(() => parsePassEnv('PATH'), /MIXDOG_/);
-  assert.throws(() => parsePassEnv('MIXDOG_OK,ELECTRON_RUN_AS_NODE'), /ELECTRON_RUN_AS_NODE/);
+  assert.throws(() => parsePassEnv('PATH'), /CACTUSCODE_/);
+  assert.throws(() => parsePassEnv('CACTUSCODE_OK,ELECTRON_RUN_AS_NODE'), /ELECTRON_RUN_AS_NODE/);
 });
 
 test('applyPassEnv keeps named variables and refuses isolation-owned ones', () => {
-  const env = { MIXDOG_DATA_DIR: '/inst/data' };
-  const parent = { MIXDOG_DIAGNOSTICS: '1', MIXDOG_DATA_DIR: '/shared' };
-  applyPassEnv(env, ['MIXDOG_DIAGNOSTICS', 'MIXDOG_UNSET'], parent);
-  assert.equal(env.MIXDOG_DIAGNOSTICS, '1');
-  assert.equal('MIXDOG_UNSET' in env, false);
-  assert.throws(() => applyPassEnv(env, ['MIXDOG_DATA_DIR'], parent), /isolation/);
-  assert.equal(env.MIXDOG_DATA_DIR, '/inst/data');
+  const env = { CACTUSCODE_DATA_DIR: '/inst/data' };
+  const parent = { CACTUSCODE_DIAGNOSTICS: '1', CACTUSCODE_DATA_DIR: '/shared' };
+  applyPassEnv(env, ['CACTUSCODE_DIAGNOSTICS', 'CACTUSCODE_UNSET'], parent);
+  assert.equal(env.CACTUSCODE_DIAGNOSTICS, '1');
+  assert.equal('CACTUSCODE_UNSET' in env, false);
+  assert.throws(() => applyPassEnv(env, ['CACTUSCODE_DATA_DIR'], parent), /isolation/);
+  assert.equal(env.CACTUSCODE_DATA_DIR, '/inst/data');
 });
 
 test('a packaged core never receives the test hooks; a dev core does', () => {
@@ -77,7 +77,7 @@ test('a packaged core never receives the test hooks; a dev core does', () => {
   const desktopDir = fileURLToPath(new URL('..', import.meta.url));
   const script = `
     const { coreEnvironment } = await import('./src/main/protocol/local-core.ts');
-    const base = { MIXDOGD_TEST_HOOKS: '1', MIXDOG_DEV_COMPUTER_RUN: '1', MIXDOG_DIAGNOSTICS: '1' };
+    const base = { CACTUSD_TEST_HOOKS: '1', CACTUSCODE_DEV_COMPUTER_RUN: '1', CACTUSCODE_DIAGNOSTICS: '1' };
     console.log(JSON.stringify({
       packaged: coreEnvironment(true, '/res', '/user', base),
       dev: coreEnvironment(false, '/res', '/user', base) === base,
@@ -88,8 +88,8 @@ test('a packaged core never receives the test hooks; a dev core does', () => {
     { cwd: desktopDir, encoding: 'utf8' }
   );
   const { packaged, dev } = JSON.parse(out.trim().split(/\r?\n/).pop());
-  assert.equal('MIXDOGD_TEST_HOOKS' in packaged, false);
-  assert.equal('MIXDOG_DEV_COMPUTER_RUN' in packaged, false);
-  assert.equal(packaged.MIXDOG_DIAGNOSTICS, '1');
+  assert.equal('CACTUSD_TEST_HOOKS' in packaged, false);
+  assert.equal('CACTUSCODE_DEV_COMPUTER_RUN' in packaged, false);
+  assert.equal(packaged.CACTUSCODE_DIAGNOSTICS, '1');
   assert.equal(dev, true);
 });

@@ -105,7 +105,7 @@ const DELEGATED_REASONS: Partial<Record<SecureDesktopKeyChangeResult['outcome'],
 const logFailure = (what: string, result: SecureDesktopKeyChangeResult): void => {
   const reason = DELEGATED_REASONS[result.outcome];
   console.error(
-    `[mixdog-pc-access] ${what}: ${result.outcome}${reason ? ` - ${reason}` : ''}${result.detail ? ` (${result.detail})` : ''}`
+    `[cactuscode-pc-access] ${what}: ${result.outcome}${reason ? ` - ${reason}` : ''}${result.detail ? ` (${result.detail})` : ''}`
   );
 };
 
@@ -127,7 +127,7 @@ async function recordOwedKey(
     try {
       key = (await keys()).find((record) => record.clientId === clientId)?.publicKey ?? null;
     } catch (error) {
-      console.error(`[mixdog-pc-access] the unpaired phone's key could not be read: ${messageOf(error)}`);
+      console.error(`[cactuscode-pc-access] the unpaired phone's key could not be read: ${messageOf(error)}`);
       await pending.markUnknown();
     }
     if (key) await pending.add(key);
@@ -373,7 +373,7 @@ export function createPcAccess(deps: PcAccessDeps): PcAccess {
           resolve(result);
           // Still in the queue: no delivery or drain runs before this revoke was tried.
           await revokeOwedNow().catch((error: unknown) => {
-            console.error(`[mixdog-pc-access] revoke after unpair failed (still pending): ${messageOf(error)}`);
+            console.error(`[cactuscode-pc-access] revoke after unpair failed (still pending): ${messageOf(error)}`);
           });
         }).catch(reject);
       }),
@@ -400,12 +400,12 @@ function parsePending(text: string): PcAccessPendingState | null {
 
 async function setAside(file: string, why: string): Promise<PcAccessPendingState> {
   const state: PcAccessPendingState = { keys: [], unknown: Date.now() };
-  console.error(`[mixdog-pc-access] pending revocations ${why}; enrollment waits for PC access to be approved again`);
+  console.error(`[cactuscode-pc-access] pending revocations ${why}; enrollment waits for PC access to be approved again`);
   try {
     await copyFile(file, `${file}.damaged-${state.unknown}`, fsConstants.COPYFILE_EXCL);
     await writeJsonAtomicAsync(file, state, { compact: true });
   } catch (error) {
-    console.error(`[mixdog-pc-access] could not set the pending revocations aside: ${messageOf(error)}`);
+    console.error(`[cactuscode-pc-access] could not set the pending revocations aside: ${messageOf(error)}`);
   }
   return state;
 }

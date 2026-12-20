@@ -11,7 +11,7 @@ import { publishUsageDashboard } from './usage-dashboard-store.ts';
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
-const PREFS_KEY = 'mixdog.desktop.usage-rail-prefs.v2';
+const PREFS_KEY = 'cactuscode.desktop.usage-rail-prefs.v2';
 const antigravityWindows = [
   { label: '5H', group: 'Gemini', usedPct: 10 },
   { label: '7D', group: 'Gemini', usedPct: 20 },
@@ -255,7 +255,7 @@ async function mountRail(t) {
   const { root } = installDom(t);
   Object.defineProperty(window.HTMLElement.prototype, 'clientHeight', { configurable: true, get: () => 2000 });
   const settings = { usagePinned: true };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readActivityRailPins: async () => null,
     subscribeActivityRailPins: () => () => {},
     readSettings: async () => ({ ...settings }),

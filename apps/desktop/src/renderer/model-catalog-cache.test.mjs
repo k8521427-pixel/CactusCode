@@ -66,7 +66,7 @@ test.beforeEach(() => {
 test('a catalog saved with the old full-window ACP default cannot override the new default', () => {
   const model = { provider: 'acp-antigravity', model: 'gemini-4-neon', maxContextWindow: 1_048_576 };
   storage.set(
-    'mixdog.desktop-model-catalog.v2',
+    'cactuscode.desktop-model-catalog.v2',
     JSON.stringify({ updatedAt: 1, models: [{ ...model, contextWindow: 1_048_576 }] })
   );
   assert.deepEqual(readCachedModelCatalog(), { models: [], updatedAt: 0 });
@@ -79,7 +79,7 @@ test('a catalog saved with the old full-window ACP default cannot override the n
 test('an obsolete mixed v3 catalog cannot seed the picker after upgrade', () => {
   const base = { provider: 'acp-antigravity', model: 'gemini-4-neon' };
   storage.set(
-    'mixdog.desktop-model-catalog.v3',
+    'cactuscode.desktop-model-catalog.v3',
     JSON.stringify({ updatedAt: 1, models: [base, { ...base, model: 'gemini-4-neon-high' }] })
   );
   assert.deepEqual(readCachedModelCatalog(), { models: [], updatedAt: 0 });
@@ -186,9 +186,9 @@ test('opening a picker after the catalog answered asks the daemon again, and onc
 /** Runs the rest of a test as a server (ssh) window, whose provider setup is
  *  proxied from the desktop. */
 function asServerWindow(t) {
-  window.mixdogDesktop = { connection: { kind: 'ssh' } };
+  window.cactuscodeDesktop = { connection: { kind: 'ssh' } };
   t.after(() => {
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   });
 }
 

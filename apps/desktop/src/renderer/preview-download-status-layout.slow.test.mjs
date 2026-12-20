@@ -37,7 +37,7 @@ const readWhole = (_session, _tab, _index, options) => {
   );
 };
 let source = readWhole;
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   visualizeCommand: async () => ({}),
   visualizePaneSource: (...args) => source(...args),
 };
@@ -216,7 +216,7 @@ test('a preview downloading before it shows stacks its line, bar and one-line Ca
     await page.setViewport({ width, height: 1400, hasTouch: phone });
     for (const scale of ['', '--mx-ui-scale:1.5']) {
       await page.setContent(
-        `<!doctype html><html data-mixdog-theme="dark"${phone ? ' data-mixdog-mobile-tabs="true"' : ''} style="${scale}">
+        `<!doctype html><html data-cactuscode-theme="dark"${phone ? ' data-cactuscode-mobile-tabs="true"' : ''} style="${scale}">
           <body>${frame('editor', width, editor)}${frame('visualize', width, downloading)}</body></html>`
       );
       await page.addStyleTag({ content: css });
@@ -245,7 +245,7 @@ test('a failed reload in a stack of three video panes shows its whole Retry, a 3
     await page.setViewport({ width, height: 568, hasTouch: true });
     for (const scale of ['', '--mx-ui-scale:1.5']) {
       await page.setContent(
-        `<!doctype html><html data-mixdog-theme="dark" data-mixdog-mobile-tabs="true" style="${scale}">
+        `<!doctype html><html data-cactuscode-theme="dark" data-cactuscode-mobile-tabs="true" style="${scale}">
           <body>${frame('stack', width, stacked, 568)}</body></html>`
       );
       await page.addStyleTag({ content: css });

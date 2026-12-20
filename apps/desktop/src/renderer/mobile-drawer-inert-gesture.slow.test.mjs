@@ -186,7 +186,7 @@ const PROBES = `
         true
       );
     }
-    addEventListener('mixdog-drawer-committed', (event) => {
+    addEventListener('cactuscode-drawer-committed', (event) => {
       if (event.target !== frameEl()) return;
       const cleared = frameEl().style.transform === '';
       queueMicrotask(() => {
@@ -361,7 +361,7 @@ async function launch(t) {
   page.on('request', (request) =>
     request.respond({
       contentType: 'text/html',
-      body: '<!doctype html><html data-mixdog-mobile-tabs><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><div id="root"></div></body></html>',
+      body: '<!doctype html><html data-cactuscode-mobile-tabs><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><div id="root"></div></body></html>',
     })
   );
   await page.goto('http://drawer.test/');
@@ -599,7 +599,7 @@ test('a token changed between bind and release: the end paint still equals the c
     // Touch moves reach the page on frame boundaries: let the last one land first.
     await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     await page.addStyleTag({
-      content: 'html[data-mixdog-mobile-tabs] .sidebar-drawer-frame { --mx-drawer-open-transform: translateX(5%); }',
+      content: 'html[data-cactuscode-mobile-tabs] .sidebar-drawer-frame { --mx-drawer-open-transform: translateX(5%); }',
     });
   });
   await page.waitForFunction(() => commits.length > 0, { timeout: 4000 });
@@ -618,7 +618,7 @@ test('the phone marker removed mid-gesture leaves no stale end paint', async (t)
   const page = await launch(t);
   await openInstantly(page);
   await drag(page, 380, 4, () =>
-    page.evaluate(() => document.documentElement.removeAttribute('data-mixdog-mobile-tabs'))
+    page.evaluate(() => document.documentElement.removeAttribute('data-cactuscode-mobile-tabs'))
   );
   await page.evaluate(() => sleep(50));
   const paint = await page.evaluate(() => frameEl().getAttribute('style'));
@@ -683,7 +683,7 @@ test('reduced motion: a tap opens the drawer with no slide and its content takes
 });
 
 /** A slide long enough that a probe tap or drag surely lands inside it. */
-const LONG_SLIDE = 'html[data-mixdog-mobile-tabs] { --mx-sheet-motion: 1500ms var(--mx-ease-emphasized); }';
+const LONG_SLIDE = 'html[data-cactuscode-mobile-tabs] { --mx-sheet-motion: 1500ms var(--mx-ease-emphasized); }';
 const ROW = '.recent-session-list .session-row[data-session-id]';
 const LIST = '.session-sidebar-sessions .session-sidebar-scroll';
 

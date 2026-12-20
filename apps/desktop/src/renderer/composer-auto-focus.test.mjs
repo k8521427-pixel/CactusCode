@@ -6,7 +6,7 @@ import { JSDOM } from 'jsdom';
 import { useComposerFocus } from './use-composer-focus.ts';
 
 async function withComposerFocusHarness(run) {
-  const dom = new JSDOM("<!doctype html><body><input id='user'><main></main></body>", { url: 'https://mixdog.test/' });
+  const dom = new JSDOM("<!doctype html><body><input id='user'><main></main></body>", { url: 'https://cactuscode.test/' });
   const saved = {
     window: globalThis.window,
     document: globalThis.document,
@@ -26,7 +26,7 @@ async function withComposerFocusHarness(run) {
     configurable: true,
     value: { userAgent: 'Electron', maxTouchPoints: 0 },
   });
-  window.mixdogDesktop = {};
+  window.cactuscodeDesktop = {};
   window.matchMedia = () => ({ matches: false });
   dom.window.HTMLElement.prototype.attachEvent = () => {};
   dom.window.HTMLElement.prototype.detachEvent = () => {};

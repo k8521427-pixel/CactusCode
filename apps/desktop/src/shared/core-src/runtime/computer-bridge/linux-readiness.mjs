@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const GNOME_EXTENSION_UUID = 'mixdog-windows@mixdog.io';
+const GNOME_EXTENSION_UUID = 'cactuscode-windows@cactuscode.io';
 /** The oldest helper interface this app can use (2 added Screenshot and StopRequested, 3 the in-shell indicator). */
 const MIN_WINDOW_HELPER_VERSION = 3;
 const READY = Object.freeze({ state: 'ready' });
@@ -66,10 +66,10 @@ async function gnomeWindowHelperVersion(env) {
     '--dest',
     'org.gnome.Shell',
     '--object-path',
-    '/io/mixdog/Windows',
+    '/io/cactuscode/Windows',
     '--method',
     'org.freedesktop.DBus.Properties.Get',
-    'io.mixdog.Windows',
+    'io.cactuscode.Windows',
     'Version',
   ]);
   const version = /uint32 (\d+)/.exec(out ?? '');

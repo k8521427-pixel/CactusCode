@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { build } from './test-support/cached-build.mjs';
 import puppeteer from 'puppeteer-core';
 
-// Set MIXDOG_QA_DIR to keep the screenshots.
+// Set CACTUSCODE_QA_DIR to keep the screenshots.
 
 const lazyChunkBoundary = {
   name: 'lazy-chunk-boundary',
@@ -18,7 +18,7 @@ const lazyChunkBoundary = {
 };
 
 const IOS_UA =
-  'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MixdogApp/1';
+  'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 CactusCodeApp/1';
 const INSETS = { top: '59px', right: '0px', bottom: '34px', left: '0px' };
 const withInsets = (css) =>
   css.replace(/env\(safe-area-inset-(top|right|bottom|left)\s*,\s*([^)]*)\)/g, (_, side) => INSETS[side]);
@@ -27,9 +27,9 @@ const SURFACES = [
   {
     name: 'settings',
     sheet: true,
-    layer: '.mixdog-settings-layer',
-    card: '.mixdog-settings',
-    close: '.mixdog-settings__close',
+    layer: '.cactuscode-settings-layer',
+    card: '.cactuscode-settings',
+    close: '.cactuscode-settings__close',
   },
   {
     name: 'confirm',
@@ -52,7 +52,7 @@ const SURFACES = [
 
 test('settings and confirm dialogs close by control and by an outside tap on a phone', async (t) => {
   const resolveDir = fileURLToPath(new URL('.', import.meta.url));
-  const shots = process.env.MIXDOG_QA_DIR || '';
+  const shots = process.env.CACTUSCODE_QA_DIR || '';
   if (shots) mkdirSync(shots, { recursive: true });
   const [bundle, styles] = await Promise.all([
     build({
@@ -109,7 +109,7 @@ test('settings and confirm dialogs close by control and by an outside tap on a p
       },
       format: 'iife',
       jsx: 'automatic',
-      define: { 'process.env.NODE_ENV': '"production"', 'import.meta.url': '"http://mixdog.test/assets/index.js"' },
+      define: { 'process.env.NODE_ENV': '"production"', 'import.meta.url': '"http://cactuscode.test/assets/index.js"' },
       plugins: [lazyChunkBoundary],
     }),
     build({
@@ -144,7 +144,7 @@ test('settings and confirm dialogs close by control and by an outside tap on a p
     await page.setUserAgent(IOS_UA);
     await page.setViewport({ ...viewport, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
     await page.setContent(
-      '<!doctype html><html data-mixdog-mobile-tabs data-mixdog-ios-web><head><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"></head><body><div id="root"></div></body></html>'
+      '<!doctype html><html data-cactuscode-mobile-tabs data-cactuscode-ios-web><head><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"></head><body><div id="root"></div></body></html>'
     );
     await page.evaluate(({ width, height }) => {
       const root = document.documentElement.style;

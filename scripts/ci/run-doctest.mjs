@@ -4,7 +4,7 @@
 // record of the package's lib target, identified `['rust', <manifest>, 'doctest', <lib name>, <name>]`. Output and exit status are
 // cargo's; a run that reported no doctest leaves no record, which the reconciliation reports as a target that ran no case.
 //
-//   MIXDOG_RECEIPT=<file> node scripts/ci/run-doctest.mjs -p <package> [more cargo test args]
+//   CACTUSCODE_RECEIPT=<file> node scripts/ci/run-doctest.mjs -p <package> [more cargo test args]
 import { spawn, spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -35,8 +35,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   }
   const env = { ...process.env };
   const receipt = receiptPath(env);
-  delete env.MIXDOG_RECEIPT;
-  delete env.MIXDOG_CHILD_RECEIPTS;
+  delete env.CACTUSCODE_RECEIPT;
+  delete env.CACTUSCODE_CHILD_RECEIPTS;
   if (receipt) beginReceipt(receipt, 'doctest');
   const lines = [];
   const child = spawn('cargo', ['test', '--doc', ...args], { env, stdio: ['ignore', 'pipe', 'inherit'] });

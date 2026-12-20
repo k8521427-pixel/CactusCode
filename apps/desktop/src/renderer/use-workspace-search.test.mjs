@@ -5,7 +5,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { restore } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/', pretendToBeVisual: true },
+  jsdom: { url: 'https://cactuscode.test/', pretendToBeVisual: true },
   expose: ['Node', 'HTMLElement', 'HTMLInputElement'],
 });
 after(restore);
@@ -16,7 +16,7 @@ const { SearchPane } = await import('./SearchPane.tsx');
 
 async function mount(t, projectPath, desktop) {
   t.mock.timers.enable({ apis: ['setTimeout'] });
-  window.mixdogDesktop = desktop;
+  window.cactuscodeDesktop = desktop;
   const seen = { current: null };
   function Harness() {
     seen.current = useWorkspaceSearch(projectPath, true);
@@ -28,7 +28,7 @@ async function mount(t, projectPath, desktop) {
   t.after(async () => {
     await act(async () => root.unmount());
     host.remove();
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   });
   await act(async () => root.render(React.createElement(Harness)));
   return seen;
@@ -143,7 +143,7 @@ test('a failed Names query settles with the error instead of looking like empty 
 test('SearchPane shows an error when file-name search fails and a limit notice when capped', async (t) => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const mountPane = async (desktop) => {
-    window.mixdogDesktop = desktop;
+    window.cactuscodeDesktop = desktop;
     const host = document.createElement('main');
     document.body.append(host);
     const root = createRoot(host);
@@ -166,7 +166,7 @@ test('SearchPane shows an error when file-name search fails and a limit notice w
     const text = host.textContent || '';
     await act(async () => root.unmount());
     host.remove();
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
     return text;
   };
 

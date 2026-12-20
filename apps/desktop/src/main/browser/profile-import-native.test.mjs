@@ -57,7 +57,7 @@ process.stdin.on('end', () => {
     // process has exited (it watches the parent pid), so stdout drains after the exit event.
     const envelope = seal({ filler: ${JSON.stringify(LARGE_UNIT)}.repeat(${LARGE_REPEAT}) });
     const cut = envelope.length - 256 * 1024;
-    const tailFile = require('node:path').join(require('node:os').tmpdir(), 'mixdog-import-tail-' + process.pid);
+    const tailFile = require('node:path').join(require('node:os').tmpdir(), 'cactuscode-import-tail-' + process.pid);
     require('node:fs').writeFileSync(tailFile, envelope.slice(cut));
     process.stdout.write(envelope.slice(0, cut), () => {
       require('node:child_process')
@@ -98,7 +98,7 @@ process.stdin.on('end', () => {
 });
 `;
 
-const root = mkdtempSync(join(tmpdir(), 'mixdog-import-native-'));
+const root = mkdtempSync(join(tmpdir(), 'cactuscode-import-native-'));
 test.after(() => rmSync(root, { recursive: true, force: true }));
 const script = join(root, 'fake-importer.cjs');
 writeFileSync(script, FAKE_IMPORTER);

@@ -36,7 +36,7 @@ registerHooks({
     }
     if (specifier === './editor-monaco-providers') {
       return {
-        url: 'data:text/javascript,export const ensureCallHierarchyMenu = () => {}; export const focusedGraphEditor = { current: null }; export const FORMAT_DOCUMENT_WITH = "editor.action.formatDocument.multiple"; export const HAS_CALL_HIERARCHY = "mixdog.hasCallHierarchy";',
+        url: 'data:text/javascript,export const ensureCallHierarchyMenu = () => {}; export const focusedGraphEditor = { current: null }; export const FORMAT_DOCUMENT_WITH = "editor.action.formatDocument.multiple"; export const HAS_CALL_HIERARCHY = "cactuscode.hasCallHierarchy";',
         shortCircuit: true,
       };
     }
@@ -46,7 +46,7 @@ registerHooks({
 
 const { restore } = installTestDom(null, {
   html: '<!doctype html><html><body><main></main></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   actEnvironment: false,
 });
 test.after(() => {

@@ -25,7 +25,7 @@ async function showPane(t, sessionId, { reads = [], moves = [], switched = true,
       set() {},
     });
   }
-  pane.dom.window.mixdogDesktop = {
+  pane.dom.window.cactuscodeDesktop = {
     rendererDiagnostic: (entry) => diagnostics.push(entry),
     prefetchSession: (id, _limit, _trace, options) => {
       reads.push([id, options ?? null]);
@@ -37,7 +37,7 @@ async function showPane(t, sessionId, { reads = [], moves = [], switched = true,
       return false;
     },
   };
-  t.after(() => delete pane.dom.window.mixdogDesktop);
+  t.after(() => delete pane.dom.window.cactuscodeDesktop);
   if (switched) {
     pane.defaultSessionLaneStore.setShownSessionIds([sessionId]);
     t.after(() => pane.defaultSessionLaneStore.setShownSessionIds([]));

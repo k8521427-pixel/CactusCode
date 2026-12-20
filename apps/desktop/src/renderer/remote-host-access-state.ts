@@ -1,5 +1,5 @@
 // `remoteOpenAccess` in the host's challenge; an older host still refuses these lanes.
-const CHANGED_EVENT = 'mixdog:remote-host-access-changed';
+const CHANGED_EVENT = 'cactuscode:remote-host-access-changed';
 let openAccess = false;
 
 export function isRemoteHostOpenAccess(): boolean {
@@ -18,7 +18,7 @@ export function subscribeRemoteHostOpenAccess(listener: () => void): () => void 
 }
 
 // The connected PC's own name, announced in the same handshake (`hostName`).
-const NAME_CHANGED_EVENT = 'mixdog:remote-host-name-changed';
+const NAME_CHANGED_EVENT = 'cactuscode:remote-host-name-changed';
 let hostName = '';
 
 /** The connected PC's name; '' until it is learned. */

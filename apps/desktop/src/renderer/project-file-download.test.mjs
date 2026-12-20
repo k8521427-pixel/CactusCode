@@ -16,8 +16,8 @@ const tick = () => act(async () => new Promise((resolve) => setTimeout(resolve, 
 function setup(t) {
   const view = installTestDom(t, { rootId: 'root' });
   const requests = [];
-  view.window.mixdogRemoteServer = 'https://relay.test';
-  view.window.mixdogDesktop = {
+  view.window.cactuscodeRemoteServer = 'https://relay.test';
+  view.window.cactuscodeDesktop = {
     fileDownloads: {
       available: () => true,
       authorize: async (request) => {

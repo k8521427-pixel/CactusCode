@@ -2,7 +2,7 @@
     "id": "cd11bd35-f2d3-4438-a771-56f7aed2661e",
     "task_name": "terminal-bench/adaptive-rejection-sampler",
     "trial_name": "adaptive-rejection-sampler__5MP8Ps5",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex/2026-08-02__12-19-11/adaptive-rejection-sampler__5MP8Ps5",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex/2026-08-02__12-19-11/adaptive-rejection-sampler__5MP8Ps5",
     "task_id": {
         "org": "terminal-bench",
         "name": "adaptive-rejection-sampler",

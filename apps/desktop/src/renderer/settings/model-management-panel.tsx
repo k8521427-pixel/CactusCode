@@ -382,10 +382,10 @@ export function ModelManagementPanel({ api, data, snapshot, run, openCategory }:
       </Group>
       {persistentOffered && (
         <Group>
-          <div className="mixdog-settings__row" data-settings-note="persistent">
-            <div className="mixdog-settings__copy">
-              <span className="mixdog-settings__row-title">{t('Persistent mode')}</span>
-              <span className="mixdog-settings__row-desc">
+          <div className="cactuscode-settings__row" data-settings-note="persistent">
+            <div className="cactuscode-settings__copy">
+              <span className="cactuscode-settings__row-title">{t('Persistent mode')}</span>
+              <span className="cactuscode-settings__row-desc">
                 {t('Keep working on long-running tasks. You may reach your usage limits sooner.')}
               </span>
             </div>

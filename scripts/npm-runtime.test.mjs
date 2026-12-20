@@ -1,5 +1,5 @@
 // The native runtime of the npm package: the archives the release writes (scripts/npm-runtime-assets.mjs), their manifest,
-// and what the package does with them (bin/runtime.mjs, bin/mixdog-runtime.mjs): verify, extract, import, prefetch, postinstall.
+// and what the package does with them (bin/runtime.mjs, bin/cactuscode-runtime.mjs): verify, extract, import, prefetch, postinstall.
 import assert from 'node:assert/strict';
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -8,7 +8,7 @@ import test from 'node:test';
 import { gzipSync } from 'node:zlib';
 
 import { OFFICE_TEMPLATES_DIR, OFFICE_TEMPLATES_SOURCE, OFFICE_TEMPLATE_FILES } from '../apps/desktop/scripts/core-layout.mjs';
-import { isStagedInstall, ownsLocation, runCli } from '../bin/mixdog-runtime.mjs';
+import { isStagedInstall, ownsLocation, runCli } from '../bin/cactuscode-runtime.mjs';
 import {
   READY_FILE,
   assetUrl,
@@ -27,7 +27,7 @@ import { writePackage } from './npm-test-fixture.mjs';
 
 const VERSION = '7.8.9';
 const scratch = (t) => {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-runtime-test-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-runtime-test-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   return dir;
 };
@@ -37,7 +37,7 @@ function programs(dir, platform) {
   const folder = join(dir, `built-${platform}`);
   mkdirSync(folder, { recursive: true });
   const suffix = platform === 'win32' ? '.exe' : '';
-  for (const name of ['mixdog', 'mixdogd', 'mixdog-askpass']) writeFileSync(join(folder, `${name}${suffix}`), `${name} of ${platform}`);
+  for (const name of ['cactuscode', 'cactusd', 'cactuscode-askpass']) writeFileSync(join(folder, `${name}${suffix}`), `${name} of ${platform}`);
   return folder;
 }
 
@@ -48,7 +48,7 @@ async function release(dir) {
     const platform = key.split('-')[0];
     archives.push(await writeRuntimeArchive({ key, from: [programs(dir, platform)], out: join(dir, 'assets') }));
   }
-  const manifest = runtimeManifest({ archives, version: VERSION, buildId: 'abc123', repository: 'tribgames/mixdog', tag: `v${VERSION}` });
+  const manifest = runtimeManifest({ archives, version: VERSION, buildId: 'abc123', repository: 'k8521427-pixel/CactusCode', tag: `v${VERSION}` });
   return { archives, manifest, file: (key) => archives.find((archive) => archive.key === key).file };
 }
 
@@ -68,26 +68,26 @@ test('the archive the release writes holds the programs and the templates, and i
   const { manifest, file } = await release(dir);
   assert.deepEqual(manifestProblems(manifest, VERSION), []);
   const entry = manifest.targets['linux-x64'];
-  assert.equal(entry.asset, 'mixdog-runtime-linux-x64.tar.gz');
+  assert.equal(entry.asset, 'cactuscode-runtime-linux-x64.tar.gz');
   assert.equal(entry.length, statSync(file('linux-x64')).size);
   assert.equal(entry.version, VERSION);
   assert.equal(entry.buildId, 'abc123');
   assert.deepEqual(Object.keys(entry.files), [
-    'mixdog',
-    'mixdogd',
-    'mixdog-askpass',
+    'cactuscode',
+    'cactusd',
+    'cactuscode-askpass',
     ...OFFICE_TEMPLATE_FILES.map((name) => `${OFFICE_TEMPLATES_DIR}/${name}`),
   ]);
-  assert.ok(Object.keys(manifest.targets['win32-x64'].files).includes('mixdogd.exe'));
-  assert.equal(assetUrl(manifest, entry), `https://github.com/tribgames/mixdog/releases/download/v${VERSION}/mixdog-runtime-linux-x64.tar.gz`);
+  assert.ok(Object.keys(manifest.targets['win32-x64'].files).includes('cactusd.exe'));
+  assert.equal(assetUrl(manifest, entry), `https://github.com/k8521427-pixel/CactusCode/releases/download/v${VERSION}/cactuscode-runtime-linux-x64.tar.gz`);
   const cacheRoot = runtimeCacheRoot(join(dir, 'data'));
   const folder = await installArchive({ archive: file('linux-x64'), cacheRoot, key: 'linux-x64', entry });
   assert.equal(folder, join(cacheRoot, VERSION, `linux-x64-${entry.sha256}`));
   assert.equal(readyRuntime({ cacheRoot, key: 'linux-x64', entry }), folder);
-  assert.equal(readFileSync(join(folder, 'mixdogd'), 'utf8'), 'mixdogd of linux');
+  assert.equal(readFileSync(join(folder, 'cactusd'), 'utf8'), 'cactusd of linux');
   for (const name of OFFICE_TEMPLATE_FILES)
     assert.deepEqual(readFileSync(join(folder, OFFICE_TEMPLATES_DIR, name)), readFileSync(join(OFFICE_TEMPLATES_SOURCE, name)));
-  if (process.platform !== 'win32') assert.ok(statSync(join(folder, 'mixdog-askpass')).mode & 0o100, 'the programs are executable');
+  if (process.platform !== 'win32') assert.ok(statSync(join(folder, 'cactuscode-askpass')).mode & 0o100, 'the programs are executable');
   // Only the runtime folder is left in the cache: no download or extraction beside it.
   assert.deepEqual(readdirSync(join(cacheRoot, VERSION)), [`linux-x64-${entry.sha256}`]);
   // Installing again keeps the runtime that is there.
@@ -105,13 +105,13 @@ test('an archive whose bytes are not the manifest\'s is refused before anything 
   assert.equal(existsSync(join(cacheRoot, VERSION)), false, 'nothing was written into the cache');
 });
 
-test('an incomplete runtime a running mixdog holds is left whole and named; once free, it is replaced', async (t) => {
+test('an incomplete runtime a running cactuscode holds is left whole and named; once free, it is replaced', async (t) => {
   const dir = scratch(t);
   const { manifest, file } = await release(dir);
   const entry = manifest.targets['linux-x64'];
   const cacheRoot = runtimeCacheRoot(join(dir, 'data'));
   const folder = await installArchive({ archive: file('linux-x64'), cacheRoot, key: 'linux-x64', entry });
-  writeFileSync(join(folder, 'mixdog-askpass'), 'damaged');
+  writeFileSync(join(folder, 'cactuscode-askpass'), 'damaged');
   const before = readdirSync(folder).sort();
   // Windows refuses to move a folder that a running program was started from.
   const held = (from, to) => {
@@ -119,12 +119,12 @@ test('an incomplete runtime a running mixdog holds is left whole and named; once
     renameSync(from, to);
   };
   const install = (rename) => installArchive({ archive: file('linux-x64'), cacheRoot, key: 'linux-x64', entry, rename });
-  await assert.rejects(install(held), /cannot replace the incomplete runtime at .+, which a running mixdog may hold: EBUSY/);
+  await assert.rejects(install(held), /cannot replace the incomplete runtime at .+, which a running cactuscode may hold: EBUSY/);
   assert.deepEqual(readdirSync(folder).sort(), before);
-  assert.equal(readFileSync(join(folder, 'mixdog-askpass'), 'utf8'), 'damaged');
+  assert.equal(readFileSync(join(folder, 'cactuscode-askpass'), 'utf8'), 'damaged');
   assert.deepEqual(readdirSync(join(cacheRoot, VERSION)), [basename(folder)]);
   assert.equal(await install(renameSync), folder);
-  assert.equal(readFileSync(join(folder, 'mixdog-askpass'), 'utf8'), 'mixdog-askpass of linux');
+  assert.equal(readFileSync(join(folder, 'cactuscode-askpass'), 'utf8'), 'cactuscode-askpass of linux');
   assert.equal(readyRuntime({ cacheRoot, key: 'linux-x64', entry }), folder);
   assert.deepEqual(readdirSync(join(cacheRoot, VERSION)), [basename(folder)]);
 });
@@ -153,18 +153,18 @@ test('a runtime another process puts in place during the install is the one kept
 
 test('extraction takes exactly the listed regular files, each once at its size, and nothing else', async (t) => {
   const dir = scratch(t);
-  const files = { mixdog: 2, 'assets/templates/a.pptx': 1 };
+  const files = { cactuscode: 2, 'assets/templates/a.pptx': 1 };
   const good = [
-    { path: 'mixdog', data: Buffer.from('hi') },
+    { path: 'cactuscode', data: Buffer.from('hi') },
     { path: 'assets/templates/a.pptx', data: Buffer.from('a') },
   ];
   const cases = {
     'an entry the runtime does not list': [[...good, { path: 'extra', data: Buffer.from('x') }], {}, /holds extra, which the runtime does not/],
     'a path out of the folder': [[{ path: '../escape', data: Buffer.from('x') }, ...good], {}, /holds \.\.\/escape, which the runtime does not/],
-    'a symbolic link': [[...good, { path: 'mixdogd', type: 0x32 }], {}, /holds mixdogd, which is not a regular file/],
+    'a symbolic link': [[...good, { path: 'cactusd', type: 0x32 }], {}, /holds cactusd, which is not a regular file/],
     'a folder entry': [[{ path: 'assets/', type: 0x35 }, ...good], {}, /holds assets\/, which is not a regular file/],
-    'a file twice': [[...good, good[0]], {}, /holds mixdog twice/],
-    'a file of another size': [[{ path: 'mixdog', data: Buffer.from('hey') }, good[1]], {}, /holds mixdog of 3 bytes, not 2/],
+    'a file twice': [[...good, good[0]], {}, /holds cactuscode twice/],
+    'a file of another size': [[{ path: 'cactuscode', data: Buffer.from('hey') }, good[1]], {}, /holds cactuscode of 3 bytes, not 2/],
     'a listed file missing': [[good[0]], {}, /lacks assets\/templates\/a\.pptx/],
     'no end': [good, { end: false }, /ends before its end/],
     'an entry after the end': [good, { after: tarHeader('late', 0, 0o644) }, /an entry after its end/],
@@ -178,7 +178,7 @@ test('extraction takes exactly the listed regular files, each once at its size, 
   const target = join(dir, 'good');
   mkdirSync(target);
   await extractArchive(craft(join(dir, 'good.tgz'), good), target, files, 'linux');
-  assert.equal(readFileSync(join(target, 'mixdog'), 'utf8'), 'hi');
+  assert.equal(readFileSync(join(target, 'cactuscode'), 'utf8'), 'hi');
 });
 
 test('Windows on Arm runs the x64 runtime; no other machine takes another\'s', async (t) => {
@@ -198,9 +198,9 @@ test('a manifest of another version, without a program or with a path out of its
   const { manifest } = await release(scratch(t));
   assert.match(manifestProblems(manifest, '7.8.10').join('\n'), /the version "7\.8\.9" is not the package's 7\.8\.10/);
   const entry = manifest.targets['linux-x64'];
-  const { mixdogd: _core, ...withoutCore } = entry.files;
+  const { cactusd: _core, ...withoutCore } = entry.files;
   const without = { ...manifest, targets: { 'linux-x64': { ...entry, files: withoutCore } } };
-  assert.match(manifestProblems(without, VERSION).join('\n'), /linux-x64: it lists no mixdogd/);
+  assert.match(manifestProblems(without, VERSION).join('\n'), /linux-x64: it lists no cactusd/);
   const escaping = { ...manifest, targets: { 'linux-x64': { ...entry, files: { ...entry.files, '../x': 1 } } } };
   assert.match(manifestProblems(escaping, VERSION).join('\n'), /"\.\.\/x" is not a relative path/);
   assert.match(manifestProblems({ ...manifest, targets: { 'linux-x64': { ...entry, sha256: 'xyz' } } }, VERSION).join('\n'), /is not a SHA-256/);
@@ -217,7 +217,7 @@ test('import recognizes the archive of this machine by its bytes, whatever its n
   assert.ok(existsSync(join(folder, READY_FILE)));
   await assert.rejects(
     importRuntime({ file: file('linux-x64'), manifest, cacheRoot, platform: 'win32', arch: 'x64' }),
-    /mixdog-runtime-win32-x64\.tar\.gz of mixdog 7\.8\.9/
+    /cactuscode-runtime-win32-x64\.tar\.gz of cactuscode 7\.8\.9/
   );
   await assert.rejects(importRuntime({ file: renamed, manifest, cacheRoot, platform: 'linux', arch: 'arm64' }), /no runtime for linux-arm64/);
 });
@@ -243,7 +243,7 @@ const unreachable = async () => {
 test('prefetch installs the runtime of this machine from the release once, and status then says it is installed', async (t) => {
   const dir = scratch(t);
   const { archives, manifest } = await release(dir);
-  const packageRoot = writePackage(join(dir, 'node_modules', 'mixdog'), { version: VERSION, manifest });
+  const packageRoot = writePackage(join(dir, 'node_modules', 'cactuscode'), { version: VERSION, manifest });
   const data = join(dir, 'data');
   const asked = [];
   const options = { packageRoot, data, env: {}, platform: 'linux', arch: 'x64', fetchArchive: fromAssets(archives, asked) };
@@ -251,7 +251,7 @@ test('prefetch installs the runtime of this machine from the release once, and s
   const io = streams();
   assert.equal(await runCli(['prefetch'], { ...options, ...io }), 0, io.stderr.text);
   assert.deepEqual(asked, [assetUrl(manifest, manifest.targets['linux-x64'])]);
-  assert.match(io.stderr.text, /fetching the native runtime of mixdog 7\.8\.9 for linux-x64/);
+  assert.match(io.stderr.text, /fetching the native runtime of cactuscode 7\.8\.9 for linux-x64/);
   assert.equal(await runCli(['prefetch'], { ...options, ...streams() }), 0);
   assert.equal(asked.length, 1, 'a ready runtime is not fetched again');
   const status = streams();
@@ -267,13 +267,13 @@ test('prefetch --out saves verified archives of any target for a machine without
   const options = { packageRoot, data: join(dir, 'data'), env: {}, platform: 'darwin', arch: 'arm64' };
   const io = streams();
   assert.equal(await runCli(['prefetch', '--out', out, '--target', 'win32-x64'], { ...options, ...io, fetchArchive: fromAssets(archives) }), 0, io.stderr.text);
-  assert.deepEqual(readdirSync(out), ['mixdog-runtime-win32-x64.tar.gz']);
-  assert.deepEqual(readFileSync(join(out, 'mixdog-runtime-win32-x64.tar.gz')), readFileSync(archives[1].file));
+  assert.deepEqual(readdirSync(out), ['cactuscode-runtime-win32-x64.tar.gz']);
+  assert.deepEqual(readFileSync(join(out, 'cactuscode-runtime-win32-x64.tar.gz')), readFileSync(archives[1].file));
   const corrupt = async ({ file }) => writeFileSync(file, Buffer.alloc(archives[0].length));
   const bad = streams();
   assert.equal(await runCli(['prefetch', '--out', out, '--target', 'linux-x64'], { ...options, ...bad, fetchArchive: corrupt }), 1);
-  assert.match(bad.stderr.text, /is not mixdog-runtime-linux-x64\.tar\.gz of mixdog 7\.8\.9/);
-  assert.deepEqual(readdirSync(out), ['mixdog-runtime-win32-x64.tar.gz'], 'the wrong download is gone');
+  assert.match(bad.stderr.text, /is not cactuscode-runtime-linux-x64\.tar\.gz of cactuscode 7\.8\.9/);
+  assert.deepEqual(readdirSync(out), ['cactuscode-runtime-win32-x64.tar.gz'], 'the wrong download is gone');
   const unknown = streams();
   assert.equal(await runCli(['prefetch', '--out', out, '--target', 'darwin-arm64'], { ...options, ...unknown }), 1);
   assert.match(unknown.stderr.text, /has no runtime for darwin-arm64 \(it has linux-x64, win32-x64\)/);
@@ -282,23 +282,23 @@ test('prefetch --out saves verified archives of any target for a machine without
 test('the postinstall of a user install never fails it: offline it names the exact asset and the import command', async (t) => {
   const dir = scratch(t);
   const { manifest } = await release(dir);
-  const packageRoot = writePackage(join(dir, 'global', 'node_modules', 'mixdog'), { version: VERSION, manifest });
+  const packageRoot = writePackage(join(dir, 'global', 'node_modules', 'cactuscode'), { version: VERSION, manifest });
   const data = join(dir, 'data');
   const io = streams();
   const code = await runCli(['postinstall'], { packageRoot, data, env: {}, platform: 'linux', arch: 'x64', fetchArchive: unreachable, ...io });
   assert.equal(code, 0);
   const entry = manifest.targets['linux-x64'];
-  assert.match(io.stderr.text, /the native runtime of mixdog 7\.8\.9 for linux-x64 is not installed, and fetching it failed: getaddrinfo ENOTFOUND github\.com/);
-  assert.ok(io.stderr.text.includes(`mixdog-runtime-linux-x64.tar.gz (${entry.length} bytes, SHA-256 ${entry.sha256})`));
+  assert.match(io.stderr.text, /the native runtime of cactuscode 7\.8\.9 for linux-x64 is not installed, and fetching it failed: getaddrinfo ENOTFOUND github\.com/);
+  assert.ok(io.stderr.text.includes(`cactuscode-runtime-linux-x64.tar.gz (${entry.length} bytes, SHA-256 ${entry.sha256})`));
   assert.ok(io.stderr.text.includes(assetUrl(manifest, entry)));
-  assert.match(io.stderr.text, /mixdog-runtime import <path to mixdog-runtime-linux-x64\.tar\.gz>/);
-  assert.ok(io.stderr.text.includes(`node "${join(packageRoot, 'bin', 'mixdog-runtime.mjs')}" import`));
+  assert.match(io.stderr.text, /cactuscode-runtime import <path to cactuscode-runtime-linux-x64\.tar\.gz>/);
+  assert.ok(io.stderr.text.includes(`node "${join(packageRoot, 'bin', 'cactuscode-runtime.mjs')}" import`));
   assert.match(io.stderr.text, /the install goes on/);
   assert.equal(existsSync(join(runtimeCacheRoot(data), VERSION)) && readdirSync(join(runtimeCacheRoot(data), VERSION)).length > 0, false, 'nothing is left');
   // A source checkout has no manifest: nothing is fetched, nothing is said.
   const checkout = join(dir, 'checkout');
   mkdirSync(join(checkout, 'bin'), { recursive: true });
-  writeFileSync(join(checkout, 'package.json'), JSON.stringify({ name: 'mixdog', version: VERSION }));
+  writeFileSync(join(checkout, 'package.json'), JSON.stringify({ name: 'cactuscode', version: VERSION }));
   const quiet = streams();
   assert.equal(await runCli(['postinstall'], { packageRoot: checkout, data, env: {}, fetchArchive: () => assert.fail('no fetch'), ...quiet }), 0);
   assert.equal(quiet.stderr.text, '');
@@ -308,10 +308,10 @@ test('the postinstall of a staged update fails the update when its runtime is no
   const dir = scratch(t);
   const { archives, manifest } = await release(dir);
   const data = join(dir, 'data');
-  const packageRoot = writePackage(join(data, 'staging', VERSION, 'install', 'node_modules', 'mixdog'), { version: VERSION, manifest });
-  const env = { MIXDOG_DATA_DIR: data };
+  const packageRoot = writePackage(join(data, 'staging', VERSION, 'install', 'node_modules', 'cactuscode'), { version: VERSION, manifest });
+  const env = { CACTUSCODE_DATA_DIR: data };
   assert.equal(isStagedInstall(packageRoot, env), true);
-  assert.equal(isStagedInstall(packageRoot, { MIXDOG_DATA_DIR: join(dir, 'other') }), false);
+  assert.equal(isStagedInstall(packageRoot, { CACTUSCODE_DATA_DIR: join(dir, 'other') }), false);
   const io = streams();
   assert.equal(await runCli(['postinstall'], { packageRoot, env, platform: 'linux', arch: 'x64', fetchArchive: unreachable, ...io }), 1);
   assert.match(io.stderr.text, /this staged update is incomplete; the installed version keeps running/);
@@ -323,14 +323,14 @@ test('the postinstall of the core updater\'s staged install leaves the runtime t
   const dir = scratch(t);
   const { manifest } = await release(dir);
   const data = join(dir, 'data');
-  const packageRoot = writePackage(join(data, 'staging', VERSION, 'install', 'node_modules', 'mixdog'), { version: VERSION, manifest });
-  const env = { MIXDOG_DATA_DIR: data, MIXDOG_RUNTIME_PROVISION: 'updater' };
+  const packageRoot = writePackage(join(data, 'staging', VERSION, 'install', 'node_modules', 'cactuscode'), { version: VERSION, manifest });
+  const env = { CACTUSCODE_DATA_DIR: data, CACTUSCODE_RUNTIME_PROVISION: 'updater' };
   const io = streams();
   assert.equal(await runCli(['postinstall'], { packageRoot, env, platform: 'linux', arch: 'x64', fetchArchive: unreachable, ...io }), 0);
   assert.equal(io.stderr.text, '');
 });
 
-test('the runtime is fetched only into a cache of the user who runs mixdog, never as root for another user', (t) => {
+test('the runtime is fetched only into a cache of the user who runs cactuscode, never as root for another user', (t) => {
   const dir = scratch(t);
   const owner = statSync(dir).uid;
   const below = join(dir, 'not', 'there', 'yet');
@@ -343,6 +343,6 @@ test('the runtime is fetched only into a cache of the user who runs mixdog, neve
 test('the command an install made by 1.4.5 links to is written into the package beside the manifest', (t) => {
   const dir = scratch(t);
   const packageRoot = writePackage(join(dir, 'pkg'), { version: VERSION, targets: {} });
-  assert.match(readFileSync(join(packageRoot, LEGACY_ENTRY), 'utf8'), /import \{ main \} from '\.\.\/bin\/mixdog\.mjs';\n\nawait main\(\);/);
+  assert.match(readFileSync(join(packageRoot, LEGACY_ENTRY), 'utf8'), /import \{ main \} from '\.\.\/bin\/cactuscode\.mjs';\n\nawait main\(\);/);
   assert.ok(existsSync(join(packageRoot, 'bin', 'runtime-manifest.json')));
 });

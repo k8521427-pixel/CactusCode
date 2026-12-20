@@ -14,7 +14,7 @@ import {
   type BrowserViewportPreset,
 } from './browser-viewport-mode';
 
-type DesktopApi = typeof window.mixdogDesktop;
+type DesktopApi = typeof window.cactuscodeDesktop;
 type GuestRef = RefObject<BrowserPageElement | null>;
 type AgentViewport = { width: number; height: number };
 
@@ -27,7 +27,7 @@ export function useAgentViewport(sessionId: string, webviewRef: GuestRef, guestB
   const agentViewports = useRef(guestBook.agentViewports);
   useEffect(
     () =>
-      window.mixdogDesktop?.onBrowserGuestViewportChanged?.((change) => {
+      window.cactuscodeDesktop?.onBrowserGuestViewportChanged?.((change) => {
         if (change.sessionId !== sessionId) return;
         const view = webviewRef.current;
         if (!view) return;

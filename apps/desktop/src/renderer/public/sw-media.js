@@ -1,13 +1,13 @@
 // Wire format: shared/remote-media-crypto.ts. Direct transport: docs/remote-transport.md §3 "Media adapter".
 // biome-ignore lint/correctness/noUnusedVariables: read by sw.js and sw-media.slow.test.mjs as a worker global.
-const mixdogMediaLane = (() => {
+const cactuscodeMediaLane = (() => {
   const ROUTE = /^\/media\/([0-9a-fA-F-]{8,64})$/;
-  const DOWNLOAD_ROUTE = /^\/__mixdog-download__\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/;
+  const DOWNLOAD_ROUTE = /^\/__cactuscode-download__\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/;
   const DOWNLOAD_VARIANT = 'download';
   const DOWNLOAD_VERSION = /^[A-Za-z0-9_-]{43}$/;
   const DOWNLOAD_MAX_BYTES = 256 * 1024 * 1024;
   const SESSION_ID = /^[A-Za-z0-9_-]{43}$/;
-  const CONTEXT = 'mixdog-relay-media-v1';
+  const CONTEXT = 'cactuscode-relay-media-v1';
   const SCHEME = 'e2ee1';
   const SEGMENT_BYTES = 64 * 1024;
   const WINDOW_BYTES = 1024 * 1024;
@@ -19,10 +19,10 @@ const mixdogMediaLane = (() => {
   const MAX_META_BYTES = 4096;
   const KEY_WAIT_MS = 3000;
   const MAX_KEYS = 8;
-  const KEY_MESSAGE = 'mixdog:media-key';
-  const KEY_REVOKE_MESSAGE = 'mixdog:media-key-revoke';
-  const KEY_REQUEST_MESSAGE = 'mixdog:media-key-request';
-  const TRANSPORT_MESSAGE = 'mixdog:media-transport';
+  const KEY_MESSAGE = 'cactuscode:media-key';
+  const KEY_REVOKE_MESSAGE = 'cactuscode:media-key-revoke';
+  const KEY_REQUEST_MESSAGE = 'cactuscode:media-key-request';
+  const TRANSPORT_MESSAGE = 'cactuscode:media-transport';
   // The relay's wait for a window's first frame before it answers 504
   // (apps/relay/lib/relay-media-proxy.mjs MEDIA_HEAD_TIMEOUT_MS); the direct
   // lane gives up at the same point, with the same status.

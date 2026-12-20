@@ -1,7 +1,7 @@
 # This file contains settings for `cargo hakari`.
 # See https://docs.rs/cargo-hakari/latest/cargo_hakari/config for a full list of options.
 
-hakari-package = "mixdog-workspace-hack"
+hakari-package = "cactuscode-workspace-hack"
 
 # Format version for hakari's output. Version 4 requires cargo-hakari 0.9.22 or above.
 dep-format-version = "4"
@@ -32,7 +32,7 @@ platforms = [
 [traversal-excludes]
 third-party = [{ name = "fancy-regex", path = "vendor/fancy-regex" }]
 
-# mixdog-askpass is the std-only SSH_ASKPASS helper binary (s2b-scaffold): it shares no dependency with the workspace,
+# cactuscode-askpass is the std-only SSH_ASKPASS helper binary (s2b-scaffold): it shares no dependency with the workspace,
 # so it does not take the workspace-hack (a -p build of it would otherwise compile the whole unified graph).
 [final-excludes]
-workspace-members = ["mixdog-askpass", "mixdog-browser-rules", "mixdog-js"]
+workspace-members = ["cactuscode-askpass", "cactuscode-browser-rules", "cactuscode-js"]

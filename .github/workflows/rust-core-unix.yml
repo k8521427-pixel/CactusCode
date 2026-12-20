@@ -52,13 +52,13 @@ jobs:
           echo "TMPDIR=$tmp" >> "$GITHUB_ENV"
 
       - name: Unit tests
-        run: "cargo test -p mixdog-daemon-lifecycle --lib -- ownership:: barrier:: verdict:: discovery::"
+        run: "cargo test -p cactuscode-daemon-lifecycle --lib -- ownership:: barrier:: verdict:: discovery::"
 
       # A text search's read of a FIFO, a socket or a terminal waits with poll beside its thread's interrupt, which its
       # cancel fires (no signal); reads that ignore the cancel are given up, a volume's within a stated bound, charged to
-      # the mount they read on (mixdog-workspace localfs).
+      # the mount they read on (cactuscode-workspace localfs).
       - name: Search read cancel
-        run: "cargo test -p mixdog-workspace --lib -- localfs::unix_io:: localfs::tests::a_producer_in_a_blocked_pipe_read localfs::tests::ten_thousand_reads localfs::tests::ten_thousand_searches_queued localfs::tests::nine_running_searches localfs::tests::a_search_past_the_queue_capacity"
+        run: "cargo test -p cactuscode-workspace --lib -- localfs::unix_io:: localfs::tests::a_producer_in_a_blocked_pipe_read localfs::tests::ten_thousand_reads localfs::tests::ten_thousand_searches_queued localfs::tests::nine_running_searches localfs::tests::a_search_past_the_queue_capacity"
 
       # The bundled Postgres runtime, from the release the manifest names (the same asset `ensure_runtime` would download), checked against the manifest's hash.
       - name: Postgres runtime
@@ -76,7 +76,7 @@ jobs:
           echo "$sha  $archive" | shasum -a 256 -c -
           mkdir -p "$RUNNER_TEMP/pg-runtime"
           tar -xzf "$archive" -C "$RUNNER_TEMP/pg-runtime"
-          echo "MIXDOG_PG_RUNTIME=$RUNNER_TEMP/pg-runtime" >> "$GITHUB_ENV"
+          echo "CACTUSCODE_PG_RUNTIME=$RUNNER_TEMP/pg-runtime" >> "$GITHUB_ENV"
 
       # The nextest release the local runs use (`.config/nextest.toml` profiles), as its prebuilt binary.
       - name: cargo-nextest
@@ -91,10 +91,10 @@ jobs:
       # the `pg` profile (the same command the merge check runs).
       - name: Composed core over Postgres
         timeout-minutes: 20
-        run: cargo nextest run --profile pg --run-ignored only -p mixdog-app-server-daemon --features replay-controls,test-hooks
+        run: cargo nextest run --profile pg --run-ignored only -p cactuscode-app-server-daemon --features replay-controls,test-hooks
 
       - name: Clippy
-        run: cargo clippy -p mixdog-app-server-daemon --features replay-controls,test-hooks --all-targets -- -D warnings
+        run: cargo clippy -p cactuscode-app-server-daemon --features replay-controls,test-hooks --all-targets -- -D warnings
 
       # WP-INSTALL's slow test: the real trimmed staging and `npm ci`, then the pptxgenjs authoring entry and the skill scripts from
       # the payload under the pinned node.
@@ -103,7 +103,7 @@ jobs:
         working-directory: .
         timeout-minutes: 45
         env:
-          MIXDOG_BUILD_SCRATCH: ${{ runner.temp }}/trimmed-bundle
+          CACTUSCODE_BUILD_SCRATCH: ${{ runner.temp }}/trimmed-bundle
         run: |
           npm ci
           cd apps/desktop

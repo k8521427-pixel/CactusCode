@@ -21,7 +21,7 @@ export function useSourceControlCommit({
   run,
   setError,
 }: {
-  api: Window['mixdogDesktop'];
+  api: Window['cactuscodeDesktop'];
   projectPath: string;
   status: DesktopGitStatus | null;
   files: DesktopGitFile[];

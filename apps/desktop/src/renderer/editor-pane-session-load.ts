@@ -116,7 +116,7 @@ export function useEditorSessionLoad({
   setDocumentOfficeMissing,
   setDocumentPassword,
 }: {
-  api: typeof window.mixdogDesktop;
+  api: typeof window.cactuscodeDesktop;
   projectPath: string;
   relPath: string;
   accessToken?: string;

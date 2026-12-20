@@ -440,7 +440,7 @@ function useCompactAction(snapshot: Snapshot): { busy: boolean; applies: boolean
     inFlight.current = true;
     setPending(true);
     try {
-      await window.mixdogDesktop.invokeCapability({ capability: 'compact', sessionId });
+      await window.cactuscodeDesktop.invokeCapability({ capability: 'compact', sessionId });
     } catch (reason) {
       showLocalizedErrorToast(reason);
     } finally {

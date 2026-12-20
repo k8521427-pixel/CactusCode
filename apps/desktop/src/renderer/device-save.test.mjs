@@ -87,9 +87,9 @@ test('a data URL is decoded without fetch', async () => {
 });
 
 test('attachment "Save as" on a paired browser fetches the bytes and reports the real outcome', async (t) => {
-  const { window } = installTestDom(t, { globals: { navigator: { userAgent: 'MixdogApp/1.0 Android' } } });
+  const { window } = installTestDom(t, { globals: { navigator: { userAgent: 'CactusCodeApp/1.0 Android' } } });
   const { sink, calls } = nativeSink({ fileSaveShare: () => ({ ok: true, shared: false }) });
-  window.mixdogNative = {
+  window.cactuscodeNative = {
     platform: 'android',
     version: '1',
     call: async (method, args) => {

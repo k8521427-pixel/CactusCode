@@ -2,7 +2,7 @@
     "id": "8d848458-c20c-4516-b756-32d96052cd55",
     "task_name": "terminal-bench/gpt2-codegolf",
     "trial_name": "gpt2-codegolf__npvBCNN",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/gpt2-codegolf__npvBCNN",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/gpt2-codegolf__npvBCNN",
     "task_id": {
         "org": "terminal-bench",
         "name": "gpt2-codegolf",

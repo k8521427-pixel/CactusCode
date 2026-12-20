@@ -7,7 +7,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { restore } = installTestDom(null, {
   html: '<!doctype html><html><body><main></main></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   actEnvironment: false,
 });
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -48,7 +48,7 @@ test('a remembered mode beats the setting, survives a reload, and is bounded', (
   assert.equal(store.readRememberedViewMode('C:/p/0.md'), null);
   assert.equal(store.readRememberedViewMode(`C:/p/${store.EDITOR_VIEW_MODE_LIMIT + 4}.md`), 'rich');
   assert.equal(
-    JSON.parse(window.localStorage.getItem('mixdog.desktop.editor-view-modes.v1')).length,
+    JSON.parse(window.localStorage.getItem('cactuscode.desktop.editor-view-modes.v1')).length,
     store.EDITOR_VIEW_MODE_LIMIT
   );
 });

@@ -136,7 +136,7 @@ export function memoryFailedCopy({ retry }: { retry: boolean }): { summary: stri
     : {
         summary: t('Memory cannot use its data folder.'),
         recovery: t(
-          'Rename the folder the details name, or set MIXDOG_DATA_DIR to a folder elsewhere (Mixdog then starts with empty memory; your memories stay in the old folder), then restart Mixdog.'
+          'Rename the folder the details name, or set CACTUSCODE_DATA_DIR to a folder elsewhere (CactusCode then starts with empty memory; your memories stay in the old folder), then restart CactusCode.'
         ),
       };
 }

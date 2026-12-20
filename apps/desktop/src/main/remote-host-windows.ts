@@ -201,7 +201,7 @@ export function createRemoteHostWindows(
     // The list orders by this; a failed mark leaves the order as it was and is reported, the window stays.
     const touch: ConnectionsIdParams = { id };
     await core.call('remoteHosts/touch', touch).catch((error: unknown) => {
-      console.error(`[mixdog] remoteHosts/touch failed: ${error instanceof Error ? error.message : String(error)}`);
+      console.error(`[cactuscode] remoteHosts/touch failed: ${error instanceof Error ? error.message : String(error)}`);
     });
   };
 

@@ -1,6 +1,6 @@
 {
   "manifest": {
-    "binary": "mixdogd.exe",
+    "binary": "cactusd.exe",
     "binarySha256": "eabc67114d699e8f13ff4c1c5d27b46a04e2bb61bd929adade6a9b088e1a3bb5",
     "binaryBuilt": "2026-12-18T02:03:07.294Z",
     "builtFrom": {
@@ -27,11 +27,11 @@
       "lib/stage.mjs": "0b75a8d1d70e44dba12222bd79d2a30cec73eb17fb6e06890fef83f42efa5e4d"
     },
     "clientVersion": "1.5.7",
-    "source": "running mixdogd serve, isolated env (the public harness remote-protocol-chat-harness/lib, pinned above), driven over the WebSocket JSON-RPC protocol"
+    "source": "running cactusd serve, isolated env (the public harness remote-protocol-chat-harness/lib, pinned above), driven over the WebSocket JSON-RPC protocol"
   },
   "thread": "sess_85712_1797560051538_1797560051538_2971068156cf4ee3850c052687e6a0ba",
-  "project": "C:\\mixdog-chat-record\\refusals-SeYlA5\\ws\\a",
-  "unregistered": "C:\\mixdog-chat-record\\refusals-SeYlA5\\ws\\never-registered",
+  "project": "C:\\cactuscode-chat-record\\refusals-SeYlA5\\ws\\a",
+  "unregistered": "C:\\cactuscode-chat-record\\refusals-SeYlA5\\ws\\never-registered",
   "cases": [
     {
       "name": "abortSession-idle",
@@ -208,12 +208,12 @@
       "name": "startProjectTask-unknown",
       "call": "startProjectTask",
       "args": [
-        "C:\\mixdog-chat-record\\refusals-SeYlA5\\ws\\never-registered"
+        "C:\\cactuscode-chat-record\\refusals-SeYlA5\\ws\\never-registered"
       ],
       "request": {
         "method": "project/directory",
         "params": {
-          "path": "C:\\mixdog-chat-record\\refusals-SeYlA5\\ws\\never-registered",
+          "path": "C:\\cactuscode-chat-record\\refusals-SeYlA5\\ws\\never-registered",
           "owner": true
         }
       },

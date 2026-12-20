@@ -31,7 +31,7 @@ function fakeEncryption(available = true) {
 }
 
 function fixture(t, encryption = fakeEncryption()) {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-app-bound-key-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-app-bound-key-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const file = join(dir, APP_BOUND_KEY_FILE);
   return { dir, file, store: new AppBoundKeyStore(file, encryption) };

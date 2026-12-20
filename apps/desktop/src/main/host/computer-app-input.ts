@@ -1,7 +1,7 @@
 /**
  * `host/computer/appInput`: input into one of the desktop's own windows, delivered through its renderer's input channel
  * (`computer/host/input-dispatch-electron-*.ts`), so the window is never raised and the pointer never moves. The core
- * (`mixdog-tools` computer_app_owned.rs) reads the answer back as the result of an `act` step.
+ * (`cactuscode-tools` computer_app_owned.rs) reads the answer back as the result of an `act` step.
  *
  * A window that is not app-owned is -32602 (the core then sends the step to the helper); a window gone mid-delivery is
  * answered `window_gone`. `key` takes the helper's key grammar, `wheel` signed CSS-pixel deltas, and every point is in

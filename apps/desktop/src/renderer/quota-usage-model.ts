@@ -6,7 +6,7 @@ import { usageMoney } from './usage-format';
 import { roundUsagePercent } from './usage-percent';
 import { localDayKey, statsNumber, type Row } from './usage-stats-model';
 
-/** A limit window is valued at Mixdog's own rate over the whole limit at every
+/** A limit window is valued at CactusCode's own rate over the whole limit at every
  *  reading, so outside use never enters it; period totals stay totals. */
 export function quotaValue(row: Row, fullLimit = false): string {
   if (fullLimit) return row.costPerPercent == null ? '—' : usageMoney(statsNumber(row.costPerPercent) * 100);
@@ -15,18 +15,18 @@ export function quotaValue(row: Row, fullLimit = false): string {
 
 export function quotaValueBreakdown(row: Row): string {
   const outside = row.outsideCostUsd == null ? '—' : usageMoney(row.outsideCostUsd);
-  return `${t('Recorded value')}: ${usageMoney(row.costUsd)} · ${t('Outside Mixdog')}: ${outside}`;
+  return `${t('Recorded value')}: ${usageMoney(row.costUsd)} · ${t('Outside CactusCode')}: ${outside}`;
 }
 
 export function quotaUnattributedNote(): string {
   return t(
-    "Meter moved across an unmeasured gap or within this meter's observed jitter range, so it cannot be assigned to Mixdog or outside use."
+    "Meter moved across an unmeasured gap or within this meter's observed jitter range, so it cannot be assigned to CactusCode or outside use."
   );
 }
 
 export function quotaValueCaution(): string {
   return t(
-    'Estimates use Mixdog’s usage pattern. Different external models or continuous mixed use can change the result.'
+    'Estimates use CactusCode’s usage pattern. Different external models or continuous mixed use can change the result.'
   );
 }
 

@@ -37,7 +37,7 @@ test('a passage with blank lines stays one quote, its indented lines as they wer
 test('a refused send restores the quote as a block unless its session was deleted; acceptance consumes it', async () => {
   const { restore, document } = installTestDom(null, {
     html: '<!doctype html><html><body><div id="root"></div></body></html>',
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
     expose: ['Element', 'HTMLElement', 'Node', 'Event', 'CustomEvent'],
   });
   try {

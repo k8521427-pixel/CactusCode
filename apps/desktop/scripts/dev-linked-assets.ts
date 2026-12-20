@@ -114,7 +114,7 @@ export function otherDriveAssetHandler({ own, serves, headers }: OtherDriveAsset
  */
 export function otherDriveAssets(allowed: (config: ResolvedConfig, file: string) => boolean): Plugin {
   return {
-    name: 'mixdog-other-drive-assets',
+    name: 'cactuscode-other-drive-assets',
     apply: 'serve',
     configureServer(server) {
       const own = ownDrive();

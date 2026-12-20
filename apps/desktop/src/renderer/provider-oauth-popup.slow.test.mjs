@@ -60,7 +60,7 @@ async function openPage(t) {
       format: 'iife',
       jsx: 'automatic',
       outdir: 'provider-oauth-popup',
-      define: { 'process.env.NODE_ENV': '"production"', 'import.meta.url': '"http://mixdog.test/assets/index.js"' },
+      define: { 'process.env.NODE_ENV': '"production"', 'import.meta.url': '"http://cactuscode.test/assets/index.js"' },
       loader: { ...assets, '.jpg': 'dataurl', '.webm': 'file' },
       plugins: [noLazyChunks],
     }),
@@ -76,7 +76,7 @@ async function openPage(t) {
   await page.setViewport({ width: 1200, height: 900 });
   // The panel at the Settings dialog's content width.
   await page.setContent(
-    `<!doctype html><html data-mixdog-theme="basic"><head><style>${[styles, ...componentCss].join('\n')}</style></head>
+    `<!doctype html><html data-cactuscode-theme="basic"><head><style>${[styles, ...componentCss].join('\n')}</style></head>
     <body><div id="root" class="capability-settings-content" style="width:650px;margin:40px auto"></div></body></html>`
   );
   await page.addScriptTag({ content: bundle.outputFiles.find((file) => file.path.endsWith('.js')).text });
@@ -122,7 +122,7 @@ test('the provider sign-in popup shows only its own content over the provider ca
     await page.waitForSelector('.settings-oauth-dialog');
     for (const theme of ['basic', 'light']) {
       await page.evaluate((theme) => {
-        document.documentElement.dataset.mixdogTheme = theme;
+        document.documentElement.dataset.cactuscodeTheme = theme;
       }, theme);
       const { strays, plate, scrimOver } = await probePopup(page);
       assert.deepEqual(strays, [], `${name} (${theme}): nothing paints over the popup`);

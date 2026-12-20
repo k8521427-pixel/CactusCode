@@ -5,7 +5,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { restore } = installTestDom(null, {
   html: '<!doctype html><html><body><main></main></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'Event', 'Node', 'Element'],
   actEnvironment: false,
 });
@@ -561,9 +561,9 @@ test('reloading a clean buffer after a disk change applies an undoable edit and 
 });
 
 test('a paired device downloading a preview whole sees its bytes and can cancel it', async (t) => {
-  window.mixdogRemoteServer = 'https://relay.test';
+  window.cactuscodeRemoteServer = 'https://relay.test';
   t.after(() => {
-    delete window.mixdogRemoteServer;
+    delete window.cactuscodeRemoteServer;
   });
   let download = null;
   const api = {

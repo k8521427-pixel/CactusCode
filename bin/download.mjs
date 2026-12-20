@@ -196,7 +196,7 @@ const shown = (url) => `${url.origin}${url.pathname}`;
  * Writes the body at `url` (following redirects, never from https to http) to `file`, refusing a body that is not exactly
  * `length` bytes. `onProgress(bytes)` is called as it arrives.
  */
-export async function download({ url, file, length, env = process.env, timeoutMs = 60_000, userAgent = 'mixdog-runtime', onProgress = () => {} }) {
+export async function download({ url, file, length, env = process.env, timeoutMs = 60_000, userAgent = 'cactuscode-runtime', onProgress = () => {} }) {
   const ca = trustedCertificates(env);
   let current = new URL(url);
   for (let hop = 0; hop <= MAX_REDIRECTS; hop += 1) {

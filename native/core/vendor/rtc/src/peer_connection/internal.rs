@@ -1378,7 +1378,7 @@ impl RTCPeerConnection {
             .last()
             .map(RTCIceCandidate::from)
             .ok_or_else(|| Error::Other("local candidate missing after registration".to_owned()))?;
-        // mixdog: the rebuilt candidate has no relay protocol; the gatherer's is kept for the
+        // cactuscode: the rebuilt candidate has no relay protocol; the gatherer's is kept for the
         // event and the stats entry below.
         if rtc_candidate.typ == RTCIceCandidateType::Relay {
             rtc_candidate.relay_protocol = relay_protocol;

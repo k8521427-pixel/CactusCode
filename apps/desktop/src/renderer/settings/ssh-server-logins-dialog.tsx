@@ -45,7 +45,7 @@ export function useServerLogins(hostId: string) {
       true,
       true
     );
-    const stopLink = followSettingsReadConnection(window.mixdogDesktop, recovery);
+    const stopLink = followSettingsReadConnection(window.cactuscodeDesktop, recovery);
     reread.current = recovery.replace;
     window.addEventListener('focus', recovery.replace);
     return () => {

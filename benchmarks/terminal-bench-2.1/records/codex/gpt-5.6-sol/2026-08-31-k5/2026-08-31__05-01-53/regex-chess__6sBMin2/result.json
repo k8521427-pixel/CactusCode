@@ -2,7 +2,7 @@
     "id": "8e65a8a6-d95b-487c-a1b6-71e404cbe000",
     "task_name": "terminal-bench/regex-chess",
     "trial_name": "regex-chess__6sBMin2",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/regex-chess__6sBMin2",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/regex-chess__6sBMin2",
     "task_id": {
         "org": "terminal-bench",
         "name": "regex-chess",

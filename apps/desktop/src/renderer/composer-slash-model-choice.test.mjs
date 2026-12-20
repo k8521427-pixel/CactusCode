@@ -5,7 +5,7 @@ test('/model counts as a model choice only when it picks a different model', asy
   const { createSlashExecutor } = await import('./composer-slash-executor.ts');
   const previousWindow = globalThis.window;
   globalThis.window = {
-    mixdogDesktop: {
+    cactuscodeDesktop: {
       listProviderModels: async () => [
         { provider: 'openai', model: 'gpt-6-sol', display: 'Sol' },
         { provider: 'openai', model: 'gpt-6-astra', display: 'Astra' },

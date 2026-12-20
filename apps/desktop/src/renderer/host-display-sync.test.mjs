@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { installTestDom } from './test-support/test-dom.mjs';
 
-const THEME_KEY = 'mixdog.desktop-theme-preference';
-const LANGUAGE_KEY = 'mixdog.desktop.ui-language.v1';
+const THEME_KEY = 'cactuscode.desktop-theme-preference';
+const LANGUAGE_KEY = 'cactuscode.desktop.ui-language.v1';
 
 const { setDesktopThemePreference, getDesktopThemePreference } = await import('./desktop-theme.ts');
 const { setUiLanguagePreference, getUiLanguagePreference } = await import('./i18n.ts');
@@ -28,7 +28,7 @@ test('a browser with no local choice adopts the host theme and language', (t) =>
   const { reloads, reload } = recorder();
   applyHostDisplayPreferences({ theme: 'white', language: 'ko' }, reload);
   assert.equal(getDesktopThemePreference(), 'white');
-  assert.equal(window.document.documentElement.dataset.mixdogTheme, 'light');
+  assert.equal(window.document.documentElement.dataset.cactuscodeTheme, 'light');
   assert.equal(getUiLanguagePreference(), 'ko');
   assert.equal(reloads.length, 1, 'a different language reloads once');
   // After the reload the adopted language is the stored one: nothing more to do.

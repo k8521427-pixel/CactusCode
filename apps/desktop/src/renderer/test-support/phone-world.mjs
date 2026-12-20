@@ -195,12 +195,12 @@ function createPageSurface({ hidden, origin, deviceId, store, timerApi, log }) {
     ...timerApi,
   });
   window.window = window;
-  window.addEventListener('mixdog:remote-connection-state', () => {
+  window.addEventListener('cactuscode:remote-connection-state', () => {
     const data = document.documentElement.dataset;
-    log({ ev: 'state', state: data.mixdogRemoteConnection ?? null, desktop: data.mixdogRemoteDesktop ?? null });
+    log({ ev: 'state', state: data.cactuscodeRemoteConnection ?? null, desktop: data.cactuscodeRemoteDesktop ?? null });
   });
-  window.addEventListener('mixdog:remote-pairing-invalid', (event) => log({ ev: 'pairing-invalid', message: event.detail }));
-  window.addEventListener('mixdog:remote-reconnected', () => log({ ev: 'reconnected' }));
+  window.addEventListener('cactuscode:remote-pairing-invalid', (event) => log({ ev: 'pairing-invalid', message: event.detail }));
+  window.addEventListener('cactuscode:remote-reconnected', () => log({ ev: 'reconnected' }));
   const localStorage = {
     getItem: (key) => (store.has(key) ? store.get(key) : null),
     setItem: (key, value) => void store.set(key, String(value)),
@@ -286,7 +286,7 @@ export async function createPhoneWorld({ tree, dialect, random = () => 0.5, pair
     [keys.e2eeSecret, material.pairingSecret],
     [keys.browserId, 'browser-1'],
     [keys.server, origin],
-    ...(installed ? [['mixdog.directBrowser', '1']] : []),
+    ...(installed ? [['cactuscode.directBrowser', '1']] : []),
     ...(paired ? [[keys.paired, '1']] : []),
   ]);
 

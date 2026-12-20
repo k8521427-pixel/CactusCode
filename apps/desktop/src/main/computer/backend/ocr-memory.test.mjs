@@ -10,7 +10,7 @@ import { powershellHostProgram } from './program.ts';
 test('OCR decodes generated pixels without creating screenshot files', {
   skip: process.platform !== 'win32' && 'Windows only',
 }, async (t) => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-ocr-memory-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-ocr-memory-'));
   try {
     await writeFile(join(directory, 'host.ps1'), powershellHostProgram());
     const script = `
@@ -88,7 +88,7 @@ try {
       for (const word of outcome.result.words) assert.ok(word.x + word.width <= 240 && word.y + word.height <= 80);
     }
     assert.equal(
-      (await readdir(directory)).some((name) => name.startsWith('mixdog-ocr-')),
+      (await readdir(directory)).some((name) => name.startsWith('cactuscode-ocr-')),
       false
     );
     await t.test('Windows OCR recognizes the generated text', (recognition) => {

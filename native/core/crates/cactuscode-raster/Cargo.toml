@@ -1,0 +1,34 @@
+[package]
+name = "cactuscode-raster"
+version = "0.0.0"
+edition.workspace = true
+publish.workspace = true
+description = "The raster operations of the Office stack that sharp (libvips) did: decode, resize with every fit and kernel, crop, extend, composite, greyscale, trim and channel statistics over RGBA8 pixels"
+
+[lints]
+workspace = true
+
+[dependencies]
+image = { workspace = true }
+cactuscode-imaging = { workspace = true }
+cactuscode-rt = { workspace = true }
+cactuscode-workspace-hack = { version = "0.1", path = "../cactuscode-workspace-hack" }
+cactuscode-fonts = { workspace = true }
+cactuscode-fsio = { workspace = true }
+tiny-skia = { workspace = true }
+ttf-parser = { workspace = true }
+resvg = { version = "=0.45.1", default-features = false, features = ["text", "system-fonts", "raster-images"] }
+
+[dev-dependencies]
+base64 = { workspace = true }
+flate2 = { workspace = true }
+cactuscode-testkit = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+# Every workspace crate this crate's tests build, with its test-only features, so a test build has one feature set
+# whatever packages are selected (<build-tools>\unify-test-features.py).
+cactuscode-fsio = { workspace = true, features = ["elide-syncs"] }
+cactuscode-js = { workspace = true, features = ["prefilter-probe"] }
+cactuscode-rt = { workspace = true, features = ["test-support", "virtual-clock"] }
+cactuscode-image-egress = { workspace = true, features = ["test-support"] }
+cactuscode-imaging = { workspace = true, features = ["test-support"] }

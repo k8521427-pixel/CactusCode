@@ -1,7 +1,7 @@
 import { SUPPORTED_UI_LANGUAGES, type UiLanguage } from './ui-language';
 
 /** localStorage key of the desktop theme preference (renderer + host reader). */
-export const DESKTOP_THEME_PREFERENCE_KEY = 'mixdog.desktop-theme-preference';
+export const DESKTOP_THEME_PREFERENCE_KEY = 'cactuscode.desktop-theme-preference';
 
 /** What the host PC's own window currently shows, for paired browsers that
  *  have not chosen a theme/language on their own device. `null` = unknown. */

@@ -10,7 +10,7 @@ import test from 'node:test';
 import { exportTabBytes } from './host-export-path.ts';
 import { createVisualizeService } from './service.ts';
 
-const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-device-export-')));
+const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-device-export-')));
 const cwd = join(root, 'project');
 const scratch = join(root, 'tmp');
 for (const folder of [cwd, scratch]) mkdirSync(folder);

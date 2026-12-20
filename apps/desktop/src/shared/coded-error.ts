@@ -69,7 +69,7 @@ export function errorParams(error: unknown): CodedErrorParams | undefined {
   return codedErrorParams(codedErrorCode(error), carriedErrorDetails(error, TRAILER_CODES));
 }
 
-const IPC_ERROR_KEY = '__mixdogIpcError';
+const IPC_ERROR_KEY = '__cactuscodeIpcError';
 
 export interface IpcErrorEnvelope {
   [IPC_ERROR_KEY]: { code: string; message: string; params?: CodedErrorParams };

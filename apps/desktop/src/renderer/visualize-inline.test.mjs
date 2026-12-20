@@ -62,7 +62,7 @@ test('a remote client builds scripted inline pages from the content in the tab s
   assert.match(chart.srcdoc, /id="option">\{"series":\[\]\}</);
   const html = await remoteInlinePageSource({ kind: 'html', source: '<p>sketch</p>' });
   assert.equal(html.kind, 'html');
-  assert.ok(html.srcdoc.startsWith('<style data-mixdog-theme>') && html.srcdoc.endsWith('<p>sketch</p>'));
+  assert.ok(html.srcdoc.startsWith('<style data-cactuscode-theme>') && html.srcdoc.endsWith('<p>sketch</p>'));
   // No library, no page: the caller falls back to the static render.
   await assert.rejects(
     remoteInlinePageSource({ kind: 'chart', source: '{}' }, async () => {

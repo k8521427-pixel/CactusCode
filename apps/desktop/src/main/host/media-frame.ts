@@ -1,6 +1,6 @@
 /**
  * X17 host media frame (SPEC §4.1): 16-byte big-endian header, then the
- * payload. Layout mirrors `mixdog-app-protocol::media`.
+ * payload. Layout mirrors `cactuscode-app-protocol::media`.
  */
 export const MEDIA_HEADER_LEN = 16;
 export const MEDIA_PURPOSE_BROWSER_VIEW = 1;

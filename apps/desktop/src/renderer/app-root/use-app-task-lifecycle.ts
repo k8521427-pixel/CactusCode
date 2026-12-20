@@ -27,7 +27,7 @@ import { recordNavigationVisit, type NavigationHistory } from '../navigation-his
 import { PANE_SPLIT_SHORTCUT } from '../app-workspace-shortcuts';
 import { modalDialogPresented } from '../surface-input-focus';
 
-export const LAST_SESSION_KEY = 'mixdog.desktop-last-session.v1';
+export const LAST_SESSION_KEY = 'cactuscode.desktop-last-session.v1';
 
 /** The first state of a session this window's own operation created (a new task's start, a fork), as that operation answered. */
 export function seedCreatedSessionLane(sessionId: string, next: SessionSnapshot | null): void {
@@ -183,7 +183,7 @@ export function useAppTaskLifecycle({
   const activateSelection = useCallback(
     (nextSelection: NavigationSelection, title: string, replaceKey = '') => {
       try {
-        window.mixdogDesktop?.perfLog?.(
+        window.cactuscodeDesktop?.perfLog?.(
           `selection-commit kind=${nextSelection.kind}` +
             ` target=${nextSelection.kind === 'session' ? nextSelection.id : '(none)'}`
         );
@@ -382,7 +382,7 @@ export function useAppTaskLifecycle({
   );
 
   const synchronizeActualHost = useCallback(async () => {
-    const actual = (await window.mixdogDesktop?.getSnapshot().catch(() => null)) ?? null;
+    const actual = (await window.cactuscodeDesktop?.getSnapshot().catch(() => null)) ?? null;
     applySnapshot(actual);
     const state = actual && typeof actual === 'object' ? (actual as Snapshot) : null;
     const actualProject = String(state?.currentProject || state?.project || '');
@@ -424,7 +424,7 @@ export function useAppTaskLifecycle({
 
   const replaceWithInheritedSession = useStableEvent(
     async (sourceSessionId: string, route: DesktopModelSelection, options?: { compact: boolean }) => {
-      const api = window.mixdogDesktop;
+      const api = window.cactuscodeDesktop;
       if (typeof api?.inheritSession !== 'function') {
         throw new Error(t('Session inheritance is unavailable on this surface.'));
       }

@@ -5,7 +5,7 @@ import { useBlobPreviewLease, useMediaSessionEpoch } from './remote-file-preview
 import { isRemoteHostRenderer } from './remote-ui-projection';
 
 export interface LocalImagePreview {
-  /** `mixdog-media://` preview URL (a blob: URL over remote); '' until resolved. */
+  /** `cactuscode-media://` preview URL (a blob: URL over remote); '' until resolved. */
   url: string;
   target: ResolvedLocalLink | null;
   /** The file cannot be previewed (or there is no desktop API to do so). */
@@ -30,7 +30,7 @@ export function useRemoteHostImageUrl(path: string): string {
   const blobLease = useBlobPreviewLease(currentUrl, refreshRevokedBlob);
   // biome-ignore lint/correctness/useExhaustiveDependencies: mediaSession and blobRefresh only re-trigger the resolve.
   useEffect(() => {
-    const api = window.mixdogDesktop;
+    const api = window.cactuscodeDesktop;
     if (!path || !isRemoteHostRenderer() || !api?.resolveLocalPaths || !api.previewProjectFile) return;
     let active = true;
     void api
@@ -69,7 +69,7 @@ export function useLocalImagePreview(project: string, path: string, sessionId = 
   const blobLease = useBlobPreviewLease(active ? current.url : '', refreshRevokedBlob);
   // biome-ignore lint/correctness/useExhaustiveDependencies: mediaSession and blobRefresh only re-trigger the resolve.
   useEffect(() => {
-    const previewFile = window.mixdogDesktop?.previewProjectFile;
+    const previewFile = window.cactuscodeDesktop?.previewProjectFile;
     if (!previewFile) {
       setState({ key, value: { ...PENDING, unavailable: true } });
       return;

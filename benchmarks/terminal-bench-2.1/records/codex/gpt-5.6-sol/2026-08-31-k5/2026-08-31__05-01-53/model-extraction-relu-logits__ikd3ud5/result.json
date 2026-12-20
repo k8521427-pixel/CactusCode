@@ -2,7 +2,7 @@
     "id": "506eb518-d599-4415-b249-5a1c10bf5192",
     "task_name": "terminal-bench/model-extraction-relu-logits",
     "trial_name": "model-extraction-relu-logits__ikd3ud5",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/model-extraction-relu-logits__ikd3ud5",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/model-extraction-relu-logits__ikd3ud5",
     "task_id": {
         "org": "terminal-bench",
         "name": "model-extraction-relu-logits",

@@ -26,9 +26,9 @@ async function requestShellJob(
 ): Promise<ReturnType<typeof shellStopOutcome>> {
   try {
     if (kind === 'release') {
-      return (await window.mixdogDesktop.releaseShellJob?.(sessionId, taskId))?.released === true ? 'done' : 'failed';
+      return (await window.cactuscodeDesktop.releaseShellJob?.(sessionId, taskId))?.released === true ? 'done' : 'failed';
     }
-    return shellStopOutcome(await window.mixdogDesktop.stopShellJob?.(sessionId, taskId));
+    return shellStopOutcome(await window.cactuscodeDesktop.stopShellJob?.(sessionId, taskId));
   } catch {
     return 'failed';
   }

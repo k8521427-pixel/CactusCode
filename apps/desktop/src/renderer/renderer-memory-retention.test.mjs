@@ -200,7 +200,7 @@ test('the lane store forgets a session on lane teardown and on an uncached unmou
 test('a deleted session drops its failed-thumbnail and live-turn records', async () => {
   globalThis.window ??= {};
   const calls = [];
-  globalThis.window.mixdogDesktop = {
+  globalThis.window.cactuscodeDesktop = {
     readAttachmentThumbnail: (ref) => {
       calls.push(ref);
       return Promise.resolve(null);
@@ -238,7 +238,7 @@ test('a deleted session drops its failed-thumbnail and live-turn records', async
 test('a hidden utility dock neither subscribes nor re-renders on snapshot updates, keeps no snapshot, and shows the current one again', async (t) => {
   const { root } = installTestDom(t, {
     rootId: 'root',
-    jsdom: { url: 'https://mixdog.test/', pretendToBeVisual: true },
+    jsdom: { url: 'https://cactuscode.test/', pretendToBeVisual: true },
     expose: ['Node', 'HTMLElement', 'HTMLInputElement', 'Event', 'KeyboardEvent', 'navigator'],
     globals: {
       React,
@@ -249,7 +249,7 @@ test('a hidden utility dock neither subscribes nor re-renders on snapshot update
       },
     },
   });
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listProjectDir: async () => [],
     listProjects: async () => [],
     gitStatus: async () => null,
@@ -293,7 +293,7 @@ test('a hidden utility dock neither subscribes nor re-renders on snapshot update
         contentReady: true,
       })
     );
-  t.after(() => delete window.mixdogDesktop);
+  t.after(() => delete window.cactuscodeDesktop);
 
   // With no project of its own, the dock's project is the snapshot's: hiding it must not drop its file tree.
   const unprojected = () => /Open a project to browse its files/.test(document.body.textContent);

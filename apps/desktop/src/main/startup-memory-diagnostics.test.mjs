@@ -76,7 +76,7 @@ function readJsonl(filePath) {
 }
 
 test('records once per startup milestone off the critical path with Electron-only scope and noncoverage correlation', async (t) => {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-startup-mem-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-startup-mem-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const logPath = join(dir, 'desktop-diagnostics.jsonl');
 
@@ -159,7 +159,7 @@ test('records once per startup milestone off the critical path with Electron-onl
 });
 
 test('early daemon-service-ready before app.whenReady preserves early boot events and defers sampling until ready', async (t) => {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-startup-mem-early-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-startup-mem-early-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const logPath = join(dir, 'desktop-diagnostics.jsonl');
 

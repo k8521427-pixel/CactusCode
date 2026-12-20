@@ -2,7 +2,7 @@
 import { appendFileSync } from 'node:fs';
 import { relative } from 'node:path';
 
-export const FAILURE_RECORDS_ENV = 'MIXDOG_TEST_FAILURE_RECORDS';
+export const FAILURE_RECORDS_ENV = 'CACTUSCODE_TEST_FAILURE_RECORDS';
 
 // Every child process a test process starts is logged beside its spawn's
 // failure records (scripts/lib/test-spawn-ledger.mjs), so the runner can tell

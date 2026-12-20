@@ -681,7 +681,7 @@ const core = {
 
 // What the renderer writes to the desktop diagnostics file.
 const diagnostics = [];
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   previewSession: async () => null,
   rendererDiagnostic: (entry) => diagnostics.push(entry),
   // A card's own answer: the core takes the request off the session and accepts it.
@@ -1475,10 +1475,10 @@ window.rig = {
   skin(tint) {
     const root = document.documentElement;
     if (tint) {
-      root.setAttribute('data-mixdog-skin', 'rig');
+      root.setAttribute('data-cactuscode-skin', 'rig');
       root.style.setProperty('--mx-skin-tint', tint);
     } else {
-      root.removeAttribute('data-mixdog-skin');
+      root.removeAttribute('data-cactuscode-skin');
       root.style.removeProperty('--mx-skin-tint');
     }
   },

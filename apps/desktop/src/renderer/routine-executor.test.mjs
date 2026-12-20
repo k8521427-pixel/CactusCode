@@ -143,7 +143,7 @@ test('a schedule clears its executor by picking None', async (t) => {
 });
 
 const HOOK = { name: 'issues', instructions: 'Triage', enabled: true, secretSet: true, parser: 'github' };
-const hookSetup = (hook) => ({ webhook: { publicUrl: 'https://hooks.mixdog.test' }, webhooks: [hook] });
+const hookSetup = (hook) => ({ webhook: { publicUrl: 'https://hooks.cactuscode.test' }, webhooks: [hook] });
 
 test('a webhook sets its executor from the editor', async (t) => {
   const saves = await mount(t, WebhooksPane, hookSetup(HOOK), 'saveWebhook');

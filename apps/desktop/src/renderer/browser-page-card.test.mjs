@@ -109,7 +109,7 @@ async function withCardDom(run) {
 const FAVICON = 'data:image/png;base64,AAAA';
 const SHOT = 'data:image/jpeg;base64,BBBB';
 const identities = {
-  'https://github.com/mixdog/mixdog/pull/412': {
+  'https://github.com/cactuscode/cactuscode/pull/412': {
     title: 'Composer island · Pull Request #412',
     favicon: FAVICON,
     thumbnail: SHOT,
@@ -120,7 +120,7 @@ const identities = {
 function withIdentityCard(url, run) {
   return withCardDom(async ({ dom, root }) => {
     const asked = [];
-    dom.window.mixdogDesktop = {
+    dom.window.cactuscodeDesktop = {
       browserPageIdentity: async (asking) => {
         asked.push(asking);
         return identities[asking] ? { url: asking, ...identities[asking] } : null;
@@ -147,12 +147,12 @@ function withIdentityCard(url, run) {
 }
 
 test('the card with a screenshot shows the thumbnail, site icon and host, title and path', () =>
-  withIdentityCard('https://github.com/mixdog/mixdog/pull/412', async ({ card }) => {
+  withIdentityCard('https://github.com/cactuscode/cactuscode/pull/412', async ({ card }) => {
     assert.equal(card.querySelector('.transcript-browser-page-thumb img')?.getAttribute('src'), SHOT);
     assert.equal(card.querySelector('.transcript-browser-page-site img')?.getAttribute('src'), FAVICON);
     assert.equal(card.querySelector('.transcript-browser-page-site').textContent, 'github.com');
     assert.equal(card.querySelector('b').textContent, 'Composer island · Pull Request #412');
-    assert.equal(card.querySelector('small').textContent, '/mixdog/mixdog/pull/412');
+    assert.equal(card.querySelector('small').textContent, '/cactuscode/cactuscode/pull/412');
     assert.equal(card.querySelector('button').textContent, 'Open');
   }));
 
@@ -234,7 +234,7 @@ test('the page card names the page and its button reveals the pane and delivers 
 test('Ctrl/Cmd-click and middle-click on the page card go to the system browser, not the pane', () =>
   withRevealedPageCard(async ({ dom, revealed }) => {
     const external = [];
-    dom.window.mixdogDesktop = { openExternal: async (url) => void external.push(url) };
+    dom.window.cactuscodeDesktop = { openExternal: async (url) => void external.push(url) };
     const openButton = () => dom.window.document.querySelector('.transcript-browser-page button');
     for (const init of [{ ctrlKey: true }, { metaKey: true }]) {
       await act(async () => openButton().dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true, ...init })));
@@ -256,7 +256,7 @@ test('right-click on the page card shows the web link menu with its visible head
     assert.equal(dom.window.document.querySelector('.dock-scm-context-heading')?.textContent, 'Open in');
     assert.deepEqual(
       [...dom.window.document.querySelectorAll('[role="menu"] [role="menuitem"]')].map((el) => el.textContent),
-      ['Mixdog Browser', 'Mixdog Browser (New Tab)', 'System Browser', 'Copy link', 'Save link as…']
+      ['CactusCode Browser', 'CactusCode Browser (New Tab)', 'System Browser', 'Copy link', 'Save link as…']
     );
     await act(async () =>
       dom.window.document.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'Escape' }))
@@ -268,7 +268,7 @@ test('the thumbnail slot is the same box before the picture, once it arrives lat
     const url = 'https://late.example.com/shot';
     const SHOT = 'data:image/jpeg;base64,CCCC';
     let deliver;
-    dom.window.mixdogDesktop = {
+    dom.window.cactuscodeDesktop = {
       browserPageIdentity: () =>
         new Promise((resolve) => {
           deliver = resolve;

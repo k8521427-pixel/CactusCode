@@ -39,7 +39,7 @@ export function freePort() {
  */
 export async function prepareCore({ coreExe, desktopDir, repoRoot, isoRoot, ortLibrary, log = console.log }) {
   const dir = join(isoRoot, 'core');
-  const staged = join(dir, process.platform === 'win32' ? 'mixdogd.exe' : 'mixdogd');
+  const staged = join(dir, process.platform === 'win32' ? 'cactusd.exe' : 'cactusd');
   const st = statSync(coreExe);
   const marker = join(dir, 'source.json');
   const want = { path: coreExe, size: st.size, mtimeMs: st.mtimeMs };
@@ -69,8 +69,8 @@ export async function prepareCore({ coreExe, desktopDir, repoRoot, isoRoot, ortL
 export function starterEnv({ coreExe, isoRoot, electronDist, parent = process.env }) {
   const env = { ...parent };
   delete env.ELECTRON_RUN_AS_NODE;
-  env.MIXDOGD_BIN = coreExe;
-  env.MIXDOG_DEV_ISOLATED_ROOT = isoRoot;
+  env.CACTUSD_BIN = coreExe;
+  env.CACTUSCODE_DEV_ISOLATED_ROOT = isoRoot;
   // Never run electron's install.js against a shared node_modules: a named binary is used where it is.
   if (electronDist) env.ELECTRON_OVERRIDE_DIST_PATH = electronDist;
   return env;
@@ -150,7 +150,7 @@ export function instanceController({
     logs,
     /**
      * Starts the instance. `inspectorPort` is the dev Electron main's V8 inspector; `config` is laid over the seeded
-     * mixdog-config.json before the core starts.
+     * cactuscode-config.json before the core starts.
      */
     async start({ inspectorPort, config, passEnv, ttlMinutes = 90 }) {
       mkdirSync(logs, { recursive: true });
@@ -261,7 +261,7 @@ export function collect(info, outDir, log = console.log) {
   };
   tryCopy(join(info.dataDir, 'history'), join(outDir, 'history'), true);
   tryCopy(info.logPath, join(outDir, 'launcher.log'));
-  tryCopy(join(info.dataDir, 'mixdog-config.json'), join(outDir, 'mixdog-config.json'));
+  tryCopy(join(info.dataDir, 'cactuscode-config.json'), join(outDir, 'cactuscode-config.json'));
   tryCopy(join(info.profile, 'runtime', 'daemon.json'), join(outDir, 'daemon.json'));
   return copied;
 }

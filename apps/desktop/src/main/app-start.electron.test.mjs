@@ -1,6 +1,6 @@
-// Starts the BUILT app (out/main) against a real `mixdogd`, with its window held off every display, and checks the boot
+// Starts the BUILT app (out/main) against a real `cactusd`, with its window held off every display, and checks the boot
 // diagnostics: the main process reached the core, the renderer finished its handshake, and no module failed to load.
-// Needs `npm run build` and MIXDOGD_BIN (a built mixdogd). Everything the app writes goes under one throwaway folder.
+// Needs `npm run build` and CACTUSD_BIN (a built cactusd). Everything the app writes goes under one throwaway folder.
 import assert from 'node:assert/strict';
 import { spawn, execFile } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
@@ -79,18 +79,18 @@ function readEvents(path) {
     });
 }
 
-test('the built app starts against mixdogd with its window held off every display, the renderer is ready and no module fails to load', {
+test('the built app starts against cactusd with its window held off every display, the renderer is ready and no module fails to load', {
   timeout: 240_000,
   skip: process.platform !== 'win32' && 'Windows only',
 }, async () => {
-  const bin = process.env.MIXDOGD_BIN;
-  assert.ok(bin && existsSync(bin), `MIXDOGD_BIN must name a built mixdogd (got ${JSON.stringify(bin)})`);
+  const bin = process.env.CACTUSD_BIN;
+  assert.ok(bin && existsSync(bin), `CACTUSD_BIN must name a built cactusd (got ${JSON.stringify(bin)})`);
   assert.ok(
     existsSync(join(APP_DIR, 'out', 'main', 'index.js')),
     `the app is not built: run "npm run build" in ${APP_DIR}`
   );
 
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-app-start-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-app-start-'));
   const home = join(root, 'home');
   const dataDir = join(root, 'data');
   const runtimeRoot = join(root, 'runtime');
@@ -98,7 +98,7 @@ test('the built app starts against mixdogd with its window held off every displa
   const temp = join(root, 'tmp');
   const installDir = join(root, 'core');
   for (const dir of [home, dataDir, runtimeRoot, userData, temp, installDir]) await mkdir(dir, { recursive: true });
-  const coreBin = join(installDir, 'mixdogd.exe');
+  const coreBin = join(installDir, 'cactusd.exe');
   await copyFile(bin, coreBin);
   await writeDevInstall({
     exe: coreBin,
@@ -118,13 +118,13 @@ test('the built app starts against mixdogd with its window held off every displa
     LOCALAPPDATA: join(home, 'AppData', 'Local'),
     TEMP: temp,
     TMP: temp,
-    MIXDOG_HOME: join(home, '.mixdog'),
-    MIXDOG_DATA_DIR: dataDir,
-    MIXDOG_RUNTIME_ROOT: runtimeRoot,
-    MIXDOG_DESKTOP_USER_DATA: userData,
-    MIXDOG_DESKTOP_HIDDEN_WINDOW: '1',
-    MIXDOG_BOOT_SCENARIO: 'app-start-check',
-    MIXDOGD_BIN: coreBin,
+    CACTUSCODE_HOME: join(home, '.cactuscode'),
+    CACTUSCODE_DATA_DIR: dataDir,
+    CACTUSCODE_RUNTIME_ROOT: runtimeRoot,
+    CACTUSCODE_DESKTOP_USER_DATA: userData,
+    CACTUSCODE_DESKTOP_HIDDEN_WINDOW: '1',
+    CACTUSCODE_BOOT_SCENARIO: 'app-start-check',
+    CACTUSD_BIN: coreBin,
   };
   delete env.ELECTRON_RUN_AS_NODE;
 

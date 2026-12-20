@@ -2,10 +2,10 @@ import type { DesktopApi, DesktopLocalPathEntry } from '../shared/contract';
 import { localFileMimeTypeForPath } from '../shared/local-files';
 import { rangeBytes } from './remote-file-range';
 
-export const MIXDOG_PROJECT_PATHS_MIME = 'application/x-mixdog-project-paths';
-export const MIXDOG_ABSOLUTE_PATHS_MIME = 'application/x-mixdog-folder-paths';
+export const CACTUSCODE_PROJECT_PATHS_MIME = 'application/x-cactuscode-project-paths';
+export const CACTUSCODE_ABSOLUTE_PATHS_MIME = 'application/x-cactuscode-folder-paths';
 
-type MixdogFileDragPayload =
+type CactusCodeFileDragPayload =
   | { kind: 'project'; projectPath: string; paths: string[] }
   | { kind: 'absolute'; paths: string[] };
 
@@ -27,7 +27,7 @@ function cleanStringPaths(value: unknown): string[] {
 
 function dataTransferHasPathPayload(transfer: DataTransfer): boolean {
   const types = transferTypes(transfer);
-  return types.includes(MIXDOG_PROJECT_PATHS_MIME) || types.includes(MIXDOG_ABSOLUTE_PATHS_MIME);
+  return types.includes(CACTUSCODE_PROJECT_PATHS_MIME) || types.includes(CACTUSCODE_ABSOLUTE_PATHS_MIME);
 }
 
 export function dataTransferHasLocalFiles(transfer: DataTransfer): boolean {
@@ -70,10 +70,10 @@ export function onWindowDragExit(left: () => void, ended: () => void = left): ()
   };
 }
 
-export function readFileDragPayload(transfer: DataTransfer): MixdogFileDragPayload | null {
-  if (transferTypes(transfer).includes(MIXDOG_PROJECT_PATHS_MIME)) {
+export function readFileDragPayload(transfer: DataTransfer): CactusCodeFileDragPayload | null {
+  if (transferTypes(transfer).includes(CACTUSCODE_PROJECT_PATHS_MIME)) {
     try {
-      const value = JSON.parse(transfer.getData(MIXDOG_PROJECT_PATHS_MIME) || '{}');
+      const value = JSON.parse(transfer.getData(CACTUSCODE_PROJECT_PATHS_MIME) || '{}');
       const projectPath = String(value?.projectPath || '').trim();
       const paths = cleanStringPaths(value?.paths);
       if (projectPath && paths.length) return { kind: 'project', projectPath, paths };
@@ -81,9 +81,9 @@ export function readFileDragPayload(transfer: DataTransfer): MixdogFileDragPaylo
       return null;
     }
   }
-  if (transferTypes(transfer).includes(MIXDOG_ABSOLUTE_PATHS_MIME)) {
+  if (transferTypes(transfer).includes(CACTUSCODE_ABSOLUTE_PATHS_MIME)) {
     try {
-      const paths = cleanStringPaths(JSON.parse(transfer.getData(MIXDOG_ABSOLUTE_PATHS_MIME) || '[]'));
+      const paths = cleanStringPaths(JSON.parse(transfer.getData(CACTUSCODE_ABSOLUTE_PATHS_MIME) || '[]'));
       if (paths.length) return { kind: 'absolute', paths };
     } catch {
       return null;
@@ -99,7 +99,7 @@ function joinProjectPath(root: string, rel: string): string {
   return `${root.replace(/[\\/]+$/, '')}${separator}${cleanRel.replace(/\//g, separator)}`;
 }
 
-export function absolutePathsForDragPayload(payload: MixdogFileDragPayload | null): string[] {
+export function absolutePathsForDragPayload(payload: CactusCodeFileDragPayload | null): string[] {
   if (!payload) return [];
   if (payload.kind === 'absolute') return payload.paths;
   return payload.paths.map((path) => joinProjectPath(payload.projectPath, path)).filter(Boolean);
@@ -108,7 +108,7 @@ export function absolutePathsForDragPayload(payload: MixdogFileDragPayload | nul
 export function droppedLocalPaths(transfer: DataTransfer): string[] {
   const custom = absolutePathsForDragPayload(readFileDragPayload(transfer));
   const native = Array.from(transfer.files ?? [])
-    .map((file) => window.mixdogDesktop?.folderPathForFile?.(file) || '')
+    .map((file) => window.cactuscodeDesktop?.folderPathForFile?.(file) || '')
     .filter(Boolean);
   return [...new Set([...custom, ...native])].slice(0, 100);
 }

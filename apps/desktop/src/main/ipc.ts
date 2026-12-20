@@ -395,7 +395,7 @@ export function registerDesktopIpc(
   });
 
   const stateBridge = new DesktopStateBridge({ window, host, handle, updater });
-  // The renderer's direct lane: `window.mixdogCorePort.open({slot})` (preload/core-port.ts) asks for the port.
+  // The renderer's direct lane: `window.cactuscodeCorePort.open({slot})` (preload/core-port.ts) asks for the port.
   if (corePort) {
     handle(CORE_PORT_OPEN_CHANNEL, (event, options) => {
       const slot: CoreSlot = (options as { slot?: unknown } | null | undefined)?.slot === 'pc' ? 'pc' : 'primary';

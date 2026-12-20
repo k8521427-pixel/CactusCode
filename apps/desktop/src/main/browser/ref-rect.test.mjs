@@ -16,7 +16,7 @@ function rectHarness(box) {
     right: box.left + box.width,
     bottom: box.top + box.height,
   });
-  dom.window.__mixdogAgentSnapshot = { id: 'p1-s1', refs: new Map([['p1-s1-e1', { element, frames: [] }]]) };
+  dom.window.__cactuscodeAgentSnapshot = { id: 'p1-s1', refs: new Map([['p1-s1-e1', { element, frames: [] }]]) };
   return dom;
 }
 

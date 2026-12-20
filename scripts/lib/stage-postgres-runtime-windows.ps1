@@ -1,4 +1,4 @@
-function Get-MixdogDumpBin {
+function Get-CactusCodeDumpBin {
     param(
         [Parameter(Mandatory = $true)]
         [string]$VsWhere
@@ -17,7 +17,7 @@ function Get-MixdogDumpBin {
     return $DumpBin
 }
 
-function Get-MixdogImportedDllNames {
+function Get-CactusCodeImportedDllNames {
     param(
         [Parameter(Mandatory = $true)]
         [string]$DumpBin,
@@ -41,7 +41,7 @@ function Get-MixdogImportedDllNames {
     )
 }
 
-function Stage-MixdogWindowsPgRuntime {
+function Stage-CactusCodeWindowsPgRuntime {
     param(
         [Parameter(Mandatory = $true)]
         [string]$PgRoot,
@@ -86,7 +86,7 @@ function Stage-MixdogWindowsPgRuntime {
         $RequiredImages += $Entry.Value
     }
 
-    $DumpBin = Get-MixdogDumpBin -VsWhere $VsWhere
+    $DumpBin = Get-CactusCodeDumpBin -VsWhere $VsWhere
     $PgDllByName = @{}
     Get-ChildItem -Path "$PgBin\*.dll" -File | ForEach-Object {
         $PgDllByName[$_.Name.ToLowerInvariant()] = $_.FullName
@@ -107,7 +107,7 @@ function Stage-MixdogWindowsPgRuntime {
         }
         $VisitedImages[$ImageKey] = $true
 
-        foreach ($Dependency in @(Get-MixdogImportedDllNames -DumpBin $DumpBin -ImagePath $Image)) {
+        foreach ($Dependency in @(Get-CactusCodeImportedDllNames -DumpBin $DumpBin -ImagePath $Image)) {
             if (-not $PgDllByName.ContainsKey($Dependency)) {
                 continue
             }
@@ -158,7 +158,7 @@ function Stage-MixdogWindowsPgRuntime {
     }
 }
 
-function Assert-MixdogWindowsPgRuntime {
+function Assert-CactusCodeWindowsPgRuntime {
     param(
         [Parameter(Mandatory = $true)]
         [string]$RuntimeDir,
@@ -234,7 +234,7 @@ function Assert-MixdogWindowsPgRuntime {
     Write-Host "  PASS minimal runtime invariants ($([math]::Round($RuntimeBytes / 1MB, 1)) MiB)"
 }
 
-function Get-MixdogWindowsTar {
+function Get-CactusCodeWindowsTar {
     if ($env:SystemRoot) {
         $SystemTar = Join-Path $env:SystemRoot 'System32\tar.exe'
         if (Test-Path -LiteralPath $SystemTar -PathType Leaf) {
@@ -244,7 +244,7 @@ function Get-MixdogWindowsTar {
     return 'tar'
 }
 
-function Write-MixdogWindowsRuntimeArchive {
+function Write-CactusCodeWindowsRuntimeArchive {
     param(
         [Parameter(Mandatory = $true)]
         [string]$RuntimeDir,
@@ -265,7 +265,7 @@ function Write-MixdogWindowsRuntimeArchive {
         Remove-Item -LiteralPath $SidecarPath -Force
     }
 
-    $TarExe = Get-MixdogWindowsTar
+    $TarExe = Get-CactusCodeWindowsTar
     $ArchivePathFwd = $ArchivePath.Replace('\', '/')
     $RuntimeDirFwd = $RuntimeDir.Replace('\', '/')
     & $TarExe -czf $ArchivePathFwd -C $RuntimeDirFwd .

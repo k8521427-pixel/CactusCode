@@ -300,8 +300,8 @@ async function connectDirect(s, { maxMessageSize = 65_536, certificate = FP, loc
   pc.sctp.maxMessageSize = maxMessageSize;
   pc.certificate = certificate;
   pc.localType = localType;
-  const app = pc.channel('mixdog-transport');
-  const control = pc.channel('mixdog-transport-control');
+  const app = pc.channel('cactuscode-transport');
+  const control = pc.channel('cactuscode-transport-control');
   app.open();
   control.open();
   pc.connect();
@@ -574,7 +574,7 @@ test('an unordered channel is refused', async () => {
     undefined,
     () => FakePeer.last !== previous
   );
-  FakePeer.last.channel('mixdog-transport-control', false);
+  FakePeer.last.channel('cactuscode-transport-control', false);
   assert.equal(FakePeer.last.closed, true);
 });
 

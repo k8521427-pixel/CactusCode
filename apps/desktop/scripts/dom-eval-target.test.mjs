@@ -18,7 +18,7 @@ test('default probes use the sole nonblank debuggable page regardless of target 
 });
 
 test('a built preview page is eligible without hardcoding a dev-server port', () => {
-  const preview = page('file:///C:/mixdog/out/renderer/index.html');
+  const preview = page('file:///C:/cactuscode/out/renderer/index.html');
   assert.equal(selectDomTarget([blank, preview]), preview);
 });
 

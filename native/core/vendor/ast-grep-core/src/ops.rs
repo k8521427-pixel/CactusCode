@@ -24,7 +24,7 @@ where
     let node = self.pattern1.match_node_with_env(node, &mut new_env)?;
     let ret = self.pattern2.match_node_with_env(node, &mut new_env)?;
     // both succeed – commit the combined env
-    // mixdog: an environment the arms left as they found it is not copied to be put back.
+    // cactuscode: an environment the arms left as they found it is not copied to be put back.
     if let Cow::Owned(owned) = new_env {
       *env = Cow::Owned(owned);
     }
@@ -95,7 +95,7 @@ impl<P: Matcher> Matcher for All<P> {
       .iter()
       .all(|p| p.match_node_with_env(node.clone(), &mut new_env).is_some());
     if all_satisfied {
-      // mixdog: an environment the arms left as they found it is not copied to be put back.
+      // cactuscode: an environment the arms left as they found it is not copied to be put back.
       if let Cow::Owned(owned) = new_env {
         *env = Cow::Owned(owned);
       }
@@ -154,7 +154,7 @@ impl<M: Matcher> Matcher for Any<M> {
       p.match_node_with_env(node.clone(), &mut new_env)
     });
     if found.is_some() {
-      // mixdog: an environment the arms left as they found it is not copied to be put back.
+      // cactuscode: an environment the arms left as they found it is not copied to be put back.
       if let Cow::Owned(owned) = new_env {
         *env = Cow::Owned(owned);
       }
@@ -189,7 +189,7 @@ where
       .pattern1
       .match_node_with_env(node.clone(), &mut new_env)
     {
-      // mixdog: an environment the arms left as they found it is not copied to be put back.
+      // cactuscode: an environment the arms left as they found it is not copied to be put back.
       if let Cow::Owned(owned) = new_env {
         *env = Cow::Owned(owned);
       }

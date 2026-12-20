@@ -13,9 +13,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const loaderUrl = new URL('./test-tsx.mjs', import.meta.url).href;
 // The cache is per installed tsx version, so an upgrade never reuses an older transpile.
 const { version: tsxVersion } = createRequire(import.meta.url)('tsx/package.json');
-const cacheRoot = process.env.MIXDOG_TEST_TSX_CACHE_DIR
-  ? join(resolve(process.env.MIXDOG_TEST_TSX_CACHE_DIR), `tsx-${tsxVersion}`)
-  : fileURLToPath(new URL(`../node_modules/.cache/mixdog-tests/tsx-${tsxVersion}`, import.meta.url));
+const cacheRoot = process.env.CACTUSCODE_TEST_TSX_CACHE_DIR
+  ? join(resolve(process.env.CACTUSCODE_TEST_TSX_CACHE_DIR), `tsx-${tsxVersion}`)
+  : fileURLToPath(new URL(`../node_modules/.cache/cactuscode-tests/tsx-${tsxVersion}`, import.meta.url));
 
 // Records the temp variables at the moment the loader asks for tsx.
 const observer = `
@@ -61,7 +61,7 @@ const probe = (token, selectedCache = cacheRoot) => `
 `;
 
 async function runProbe(t, { withTmpdir, cacheOverride }) {
-  const scratch = await mkdtemp(join(tmpdir(), 'mixdog-test-tsx-'));
+  const scratch = await mkdtemp(join(tmpdir(), 'cactuscode-test-tsx-'));
   t.after(() => rm(scratch, { recursive: true, force: true }));
   const token = `cache-probe-${randomUUID()}`;
   await writeFile(join(scratch, 'observer.mjs'), observer);
@@ -69,7 +69,7 @@ async function runProbe(t, { withTmpdir, cacheOverride }) {
   await writeFile(join(scratch, 'probe.mjs'), probe(token, selectedCache));
   await writeFile(join(scratch, 'typed.ts'), `export const value: string = ${JSON.stringify(token)};\n`);
   const env = { ...process.env, TEMP: scratch, TMP: scratch, TMPDIR: scratch };
-  if (cacheOverride) env.MIXDOG_TEST_TSX_CACHE_DIR = cacheOverride;
+  if (cacheOverride) env.CACTUSCODE_TEST_TSX_CACHE_DIR = cacheOverride;
   if (!withTmpdir) delete env.TMPDIR;
   delete env.NODE_TEST_CONTEXT;
   delete env.TSX_DISABLE_CACHE;
@@ -105,7 +105,7 @@ test('a temp variable that was unset before tsx loaded stays unset', async (t) =
 });
 
 test('an explicit external cache keeps dependency junctions read-only while preserving the test temp directory', async (t) => {
-  const external = await mkdtemp(join(tmpdir(), 'mixdog-tsx-external-cache-'));
+  const external = await mkdtemp(join(tmpdir(), 'cactuscode-tsx-external-cache-'));
   t.after(() => rm(external, { recursive: true, force: true }));
   const { scratch, report } = await runProbe(t, { withTmpdir: true, cacheOverride: external });
   const expected = join(external, `tsx-${tsxVersion}`);

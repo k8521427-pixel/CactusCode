@@ -4,8 +4,8 @@
 export const TERMINAL_SCROLLBACK_CHOICES = [1_000, 5_000, 10_000, 50_000, 100_000] as const;
 export const DEFAULT_TERMINAL_SCROLLBACK = 10_000;
 
-const SCROLLBACK_KEY = 'mixdog.desktop.terminal-scrollback.v1';
-const CHANGE_EVENT = 'mixdog:terminal-scrollback-changed';
+const SCROLLBACK_KEY = 'cactuscode.desktop.terminal-scrollback.v1';
+const CHANGE_EVENT = 'cactuscode:terminal-scrollback-changed';
 
 const isChoice = (value: number): boolean => (TERMINAL_SCROLLBACK_CHOICES as readonly number[]).includes(value);
 

@@ -8,7 +8,7 @@ import { installTestDom, toolModulesSource } from './test-support/test-dom.mjs';
 
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/', pretendToBeVisual: true },
+  jsdom: { url: 'https://cactuscode.test/', pretendToBeVisual: true },
   expose: ['HTMLElement', 'HTMLInputElement', 'HTMLTextAreaElement', 'Event'],
 });
 const { createRoot } = await import('react-dom/client');
@@ -356,10 +356,10 @@ test('"성격과 일하는 방식" expands to PERSONA.md (empty) and AGENT.md (d
 
 test('the greeting kickoff is a hidden runtime turn that never previews or titles the thread', async () => {
   const kickoff = agentGreetingKickoff({ name: 'ddd', description: 'Watch PRs', language: 'ko' });
-  assert.match(kickoff, /^\[mixdog-runtime\]/);
+  assert.match(kickoff, /^\[cactuscode-runtime\]/);
   assert.match(kickoff, /"ddd"/);
   assert.match(kickoff, /Watch PRs/);
-  assert.doesNotMatch(kickoff, /mixdog:suggestions/, 'the greeting asks for no reply suggestions');
+  assert.doesNotMatch(kickoff, /cactuscode:suggestions/, 'the greeting asks for no reply suggestions');
   assert.match(kickoff, /how you will work/);
   assert.equal(isSessionPreviewNoise(kickoff), true);
   const calls = [];
@@ -392,7 +392,7 @@ test('creating from the dialog greets once and opens the home thread', async (t)
   core.publishSection('workflows', []);
   core.publishSection('webSearch', {});
   core.publishSection('providerSetup', null);
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     sections: core.sections,
     invokeCapability: async ({ capability, args }) => {
       calls.push(['capability', capability]);
@@ -411,7 +411,7 @@ test('creating from the dialog greets once and opens the home thread', async (t)
       return true;
     },
   };
-  t.after(() => delete dom.window.mixdogDesktop);
+  t.after(() => delete dom.window.cactuscodeDesktop);
   const opened = [];
   let closed = 0;
   await render(

@@ -228,7 +228,7 @@ export function ErrorNotice({
             <button
               type="button"
               className="error-notice-verify"
-              onClick={() => void window.mixdogDesktop?.openExternal?.(verificationUrl).catch(() => undefined)}
+              onClick={() => void window.cactuscodeDesktop?.openExternal?.(verificationUrl).catch(() => undefined)}
             >
               <ExternalLink size={12} aria-hidden="true" />
               {t('Open verification page')}

@@ -14,7 +14,7 @@ const calls = [];
 
 function fakeBridge(window, capabilities = { fileSave: 1 }) {
   calls.length = 0;
-  window.mixdogNative = {
+  window.cactuscodeNative = {
     platform: 'android',
     version: '1',
     call: async (method, args) => {
@@ -74,7 +74,7 @@ test('a lane URL has no Blob and keeps the browser path', async (t) => {
 test('clicking <a download> on a blob: or data: URL saves through the bridge', async (t) => {
   const { window, document } = installTestDom(t);
   const calls = fakeBridge(window);
-  window.URL.createObjectURL = () => 'blob:https://mixdog.test/abc';
+  window.URL.createObjectURL = () => 'blob:https://cactuscode.test/abc';
   window.URL.revokeObjectURL = () => {};
   const uninstall = installNativeDownloadHook(document);
   t.after(uninstall);

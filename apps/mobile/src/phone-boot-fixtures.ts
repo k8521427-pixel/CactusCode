@@ -50,7 +50,7 @@ const resetPage = (): void => {
   delete page.navigator;
   delete page.location;
   delete page.history;
-  delete (page.window as Record<string, unknown>).mixdogNative;
+  delete (page.window as Record<string, unknown>).cactuscodeNative;
 };
 const doc = {
   visibilityState: 'visible',
@@ -249,7 +249,7 @@ function readyRelaySocket(
   };
 }
 async function bootInstalledPhone() {
-  page.navigator = { userAgent: 'Mozilla/5.0 (Linux; Android 14) MixdogApp/1.5.0' };
+  page.navigator = { userAgent: 'Mozilla/5.0 (Linux; Android 14) CactusCodeApp/1.5.0' };
   const { bootPhone } = await import('./phone-boot.ts');
   const identity = await generateRelayE2EEServerIdentity();
   const far = readyRelaySocket(identity);
@@ -282,7 +282,7 @@ function appPage(mark = true) {
       address.hash = '';
     },
   };
-  (page.window as Record<string, unknown>).mixdogNative = {
+  (page.window as Record<string, unknown>).cactuscodeNative = {
     platform: 'android',
     call: async (method: string) => {
       calls.push(method);

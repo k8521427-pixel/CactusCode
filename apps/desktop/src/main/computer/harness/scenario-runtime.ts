@@ -29,25 +29,25 @@ export class ScenarioUserControl extends ScenarioSkip {
   }
 }
 
-export const progressPath = process.env.MIXDOG_COMPUTER_SCENARIO_LOG || '';
-export const reportPath = process.env.MIXDOG_COMPUTER_SCENARIO_REPORT || '';
-const reportDirectory = process.env.MIXDOG_COMPUTER_SCENARIO_REPORT_DIR || '';
-export const sequencePerformancePath = process.env.MIXDOG_COMPUTER_SEQUENCE_REPORT || '';
-const reportLabel = process.env.MIXDOG_COMPUTER_SCENARIO_LABEL || 'baseline';
+export const progressPath = process.env.CACTUSCODE_COMPUTER_SCENARIO_LOG || '';
+export const reportPath = process.env.CACTUSCODE_COMPUTER_SCENARIO_REPORT || '';
+const reportDirectory = process.env.CACTUSCODE_COMPUTER_SCENARIO_REPORT_DIR || '';
+export const sequencePerformancePath = process.env.CACTUSCODE_COMPUTER_SEQUENCE_REPORT || '';
+const reportLabel = process.env.CACTUSCODE_COMPUTER_SCENARIO_LABEL || 'baseline';
 export const scenarioOnly = new Set(
-  String(process.env.MIXDOG_COMPUTER_SCENARIO_ONLY || '')
+  String(process.env.CACTUSCODE_COMPUTER_SCENARIO_ONLY || '')
     .split(',')
     .map((value) => value.trim())
     .filter(Boolean)
 );
-export const skipForeground = process.env.MIXDOG_COMPUTER_SCENARIO_SKIP_FOREGROUND === '1';
+export const skipForeground = process.env.CACTUSCODE_COMPUTER_SCENARIO_SKIP_FOREGROUND === '1';
 let foregroundSkipped = false;
 let userInterventionSeen = false;
-export const profile = String(process.env.MIXDOG_COMPUTER_SCENARIO_PROFILE || '');
-if (!profile) throw new Error('MIXDOG_COMPUTER_SCENARIO_PROFILE is required');
+export const profile = String(process.env.CACTUSCODE_COMPUTER_SCENARIO_PROFILE || '');
+if (!profile) throw new Error('CACTUSCODE_COMPUTER_SCENARIO_PROFILE is required');
 export const dataDirectory = join(profile, 'data');
 mkdirSync(dataDirectory, { recursive: true });
-process.env.MIXDOG_DATA_DIR = dataDirectory;
+process.env.CACTUSCODE_DATA_DIR = dataDirectory;
 app.setPath('userData', join(profile, 'user-data'));
 
 let activeMetrics: ScenarioMetrics | null = null;

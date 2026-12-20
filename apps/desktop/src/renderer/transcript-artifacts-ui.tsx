@@ -242,7 +242,7 @@ function GeneratedMedia({
   assetId: string;
   square: boolean;
 }) {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   const remote = isRemoteHostRenderer();
   const openLabel = isSshConnectionWindow() ? t('Download to this PC and open') : t('Open file');
   const folderLabel = isSshConnectionWindow() ? t('Reveal in Files') : t('Open Folder');
@@ -384,7 +384,7 @@ const SLIDES = /\.(?:pptx?|pptm|odp)$/i;
 /** The first page through the document preview pipeline (PDF in place, office
  *  files converted), or for CSV/TSV a table drawn from the file's first rows. */
 async function documentThumb(match: ResolvedLocalLink, name: string, session: string): Promise<DocumentThumb> {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   // A web page has no document pages: the host renders the page itself.
   if (/\.html?$/i.test(name)) {
     const src = await fileSnapshot(session, match);
@@ -415,7 +415,7 @@ function useDocumentThumb(project: string, session: string, href: string, name: 
   const [size, setSize] = useState<number | null>(null);
   useEffect(() => {
     setSize(null);
-    const api = window.mixdogDesktop;
+    const api = window.cactuscodeDesktop;
     if (!api?.statProjectFile) {
       setThumb({ phase: 'failed' });
       return;

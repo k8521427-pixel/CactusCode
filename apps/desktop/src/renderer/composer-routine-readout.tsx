@@ -165,7 +165,7 @@ export function ComposerRoutineReadout({ sessionId, hidden }: { sessionId: strin
   const homeAgentId = agentIdOfHomeSession(sessionId);
   // A group room reads its members' routines (null in a bot's own room).
   const roomMembers = useComposerRoomMembers(homeAgentId ? '' : sessionId);
-  const { values, loading } = useSidebarReferences(window.mixdogDesktop, ROUTINE_KEYS, !hidden);
+  const { values, loading } = useSidebarReferences(window.cactuscodeDesktop, ROUTINE_KEYS, !hidden);
   const setup = record(values.channelSetup);
   const focus = roomMembers ? roomRoutineFocus(setup, roomMembers) : routineFocus(setup, homeAgentId);
   const agentId: string = (focus as { agentId?: string }).agentId || homeAgentId || roomMembers?.[0]?.id || '';

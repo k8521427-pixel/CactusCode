@@ -80,7 +80,7 @@ test('a reason naming a missing platform, tool, build or privilege is a capabili
     'dotnet SDK is not on PATH',
     'mandatory file locks are a Windows behavior',
     'the file is still readable here (e.g. running as root)',
-    'a mixdog-graph build with the --langs/--scan modes is not available on this machine',
+    'a cactuscode-graph build with the --langs/--scan modes is not available on this machine',
   ];
   const defects = [
     'fixture skip',

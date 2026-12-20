@@ -11,7 +11,7 @@ import { createCapabilityLane } from './capability-route.ts';
 import { clientFailureText } from './client-failure-text.ts';
 import { FOLLOW_RETRY_MAX_MS, FOLLOW_RETRY_MS, SERVICE_NOT_ROUTED, createServiceLane } from './service-route.ts';
 
-const schemaDir = new URL('../../../../../native/core/crates/mixdog-app-protocol/schema/', import.meta.url);
+const schemaDir = new URL('../../../../../native/core/crates/cactuscode-app-protocol/schema/', import.meta.url);
 const clientMethods = JSON.parse(readFileSync(new URL('client_methods.json', schemaDir), 'utf8'));
 const paramsSchema = (method) => clientMethods.definitions[clientMethods.methods[method].params.$ref.split('/').pop()];
 
@@ -976,7 +976,7 @@ test('a thread that keeps failing leaves a report at the third failure and every
   assert.equal(lines.length, 2);
   assert.match(
     lines[0],
-    /^\[mixdog-lane\] follow failing thread=fgh-0123 resume failures=3 retryMs=2000 kind=rpc error=bad$/
+    /^\[cactuscode-lane\] follow failing thread=fgh-0123 resume failures=3 retryMs=2000 kind=rpc error=bad$/
   );
   assert.match(lines[1], /failures=23 retryMs=30000/);
   assert.equal(m.timers.size, 1, 'and keeps retrying');
@@ -1641,13 +1641,13 @@ test('the project list is the contract rows, and a project folder is its path', 
     method === 'project/list'
       ? {
           projects: [
-            { path: 'C:\\Project\\mixdog', name: 'mixdog', alias: null, hidden: false, lastUsedAt: 1794176253087 },
+            { path: 'C:\\Project\\cactuscode', name: 'cactuscode', alias: null, hidden: false, lastUsedAt: 1794176253087 },
           ],
         }
       : { path: 'C:\\answered' }
   );
   assert.deepEqual(await service.call('listProjects', []), [
-    { name: 'mixdog', path: 'C:\\Project\\mixdog', alias: null },
+    { name: 'cactuscode', path: 'C:\\Project\\cactuscode', alias: null },
   ]);
   for (const [method, args] of [
     ['projectDirectory', ['/p']],

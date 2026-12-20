@@ -16,8 +16,8 @@ export function browserScrollTextMatchExpression(wanted: string): string {
   return `(() => {
     const wanted = ${JSON.stringify(String(wanted).toLowerCase())};
     const token = String(Date.now()) + ':' + Math.random().toString(36).slice(2);
-    globalThis.__mixdogScrollToken = token;
-    globalThis.__mixdogScrollTarget = null;
+    globalThis.__cactuscodeScrollToken = token;
+    globalThis.__cactuscodeScrollTarget = null;
     const skipped = /^(${NON_RENDERED_TAGS})$/;
     const rendered = (element) => {
       const view = element.ownerDocument.defaultView;
@@ -39,7 +39,7 @@ export function browserScrollTextMatchExpression(wanted: string): string {
         const element = node.parentElement;
         if (!element || skipped.test(String(element.tagName || '').toLowerCase())) continue;
         if (!rendered(element)) continue;
-        globalThis.__mixdogScrollTarget = element;
+        globalThis.__cactuscodeScrollTarget = element;
         // Quote the line around the phrase: on a long line its first
         // characters need not contain the match at all.
         const line = value.replace(/\\s+/g, ' ').trim();
@@ -56,12 +56,12 @@ export function browserScrollTextMatchExpression(wanted: string): string {
 
 export function browserScrollTextApplyExpression(token: string): string {
   return `(() => {
-    const mine = globalThis.__mixdogScrollToken === ${JSON.stringify(token)};
-    const target = globalThis.__mixdogScrollTarget;
+    const mine = globalThis.__cactuscodeScrollToken === ${JSON.stringify(token)};
+    const target = globalThis.__cactuscodeScrollTarget;
     // Every frame clears its own candidate, so a match never outlives the
     // observation that found it.
-    globalThis.__mixdogScrollToken = null;
-    globalThis.__mixdogScrollTarget = null;
+    globalThis.__cactuscodeScrollToken = null;
+    globalThis.__cactuscodeScrollTarget = null;
     if (!mine || !target || !target.isConnected) return { scrolled: false };
     target.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
     return { scrolled: true };

@@ -268,7 +268,7 @@ test('a host console entry recorded for a page that already closed is dropped by
   const batches = h.sent.filter(([method]) => method === 'host/browser/events');
   assert.equal(batches.length, 1);
   assert.equal(batches[0][1].pageId, state.pageId(live));
-  assert.equal(batches[0][1].events[0].method, 'Mixdog.internalConsole');
+  assert.equal(batches[0][1].events[0].method, 'CactusCode.internalConsole');
   assert.deepEqual(uncaught, []);
 });
 

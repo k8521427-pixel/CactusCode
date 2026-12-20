@@ -73,7 +73,7 @@ test('N workflow pickers mounting together read the pushed workflows section onc
   });
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
   const api = pushedWorkflowsApi();
-  dom.window.mixdogDesktop = api;
+  dom.window.cactuscodeDesktop = api;
   globalThis.window = dom.window;
   const picker = (key) =>
     React.createElement(WorkflowSelect, {

@@ -2,8 +2,8 @@ import { useCallback, useEffect, useState, type HTMLAttributes } from 'react';
 import { ScmContextMenu, elementMenuPoint, isContextMenuKey, pointerMenuPoint } from './ScmContextMenu';
 import { t } from './i18n';
 
-const STORAGE_KEY = 'mixdog.desktop.hidden-dock-icons.v1';
-const CHANGE_EVENT = 'mixdog:dock-icon-visibility';
+const STORAGE_KEY = 'cactuscode.desktop.hidden-dock-icons.v1';
+const CHANGE_EVENT = 'cactuscode:dock-icon-visibility';
 export interface DockIconEntry {
   id: string;
   label: string;

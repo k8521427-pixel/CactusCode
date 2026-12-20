@@ -2,7 +2,7 @@
     "id": "f89a9919-abb3-4117-8b80-6b1f8f064316",
     "task_name": "terminal-bench/tune-mjcf",
     "trial_name": "tune-mjcf__oRrVK8q",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/tune-mjcf__oRrVK8q",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/tune-mjcf__oRrVK8q",
     "task_id": {
         "org": "terminal-bench",
         "name": "tune-mjcf",

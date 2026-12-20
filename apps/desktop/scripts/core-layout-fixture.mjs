@@ -37,11 +37,11 @@ const SIBLINGS = {
 /** A `node_modules` holding the package (the files and directories the core reads, the pptxgenjs authoring entry reaching `alpha`,
  *  which depends on `beta`) and, where the platform has one, the ONNX Runtime directory. */
 export function modulesTree(modules, platform, arch) {
-  const mixdog = join(modules, 'mixdog');
-  for (const file of CORE_READS.files) put(join(mixdog, file), file.endsWith('.json') ? '{}' : '');
-  put(join(mixdog, 'src/runtime/office/authoring/pptx-script-entry.mjs'), "import 'alpha';\n");
-  put(join(mixdog, 'src/skill-script-entry.mjs'), '');
-  for (const dir of CORE_READS.dirs) put(join(mixdog, dir, 'file.md'));
+  const cactuscode = join(modules, 'cactuscode');
+  for (const file of CORE_READS.files) put(join(cactuscode, file), file.endsWith('.json') ? '{}' : '');
+  put(join(cactuscode, 'src/runtime/office/authoring/pptx-script-entry.mjs'), "import 'alpha';\n");
+  put(join(cactuscode, 'src/skill-script-entry.mjs'), '');
+  for (const dir of CORE_READS.dirs) put(join(cactuscode, dir, 'file.md'));
   put(join(modules, 'alpha/package.json'), JSON.stringify({ name: 'alpha', dependencies: { beta: '1' } }));
   put(join(modules, 'beta/package.json'), JSON.stringify({ name: 'beta' }));
   // Desktop main loads sharp directly from runtime.asar.unpacked/node_modules (desktopExtraRoots),

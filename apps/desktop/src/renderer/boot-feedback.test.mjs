@@ -21,7 +21,7 @@ test('inlined recovery catalogs cannot break out of their script element', async
   const dom = new JSDOM(
     `<!doctype html><html><head><script>${boot}</script></head><body><div id="root"><main></main></div></body></html>`,
     {
-      url: 'https://mixdog.test',
+      url: 'https://cactuscode.test',
       runScripts: 'dangerously',
     }
   );
@@ -35,7 +35,7 @@ test('inlined recovery catalogs cannot break out of their script element', async
   }
 });
 
-function harness(installed = false, { language, systemLanguages, url = 'https://mixdog.test/' } = {}) {
+function harness(installed = false, { language, systemLanguages, url = 'https://cactuscode.test/' } = {}) {
   const dom = new JSDOM('<!doctype html><html><body><div id="root"></div></body></html>', {
     runScripts: 'outside-only',
     url,
@@ -129,7 +129,7 @@ test('late pairing UI replaces the timeout dialog without being covered again', 
   try {
     h.run(30000);
     const pairing = h.document.createElement('section');
-    pairing.id = 'mixdog-remote-pairing';
+    pairing.id = 'cactuscode-remote-pairing';
     h.document.body.append(pairing);
     await Promise.resolve();
     assert.equal(h.document.querySelector('[role="alertdialog"]'), null);
@@ -176,10 +176,10 @@ test('installed iOS keeps the first-paint gate until the thirty-second fallback'
   const h = harness(true);
   try {
     h.run(8000);
-    assert.equal(h.document.documentElement.hasAttribute('data-mixdog-booting'), true);
+    assert.equal(h.document.documentElement.hasAttribute('data-cactuscode-booting'), true);
     assert.equal(h.document.querySelector('[role="alertdialog"]'), null);
     h.run(30000);
-    assert.equal(h.document.documentElement.hasAttribute('data-mixdog-booting'), false);
+    assert.equal(h.document.documentElement.hasAttribute('data-cactuscode-booting'), false);
     assert.ok(h.document.querySelector('[role="alertdialog"]'));
   } finally {
     h.dom.window.close();
@@ -266,7 +266,7 @@ test('the real pre-React pairing screen uses early catalogs and treats translati
   for (const { value: language } of SUPPORTED_UI_LANGUAGES) {
     const catalog =
       language === 'en' ? {} : JSON.parse(readFileSync(new URL(`./locales/${language}.json`, import.meta.url)));
-    const h = harness(false, { language, url: 'https://mixdog.test/d/abcdef0123456789/' });
+    const h = harness(false, { language, url: 'https://cactuscode.test/d/abcdef0123456789/' });
     try {
       h.dom.window.TextEncoder = TextEncoder;
       h.dom.window.TextDecoder = TextDecoder;
@@ -282,7 +282,7 @@ test('the real pre-React pairing screen uses early catalogs and treats translati
       h.dom.window.close();
     }
   }
-  const h = harness(false, { url: 'https://mixdog.test/d/abcdef0123456789/' });
+  const h = harness(false, { url: 'https://cactuscode.test/d/abcdef0123456789/' });
   try {
     h.dom.window.bootT = () => '<img src=x onerror="throw 1">';
     Object.defineProperty(h.dom.window, 'crypto', { value: globalThis.crypto });

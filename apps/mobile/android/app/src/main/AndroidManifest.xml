@@ -23,20 +23,20 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- Pairing deep link: mixdog://pair?server=...&token=... (QR on
+            <!-- Pairing deep link: cactuscode://pair?server=...&token=... (QR on
                  the desktop's Remote Access window). -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="mixdog" android:host="pair" />
+                <data android:scheme="cactuscode" android:host="pair" />
             </intent-filter>
 
         </activity>
 
         <!-- FCM data messages (encrypted `mx` payload) -->
         <service
-            android:name=".MixdogMessagingService"
+            android:name=".CactusCodeMessagingService"
             android:exported="false">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
@@ -60,7 +60,7 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- MixdogReconnect: reload a failed relay page when the network returns. -->
+    <!-- CactusCodeReconnect: reload a failed relay page when the network returns. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- In-app update: hand the downloaded, verified APK to the system installer. -->
@@ -70,7 +70,7 @@
          permission. -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera.any" android:required="false" />
-    <!-- Composer push-to-talk dictation: MixdogDictation records with it once
+    <!-- Composer push-to-talk dictation: CactusCodeDictation records with it once
          granted; until then the page uses getUserMedia, whose request Capacitor's
          WebChromeClient forwards to this runtime permission, same as the camera
          QR path. Without it the in-app mic button is denied outright while the

@@ -3,10 +3,10 @@ import type { OnCompletedListenerDetails, OnErrorOccurredListenerDetails, Sessio
 import { type OffscreenOrigins, offscreenOrigins } from './visualize/offscreen-origins';
 
 /** One non-persistent partition shared by off-screen visualize renders and file snapshots. */
-export const OFFSCREEN_PARTITION = 'mixdog-offscreen';
+export const OFFSCREEN_PARTITION = 'cactuscode-offscreen';
 /** Dedicated non-persistent partition for proxied off-screen HTTP fetches, isolated from
  *  `session.defaultSession` and separate from `OFFSCREEN_PARTITION`'s per-window request filter. */
-export const OFFSCREEN_FETCH_PARTITION = 'mixdog-offscreen-fetch';
+export const OFFSCREEN_FETCH_PARTITION = 'cactuscode-offscreen-fetch';
 
 /** What a frame from another origin runs under: everything but its origin. */
 const FOREIGN_FRAME_POLICY = 'sandbox allow-scripts allow-forms allow-modals allow-pointer-lock allow-presentation';

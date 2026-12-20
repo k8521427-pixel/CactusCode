@@ -2,7 +2,7 @@
     "id": "872e9c55-54ab-4434-a166-d1b9a6445c8a",
     "task_name": "terminal-bench/build-pov-ray",
     "trial_name": "build-pov-ray__DPvNdMS",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/build-pov-ray__DPvNdMS",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/build-pov-ray__DPvNdMS",
     "task_id": {
         "org": "terminal-bench",
         "name": "build-pov-ray",

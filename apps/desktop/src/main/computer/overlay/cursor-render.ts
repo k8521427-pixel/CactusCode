@@ -42,8 +42,8 @@ async function applyCursorEffect(
   const serialized = JSON.stringify({ ...cursor, effect, systemPointer }).replaceAll('<', '\\u003c');
   const evidence = await window.webContents.executeJavaScript(
     `(() => {
-        if (typeof window.mixdogAgentCursor !== 'function') return { handler: false };
-        window.mixdogAgentCursor(${serialized});
+        if (typeof window.cactuscodeAgentCursor !== 'function') return { handler: false };
+        window.cactuscodeAgentCursor(${serialized});
         const ring = document.getElementById('ring');
         return { handler: true, ring: Boolean(ring), opacity: ring ? Number(getComputedStyle(ring).opacity) : 0 };
       })()`

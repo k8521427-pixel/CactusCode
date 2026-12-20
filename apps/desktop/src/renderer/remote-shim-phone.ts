@@ -1,4 +1,4 @@
-// The phone's DesktopApi switch: the relay web app's `window.mixdogDesktop` is built here over the protocol client
+// The phone's DesktopApi switch: the relay web app's `window.cactuscodeDesktop` is built here over the protocol client
 // (apps/mobile/src/phone-boot.ts). `createRemoteApi` keeps naming calls the way the Node core did; the context's `call`/`fire`
 // answer them through the adapters (remote-shim-protocol.ts) instead of a socket.
 import { bootPhone, type PhoneEnv } from '../../../mobile/src/phone-boot';
@@ -9,7 +9,7 @@ import { createRemoteApi } from './remote-shim-api';
 import { sectionsSourceFromFoldStore } from './section-store';
 import type { RemoteShimContext } from './remote-shim-state';
 
-const REMOTE_STATE_GAP_EVENT = 'mixdog:remote-state-gap';
+const REMOTE_STATE_GAP_EVENT = 'cactuscode:remote-state-gap';
 
 export function createPhoneApi(
   ctx: RemoteShimContext,

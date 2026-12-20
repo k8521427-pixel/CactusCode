@@ -646,7 +646,7 @@ export function McpEditorDialog({
             />
             <ExtensionField
               label={t('OAuth client ID')}
-              note={t('Your own app registered with the service. Empty: Mixdog’s, or one registered automatically.')}
+              note={t('Your own app registered with the service. Empty: CactusCode’s, or one registered automatically.')}
             >
               <input
                 name="mcp-oauth-client-id"

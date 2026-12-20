@@ -48,7 +48,7 @@ const sections = () =>
   }));
 
 test('/model lists Favorites, then Recent, then providers without their favorites', async (t) => {
-  window.localStorage.setItem('mixdog.desktop-recent-models', JSON.stringify(['model:openai-oauth:gpt-5.5']));
+  window.localStorage.setItem('cactuscode.desktop-recent-models', JSON.stringify(['model:openai-oauth:gpt-5.5']));
   t.after(() => window.localStorage.clear());
   await mount(t, {
     models: [

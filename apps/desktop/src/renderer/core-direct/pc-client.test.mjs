@@ -28,7 +28,7 @@ function world(windowOf) {
       };
       queueMicrotask(() =>
         listeners.forEach((l) => {
-          l({ source: host, data: { type: 'mixdog-core-port', generation, slot }, ports: [port] });
+          l({ source: host, data: { type: 'cactuscode-core-port', generation, slot }, ports: [port] });
         })
       );
       return { generation };
@@ -50,8 +50,8 @@ test('pc_client_main_window_is_primary', async (t) => {
   const client = await openDirectClient({ bridge: w.bridge, version: '1.2.3' });
   assert.equal(pcCoreClient(), client);
   assert.deepEqual(w.infos[0].info, {
-    name: 'mixdog-desktop-window',
-    title: 'Mixdog Desktop',
+    name: 'cactuscode-desktop-window',
+    title: 'CactusCode Desktop',
     version: '1.2.3',
     kind: 'desktop',
   });

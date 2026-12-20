@@ -5,19 +5,19 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(fileURLToPath(new URL('../../..', import.meta.url)));
-const crate = join(root, 'native', 'mixdog-main-native');
+const crate = join(root, 'native', 'cactuscode-main-native');
 // The crate and what it links by path: the sources prepare-runtime hashes for the packaged copy.
 const sourceRoots = [
   crate,
-  join(root, 'native', 'core', 'crates', 'mixdog-browser-rules'),
-  join(root, 'native', 'core', 'crates', 'mixdog-js'),
+  join(root, 'native', 'core', 'crates', 'cactuscode-browser-rules'),
+  join(root, 'native', 'core', 'crates', 'cactuscode-js'),
   // [patch.crates-io] of the crate's Cargo.toml: the collator it links is this vendored copy.
   join(root, 'native', 'core', 'vendor', 'icu_collator'),
 ];
 const sourceFiles = [join(root, 'native', 'core', 'Cargo.toml')];
 const libraryFile =
-  { win32: 'mixdog_main_native.dll', darwin: 'libmixdog_main_native.dylib' }[process.platform] ??
-  'libmixdog_main_native.so';
+  { win32: 'cactuscode_main_native.dll', darwin: 'libcactuscode_main_native.dylib' }[process.platform] ??
+  'libcactuscode_main_native.so';
 const releaseDir = join(process.env.CARGO_TARGET_DIR ?? join(crate, 'target'), 'release');
 const library = join(releaseDir, libraryFile);
 // Cargo rewrites the dep-info file on every successful build, also one that finds the library up to date and leaves it
@@ -39,7 +39,7 @@ const newest = Math.max(...sourceRoots.map(newestSource), ...sourceFiles.map((fi
 const checked = Math.max(...[library, depInfo].filter(existsSync).map((file) => statSync(file).mtimeMs));
 if (existsSync(library) && checked >= newest) process.exit(0);
 
-console.log(`[build-test-native] building ${libraryFile} (cargo build --release in native/mixdog-main-native)`);
+console.log(`[build-test-native] building ${libraryFile} (cargo build --release in native/cactuscode-main-native)`);
 // The crate's own folder is the working directory: its .cargo/config.toml sets the Windows linker and static CRT.
 const built = spawnSync('cargo', ['build', '--locked', '--release'], { cwd: crate, stdio: 'inherit' });
 if (built.error || built.status !== 0) {

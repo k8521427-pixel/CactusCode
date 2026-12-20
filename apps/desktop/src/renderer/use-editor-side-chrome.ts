@@ -71,7 +71,7 @@ export function useEditorSideChrome({
 }: {
   /** An image/SVG/PDF/Office preview with a zoom bar: ⋯ gets the Zoom bar toggle. */
   zoomable: boolean;
-  api: typeof window.mixdogDesktop;
+  api: typeof window.cactuscodeDesktop;
   projectPath: string;
   relPath: string;
   accessToken?: string;

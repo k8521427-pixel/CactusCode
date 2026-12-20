@@ -153,12 +153,12 @@
   background: transparent;
   cursor: pointer;
 }
-html[data-mixdog-mobile-tabs] .settings-feedback-attach,
-html[data-mixdog-mobile-tabs] .settings-feedback-attachments button {
+html[data-cactuscode-mobile-tabs] .settings-feedback-attach,
+html[data-cactuscode-mobile-tabs] .settings-feedback-attachments button {
   width: var(--mx-touch);
   height: var(--mx-touch);
 }
-html[data-mixdog-mobile-tabs] .settings-feedback-kinds > label {
+html[data-cactuscode-mobile-tabs] .settings-feedback-kinds > label {
   min-height: var(--mx-touch);
 }
 .settings-feedback-attach:hover:not(:disabled),

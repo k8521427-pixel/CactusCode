@@ -61,7 +61,7 @@
    there never reached the dismiss handler. Fullscreen layers opt out. */
 .onboarding-layer,
 .schedules-dialog-layer,
-.mixdog-settings-layer,
+.cactuscode-settings-layer,
 .settings-confirm-layer,
 .mx-dialog-layer,
 .settings-oauth-layer,
@@ -511,7 +511,7 @@
 /* Default look: hovered and pressed, the hover and press washes over the danger plate leave the danger ink short
    (3.84:1 dark, 4.09:1 light), so the button takes the ink and plate the theme guard fits for them. A colour theme
    is fitted by that guard and a skin brings its own. The press plate is re-declared here so it takes this plate. */
-:root[data-mixdog-theme="basic"]:not([data-mixdog-user-theme]):not([data-mixdog-skin])
+:root[data-cactuscode-theme="basic"]:not([data-cactuscode-user-theme]):not([data-cactuscode-skin])
   :is(
     .schedules-dialog footer button.danger,
     .settings-confirm-dialog > footer button.danger,
@@ -523,7 +523,7 @@
   --mx-danger-bg: color-mix(in srgb, #4a1618 70%, #111113);
   --mx-flat-press-danger: linear-gradient(var(--mx-pressed), var(--mx-pressed)), var(--mx-danger-bg);
 }
-:root[data-mixdog-theme="light"]:not([data-mixdog-user-theme]):not([data-mixdog-skin])
+:root[data-cactuscode-theme="light"]:not([data-cactuscode-user-theme]):not([data-cactuscode-skin])
   :is(
     .schedules-dialog footer button.danger,
     .settings-confirm-dialog > footer button.danger,
@@ -671,7 +671,7 @@
    uses — its 24px trigger closes flush on the 12px gutter. The 20px line put
    every "+", "…", chevron, dot and spinner 8px further inboard than the dock. Phone boxes are
    44px and cannot center that close to the 8px rail inset, so they keep 20. */
-html:not([data-mixdog-mobile-tabs]) :is(.session-sidebar, .session-sidebar-panels) {
+html:not([data-cactuscode-mobile-tabs]) :is(.session-sidebar, .session-sidebar-panels) {
   --mx-rail-trailing-center: 12px;
 }
 /* ── Left-rail BOX LINE ──────────────────────────────────────────────────
@@ -693,7 +693,7 @@ html:not([data-mixdog-mobile-tabs]) :is(.session-sidebar, .session-sidebar-panel
 /* Desktop moves the box line to 16px: at 12px the titles and rows sat
    against the panel edge. Header and lists step together, so the trailing controls keep their
    shared axis. The phone drawer keeps 12px. */
-html:not([data-mixdog-mobile-tabs])
+html:not([data-cactuscode-mobile-tabs])
   :is(
     .sidebar.session-sidebar > .session-sidebar-scroll,
     .session-sidebar-sessions > .session-sidebar-scroll,
@@ -703,7 +703,7 @@ html:not([data-mixdog-mobile-tabs])
 }
 /* The Agents dock draws its own title and list on the rail gutter; it takes
    the same 16px line. */
-html:not([data-mixdog-mobile-tabs]) .utility-dock {
+html:not([data-cactuscode-mobile-tabs]) .utility-dock {
   --mx-rail-gutter: 16px;
 }
 /* Every trailing rail control shares the framed rows' 20px centerline. A 28px
@@ -777,14 +777,14 @@ html:not([data-mixdog-mobile-tabs]) .utility-dock {
    = width − 16, plus its 8px scrollbar bleed), which pushes its content edge
    2px past the aside; the panels' scroller sits on the surface inset instead,
    so every page's right edge (rows, controls, section "+") was 2px short. */
-html:not([data-mixdog-mobile-tabs])
+html:not([data-cactuscode-mobile-tabs])
   .workbench-side-panel[data-side="left"]
   .sidebar.session-sidebar
   > .session-sidebar-panels {
   min-width: calc(var(--session-sidebar-min-width, 232px) - 8px);
 }
 @media (min-width: 761px) {
-  html:not([data-mixdog-mobile-tabs])
+  html:not([data-cactuscode-mobile-tabs])
     .workbench-side-panel[data-side="left"]
     .sidebar.session-sidebar
     > .session-sidebar-panels {
@@ -793,7 +793,7 @@ html:not([data-mixdog-mobile-tabs])
 }
 /* Card rows (Projects, Workflow, Extensions): the hover fill reaches 8px past
    the content line, like a session row's, not 6. */
-html:not([data-mixdog-mobile-tabs])
+html:not([data-cactuscode-mobile-tabs])
   .workbench-side-panel[data-side="left"]
   .session-sidebar-panels
   .schedules-row.utilities-row.utilities-row {
@@ -803,21 +803,21 @@ html:not([data-mixdog-mobile-tabs])
 }
 /* Boxed controls (search field, view switcher, sort chips) open on the row
    fill's left edge so field, chips and hovered rows share one box line. */
-html:not([data-mixdog-mobile-tabs])
+html:not([data-cactuscode-mobile-tabs])
   .workbench-side-panel[data-side="left"]
   .session-sidebar-panels
   .schedules-page
   > :is(.schedules-search, .sidebar-section-toolbar) {
   margin-left: -8px;
 }
-html:not([data-mixdog-mobile-tabs])
+html:not([data-cactuscode-mobile-tabs])
   .workbench-side-panel[data-side="left"]
   .session-sidebar-panels
   .schedules-page
   > .sidebar-section-toolbar {
   width: calc(100% + 8px);
 }
-html:not([data-mixdog-mobile-tabs])
+html:not([data-cactuscode-mobile-tabs])
   .workbench-side-panel[data-side="left"]
   .session-sidebar-panels
   .schedules-page
@@ -828,49 +828,49 @@ html:not([data-mixdog-mobile-tabs])
    (or status dot) opens on the content line and the ⋯ centres on the shared
    trailing line — a 24px trigger flush with the card edge, 12px in. Group
    labels sit on the category text line. */
-html:not([data-mixdog-mobile-tabs]) .workbench-side-panel[data-side="left"] .session-sidebar-panels .routine-side-list {
+html:not([data-cactuscode-mobile-tabs]) .workbench-side-panel[data-side="left"] .session-sidebar-panels .routine-side-list {
   margin-left: -8px;
 }
-html:not([data-mixdog-mobile-tabs]) .workbench-side-panel[data-side="left"] .session-sidebar-panels .routines-row,
-html:not([data-mixdog-mobile-tabs])
+html:not([data-cactuscode-mobile-tabs]) .workbench-side-panel[data-side="left"] .session-sidebar-panels .routines-row,
+html:not([data-cactuscode-mobile-tabs])
   .workbench-side-panel[data-side="left"]
   .session-sidebar-panels
   .routines-row[data-leading] {
   padding: 8px 0 8px 8px;
 }
-html:not([data-mixdog-mobile-tabs])
+html:not([data-cactuscode-mobile-tabs])
   .workbench-side-panel[data-side="left"]
   .session-sidebar-panels
   .routines-row
   .row-overflow-trigger {
   width: 24px;
 }
-html:not([data-mixdog-mobile-tabs]) .workbench-side-panel[data-side="left"] .session-sidebar-panels .routine-side-head {
+html:not([data-cactuscode-mobile-tabs]) .workbench-side-panel[data-side="left"] .session-sidebar-panels .routine-side-head {
   margin-inline: 0;
 }
 /* Bots (an Agents dock hosted in the left column): the header's "+" and the
    contact rows close on the Sessions axes. The contact avatar stays larger
    than a session icon on purpose (a messenger-style card), so the title
    starts after it; the avatar slot itself opens on the content line. */
-html:not([data-mixdog-mobile-tabs])
+html:not([data-cactuscode-mobile-tabs])
   .workbench-side-panel[data-side="left"]
   .utility-dock
   > .utility-dock-header.session-panel-header {
   padding-right: 12px;
 }
-html:not([data-mixdog-mobile-tabs])
+html:not([data-cactuscode-mobile-tabs])
   .workbench-side-panel[data-side="left"]
   .utility-dock
   .schedules-page.agent-activity-page {
   padding-right: 6px;
 }
-html:not([data-mixdog-mobile-tabs])
+html:not([data-cactuscode-mobile-tabs])
   .workbench-side-panel[data-side="left"]
   .utility-dock
   .agent-chat-row[data-kind="contact"] {
   --agent-contact-padding: 6px 12px 6px 8px;
 }
-html:not([data-mixdog-mobile-tabs])
+html:not([data-cactuscode-mobile-tabs])
   .workbench-side-panel[data-side="left"]
   .utility-dock
   .agent-activity-page
@@ -881,31 +881,31 @@ html:not([data-mixdog-mobile-tabs])
    title on the content line; the header's 28px actions (the Sessions header
    buttons) centre on the trailing line (26 in from the edge → 12 to their
    box); the project picker and the query/mode stack take the row-fill box. */
-html:not([data-mixdog-mobile-tabs])
+html:not([data-cactuscode-mobile-tabs])
   .workbench-side-panel[data-side="left"]
   .utility-dock
   > .utility-dock-header:not(.session-panel-header) {
   padding-inline: 16px 12px;
 }
-html:not([data-mixdog-mobile-tabs]) .workbench-side-panel[data-side="left"] .utility-dock .utility-dock-project-row {
+html:not([data-cactuscode-mobile-tabs]) .workbench-side-panel[data-side="left"] .utility-dock .utility-dock-project-row {
   padding-inline: 8px 14px;
 }
 /* Rows below the stacks take the row-fill box (8 → 14). The scrollers
    reserve an 8px scrollbar gutter, which is part of the 14. */
-html:not([data-mixdog-mobile-tabs])
+html:not([data-cactuscode-mobile-tabs])
   .workbench-side-panel[data-side="left"]
   .utility-dock
   :is(.dock-files-tree, .workbench-search-results, .dock-scm-scroll) {
   padding-inline: 8px 6px;
   scrollbar-gutter: stable;
 }
-html:not([data-mixdog-mobile-tabs])
+html:not([data-cactuscode-mobile-tabs])
   .workbench-side-panel[data-side="left"]
   .utility-dock
   :is(.dock-scm-list-header, .dock-scm-commit) {
   padding-inline: 8px 14px;
 }
-html:not([data-mixdog-mobile-tabs])
+html:not([data-cactuscode-mobile-tabs])
   .workbench-side-panel[data-side="left"]
   .utility-dock
   .utility-dock-project-row
@@ -913,18 +913,18 @@ html:not([data-mixdog-mobile-tabs])
   .mx-select-trigger {
   padding-inline: 8px;
 }
-html:not([data-mixdog-mobile-tabs])
+html:not([data-cactuscode-mobile-tabs])
   .workbench-side-panel[data-side="left"]
   .utility-dock
   :is(.workbench-explorer-search, .dock-scm-view-controls) {
   padding-inline: 8px 14px;
 }
-html:not([data-mixdog-mobile-tabs]) .workbench-side-panel[data-side="left"] .utility-dock .dock-scm-toolbar {
+html:not([data-cactuscode-mobile-tabs]) .workbench-side-panel[data-side="left"] .utility-dock .dock-scm-toolbar {
   padding-inline: 8px 14px;
 }
 /* Source Control history rows: fill from 8, subject on the content line, the
    22px push disc centred on the trailing line (26 in from the edge). */
-html:not([data-mixdog-mobile-tabs])
+html:not([data-cactuscode-mobile-tabs])
   .workbench-side-panel[data-side="left"]
   .utility-dock
   .dock-scm-history
@@ -933,7 +933,7 @@ html:not([data-mixdog-mobile-tabs])
   padding: 0 1px 0 8px;
 }
 /* The recovery disclosure's marker opens on the content line. */
-html:not([data-mixdog-mobile-tabs]) .workbench-side-panel[data-side="left"] .utility-dock .project-recovery {
+html:not([data-cactuscode-mobile-tabs]) .workbench-side-panel[data-side="left"] .utility-dock .project-recovery {
   padding-inline: 16px 14px;
 }
 /* ── Rail type ramp ──────────────────────────────────────────────────────

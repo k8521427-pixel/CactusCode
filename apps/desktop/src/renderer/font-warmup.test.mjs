@@ -132,7 +132,7 @@ test('remote warmup keeps the existing delayed face-set policy and skips KaTeX',
     html: '<!doctype html><html><body><div id="root">Sessions</div></body></html>',
     globals: { navigator: { userAgent: 'Mozilla/5.0 Chrome/131 Mobile', connection: { effectiveType: '4g' } } },
   });
-  window.mixdogRemoteServer = 'https://relay.mixdog.test';
+  window.cactuscodeRemoteServer = 'https://relay.cactuscode.test';
   window.localStorage.setItem(UI_LANGUAGE_STORAGE_KEY, 'ko');
   const timers = [];
   window.setTimeout = (callback, delay) => timers.push({ callback, delay });

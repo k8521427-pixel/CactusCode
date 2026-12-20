@@ -13,7 +13,7 @@ import { loadComputerSource } from './native-assets.ts';
 const FIXTURE_BUDGET_MS = 60_000;
 
 async function run(script, input = '') {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-capture-deadline-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-capture-deadline-'));
   try {
     const path = join(directory, 'fixture.ps1');
     await writeFile(

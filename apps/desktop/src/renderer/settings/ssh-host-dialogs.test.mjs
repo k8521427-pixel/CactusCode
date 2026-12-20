@@ -336,7 +336,7 @@ test('server logins: a status rejection before dispatch keeps the owning flow un
   await act(async () => view.dispatchEvent(new view.Event('focus')));
   assert.equal(reads, 2);
   await act(async () => {
-    status.reject(IPC('mixdog:ssh-server-login-status', 'OAuth login flow is no longer available.'));
+    status.reject(IPC('cactuscode:ssh-server-login-status', 'OAuth login flow is no longer available.'));
     await status.promise.catch(() => undefined);
   });
   assert.equal(document.querySelector('.ssh-login-codebox'), null);
@@ -355,7 +355,7 @@ test('server logins: a server that disconnects mid-login closes the steps and sh
       Promise.resolve({ flowId: 'f5', provider, state: 'pending', url: 'https://x', error: null, forwarded: true }),
     sshServerLoginStatus: async () => {
       if (!connected)
-        throw IPC('mixdog:ssh-server-login-status', 'connect-first: Connect to build-box to manage its logins.');
+        throw IPC('cactuscode:ssh-server-login-status', 'connect-first: Connect to build-box to manage its logins.');
       return { flowId: 'f5', provider: 'gemini-oauth', state: 'pending', url: null, error: null, forwarded: true };
     },
     sshServerLoginCancel: async (id, flowId) => {
@@ -491,7 +491,7 @@ test('server logins: a refusal shows without the IPC envelope', async (t) => {
     sshServerLoginBegin: () =>
       Promise.reject(
         IPC(
-          'mixdog:ssh-server-login-begin',
+          'cactuscode:ssh-server-login-begin',
           "pc-accounts: build-box uses this PC's accounts. Switch it to server accounts to manage its logins."
         )
       ),
@@ -585,7 +585,7 @@ test('server logins: a server whose credential storage is unsafe shows its repai
     state: 'unsafe-store',
     kind: 'owner',
     message: 'The private secrets folder belongs to another user — change its owner (chown).',
-    path: '/home/dev/.mixdog/secrets',
+    path: '/home/dev/.cactuscode/secrets',
   };
   const { document } = await mount(t, {
     host: { ...HOST, settings: { modelLogin: 'server' } },
@@ -597,7 +597,7 @@ test('server logins: a server whose credential storage is unsafe shows its repai
   assert.ok(alert, 'the dialog shows the server credential issue');
   assert.equal(alert.getAttribute('data-keychain-kind'), 'owner');
   assert.match(alert.textContent, /change its owner/);
-  assert.equal(alert.querySelector('code').textContent, '/home/dev/.mixdog/secrets');
+  assert.equal(alert.querySelector('code').textContent, '/home/dev/.cactuscode/secrets');
 });
 
 test('server logins: no credential alert without an issue', async (t) => {

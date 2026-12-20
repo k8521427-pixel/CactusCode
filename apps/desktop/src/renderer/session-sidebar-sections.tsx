@@ -27,7 +27,7 @@ import { emptyStateHost } from './empty-state-host';
 const DEFAULT_SIDEBAR_WIDTH = DESKTOP_SIDEBAR_DEFAULT_WIDTH;
 export const MIN_SIDEBAR_WIDTH = DESKTOP_SIDEBAR_MIN_WIDTH;
 export const MAX_SIDEBAR_WIDTH = 420;
-const SIDEBAR_WIDTH_KEY = 'mixdog:session-sidebar-width';
+const SIDEBAR_WIDTH_KEY = 'cactuscode:session-sidebar-width';
 
 /** A section header's click handler. A mouse/pen/touch click (detail > 0) must
  *  not leave DOM focus on the header: the next non-typing key (Shift, Ctrl,

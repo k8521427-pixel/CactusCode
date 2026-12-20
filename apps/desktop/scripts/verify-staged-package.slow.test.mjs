@@ -41,14 +41,14 @@ function manifestOf(binaries) {
 function resources() {
   const desktop = install('desktop', 'linux', 'x64');
   const { root } = desktop;
-  put(join(root, 'core', 'mixdogd'));
-  put(join(root, 'core', 'mixdog-askpass'));
-  put(join(root, 'native-tools', 'mixdog_main_native.node'), elfImage(0x3e));
+  put(join(root, 'core', 'cactusd'));
+  put(join(root, 'core', 'cactuscode-askpass'));
+  put(join(root, 'native-tools', 'cactuscode_main_native.node'), elfImage(0x3e));
   const binaries = {};
   for (const key of KEYS)
     binaries[key] = {
       target: SERVER_PLATFORM_TARGETS[key],
-      sha256: sha256(`mixdogd for ${key}`),
+      sha256: sha256(`cactusd for ${key}`),
       size: 1,
       bundle: {
         asset: serverBundleAsset(key),
@@ -67,14 +67,14 @@ function resources() {
 const verify = (tree, extra = {}) =>
   verifyStagedResources({ resources: tree.root, platform: 'linux', arch: 'x64', hostRunnable: false, ...extra });
 
-/** A release's server set: a real bundle per server platform (mixdogd and a payload of core-layout's remote layout) and
+/** A release's server set: a real bundle per server platform (cactusd and a payload of core-layout's remote layout) and
  *  the manifest of them, alone in their folder. */
 function serverSet() {
   const dir = makeTempDirSync('verify-server-set');
   const sources = makeTempDirSync('verify-server-sources');
   const set = { dir, sources: {}, binaries: {} };
   set.writeManifest = () => put(join(dir, 'servers.json'), JSON.stringify(manifestOf(set.binaries)));
-  set.pack = (key, entries = ['mixdogd', 'payload']) => {
+  set.pack = (key, entries = ['cactusd', 'payload']) => {
     const asset = join(dir, serverBundleAsset(key));
     execFileSync('tar', ['-czf', asset, '-C', set.sources[key], ...entries]);
     const bytes = readFileSync(asset);
@@ -90,9 +90,9 @@ function serverSet() {
   for (const key of KEYS) {
     const [platform, arch] = key.split('-');
     set.sources[key] = join(sources, key);
-    put(join(set.sources[key], 'mixdogd'), `mixdogd for ${key}`);
+    put(join(set.sources[key], 'cactusd'), `cactusd for ${key}`);
     install('remote', platform, arch, join(set.sources[key], 'payload'));
-    set.binaries[key] = { target: SERVER_PLATFORM_TARGETS[key], sha256: sha256(`mixdogd for ${key}`), size: 1 };
+    set.binaries[key] = { target: SERVER_PLATFORM_TARGETS[key], sha256: sha256(`cactusd for ${key}`), size: 1 };
     set.pack(key);
   }
   return set;
@@ -112,17 +112,17 @@ test('the core the package starts runs here and reports the version of the serve
     return VERSION;
   };
   assert.deepEqual(verify(tree, { hostRunnable: true, reportedVersion }), KEYS);
-  assert.deepEqual(started, [join(tree.root, 'core', 'mixdogd')]);
+  assert.deepEqual(started, [join(tree.root, 'core', 'cactusd')]);
   assert.throws(
     () => verify(tree, { hostRunnable: true, reportedVersion: () => '1.4.6' }),
-    /mixdogd reports version 1\.4\.6, the server manifest is 1\.5\.0/
+    /cactusd reports version 1\.4\.6, the server manifest is 1\.5\.0/
   );
   const broken = () => {
-    throw new Error('mixdogd --version exited with 1');
+    throw new Error('cactusd --version exited with 1');
   };
   assert.throws(
     () => verify(tree, { hostRunnable: true, reportedVersion: broken }),
-    /mixdogd does not run: .*exited with 1/
+    /cactusd does not run: .*exited with 1/
   );
   // A host-only package has no manifest: its core has only to run.
   rmSync(join(tree.root, 'server-cores'), { recursive: true });
@@ -136,9 +136,9 @@ test('a package that carries a server bundle, or anything beside the manifest, i
   assert.throws(() => verify(legacy), /server-cores[\\/]linux-x64 is packed beside servers\.json/);
 
   const asset = resources();
-  put(join(asset.root, 'native-tools', 'mixdog-server-darwin-arm64.tgz'));
-  assert.throws(() => verify(asset), /mixdog-server-darwin-arm64\.tgz is a server bundle/);
-  assert.throws(() => verify(asset, { hostOnly: true }), /mixdog-server-darwin-arm64\.tgz is a server bundle/);
+  put(join(asset.root, 'native-tools', 'cactuscode-server-darwin-arm64.tgz'));
+  assert.throws(() => verify(asset), /cactuscode-server-darwin-arm64\.tgz is a server bundle/);
+  assert.throws(() => verify(asset, { hostOnly: true }), /cactuscode-server-darwin-arm64\.tgz is a server bundle/);
 });
 
 test('a manifest that is not one of a release is refused', () => {
@@ -160,7 +160,7 @@ test('a manifest that is not one of a release is refused', () => {
   const unnamed = resources();
   delete unnamed.manifest.binaries['linux-x64'].bundle.asset;
   unnamed.writeManifest();
-  assert.throws(() => verify(unnamed), /linux-x64: the bundle asset is undefined, not mixdog-server-linux-x64\.tgz/);
+  assert.throws(() => verify(unnamed), /linux-x64: the bundle asset is undefined, not cactuscode-server-linux-x64\.tgz/);
 
   const unmeasured = resources();
   unmeasured.manifest.binaries['linux-arm64'].bundle.size = 0;
@@ -180,17 +180,17 @@ test('a manifest that is not one of a release is refused', () => {
 
 test('resources missing what the core needs are refused', () => {
   const noCore = resources();
-  rmSync(join(noCore.root, 'core', 'mixdogd'));
+  rmSync(join(noCore.root, 'core', 'cactusd'));
   assert.throws(() => verify(noCore), /the Rust core .* is not in the package/);
 
   for (const dir of CORE_READS.dirs) {
     const missing = resources();
-    rmSync(join(missing.modules, 'mixdog', dir), { recursive: true });
+    rmSync(join(missing.modules, 'cactuscode', dir), { recursive: true });
     assert.throws(() => verify(missing), new RegExp(`missing or empty ${dir}`));
   }
 
   const noAskpass = resources();
-  rmSync(join(noAskpass.root, 'core', 'mixdog-askpass'));
+  rmSync(join(noAskpass.root, 'core', 'cactuscode-askpass'));
   assert.throws(() => verify(noAskpass), /the ssh askpass helper .* is not in the package/);
 
   const noLibrary = resources();
@@ -199,21 +199,21 @@ test('resources missing what the core needs are refused', () => {
 
   for (const file of CORE_READS.files.filter((name) => name.startsWith('data/pptxgenjs/'))) {
     const missing = resources();
-    rmSync(join(missing.modules, 'mixdog', file));
+    rmSync(join(missing.modules, 'cactuscode', file));
     assert.throws(() => verify(missing), new RegExp(`missing file ${file.replaceAll('.', '\\.')}`));
   }
 });
 
 test('a package without the main-process native module, or with one built for another architecture, is refused', () => {
   const absent = resources();
-  rmSync(join(absent.root, 'native-tools', 'mixdog_main_native.node'));
+  rmSync(join(absent.root, 'native-tools', 'cactuscode_main_native.node'));
   assert.throws(
     () => verify(absent),
-    /the main-process native module .*mixdog_main_native\.node is not in the package/
+    /the main-process native module .*cactuscode_main_native\.node is not in the package/
   );
 
   const foreign = resources();
-  writeFileSync(join(foreign.root, 'native-tools', 'mixdog_main_native.node'), elfImage(0xb7));
+  writeFileSync(join(foreign.root, 'native-tools', 'cactuscode_main_native.node'), elfImage(0xb7));
   assert.throws(() => verify(foreign), /the main-process native module .* does not run on linux-x64/);
 });
 
@@ -223,12 +223,12 @@ test("the release's server set passes when each bundle is the bytes its manifest
   assert.deepEqual(verifySet(serverSet()), KEYS);
 
   const stray = serverSet();
-  put(join(stray.dir, 'mixdog-server-linux-riscv64.tgz'));
-  assert.throws(() => verifySet(stray), /mixdog-server-linux-riscv64\.tgz is not part of a server set/);
+  put(join(stray.dir, 'cactuscode-server-linux-riscv64.tgz'));
+  assert.throws(() => verifySet(stray), /cactuscode-server-linux-riscv64\.tgz is not part of a server set/);
 
   const missing = serverSet();
   rmSync(join(missing.dir, serverBundleAsset('darwin-x64')));
-  assert.throws(() => verifySet(missing), /darwin-x64: .*mixdog-server-darwin-x64\.tgz is missing/);
+  assert.throws(() => verifySet(missing), /darwin-x64: .*cactuscode-server-darwin-x64\.tgz is missing/);
 
   const unlisted = serverSet();
   delete unlisted.binaries['linux-arm64'];
@@ -250,7 +250,7 @@ test('each server bundle is unpacked and checked as the staging checked the payl
   );
   damaged(
     'linux-x64',
-    (_tree, payload) => rmSync(join(payload, 'js/pkg/node_modules/mixdog/src/workflows'), { recursive: true }),
+    (_tree, payload) => rmSync(join(payload, 'js/pkg/node_modules/cactuscode/src/workflows'), { recursive: true }),
     /linux-x64: [\s\S]*missing or empty src\/workflows/
   );
   damaged(
@@ -279,12 +279,12 @@ test('each server bundle is unpacked and checked as the staging checked the payl
 
   const noBinary = serverSet();
   noBinary.pack('linux-x64', ['payload']);
-  assert.throws(() => verifySet(noBinary), /linux-x64: mixdog-server-linux-x64\.tgz holds no mixdogd/);
+  assert.throws(() => verifySet(noBinary), /linux-x64: cactuscode-server-linux-x64\.tgz holds no cactusd/);
 
   const swapped = serverSet();
-  put(join(swapped.sources['darwin-x64'], 'mixdogd'), 'another build');
+  put(join(swapped.sources['darwin-x64'], 'cactusd'), 'another build');
   swapped.pack('darwin-x64');
-  assert.throws(() => verifySet(swapped), /darwin-x64: the bundle's mixdogd does not match servers\.json/);
+  assert.throws(() => verifySet(swapped), /darwin-x64: the bundle's cactusd does not match servers\.json/);
 
   const stale = serverSet();
   put(join(payloadOf(stale, 'linux-x64'), 'js/node'), 'changed after packing');
@@ -293,10 +293,10 @@ test('each server bundle is unpacked and checked as the staging checked the payl
     join(stale.dir, serverBundleAsset('linux-x64')),
     '-C',
     stale.sources['linux-x64'],
-    'mixdogd',
+    'cactusd',
     'payload',
   ]);
-  assert.throws(() => verifySet(stale), /linux-x64: mixdog-server-linux-x64\.tgz does not match servers\.json/);
+  assert.throws(() => verifySet(stale), /linux-x64: cactuscode-server-linux-x64\.tgz does not match servers\.json/);
 });
 
 test('a file of the K1 deletion list in the unpacked package or a server bundle is refused', async () => {
@@ -307,7 +307,7 @@ test('a file of the K1 deletion list in the unpacked package or a server bundle 
   assert.equal(verify(resources(), { deleted }).length, KEYS.length);
 
   const inUnpacked = resources();
-  put(join(inUnpacked.modules, 'mixdog/src/app.mjs'));
+  put(join(inUnpacked.modules, 'cactuscode/src/app.mjs'));
   assert.throws(
     () => verify(inUnpacked, { deleted }),
     /runtime\.asar\.unpacked.*packs 1 file\(s\) the K1 cut deletes, e\.g\. src\/app\.mjs/
@@ -319,7 +319,7 @@ test('a file of the K1 deletion list in the unpacked package or a server bundle 
   inBundle.pack('linux-x64');
   assert.throws(
     () => verifySet(inBundle, { deleted }),
-    /mixdog-server-linux-x64\.tgz packs 1 file\(s\).*src\/app\.mjs/
+    /cactuscode-server-linux-x64\.tgz packs 1 file\(s\).*src\/app\.mjs/
   );
 });
 

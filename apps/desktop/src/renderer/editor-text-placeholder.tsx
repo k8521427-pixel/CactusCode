@@ -52,7 +52,7 @@ function readPlaceholderContent(
   accessToken: string | undefined,
   workspaceFile: string | undefined
 ): Promise<EditorTextPlaceholderContent | null> | null {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   const hydration = peekEditorFileLoad(api, projectPath, relPath, accessToken);
   if (!hydration) return null;
   const settings =

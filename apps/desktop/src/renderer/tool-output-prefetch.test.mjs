@@ -7,7 +7,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['Element', 'HTMLElement', 'Event'],
 });
 
@@ -48,7 +48,7 @@ function Group({ items }) {
 
 function deferredReads() {
   const calls = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readTranscriptItem: (_session, id) =>
       new Promise((resolve) => {
         calls.push({ id, resolve: () => resolve({ id, result: `full ${id}` }) });
@@ -176,7 +176,7 @@ test('failed reads are bounded and prefetched again only after a while', async (
   resetFullToolOutputs();
   resetToolOutputPrefetch();
   const asked = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readTranscriptItem: async (_session, id) => {
       asked.push(id);
       throw new Error('offline');
@@ -210,7 +210,7 @@ test('an output over the size limit is not prefetched again while its group stay
   resetToolOutputPrefetch();
   const asked = [];
   const huge = 'x'.repeat(8 * 1024 * 1024 + 1);
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readTranscriptItem: async (_session, id) => {
       asked.push(id);
       return { id, result: huge };
@@ -231,7 +231,7 @@ test('a read evicted from the held ones leaves nothing that blocks reading it ag
   resetFullToolOutputs();
   resetToolOutputPrefetch();
   const asked = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readTranscriptItem: async (_session, id) => {
       asked.push(id);
       return { id, result: `full ${id}`, replayToken: id };
@@ -257,7 +257,7 @@ test('a failure keeps its wait; a released session forgets its reads', async () 
   resetToolOutputPrefetch();
   const asked = [];
   const failing = new Set(['x0']);
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readTranscriptItem: async (_session, id) => {
       asked.push(id);
       if (failing.has(id)) throw new Error('offline');
@@ -292,7 +292,7 @@ test('reads of a released session that settle late free their slots for other se
   resetFullToolOutputs();
   resetToolOutputPrefetch();
   const calls = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readTranscriptItem: (session, id) =>
       new Promise((resolve) => {
         calls.push({ session, id, resolve: () => resolve({ id, result: `full ${id}` }) });
@@ -322,7 +322,7 @@ test('a request in flight when its session was released cannot settle the replac
   resetFullToolOutputs();
   resetToolOutputPrefetch();
   const calls = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readTranscriptItem: (_session, id) =>
       new Promise((resolve, reject) => {
         calls.push({ id, resolve: () => resolve({ id, result: `full ${id}` }), reject: () => reject(new Error('x')) });
@@ -357,7 +357,7 @@ test('a mounted row keeps its full output past the limit; an unsubscribed read i
   resetFullToolOutputs();
   resetToolOutputPrefetch();
   const asked = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readTranscriptItem: async (_session, id) => {
       asked.push(id);
       return { id, result: `full ${id}`, replayToken: id };
@@ -423,7 +423,7 @@ test('nothing is prefetched while the link to the host is down', async (t) => {
     );
     await unmount();
   } finally {
-    delete document.documentElement.dataset.mixdogRemoteConnection;
+    delete document.documentElement.dataset.cactuscodeRemoteConnection;
   }
 });
 
@@ -511,7 +511,7 @@ test('a read is held per session: the same row id in another session reads again
   resetFullToolOutputs();
   resetToolOutputPrefetch();
   const asked = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readTranscriptItem: async (session, id) => {
       asked.push(`${session}/${id}`);
       return { id, result: `full ${session}` };

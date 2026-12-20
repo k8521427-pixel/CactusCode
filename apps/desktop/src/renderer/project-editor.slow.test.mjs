@@ -28,7 +28,7 @@ test('project memory opens from one catalog, survives tabs and refreshes all sco
         window.fixture = { requests, reads, writes };
         let railPins = { pins: ['sessions', 'agents', 'schedules'], revision: 1 };
         const railPinListeners = new Set();
-        window.mixdogDesktop = {
+        window.cactuscodeDesktop = {
           rendererDiagnostic() {}, setTitleBarDimmed() {},
           readActivityRailPins: async () => railPins,
           updateActivityRailPins: async pins => {
@@ -55,7 +55,7 @@ test('project memory opens from one catalog, survives tabs and refreshes all sco
               : { value: [] },
         };
         const root = createRoot(document.getElementById('root'));
-        window.localStorage.setItem('mixdog.desktop.activity-rail-pins.v1', JSON.stringify(['sessions', 'agents', 'schedules']));
+        window.localStorage.setItem('cactuscode.desktop.activity-rail-pins.v1', JSON.stringify(['sessions', 'agents', 'schedules']));
         function Fixture() {
           const [section, setSection] = useState('projects');
           return <>
@@ -98,7 +98,7 @@ test('project memory opens from one catalog, survives tabs and refreshes all sco
     loader: { '.css': 'empty' },
     define: {
       'process.env.NODE_ENV': '"production"',
-      'import.meta.url': '"http://mixdog.test/assets/index.js"',
+      'import.meta.url': '"http://cactuscode.test/assets/index.js"',
     },
     plugins: [
       {
@@ -136,7 +136,7 @@ test('project memory opens from one catalog, survives tabs and refreshes all sco
       body: '<html><body><div id="root"></div></body></html>',
     })
   );
-  await page.goto('http://mixdog.test');
+  await page.goto('http://cactuscode.test');
   await page.addScriptTag({ content: bundle.outputFiles[0].text });
   await page.click('[data-activity-more]');
   await page.waitForFunction(() => document.activeElement?.dataset.actionId === 'projects');
@@ -200,7 +200,7 @@ test('project memory opens from one catalog, survives tabs and refreshes all sco
     ['workflows', 'projects']
   );
   assert.deepEqual(
-    await page.evaluate(() => JSON.parse(localStorage.getItem('mixdog.desktop.activity-rail-pins.v1'))),
+    await page.evaluate(() => JSON.parse(localStorage.getItem('cactuscode.desktop.activity-rail-pins.v1'))),
     ['sessions', 'agents', 'schedules', 'workflows', 'projects']
   );
   assert.equal(

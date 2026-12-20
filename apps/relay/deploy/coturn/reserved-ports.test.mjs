@@ -16,7 +16,7 @@ import {
 
 /** A stand-in for /proc/sys/net/ipv4/ip_local_reserved_ports and the unit's record file. */
 function sysctl(t, initial = '') {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-reserved-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-reserved-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const proc = join(dir, 'proc');
   const record = join(dir, 'added');

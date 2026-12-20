@@ -44,7 +44,7 @@ export function publishAutoEffort(settings: unknown): void {
 let rereadQueued = false;
 
 function refreshAutoEffort(): Promise<void> {
-  reading ??= window.mixdogDesktop
+  reading ??= window.cactuscodeDesktop
     .invokeCapability<RecordValue>({ capability: 'getToolModuleSettings', args: [] })
     .then((result) => publishAutoEffort(result?.value))
     .catch(() => {
@@ -119,7 +119,7 @@ export function formatAutoEffortLabel(resolvedEffort?: string | null): string {
 /** The host accepts per-route Auto reasoning: the `effortAuto` selection field
  *  and `+noauto` automation refs. An older remote host rejects both. */
 export function hostRouteAutoEffort(): boolean {
-  return window.mixdogDesktop?.routeAutoEffort === true;
+  return window.cactuscodeDesktop?.routeAutoEffort === true;
 }
 
 /** A model whose route may carry its own `effortAuto` on this host. */

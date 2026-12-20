@@ -23,7 +23,7 @@ import {
 
 const execute = promisify(execFile);
 async function fixture(t) {
-  const base = await fs.realpath(await fs.mkdtemp(join(tmpdir(), 'mixdog-journal-test-')));
+  const base = await fs.realpath(await fs.mkdtemp(join(tmpdir(), 'cactuscode-journal-test-')));
   t.after(() => fs.rm(base, { recursive: true, force: true }));
   const root = join(base, 'project');
   const data = join(base, 'data');

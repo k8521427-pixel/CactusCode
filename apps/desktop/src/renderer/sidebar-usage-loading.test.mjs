@@ -6,7 +6,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 test('the usage flyout waits behind the delayed loader, then remembers its roster height for the next wait', async (t) => {
   const { dom } = installTestDom(t, {
     html: '<!doctype html><html><body><main></main></body></html>',
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
     expose: ['HTMLElement'],
   });
   globalThis.ResizeObserver = class {

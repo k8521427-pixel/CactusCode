@@ -8,9 +8,9 @@ import { appendComputerRunRecord, computerRunRecord, readComputerRunRecords } fr
 import { makeTempDirSync } from '../../../../../../scripts/lib/scoped-temp.mjs';
 test('a session can read back its own run history, newest last, without the truncated tail', async () => {
   const directory = makeTempDirSync('run-history');
-  const previous = process.env.MIXDOG_DATA_DIR;
+  const previous = process.env.CACTUSCODE_DATA_DIR;
   const sessionId = `history-${process.pid}`;
-  process.env.MIXDOG_DATA_DIR = directory;
+  process.env.CACTUSCODE_DATA_DIR = directory;
   try {
     appendComputerRunRecord(sessionId, { action: 'click', effect: 'confirmed' });
     appendComputerRunRecord(sessionId, { action: 'type', effect: 'confirmed' });
@@ -34,8 +34,8 @@ test('a session can read back its own run history, newest last, without the trun
       ['click']
     );
   } finally {
-    if (previous === undefined) delete process.env.MIXDOG_DATA_DIR;
-    else process.env.MIXDOG_DATA_DIR = previous;
+    if (previous === undefined) delete process.env.CACTUSCODE_DATA_DIR;
+    else process.env.CACTUSCODE_DATA_DIR = previous;
   }
 });
 

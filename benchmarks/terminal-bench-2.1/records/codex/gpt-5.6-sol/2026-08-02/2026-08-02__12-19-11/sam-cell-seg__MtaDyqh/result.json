@@ -2,7 +2,7 @@
     "id": "982c6501-6692-4437-adec-51f9e0acf4ff",
     "task_name": "terminal-bench/sam-cell-seg",
     "trial_name": "sam-cell-seg__MtaDyqh",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex/2026-08-02__12-19-11/sam-cell-seg__MtaDyqh",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex/2026-08-02__12-19-11/sam-cell-seg__MtaDyqh",
     "task_id": {
         "org": "terminal-bench",
         "name": "sam-cell-seg",

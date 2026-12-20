@@ -37,7 +37,7 @@ const WIN_ENV = {
 
 // 32 bytes 0x00..0x1f, base64 — also the shared known-answer vector's key.
 const KAT_SECRET = 'AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=';
-const STATE = { secret: KAT_SECRET, pipeName: '\\\\.\\pipe\\mixdog-secure-desktop', productVersion: '0.1.0' };
+const STATE = { secret: KAT_SECRET, pipeName: '\\\\.\\pipe\\cactuscode-secure-desktop', productVersion: '0.1.0' };
 
 /** A client-side duplex plus the bytes the "server" sees and a way to reply. */
 function makePipePair() {
@@ -668,11 +668,11 @@ test('executable path resolves like the other native tools', () => {
   const asWindows = (path) => path.replaceAll('/', '\\');
   assert.equal(
     asWindows(secureDesktopExePath({ ...WIN_ENV, isPackaged: true })),
-    'C:\\app\\resources\\native-tools\\mixdog-secure-desktop.exe'
+    'C:\\app\\resources\\native-tools\\cactuscode-secure-desktop.exe'
   );
   assert.equal(
     asWindows(secureDesktopExePath({ ...WIN_ENV, isPackaged: false })),
-    'C:\\src\\native\\mixdog-secure-desktop\\target\\release\\mixdog-secure-desktop.exe'
+    'C:\\src\\native\\cactuscode-secure-desktop\\target\\release\\cactuscode-secure-desktop.exe'
   );
-  assert.equal(asWindows(stateFilePath(WIN_ENV)), 'C:\\ProgramData\\Mixdog\\SecureDesktop\\state.json');
+  assert.equal(asWindows(stateFilePath(WIN_ENV)), 'C:\\ProgramData\\CactusCode\\SecureDesktop\\state.json');
 });

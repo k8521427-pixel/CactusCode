@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""unittest discovery with a structured result: one JSON line per terminal case or suite, written to the file named by MIXDOG_PY_EVIDENCE.
+"""unittest discovery with a structured result: one JSON line per terminal case or suite, written to the file named by CACTUSCODE_PY_EVIDENCE.
 
     python3 py-runner.py --start-dir apps/mobile/scripts --pattern "test_*.py"
 
@@ -143,7 +143,7 @@ def main():
     parser.add_argument("--start-dir", required=True)
     parser.add_argument("--pattern", default="test*.py")
     args = parser.parse_args()
-    target = os.environ["MIXDOG_PY_EVIDENCE"]
+    target = os.environ["CACTUSCODE_PY_EVIDENCE"]
     start = os.path.abspath(args.start_dir)
     sys.path.insert(0, start)
     suite = unittest.defaultTestLoader.discover(

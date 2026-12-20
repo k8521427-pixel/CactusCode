@@ -61,7 +61,7 @@
 .conversation[data-chat-mode="agent"] .transcript {
   scroll-padding-top: 44px;
 }
-html[data-mixdog-mobile-tabs] .conversation[data-chat-mode="agent"] {
+html[data-cactuscode-mobile-tabs] .conversation[data-chat-mode="agent"] {
   --mx-chat-face: 32px;
   --mx-agent-bubble-max: 86%;
   /* Bubbles sit 16px in from the composer bar's edge like the PC thread; the
@@ -204,7 +204,7 @@ html[data-mixdog-mobile-tabs] .conversation[data-chat-mode="agent"] {
     pointer-events: auto;
   }
 }
-html[data-mixdog-mobile-tabs] .mx-chat-row .mx-chat-copy {
+html[data-cactuscode-mobile-tabs] .mx-chat-row .mx-chat-copy {
   width: var(--mx-touch-fixed-main);
   height: var(--mx-touch-fixed-main);
   opacity: 1;
@@ -250,12 +250,12 @@ html[data-mixdog-mobile-tabs] .mx-chat-row .mx-chat-copy {
 /* The room follows the actions shown: two 24px icons on hover, or resting shown under a touch pointer, on a phone two
    compact-tier boxes (07-mobile-chrome.css), whatever its pointer. A tap leaves the touch room as it is. */
 @media (hover: hover) and (pointer: fine) {
-  html:not([data-mixdog-mobile-tabs])
+  html:not([data-cactuscode-mobile-tabs])
     .mx-chat-row[data-side="user"][data-last]:has(.message.user:is(:hover, :focus-within) .message-user-actions)
     .mx-chat-time {
     margin-right: 30px;
   }
-  html:not([data-mixdog-mobile-tabs])
+  html:not([data-cactuscode-mobile-tabs])
     .mx-chat-row[data-side="user"][data-last]:has(
       .message.user:is(:hover, :focus-within) .message-actions ~ .message-actions
     )
@@ -271,10 +271,10 @@ html[data-mixdog-mobile-tabs] .mx-chat-row .mx-chat-copy {
     margin-right: 56px;
   }
 }
-html[data-mixdog-mobile-tabs] .mx-chat-row[data-side="user"][data-last]:has(.message-user-actions) .mx-chat-time {
+html[data-cactuscode-mobile-tabs] .mx-chat-row[data-side="user"][data-last]:has(.message-user-actions) .mx-chat-time {
   margin-right: calc(var(--mx-touch-fixed-main) + 6px);
 }
-html[data-mixdog-mobile-tabs]
+html[data-cactuscode-mobile-tabs]
   .mx-chat-row[data-side="user"][data-last]:has(.message-actions ~ .message-actions)
   .mx-chat-time {
   margin-right: calc(2 * var(--mx-touch-fixed-main) + 8px);
@@ -294,13 +294,13 @@ html[data-mixdog-mobile-tabs]
 /* Default look (no colour theme, no skin): on the wash, quoted replies' muted ink (light, 4.17:1) and a skill
    mention (3.98:1 dark, 3.44:1 light) fall short, so the bubble takes the values the theme guard fits for it.
    A colour theme is fitted by that guard and a skin brings its own inks. */
-:root[data-mixdog-theme="basic"]:not([data-mixdog-user-theme]):not([data-mixdog-skin])
+:root[data-cactuscode-theme="basic"]:not([data-cactuscode-user-theme]):not([data-cactuscode-skin])
   .mx-chat-row[data-side="user"]
   .message.user
   > .message-body {
   --mx-skill-token-ink: #75bcff;
 }
-:root[data-mixdog-theme="light"]:not([data-mixdog-user-theme]):not([data-mixdog-skin])
+:root[data-cactuscode-theme="light"]:not([data-cactuscode-user-theme]):not([data-cactuscode-skin])
   .mx-chat-row[data-side="user"]
   .message.user
   > .message-body {
@@ -459,7 +459,7 @@ html[data-mixdog-mobile-tabs]
 }
 /* The phone's Open keeps a full touch target in the row's own height, so
    stacked hand-offs and the bubble above never share a tap area. */
-html[data-mixdog-mobile-tabs] .mx-handoff-line > button {
+html[data-cactuscode-mobile-tabs] .mx-handoff-line > button {
   min-height: var(--mx-touch-min, 40px);
   min-width: var(--mx-touch-min, 40px);
   padding: 0 8px;
@@ -867,10 +867,10 @@ html[data-mixdog-mobile-tabs] .mx-handoff-line > button {
 .mx-chat-row .message.agent-room-speech > .message-body {
   padding-left: 12px;
 }
-html[data-mixdog-mobile-tabs] .mx-chat-row[data-side="agent"] .mx-chat-line > * {
+html[data-cactuscode-mobile-tabs] .mx-chat-row[data-side="agent"] .mx-chat-line > * {
   max-width: 80%;
 }
-html[data-mixdog-mobile-tabs]
+html[data-cactuscode-mobile-tabs]
   .mx-chat-row[data-side="agent"]
   .mx-chat-line
   > :has(.message-body :is(pre, ul, ol, table, h1, h2, h3, blockquote)) {
@@ -879,8 +879,8 @@ html[data-mixdog-mobile-tabs]
 
 /* PC: the usage line under the bar sits close to the window floor,
    in the agent and the coding composer alike. */
-html:not([data-mixdog-mobile-tabs]) .composer-region:has(> .composer),
-html:not([data-mixdog-mobile-tabs]) .studio-dock {
+html:not([data-cactuscode-mobile-tabs]) .composer-region:has(> .composer),
+html:not([data-cactuscode-mobile-tabs]) .studio-dock {
   padding-bottom: 2px;
 }
 
@@ -889,8 +889,8 @@ html:not([data-mixdog-mobile-tabs]) .studio-dock {
    coding composer on phone and PC alike. */
 :is(
   .composer[data-chat-mode="agent"],
-  html:not([data-mixdog-mobile-tabs]) .composer,
-  html[data-mixdog-mobile-tabs] .composer
+  html:not([data-cactuscode-mobile-tabs]) .composer,
+  html[data-cactuscode-mobile-tabs] .composer
 ) {
   display: flex;
   flex-wrap: wrap;
@@ -905,8 +905,8 @@ html:not([data-mixdog-mobile-tabs]) .studio-dock {
 }
 :is(
     .composer[data-chat-mode="agent"],
-    html:not([data-mixdog-mobile-tabs]) .composer,
-    html[data-mixdog-mobile-tabs] .composer
+    html:not([data-cactuscode-mobile-tabs]) .composer,
+    html[data-cactuscode-mobile-tabs] .composer
   )
   > :not(.composer-input-row, .composer-footer) {
   flex: 0 0 100%;
@@ -914,8 +914,8 @@ html:not([data-mixdog-mobile-tabs]) .studio-dock {
 }
 :is(
     .composer[data-chat-mode="agent"],
-    html:not([data-mixdog-mobile-tabs]) .composer,
-    html[data-mixdog-mobile-tabs] .composer
+    html:not([data-cactuscode-mobile-tabs]) .composer,
+    html[data-cactuscode-mobile-tabs] .composer
   )
   > .composer-input-row {
   display: flex;
@@ -926,16 +926,16 @@ html:not([data-mixdog-mobile-tabs]) .studio-dock {
 }
 :is(
     .composer[data-chat-mode="agent"],
-    html:not([data-mixdog-mobile-tabs]) .composer,
-    html[data-mixdog-mobile-tabs] .composer
+    html:not([data-cactuscode-mobile-tabs]) .composer,
+    html[data-cactuscode-mobile-tabs] .composer
   )
   > .composer-footer {
   display: contents;
 }
 :is(
     .composer[data-chat-mode="agent"],
-    html:not([data-mixdog-mobile-tabs]) .composer,
-    html[data-mixdog-mobile-tabs] .composer
+    html:not([data-cactuscode-mobile-tabs]) .composer,
+    html[data-cactuscode-mobile-tabs] .composer
   )
   .composer-text-field {
   /* Chips that leave it under 120px push the field onto its own line instead
@@ -945,8 +945,8 @@ html:not([data-mixdog-mobile-tabs]) .studio-dock {
 }
 :is(
     .composer[data-chat-mode="agent"],
-    html:not([data-mixdog-mobile-tabs]) .composer,
-    html[data-mixdog-mobile-tabs] .composer
+    html:not([data-cactuscode-mobile-tabs]) .composer,
+    html[data-cactuscode-mobile-tabs] .composer
   )
   textarea {
   min-height: 42px;
@@ -965,8 +965,8 @@ html:not([data-mixdog-mobile-tabs]) .studio-dock {
    growing draft keeps them on the last line. */
 :is(
     .composer[data-chat-mode="agent"],
-    html:not([data-mixdog-mobile-tabs]) .composer,
-    html[data-mixdog-mobile-tabs] .composer
+    html:not([data-cactuscode-mobile-tabs]) .composer,
+    html[data-cactuscode-mobile-tabs] .composer
   )
   > .composer-footer
   > .composer-tool {
@@ -976,8 +976,8 @@ html:not([data-mixdog-mobile-tabs]) .studio-dock {
 }
 :is(
     .composer[data-chat-mode="agent"],
-    html:not([data-mixdog-mobile-tabs]) .composer,
-    html[data-mixdog-mobile-tabs] .composer
+    html:not([data-cactuscode-mobile-tabs]) .composer,
+    html[data-cactuscode-mobile-tabs] .composer
   )
   .composer-primary-actions {
   order: 2;
@@ -987,15 +987,15 @@ html:not([data-mixdog-mobile-tabs]) .studio-dock {
 }
 :is(
     .composer[data-chat-mode="agent"],
-    html:not([data-mixdog-mobile-tabs]) .composer,
-    html[data-mixdog-mobile-tabs] .composer
+    html:not([data-cactuscode-mobile-tabs]) .composer,
+    html[data-cactuscode-mobile-tabs] .composer
   )
   .composer-mic {
   margin-right: 0;
 }
 /* Mic and send/stop: a clear 8px gap on desktop. The phone's 44px boxes carry
    their own padding (07-mobile-chrome.css) and keep the 2px gap. */
-html:not([data-mixdog-mobile-tabs]) .composer .composer-primary-actions {
+html:not([data-cactuscode-mobile-tabs]) .composer .composer-primary-actions {
   gap: var(--mx-space-2);
 }
 .mx-chat-tag {
@@ -1016,12 +1016,12 @@ html:not([data-mixdog-mobile-tabs]) .composer .composer-primary-actions {
   cursor: pointer;
 }
 /* The phone's 44px touch discs (07-mobile-chrome.css) sit 6px in a 56px pill. */
-html[data-mixdog-mobile-tabs] .composer.composer {
+html[data-cactuscode-mobile-tabs] .composer.composer {
   --mx-chat-bar-inset: 6px;
   min-height: 56px;
   border-radius: var(--mx-radius-sheet);
 }
-html[data-mixdog-mobile-tabs] .composer.composer textarea {
+html[data-cactuscode-mobile-tabs] .composer.composer textarea {
   min-height: 56px;
   padding: 16px 6px;
 }

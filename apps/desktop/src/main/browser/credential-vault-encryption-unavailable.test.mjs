@@ -33,7 +33,7 @@ async function seededVault(t) {
   t.after(() => {
     globalThis.__encryption = true;
   });
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-cred-vault-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-cred-vault-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const vault = new CredentialVault({ userDataDirectory: dir });
   await vault.upsert({ origin: SHOP, username: 'alice', password: 'S3NT1NEL-shop', source: 'manual' });
@@ -151,7 +151,7 @@ test('only the signed-out origin is paused; a pause with no vault is not recorde
   assert.deepEqual(await reopened.accountsFor(SHOP), []);
   assert.equal(existsSync(record), false);
 
-  const empty = mkdtempSync(join(tmpdir(), 'mixdog-cred-vault-'));
+  const empty = mkdtempSync(join(tmpdir(), 'cactuscode-cred-vault-'));
   t.after(() => rmSync(empty, { recursive: true, force: true }));
   globalThis.__encryption = false;
   await new CredentialVault({ userDataDirectory: empty }).pauseOrigin(SHOP);

@@ -11,7 +11,7 @@ import { overlayHtml } from '../overlay/content.ts';
 import { computerSourceEsbuildPlugin, computerSourceVitePlugin } from '../../../../scripts/computer-source-assets.mjs';
 
 test('desktop and harness bundles carry the complete native program without source files beside them', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-native-bundle-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-native-bundle-'));
   const entry = fileURLToPath(new URL('./program.ts', import.meta.url));
   const expected = powershellHostProgram();
   try {
@@ -50,7 +50,7 @@ test('desktop and harness bundles carry the complete native program without sour
 });
 
 test('desktop and harness bundles carry the overlay face without the font package beside them', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-overlay-font-bundle-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-overlay-font-bundle-'));
   const entry = fileURLToPath(new URL('../overlay/content.ts', import.meta.url));
   const expected = overlayHtml('ko');
   try {

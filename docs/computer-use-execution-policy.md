@@ -4,7 +4,7 @@ Computer Use preserves its normal local behavior when no policy is configured.
 Existing input guards, observation freshness, exact targeting, and Windows UAC
 consent remain mandatory. A policy can narrow this behavior, never widen it.
 
-For unattended or restricted runs, set `MIXDOG_COMPUTER_POLICY_FILE` in the
+For unattended or restricted runs, set `CACTUSCODE_COMPUTER_POLICY_FILE` in the
 desktop host's launch environment to an absolute JSON file path. The host loads
 one immutable policy at startup; missing, invalid, or empty configuration fails
 closed. Tool arguments cannot select or replace the policy.

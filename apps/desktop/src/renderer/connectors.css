@@ -555,14 +555,14 @@
 }
 
 /* Phone: rows and their buttons are touch targets. */
-html[data-mixdog-mobile-tabs] .connector-switch-disclosure {
+html[data-cactuscode-mobile-tabs] .connector-switch-disclosure {
   min-height: 44px;
 }
-html[data-mixdog-mobile-tabs] .connectors-row > .extensions-row {
+html[data-cactuscode-mobile-tabs] .connectors-row > .extensions-row {
   min-height: 44px;
 }
-html[data-mixdog-mobile-tabs] .connectors-row-action > .extensions-action,
-html[data-mixdog-mobile-tabs] .connector-chat-card > .extensions-action {
+html[data-cactuscode-mobile-tabs] .connectors-row-action > .extensions-action,
+html[data-cactuscode-mobile-tabs] .connector-chat-card > .extensions-action {
   min-width: 44px;
   min-height: 44px;
 }

@@ -76,16 +76,16 @@ test('notification device checks preserve every preference and require the decla
 });
 import { coreConnectionHeaders, isolatedPaths } from '../rust-core/lib/core-session.mjs';
 
-test('findApp: an executable is used as it is, a folder yields its Mixdog executable, otherwise an error', () => {
+test('findApp: an executable is used as it is, a folder yields its CactusCode executable, otherwise an error', () => {
   assert.equal(findApp('a.exe', { exists: () => true, isDir: () => false }), resolve('a.exe'));
   const dir = resolve('app');
   assert.equal(
-    findApp('app', { exists: (p) => p === dir || p === join(dir, 'Mixdog.exe'), isDir: () => true, platform: 'win32' }),
-    join(dir, 'Mixdog.exe')
+    findApp('app', { exists: (p) => p === dir || p === join(dir, 'CactusCode.exe'), isDir: () => true, platform: 'win32' }),
+    join(dir, 'CactusCode.exe')
   );
   assert.throws(
     () => findApp('app', { exists: (p) => p === dir, isDir: () => true, platform: 'win32' }),
-    /no Mixdog executable/
+    /no CactusCode executable/
   );
   assert.throws(() => findApp('nope', { exists: () => false }), /does not exist/);
 });
@@ -256,8 +256,8 @@ test('only the explicit isolated main-window client receives window headers', ()
   assert.deepEqual(coreConnectionHeaders('synthetic'), { Authorization: 'Bearer synthetic' });
   assert.deepEqual(coreConnectionHeaders('synthetic', 'upgrade-145-0'), {
     Authorization: 'Bearer synthetic',
-    'Mixdog-Window': 'upgrade-145-0',
-    'Mixdog-Window-Role': 'main',
+    'CactusCode-Window': 'upgrade-145-0',
+    'CactusCode-Window-Role': 'main',
   });
   assert.throws(() => coreConnectionHeaders('synthetic', 'bad\r\nheader'), /invalid/);
 });
@@ -266,11 +266,11 @@ test('backup-enabled validation stays inside its owned root and ordinary helper 
   const paths = isolatedPaths(resolve('owned-upgrade'));
   const yes = upgradeEnvironment(paths, true),
     no = upgradeEnvironment(paths);
-  assert.equal(yes.MIXDOG_SKIP_USER_DATA_BACKUP, '0');
-  assert.equal(no.MIXDOG_SKIP_USER_DATA_BACKUP, '1');
-  assert.equal(yes.MIXDOG_USER_DATA_BACKUP_ROOT, join(paths.root, 'user-data-backups'));
-  assert.equal(yes.MIXDOG_DESKTOP_USER_DATA, join(paths.appData, 'Mixdog'));
-  assert.equal(yes.MIXDOG_RELAY_URL, 'off');
+  assert.equal(yes.CACTUSCODE_SKIP_USER_DATA_BACKUP, '0');
+  assert.equal(no.CACTUSCODE_SKIP_USER_DATA_BACKUP, '1');
+  assert.equal(yes.CACTUSCODE_USER_DATA_BACKUP_ROOT, join(paths.root, 'user-data-backups'));
+  assert.equal(yes.CACTUSCODE_DESKTOP_USER_DATA, join(paths.appData, 'CactusCode'));
+  assert.equal(yes.CACTUSCODE_RELAY_URL, 'off');
 });
 
 test('paired-PC check reads the saved-host consumer and cannot pass on a phone-state substring', async () => {

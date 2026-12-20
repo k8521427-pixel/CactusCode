@@ -38,7 +38,7 @@ registerHooks({
 const { registerMediaProtocol } = await import('./media-protocol.ts');
 const { registerFilePreview } = await import('./file-preview.ts');
 
-const dir = mkdtempSync(join(tmpdir(), 'mixdog-media-protocol-'));
+const dir = mkdtempSync(join(tmpdir(), 'cactuscode-media-protocol-'));
 test.after(() => rmSync(dir, { recursive: true, force: true }));
 
 function serve(path, options) {
@@ -101,12 +101,12 @@ test('an asset URL streams the resolved file, with byte ranges', async () => {
   writeFileSync(file, '0123456789');
   const { calls, fetch } = serve(file);
   const id = 'abcdef12-3456';
-  const full = await fetch(`mixdog-media://asset/${id}?variant=thumb`);
+  const full = await fetch(`cactuscode-media://asset/${id}?variant=thumb`);
   assert.equal(full.status, 200);
   assert.equal(await full.text(), '0123456789');
   assert.equal(full.headers.get('x-content-type-options'), 'nosniff');
   assert.deepEqual(calls[0], ['resolveMediaFile', [id, { variant: 'thumb', generate: false }]]);
-  const ranged = await fetch(`mixdog-media://asset/${id}?variant=thumb`, { headers: { range: 'bytes=2-4' } });
+  const ranged = await fetch(`cactuscode-media://asset/${id}?variant=thumb`, { headers: { range: 'bytes=2-4' } });
   assert.equal(ranged.status, 206);
   assert.equal(await ranged.text(), '234');
   assert.equal(ranged.headers.get('access-control-allow-origin'), '*');
@@ -115,10 +115,10 @@ test('an asset URL streams the resolved file, with byte ranges', async () => {
 test('unknown hosts, malformed ids, unresolved assets and unknown preview tokens answer 404', async () => {
   const { fetch } = serve(null);
   for (const url of [
-    'mixdog-media://other/abcdef12-3456',
-    'mixdog-media://asset/zz',
-    'mixdog-media://asset/abcdef12-3456',
-    'mixdog-media://preview/00000000-0000-0000-0000-000000000000/x.png',
+    'cactuscode-media://other/abcdef12-3456',
+    'cactuscode-media://asset/zz',
+    'cactuscode-media://asset/abcdef12-3456',
+    'cactuscode-media://preview/00000000-0000-0000-0000-000000000000/x.png',
   ]) {
     assert.equal((await fetch(url)).status, 404, url);
   }
@@ -160,8 +160,8 @@ test('encrypted browser page thumbnails are decrypted only for trusted desktop s
     const { beforeSend, fetch, request } = serve(null, {
       isShellWebContents: (id) => id === shellWebContentsId,
     });
-    const packagedShell = topFrame('file:///C:/Program%20Files/Mixdog/resources/app.asar/out/renderer/index.html');
-    const desktopPet = topFrame('file:///C:/Program%20Files/Mixdog/resources/app.asar/out/renderer/desktop-pet.html');
+    const packagedShell = topFrame('file:///C:/Program%20Files/CactusCode/resources/app.asar/out/renderer/index.html');
+    const desktopPet = topFrame('file:///C:/Program%20Files/CactusCode/resources/app.asar/out/renderer/desktop-pet.html');
 
     // Genuine packaged Electron shell image load (no Origin/Referer on file:// -> custom scheme) succeeds.
     const packagedResponse = await request(url, {
@@ -219,7 +219,7 @@ test('encrypted browser page thumbnails are decrypted only for trusted desktop s
     assert.equal(bareNoProof.status, 403, 'no-origin/no-referer request without trusted shell proof is rejected');
 
     const forgedProof = await fetch(url, {
-      headers: { 'x-mixdog-page-thumb-proof': '0'.repeat(32), 'sec-fetch-dest': 'image', 'sec-fetch-mode': 'no-cors' },
+      headers: { 'x-cactuscode-page-thumb-proof': '0'.repeat(32), 'sec-fetch-dest': 'image', 'sec-fetch-mode': 'no-cors' },
     });
     assert.equal(forgedProof.status, 403, 'forged proof header is rejected');
 
@@ -242,7 +242,7 @@ test('encrypted browser page thumbnails are decrypted only for trusted desktop s
 
     const previewOriginImg = await request(url, {
       webContentsId: shellWebContentsId,
-      frame: topFrame('mixdog-media://preview/00000000-0000-0000-0000-000000000000/report.html'),
+      frame: topFrame('cactuscode-media://preview/00000000-0000-0000-0000-000000000000/report.html'),
       resourceType: 'image',
     });
     assert.equal(previewOriginImg.status, 403, 'preview document origin is not trusted for page-thumb');
@@ -253,7 +253,7 @@ test('encrypted browser page thumbnails are decrypted only for trusted desktop s
       webContentsId: shellWebContentsId,
       frame: packagedShell,
       resourceType: 'image',
-    })['x-mixdog-page-thumb-proof'];
+    })['x-cactuscode-page-thumb-proof'];
     assert.ok(liveProof, 'trusted shell image load receives proof header');
 
     const strippedMixedCase = beforeSend(url, {
@@ -264,13 +264,13 @@ test('encrypted browser page thumbnails are decrypted only for trusted desktop s
         Accept: 'image/png',
         origin: 'http://127.0.0.1:4100',
         referer: 'http://127.0.0.1:4100/lease-abc/index.html',
-        'X-Mixdog-Page-Thumb-Proof': liveProof,
-        'x-mixdog-page-thumb-proof': liveProof,
-        'X-MIXDOG-PAGE-THUMB-PROOF': liveProof,
+        'X-CactusCode-Page-Thumb-Proof': liveProof,
+        'x-cactuscode-page-thumb-proof': liveProof,
+        'X-CACTUSCODE-PAGE-THUMB-PROOF': liveProof,
       },
     });
     assert.deepEqual(
-      Object.keys(strippedMixedCase).filter((k) => k.toLowerCase() === 'x-mixdog-page-thumb-proof'),
+      Object.keys(strippedMixedCase).filter((k) => k.toLowerCase() === 'x-cactuscode-page-thumb-proof'),
       [],
       'onBeforeSendHeaders strips all proof header casing variants on untrusted requests'
     );
@@ -283,7 +283,7 @@ test('encrypted browser page thumbnails are decrypted only for trusted desktop s
       headers: {
         origin: 'http://127.0.0.1:4100',
         referer: 'http://127.0.0.1:4100/lease-abc/index.html',
-        'X-Mixdog-Page-Thumb-Proof': liveProof,
+        'X-CactusCode-Page-Thumb-Proof': liveProof,
       },
     });
     assert.equal(visualizeFetch.status, 403, 'Visualize origin cannot fetch browser page thumbnails');

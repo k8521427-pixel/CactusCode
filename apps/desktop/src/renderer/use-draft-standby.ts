@@ -78,7 +78,7 @@ export function useDraftStandbySync({
   latestKeyRef.current = key;
   const prevConnectedRef = useRef(connected);
   const apiRef = useRef<DraftStandbyApi | undefined>(api);
-  apiRef.current = api ?? (typeof window !== 'undefined' ? window.mixdogDesktop : undefined);
+  apiRef.current = api ?? (typeof window !== 'undefined' ? window.cactuscodeDesktop : undefined);
 
   useEffect(() => {
     const reconnected = connected && !prevConnectedRef.current;

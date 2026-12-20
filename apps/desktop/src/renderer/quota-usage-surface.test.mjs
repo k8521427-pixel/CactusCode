@@ -25,7 +25,7 @@ import {
 test('subscription usage opens at once from its last answer, on the subscription shown last', async (context) => {
   const render = harness(context);
   const { calls, statsReads, gate, api } = quotaApi(context);
-  window.localStorage.setItem('mixdog.desktop.usage-surface-mode.v1', 'quota');
+  window.localStorage.setItem('cactuscode.desktop.usage-surface-mode.v1', 'quota');
   const props = { surface: 'stats', open: true, onClose() {}, api };
   await render(props);
   assert.equal(statsReads.length, 0, 'token statistics wait for their own tab');
@@ -64,7 +64,7 @@ test('subscription usage read ahead is read once and paints the dialog at once',
   await act(async () => {});
   assert.deepEqual([calls.length, pages.length], [1, 0], 'fresh answers are not read ahead again');
 
-  window.localStorage.setItem('mixdog.desktop.usage-surface-mode.v1', 'quota');
+  window.localStorage.setItem('cactuscode.desktop.usage-surface-mode.v1', 'quota');
   gate.hold = true;
   await render({ surface: 'stats', open: true, onClose() {}, api });
   assert.equal(document.querySelector('.quota-surface').dataset.loading, undefined);
@@ -152,7 +152,7 @@ test('the allowance to reset never spreads the rest past what is left', async (c
   const { api } = quotaWorld(context, {
     readings: [reading('7D', 40, now + 12 * HOUR), reading('5H', 40, now + 30 * MINUTE)],
   });
-  window.localStorage.setItem('mixdog.desktop.usage-surface-mode.v1', 'quota');
+  window.localStorage.setItem('cactuscode.desktop.usage-surface-mode.v1', 'quota');
   await render({ surface: 'stats', open: true, onClose() {}, api });
   assert.equal(document.querySelector('.quota-windows [aria-pressed="true"]').textContent, '7D');
   // Under a day left: 60 % over 12 h reads per hour, not 120 % a day.
@@ -194,7 +194,7 @@ test('a subscription is listed once and its accounts are picked beside it', asyn
       { id: 'spare', label: 'Account 3' },
     ],
   });
-  window.localStorage.setItem('mixdog.desktop.usage-surface-mode.v1', 'quota');
+  window.localStorage.setItem('cactuscode.desktop.usage-surface-mode.v1', 'quota');
   await render({ surface: 'stats', open: true, onClose() {}, api });
   const picker = (name) => document.querySelector(`.quota-${name} [role="combobox"]`);
   const options = async (name) => {
@@ -251,7 +251,7 @@ test('subscription usage follows the account in use when it switches', async (co
     ],
     pool,
   });
-  window.localStorage.setItem('mixdog.desktop.usage-surface-mode.v1', 'quota');
+  window.localStorage.setItem('cactuscode.desktop.usage-surface-mode.v1', 'quota');
   const props = { surface: 'stats', open: true, onClose() {}, api };
   await render(props);
   const shownAccount = () => document.querySelector('.quota-account .mx-select-value').textContent;
@@ -278,8 +278,8 @@ test('subscription usage follows the account in use when it switches', async (co
   assert.equal(shownAccount(), 'Account 1');
 });
 
-test('a limit window is valued at Mixdog’s own rate over the whole limit, outside use excluded', () => {
-  // $40 of Mixdog requests and $30 of outside use; Mixdog's rate is $2 per point.
+test('a limit window is valued at CactusCode’s own rate over the whole limit, outside use excluded', () => {
+  // $40 of CactusCode requests and $30 of outside use; CactusCode's rate is $2 per point.
   const summary = { costUsd: 40, outsideCostUsd: 30, estimatedTotalCostUsd: 70, costPerPercent: 2 };
   assert.equal(quotaValue(summary, true), usageMoney(200), 'the same value before and after the meter reaches 100%');
   assert.equal(quotaValue(summary), usageMoney(70), 'calendar periods and history retain their actual totals');
@@ -296,12 +296,12 @@ test('the usage dialog header switches to subscription usage and opens there nex
   assert.equal(heading.textContent, t('Usage'), 'the dialog keeps its name');
   assert.equal(heading.className, 'sr-only', 'the tabs stand in for the visible title');
   assert.equal(tab('Token usage').getAttribute('aria-selected'), 'true');
-  assert.equal(document.querySelector('.mixdog-settings__header [role="tablist"]'), tab('Token usage').parentElement);
+  assert.equal(document.querySelector('.cactuscode-settings__header [role="tablist"]'), tab('Token usage').parentElement);
   assert.equal(calls.length, 0, 'token usage never asks for quota history');
   await act(async () => tab('OAuth usage').click());
   assert.deepEqual(calls[0], { provider: '', account: '', window: '', view: 'window' });
-  assert.equal(window.localStorage.getItem('mixdog.desktop.usage-surface-mode.v1'), 'quota');
-  assert.deepEqual(JSON.parse(window.localStorage.getItem('mixdog.desktop.usage-quota-subscription.v1')), {
+  assert.equal(window.localStorage.getItem('cactuscode.desktop.usage-surface-mode.v1'), 'quota');
+  assert.deepEqual(JSON.parse(window.localStorage.getItem('cactuscode.desktop.usage-quota-subscription.v1')), {
     provider: 'anthropic-oauth',
     window: '7D',
   });
@@ -315,7 +315,7 @@ test('subscription usage opens on the weekly window beside its selectors, every 
   seoulZone(context);
   const render = harness(context);
   const { api } = quotaApi(context);
-  window.localStorage.setItem('mixdog.desktop.usage-surface-mode.v1', 'quota');
+  window.localStorage.setItem('cactuscode.desktop.usage-surface-mode.v1', 'quota');
   await render({ surface: 'stats', open: true, onClose() {}, api });
   assert.ok(document.querySelector('.stats-controls > .quota-selectors + .stats-period'));
   assert.equal(document.querySelectorAll('.stats-controls').length, 1, 'one row of controls');

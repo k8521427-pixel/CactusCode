@@ -28,9 +28,9 @@ import { friendlyCapabilityError } from './settings/remote-capability-guard';
 type Row = Record<string, unknown>;
 
 /** Fired after a connect, disconnect or add changes the MCP list. */
-export const CONNECTORS_CHANGED_EVENT = 'mixdog:connectors-changed';
+export const CONNECTORS_CHANGED_EVENT = 'cactuscode:connectors-changed';
 /** Asks the app shell to open Extensions → 커넥터. */
-export const OPEN_CONNECTORS_EVENT = 'mixdog:open-connectors';
+export const OPEN_CONNECTORS_EVENT = 'cactuscode:open-connectors';
 
 export function openConnectorsTab(): void {
   window.dispatchEvent(new Event(OPEN_CONNECTORS_EVENT));
@@ -144,7 +144,7 @@ export function connectorLoginState(name: string, connector = ''): ConnectorLogi
 }
 
 export async function invoke<T = unknown>(capability: string, args: unknown[] = []): Promise<T> {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   if (!api?.invokeCapability) throw new Error(t('This can only be managed on the host computer.'));
   try {
     const result = await api.invokeCapability<T>({ capability: capability as DesktopCapability, args });
@@ -403,7 +403,7 @@ export async function startConnectorLogin(
     }
     patch(name, { phase: 'browser', flow });
     const url = String(flow.manualUrl || flow.url || '');
-    if (remote && url) void window.mixdogDesktop?.openExternal?.(url).catch(() => undefined);
+    if (remote && url) void window.cactuscodeDesktop?.openExternal?.(url).catch(() => undefined);
     follow(name, String(flow.flowId || ''));
   } catch (reason) {
     if (states.get(name)) fail(name, reason);

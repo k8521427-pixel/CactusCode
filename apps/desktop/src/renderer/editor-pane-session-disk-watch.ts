@@ -24,7 +24,7 @@ export function useEditorDiskWatch({
   setDiskChanged,
   setSaveError,
 }: {
-  api: typeof window.mixdogDesktop;
+  api: typeof window.cactuscodeDesktop;
   projectPath: string;
   relPath: string;
   accessToken?: string;

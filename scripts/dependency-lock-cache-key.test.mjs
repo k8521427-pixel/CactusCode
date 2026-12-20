@@ -5,10 +5,10 @@ import { packageCacheKey } from './dependency-lock-cache-key.mjs';
 
 const lock = ({ electron = '43.8.13', integrity = 'sha512-e', other = '1.0.0' } = {}) =>
   JSON.stringify({
-    name: 'mixdog-desktop',
+    name: 'cactuscode-desktop',
     version: '1.5.2',
     packages: {
-      '': { name: 'mixdog-desktop', version: '1.5.2' },
+      '': { name: 'cactuscode-desktop', version: '1.5.2' },
       'node_modules/electron': { version: electron, integrity },
       'node_modules/other': { version: other, integrity: `sha512-${other}` },
     },

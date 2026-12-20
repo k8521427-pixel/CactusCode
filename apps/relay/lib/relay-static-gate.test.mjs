@@ -26,7 +26,7 @@ test('device routes require a trailing slash before they can resolve relative as
 test('installability assets are the only pairing-gate exemptions', () => {
   assert.deepEqual(
     [...PUBLIC_APP_ASSETS],
-    ['/manifest.webmanifest', '/mixdog.svg', '/mixdog-logo-titanium.svg', '/mixdog-192.png', '/mixdog-512.png']
+    ['/manifest.webmanifest', '/cactuscode.svg', '/cactuscode-logo-titanium.svg', '/cactuscode-192.png', '/cactuscode-512.png']
   );
 });
 
@@ -98,7 +98,7 @@ test('preview frame is public, sandboxed, cookie-free and frame-able only by sel
   assert.equal(headers['Cache-Control'], 'public, max-age=300');
   assert.match(headers['Content-Type'], /^text\/html/);
   assert.match(body, /event\.source !== window\.parent/);
-  assert.match(body, /mixdog-preview-document/);
+  assert.match(body, /cactuscode-preview-document/);
 });
 
 test('healthz is public and other writes still 405', () => {

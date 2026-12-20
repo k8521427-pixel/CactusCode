@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 
 import { withDefaultPresets } from '../shared/core-src/runtime/agent/orchestrator/config-presets.mjs';
 import type { SessionSnapshot } from '../shared/contract';
-import { mixdogConfigPath } from './onboarding-status-file';
+import { cactuscodeConfigPath } from './onboarding-status-file';
 
 const record = (value: unknown): Record<string, unknown> | null =>
   value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
@@ -55,7 +55,7 @@ export function desktopModelBootstrapFromConfig(value: unknown): SessionSnapshot
 
 export function readDesktopModelBootstrapSnapshot(): SessionSnapshot {
   try {
-    return desktopModelBootstrapFromConfig(JSON.parse(readFileSync(mixdogConfigPath(), 'utf8')));
+    return desktopModelBootstrapFromConfig(JSON.parse(readFileSync(cactuscodeConfigPath(), 'utf8')));
   } catch {
     return null;
   }

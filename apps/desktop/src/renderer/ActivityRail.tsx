@@ -349,7 +349,7 @@ export const ActivityRail = memo(function ActivityRail({
     { rail: railRef, nav: navRef, settings: settingsRef },
     usageEnabled,
     railUpdate ? RAIL_UPDATE_SLOT_HEIGHT : 0,
-    usageApi ?? window.mixdogDesktop
+    usageApi ?? window.cactuscodeDesktop
   );
   const { stepOnWheel, stepFromControl } = useUsageSlotStepping(usagePinScroll, railRef);
   // The cached rows paint at once; the live read and its cadence start only
@@ -358,7 +358,7 @@ export const ActivityRail = memo(function ActivityRail({
   const usageLive = usageEnabled && (usagePinned || usageOpen);
   useEffect(() => {
     if (!usageLive) return undefined;
-    const api = usageApi ?? window.mixdogDesktop;
+    const api = usageApi ?? window.cactuscodeDesktop;
     let release: (() => void) | undefined;
     const cancel = afterStartupReads(() => {
       release = holdUsageDashboardCadence(api);

@@ -9,7 +9,7 @@ import { formatElapsed } from './text-format.ts';
 
 installTestDom(null, {
   html: '<!doctype html><body></body>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['Node', 'HTMLElement'],
 });
 window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
@@ -45,7 +45,7 @@ function mountGoal(ctx) {
   document.body.append(host);
   const root = createRoot(host);
   const calls = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async (request) => {
       calls.push(request);
       return { value: { ok: true } };
@@ -144,7 +144,7 @@ test('closing the Goal edit dialog returns focus to the visible Edit control, no
   const host = document.createElement('div');
   document.body.append(host);
   const root = createRoot(host);
-  window.mixdogDesktop = { invokeCapability: async () => ({ value: { ok: true } }) };
+  window.cactuscodeDesktop = { invokeCapability: async () => ({ value: { ok: true } }) };
   try {
     await act(async () =>
       root.render(
@@ -234,7 +234,7 @@ test('a stalled Goal is dismissed from its segment in one click, with no oversho
   document.body.append(host);
   const root = createRoot(host);
   const calls = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async (request) => {
       calls.push(request);
       return { value: { ok: true } };

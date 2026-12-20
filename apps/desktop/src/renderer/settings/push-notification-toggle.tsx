@@ -37,7 +37,7 @@ export function pushEnableFailureNote(error: unknown): string {
     case 'blocked':
       return blockedNote();
     case 'outdated':
-      return t('Update Mixdog on this PC to get its notifications on this device.');
+      return t('Update CactusCode on this PC to get its notifications on this device.');
     case 'unreachable':
       return t('Could not turn notifications on. Check the connection to your desktop and try again.');
     default:
@@ -88,7 +88,7 @@ function RegisteredPcs({ pcs }: { pcs: PcRegistrations | null }) {
       )}
       {pcs.outdated.length > 0 && (
         <p className="settings-connection-note">
-          {t('Update Mixdog on these PCs to get their notifications here: {{names}}', {
+          {t('Update CactusCode on these PCs to get their notifications here: {{names}}', {
             names: pcs.outdated.join(', '),
           })}
         </p>
@@ -124,7 +124,7 @@ export function pushUnavailableReason(api: PushApi): 'install' | 'secure' | null
 const unavailableNote = (reason: 'install' | 'secure'): string =>
   reason === 'install'
     ? t(
-        'To get notifications on iPhone or iPad, add Mixdog to your Home Screen from the Share menu, then open it from there.'
+        'To get notifications on iPhone or iPad, add CactusCode to your Home Screen from the Share menu, then open it from there.'
       )
     : t('Notifications need a secure (https) connection to your desktop.');
 

@@ -141,7 +141,7 @@ function localizeMcpErrorCode(code: string | undefined): string {
       return t('This sign-in request was not found. Start again.');
     case MCP_SCOPE_NOT_GRANTED:
       return t(
-        "Google didn't grant the access Mixdog needs. Connect again and check the access box on the Google screen before Continue."
+        "Google didn't grant the access CactusCode needs. Connect again and check the access box on the Google screen before Continue."
       );
     case MCP_CREDENTIAL_STORE:
       return t("Couldn't access the saved sign-ins on this computer. Try again.");

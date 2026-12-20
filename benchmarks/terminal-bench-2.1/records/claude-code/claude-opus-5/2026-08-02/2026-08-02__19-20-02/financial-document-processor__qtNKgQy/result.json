@@ -2,7 +2,7 @@
     "id": "0d09f35d-cd50-4438-a7f8-0218f20e891f",
     "task_name": "terminal-bench/financial-document-processor",
     "trial_name": "financial-document-processor__qtNKgQy",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/financial-document-processor__qtNKgQy",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/financial-document-processor__qtNKgQy",
     "task_id": {
         "org": "terminal-bench",
         "name": "financial-document-processor",

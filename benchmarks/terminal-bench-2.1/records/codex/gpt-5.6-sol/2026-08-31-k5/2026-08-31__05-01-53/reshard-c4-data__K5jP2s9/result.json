@@ -2,7 +2,7 @@
     "id": "a2805f6d-6fdb-47d6-9ca9-e7fabd1458b8",
     "task_name": "terminal-bench/reshard-c4-data",
     "trial_name": "reshard-c4-data__K5jP2s9",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/reshard-c4-data__K5jP2s9",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/reshard-c4-data__K5jP2s9",
     "task_id": {
         "org": "terminal-bench",
         "name": "reshard-c4-data",

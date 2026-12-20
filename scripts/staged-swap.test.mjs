@@ -1,4 +1,4 @@
-// The swap half of the staged update of an npm install (bin/staged-swap.mjs) and the launcher's use of it (bin/mixdog.mjs,
+// The swap half of the staged update of an npm install (bin/staged-swap.mjs) and the launcher's use of it (bin/cactuscode.mjs,
 // bin/invocation.mjs), against 1.4.5's cli.mjs and staged-update.mjs.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 
 import { skipsHostPrelude } from '../bin/invocation.mjs';
-import { launchPlan, startPlan, swapBeforeLaunch } from '../bin/mixdog.mjs';
+import { launchPlan, startPlan, swapBeforeLaunch } from '../bin/cactuscode.mjs';
 import { READY_FILE } from '../bin/runtime.mjs';
 import {
   compareSemver,
@@ -32,15 +32,15 @@ const install = (dir, version, data) => {
   return writeReadyRuntime({ data, key: KEY, entry: entryOf(version), contents: contents(version) });
 };
 
-const rig = ({ installed = '1.5.0', staged = [], layout = ['node_modules', 'mixdog'], damage } = {}) => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-swap-test-'));
+const rig = ({ installed = '1.5.0', staged = [], layout = ['node_modules', 'cactuscode'], damage } = {}) => {
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-swap-test-'));
   const packageRoot = join(root, ...layout);
   const data = join(root, 'data');
   const HOST = { platform: 'linux', arch: 'x64', data };
   install(packageRoot, installed, data);
   for (const version of staged) {
     const verDir = join(data, 'staging', version);
-    const pkgDir = join(verDir, 'mixdog');
+    const pkgDir = join(verDir, 'cactuscode');
     const folder = install(pkgDir, version, data);
     damage?.(version, pkgDir, folder);
     writeFileSync(join(verDir, '.staged-complete.json'), JSON.stringify({ version, pkgDir, stagedAt: 1 }));
@@ -74,7 +74,7 @@ test('a completed staged version newer than the installed one replaces the packa
   cleanup(t, r);
   assert.equal(r.swap(), true);
   assert.equal(r.version(), '1.5.1');
-  assert.deepEqual(readdirSync(join(r.packageRoot, '..')), ['mixdog'], 'no backup is left beside the package');
+  assert.deepEqual(readdirSync(join(r.packageRoot, '..')), ['cactuscode'], 'no backup is left beside the package');
   assert.deepEqual(r.staging(), [], 'the staged folder moved into place and the lock is gone');
   assert.deepEqual(readdirSync(join(r.data, 'runtime')), ['1.5.1'], 'the runtime of 1.5.0 is gone, the one of 1.5.1 runs');
   assert.equal(packageComplete(r.packageRoot, r.host), true);
@@ -107,7 +107,7 @@ test('nothing is swapped without a completion marker, for a version that is not 
   assert.equal(r.swap(), false);
   writeFileSync(
     join(r.data, 'staging', '1.5.1', '.staged-complete.json'),
-    JSON.stringify({ version: '1.5.2', pkgDir: join(r.data, 'staging', '1.5.1', 'mixdog') })
+    JSON.stringify({ version: '1.5.2', pkgDir: join(r.data, 'staging', '1.5.1', 'cactuscode') })
   );
   assert.equal(r.swap(), false, 'the package inside says 1.5.1');
   assert.equal(r.version(), '1.5.0');
@@ -118,14 +118,14 @@ test('a staged package whose verified runtime is not ready never replaces the in
     'no runtime in the cache': (_v, _pkg, folder) => rmSync(folder, { recursive: true }),
     'a runtime of other bytes': (_v, _pkg, folder) =>
       writeFileSync(join(folder, READY_FILE), readFileSync(join(folder, READY_FILE), 'utf8').replace(/"sha256":"[0-9a-f]+"/, `"sha256":"${'f'.repeat(64)}"`)),
-    'a program of the runtime missing': (_v, _pkg, folder) => rmSync(join(folder, 'mixdogd')),
-    'a program of the runtime of another size': (_v, _pkg, folder) => writeFileSync(join(folder, 'mixdog-askpass'), 'x'),
+    'a program of the runtime missing': (_v, _pkg, folder) => rmSync(join(folder, 'cactusd')),
+    'a program of the runtime of another size': (_v, _pkg, folder) => writeFileSync(join(folder, 'cactuscode-askpass'), 'x'),
     'a manifest with no runtime for this host': (version, pkg) =>
       writeFileSync(
         join(pkg, 'bin', 'runtime-manifest.json'),
-        JSON.stringify({ schema: 1, repository: 'o/r', tag: `v${version}`, targets: { 'darwin-arm64': { ...entryOf(version), asset: 'mixdog-runtime-darwin-arm64.tar.gz' } } })
+        JSON.stringify({ schema: 1, repository: 'o/r', tag: `v${version}`, targets: { 'darwin-arm64': { ...entryOf(version), asset: 'cactuscode-runtime-darwin-arm64.tar.gz' } } })
       ),
-    'no launcher': (_v, pkg) => rmSync(join(pkg, 'bin', 'mixdog.mjs')),
+    'no launcher': (_v, pkg) => rmSync(join(pkg, 'bin', 'cactuscode.mjs')),
     'no runtime module': (_v, pkg) => rmSync(join(pkg, 'bin', 'runtime.mjs')),
     'no command for an install made by 1.4.5': (_v, pkg) => rmSync(join(pkg, 'src', 'cli.mjs')),
   };
@@ -134,7 +134,7 @@ test('a staged package whose verified runtime is not ready never replaces the in
     cleanup(t, r);
     assert.equal(r.swap(), false, what);
     assert.equal(r.version(), '1.5.0', what);
-    assert.deepEqual(readdirSync(join(r.packageRoot, '..')), ['mixdog'], what);
+    assert.deepEqual(readdirSync(join(r.packageRoot, '..')), ['cactuscode'], what);
     assert.equal(packageComplete(r.packageRoot, r.host), true, `${what}: the installed package and its runtime are untouched`);
   }
 });
@@ -152,7 +152,7 @@ test('a package that is incomplete once in place is swapped back out and the wor
         'the new package is what is verified'
       );
       assert.ok(
-        readdirSync(join(root, '..')).some((name) => name.startsWith('mixdog.old-')),
+        readdirSync(join(root, '..')).some((name) => name.startsWith('cactuscode.old-')),
         'the backup is still there while it is verified'
       );
       return false;
@@ -161,7 +161,7 @@ test('a package that is incomplete once in place is swapped back out and the wor
   assert.equal(swapped, false);
   assert.equal(asked, 1);
   assert.equal(r.version(), '1.5.0', 'the working install is back');
-  assert.deepEqual(readdirSync(join(r.packageRoot, '..')), ['mixdog'], 'neither the backup nor the rejected package is left');
+  assert.deepEqual(readdirSync(join(r.packageRoot, '..')), ['cactuscode'], 'neither the backup nor the rejected package is left');
   assert.deepEqual(readdirSync(join(r.data, 'runtime')).sort(), ['1.5.0', '1.5.1'], 'the runtime of the working version stays');
 });
 
@@ -174,7 +174,7 @@ test('a swap that cannot restore a usable install ends the start with the backup
   r.swap({
     verify: (root) => {
       for (const name of readdirSync(join(root, '..')))
-        if (name.startsWith('mixdog.old-')) rmSync(join(root, '..', name), { recursive: true });
+        if (name.startsWith('cactuscode.old-')) rmSync(join(root, '..', name), { recursive: true });
       return false;
     },
     exit: (c) => {
@@ -183,7 +183,7 @@ test('a swap that cannot restore a usable install ends the start with the backup
     stderr: { write: (text) => (said += text) },
   });
   assert.equal(code, 1);
-  assert.match(said, /update swap failed and could not be rolled back - backup preserved at .*mixdog\.old-/);
+  assert.match(said, /update swap failed and could not be rolled back - backup preserved at .*cactuscode\.old-/);
 });
 
 test('a start that loses the swap lock to a live owner goes on only when the install is present and settled, else it fails before anything resolves', (t) => {
@@ -215,17 +215,17 @@ test('a start that loses the swap lock to a live owner goes on only when the ins
 });
 
 test('a source checkout, a package outside node_modules, the swap switches and the run a swap started never swap', (t) => {
-  const checkout = rig({ staged: ['1.5.1'], layout: ['src', 'mixdog'] });
+  const checkout = rig({ staged: ['1.5.1'], layout: ['src', 'cactuscode'] });
   const installed = rig({ staged: ['1.5.1'] });
   cleanup(t, checkout, installed);
   assert.equal(checkout.swap(), false);
-  assert.equal(installed.swap({ env: { MIXDOG_SWAP_REEXEC: '1' } }), false);
-  assert.equal(installed.swap({ env: { MIXDOG_DISABLE_STAGED_SWAP: '1' } }), false);
+  assert.equal(installed.swap({ env: { CACTUSCODE_SWAP_REEXEC: '1' } }), false);
+  assert.equal(installed.swap({ env: { CACTUSCODE_DISABLE_STAGED_SWAP: '1' } }), false);
   assert.equal(installed.version(), '1.5.0');
   assert.equal(installed.swap(), true);
 });
 
-test('mixdog exec and the refusals before the host never swap; the other invocations do (1.4.5 cli.mjs skipHostPrelude)', () => {
+test('cactuscode exec and the refusals before the host never swap; the other invocations do (1.4.5 cli.mjs skipHostPrelude)', () => {
   const swaps = [];
   const swap = (options) => swaps.push(options) && true;
   assert.equal(swapBeforeLaunch(['exec', 'hi'], { packageRoot: 'p' }, swap), false);
@@ -238,9 +238,9 @@ test('mixdog exec and the refusals before the host never swap; the other invocat
   assert.equal(swaps.length, 3);
 });
 
-test('the launcher reads a command line as the native entry does: one table, tested here and by mixdog-entry', () => {
+test('the launcher reads a command line as the native entry does: one table, tested here and by cactuscode-entry', () => {
   const cases = JSON.parse(
-    readFileSync(new URL('../native/core/crates/mixdog-entry/tests/prelude-cases.json', import.meta.url), 'utf8')
+    readFileSync(new URL('../native/core/crates/cactuscode-entry/tests/prelude-cases.json', import.meta.url), 'utf8')
   );
   assert.ok(cases.length > 20);
   for (const { argv, skip } of cases) assert.equal(skipsHostPrelude(argv), skip, JSON.stringify(argv));
@@ -319,7 +319,7 @@ test('the last pause of a rename is the 23rd, and no 24th follows', () => {
 });
 
 test('renaming over a read-only file is not retried: it never clears', (t) => {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-swap-ro-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-swap-ro-'));
   t.after(() => {
     chmodSync(join(dir, 'ro'), 0o600);
     rmSync(dir, { recursive: true, force: true });
@@ -339,9 +339,9 @@ test('renaming over a read-only file is not retried: it never clears', (t) => {
 });
 
 test('the data folder is the one the core uses and versions compare as semver', () => {
-  assert.equal(dataDir({ MIXDOG_DATA_DIR: '/d' }, '/h'), '/d');
-  assert.equal(dataDir({ MIXDOG_HOME: '/m' }, '/h'), join('/m', 'data'));
-  assert.equal(dataDir({}, '/h'), join('/h', '.mixdog', 'data'));
+  assert.equal(dataDir({ CACTUSCODE_DATA_DIR: '/d' }, '/h'), '/d');
+  assert.equal(dataDir({ CACTUSCODE_HOME: '/m' }, '/h'), join('/m', 'data'));
+  assert.equal(dataDir({}, '/h'), join('/h', '.cactuscode', 'data'));
   assert.ok(
     compareSemver('1.5.1', '1.5.0') > 0 &&
       compareSemver('1.5.0', '1.5.0-rc.1') > 0 &&
@@ -352,19 +352,19 @@ test('the data folder is the one the core uses and versions compare as semver', 
 
 test("after a swap the launcher starts the new package's launcher with the guard set; otherwise the native program", () => {
   const plan = launchPlan({
-    packageRoot: join('/p', 'node_modules', 'mixdog'),
+    packageRoot: join('/p', 'node_modules', 'cactuscode'),
     swapped: true,
     argv: ['--plain'],
     env: { A: '1' },
     execPath: '/usr/bin/node',
   });
   assert.equal(plan.program, '/usr/bin/node');
-  assert.deepEqual(plan.args, [join('/p', 'node_modules', 'mixdog', 'bin', 'mixdog.mjs'), '--plain']);
-  assert.deepEqual(plan.env, { A: '1', MIXDOG_SWAP_REEXEC: '1' });
+  assert.deepEqual(plan.args, [join('/p', 'node_modules', 'cactuscode', 'bin', 'cactuscode.mjs'), '--plain']);
+  assert.deepEqual(plan.env, { A: '1', CACTUSCODE_SWAP_REEXEC: '1' });
   assert.equal(plan.reexec, true);
   assert.match(
-    launchPlan({ packageRoot: join('/nowhere', 'node_modules', 'mixdog'), swapped: false, argv: [] }).error,
-    /^mixdog: .*package\.json/
+    launchPlan({ packageRoot: join('/nowhere', 'node_modules', 'cactuscode'), swapped: false, argv: [] }).error,
+    /^cactuscode: .*package\.json/
   );
 });
 
@@ -378,14 +378,14 @@ test('a re-run that cannot start falls back to the program in place, as 1.4.5 di
   const exits = [];
   let said = '';
   const common = { spawnProcess, exit: (code) => exits.push(code), stderr: { write: (text) => (said += text) } };
-  const reexec = { program: 'node', args: ['new/bin/mixdog.mjs'], env: {}, reexec: true };
-  const inPlace = { program: '/native/mixdog', args: ['--plain'], env: {}, windowsHide: false };
+  const reexec = { program: 'node', args: ['new/bin/cactuscode.mjs'], env: {}, reexec: true };
+  const inPlace = { program: '/native/cactuscode', args: ['--plain'], env: {}, windowsHide: false };
   startPlan({ plan: reexec, fallback: async () => inPlace, ...common });
   children[0].child.emit('error', new Error('spawn node ENOENT'));
   // The fallback plan settles before the next turn of the event loop.
   await new Promise(setImmediate);
   assert.equal(children.length, 2);
-  assert.equal(children[1].program, '/native/mixdog');
+  assert.equal(children[1].program, '/native/cactuscode');
   assert.deepEqual(exits, [], 'nothing ended: the run went on in place');
   children[1].child.emit('exit', 7, null);
   assert.deepEqual(exits, [7]);
@@ -393,5 +393,5 @@ test('a re-run that cannot start falls back to the program in place, as 1.4.5 di
   startPlan({ plan: inPlace, fallback: () => assert.fail('no fallback'), ...common });
   children[2].child.emit('error', new Error('boom'));
   assert.deepEqual(exits, [7, 1]);
-  assert.match(said, /cannot start \/native\/mixdog: boom/);
+  assert.match(said, /cannot start \/native\/cactuscode: boom/);
 });

@@ -222,16 +222,16 @@ export const realAppsScenarios: ScenarioGroup = {
   },
   S21: async (ctx) => {
     const { command, liveAppWindows } = ctx;
-    await runScenario('S21', 'running Mixdog Electron capture', 'real-app', async () => {
-      if (!liveAppWindows.mixdog) skip('running Mixdog window unavailable');
+    await runScenario('S21', 'running CactusCode Electron capture', 'real-app', async () => {
+      if (!liveAppWindows.cactuscode) skip('running CactusCode window unavailable');
       const capture = capturePayload(
         await command(
           {
             action: 'capture',
-            window_id: liveAppWindows.mixdog,
+            window_id: liveAppWindows.cactuscode,
             max_elements: 40,
           },
-          'mixdog-live'
+          'cactuscode-live'
         )
       );
       assert.equal(capture.pixel_status, 'available');

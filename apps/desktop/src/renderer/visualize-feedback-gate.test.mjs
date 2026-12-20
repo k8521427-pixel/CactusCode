@@ -44,14 +44,14 @@ test('a choice spends a gesture main saw in that pane; without main it fails clo
   const previous = globalThis.window;
   const calls = [];
   try {
-    globalThis.window = { mixdogDesktop: {} };
+    globalThis.window = { cactuscodeDesktop: {} };
     assert.equal(
       await consumeVisualizeChoiceGesture({ sessionId: 's1', tabId: 'v1', pane: 0 }),
       false,
       'remote client'
     );
     globalThis.window = {
-      mixdogDesktop: {
+      cactuscodeDesktop: {
         visualizeConsumeGesture: async (target) => {
           calls.push(target);
           return calls.length === 1;
@@ -62,7 +62,7 @@ test('a choice spends a gesture main saw in that pane; without main it fails clo
     assert.equal(await consumeVisualizeChoiceGesture({ sessionId: 's1', tabId: 'v1', pane: 2 }), false);
     assert.deepEqual(calls[0], { sessionId: 's1', tabId: 'v1', pane: 2 });
     globalThis.window = {
-      mixdogDesktop: {
+      cactuscodeDesktop: {
         visualizeConsumeGesture: async () => {
           throw new Error('ipc down');
         },

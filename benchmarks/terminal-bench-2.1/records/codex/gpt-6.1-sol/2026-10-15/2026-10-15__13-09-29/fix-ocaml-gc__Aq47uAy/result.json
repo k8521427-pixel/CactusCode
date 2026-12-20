@@ -2,7 +2,7 @@
     "id": "eb9d37b5-6aa0-4ce5-b861-dfa08c8cc00a",
     "task_name": "terminal-bench/fix-ocaml-gc",
     "trial_name": "fix-ocaml-gc__Aq47uAy",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-codex-sol61-xhigh-full/2026-10-15__13-09-29/fix-ocaml-gc__Aq47uAy",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-codex-sol61-xhigh-full/2026-10-15__13-09-29/fix-ocaml-gc__Aq47uAy",
     "task_id": {
         "org": "terminal-bench",
         "name": "fix-ocaml-gc",

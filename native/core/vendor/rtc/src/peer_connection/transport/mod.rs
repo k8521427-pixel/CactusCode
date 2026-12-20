@@ -421,7 +421,7 @@ impl<'a> RTCSctpTransport<'a> {
         self.peer_connection.sctp_transport().max_channels()
     }
 
-    /// mixdog: the association's counters (DATA sent, retransmissions, T3-rtx timeouts) and its
+    /// cactuscode: the association's counters (DATA sent, retransmissions, T3-rtx timeouts) and its
     /// sender's congestion state (cwnd, ssthresh, rwnd, RTO, smoothed RTT); `None` before the
     /// association exists.
     pub fn association_stats(&self) -> Option<(::sctp::AssociationStats, ::sctp::Congestion)> {

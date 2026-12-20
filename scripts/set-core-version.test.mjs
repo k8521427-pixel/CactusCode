@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { workspaceVersion } from './check-release-version.mjs';
 import { CORE_VERSION_LOCKS, setCoreVersion } from './set-core-version.mjs';
 
-const VERSION_BEARING_BINARIES = ['mixdog-cli', 'mixdog-entry'];
+const VERSION_BEARING_BINARIES = ['cactuscode-cli', 'cactuscode-entry'];
 
 const MANIFEST =
   '[workspace]\nmembers = ["crates/a"]\n\n[workspace.package]\nversion = "1.4.5" # == root package.json version\nedition = "2024"\n\n[workspace.dependencies]\nserde = { version = "1.4.5" }\n';
@@ -17,15 +17,15 @@ const LOCK = [
   'version = 4',
   '',
   '[[package]]',
-  'name = "mixdog-a"',
+  'name = "cactuscode-a"',
   'version = "1.4.5"',
   'dependencies = [',
-  ' "mixdog-lib",',
+  ' "cactuscode-lib",',
   ' "serde",',
   ']',
   '',
   '[[package]]',
-  'name = "mixdog-lib"',
+  'name = "cactuscode-lib"',
   'version = "0.0.0"',
   '',
   '[[package]]',
@@ -35,7 +35,7 @@ const LOCK = [
   'checksum = "00"',
   '',
   '[[package]]',
-  'name = "mixdog-workspace-hack"',
+  'name = "cactuscode-workspace-hack"',
   'version = "0.1.0"',
   '',
 ].join('\n');
@@ -56,18 +56,18 @@ test('the workspace version and the workspace-versioned binaries of Cargo.lock m
   assert.match(manifest, /serde = \{ version = "1\.4\.5" \}/);
   assert.match(manifest, /version = "1\.4\.6" # == root package\.json version/);
   const lock = await readFile(join(root, 'native/core/Cargo.lock'), 'utf8');
-  assert.match(lock, /name = "mixdog-a"\nversion = "1\.4\.6"/);
-  assert.match(lock, /name = "mixdog-lib"\nversion = "0\.0\.0"/);
+  assert.match(lock, /name = "cactuscode-a"\nversion = "1\.4\.6"/);
+  assert.match(lock, /name = "cactuscode-lib"\nversion = "0\.0\.0"/);
   assert.match(lock, /name = "serde"\nversion = "1\.4\.5"\nsource/);
-  assert.match(lock, /name = "mixdog-workspace-hack"\nversion = "0\.1\.0"/);
+  assert.match(lock, /name = "cactuscode-workspace-hack"\nversion = "0\.1\.0"/);
 });
 
-// The 1.5.1 release stopped in its gate: mixdog-spawn's lock still named the core crates at 1.5.0, and its `--locked` build
+// The 1.5.1 release stopped in its gate: cactuscode-spawn's lock still named the core crates at 1.5.0, and its `--locked` build
 // refused the release commit.
 test('every tracked lock that carries workspace crates is one the release moves, and the release commits it', async () => {
   const root = fileURLToPath(new URL('..', import.meta.url));
   const version = await workspaceVersion(join(root, 'native/core/Cargo.toml'));
-  const member = new RegExp(`name = "mixdog-[^"]+"\\r?\\nversion = "${version.replaceAll('.', '\\.')}"\\r?\\n(?!source = )`);
+  const member = new RegExp(`name = "cactuscode-[^"]+"\\r?\\nversion = "${version.replaceAll('.', '\\.')}"\\r?\\n(?!source = )`);
   const tracked = execFileSync('git', ['ls-files', '*Cargo.lock'], { cwd: root, encoding: 'utf8' }).split('\n').filter(Boolean);
   const carrying = [];
   for (const path of tracked) if (member.test(await readFile(join(root, path), 'utf8'))) carrying.push(path);
@@ -90,7 +90,7 @@ test('only the version-bearing binaries inherit the workspace version, and pinne
   const version = await workspaceVersion(join(root, 'native/core/Cargo.toml'));
   const members = [
     ...lock.matchAll(
-      new RegExp(`name = "(mixdog-[^"]+)"\\r?\\nversion = "${version.replaceAll('.', '\\.')}"\\r?\\n(?!source = )`, 'g')
+      new RegExp(`name = "(cactuscode-[^"]+)"\\r?\\nversion = "${version.replaceAll('.', '\\.')}"\\r?\\n(?!source = )`, 'g')
     ),
   ].map((match) => match[1]);
   assert.deepEqual(members.sort(), [...VERSION_BEARING_BINARIES].sort());
@@ -132,5 +132,5 @@ test('only the version-bearing binaries inherit the workspace version, and pinne
       offenders.push(rel);
     }
   }
-  assert.deepEqual(offenders, [], `pinned 0.0.0 crates must read mixdog_rt::app_version(), not compile-time version: ${offenders.join(', ')}`);
+  assert.deepEqual(offenders, [], `pinned 0.0.0 crates must read cactuscode_rt::app_version(), not compile-time version: ${offenders.join(', ')}`);
 });

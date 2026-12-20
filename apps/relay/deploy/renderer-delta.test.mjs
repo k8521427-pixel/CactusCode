@@ -12,7 +12,7 @@ import {
 } from './renderer-delta.mjs';
 
 async function fixture(t) {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-renderer-delta-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-renderer-delta-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const paths = Object.fromEntries(['base', 'current', 'delta', 'output'].map((name) => [name, join(root, name)]));
   await Promise.all([mkdir(paths.base), mkdir(paths.current)]);

@@ -2,7 +2,7 @@
     "id": "77ffdb82-52a4-4ae1-8a6d-b43363425a1b",
     "task_name": "terminal-bench/llm-inference-batching-scheduler",
     "trial_name": "llm-inference-batching-scheduler__LAXF9ut",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/llm-inference-batching-scheduler__LAXF9ut",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/llm-inference-batching-scheduler__LAXF9ut",
     "task_id": {
         "org": "terminal-bench",
         "name": "llm-inference-batching-scheduler",

@@ -66,7 +66,7 @@ export async function applyGoogleOwnKey(invoke: Invoke, key: GoogleOwnKey, newAc
   return '';
 }
 
-/** Back to Mixdog's built-in client: the id and the keychain secret go, and a
+/** Back to CactusCode's built-in client: the id and the keychain secret go, and a
  *  server that never connected goes with them (its catalog row stays). */
 export async function revertGoogleOwnKey(invoke: Invoke): Promise<void> {
   const { servers } = await googleServers(invoke);

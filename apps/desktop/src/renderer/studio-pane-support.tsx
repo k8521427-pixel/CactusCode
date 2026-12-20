@@ -32,9 +32,9 @@ export const STUDIO_NARROW_PANE = 760;
 // Gallery density steps: columns per row. The slider presents these in reverse
 // so moving right follows the familiar smaller → larger thumbnail direction.
 export const TILE_SIZES = [3, 4, 5, 6] as const;
-export const TILE_SIZE_KEY = 'mixdog.studio-tile-size';
-export const RATIO_CACHE_KEY = 'mixdog.studio-tile-ratios';
-export const DISMISSED_JOBS_KEY = 'mixdog.studio-dismissed-jobs';
+export const TILE_SIZE_KEY = 'cactuscode.studio-tile-size';
+export const RATIO_CACHE_KEY = 'cactuscode.studio-tile-ratios';
+export const DISMISSED_JOBS_KEY = 'cactuscode.studio-dismissed-jobs';
 let videoPosterFallbackTail: Promise<void> = Promise.resolve();
 
 export function scheduleVideoPosterFallback<T>(task: () => Promise<T>): Promise<T> {
@@ -89,7 +89,7 @@ export function namedFileType(type: string): string {
 
 /** A named file for the device share sheet or the reference reader. */
 export function mediaFile(asset: MediaAsset, media: MediaBytes): File {
-  return new File([media.bytes], `mixdog-${asset.id}.${studioMediaExtension(media.mime, asset.kind)}`, {
+  return new File([media.bytes], `cactuscode-${asset.id}.${studioMediaExtension(media.mime, asset.kind)}`, {
     type: media.mime,
   });
 }

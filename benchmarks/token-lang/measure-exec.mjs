@@ -1,10 +1,10 @@
 // Per-language input-token inflation vs English, measured through the Rust core: the K1 replacement of
 // measure.mjs, which loaded the Node core's config and provider registry to send bare requests. Each text is one
-// `mixdogd exec --json --usage-log` run (the exec adds the same system prompt and tools to every run, which cancels
+// `cactusd exec --json --usage-log` run (the exec adds the same system prompt and tools to every run, which cancels
 // out in the "." baseline exactly as the bare request's preamble did); the count is the provider-reported input
 // tokens of the run's first model request, read from the `model.request.completed` event. Subscription routes
 // ask at low effort, as before.
-// Usage: node benchmarks/token-lang/measure-exec.mjs --mixdogd <bin> [--n 200] [--models a,b] [--render]
+// Usage: node benchmarks/token-lang/measure-exec.mjs --cactusd <bin> [--n 200] [--models a,b] [--render]
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -46,7 +46,7 @@ export const MODELS = [
 export const recordedModels = () =>
   MODELS.map(([name, provider, model, effort]) => ({ name, provider, model, ...(effort ? { effort } : {}) }));
 
-/** The prompt-side token total of the first model request in `mixdogd exec --json` output. */
+/** The prompt-side token total of the first model request in `cactusd exec --json` output. */
 export function inputTokensOfFirstRequest(stdout, provider) {
   for (const line of String(stdout).split(/\r?\n/)) {
     if (!line.trim()) continue;
@@ -136,21 +136,21 @@ export function execInputTokens({
       deadline = setTimeout(
         () =>
           fail(
-            `mixdogd exec (${provider} ${model}) did not finish within ${deadlineMs}ms and was ended; stderr: ${stderr.trim().slice(0, 300)}`
+            `cactusd exec (${provider} ${model}) did not finish within ${deadlineMs}ms and was ended; stderr: ${stderr.trim().slice(0, 300)}`
           ),
         deadlineMs
       );
     };
     if (!deadlineAfter) armDeadline();
     child.once('error', (error) => {
-      fail(`mixdogd exec (${provider} ${model}) could not run: ${error.message}`);
+      fail(`cactusd exec (${provider} ${model}) could not run: ${error.message}`);
     });
     child.once('close', (code) => {
       if (ending) return;
       ending = true;
       clearTimeout(deadline);
       try {
-        if (code !== 0) throw new Error(`mixdogd exec exited ${code}: ${stderr.trim().slice(0, 300)}`);
+        if (code !== 0) throw new Error(`cactusd exec exited ${code}: ${stderr.trim().slice(0, 300)}`);
         resolveCount(inputTokensOfFirstRequest(stdout, provider));
       } catch (error) {
         reject(error);
@@ -161,10 +161,10 @@ export function execInputTokens({
     if (deadlineAfter && !ending) {
       try {
         Promise.resolve(deadlineAfter(child)).then(armDeadline, (error) =>
-          fail(`mixdogd exec (${provider} ${model}): ${error.message}`)
+          fail(`cactusd exec (${provider} ${model}): ${error.message}`)
         );
       } catch (error) {
-        fail(`mixdogd exec (${provider} ${model}): ${error.message}`);
+        fail(`cactusd exec (${provider} ${model}): ${error.message}`);
       }
     }
   });
@@ -209,8 +209,8 @@ async function main(args) {
   const only = argOf(args, '--models')
     ?.split(',')
     .map((s) => s.trim().toLowerCase());
-  const bin = argOf(args, '--mixdogd') || process.env.MIXDOGD_BIN;
-  if (!renderOnly && !bin) throw new Error('pass --mixdogd <path to the mixdogd binary> or set MIXDOGD_BIN');
+  const bin = argOf(args, '--cactusd') || process.env.CACTUSD_BIN;
+  if (!renderOnly && !bin) throw new Error('pass --cactusd <path to the cactusd binary> or set CACTUSD_BIN');
   const selected = renderOnly
     ? []
     : only

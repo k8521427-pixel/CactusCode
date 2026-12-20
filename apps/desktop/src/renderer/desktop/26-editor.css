@@ -1238,7 +1238,7 @@
 }
 /* On a phone the palettes fill the screen: a back arrow takes the leading
    glyph's place and the results run to the bottom edge. */
-html[data-mixdog-mobile-tabs] .workbench-quick-access-layer {
+html[data-cactuscode-mobile-tabs] .workbench-quick-access-layer {
   bottom: auto;
   height: var(--mx-visible-height);
   align-items: stretch;
@@ -1246,10 +1246,10 @@ html[data-mixdog-mobile-tabs] .workbench-quick-access-layer {
     env(safe-area-inset-left, 0px);
   background: var(--mx-bg-layer-1);
 }
-html[data-mixdog-mobile-tabs][data-mixdog-keyboard="open"] .workbench-quick-access-layer {
+html[data-cactuscode-mobile-tabs][data-cactuscode-keyboard="open"] .workbench-quick-access-layer {
   padding-bottom: 0;
 }
-html[data-mixdog-mobile-tabs] .workbench-quick-access {
+html[data-cactuscode-mobile-tabs] .workbench-quick-access {
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -1257,26 +1257,26 @@ html[data-mixdog-mobile-tabs] .workbench-quick-access {
   border-radius: 0;
   box-shadow: none;
 }
-html[data-mixdog-mobile-tabs] .workbench-quick-input {
+html[data-cactuscode-mobile-tabs] .workbench-quick-input {
   height: 56px;
   flex: none;
   gap: 4px;
   padding: 0 16px 0 4px;
 }
-html[data-mixdog-mobile-tabs] .workbench-quick-input > svg {
+html[data-cactuscode-mobile-tabs] .workbench-quick-input > svg {
   display: none;
 }
-html[data-mixdog-mobile-tabs] .workbench-quick-results,
-html[data-mixdog-mobile-tabs] .session-search > .workbench-quick-results {
+html[data-cactuscode-mobile-tabs] .workbench-quick-results,
+html[data-cactuscode-mobile-tabs] .session-search > .workbench-quick-results {
   flex: 1 1 auto;
   min-height: 0;
   max-height: none;
 }
-html[data-mixdog-mobile-tabs] .editor-call-hierarchy {
+html[data-cactuscode-mobile-tabs] .editor-call-hierarchy {
   grid-template-rows: var(--mx-touch, 44px) minmax(0, 1fr) 4px;
 }
-html[data-mixdog-mobile-tabs] .editor-call-hierarchy-tree > [role="treeitem"],
-html[data-mixdog-mobile-tabs] .editor-call-hierarchy-row {
+html[data-cactuscode-mobile-tabs] .editor-call-hierarchy-tree > [role="treeitem"],
+html[data-cactuscode-mobile-tabs] .editor-call-hierarchy-row {
   height: var(--mx-touch, 44px);
 }
 /* ReviewPane header Git actions (push, clean push). */
@@ -1536,7 +1536,7 @@ html[data-mixdog-mobile-tabs] .editor-call-hierarchy-row {
   padding: 8px 0 8px 12px;
 }
 /* The phone sheet runs the text on the header's 14px column on both sides. */
-html[data-mixdog-mobile-tabs] .dock-terminal .xterm {
+html[data-cactuscode-mobile-tabs] .dock-terminal .xterm {
   padding: 8px 14px;
 }
 /* Phone key bar: a compact row under the xterm, i.e. right above the soft
@@ -1544,7 +1544,7 @@ html[data-mixdog-mobile-tabs] .dock-terminal .xterm {
 .terminal-key-bar {
   display: none;
 }
-html[data-mixdog-mobile-tabs] .terminal-key-bar {
+html[data-cactuscode-mobile-tabs] .terminal-key-bar {
   display: flex;
   flex: 0 0 auto;
   gap: 2px;
@@ -1557,10 +1557,10 @@ html[data-mixdog-mobile-tabs] .terminal-key-bar {
   user-select: none;
   -webkit-user-select: none;
 }
-html[data-mixdog-mobile-tabs] .terminal-key-bar::-webkit-scrollbar {
+html[data-cactuscode-mobile-tabs] .terminal-key-bar::-webkit-scrollbar {
   display: none;
 }
-html[data-mixdog-mobile-tabs] .terminal-key-bar-key {
+html[data-cactuscode-mobile-tabs] .terminal-key-bar-key {
   flex: 1 0 auto;
   min-width: var(--mx-touch);
   height: var(--mx-touch);
@@ -1579,7 +1579,7 @@ html[data-mixdog-mobile-tabs] .terminal-key-bar-key {
 }
 /* A row wider than the screen scrolls under ^C, which stays at the end on an
    opaque plate. */
-html[data-mixdog-mobile-tabs] .terminal-key-bar-key[data-key="ctrl-c"] {
+html[data-cactuscode-mobile-tabs] .terminal-key-bar-key[data-key="ctrl-c"] {
   position: sticky;
   right: 0;
   z-index: 1;
@@ -1589,11 +1589,11 @@ html[data-mixdog-mobile-tabs] .terminal-key-bar-key[data-key="ctrl-c"] {
     -2px 0 0 var(--mx-terminal-bg),
     6px 0 0 var(--mx-terminal-bg);
 }
-html[data-mixdog-mobile-tabs] .terminal-key-bar-key:active {
+html[data-cactuscode-mobile-tabs] .terminal-key-bar-key:active {
   background: var(--mx-pressed);
   color: var(--mx-text);
 }
-html[data-mixdog-mobile-tabs] .terminal-key-bar-key[aria-pressed="true"] {
+html[data-cactuscode-mobile-tabs] .terminal-key-bar-key[aria-pressed="true"] {
   background: color-mix(in srgb, var(--mx-text) 14%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mx-text) 18%, transparent);
   color: var(--mx-text);
@@ -1689,7 +1689,7 @@ html[data-mixdog-mobile-tabs] .terminal-key-bar-key[aria-pressed="true"] {
      rail to carve out, so its scrim runs from the window edge again. A PC
      window keeps its rail docked here too (shell-overrides.css). */
   @media (max-width: 760px) {
-    html[data-mixdog-mobile-tabs] .panel-backdrop {
+    html[data-cactuscode-mobile-tabs] .panel-backdrop {
       left: 0;
     }
   }

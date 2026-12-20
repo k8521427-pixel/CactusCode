@@ -1,4 +1,4 @@
-// The id a window is known by to the core (sent as `Mixdog-Window`): a UUID per webContents, stable for its life,
+// The id a window is known by to the core (sent as `CactusCode-Window`): a UUID per webContents, stable for its life,
 // never reused (an Electron webContents id can be, and the core can outlive this process).
 import { randomUUID } from 'node:crypto';
 

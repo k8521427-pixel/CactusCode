@@ -392,7 +392,7 @@ test("a home thread's tab is its agent's name, never a title from its first prom
 
 test('the tab strip titles a home tab by its agent even when the tab kept a prompt title (reload)', async (t) => {
   const { dom, root } = installTestDom(t, { jsdom: { url: 'http://localhost/' }, rootId: 'root' });
-  dom.window.mixdogDesktop = { invokeCapability: async () => ({ value: AGENTS }) };
+  dom.window.cactuscodeDesktop = { invokeCapability: async () => ({ value: AGENTS }) };
   const { useAppPaneChrome } = await import('./use-app-pane-chrome.tsx');
   const { resetSidebarReferenceCache } = await import('./sidebar-reference-cache.ts');
   resetSidebarReferenceCache();
@@ -578,7 +578,7 @@ function mount(t, { agents = AGENTS, pool = [], sessions = [work], unreadSession
   });
   dom.window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
   const homeOpens = [];
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     listAgentPool: async () => pool,
     subscribeAgentPool: () => () => {},
     invokeCapability: async ({ capability }) => {

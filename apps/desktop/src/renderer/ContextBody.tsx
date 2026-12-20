@@ -156,7 +156,7 @@ function estimatedCategories(semantic: Row, schema: Row, request: Row, agent = f
       label: t('System tools'),
       tokens:
         tokenBuckets(schema, ['code', 'web', 'mutation', 'channels', 'setup', 'other', 'control', 'session']) +
-        // External agent sessions do not send provider HTTP requests from Mixdog.
+        // External agent sessions do not send provider HTTP requests from CactusCode.
         (agent ? 0 : nonNegativeNumber(request.requestOverheadTokens)),
     },
     { key: 'mcp', label: t('MCP tools'), tokens: tokenBuckets(schema, ['mcp']) },
@@ -339,7 +339,7 @@ function reconcileAgentInspection(rawInspection: ContextInspection, used: number
  *  window's measured total (`used`) the estimates say only how the
  *  measurement divides: both normal and external agent sessions use the exact
  *  same category set. When an external agent compacts its own history while
- *  Mixdog's local transcript stays uncompacted (`estimate > used`), standing
+ *  CactusCode's local transcript stays uncompacted (`estimate > used`), standing
  *  inputs keep their sizes while the remaining count divides across local
  *  conversation rows. */
 export function contextMix(status: unknown, windowTokens: number, used: number | null = null, agent = false) {

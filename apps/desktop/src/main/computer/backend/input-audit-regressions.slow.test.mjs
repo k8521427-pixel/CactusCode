@@ -9,7 +9,7 @@ import { powershellHostProgram } from './program.ts';
 
 const execute = promisify(execFile);
 const windows = { skip: process.platform !== 'win32' && 'Windows only', timeout: 20_000 };
-const directory = await mkdtemp(join(tmpdir(), 'mixdog-input-audit-'));
+const directory = await mkdtemp(join(tmpdir(), 'cactuscode-input-audit-'));
 after(() => rm(directory, { recursive: true, force: true }));
 const sourcePath = join(directory, 'backend.ps1');
 // Parse the shipped program, not a template with unresolved policy placeholders.
@@ -21,7 +21,7 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $tokens = $null; $errors = $null
 $ast = [System.Management.Automation.Language.Parser]::ParseFile(
-  $env:MIXDOG_FIXTURE_INPUT_SOURCE, [ref]$tokens, [ref]$errors)
+  $env:CACTUSCODE_FIXTURE_INPUT_SOURCE, [ref]$tokens, [ref]$errors)
 if ($errors.Count) { throw 'input source did not parse' }
 function Import-InputFunction([string]$name) {
   $node = $ast.Find({
@@ -39,7 +39,7 @@ ${body}
     {
       windowsHide: true,
       timeout: 15_000,
-      env: { ...process.env, MIXDOG_FIXTURE_INPUT_SOURCE: sourcePath },
+      env: { ...process.env, CACTUSCODE_FIXTURE_INPUT_SOURCE: sourcePath },
     }
   );
   return JSON.parse(stdout.trim());
@@ -220,7 +220,7 @@ function Assert-ExecutionAuthorization($request, $target) { }
 $messages = New-Object System.Collections.ArrayList
 foreach ($code in 2, 5, 31, 1223, 87) {
   [MixWin32]::Code = $code
-  try { [void](Do-Launch 'C:\mixdog-missing-fixture.exe') }
+  try { [void](Do-Launch 'C:\cactuscode-missing-fixture.exe') }
   catch { [void]$messages.Add([string]$_.Exception.Message) }
 }
 @{ messages = @($messages) } | ConvertTo-Json -Depth 3 -Compress

@@ -408,9 +408,9 @@ test('missing binary exits non-zero without hanging', async () => {
   const result = await runCli(
     [
       '--old',
-      join(tmpdir(), 'no-such-mixdog-graph-old.exe'),
+      join(tmpdir(), 'no-such-cactuscode-graph-old.exe'),
       '--new',
-      join(tmpdir(), 'no-such-mixdog-graph-new.exe'),
+      join(tmpdir(), 'no-such-cactuscode-graph-new.exe'),
       '--runs',
       '1',
     ],

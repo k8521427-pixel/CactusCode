@@ -14,7 +14,7 @@ const overlayModule = /[/\\]computer[/\\]overlay[/\\]content\.ts$/;
 const browserPageCall = /\bloadBrowserPageAsset\('([a-z0-9-]+\.(?:js|json))'\)/g;
 const browserPageModule = /[/\\]main[/\\]browser[/\\](?:approval-inspect|payment-evidence|action-approval)\.ts$/;
 const browserPageAssetsRoot = fileURLToPath(
-  new URL('../../../native/core/crates/mixdog-browser-engine/assets/page', import.meta.url)
+  new URL('../../../native/core/crates/cactuscode-browser-engine/assets/page', import.meta.url)
 );
 const embeddedModule = new RegExp(
   `(?:${backendModule.source})|(?:${overlayModule.source})|(?:${browserPageModule.source})`
@@ -57,7 +57,7 @@ function embed(source, id, watch = () => {}) {
 /** @returns {import('vite').Plugin} */
 export function computerSourceVitePlugin() {
   return {
-    name: 'mixdog-computer-source-assets',
+    name: 'cactuscode-computer-source-assets',
     enforce: 'pre',
     transform(source, id) {
       const code = embed(source, id, (path) => this.addWatchFile(path));
@@ -69,7 +69,7 @@ export function computerSourceVitePlugin() {
 /** @returns {import('esbuild').Plugin} */
 export function computerSourceEsbuildPlugin() {
   return {
-    name: 'mixdog-computer-source-assets',
+    name: 'cactuscode-computer-source-assets',
     setup(build) {
       build.onLoad({ filter: embeddedModule }, ({ path }) => {
         const watchFiles = [];

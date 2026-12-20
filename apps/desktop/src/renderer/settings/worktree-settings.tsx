@@ -16,7 +16,7 @@ import {
 
 const GIB = 1024 ** 3;
 const EXAMPLE_TASK = 'sidebar-fix';
-const PRESET_PREFIX = 'mixdog/';
+const PRESET_PREFIX = 'cactuscode/';
 const MAX_WORKTREE_CHOICES = [5, 10, 15, 20, 30, 50];
 const UNUSED_DAY_CHOICES = [7, 14, 30, 60, 90];
 
@@ -191,7 +191,7 @@ type PrefixMode = 'none' | 'preset' | 'custom';
 const modeOf = (prefix: string): PrefixMode =>
   prefix === '' ? 'none' : prefix === PRESET_PREFIX ? 'preset' : 'custom';
 
-/** "None" (the task name alone), "mixdog/", or a typed prefix. */
+/** "None" (the task name alone), "cactuscode/", or a typed prefix. */
 function BranchPrefixRows({ prefix }: { prefix: string }) {
   // "Enter your own" with nothing valid typed yet stays chosen locally.
   const [customOpen, setCustomOpen] = useState(false);

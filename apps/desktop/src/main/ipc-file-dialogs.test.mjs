@@ -55,8 +55,8 @@ test('the conversation import picker offers compressed Codex rollouts as well as
 test('dialogs start in the folder used last instead of the Electron 43+ Downloads default', async () => {
   const handlers = new Map();
   const seen = [];
-  const project = join(tmpdir(), 'mixdog-projects', 'alpha');
-  const saved = join(tmpdir(), 'mixdog-saves', 'notes.txt');
+  const project = join(tmpdir(), 'cactuscode-projects', 'alpha');
+  const saved = join(tmpdir(), 'cactuscode-saves', 'notes.txt');
   registerFileDialogIpc({
     window: {},
     app: {},
@@ -82,7 +82,7 @@ test('dialogs start in the folder used last instead of the Electron 43+ Download
   await handlers.get(DESKTOP_IPC.chooseProject)({});
   await handlers.get(DESKTOP_IPC.saveFileAs)({}, 'data:text/plain;base64,aGk=', 'notes.txt');
   await handlers.get(DESKTOP_IPC.chooseProject)({});
-  assert.deepEqual(seen, [undefined, join(tmpdir(), 'mixdog-projects', 'notes.txt'), join(tmpdir(), 'mixdog-saves')]);
+  assert.deepEqual(seen, [undefined, join(tmpdir(), 'cactuscode-projects', 'notes.txt'), join(tmpdir(), 'cactuscode-saves')]);
 });
 
 async function withServer(handler, run) {
@@ -131,7 +131,7 @@ test('the in-flight download file is never dot-prefixed (cloud-sync folders refu
       release();
       await download;
       assert.equal(inFlight.length, 1, `one in-flight file: ${inFlight}`);
-      assert.match(inFlight[0], /^mixdog-tmp-[0-9a-f]{16}$/);
+      assert.match(inFlight[0], /^cactuscode-tmp-[0-9a-f]{16}$/);
       assert.deepEqual(await readdir(dir), ['out.txt']);
     }
   );
@@ -144,7 +144,7 @@ test('a pre-existing file at the temp name is never written to or removed', asyn
   );
   syncBuiltinESMExports();
   t.after(() => syncBuiltinESMExports());
-  const tempName = `mixdog-tmp-${'ab'.repeat(8)}`;
+  const tempName = `cactuscode-tmp-${'ab'.repeat(8)}`;
   const notFound = (_req, res) => {
     res.statusCode = 404;
     res.end('nope');

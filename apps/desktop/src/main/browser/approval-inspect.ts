@@ -61,19 +61,19 @@ export interface StepDomFacts {
 
 const ACCESSIBLE_NAME_SOURCE = loadBrowserPageAsset('accessible-name.js');
 const APPROVAL_INSPECT_SOURCE = loadBrowserPageAsset('approval-inspect.js')
-  .replace('__MIXDOG_ACCNAME__', () => ACCESSIBLE_NAME_SOURCE)
-  .replace('__MIXDOG_SECRET_FIELD__', JSON.stringify(APPROVAL_RULES.sensitiveFieldName))
-  .replace('__MIXDOG_CARD_NUMBER__', JSON.stringify(APPROVAL_RULES.cardNumberValue));
+  .replace('__CACTUSCODE_ACCNAME__', () => ACCESSIBLE_NAME_SOURCE)
+  .replace('__CACTUSCODE_SECRET_FIELD__', JSON.stringify(APPROVAL_RULES.sensitiveFieldName))
+  .replace('__CACTUSCODE_CARD_NUMBER__', JSON.stringify(APPROVAL_RULES.cardNumberValue));
 
 export function approvalInspectExpression(targets: ApprovalInspectTarget[]): string {
-  return APPROVAL_INSPECT_SOURCE.replace('__MIXDOG_STEPS__', JSON.stringify(targets));
+  return APPROVAL_INSPECT_SOURCE.replace('__CACTUSCODE_STEPS__', JSON.stringify(targets));
 }
 
 /** Isolated-world expression that scans one frame (and its shadow DOM / same-origin
  *  child frames) for any visible populated sensitive field using the exact
  *  sensitivity rules of `approval-inspect.js`. */
 function approvalSensitiveScanExpression(): string {
-  return APPROVAL_INSPECT_SOURCE.replace('__MIXDOG_STEPS__', '"__scan_sensitive__"');
+  return APPROVAL_INSPECT_SOURCE.replace('__CACTUSCODE_STEPS__', '"__scan_sensitive__"');
 }
 
 interface SensitiveFrameScan {
@@ -119,12 +119,12 @@ export async function hasSensitiveSnapshotRisk(
 /** Isolated-world function declaration that inspects `this` directly via `callRef`
  *  in the exact frame/realm dispatch acts in. */
 export function approvalInspectRefFunction(): string {
-  const body = APPROVAL_INSPECT_SOURCE.replace('__MIXDOG_STEPS__', 'null');
+  const body = APPROVAL_INSPECT_SOURCE.replace('__CACTUSCODE_STEPS__', 'null');
   return `function() { return ${body}; }`;
 }
 
 export const READ_REF_NODE_IDENTITY_FN =
-  "function() { const reg = typeof globalThis !== 'undefined' && globalThis[Symbol.for('mixdog.approval.nodes')]; return (this && this.isConnected && reg && reg.ids && reg.ids.get(this)) || ''; }";
+  "function() { const reg = typeof globalThis !== 'undefined' && globalThis[Symbol.for('cactuscode.approval.nodes')]; return (this && this.isConnected && reg && reg.ids && reg.ids.get(this)) || ''; }";
 
 function parseRect(raw: unknown): StepDomFacts['rect'] {
   if (!raw || typeof raw !== 'object') return undefined;

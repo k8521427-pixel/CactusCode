@@ -3,7 +3,7 @@
 // Plain ES5 text run inside the previewed page (no `</script` inside).
 const SHIM_SOURCE = `(function () {
   function broken(name) {
-    try { window[name].getItem('__mixdog_probe__'); return false; } catch (error) { return true; }
+    try { window[name].getItem('__cactuscode_probe__'); return false; } catch (error) { return true; }
   }
   function create() {
     var data = Object.create(null);

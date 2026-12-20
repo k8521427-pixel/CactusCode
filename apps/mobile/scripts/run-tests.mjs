@@ -32,12 +32,12 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     console.error(`no ${process.argv[2]} test files under src/`);
     process.exit(1);
   }
-  // With MIXDOG_RECEIPT (the gate sets it per lane) the run leaves a receipt the skip check reads: this lane's skips are reviewed like
+  // With CACTUSCODE_RECEIPT (the gate sets it per lane) the run leaves a receipt the skip check reads: this lane's skips are reviewed like
   // every other Node lane's (scripts/ci/receipt.mjs); without it this is a plain run.
   const env = { ...process.env };
   const receipt = receiptPath(env);
-  delete env.MIXDOG_RECEIPT;
-  delete env.MIXDOG_CHILD_RECEIPTS;
+  delete env.CACTUSCODE_RECEIPT;
+  delete env.CACTUSCODE_CHILD_RECEIPTS;
   const reporting = receipt
     ? [
         '--test-reporter=spec',
@@ -48,7 +48,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     : [];
   if (receipt) {
     beginReceipt(receipt, 'node');
-    env.MIXDOG_CHILD_RECEIPTS = childrenOf(receipt);
+    env.CACTUSCODE_CHILD_RECEIPTS = childrenOf(receipt);
   }
   // As scripts/test.mjs: a handle left open no longer keeps a finished file alive, and a file that never finishes fails.
   const nodeArgs = ['--test-force-exit'];

@@ -836,7 +836,7 @@
 }
 /* The mobile layout's panels keep one width, the screen's on a phone held
    upright. */
-html[data-mixdog-mobile-tabs] .composer-island {
+html[data-cactuscode-mobile-tabs] .composer-island {
   --island-panel-width: 560px;
 }
 /* The Goal drawer takes the panels' width. The pill is nowrap; the drawer's
@@ -846,7 +846,7 @@ html[data-mixdog-mobile-tabs] .composer-island {
   max-width: 100%;
   white-space: normal;
 }
-html[data-mixdog-mobile-tabs] .composer-island .session-goal-panel {
+html[data-cactuscode-mobile-tabs] .composer-island .session-goal-panel {
   width: var(--island-panel-max);
 }
 /* Wrapped panel text breaks between words, Korean included, never inside one
@@ -2168,20 +2168,20 @@ ul.composer-island-jobs > .composer-island-row {
 .question-card[data-agent-mode] {
   width: min(var(--mx-agent-bubble-max, 400px), 72%);
 }
-html[data-mixdog-mobile-tabs] .question-card[data-agent-mode] {
+html[data-cactuscode-mobile-tabs] .question-card[data-agent-mode] {
   width: min(var(--mx-agent-bubble-max, 100%), 86%);
 }
-html[data-mixdog-mobile-tabs] .question-option,
-html[data-mixdog-mobile-tabs] .question-other,
-html[data-mixdog-mobile-tabs] .question-chip {
+html[data-cactuscode-mobile-tabs] .question-option,
+html[data-cactuscode-mobile-tabs] .question-other,
+html[data-cactuscode-mobile-tabs] .question-chip {
   min-height: var(--mx-touch-min);
 }
 /* A narrow card stacks the meta under the title instead of cutting the title. */
-html[data-mixdog-mobile-tabs] .question-title {
+html[data-cactuscode-mobile-tabs] .question-title {
   display: grid;
   gap: 0;
 }
-html[data-mixdog-mobile-tabs] .question-meta {
+html[data-cactuscode-mobile-tabs] .question-meta {
   white-space: normal;
 }
 .composer-island-flash {
@@ -2196,61 +2196,61 @@ html[data-mixdog-mobile-tabs] .question-meta {
   flex: none;
   color: var(--mx-text-muted);
 }
-html[data-mixdog-mobile-tabs] .composer-island {
+html[data-cactuscode-mobile-tabs] .composer-island {
   font-size: var(--mx-font-meta);
   line-height: var(--mx-line-minor);
 }
 /* The phone pill is 36px: slot and draft bar follow through the properties. */
-html[data-mixdog-mobile-tabs] .composer-region {
+html[data-cactuscode-mobile-tabs] .composer-region {
   --island-pill-height: 36px;
 }
-html[data-mixdog-mobile-tabs] :is(.composer-island-seg, .composer-island .session-goal-trigger) {
+html[data-cactuscode-mobile-tabs] :is(.composer-island-seg, .composer-island .session-goal-trigger) {
   height: 28px;
   padding-inline: 11px;
 }
-html[data-mixdog-mobile-tabs] .composer-island-pill > .composer-island-reserve {
+html[data-cactuscode-mobile-tabs] .composer-island-pill > .composer-island-reserve {
   height: 28px;
 }
-html[data-mixdog-mobile-tabs] .composer-island .composer-island-seg.composer-island-git {
+html[data-cactuscode-mobile-tabs] .composer-island .composer-island-seg.composer-island-git {
   gap: 0;
   padding-inline: 0;
 }
-html[data-mixdog-mobile-tabs] :is(.composer-island-dot, .composer-island-pulse) {
+html[data-cactuscode-mobile-tabs] :is(.composer-island-dot, .composer-island-pulse) {
   width: 6px;
   height: 6px;
 }
 /* Panel controls share the Goal controls' 32px touch box; the header and
    rows are tall enough to hold it. */
-html[data-mixdog-mobile-tabs] .composer-island-phead {
+html[data-cactuscode-mobile-tabs] .composer-island-phead {
   min-height: 44px;
   padding-inline: 8px;
 }
-html[data-mixdog-mobile-tabs] .composer-island .composer-island-phead {
+html[data-cactuscode-mobile-tabs] .composer-island .composer-island-phead {
   min-height: 44px;
   padding: 0 8px 0 var(--island-panel-inset);
 }
-html[data-mixdog-mobile-tabs] .composer-island-tab {
+html[data-cactuscode-mobile-tabs] .composer-island-tab {
   height: 32px;
   gap: 7px;
   padding-inline: 11px;
 }
-html[data-mixdog-mobile-tabs] .composer-island .composer-island-tab {
+html[data-cactuscode-mobile-tabs] .composer-island .composer-island-tab {
   padding-inline: 0;
 }
 /* The header's close button: a 44px tap area, its glyph kept where the 32px
    box put it. */
-html[data-mixdog-mobile-tabs] .composer-island-close {
+html[data-cactuscode-mobile-tabs] .composer-island-close {
   width: 44px;
   height: 44px;
   margin-inline-end: -6px;
 }
-html[data-mixdog-mobile-tabs] :is(.composer-island-close, .composer-island-flash) > svg {
+html[data-cactuscode-mobile-tabs] :is(.composer-island-close, .composer-island-flash) > svg {
   width: 16px;
   height: 16px;
 }
 /* Touch targets: every panel button takes the 44px touch tier; the footer
    row grows around it with its own 7/8px. */
-html[data-mixdog-mobile-tabs] .composer-island-button:where(:not(.composer-quota-card-resume)) {
+html[data-cactuscode-mobile-tabs] .composer-island-button:where(:not(.composer-quota-card-resume)) {
   height: var(--mx-touch);
   padding-inline: 12px;
 }
@@ -2292,12 +2292,12 @@ html[data-mixdog-mobile-tabs] .composer-island-button:where(:not(.composer-quota
 }
 /* A long branch name in a panel head reads over two lines before it is cut;
    the head row grows with it. */
-html[data-mixdog-mobile-tabs] .composer-island-phead .composer-island-tab:has(> .composer-island-branch-tab-name) {
+html[data-cactuscode-mobile-tabs] .composer-island-phead .composer-island-tab:has(> .composer-island-branch-tab-name) {
   height: auto;
   min-height: 32px;
 }
-html[data-mixdog-mobile-tabs] .composer-island-phead .composer-island-branch-tab-name,
-html[data-mixdog-mobile-tabs] .composer-island .composer-island-git-panel .composer-island-phead-meta {
+html[data-cactuscode-mobile-tabs] .composer-island-phead .composer-island-branch-tab-name,
+html[data-cactuscode-mobile-tabs] .composer-island .composer-island-git-panel .composer-island-phead-meta {
   max-width: none;
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -2306,34 +2306,34 @@ html[data-mixdog-mobile-tabs] .composer-island .composer-island-git-panel .compo
   overflow-wrap: anywhere;
 }
 /* The Git head already names the branch; the foot keeps only its counts. */
-html[data-mixdog-mobile-tabs] .composer-island-git-panel .composer-island-foot-branch {
+html[data-cactuscode-mobile-tabs] .composer-island-git-panel .composer-island-foot-branch {
   display: none;
 }
 /* A row's mark (Stop, Dismiss) keeps no label padding, which pushed it off
    its box's center, and takes the 32px box that places the head's close
    mark, so it stands in that mark's column. */
-html[data-mixdog-mobile-tabs] .composer-island-row-dismiss[data-icon] {
+html[data-cactuscode-mobile-tabs] .composer-island-row-dismiss[data-icon] {
   width: 32px;
   padding: 0;
 }
-html[data-mixdog-mobile-tabs]
+html[data-cactuscode-mobile-tabs]
   :is(.composer-island-panel-foot, .composer-island .turn-review-files-foot, .composer-island .session-goal-controls) {
   min-height: 56px;
   column-gap: 8px;
 }
-html[data-mixdog-mobile-tabs] .composer-island .composer-island-git-row {
+html[data-cactuscode-mobile-tabs] .composer-island .composer-island-git-row {
   min-height: var(--mx-touch, 44px);
 }
 /* Run takes the whole 44px row here, so the rows stand apart. */
-html[data-mixdog-mobile-tabs] .composer-island .composer-island-git-rows {
+html[data-cactuscode-mobile-tabs] .composer-island .composer-island-git-rows {
   row-gap: 6px;
 }
 /* The scrollbars are hidden here: no gutter to make up for. */
-html[data-mixdog-mobile-tabs] .composer-island .session-goal-content {
+html[data-cactuscode-mobile-tabs] .composer-island .session-goal-content {
   margin-inline: 0;
   padding: 8px var(--island-panel-inset) 12px;
 }
-html[data-mixdog-mobile-tabs] .turn-review-files-list {
+html[data-cactuscode-mobile-tabs] .turn-review-files-list {
   padding: 8px calc(var(--island-panel-inset) - 6px);
   scrollbar-gutter: auto;
 }
@@ -2348,37 +2348,37 @@ html[data-mixdog-mobile-tabs] .turn-review-files-list {
     overflow-wrap: anywhere;
   }
 }
-html[data-mixdog-mobile-tabs] .composer-island-pbody {
+html[data-cactuscode-mobile-tabs] .composer-island-pbody {
   padding: 10px 14px 12px;
 }
-html[data-mixdog-mobile-tabs] .composer-island-quota .composer-island-pbody {
+html[data-cactuscode-mobile-tabs] .composer-island-quota .composer-island-pbody {
   padding: 14px 16px 12px;
 }
-html[data-mixdog-mobile-tabs] .composer-island-pfoot {
+html[data-cactuscode-mobile-tabs] .composer-island-pfoot {
   gap: 6px;
   padding-top: 8px;
 }
 /* On touch a kind's fold and an agent's row keep the touch floor; 32px is the
    pointer's pitch (in the session panel too). */
-html[data-mixdog-mobile-tabs] .composer-island-jobs {
+html[data-cactuscode-mobile-tabs] .composer-island-jobs {
   max-height: min(360px, 40dvh);
 }
-html[data-mixdog-mobile-tabs] .composer-island-jobs.composer-island-agents.agent-pool-list {
+html[data-cactuscode-mobile-tabs] .composer-island-jobs.composer-island-agents.agent-pool-list {
   --island-agent-row: var(--mx-touch-main);
   --island-kind-row: var(--mx-touch-main);
 }
-html[data-mixdog-mobile-tabs] .composer-island-row {
+html[data-cactuscode-mobile-tabs] .composer-island-row {
   min-height: var(--mx-touch-row-main);
   gap: 10px;
   --island-row-button-height: 40px;
   --island-row-button-line: var(--mx-line-minor);
 }
-html[data-mixdog-mobile-tabs] .composer-island-ptitle {
+html[data-cactuscode-mobile-tabs] .composer-island-ptitle {
   gap: 8px;
   font-size: var(--mx-font-ui);
   line-height: var(--mx-line-ui);
 }
-html[data-mixdog-mobile-tabs] .composer-island-flash {
+html[data-cactuscode-mobile-tabs] .composer-island-flash {
   gap: 8px;
   padding-inline: 16px;
 }
@@ -2525,7 +2525,7 @@ html[data-mixdog-mobile-tabs] .composer-island-flash {
 /* A card with no line under it (the session panel holds the line's controls,
    or the "simple" style shows none) closes its region on the panels' 12px,
    not flush on the pane's edge. */
-html:not([data-mixdog-mobile-tabs])
+html:not([data-cactuscode-mobile-tabs])
   .composer-region
   > form.composer:is(:last-child, :has(+ .composer-tray:last-child > .composer-tray-body:empty)) {
   margin-bottom: 12px;
@@ -2724,7 +2724,7 @@ html form.composer.composer[data-card] {
 /* The PC dock's floor gap is the line under the composer (agent-chat.css keeps
    the region's own at 2px); the "simple" card has no line, so the region keeps
    the gap itself rather than hug the window edge. */
-html:not([data-mixdog-mobile-tabs]) .composer-region:has(> form.composer[data-card]):not(:has(> .composer-model-line)) {
+html:not([data-cactuscode-mobile-tabs]) .composer-region:has(> form.composer[data-card]):not(:has(> .composer-model-line)) {
   padding-bottom: 12px;
 }
 html form.composer.composer[data-card] > .composer-input-row {
@@ -2794,7 +2794,7 @@ html form.composer.composer[data-card] .composer-footer .session-context-popover
 /* A PC's row is wide: the card opens from the row's left end, by the gauge,
    not from the far right end the aside's rule gives it (a phone's row is as
    narrow as the card). */
-html:not([data-mixdog-mobile-tabs]) form.composer.composer[data-card] .composer-footer .session-context-popover {
+html:not([data-cactuscode-mobile-tabs]) form.composer.composer[data-card] .composer-footer .session-context-popover {
   right: auto;
   left: 0;
 }
@@ -3519,12 +3519,12 @@ html:not([data-mixdog-mobile-tabs]) form.composer.composer[data-card] .composer-
   --mx-skill-token-ink: var(--mx-text-accent);
   --mx-skill-token-fill: rgba(91, 176, 255, 0.14);
 }
-:root[data-mixdog-theme="light"] {
+:root[data-cactuscode-theme="light"] {
   --mx-skill-token-fill: rgba(10, 95, 209, 0.1);
 }
 /* Default light look: on the user bubble the fill leaves the accent at 4.49:1, so a sent mention takes the value
    the theme guard fits for it. A colour theme is fitted by that guard and a skin brings its own inks. */
-:root[data-mixdog-theme="light"]:not([data-mixdog-user-theme]):not([data-mixdog-skin]) .message.user .message-body {
+:root[data-cactuscode-theme="light"]:not([data-cactuscode-user-theme]):not([data-cactuscode-skin]) .message.user .message-body {
   --mx-skill-token-ink: #0a5dcc;
 }
 .skill-mention-token {
@@ -4079,29 +4079,29 @@ button.attachment-card-file {
   padding-top: 6px;
   border-top: var(--mx-hairline) solid var(--mx-border-muted);
 }
-html[data-mixdog-mobile-tabs] .slash-palette button,
-html[data-mixdog-mobile-tabs] .slash-palette.message-selector button {
+html[data-cactuscode-mobile-tabs] .slash-palette button,
+html[data-cactuscode-mobile-tabs] .slash-palette.message-selector button {
   min-height: var(--mx-touch, 44px);
 }
 @media (max-width: 520px) {
-  html[data-mixdog-mobile-tabs] .slash-palette button {
+  html[data-cactuscode-mobile-tabs] .slash-palette button {
     grid-template-columns: 96px minmax(0, 1fr);
   }
-  html[data-mixdog-mobile-tabs] .slash-palette.mention-palette button {
+  html[data-cactuscode-mobile-tabs] .slash-palette.mention-palette button {
     grid-template-columns: 18px minmax(0, 1fr);
   }
-  html[data-mixdog-mobile-tabs] .slash-palette.mention-palette button.mention-recent {
+  html[data-cactuscode-mobile-tabs] .slash-palette.mention-palette button.mention-recent {
     grid-template-columns: 18px minmax(0, 1fr) auto;
   }
 }
-html[data-mixdog-mobile-tabs] .btw-icon {
+html[data-cactuscode-mobile-tabs] .btw-icon {
   width: var(--mx-touch, 44px);
   height: var(--mx-touch, 44px);
 }
-html[data-mixdog-mobile-tabs] .turn-review-files-row {
+html[data-cactuscode-mobile-tabs] .turn-review-files-row {
   min-height: var(--mx-touch, 44px);
 }
-html[data-mixdog-mobile-tabs] .composer-paste-dialog textarea {
+html[data-cactuscode-mobile-tabs] .composer-paste-dialog textarea {
   min-height: min(320px, 40dvh);
 }
 .btw-body {
@@ -4264,7 +4264,7 @@ html[data-mixdog-mobile-tabs] .composer-paste-dialog textarea {
 .message.user .message-body .message-quote {
   margin-bottom: 6px;
 }
-html[data-mixdog-mobile-tabs] .composer-quote-remove {
+html[data-cactuscode-mobile-tabs] .composer-quote-remove {
   width: var(--mx-touch, 44px);
   height: var(--mx-touch, 44px);
   margin: -10px -10px -10px 0;

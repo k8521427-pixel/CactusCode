@@ -47,9 +47,9 @@ async function mountClosedTile(t, sessionId, failure) {
   const reveals = [];
   t.after(onVisualizeRevealRequested((revealed) => reveals.push(revealed)));
   const refused = [];
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     visualizeCommand: () => {
-      const answer = Promise.reject(new Error(`Error invoking remote method 'mixdog:visualize-command': ${failure}`));
+      const answer = Promise.reject(new Error(`Error invoking remote method 'cactuscode:visualize-command': ${failure}`));
       refused.push(answer);
       return answer;
     },

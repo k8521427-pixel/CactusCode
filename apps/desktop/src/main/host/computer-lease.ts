@@ -1,7 +1,7 @@
 /**
  * `host/computer/foregroundLease`: a Computer Use helper's request for the foreground lock, relayed by the core
  * (`computer/backend/foreground-lock-host.ts` `handle`). Windows grants the lock only to a process that may set the
- * foreground, which this one is while the user works in a Mixdog window, so this process owns the lease: the lease
+ * foreground, which this one is while the user works in a CactusCode window, so this process owns the lease: the lease
  * owner (`createHostForegroundLock`, on its own thread) serves the helpers the core runs, with no PowerShell worker
  * in between. The owner writes its answer as the reply line a worker would read on its stdin; the core writes that
  * line to the helper, so here it becomes the request's result.

@@ -21,9 +21,9 @@ export const gruvboxPalette = {
   claude: 'rgb(142,192,124)',
   logo: 'rgb(176,216,152)', // welcome banner — brighter than accent
   claudeShimmer: 'rgb(184,187,38)',
-  mixdogOrange: 'rgb(142,192,124)',
-  mixdogAmber: 'rgb(184,187,38)',
-  mixdogIvory: 'rgb(235,219,178)',
+  cactuscodeOrange: 'rgb(142,192,124)',
+  cactuscodeAmber: 'rgb(184,187,38)',
+  cactuscodeIvory: 'rgb(235,219,178)',
   spinnerGlyph: 'rgb(214,93,14)', // most-emphasized: gruvbox neutral orange (retro-fit)
   spinnerText: 'rgb(214,93,14)',
   spinnerShimmer: 'rgb(244,135,50)',

@@ -44,13 +44,13 @@ function StackedSheets() {
 
 test('a sheet outlives the click ending its opening press, and a scrim tap closes only the newest sheet', async (t) => {
   const html = document.documentElement;
-  html.setAttribute('data-mixdog-mobile-tabs', '');
+  html.setAttribute('data-cactuscode-mobile-tabs', '');
   const host = document.body.appendChild(document.createElement('div'));
   const root = createRoot(host);
   t.after(async () => {
     await act(async () => root.unmount());
     host.remove();
-    html.removeAttribute('data-mixdog-mobile-tabs');
+    html.removeAttribute('data-cactuscode-mobile-tabs');
   });
   await act(async () => root.render(h(StackedSheets)));
 

@@ -13,7 +13,7 @@ function fixture(t, prefetchSession) {
     value: {
       setTimeout,
       clearTimeout,
-      mixdogDesktop: {
+      cactuscodeDesktop: {
         prefetchSession,
         rendererDiagnostic: (entry) => records.push(entry),
       },
@@ -120,7 +120,7 @@ test('Retry resyncs after an acknowledged read when only provisional paint is pr
     sessionId: id,
     items: [{ id: 'preview', kind: 'user', text: 'Stored preview' }],
   });
-  window.mixdogDesktop.resyncSessionState = (sessionId) => {
+  window.cactuscodeDesktop.resyncSessionState = (sessionId) => {
     recovered.push(sessionId);
     defaultSessionLaneStore.apply({
       sessionId,
@@ -161,7 +161,7 @@ test('read failures are recorded as failures and keep the existing bounded attem
 
 test('a throwing renderer diagnostic sink does not change a successful read', async (t) => {
   fixture(t, async () => true);
-  window.mixdogDesktop.rendererDiagnostic = () => {
+  window.cactuscodeDesktop.rendererDiagnostic = () => {
     throw new Error('bridge unavailable');
   };
   assert.equal(await requestSessionRead('trace_sink_failure'), true);
@@ -197,7 +197,7 @@ test('an accepted read with no baseline requests a targeted replay, not another 
     return true;
   });
   const replays = [];
-  window.mixdogDesktop.resyncSessionState = (sessionId) => {
+  window.cactuscodeDesktop.resyncSessionState = (sessionId) => {
     replays.push(sessionId);
     defaultSessionLaneStore.apply({
       sessionId,

@@ -160,7 +160,7 @@ test('a failed compaction heads with one line naming its route; the cause stays 
     t,
     compactFailure(`Compact failed on OpenAI OAuth gpt-5-mini: ${COMPACT_CAUSE}`, COMPACT_CAUSE)
   );
-  notice.addEventListener('mixdog:transcript-disclosure-toggle', (event) => toggles.push(event.detail.opening));
+  notice.addEventListener('cactuscode:transcript-disclosure-toggle', (event) => toggles.push(event.detail.opening));
   const headline = notice.querySelector('.error-notice-headline');
   assert.equal(headline.firstElementChild.textContent, 'Compact failed');
   assert.equal(headline.querySelector('.error-notice-context').textContent, 'OpenAI OAuth gpt-5-mini');
@@ -331,7 +331,7 @@ test('a sign-in expiry names a custom provider by the name the user gave it, not
   updateSidebarReference('providerSetup', { api: [{ id: 'custom-f738', name: 'Team proxy' }] });
   t.after(() => resetSidebarReferenceCache());
   let raise = () => {};
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     subscribeDesktopNotices: (listener) => {
       raise = listener;
       return () => {};

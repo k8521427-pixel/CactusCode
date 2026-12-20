@@ -2,7 +2,7 @@
     "id": "40cbac69-54c8-4ee6-8882-9860d30a988f",
     "task_name": "terminal-bench/query-optimize",
     "trial_name": "query-optimize__ivKEUve",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/query-optimize__ivKEUve",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/query-optimize__ivKEUve",
     "task_id": {
         "org": "terminal-bench",
         "name": "query-optimize",

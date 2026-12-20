@@ -1,5 +1,5 @@
 interface HoldWindow extends EventTarget {
-  __mixdogShellPainted?: boolean;
+  __cactuscodeShellPainted?: boolean;
 }
 interface PaintWindow extends HoldWindow {
   requestAnimationFrame(callback: () => void): number;
@@ -8,13 +8,13 @@ interface HoldDocument extends EventTarget {
   readonly visibilityState: string;
 }
 
-const SHELL_PAINTED = 'mixdog:shell-painted';
+const SHELL_PAINTED = 'cactuscode:shell-painted';
 
 /** Called once the app's first tree has committed: the second frame callback after the commit runs after the frame that showed it. */
 export function announceShellPainted(win: PaintWindow = window as unknown as PaintWindow): void {
   win.requestAnimationFrame(() =>
     win.requestAnimationFrame(() => {
-      win.__mixdogShellPainted = true;
+      win.__cactuscodeShellPainted = true;
       win.dispatchEvent(new Event(SHELL_PAINTED));
     })
   );
@@ -34,7 +34,7 @@ export function createFirstPaintHold(
     if (given) return undefined;
     given = true;
     return new Promise<void>((resolve) => {
-      if (win.__mixdogShellPainted || doc.visibilityState === 'hidden') {
+      if (win.__cactuscodeShellPainted || doc.visibilityState === 'hidden') {
         resolve();
         return;
       }

@@ -108,7 +108,7 @@ async function runRunnerChild(script, { cwd, tempDir }) {
 }
 
 test('signal arriving before the first batch spawns nothing and exits with the signal code', async (t) => {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-cancel-before-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-cancel-before-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const marker = join(dir, 'ran.log');
   const fileA = join(dir, 'a.test.mjs');
@@ -133,7 +133,7 @@ test('signal arriving before the first batch spawns nothing and exits with the s
 });
 
 test('signal arriving during a rerun stops further rerun attempts and exits with the signal code', async (t) => {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-cancel-rerun-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-cancel-rerun-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const tempDir = await mkdtemp(join(dir, 'tmp-'));
   const runsLog = join(dir, 'runs.log');
@@ -144,7 +144,7 @@ test('signal arriving during a rerun stops further rerun attempts and exits with
 import { appendFileSync } from 'node:fs';
 import test from 'node:test';
 
-appendFileSync(${JSON.stringify(runsLog)}, process.env.MIXDOG_TEST_FAILURE_RECORDS + '\\n');
+appendFileSync(${JSON.stringify(runsLog)}, process.env.CACTUSCODE_TEST_FAILURE_RECORDS + '\\n');
 
 test('always fails', () => {
   assert.fail('intentional failure');

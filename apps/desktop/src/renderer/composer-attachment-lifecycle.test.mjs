@@ -36,8 +36,8 @@ window.HTMLElement.prototype.scrollIntoView = () => {};
 const submitted = [];
 // Composer notices and errors leave through the toast lane.
 const toasts = [];
-window.addEventListener('mixdog:desktop-toast', (event) => toasts.push(event.detail.text));
-window.mixdogDesktop = {
+window.addEventListener('cactuscode:desktop-toast', (event) => toasts.push(event.detail.text));
+window.cactuscodeDesktop = {
   invokeCapability: async (request) => {
     if (request.capability === 'skillsStatus') return { value: { skills: [] } };
     return request.capability === 'getVoiceStatus' ? { value: { installed: false } } : { value: {} };
@@ -434,8 +434,8 @@ test('a send pressed while a picked file loads goes out once it lands, with the 
   const mounted = mountComposer('load-send');
   t.after(mounted.cleanup);
   // An oversized text file goes by its path, which the load writes into the draft as it ends.
-  window.mixdogDesktop.folderPathForFile = (file) => (file.name === 'big.log' ? 'C:/files/big.log' : '');
-  t.after(() => delete window.mixdogDesktop.folderPathForFile);
+  window.cactuscodeDesktop.folderPathForFile = (file) => (file.name === 'big.log' ? 'C:/files/big.log' : '');
+  t.after(() => delete window.cactuscodeDesktop.folderPathForFile);
   await mounted.start();
   await typeText('look');
   const held = heldImage('photo.png');

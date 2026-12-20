@@ -3,13 +3,13 @@ import { DESKTOP_OFFLINE_CLOSE } from '../../../relay/lib/relay-close-codes.mjs'
 type RemoteConnectionState = 'connecting' | 'syncing' | 'connected' | 'reconnecting';
 
 /** Dispatched on window once the remote shim (re)connects and has synced. */
-export const REMOTE_CONNECTION_READY_EVENT = 'mixdog:remote-connection-ready';
-const REMOTE_CONNECTION_STATE_EVENT = 'mixdog:remote-connection-state';
-const REMOTE_CONNECTION_INTERRUPTED_CODE = 'MIXDOG_REMOTE_CONNECTION_INTERRUPTED';
+export const REMOTE_CONNECTION_READY_EVENT = 'cactuscode:remote-connection-ready';
+const REMOTE_CONNECTION_STATE_EVENT = 'cactuscode:remote-connection-state';
+const REMOTE_CONNECTION_INTERRUPTED_CODE = 'CACTUSCODE_REMOTE_CONNECTION_INTERRUPTED';
 
 /** Manual retry from the connection chip. The shim reconnects on it exactly as
  *  it does on a foreground wake, so a user never has to wait out the backoff. */
-export const REMOTE_WAKE_EVENT = 'mixdog:remote-wake';
+export const REMOTE_WAKE_EVENT = 'cactuscode:remote-wake';
 
 /** The relay's close for a paired browser whose PC has no live leg — at
  *  connect, or after a parked browser outlived the PC's absence. Transient:
@@ -101,11 +101,11 @@ export function takeRemoteConnectionTimeline(end: 'transcript' | 'resumed' = 'tr
 export function setRemoteConnectionPhase(phase: RemoteConnectionPhase): void {
   if (typeof document === 'undefined' || typeof window === 'undefined') return;
   const data = document.documentElement.dataset;
-  if (data.mixdogRemotePhase === phase) return;
+  if (data.cactuscodeRemotePhase === phase) return;
   markRemoteConnectionTimeline(`phase=${phase}`);
-  data.mixdogRemotePhase = phase;
+  data.cactuscodeRemotePhase = phase;
   // Synchronizing with the PC is proof it answered.
-  if (phase === 'sync' || phase === 'connected') delete data.mixdogRemoteDesktop;
+  if (phase === 'sync' || phase === 'connected') delete data.cactuscodeRemoteDesktop;
   window.dispatchEvent(new window.Event(REMOTE_CONNECTION_STATE_EVENT));
 }
 
@@ -127,13 +127,13 @@ export function reportRemoteConnectionIssue(issue: RemoteConnectionIssue, error?
   // The latest failure is the one that names the cause: only the relay's own
   // "PC offline" close says the PC is unreachable, and any other failure after
   // it means that is no longer known.
-  if (issue === 'websocket-closed' && code === REMOTE_DESKTOP_OFFLINE_CLOSE) data.mixdogRemoteDesktop = 'offline';
-  else delete data.mixdogRemoteDesktop;
+  if (issue === 'websocket-closed' && code === REMOTE_DESKTOP_OFFLINE_CLOSE) data.cactuscodeRemoteDesktop = 'offline';
+  else delete data.cactuscodeRemoteDesktop;
   // Held until the state moves on: the retries of a failing sync keep the
   // state at 'syncing', and a new connection or a completed sync clears it.
-  if (issue === 'sync-failed') data.mixdogRemoteSync = 'failed';
-  data.mixdogRemoteError = [
-    data.mixdogRemotePhase || 'approval',
+  if (issue === 'sync-failed') data.cactuscodeRemoteSync = 'failed';
+  data.cactuscodeRemoteError = [
+    data.cactuscodeRemotePhase || 'approval',
     issue,
     ...(Number.isInteger(code) ? [`code=${code}`] : []),
     ...(detail ? [detail] : []),
@@ -162,7 +162,7 @@ function isRemoteConnectionState(value: unknown): value is RemoteConnectionState
 
 export function currentRemoteConnectionState(): RemoteConnectionState | null {
   if (typeof document === 'undefined') return null;
-  const value = document.documentElement.dataset.mixdogRemoteConnection;
+  const value = document.documentElement.dataset.cactuscodeRemoteConnection;
   return isRemoteConnectionState(value) ? value : null;
 }
 
@@ -170,25 +170,25 @@ export function setRemoteConnectionState(state: RemoteConnectionState): void {
   if (typeof document === 'undefined' || typeof window === 'undefined') return;
   if (currentRemoteConnectionState() === state) return;
   markRemoteConnectionTimeline(`state=${state}`);
-  document.documentElement.dataset.mixdogRemoteConnection = state;
-  delete document.documentElement.dataset.mixdogRemoteSync;
-  if (state === 'connected') delete document.documentElement.dataset.mixdogRemoteDesktop;
-  if (state === 'connected' && document.documentElement.dataset.mixdogRemotePhase) {
-    document.documentElement.dataset.mixdogRemotePhase = 'connected';
-    delete document.documentElement.dataset.mixdogRemoteError;
+  document.documentElement.dataset.cactuscodeRemoteConnection = state;
+  delete document.documentElement.dataset.cactuscodeRemoteSync;
+  if (state === 'connected') delete document.documentElement.dataset.cactuscodeRemoteDesktop;
+  if (state === 'connected' && document.documentElement.dataset.cactuscodeRemotePhase) {
+    document.documentElement.dataset.cactuscodeRemotePhase = 'connected';
+    delete document.documentElement.dataset.cactuscodeRemoteError;
   }
   window.dispatchEvent(new window.Event(REMOTE_CONNECTION_STATE_EVENT));
 }
 
 export function clearRemoteConnectionState(): void {
   if (typeof document === 'undefined' || typeof window === 'undefined') return;
-  if (currentRemoteConnectionState() === null && !document.documentElement.dataset.mixdogRemotePhase) return;
-  delete document.documentElement.dataset.mixdogRemoteConnection;
-  delete document.documentElement.dataset.mixdogRemotePhase;
-  delete document.documentElement.dataset.mixdogRemoteError;
-  delete document.documentElement.dataset.mixdogRemoteDesktop;
-  delete document.documentElement.dataset.mixdogRemoteSync;
-  delete document.documentElement.dataset.mixdogRemoteRedialAt;
+  if (currentRemoteConnectionState() === null && !document.documentElement.dataset.cactuscodeRemotePhase) return;
+  delete document.documentElement.dataset.cactuscodeRemoteConnection;
+  delete document.documentElement.dataset.cactuscodeRemotePhase;
+  delete document.documentElement.dataset.cactuscodeRemoteError;
+  delete document.documentElement.dataset.cactuscodeRemoteDesktop;
+  delete document.documentElement.dataset.cactuscodeRemoteSync;
+  delete document.documentElement.dataset.cactuscodeRemoteRedialAt;
   window.dispatchEvent(new window.Event(REMOTE_CONNECTION_STATE_EVENT));
 }
 
@@ -198,15 +198,15 @@ export function setRemoteRedialAt(at: number | null): void {
   if (typeof document === 'undefined' || typeof window === 'undefined') return;
   const data = document.documentElement.dataset;
   const next = at === null ? undefined : String(Math.round(at));
-  if (data.mixdogRemoteRedialAt === next) return;
-  if (next === undefined) delete data.mixdogRemoteRedialAt;
-  else data.mixdogRemoteRedialAt = next;
+  if (data.cactuscodeRemoteRedialAt === next) return;
+  if (next === undefined) delete data.cactuscodeRemoteRedialAt;
+  else data.cactuscodeRemoteRedialAt = next;
   window.dispatchEvent(new window.Event(REMOTE_CONNECTION_STATE_EVENT));
 }
 
 export function remoteRedialAt(): number | null {
   if (typeof document === 'undefined') return null;
-  const at = Number(document.documentElement.dataset.mixdogRemoteRedialAt);
+  const at = Number(document.documentElement.dataset.cactuscodeRemoteRedialAt);
   return at > 0 ? at : null;
 }
 
@@ -224,21 +224,21 @@ export function markRemoteApprovalReason(reason: 'no-token' | 'no-key' | 'not-in
 export function isRemoteConnectionOutage(boot: boolean): boolean {
   const state = currentRemoteConnectionState();
   if (state === 'reconnecting' || state === 'connecting') return true;
-  if (state === 'syncing') return boot || document.documentElement.dataset.mixdogRemoteSync === 'failed';
+  if (state === 'syncing') return boot || document.documentElement.dataset.cactuscodeRemoteSync === 'failed';
   return false;
 }
 
 /** The relay's latest answer was that the PC has no live leg (a parked notice or its 4002 close). */
 export function isRemoteDesktopOffline(): boolean {
-  return typeof document !== 'undefined' && document.documentElement.dataset.mixdogRemoteDesktop === 'offline';
+  return typeof document !== 'undefined' && document.documentElement.dataset.cactuscodeRemoteDesktop === 'offline';
 }
 
 /** The relay parked this phone because the PC currently has no live leg. */
 export function markRemoteDesktopOffline(): void {
   if (typeof document === 'undefined' || typeof window === 'undefined') return;
-  if (document.documentElement.dataset.mixdogRemoteDesktop === 'offline') return;
+  if (document.documentElement.dataset.cactuscodeRemoteDesktop === 'offline') return;
   markRemoteConnectionTimeline('desktop=offline');
-  document.documentElement.dataset.mixdogRemoteDesktop = 'offline';
+  document.documentElement.dataset.cactuscodeRemoteDesktop = 'offline';
   window.dispatchEvent(new window.Event(REMOTE_CONNECTION_STATE_EVENT));
 }
 
@@ -246,7 +246,7 @@ export function markRemoteDesktopOffline(): void {
  *  says so again. */
 export function forgetRemoteDesktopOffline(): void {
   if (!isRemoteDesktopOffline()) return;
-  delete document.documentElement.dataset.mixdogRemoteDesktop;
+  delete document.documentElement.dataset.cactuscodeRemoteDesktop;
   window.dispatchEvent(new window.Event(REMOTE_CONNECTION_STATE_EVENT));
 }
 

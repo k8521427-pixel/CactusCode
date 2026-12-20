@@ -26,7 +26,7 @@ const HARNESS = `
   import { useConversationOptimisticPromptRelease } from './use-conversation-optimistic-prompts';
   import { transcriptUnsettled } from './test-support/transcript-settle.mjs';
 
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async () => ({ value: {
       supported: true, authoritative: true, complete: true, snapshotKind: 'worktree',
       checkpointId: 'prompt', patch: '', files: [], agents: [],
@@ -263,7 +263,7 @@ async function openPage(browser, bundle, styles, { phone }) {
     await page.setViewport({ width: 1100, height: 800 });
   }
   await page.setContent(
-    `<!doctype html><html ${phone ? 'data-mixdog-mobile-tabs' : ''}><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><div class="app-shell"><div class="desktop-body"><main class="workspace"><div id="root" style="display:contents"></div></main></div></div></body></html>`
+    `<!doctype html><html ${phone ? 'data-cactuscode-mobile-tabs' : ''}><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><div class="app-shell"><div class="desktop-body"><main class="workspace"><div id="root" style="display:contents"></div></main></div></div></body></html>`
   );
   await page.addStyleTag({ content: styles.outputFiles[0].text });
   await page.addScriptTag({ content: bundle.outputFiles.find((file) => file.path.endsWith('.js')).text });

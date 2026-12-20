@@ -1,5 +1,5 @@
 // Per-language input-token inflation vs English, measured with a bare request:
-// one user message, no system prompt, no tools. Keys come from the mixdog config.
+// one user message, no system prompt, no tools. Keys come from the cactuscode config.
 // Usage: node benchmarks/token-lang/measure.mjs [--n 200] [--models a,b]
 import { randomUUID } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -48,7 +48,7 @@ async function post(url, headers, body) {
 
 // Each counter returns the prompt-side token total for a single bare user message.
 
-// Subscription (OAuth) routes go through mixdog's provider with only the user
+// Subscription (OAuth) routes go through cactuscode's provider with only the user
 // message and no tools; the server's mandatory preamble is constant per request
 // and cancels out in the "." baseline. Anthropic's inputTokens excludes cache
 // read/write, OpenAI's already includes cached tokens.

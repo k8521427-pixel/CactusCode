@@ -7,14 +7,14 @@ import { installTestDom } from '../test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement'],
   actEnvironment: false,
 });
 globalThis.React = React;
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
-window.mixdogDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {} };
+window.cactuscodeDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {} };
 
 const { CategoryPanel } = await import('./capability-panels.tsx');
 const { SettingsConfirmDialog } = await import('./capability-controls.tsx');

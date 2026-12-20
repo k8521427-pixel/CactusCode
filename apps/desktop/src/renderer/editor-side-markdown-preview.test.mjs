@@ -8,7 +8,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { restore } = installTestDom(null, {
   html: '<!doctype html><html><body><main></main></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   actEnvironment: false,
 });
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -93,7 +93,7 @@ test('side preview follows model edits, then disk after the model is disposed, a
   const model = fakeModel(abs, 'unsaved edit');
   globalThis.__fakeMonaco.models.set(abs, model);
   const disk = { content: 'saved v1', mtimeMs: 1, fail: false };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readProjectFile: async () => {
       if (disk.fail) throw new Error('read exploded');
       return { content: disk.content, mtimeMs: disk.mtimeMs, binary: false, tooLarge: false };
@@ -150,7 +150,7 @@ test('side preview disk polling is single-flight and ignores stale responses', a
   globalThis.__fakeMonaco = { models: new Map(), created: new Set(), tick: null };
   let stats = 0;
   const pending = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readProjectFile: async () => ({ content: 'disk', mtimeMs: 1, binary: false, tooLarge: false }),
     statProjectFile: () => {
       stats += 1;

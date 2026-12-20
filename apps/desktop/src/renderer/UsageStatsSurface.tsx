@@ -393,7 +393,7 @@ export function UsageStatsBody({
 }) {
   const loaded = useMemo(() => record(data.getUsageStats), [data.getUsageStats]);
   // A custom provider is named by what the user registered, not its generated id.
-  const { values } = useSidebarReferences(window.mixdogDesktop, USAGE_REFERENCE_KEYS, true);
+  const { values } = useSidebarReferences(window.cactuscodeDesktop, USAGE_REFERENCE_KEYS, true);
   const providerNames = useMemo(() => customProviderDisplayNames(values.providerSetup), [values.providerSetup]);
   const { stats, view, busy, error, reload } = useUsageStatsReload(request, loaded);
   const initialPeriod = useMemo(() => {

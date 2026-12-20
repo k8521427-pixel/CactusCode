@@ -1,8 +1,8 @@
-// Task-neutral raw-trace comparison and immutable candidate snapshots, on the Rust core (`mixdogd`): the K1
+// Task-neutral raw-trace comparison and immutable candidate snapshots, on the Rust core (`cactusd`): the K1
 // replacement of fast8-ten-analysis.mjs, whose `snapshot` mode imported Node's builtin, code-graph and patch
 // tool definitions. The tool contracts now come from the catalog `tools/toolsStatus` returns with `snapshot`
 // (contract-hash-rust.mjs); `analyze` and `calls` read run directories only and are unchanged.
-// Usage: snapshot <backup-dir> <label> --mixdogd <bin> | analyze <jobs-dir> <baseline-dir> <backup-dir>
+// Usage: snapshot <backup-dir> <label> --cactusd <bin> | analyze <jobs-dir> <baseline-dir> <backup-dir>
 //        calls <jobs-dir> <task-id>...
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
@@ -60,7 +60,7 @@ function analyze(root) {
   const report = json(join(root, 'report.json'));
   const rows = trials(report).map(({ task, agent }) => {
     const trace = jsonl(join(agent, 'agent-trace.jsonl'));
-    const events = jsonl(join(agent, 'mixdog.txt'));
+    const events = jsonl(join(agent, 'cactuscode.txt'));
     const usages = trace.filter(e => e.kind === 'usage_raw');
     const calls = events.filter(e => e.type === 'item.completed' && e.item?.type === 'tool_call');
     const requests = events.filter(e => e.type === 'model.request.started').length;
@@ -114,12 +114,12 @@ function analyze(root) {
 async function main() {
   const [mode, ...args] = process.argv.slice(2);
   if (mode === 'snapshot') {
-    const mixdogd = args.indexOf('--mixdogd');
-    assert.ok(mixdogd >= 0 && args[mixdogd + 1], 'snapshot needs --mixdogd <bin>');
+    const cactusd = args.indexOf('--cactusd');
+    assert.ok(cactusd >= 0 && args[cactusd + 1], 'snapshot needs --cactusd <bin>');
     const [dir, label] = args;
     const baseline = json(join(dir, 'baseline.json'));
     // The digest and the catalog come from the same core start.
-    const routes = await collectRouteSnapshots({ bin: resolve(args[mixdogd + 1]), provider: 'openai-oauth', model: 'gpt-5.6-sol' });
+    const routes = await collectRouteSnapshots({ bin: resolve(args[cactusd + 1]), provider: 'openai-oauth', model: 'gpt-5.6-sol' });
     const digest = digestFromSnapshots(REPO_ROOT, 'headless', routes);
     const catalog = routes.find(r => r.id === 'lead').snapshot.catalog;
     assert.ok(catalog.length > 0, 'the route catalog is empty');
@@ -150,7 +150,7 @@ async function main() {
     for (const { task, agent } of trials(report).filter(t => tasks.includes(t.task))) {
       console.log(`\n## ${task}`);
       let request = 0;
-      for (const e of jsonl(join(agent, 'mixdog.txt'))) {
+      for (const e of jsonl(join(agent, 'cactuscode.txt'))) {
         if (e.type === 'model.request.started') request++;
         if (e.type !== 'item.completed') continue;
         const item = e.item;

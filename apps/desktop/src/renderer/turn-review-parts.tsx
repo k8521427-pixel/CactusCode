@@ -235,7 +235,7 @@ function turnReviewRevertControl({
         onClick={() => {
           setConfirmFile('');
           setRevertError('');
-          void window.mixdogDesktop
+          void window.cactuscodeDesktop
             .invokeCapability?.({
               capability: 'revertTurnReviewFile',
               args: [rel, requestedCheckpointId],
@@ -248,7 +248,7 @@ function turnReviewRevertControl({
                 setReverted((current) => [...current, name]);
                 setRevertedBoundary(turnBoundaryKey);
               }
-              window.dispatchEvent(new Event('mixdog:git-changed'));
+              window.dispatchEvent(new Event('cactuscode:git-changed'));
               if (sessionId) publishReviewInvalidation(sessionId);
               await refreshAgentReviews();
             })

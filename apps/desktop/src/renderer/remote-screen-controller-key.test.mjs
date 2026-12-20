@@ -34,7 +34,7 @@ async function verifies(publicKey, signature, challenge, epoch) {
 test('the key is made once per pairing, stored, and reused by every later session', async () => {
   const factory = fakeIndexedDB();
   assert.equal(await loadControllerKey(SCOPE, factory), null, 'loading never creates one');
-  assert.equal(factory.databases.get('mixdog-remote-screen-controller')?.get('keys').size, 0);
+  assert.equal(factory.databases.get('cactuscode-remote-screen-controller')?.get('keys').size, 0);
 
   const first = await ensureControllerKey(SCOPE, factory);
   assert.ok(isSecureDesktopControllerKey(first.publicKey));
@@ -74,7 +74,7 @@ test('two pages racing to create the key end up sharing the first one stored', a
 test('a stored value that is not a usable key counts as absent', async () => {
   const factory = fakeIndexedDB();
   await ensureControllerKey('other', factory);
-  const store = factory.databases.get('mixdog-remote-screen-controller').get('keys');
+  const store = factory.databases.get('cactuscode-remote-screen-controller').get('keys');
   const exportable = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
   const raw = Buffer.from(await crypto.subtle.exportKey('raw', exportable.publicKey)).toString('base64url');
   for (const bad of [
@@ -115,7 +115,7 @@ test('a pairing keeps only its key: no automatic-request mark is stored beside i
   const factory = fakeIndexedDB();
   const keys = createControllerKeys(() => SCOPE, factory);
   await keys.ensure();
-  const store = factory.databases.get('mixdog-remote-screen-controller').get('keys');
+  const store = factory.databases.get('cactuscode-remote-screen-controller').get('keys');
   assert.deepEqual([...store.keys()], [SCOPE]);
   await keys.clear();
   assert.equal(store.size, 0);
@@ -127,7 +127,7 @@ test('the pairing scope is the key the shim stores the credential under', () => 
   const page = { origin: 'https://relay.example', pathname: `/d/${device}/`, cookie: '', deviceLabel: '' };
   assert.equal(controllerKeyScopeFor(page), expected, 'from the route');
   assert.equal(
-    controllerKeyScopeFor({ ...page, pathname: '/', cookie: `mixdog_device=${device}` }),
+    controllerKeyScopeFor({ ...page, pathname: '/', cookie: `cactuscode_device=${device}` }),
     expected,
     'from the cookie'
   );

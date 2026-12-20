@@ -10,11 +10,11 @@ import { effortAutoField, needsLegacyAutoEffortConversion, resolveEffortAuto } f
 import { listPresetsShared } from './sidebar-reference-cache';
 import { asRecord } from './text-format';
 
-const DRAFT_PANE_PREFS_KEY = 'mixdog.desktop-draft-pane-prefs.v3';
-const LEGACY_DRAFT_PANE_PREFS_KEY = 'mixdog.desktop-draft-pane-prefs.v2';
-const ABANDONED_DRAFT_PANE_PREFS_KEY = 'mixdog.desktop-draft-pane-prefs.v1';
-const LAST_NEW_TASK_PREFS_KEY = 'mixdog.desktop-last-new-task-prefs.v2';
-const LEGACY_LAST_NEW_TASK_PREFS_KEY = 'mixdog.desktop-last-new-task-prefs.v1';
+const DRAFT_PANE_PREFS_KEY = 'cactuscode.desktop-draft-pane-prefs.v3';
+const LEGACY_DRAFT_PANE_PREFS_KEY = 'cactuscode.desktop-draft-pane-prefs.v2';
+const ABANDONED_DRAFT_PANE_PREFS_KEY = 'cactuscode.desktop-draft-pane-prefs.v1';
+const LAST_NEW_TASK_PREFS_KEY = 'cactuscode.desktop-last-new-task-prefs.v2';
+const LEGACY_LAST_NEW_TASK_PREFS_KEY = 'cactuscode.desktop-last-new-task-prefs.v1';
 const PERSISTED_DRAFT_ENTRY_CAP = 24;
 const SNAPSHOT_MODEL_SEED_CAP = 32;
 

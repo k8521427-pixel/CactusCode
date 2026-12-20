@@ -26,7 +26,7 @@ export async function openEditorFileExternally(
     return;
   }
   try {
-    const open = window.mixdogDesktop?.openFilePath;
+    const open = window.cactuscodeDesktop?.openFilePath;
     if (!open) throw new Error(t('Desktop file access is unavailable.'));
     await openConfirmedFile((confirmedPath) =>
       alwaysConfirm

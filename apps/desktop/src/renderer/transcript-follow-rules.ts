@@ -284,7 +284,7 @@ export function reportRelease(
   const input = observed?.input ?? '';
   logTranscriptScroll('follow-release', { reason, input, top, delta: top - previousTop });
   try {
-    window.mixdogDesktop?.rendererDiagnostic?.({
+    window.cactuscodeDesktop?.rendererDiagnostic?.({
       kind: 'follow-release',
       reason,
       input,
@@ -294,7 +294,7 @@ export function reportRelease(
       windowFocused: document.hasFocus(),
       pageHidden: document.hidden,
     });
-    window.mixdogDesktop?.perfLog?.(
+    window.cactuscodeDesktop?.perfLog?.(
       `transcript-follow-release reason=${reason}` +
         ` input=${input}` +
         ` top=${Math.round(top)}` +
@@ -310,7 +310,7 @@ export function reportRelease(
 export function reportRearm(reason: string, metrics: ScrollMetrics): void {
   logTranscriptScroll('follow-rearm', { reason, top: metrics.top });
   try {
-    window.mixdogDesktop?.rendererDiagnostic?.({
+    window.cactuscodeDesktop?.rendererDiagnostic?.({
       kind: 'follow-rearm',
       reason,
       top: metrics.top,

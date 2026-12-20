@@ -102,7 +102,7 @@ async function openRail(t, rows) {
           dashboard = { rows: next };
           publishUsageDashboard(dashboard);
         };
-        window.mixdogDesktop = {
+        window.cactuscodeDesktop = {
           readActivityRailPins: async () => null,
           subscribeActivityRailPins: () => () => {},
           readSettings: async () => ({ usagePinned: true, usageRailShortLong: true }),

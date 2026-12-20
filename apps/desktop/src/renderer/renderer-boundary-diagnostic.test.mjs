@@ -14,9 +14,9 @@ const { DesktopErrorBoundary, componentFrames, errorFrames } = await import('./R
 // it failed or in which conversation. It now carries the error's frames, React's component stack and the selected conversation.
 test('a render failure caught by the boundary records where it failed and the selected conversation, never its text', async (t) => {
   const told = [];
-  window.mixdogDesktop = { rendererDiagnostic: (payload) => told.push(payload) };
+  window.cactuscodeDesktop = { rendererDiagnostic: (payload) => told.push(payload) };
   t.after(() => {
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   });
   t.mock.method(console, 'error', () => {});
   function Broken({ broken }) {
@@ -88,7 +88,7 @@ test('the boundary tells its owner once, when the recovery screen has replaced a
 test('stack frames keep the function, the file name and the position; a component without a location keeps its name', () => {
   const error = new RangeError('Invalid array length');
   error.stack =
-    'RangeError: Invalid array length\n    at Le (file:///C:/Program%20Files/Mixdog/resources/app.asar/out/renderer/assets/react-vendor-C.js:8:1234)\n    at file:///C:/x/MarkdownBody-CL.js:6:77';
+    'RangeError: Invalid array length\n    at Le (file:///C:/Program%20Files/CactusCode/resources/app.asar/out/renderer/assets/react-vendor-C.js:8:1234)\n    at file:///C:/x/MarkdownBody-CL.js:6:77';
   assert.deepEqual(errorFrames(error), ['Le@react-vendor-C.js:8:1234', '<anonymous>@MarkdownBody-CL.js:6:77']);
   assert.deepEqual(componentFrames('\n    at MarkdownBody (file:///C:/x/MarkdownBody-CL.js:6:77)\n    at Panel'), [
     'MarkdownBody@MarkdownBody-CL.js:6:77',

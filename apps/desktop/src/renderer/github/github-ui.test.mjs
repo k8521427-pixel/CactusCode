@@ -15,7 +15,7 @@ registerHooks({
 });
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'navigator'],
 });
 window.HTMLElement.prototype.attachEvent = () => {};
@@ -60,7 +60,7 @@ test('the git settings route opens the plugins section', () => {
 });
 
 test('the GitHub dock offers repository creation before local Git status is ready or initialized', () => {
-  window.mixdogDesktop = {};
+  window.cactuscodeDesktop = {};
   for (const status of [null, { repository: false, files: [] }]) {
     const markup = renderToStaticMarkup(
       React.createElement(SourceControlDock, {
@@ -91,7 +91,7 @@ test('each GitHub section displays data and provides bounded next-page navigatio
     ['notifications', 'notification.list', { id: '1', subject: { title: 'Review needed' } }],
   ]) {
     const calls = [];
-    window.mixdogDesktop = {
+    window.cactuscodeDesktop = {
       githubRequest: async (_cwd, input) => {
         calls.push(input);
         return { action, repo: 'owner/demo', data: [item], hasMore: input.page === 1 };
@@ -113,7 +113,7 @@ test('each GitHub section displays data and provides bounded next-page navigatio
 test('inactive surfaces do not fetch and late results cannot repaint an inactive surface', async () => {
   const pending = deferred();
   let calls = 0;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     githubRequest: () => {
       calls++;
       return pending.promise;
@@ -178,7 +178,7 @@ test('PR approval submits the displayed repository and commit, then refreshes on
   let refreshed = 0;
   const sha = 'b'.repeat(40);
   overrideConfirmAction(() => true);
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     githubRequest: async (_cwd, input) => {
       requests.push(input);
       return { repo: 'owner/demo', data: { head: { sha } } };

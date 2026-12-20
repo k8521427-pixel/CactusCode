@@ -181,7 +181,7 @@ function useRemotePageInput({
   phone: boolean;
   /** Page input's owner (WebRTC channel or relay queue); null: the queue. */
   routeRef: RefObject<((control: DesktopRemoteBrowserControl) => Promise<void>) | null>;
-  api: typeof window.mixdogDesktop;
+  api: typeof window.cactuscodeDesktop;
   active: boolean;
   ownerSessionId: string;
   setActionFailure: Dispatch<SetStateAction<string>>;
@@ -351,7 +351,7 @@ function useRemoteDockTabs({
 }
 
 type MoreActionOptions = {
-  api: typeof window.mixdogDesktop;
+  api: typeof window.cactuscodeDesktop;
   phone: boolean;
   narrow: boolean;
   zoom: RemoteZoom;
@@ -537,7 +537,7 @@ export default function RemoteBrowserPane({
   active,
   onDockClose,
 }: BrowserPaneProps & { onDockClose?: () => void }) {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   const closeDock = onDockClose ?? (() => requestPaneDockClose('browser'));
   // The page this client streams: its own tab until another is selected.
   const [streamId, setStreamId] = useState(sessionId);
@@ -731,7 +731,7 @@ export default function RemoteBrowserPane({
     if (keyboardOpen) keyboardRef.current?.focus();
   }, [keyboardOpen]);
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: api is window.mixdogDesktop; keeping it as a dependency refreshes the callback if the bridge object is replaced.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: api is window.cactuscodeDesktop; keeping it as a dependency refreshes the callback if the bridge object is replaced.
   const control = useCallback(
     async (next: DesktopRemoteBrowserControl) => {
       if (!api?.remoteBrowserControl) return;

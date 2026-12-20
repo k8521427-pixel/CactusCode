@@ -7,7 +7,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'Element', 'Node', 'navigator'],
 });
 window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
@@ -19,7 +19,7 @@ Object.defineProperty(window, 'innerWidth', { configurable: true, value: 1200 })
 
 const calls = [];
 const snapshot = { orchestrationMode: 'balanced' };
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   rendererDiagnostic() {},
   async invokeCapability(request) {
     calls.push(request);

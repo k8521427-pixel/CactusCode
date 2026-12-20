@@ -24,7 +24,7 @@ test('a server window’s lost-connection banner has "View log" and opens its ow
     },
     sshServerLog: () => Promise.resolve({ ok: true, text: 'daemon.log tail', copyText: 'daemon.log tail' }),
   };
-  dom.window.mixdogDesktop = api;
+  dom.window.cactuscodeDesktop = api;
   useConnectionsCore(api);
   globalThis.window = dom.window;
   await act(async () => dom.root.render(React.createElement(ConnectionStatusBanner)));

@@ -47,7 +47,7 @@ test('the overlay re-anchors when the composer flips between the one-line bar an
     },
   });
   const composers = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     getDesktopPetConfig: async () => ({ enabled: true, pinned: true, keepAbove: false, collapsed: false, scale: 100 }),
     subscribeDesktopPetConfig: () => () => {},
     publishDesktopPet: () => {},
@@ -138,7 +138,7 @@ test('a member that leaves the composer dock is no longer watched', async (t) =>
       cancelAnimationFrame: frames.cancel,
     },
   });
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     getDesktopPetConfig: async () => ({ enabled: true, pinned: true, keepAbove: false, collapsed: false, scale: 100 }),
     subscribeDesktopPetConfig: () => () => {},
     publishDesktopPet: () => {},
@@ -205,7 +205,7 @@ test('the overlay follows the presented session composer when the previous one s
     },
   });
   const composers = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     getDesktopPetConfig: async () => ({ enabled: true, pinned: true, keepAbove: false, collapsed: false, scale: 100 }),
     subscribeDesktopPetConfig: () => () => {},
     publishDesktopPet: () => {},

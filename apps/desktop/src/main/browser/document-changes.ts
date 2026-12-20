@@ -6,7 +6,7 @@ import { createBrowserReadPool, settleBrowserReads } from './parallel-read';
  *  closed: the 30 s wait ceiling (`timeoutMs` in command.ts) plus 5 s. */
 const WAIT_OBSERVER_LIFETIME_MS = 35000;
 
-const binding = '__mixdogWaitChanged';
+const binding = '__cactuscodeWaitChanged';
 let nextId = 0;
 
 /** A latched wakeup prevents a change between reading and waiting being lost. */
@@ -43,13 +43,13 @@ export function createBrowserChangeLatch() {
 }
 
 const observerCloseScript = (id: string) => `(() => {
-      const state = globalThis.__mixdogWaitObserver;
+      const state = globalThis.__cactuscodeWaitObserver;
       if (state?.id === ${JSON.stringify(id)}) state.close();
       return true;
     })()`;
 
 const observerInstallScript = (id: string, roots: string) => `(() => {
-      globalThis.__mixdogWaitObserver?.close();
+      globalThis.__cactuscodeWaitObserver?.close();
       const notify = () => globalThis[${JSON.stringify(binding)}](${JSON.stringify(id)});
       const observer = new MutationObserver(notify);
       const state = {id: ${JSON.stringify(id)}, close() {
@@ -57,10 +57,10 @@ const observerInstallScript = (id: string, roots: string) => `(() => {
         clearTimeout(timer);
         document.removeEventListener('input', notify, true);
         document.removeEventListener('change', notify, true);
-        if (globalThis.__mixdogWaitObserver === state) delete globalThis.__mixdogWaitObserver;
+        if (globalThis.__cactuscodeWaitObserver === state) delete globalThis.__cactuscodeWaitObserver;
       }};
       const timer = setTimeout(() => state.close(), ${WAIT_OBSERVER_LIFETIME_MS});
-      globalThis.__mixdogWaitObserver = state;
+      globalThis.__cactuscodeWaitObserver = state;
       for (const root of (${roots})()) {
         observer.observe(root, {subtree: true, childList: true, attributes: true, characterData: true});
       }
@@ -112,7 +112,7 @@ export async function observeBrowserDocumentChanges(
             'Runtime.addBinding',
             {
               name: binding,
-              executionContextName: 'mixdog-observation',
+              executionContextName: 'cactuscode-observation',
             },
             signal,
             { sessionId }

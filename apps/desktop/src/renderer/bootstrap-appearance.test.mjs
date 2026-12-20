@@ -52,7 +52,7 @@ test('the entry applies the saved fonts and theme before the first render', asyn
           atFirstRender = {
             ui: root.style.getPropertyValue('--mx-font-ui-user'),
             scale: root.style.getPropertyValue('--mx-ui-scale'),
-            themeSheet: document.getElementById('mixdog-user-theme')?.textContent ?? '',
+            themeSheet: document.getElementById('cactuscode-user-theme')?.textContent ?? '',
           };
         },
       }),
@@ -60,13 +60,13 @@ test('the entry applies the saved fonts and theme before the first render', asyn
   });
   for (const [file, exports] of Object.entries(STUBS)) t.mock.module(file, stub(exports));
   const { window, document } = installTestDom(t, { actEnvironment: false, expose: ['MutationObserver'] });
-  document.documentElement.dataset.mixdogTheme = 'dark';
-  window.localStorage.setItem('mixdog.desktop.fonts.v1', JSON.stringify({ ui: 'Inter', uiScale: 0.9 }));
+  document.documentElement.dataset.cactuscodeTheme = 'dark';
+  window.localStorage.setItem('cactuscode.desktop.fonts.v1', JSON.stringify({ ui: 'Inter', uiScale: 0.9 }));
   window.localStorage.setItem(
-    'mixdog.desktop.user-themes.v1',
+    'cactuscode.desktop.user-themes.v1',
     JSON.stringify([{ id: 'harbor', name: 'Harbor', source: THEME }])
   );
-  window.localStorage.setItem('mixdog.desktop.user-theme.v1', 'harbor');
+  window.localStorage.setItem('cactuscode.desktop.user-theme.v1', 'harbor');
 
   await import('./bootstrap.tsx');
 

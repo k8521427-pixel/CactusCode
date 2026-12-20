@@ -8,7 +8,7 @@ import { waitFor } from './test-support/wait-for.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'KeyboardEvent', 'Event', 'CustomEvent', 'navigator'],
 });
 window.requestAnimationFrame = (callback) => window.setTimeout(callback, 0);
@@ -265,7 +265,7 @@ function publish(pageFrame, next) {
 async function mountPane(props, pageFrame, extraApi = {}) {
   const controls = [];
   let delivered = 0;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     browserPageFrame: async () => {
       while (!pageFrame.current) await new Promise((resolve) => pageFrame.waiters.push(resolve));
       delivered += 1;

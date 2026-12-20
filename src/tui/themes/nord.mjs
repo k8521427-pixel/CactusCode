@@ -21,9 +21,9 @@ export const nordPalette = {
   claude: 'rgb(136,192,208)',
   logo: 'rgb(170,218,232)', // welcome banner — brighter than accent
   claudeShimmer: 'rgb(143,188,187)',
-  mixdogOrange: 'rgb(136,192,208)',
-  mixdogAmber: 'rgb(143,188,187)',
-  mixdogIvory: 'rgb(216,222,233)',
+  cactuscodeOrange: 'rgb(136,192,208)',
+  cactuscodeAmber: 'rgb(143,188,187)',
+  cactuscodeIvory: 'rgb(216,222,233)',
   spinnerGlyph: 'rgb(208,135,112)', // most-emphasized: aurora orange
   spinnerText: 'rgb(208,135,112)',
   spinnerShimmer: 'rgb(224,160,140)',

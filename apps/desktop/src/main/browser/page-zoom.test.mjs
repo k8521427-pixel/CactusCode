@@ -8,7 +8,7 @@ import {
   setBrowserPageZoom,
 } from './page-zoom.ts';
 
-const partition = { name: 'persist:mixdog-browser' };
+const partition = { name: 'persist:cactuscode-browser' };
 
 /** A page of `session` that records every zoom set on it. */
 function page(session = partition, zoom = 1) {

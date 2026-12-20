@@ -34,16 +34,16 @@ async function run() {
   const sentinel = new BrowserWindow({
     width: 640,
     height: 420,
-    title: 'Mixdog Reliability Fixture',
+    title: 'CactusCode Reliability Fixture',
     webPreferences: { sandbox: true, contextIsolation: true, backgroundThrottling: false },
   });
   await sentinel.loadURL(
-    'data:text/html,<title>Mixdog Reliability Fixture</title><label>Fixture editor<input aria-label="Fixture editor" value="fixture"></label>'
+    'data:text/html,<title>CactusCode Reliability Fixture</title><label>Fixture editor<input aria-label="Fixture editor" value="fixture"></label>'
   );
   sentinel.show();
   // The core runs on this data directory (the runner starts it there), so its failure bundles are read from it.
-  const dataDir = process.env.MIXDOG_DATA_DIR;
-  if (!dataDir) throw new Error('MIXDOG_DATA_DIR is required');
+  const dataDir = process.env.CACTUSCODE_DATA_DIR;
+  if (!dataDir) throw new Error('CACTUSCODE_DATA_DIR is required');
   const core = await openComputerCore();
   // Every session a scenario touched, so its end can release them as the host's stopAllSessions did.
   const sessions = new Set<string>();
@@ -104,7 +104,7 @@ async function run() {
     return result;
   };
   // The window standing in for the user's must actually hold the foreground,
-  // or a foreground check afterwards measures the desktop instead of Mixdog.
+  // or a foreground check afterwards measures the desktop instead of CactusCode.
   const holdForeground = async (windowId: string, session: string) => {
     await command({ action: 'focus_window', window_id: windowId }, session);
     const line =
@@ -118,7 +118,7 @@ async function run() {
     }
   };
   const scenario = async (name: string, operation: () => Promise<unknown>) => {
-    const only = process.env.MIXDOG_RELIABILITY_ONLY?.split('|');
+    const only = process.env.CACTUSCODE_RELIABILITY_ONLY?.split('|');
     if (only?.length && !only.includes(name)) return;
     progress(`START ${name}`);
     const start = performance.now();
@@ -160,12 +160,12 @@ async function run() {
     await scenario('Win32 native background edit', () => win32NativeBackgroundEdit(ctx));
     await scenario('WPF background edit', () => wpfBackgroundEdit(ctx));
     await scenario('WPF text surface read', () => wpfTextSurfaceRead(ctx));
-    const winuiPath = process.env.MIXDOG_WINUI3_FIXTURE;
+    const winuiPath = process.env.CACTUSCODE_WINUI3_FIXTURE;
     if (!winuiPath)
       results.push({
         name: 'WinUI3 background edit',
         status: 'skipped',
-        reason: 'MIXDOG_WINUI3_FIXTURE is not configured; requires the dedicated WinUI3 fixture executable',
+        reason: 'CACTUSCODE_WINUI3_FIXTURE is not configured; requires the dedicated WinUI3 fixture executable',
       });
     else await scenario('WinUI3 background edit', () => winui3BackgroundEdit(ctx, winuiPath));
     await scenario('Office Excel isolated workbook input', () => excelIsolatedWorkbookInput(ctx));

@@ -60,14 +60,14 @@ function Test-LegacyUninstallKey {
 }
 
 if ($realMode) {
-    $legacyDir = 'C:\Program Files\Mixdog'
-    $legacyExe = Join-Path $legacyDir 'Mixdog.exe'
-    $publicShortcut = 'C:\Users\Public\Desktop\Mixdog.lnk'
-    $startShortcut = 'C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Mixdog.lnk'
+    $legacyDir = 'C:\Program Files\CactusCode'
+    $legacyExe = Join-Path $legacyDir 'CactusCode.exe'
+    $publicShortcut = 'C:\Users\Public\Desktop\CactusCode.lnk'
+    $startShortcut = 'C:\ProgramData\Microsoft\Windows\Start Menu\Programs\CactusCode.lnk'
     $uninstallString = Get-LegacyUninstallString
 
     Get-CimInstance Win32_Process |
-        Where-Object { $_.Name -ieq 'Mixdog.exe' -and $_.ExecutablePath -ieq $legacyExe } |
+        Where-Object { $_.Name -ieq 'CactusCode.exe' -and $_.ExecutablePath -ieq $legacyExe } |
         ForEach-Object {
             $process = Get-Process -Id $_.ProcessId -ErrorAction SilentlyContinue
             if ($process) {
@@ -79,12 +79,12 @@ if ($realMode) {
         }
 }
 else {
-    if ($env:MIXDOG_MIGRATION_TEST -ne '1') { throw 'Migration simulation requires MIXDOG_MIGRATION_TEST=1.' }
-    $legacyDir = Join-Path $SimulationRoot 'Program Files\Mixdog'
-    $legacyExe = Join-Path $legacyDir 'Mixdog.exe'
+    if ($env:CACTUSCODE_MIGRATION_TEST -ne '1') { throw 'Migration simulation requires CACTUSCODE_MIGRATION_TEST=1.' }
+    $legacyDir = Join-Path $SimulationRoot 'Program Files\CactusCode'
+    $legacyExe = Join-Path $legacyDir 'CactusCode.exe'
     $uninstallKey = Join-Path $SimulationRoot "registry\$legacyId"
-    $publicShortcut = Join-Path $SimulationRoot 'Users\Public\Desktop\Mixdog.lnk'
-    $startShortcut = Join-Path $SimulationRoot 'ProgramData\Microsoft\Windows\Start Menu\Programs\Mixdog.lnk'
+    $publicShortcut = Join-Path $SimulationRoot 'Users\Public\Desktop\CactusCode.lnk'
+    $startShortcut = Join-Path $SimulationRoot 'ProgramData\Microsoft\Windows\Start Menu\Programs\CactusCode.lnk'
     $uninstallString = Get-Content -LiteralPath (Join-Path $uninstallKey 'UninstallString.txt') -Raw
 }
 

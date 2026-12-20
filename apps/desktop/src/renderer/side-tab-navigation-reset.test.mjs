@@ -28,7 +28,7 @@ async function mount(t) {
   window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
   window.HTMLElement.prototype.attachEvent = () => {};
   window.HTMLElement.prototype.detachEvent = () => {};
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     rendererDiagnostic() {},
     setTitleBarDimmed() {},
     invokeCapability: async () => ({ value: {} }),

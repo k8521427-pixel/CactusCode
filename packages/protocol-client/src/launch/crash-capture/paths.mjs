@@ -5,9 +5,9 @@ import path from 'node:path';
 const CAPTURE_DIR_NAME = 'daemon-crash';
 
 export function daemonDataDir(env = process.env) {
-  return env.MIXDOG_DATA_DIR
-    ? path.resolve(env.MIXDOG_DATA_DIR)
-    : path.join(env.MIXDOG_HOME || path.join(os.homedir(), '.mixdog'), 'data');
+  return env.CACTUSCODE_DATA_DIR
+    ? path.resolve(env.CACTUSCODE_DATA_DIR)
+    : path.join(env.CACTUSCODE_HOME || path.join(os.homedir(), '.cactuscode'), 'data');
 }
 
 export function daemonCrashCaptureDir({ dataDir = null, env = process.env } = {}) {

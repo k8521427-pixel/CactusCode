@@ -43,13 +43,13 @@ const hostOf = (extra = {}) => {
 };
 
 const install = async (extra) => {
-  const target = { mixdogDesktopHost: hostOf(extra) };
+  const target = { cactuscodeDesktopHost: hostOf(extra) };
   await installDirectDesktopApi({ target, connection: connection() });
   return target;
 };
 
 test('all_keys_present', async () => {
-  const { mixdogDesktop: api } = await install({
+  const { cactuscodeDesktop: api } = await install({
     bootContext: { kind: 'x' },
     connection: { id: 'local', kind: 'local', name: 'pc' },
   });
@@ -63,13 +63,13 @@ test('all_keys_present', async () => {
 
 test('legacy_noop', async () => {
   const existing = Object.freeze({ legacy: true });
-  const target = { mixdogDesktop: existing };
+  const target = { cactuscodeDesktop: existing };
   await installDirectDesktopApi({ target, connection: connection() });
-  assert.equal(target.mixdogDesktop, existing);
+  assert.equal(target.cactuscodeDesktop, existing);
 });
 
 test('server_gates', async () => {
-  const { mixdogDesktop: api } = await install({ connection: { id: 'h1', kind: 'ssh', name: 'srv' } });
+  const { cactuscodeDesktop: api } = await install({ connection: { id: 'h1', kind: 'ssh', name: 'srv' } });
   for (const key of THIS_PC_FEATURE_KEYS) {
     if (typeof api[key] !== 'function') continue;
     await assert.rejects(
@@ -82,12 +82,12 @@ test('server_gates', async () => {
     /^Error: ssh-unsupported: Opening server files with this PC's apps is not available in a server window\. Use "Download to this PC and open" instead\.$/
   );
   assert.equal(await api.chooseProject(), 'host:chooseProject');
-  const local = (await install({ connection: { id: 'local', kind: 'local', name: 'pc' } })).mixdogDesktop;
+  const local = (await install({ connection: { id: 'local', kind: 'local', name: 'pc' } })).cactuscodeDesktop;
   assert.equal(await local.openFilePath(), 'host:openFilePath');
 });
 
 test('connection_methods_are_the_core_requests_not_the_host_bridge', async () => {
-  const { mixdogDesktop: api } = await install({ connection: { id: 'local', kind: 'local', name: 'pc' } });
+  const { cactuscodeDesktop: api } = await install({ connection: { id: 'local', kind: 'local', name: 'pc' } });
   // With no core client open the core API refuses as itself; the host bridge would answer 'host:sshListHosts'.
   await assert.rejects(() => api.sshListHosts(), /This window has no connection to the core\./);
   assert.equal(await api.previewProjectFile(), 'host:previewProjectFile', "a streamed preview is the host's");
@@ -120,10 +120,10 @@ test('api_installed_before_the_connection_opens_and_an_early_call_waits_for_it',
       return opening;
     },
   });
-  const target = { mixdogDesktopHost: hostOf({ connection: { id: 'local', kind: 'local', name: 'pc' } }) };
+  const target = { cactuscodeDesktopHost: hostOf({ connection: { id: 'local', kind: 'local', name: 'pc' } }) };
   // Installed at once, though the open is still pending: the window can paint.
   await installDirectDesktopApi({ target, connection: live });
-  const api = target.mixdogDesktop;
+  const api = target.cactuscodeDesktop;
   assert.ok(api, 'the API is installed before the first open');
   assert.equal(opens, 1, 'the open was started');
   assert.equal(live.client(), null);
@@ -205,7 +205,7 @@ test('a reloaded SSH window reads lost status and retries on the PC while its pr
       };
       const event = Object.assign(new Event('message'), {
         source: host,
-        data: { type: 'mixdog-core-port', generation, slot },
+        data: { type: 'cactuscode-core-port', generation, slot },
         ports: [port],
       });
       queueMicrotask(() => events.dispatchEvent(event));
@@ -213,15 +213,15 @@ test('a reloaded SSH window reads lost status and retries on the PC while its pr
     },
   };
   Object.assign(host, {
-    mixdogDesktopHost: hostOf({ connection: { id: 'h1', kind: 'ssh', name: 'Box' } }),
-    mixdogCorePort: bridge,
+    cactuscodeDesktopHost: hostOf({ connection: { id: 'h1', kind: 'ssh', name: 'Box' } }),
+    cactuscodeCorePort: bridge,
   });
   const live = { ...connection(), start: () => primary };
   await installDirectDesktopApi({ target: host, connection: live });
   await installDirectDesktopApi({ target: host, connection: live });
 
-  assert.deepEqual(await host.mixdogDesktop.getConnectionLink(), lost);
-  await host.mixdogDesktop.retryConnection();
+  assert.deepEqual(await host.cactuscodeDesktop.getConnectionLink(), lost);
+  await host.cactuscodeDesktop.retryConnection();
   assert.deepEqual(
     requests.filter(([method]) => method.startsWith('connections/')),
     [

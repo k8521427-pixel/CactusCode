@@ -15,8 +15,8 @@ const CALLS = ['A-c1', 'A-c2', 'A-c3', 'A-c4', 'A-c5'];
 async function running(t, { scroll = 0 } = {}) {
   const p = await rig(t);
   await p.act(() => {
-    window.localStorage.setItem('mixdog.desktop.tool-activity-expansion.v1', 'all');
-    window.dispatchEvent(new CustomEvent('mixdog:tool-activity-expansion'));
+    window.localStorage.setItem('cactuscode.desktop.tool-activity-expansion.v1', 'all');
+    window.dispatchEvent(new CustomEvent('cactuscode:tool-activity-expansion'));
     window.rig.watchCalls();
     window.rig.core.seed('A', 30);
     window.rig.ws.open(window.rig.ws.session('A'));

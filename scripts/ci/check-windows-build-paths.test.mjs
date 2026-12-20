@@ -11,10 +11,10 @@ import {
 
 test('normalizeWinPath and isCoveredBy match case-insensitively on directory boundaries', () => {
   assert.equal(normalizeWinPath('E:/build-root/runner/'), 'e:\\build-root\\runner');
-  assert.equal(isCoveredBy('E:/build-root/runner/mixdog-core-tests-build/target-windows', ['E:\\build-root']), true);
+  assert.equal(isCoveredBy('E:/build-root/runner/cactuscode-core-tests-build/target-windows', ['E:\\build-root']), true);
   assert.equal(isCoveredBy('E:\\build-root', ['E:\\build-root']), true);
   assert.equal(isCoveredBy('E:\\build-root2\\target', ['E:\\build-root']), false);
-  assert.equal(isCoveredBy('D:\\a\\mixdog\\mixdog\\native\\core\\target', ['E:\\build-root']), false);
+  assert.equal(isCoveredBy('D:\\a\\cactuscode\\cactuscode\\native\\core\\target', ['E:\\build-root']), false);
 });
 
 test('parseExclusionLog extracts paths section and status', () => {
@@ -37,7 +37,7 @@ test('parseExclusionLog extracts paths section and status', () => {
 test('evaluatePaths reports missing log, non-added status, uncovered paths, and clean coverage', () => {
   const missing = evaluatePaths({
     logPath: 'E:\\build-root\\tmp\\defender-exclusions.log',
-    entries: [['CARGO_TARGET_DIR', 'D:\\a\\mixdog\\target']],
+    entries: [['CARGO_TARGET_DIR', 'D:\\a\\cactuscode\\target']],
     exists: () => false,
   });
   assert.equal(missing.ok, false);
@@ -47,8 +47,8 @@ test('evaluatePaths reports missing log, non-added status, uncovered paths, and 
   const covered = evaluatePaths({
     logPath: 'E:\\build-root\\tmp\\defender-exclusions.log',
     entries: [
-      ['CARGO_TARGET_DIR', 'E:/build-root/runner/mixdog-core-tests-build/target-windows'],
-      ['TMP', 'E:\\build-root\\runner\\mixdog-core-tests-build\\tmp'],
+      ['CARGO_TARGET_DIR', 'E:/build-root/runner/cactuscode-core-tests-build/target-windows'],
+      ['TMP', 'E:\\build-root\\runner\\cactuscode-core-tests-build\\tmp'],
     ],
     exists: () => true,
     read: () => logText,
@@ -58,8 +58,8 @@ test('evaluatePaths reports missing log, non-added status, uncovered paths, and 
   const uncovered = evaluatePaths({
     logPath: 'E:\\build-root\\tmp\\defender-exclusions.log',
     entries: [
-      ['CARGO_TARGET_DIR', 'E:/build-root/runner/mixdog-core-tests-build/target-windows'],
-      ['GITHUB_WORKSPACE', 'D:\\a\\mixdog\\mixdog'],
+      ['CARGO_TARGET_DIR', 'E:/build-root/runner/cactuscode-core-tests-build/target-windows'],
+      ['GITHUB_WORKSPACE', 'D:\\a\\cactuscode\\cactuscode'],
     ],
     exists: () => true,
     read: () => logText,
@@ -69,7 +69,7 @@ test('evaluatePaths reports missing log, non-added status, uncovered paths, and 
   assert.match(uncovered.warnings[0], /GITHUB_WORKSPACE/);
   const unreadable = evaluatePaths({
     logPath: 'E:\\build-root\\tmp\\defender-exclusions.log',
-    entries: [['CARGO_TARGET_DIR', 'E:/build-root/runner/mixdog-core-tests-build/target-windows']],
+    entries: [['CARGO_TARGET_DIR', 'E:/build-root/runner/cactuscode-core-tests-build/target-windows']],
     exists: () => true,
     read: () => {
       throw new Error('EACCES: permission denied');
@@ -79,16 +79,16 @@ test('evaluatePaths reports missing log, non-added status, uncovered paths, and 
   assert.match(unreadable.warnings[0], /Could not read Defender exclusion log.*EACCES/);
 });
 
-test('defaultLogPath resolves beside MIXDOG_BUILD_ROOT runner dir', () => {
-  assert.equal(defaultLogPath({ MIXDOG_BUILD_ROOT: 'E:/build-root/runner' }), 'E:\\build-root\\tmp\\defender-exclusions.log');
-  assert.equal(defaultLogPath({ MIXDOG_BUILD_ROOT: 'E:/build-root' }), 'E:\\build-root\\tmp\\defender-exclusions.log');
-  assert.equal(defaultLogPath({ MIXDOG_BUILD_ROOT: 'E:\\' }), 'E:\\mixdog-build\\tmp\\defender-exclusions.log');
-  assert.equal(defaultLogPath({ MIXDOG_DEFENDER_LOG: 'F:\\logs\\defender.log', MIXDOG_BUILD_ROOT: 'E:\\' }), 'F:\\logs\\defender.log');
+test('defaultLogPath resolves beside CACTUSCODE_BUILD_ROOT runner dir', () => {
+  assert.equal(defaultLogPath({ CACTUSCODE_BUILD_ROOT: 'E:/build-root/runner' }), 'E:\\build-root\\tmp\\defender-exclusions.log');
+  assert.equal(defaultLogPath({ CACTUSCODE_BUILD_ROOT: 'E:/build-root' }), 'E:\\build-root\\tmp\\defender-exclusions.log');
+  assert.equal(defaultLogPath({ CACTUSCODE_BUILD_ROOT: 'E:\\' }), 'E:\\cactuscode-build\\tmp\\defender-exclusions.log');
+  assert.equal(defaultLogPath({ CACTUSCODE_DEFENDER_LOG: 'F:\\logs\\defender.log', CACTUSCODE_BUILD_ROOT: 'E:\\' }), 'F:\\logs\\defender.log');
   assert.equal(defaultLogPath({}), null);
 });
 
 test('evaluatePaths without a log path names how to give one', () => {
   const result = evaluatePaths({ logPath: null, entries: [['TMP', 'E:\\tmp']], exists: () => true });
   assert.equal(result.ok, false);
-  assert.match(result.warnings[0], /MIXDOG_BUILD_ROOT.*--log/);
+  assert.match(result.warnings[0], /CACTUSCODE_BUILD_ROOT.*--log/);
 });

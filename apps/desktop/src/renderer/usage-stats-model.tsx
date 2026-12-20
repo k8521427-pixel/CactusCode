@@ -92,7 +92,7 @@ export function statsMoney(row: Row): string {
 // quota-metered API lane as a subscription.
 export function statsPlan(provider: string, kind: string): 'api' | 'subscription' | 'local' | '' {
   const id = provider.toLowerCase();
-  if (kind === 'local' || id === 'mixdog-local') return 'local';
+  if (kind === 'local' || id === 'cactuscode-local') return 'local';
   if (kind === 'oauth' || kind === 'quota-api') return 'subscription';
   if (kind === 'api') return 'api';
   if (id.includes('oauth')) return 'subscription';

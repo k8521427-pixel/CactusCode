@@ -16,7 +16,7 @@ import { ComputerUseCoordinator } from '../session/coordinator.ts';
 
 // macOS and Linux spawn the native backend: the pool names its binary before
 // handing the spawn to these tests' fakes, which never run it.
-process.env.MIXDOG_COMPUTER_BIN ||= 'mixdog-computer';
+process.env.CACTUSCODE_COMPUTER_BIN ||= 'cactuscode-computer';
 
 test('retirement distinguishes read, semantic, character and press/release lifetimes', async () => {
   for (const [request, held] of [
@@ -44,7 +44,7 @@ test('retirement distinguishes read, semantic, character and press/release lifet
   ]) {
     const action = request.action;
     const readOnly = ['snapshot', 'window_capture', 'validate_background_input'].includes(action);
-    const directory = await mkdtemp(join(tmpdir(), 'mixdog-retirement-'));
+    const directory = await mkdtemp(join(tmpdir(), 'cactuscode-retirement-'));
     const coordinator = new ComputerUseCoordinator();
     const execution = createExecutionState();
     const active = { sessionId: 'a', aborted: false };
@@ -130,7 +130,7 @@ test('retirement distinguishes read, semantic, character and press/release lifet
 });
 
 test('closing one profile never removes the host script another profile will restart from', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-host-profiles-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-host-profiles-'));
   const options = { dataDirectory: () => directory, isBridgeEnabled: () => false, isDisposed: () => false };
   const a = createHostScriptPublisher(options.dataDirectory);
   const b = createHostScriptPublisher(options.dataDirectory);
@@ -149,7 +149,7 @@ test('closing one profile never removes the host script another profile will res
 });
 
 test('a new host removes scripts left by dead processes and keeps every live one', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-host-orphans-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-host-orphans-'));
   const dead = join(directory, 'computer-host-2147483000-0123456789abcdef01234567.ps1');
   const live = join(directory, `computer-host-${process.pid}-aaaaaaaaaaaaaaaaaaaaaaaa.ps1`);
   const unrelated = join(directory, 'computer-host.ps1');
@@ -169,7 +169,7 @@ test('a new host removes scripts left by dead processes and keeps every live one
 
 test('capture cleanup failure unpublishes the worker before resolving its original reply', async () => {
   for (const status of ['confirmed', 'failed', 'unconfirmed', 'unknown']) {
-    const directory = await mkdtemp(join(tmpdir(), 'mixdog-capture-retirement-'));
+    const directory = await mkdtemp(join(tmpdir(), 'cactuscode-capture-retirement-'));
     const children = [];
     const pool = createWorkerPool({
       dataDirectory: () => directory,

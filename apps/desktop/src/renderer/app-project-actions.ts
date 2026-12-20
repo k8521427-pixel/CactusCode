@@ -67,7 +67,7 @@ export function createProjectActions(deps: ProjectActionDeps) {
       closeSidebarForNavigation();
       beginNavigation();
       void navigate(async () => {
-        enterProject(await window.mixdogDesktop?.startProject(project), project);
+        enterProject(await window.cactuscodeDesktop?.startProject(project), project);
         refreshSessionsBestEffort();
       });
     },
@@ -75,7 +75,7 @@ export function createProjectActions(deps: ProjectActionDeps) {
       closeSidebarForNavigation();
       beginNavigation();
       void navigate(async () => {
-        enterProject(await window.mixdogDesktop.startProjectTask(project), project);
+        enterProject(await window.cactuscodeDesktop.startProjectTask(project), project);
         await refreshProjects();
         refreshSessionsBestEffort();
       });
@@ -83,16 +83,16 @@ export function createProjectActions(deps: ProjectActionDeps) {
     /** Host-only; undefined on a remote surface so callers hide the action. */
     openProjectInExplorer: isRemoteHostRenderer()
       ? undefined
-      : (project: Project) => invoke(() => window.mixdogDesktop.openProjectInExplorer(project)),
+      : (project: Project) => invoke(() => window.cactuscodeDesktop.openProjectInExplorer(project)),
     renameProject(project: Project, alias: string) {
       return invoke(async () => {
-        await window.mixdogDesktop.renameProject(project, alias);
+        await window.cactuscodeDesktop.renameProject(project, alias);
         await refreshProjects();
       });
     },
     removeProject(project: Project) {
       return invoke(async () => {
-        await window.mixdogDesktop.removeProject(project);
+        await window.cactuscodeDesktop.removeProject(project);
         purgeDockGitState(project);
         await refreshProjects();
       });

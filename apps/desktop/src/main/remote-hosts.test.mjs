@@ -22,12 +22,12 @@ test('each host gets its own persistent partition', () => {
 
 test('the window presents an ordinary browser so the page installs the relay shim', () => {
   const ua =
-    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) mixdog/1.0.12 Chrome/140.0.0.0 Electron/41.0.0 Safari/537.36';
-  const rewritten = remoteWindowUserAgent(ua, 'mixdog');
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) cactuscode/1.0.12 Chrome/140.0.0.0 Electron/41.0.0 Safari/537.36';
+  const rewritten = remoteWindowUserAgent(ua, 'cactuscode');
   assert.doesNotMatch(rewritten, /Electron/i);
-  assert.doesNotMatch(rewritten, /mixdog\/1\.0\.12/);
+  assert.doesNotMatch(rewritten, /cactuscode\/1\.0\.12/);
   assert.match(rewritten, /Chrome\/140/);
-  assert.match(rewritten, /MixdogDesktop\/1$/);
+  assert.match(rewritten, /CactusCodeDesktop\/1$/);
 });
 
 const DEVICE = '0123456789abcdef0123456789abcdef';

@@ -4,10 +4,10 @@ import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { JSDOM } from 'jsdom';
 
-/** `desktop` becomes `window.mixdogDesktop`; `navigator` overrides the jsdom one. */
+/** `desktop` becomes `window.cactuscodeDesktop`; `navigator` overrides the jsdom one. */
 export function installReviewDom(t, { desktop = {}, navigator } = {}) {
   const dom = new JSDOM('<!doctype html><div id="root"></div>', {
-    url: 'https://mixdog.test/',
+    url: 'https://cactuscode.test/',
     pretendToBeVisual: true,
   });
   const globals = ['window', 'document', 'IS_REACT_ACT_ENVIRONMENT', ...(navigator ? ['navigator'] : [])];
@@ -16,7 +16,7 @@ export function installReviewDom(t, { desktop = {}, navigator } = {}) {
   Object.defineProperty(globalThis, 'document', { configurable: true, value: dom.window.document });
   if (navigator) Object.defineProperty(globalThis, 'navigator', { configurable: true, value: navigator });
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
-  dom.window.mixdogDesktop = desktop;
+  dom.window.cactuscodeDesktop = desktop;
   const root = createRoot(dom.window.document.getElementById('root'));
   t.after(async () => {
     await act(async () => root.unmount());

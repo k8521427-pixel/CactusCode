@@ -73,7 +73,7 @@ function useDesktopRailUpdate(
   openSettings: (section: RailUpdateSettingsTarget) => void
 ): RailUpdate | null {
   if (!state || !('version' in state)) return null;
-  const app = 'Mixdog';
+  const app = 'CactusCode';
   if (state.status === 'downloading') {
     return {
       kind: 'downloading',

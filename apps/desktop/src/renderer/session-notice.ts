@@ -107,7 +107,7 @@ export function sessionNoticeText(notice: SessionNotice): string | null {
         : t('Could not summarize the conversation after {{agent}} ran out of context.', { agent });
     }
     case 'acp-tools-unconnected':
-      return t("{{agent}} did not connect to Mixdog's tool server, so it is working with its own tools only.", {
+      return t("{{agent}} did not connect to CactusCode's tool server, so it is working with its own tools only.", {
         agent,
       });
     case 'acp-session-reopened-summarized':

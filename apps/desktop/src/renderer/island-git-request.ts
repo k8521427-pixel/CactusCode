@@ -282,7 +282,7 @@ export function useIslandGitRequest(input: { sessionId: string; cwd: string }): 
   const ready = Boolean(sessionId) && Boolean(cwd) && changes.repository;
   const request = useCallback(
     (action: IslandGitAction) => {
-      const host = window.mixdogDesktop;
+      const host = window.cactuscodeDesktop;
       if (!host || !sessionId || !cwd) return;
       sendIslandGitRequest({ host, sessionId, cwd, action, ...latest.current }).catch((error) => {
         console.error('Island Git request failed', error);

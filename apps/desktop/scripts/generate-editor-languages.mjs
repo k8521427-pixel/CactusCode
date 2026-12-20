@@ -3,9 +3,9 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const languageSourceRoot = process.argv[2] || process.env.MIXDOG_EDITOR_LANGUAGE_SOURCE || '';
+const languageSourceRoot = process.argv[2] || process.env.CACTUSCODE_EDITOR_LANGUAGE_SOURCE || '';
 if (!languageSourceRoot) {
-  throw new Error('Pass the editor language-contribution root as argv[2] (or set MIXDOG_EDITOR_LANGUAGE_SOURCE).');
+  throw new Error('Pass the editor language-contribution root as argv[2] (or set CACTUSCODE_EDITOR_LANGUAGE_SOURCE).');
 }
 const extensionsRoot = resolve(languageSourceRoot);
 const monacoRoot = resolve(process.argv[3] || join(here, '../node_modules/monaco-editor/esm/vs'));

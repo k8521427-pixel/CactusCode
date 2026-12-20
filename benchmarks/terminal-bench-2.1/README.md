@@ -1,19 +1,19 @@
-# Mixdog — Terminal-Bench 2.1 controlled comparisons
+# CactusCode — Terminal-Bench 2.1 controlled comparisons
 
-Model-matched full runs compare Mixdog directly with the native coding harness
+Model-matched full runs compare CactusCode directly with the native coding harness
 for the same model family. Each run covers all 89 tasks with unmodified task
 timeouts and resources, scored by the official Harbor verifier.
 
 The Sol comparison runs the protocol the official leaderboard requires on
-both sides: all 89 tasks repeated five times (`k=5`, 445 trials) for Mixdog
+both sides: all 89 tasks repeated five times (`k=5`, 445 trials) for CactusCode
 and for the Codex CLI baseline alike. The Opus run and the Claude Code
 baseline are single passes (`k=1`, 89 trials each), where per-task score
 differences sit within normal run-to-run variance. The leaderboard is not
 accepting community submissions, so these runs are published with their raw
 artifacts under `records/<harness>/<model>/<date>/` instead of submitted.
 
-These runs test whether Mixdog can match the native harnesses on results
-while spending far less to get there. The Mixdog side is a strict
+These runs test whether CactusCode can match the native harnesses on results
+while spending far less to get there. The CactusCode side is a strict
 **single-model, single-session bench**: one primary model, no sub-agent
 delegation, and no helper-model lookups.
 
@@ -22,11 +22,11 @@ delegation, and no helper-model lookups.
 Newest first. `k=1` runs are logged here and do not replace the `k=5`
 results below.
 
-| Date | Model | Mixdog vs baseline | Score | Cost | Final context | Time / trial | Records |
+| Date | Model | CactusCode vs baseline | Score | Cost | Final context | Time / trial | Records |
 |---|---|---|---|---|---|---|---|
-| 2026-10-15 | GPT-6.1 Sol xhigh, `k=1` | Mixdog vs Codex CLI | 77 vs 78 /89 | **$9.01 vs $19.83 (−55%)** | **10.8K vs 33.6K (−68%)** | 344s vs 380s | [mixdog](records/mixdog/gpt-6.1-sol/2026-10-15/) · [codex](records/codex/gpt-6.1-sol/2026-10-15/) |
+| 2026-10-15 | GPT-6.1 Sol xhigh, `k=1` | CactusCode vs Codex CLI | 77 vs 78 /89 | **$9.01 vs $19.83 (−55%)** | **10.8K vs 33.6K (−68%)** | 344s vs 380s | [cactuscode](records/cactuscode/gpt-6.1-sol/2026-10-15/) · [codex](records/codex/gpt-6.1-sol/2026-10-15/) |
 
-Both sides ran with web search on; Mixdog's figures include its web-search
+Both sides ran with web search on; CactusCode's figures include its web-search
 sessions, repriced from traces ([`trace-cost.mjs`](analysis/trace-cost.mjs)):
 this run's usage snapshots and archived `report.json` predate the fix that
 counts those sessions and sum to $7.46, and the six tasks that searched are
@@ -38,7 +38,7 @@ listed with their trace accounting under `mismatched` in
 | Change | Details |
 |---|---|
 | Effort judge active | Auto effort now runs on OpenAI OAuth routes: the judge picks each turn's effort and re-judges after every tool result (see below). It had been skipped on `openai-oauth`, which handed it a bare model id with no effort ladder; it now reads the catalog row (`autoEffortModel`) |
-| Web search unblocked | The baseline harnesses ship with web search on; this bench used to block Mixdog's. The [harness](harness/mixdog_agent.py) now passes `--web-search` |
+| Web search unblocked | The baseline harnesses ship with web search on; this bench used to block CactusCode's. The [harness](harness/cactuscode_agent.py) now passes `--web-search` |
 | GPT-6.1 Sol rates | $2 input / $0.10 cached / $10 output per M tokens; Codex `cost_usd` fits with zero residual ([`model-rates.mjs`](analysis/model-rates.mjs)) |
 
 **Effort judge** ([details](../../docs/auto-reasoning-effort.md))
@@ -56,19 +56,19 @@ Notes: the run used an uncommitted tree from before the contract digest change, 
 
 ### Claude Opus 5 vs Claude Code
 
-![Terminal-Bench 2.1 comparison of Mixdog with Claude Opus 5 and Claude Code](https://raw.githubusercontent.com/tribgames/mixdog/main/design/promo/tb21-opus-vs-claude-code.svg)
+![Terminal-Bench 2.1 comparison of CactusCode with Claude Opus 5 and Claude Code](https://raw.githubusercontent.com/k8521427-pixel/CactusCode/main/design/promo/tb21-opus-vs-claude-code.svg)
 
 - Score: **79/89 vs 77/89** — +2 tasks
 - Priced cost: **19% lower** ($104.29 vs $129.21, all 89 tasks)
 - Final context: **28% smaller** (median tokens at task end, 27.6K vs 38.2K)
 - Speed: **1.16×** (full-trial wall time, 610s vs 708s per trial)
 
-Every Mixdog trial is one Opus 5 session with delegation and helper-model
+Every CactusCode trial is one Opus 5 session with delegation and helper-model
 lookups disabled. The Claude Code baseline uses its standard shipped loop.
 
 ### GPT-5.6 Sol xhigh vs Codex CLI
 
-![Terminal-Bench 2.1 comparison of Mixdog with GPT-5.6 Sol xhigh and Codex CLI](https://raw.githubusercontent.com/tribgames/mixdog/main/design/promo/tb21-sol-vs-codex.svg)
+![Terminal-Bench 2.1 comparison of CactusCode with GPT-5.6 Sol xhigh and Codex CLI](https://raw.githubusercontent.com/k8521427-pixel/CactusCode/main/design/promo/tb21-sol-vs-codex.svg)
 
 - Total tokens: **63% fewer** (156.5M vs 421.4M, input including cached plus output)
 - Score: **86.5% (385/445) vs 86.1% (383/445)** — +2 trials at `k=5` both sides
@@ -79,13 +79,13 @@ lookups disabled. The Claude Code baseline uses its standard shipped loop.
 - Final context: **46% smaller** (median tokens at task end, 18.5K vs 34.3K)
 - Speed: matched — **415s vs 437s** full-trial wall time per trial
 
-Both sides are full `k=5` runs: 445 Mixdog trials paired against 445 Codex CLI
+Both sides are full `k=5` runs: 445 CactusCode trials paired against 445 Codex CLI
 trials. Pairing is per task — each side's five trials are ordered pass-first
 and matched index for index, which keeps the outcome counts deterministic and
 equal to the per-task overlap.
 
 Speed is wall clock for the whole trial — environment build, agent setup, the
-agent itself, verifier, teardown — baseline over Mixdog, read from the same
+agent itself, verifier, teardown — baseline over CactusCode, read from the same
 Harbor timestamps on both sides. The agent-phase-only ratio is also recorded
 in each run's `report.json`.
 Final context is the median context occupancy of each run's
@@ -93,7 +93,7 @@ last model call, measured from the session logs of both harnesses.
 Initial context is the median input of each trial's first model request —
 system instructions, tool descriptions, and the task prompt — read from the
 same session logs.
-The Mixdog runs use the product `mixdog exec` path as a strict single-model,
+The CactusCode runs use the product `cactuscode exec` path as a strict single-model,
 single-session bench. The native baselines keep their standard shipped loops.
 
 Baselines are full runs of each native harness: Claude Code 2.1.220
@@ -102,7 +102,7 @@ Baselines are full runs of each native harness: Claude Code 2.1.220
 Codex CLI 0.146.0 run (`jobs-full-codex`, 75/89) stays archived: it anchored
 the previous published comparison and validates the pre-cut Sol price card.
 
-Neither published Mixdog run is a zero-retry clean run: the Opus pass settled
+Neither published CactusCode run is a zero-retry clean run: the Opus pass settled
 all 89 tasks with 6 errored trials and 5 infra retries, and the Sol run
 settled all 445 trials with 9 agent timeouts and no retries. The Codex `k=5`
 baseline settled all 445 trials with 7 agent timeouts and no retries.
@@ -124,7 +124,7 @@ $5 cache write (1.25× input), $20 output per million tokens. OpenAI cut the
 Sol list price in August 2026; the card is validated against Harbor's own
 `cost_usd`, which fits the pre-cut 5/0.5/30 card with zero residual on the
 2026-08-02 Codex run and the current 4/0.4/20 card with zero residual on all
-445 trials of the 2026-08-31 run. Mixdog trials are priced from their usage
+445 trials of the 2026-08-31 run. CactusCode trials are priced from their usage
 snapshots on that same card ($211.71 total); the Codex baseline's
 Harbor-reported `cost_usd` ($347.89 total) is that card by construction.
 
@@ -151,14 +151,14 @@ The directory is split into how to run, what runs, and what was recorded.
 **What was recorded** — `records/`
 - `<harness>/<model>/<date>[-k5]/` and `index.json` — committed verification
   artifacts for every published run (see "Results layout" below), including the
-  external DeepSeek V4.1 Flash run from PR #43 (Mixdog vs DSH,
-  `records/mixdog/deepseek-v4.1-flash/2026-10-12/` and `records/dsh/deepseek-v4.1-flash/2026-10-12/`): Harbor
+  external DeepSeek V4.1 Flash run from PR #43 (CactusCode vs DSH,
+  `records/cactuscode/deepseek-v4.1-flash/2026-10-12/` and `records/dsh/deepseek-v4.1-flash/2026-10-12/`): Harbor
   `result.json`, `config.json` with the pinned task checksum, official verifier
   output, and the usage snapshot each cost figure is priced from; runs made
   after provenance capture also archive `runtime-provenance.json` and the
   per-file `runtime-manifest.json`
 - `results.md` / `results.json` — per-task outcomes of the published runs
-- `source-provenance.json` — the source commit each published Mixdog run executed
+- `source-provenance.json` — the source commit each published CactusCode run executed
 - `first-context.json` — first-request medians read from the local session logs
 - `trace-recovered-cost.json` — raw token splits for the timeout trials priced from the agent trace
 - `baselines/` — the pinned Claude Code cost baseline (`cc-baseline.json`) and its extension (`cc-baseline-plus.json`)
@@ -169,7 +169,7 @@ The comparison graphs are promo material and live in `design/promo/`.
 
 ## Reproduce
 Everything that defines the published runs is pinned in this directory:
-`harness/mixdog_agent.py` (Harbor adapter), `harness/route_profiles.json`
+`harness/cactuscode_agent.py` (Harbor adapter), `harness/route_profiles.json`
 (the exact route configuration), and `harness/run-tb21.ps1` (launcher).
 Versions: Claude Code **2.1.220**
 (linux-x64 prebaked), Codex CLI **0.151.0** for the `k=5` baseline
@@ -177,7 +177,7 @@ Versions: Claude Code **2.1.220**
 `terminal-bench/terminal-bench-2-1` (per-trial `task_checksum` recorded in
 each archived `config.json`).
 
-Both Mixdog runs install the published npm package **0.9.150** as a dependency
+Both CactusCode runs install the published npm package **0.9.150** as a dependency
 shell and overlay the local source tree on top of it, so the package version
 alone does not name the code that ran. That source is commit **`09eea819`**,
 pinned in `records/source-provenance.json` and checkable with
@@ -187,10 +187,10 @@ with that commit's own digest implementation, and compares them to the
 digests archived with each run. The implementation follows the run's own
 source: a run recorded on the Node runtime (these two) is recomputed with the
 commit's `analysis/contract-hash.mjs`; a run recorded on the Rust core (its
-digest says `source: "mixdogd"`) with the commit's
-`analysis/contract-hash-rust.mjs` on a `mixdogd` built from the same tree —
-`cargo` by default, the command line in `MIXDOG_CARGO` when set, or a build of
-that commit already at hand passed as `--mixdogd <bin>`. Both runs executed from the working tree that
+digest says `source: "cactusd"`) with the commit's
+`analysis/contract-hash-rust.mjs` on a `cactusd` built from the same tree —
+`cargo` by default, the command line in `CACTUSCODE_CARGO` when set, or a build of
+that commit already at hand passed as `--cactusd <bin>`. Both runs executed from the working tree that
 became that commit about 45 minutes later. Those digests cover the complete
 model-facing contract — 18 rule files, the tool schemas, and the delivered
 prompt surface — not every byte of `src/`. Runs made after this was added
@@ -199,9 +199,9 @@ runtime bundle directly in `runtime-provenance.json`, with a per-file
 `runtime-manifest.json` alongside it.
 
 Prereqs: Docker + [Harbor](https://github.com/laude-institute/harbor), and
-your own provider auth configured through Mixdog on the host.
+your own provider auth configured through CactusCode on the host.
 
-### Mixdog presets
+### CactusCode presets
 ```powershell
 cd benchmarks/terminal-bench-2.1
 .\run.ps1 -Preset sol-xhigh
@@ -228,13 +228,13 @@ judge picks the effort of each turn and re-judges after every tool result.
 | `on` | the judge picks each turn's effort only |
 | `off` | fixed effort from the route profile, as in the published runs |
 
-The judge runs from `mixdog-prebake/effort-judge-bundle.tar`, built once from
+The judge runs from `cactuscode-prebake/effort-judge-bundle.tar`, built once from
 the release that `src/runtime/effort-judge/model-manifest.json` names (files
-downloaded from the Mixdog GitHub release and sha256-checked); the ONNX Runtime
+downloaded from the CactusCode GitHub release and sha256-checked); the ONNX Runtime
 is the one the core bundle ships. Each trial proves the judge answers by running
-the installed core's judge host (`mixdog effort-judge-host`) on it before the
+the installed core's judge host (`cactuscode effort-judge-host`) on it before the
 agent starts. The first real
-run builds it automatically (at `MIXDOG_TB_EFFORT_JUDGE_BUNDLE` when set);
+run builds it automatically (at `CACTUSCODE_TB_EFFORT_JUDGE_BUNDLE` when set);
 the manual command stays available:
 ```powershell
 .\harness\build-effort-judge-bundle.ps1
@@ -247,7 +247,7 @@ notice that the bundle is missing/stale and continues with the expected command.
 fingerprint (`off` leaves it unchanged), and every trial records its
 decisions in `agent/effort-decisions.jsonl`. `run.ps1` and `run-tb21.ps1`
 pass the mode to the Harbor adapter as `--ak effort_judge=<mode>`; launching
-`harness.mixdog_agent:MixdogAgent` directly defaults to the same `steps`, so
+`harness.cactuscode_agent:CactusCodeAgent` directly defaults to the same `steps`, so
 add `--ak effort_judge=off` for a fixed-effort run there.
 Each preset pins its task suite, complete model route, concurrency, and repeat
 count. The runner auto-retries infra errors only — agent timeouts and verifier
@@ -346,7 +346,7 @@ records/<harness>/<model>/<YYYY-MM-DD>[-k5]/
 
 Every harness sits at the same level.
 
-- `<harness>`: `mixdog`, `claude-code`, `codex`, `dsh`, ...
+- `<harness>`: `cactuscode`, `claude-code`, `codex`, `dsh`, ...
 - `<model>`: the model the harness drove (`claude-opus-5`, `gpt-5.6-sol`, ...).
 - `<YYYY-MM-DD>[-k5]`: the run start date (the date in the run id when it has
   one), plus `-k5` when the run used k=5 attempts.
@@ -354,27 +354,27 @@ Every harness sits at the same level.
 `records/index.json` lists every result with `jobsDir` (the run's original jobs
 directory name, as used by `presets.json` and the analysis tools), `path`
 (relative to `records/`), `model`, `date`, `harness`, `harnessVersion` when
-known, `k`, `score` (passed/total) and `source` (`mixdog` or an external PR).
+known, `k`, `score` (passed/total) and `source` (`cactuscode` or an external PR).
 Tools resolve a `jobsDir` (optionally followed by a sub-run such as
 `jobs-full-cc-n8/2026-08-02__19-20-02`) through this index; a full local
 `jobs-*` directory takes precedence when present.
 
 To add a result, put it under `records/<harness>/<model>/<date>[-k5]/` and add a
 `records/index.json` entry with the fields above, keeping `jobsDir` stable. For a local
-Mixdog run, `node benchmarks/terminal-bench-2.1/analysis/export-raw.mjs` (from the repo root, with the jobs
+CactusCode run, `node benchmarks/terminal-bench-2.1/analysis/export-raw.mjs` (from the repo root, with the jobs
 directory listed in its `RUNS`) exports it and adds or updates the entry.
 External submissions keep their internal layout (see
-`records/mixdog/deepseek-v4.1-flash/2026-10-12/`) and use `"source": "external PR #N"`.
+`records/cactuscode/deepseek-v4.1-flash/2026-10-12/`) and use `"source": "external PR #N"`.
 
 ### Claim → raw evidence map
 | Claim | Raw artifacts |
 |---|---|
-| Mixdog Opus 5 79/89 (single-model, single-session) | `records/mixdog/claude-opus-5/2026-08-25/` |
+| CactusCode Opus 5 79/89 (single-model, single-session) | `records/cactuscode/claude-opus-5/2026-08-25/` |
 | Claude Code 77/89 | `records/claude-code/claude-opus-5/2026-08-02/` |
-| Mixdog Sol 385/445, `k=5` (single-model, single-session) | `records/mixdog/gpt-5.6-sol/2026-08-25-k5/` |
+| CactusCode Sol 385/445, `k=5` (single-model, single-session) | `records/cactuscode/gpt-5.6-sol/2026-08-25-k5/` |
 | Codex CLI 383/445, `k=5` | `records/codex/gpt-5.6-sol/2026-08-31-k5/` |
 | Codex CLI 75/89, archived `k=1` | `records/codex/gpt-5.6-sol/2026-08-02/` |
-| DeepSeek V4.1 Flash, Mixdog 68/89 vs DSH 64/88 (external, PR #43) | `records/mixdog/deepseek-v4.1-flash/2026-10-12/`, `records/dsh/deepseek-v4.1-flash/2026-10-12/` |
+| DeepSeek V4.1 Flash, CactusCode 68/89 vs DSH 64/88 (external, PR #43) | `records/cactuscode/deepseek-v4.1-flash/2026-10-12/`, `records/dsh/deepseek-v4.1-flash/2026-10-12/` |
 
 Every trial directory under each result folder archives `result.json` (Harbor verdict),
 `config.json` (agent config + task checksum), the official verifier output, and

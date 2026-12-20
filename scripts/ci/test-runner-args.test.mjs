@@ -51,7 +51,7 @@ test('shouldReapLeftovers skips snapshot only when a batch exited cleanly with a
 });
 
 test('resolveLiteralTestFiles short-circuits only existing literal paths matching lane and discovery rules', async (t) => {
-  const cwd = await mkdtemp(join(tmpdir(), 'mixdog-literal-test-'));
+  const cwd = await mkdtemp(join(tmpdir(), 'cactuscode-literal-test-'));
   t.after(() => rm(cwd, { recursive: true, force: true }));
   for (const rel of [
     'src/a.test.mjs',

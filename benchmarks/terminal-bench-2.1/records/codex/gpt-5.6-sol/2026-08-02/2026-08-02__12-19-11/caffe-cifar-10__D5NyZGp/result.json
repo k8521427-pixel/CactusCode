@@ -2,7 +2,7 @@
     "id": "73a42276-4649-402e-b61d-a54c2bed979e",
     "task_name": "terminal-bench/caffe-cifar-10",
     "trial_name": "caffe-cifar-10__D5NyZGp",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex/2026-08-02__12-19-11/caffe-cifar-10__D5NyZGp",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex/2026-08-02__12-19-11/caffe-cifar-10__D5NyZGp",
     "task_id": {
         "org": "terminal-bench",
         "name": "caffe-cifar-10",

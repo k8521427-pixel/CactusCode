@@ -9,7 +9,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from harness.mixdog_agent import _mixdog_exec_command
+from harness.cactuscode_agent import _cactuscode_exec_command
 from harness.src_overlay import GRAPH_BINARY_ENV, GRAPH_MEMBER
 
 
@@ -19,8 +19,8 @@ class GraphExecOverrideTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as raw:
             root = Path(raw)
             (root / "cli").write_text(
-                '#!/bin/sh\nprintf "%s\\n" "${MIXDOG_SEARCH_SERVER_BIN-unset}" '
-                '"${MIXDOG_GRAPH_BIN-unset}" "$@"\n',
+                '#!/bin/sh\nprintf "%s\\n" "${CACTUSCODE_SEARCH_SERVER_BIN-unset}" '
+                '"${CACTUSCODE_GRAPH_BIN-unset}" "$@"\n',
                 encoding="utf-8",
                 newline="\n",
             )
@@ -34,13 +34,13 @@ class GraphExecOverrideTest(unittest.TestCase):
                     with patch.dict(
                         os.environ, {GRAPH_BINARY_ENV: "selected" if selected else ""}
                     ):
-                        command = _mixdog_exec_command(
+                        command = _cactuscode_exec_command(
                             instruction, "openai-oauth", "example", label="test"
                         )
                     setup = (
                         "set -eu; mkdir -p /package/bin /package/src; "
                         "cp /fixture/cli /package/bin/cli; chmod 755 /package/bin/cli; "
-                        "ln -s /package/bin/cli /usr/local/bin/mixdog; "
+                        "ln -s /package/bin/cli /usr/local/bin/cactuscode; "
                     )
                     if present:
                         setup += f"cp /package/bin/cli /package/{GRAPH_MEMBER}; "

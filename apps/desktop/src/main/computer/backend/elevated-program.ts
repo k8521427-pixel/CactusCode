@@ -17,9 +17,9 @@ export const ELEVATED_SUPERVISION = `
 function Test-Cancelled {
   if ([DateTime]::UtcNow -ge $deadline -or [System.IO.File]::Exists($cancelPath)) { return $true }
   try {
-    $parent = [System.Diagnostics.Process]::GetProcessById([int]$env:MIXDOG_ELEVATED_PARENT_PID)
+    $parent = [System.Diagnostics.Process]::GetProcessById([int]$env:CACTUSCODE_ELEVATED_PARENT_PID)
     try {
-      return $parent.StartTime.ToUniversalTime().Ticks -ne [long]$env:MIXDOG_ELEVATED_PARENT_TICKS
+      return $parent.StartTime.ToUniversalTime().Ticks -ne [long]$env:CACTUSCODE_ELEVATED_PARENT_TICKS
     } finally { $parent.Dispose() }
   } catch { return $true }
 }
@@ -58,7 +58,7 @@ function Read-OwnedInputSource([byte[]]$hostBytes) {
     param($node)
     $node -is [System.Management.Automation.Language.AssignmentStatementAst] -and
       $node.Left -is [System.Management.Automation.Language.VariableExpressionAst] -and
-      $node.Left.VariablePath.UserPath -ceq 'MixdogHostSource'
+      $node.Left.VariablePath.UserPath -ceq 'CactusCodeHostSource'
   }, $true))
   if ($assignments.Count -ne 1) { throw 'privileged worker native source is ambiguous' }
   if ($assignments[0].Right -isnot [System.Management.Automation.Language.CommandExpressionAst]) {
@@ -76,14 +76,14 @@ function Read-OwnedInputSource([byte[]]$hostBytes) {
 
 export const ELEVATED_BOOTSTRAP = String.raw`
 $ErrorActionPreference = 'Stop'
-$token = [string]$env:MIXDOG_ELEVATED_TOKEN
-$hostScript = [string]$env:MIXDOG_ELEVATED_HOST_SCRIPT
-$hostSha256 = [string]$env:MIXDOG_ELEVATED_HOST_SHA256
-$requestPath = [string]$env:MIXDOG_ELEVATED_REQUEST
-$requestSha256 = [string]$env:MIXDOG_ELEVATED_REQUEST_SHA256
-$responsePath = [string]$env:MIXDOG_ELEVATED_RESPONSE
-$cancelPath = [string]$env:MIXDOG_ELEVATED_CANCEL
-$marker = [string]$env:MIXDOG_ELEVATED_MARKER
+$token = [string]$env:CACTUSCODE_ELEVATED_TOKEN
+$hostScript = [string]$env:CACTUSCODE_ELEVATED_HOST_SCRIPT
+$hostSha256 = [string]$env:CACTUSCODE_ELEVATED_HOST_SHA256
+$requestPath = [string]$env:CACTUSCODE_ELEVATED_REQUEST
+$requestSha256 = [string]$env:CACTUSCODE_ELEVATED_REQUEST_SHA256
+$responsePath = [string]$env:CACTUSCODE_ELEVATED_RESPONSE
+$cancelPath = [string]$env:CACTUSCODE_ELEVATED_CANCEL
+$marker = [string]$env:CACTUSCODE_ELEVATED_MARKER
 $protectedHost = $null
 $worker = $null
 $workerStopped = $true
@@ -94,7 +94,7 @@ $releaseInput = {
   Add-Type -AssemblyName Accessibility
   Add-Type -AssemblyName System.Drawing
   Add-Type -ReferencedAssemblies @('System.dll','System.Core.dll','System.Drawing.dll',[Accessibility.IAccessible].Assembly.Location) -TypeDefinition $ownedInputSource
-  [MixNativeInput]::ReleaseOwned([IntPtr][long]$env:MIXDOG_COMPUTER_INPUT_MARKER)
+  [MixNativeInput]::ReleaseOwned([IntPtr][long]$env:CACTUSCODE_COMPUTER_INPUT_MARKER)
 }
 
 ${ELEVATED_SUPERVISION}
@@ -166,7 +166,7 @@ try {
   if ($normalizedKeys -match '(?i)${BLOCKED_COMPUTER_KEY_PATTERN_SOURCE}') {
     throw 'privileged worker blocked a destructive or session-ending key combination'
   }
-  $workerDirectory = Join-Path ([Environment]::GetFolderPath('CommonApplicationData')) 'Mixdog\ComputerWorker'
+  $workerDirectory = Join-Path ([Environment]::GetFolderPath('CommonApplicationData')) 'CactusCode\ComputerWorker'
   Set-AdminOnlyDirectory $workerDirectory
   $protectedHost = Join-Path $workerDirectory ('host-' + $token + '.ps1')
   [System.IO.File]::WriteAllBytes($protectedHost, $hostBytes)

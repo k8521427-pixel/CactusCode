@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 // Host-side Anthropic OAuth preflight on the Rust core.
 //
-// The credential's state is read from the user's own running `mixdogd` through its account status (the
+// The credential's state is read from the user's own running `cactusd` through its account status (the
 // `providerSetup` section of the app feed: `usable`, `reauthRequired`, `expiresAt` of the `anthropic-oauth` row), and
 // the lease is checked against it. The snapshot a container gets is the credentials file without its rotating refresh
 // token. A token that expires inside the lease is refreshed first, by the core
 // (`account/refreshProviderSetup` with `renewCredential`/`minimumValidityMs`, `OAuthSession::ensure_lease`).
 //
 // This file is copied into a TEMP harness snapshot, so it finds the repository through
-// MIXDOG_TB_REPO_ROOT (the agent passes it) and falls back to the in-repo layout.
+// CACTUSCODE_TB_REPO_ROOT (the agent passes it) and falls back to the in-repo layout.
 // Usage: anthropic_oauth_preflight_rust.mjs --output <snapshot> --minimum-validity-ms <ms>
-//        env: ANTHROPIC_OAUTH_CREDENTIALS_PATH, MIXDOG_RUNTIME_ROOT (the running core's runtime root)
+//        env: ANTHROPIC_OAUTH_CREDENTIALS_PATH, CACTUSCODE_RUNTIME_ROOT (the running core's runtime root)
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -36,8 +36,8 @@ export function anthropicRow(setup) {
 /** The lease the status gives, or the reason it cannot satisfy `requiredMs`. */
 export function leaseOf(row, requiredMs, now) {
   if (!row) throw new Error('the core lists no anthropic-oauth provider.');
-  if (!row.authenticated) throw new Error('Anthropic OAuth host preflight found no credentials. Open /providers in mixdog to sign in.');
-  if (row.reauthRequired) throw new Error(`Anthropic OAuth needs a new sign-in (${row.status}). Open /providers in mixdog to sign in.`);
+  if (!row.authenticated) throw new Error('Anthropic OAuth host preflight found no credentials. Open /providers in cactuscode to sign in.');
+  if (row.reauthRequired) throw new Error(`Anthropic OAuth needs a new sign-in (${row.status}). Open /providers in cactuscode to sign in.`);
   if (row.usable !== true) throw new Error(`Anthropic OAuth credentials are not usable (${row.status}).`);
   const expiresAt = Number(row.expiresAt);
   const remainingMs = Number.isFinite(expiresAt) && expiresAt > 0 ? expiresAt - now : 0;
@@ -94,7 +94,7 @@ function valueAfter(flag) {
 export async function preflight({ credentialsPath, minimumValidityMs, snapshotPath, attach, now = () => Date.now() }) {
   const present = JSON.parse(readFileSync(credentialsPath, 'utf8'));
   if (!present?.claudeAiOauth?.accessToken) {
-    throw new Error(`Anthropic OAuth host preflight found no credentials at ${credentialsPath}. Open /providers in mixdog to sign in.`);
+    throw new Error(`Anthropic OAuth host preflight found no credentials at ${credentialsPath}. Open /providers in cactuscode to sign in.`);
   }
   const core = await attach();
   try {
@@ -126,10 +126,10 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     process.exitCode = 2;
   } else {
     try {
-      const root = process.env.MIXDOG_TB_REPO_ROOT ? resolve(process.env.MIXDOG_TB_REPO_ROOT) : fileURLToPath(new URL('../../..', import.meta.url));
+      const root = process.env.CACTUSCODE_TB_REPO_ROOT ? resolve(process.env.CACTUSCODE_TB_REPO_ROOT) : fileURLToPath(new URL('../../..', import.meta.url));
       const lib = await import(pathToFileURL(resolve(root, 'scripts/rust-core/lib/core-session.mjs')).href);
-      const runtimeRoot = process.env.MIXDOG_RUNTIME_ROOT;
-      if (!runtimeRoot) throw new Error('MIXDOG_RUNTIME_ROOT must name the runtime root of the running core.');
+      const runtimeRoot = process.env.CACTUSCODE_RUNTIME_ROOT;
+      if (!runtimeRoot) throw new Error('CACTUSCODE_RUNTIME_ROOT must name the runtime root of the running core.');
       const result = await preflight({
         credentialsPath,
         minimumValidityMs,

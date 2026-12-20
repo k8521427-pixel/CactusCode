@@ -54,7 +54,7 @@ export function createFrameCoordinator({
   cancelFrame = defaultCancelFrame,
   onError = (error: unknown) => {
     if (typeof globalThis.reportError === 'function') globalThis.reportError(error);
-    else console.error('[mixdog-renderer] scheduled frame failed', error);
+    else console.error('[cactuscode-renderer] scheduled frame failed', error);
   },
 }: {
   requestFrame?: FrameRequest;

@@ -127,7 +127,7 @@ export function createParkedPayloadStore({
   };
 }
 
-const DB_NAME = 'mixdog-composer-payloads';
+const DB_NAME = 'cactuscode-composer-payloads';
 const OWNERS = 'owners';
 const DATA = 'data';
 
@@ -190,7 +190,7 @@ export function indexedDbParkedPayloadBackend(factory: Pick<IDBFactory, 'open'>)
 }
 
 type OwnerLocks = Pick<LockManager, 'request'>;
-const OWNER_LOCK_PREFIX = 'mixdog-composer-payloads:';
+const OWNER_LOCK_PREFIX = 'cactuscode-composer-payloads:';
 
 /** Holds `owner`'s lock for the life of this window; settles once it is held. */
 export function holdPayloadOwner(locks: OwnerLocks, owner: string): Promise<void> {

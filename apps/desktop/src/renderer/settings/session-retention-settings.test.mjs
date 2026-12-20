@@ -12,7 +12,7 @@ const combo = (document, label) => document.querySelector(`button[role="combobox
 
 async function mount(t, api) {
   const dom = installTestDom(t, DOM);
-  dom.window.mixdogDesktop = api;
+  dom.window.cactuscodeDesktop = api;
   await act(async () => dom.root.render(React.createElement(SessionRetentionSettings, { pending: '' })));
   await settle();
   return dom.window.document;

@@ -17,7 +17,7 @@ const { registerComputerAppInput } = await import('./computer-app-input.ts');
 const { createComputerSwitch, registerComputerScopes } = await import('./computer-scope.ts');
 const { registerComputerUseInternalWindow } = await import('../computer/overlay/internal-windows.ts');
 
-function fakeWindow(number, { editable = true, title = 'Mixdog', parent = null } = {}) {
+function fakeWindow(number, { editable = true, title = 'CactusCode', parent = null } = {}) {
   const sent = [];
   const inserted = [];
   let destroyed = false;
@@ -91,7 +91,7 @@ test('appWindows lists the live windows with their physical bounds and leaves ou
     assert.deepEqual(
       windows.map((entry) => [entry.windowId, entry.kind, entry.title]),
       [
-        [appWindowId(main), 'main', 'Mixdog'],
+        [appWindowId(main), 'main', 'CactusCode'],
         [appWindowId(aux), 'aux', 'Login'],
       ]
     );

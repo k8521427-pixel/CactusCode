@@ -12,7 +12,7 @@
     "verbatimModuleSyntax": true,
     "erasableSyntaxOnly": true,
     "resolveJsonModule": true,
-    "paths": { "@mixdog/protocol": ["../protocol/src/index.ts"] },
+    "paths": { "@cactuscode/protocol": ["../protocol/src/index.ts"] },
     "skipLibCheck": true
   },
   "include": ["src", "test"]

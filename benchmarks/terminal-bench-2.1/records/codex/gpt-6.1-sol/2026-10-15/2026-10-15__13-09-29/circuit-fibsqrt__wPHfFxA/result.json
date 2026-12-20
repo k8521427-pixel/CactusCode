@@ -2,7 +2,7 @@
     "id": "ddb0b6ff-50ad-4a12-a4b2-c7c595cea9ad",
     "task_name": "terminal-bench/circuit-fibsqrt",
     "trial_name": "circuit-fibsqrt__wPHfFxA",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-codex-sol61-xhigh-full/2026-10-15__13-09-29/circuit-fibsqrt__wPHfFxA",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-codex-sol61-xhigh-full/2026-10-15__13-09-29/circuit-fibsqrt__wPHfFxA",
     "task_id": {
         "org": "terminal-bench",
         "name": "circuit-fibsqrt",

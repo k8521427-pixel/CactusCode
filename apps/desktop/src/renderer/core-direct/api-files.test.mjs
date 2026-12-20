@@ -70,7 +70,7 @@ async function world(answer = defaults) {
 
 /** Runs `body` as a server (ssh) window: the preload's connection identity says so. */
 async function inServerWindow(body) {
-  globalThis.window = { mixdogDesktop: { connection: { id: 's1', kind: 'ssh', name: 'server' } } };
+  globalThis.window = { cactuscodeDesktop: { connection: { id: 's1', kind: 'ssh', name: 'server' } } };
   try {
     await body();
   } finally {
@@ -390,7 +390,7 @@ test('a start call publishes its blank snapshot as the window shell snapshot', a
 test('a document preview is the hosts to convert and register in a server window too, never converted or read here', async () => {
   const asked = [];
   const reply = {
-    url: 'mixdog-media://preview/t/a.pdf',
+    url: 'cactuscode-media://preview/t/a.pdf',
     kind: 'pdf',
     mime: 'application/pdf',
     format: 'docx',
@@ -455,7 +455,7 @@ test('a 1 MiB text opens in one call and a 10 MB text in five', async () => {
 test('a document preview in a PC window is the hosts conversion with the file token passed on', async () => {
   const asked = [];
   const reply = {
-    url: 'mixdog-media://preview/t/a.pdf',
+    url: 'cactuscode-media://preview/t/a.pdf',
     kind: 'pdf',
     mime: 'application/pdf',
     format: 'docx',
@@ -599,7 +599,7 @@ test('closing a document evicts mirror rows and clears editor-language-store mar
   await connection.start();
   const api = createFilesApi(createDirectContext(connection));
   const previousWindow = globalThis.window;
-  globalThis.window = { mixdogDesktop: api };
+  globalThis.window = { cactuscodeDesktop: api };
   try {
     const { ensureEditorLanguageStore, getEditorLanguageSnapshot } = await import('../editor-language-store.ts');
     ensureEditorLanguageStore();
@@ -880,7 +880,7 @@ test('reconnect snapshot and empty snapshot clear stale diagnostics in editor-la
   await connection.start();
   const api = createFilesApi(createDirectContext(connection));
   const previousWindow = globalThis.window;
-  globalThis.window = { mixdogDesktop: api };
+  globalThis.window = { cactuscodeDesktop: api };
   try {
     const { ensureEditorLanguageStore, getEditorLanguageSnapshot } = await import('../editor-language-store.ts');
     ensureEditorLanguageStore();
@@ -958,7 +958,7 @@ test('worktree release and recreate at same path resubscribes on next open or re
   const diagnostics = [];
   api.subscribeLspDiagnostics((event) => diagnostics.push(event));
 
-  const worktree = '/repo/.mixdog/worktrees/wt-1';
+  const worktree = '/repo/.cactuscode/worktrees/wt-1';
   const subscribes = () =>
     client.calls.filter((c) => c.method === 'feed/subscribe' && c.params.feedId === `lsp:${worktree}`).length;
 
@@ -1039,7 +1039,7 @@ test('worktree release and recreate at same path resubscribes on next open or re
   assert.deepEqual(diagnostics, [event]);
 
   // Case 3: stopping one language while another remains ready does not unfollow the project.
-  const multi = '/repo/.mixdog/worktrees/wt-multi';
+  const multi = '/repo/.cactuscode/worktrees/wt-multi';
   await api.lspDocument({ kind: 'open', projectPath: multi, relPath: 'a.rs', languageId: 'rust', version: 1 });
   await new Promise((r) => setImmediate(r));
   client.emit({

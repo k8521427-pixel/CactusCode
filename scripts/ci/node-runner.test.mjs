@@ -12,7 +12,7 @@ const WRAPPER = fileURLToPath(new URL('./node-runner.mjs', import.meta.url));
 
 test('without a report file it is plain node --test; with one the skip reporter joins the spec reporter', () => {
   assert.deepEqual(nodeTestArgs(['--import', 'x', 'a.test.mjs'], {}), ['--test', '--import', 'x', 'a.test.mjs']);
-  const args = nodeTestArgs(['a.test.mjs'], { MIXDOG_RECEIPT: join(tmpdir(), 'skips.jsonl') });
+  const args = nodeTestArgs(['a.test.mjs'], { CACTUSCODE_RECEIPT: join(tmpdir(), 'skips.jsonl') });
   assert.deepEqual(
     args.filter((arg) => arg.startsWith('--test-reporter=spec') || arg === '--test-reporter-destination=stdout').length,
     3
@@ -41,8 +41,8 @@ function fixture(t) {
     NODE_TEST_CONTEXT: _context,
     GIT_DIR: _gitDir,
     GIT_WORK_TREE: _gitTree,
-    MIXDOG_CHILD_RECEIPTS: _kids,
-    MIXDOG_RECEIPT: _lane,
+    CACTUSCODE_CHILD_RECEIPTS: _kids,
+    CACTUSCODE_RECEIPT: _lane,
     ...inherited
   } = process.env;
   const git = (...args) =>
@@ -65,7 +65,7 @@ function fixture(t) {
 test("a direct node --test run reports its skips and passes the tests' output through", (t) => {
   const { dir, run } = fixture(t);
   const out = join(dir, 'skips.jsonl');
-  const ok = run('a.test.mjs', { MIXDOG_RECEIPT: out });
+  const ok = run('a.test.mjs', { CACTUSCODE_RECEIPT: out });
   assert.equal(ok.status, 0, ok.stdout + ok.stderr);
   assert.match(ok.stdout, /fine/);
   const receipt = JSON.parse(readFileSync(out, 'utf8'));
@@ -84,7 +84,7 @@ test("a direct node --test run reports its skips and passes the tests' output th
 
 test("a failing node --test run keeps node's exit status in its receipt", (t) => {
   const { dir, run } = fixture(t);
-  const bad = run('b.test.mjs', { MIXDOG_RECEIPT: join(dir, 'bad.json') });
+  const bad = run('b.test.mjs', { CACTUSCODE_RECEIPT: join(dir, 'bad.json') });
   assert.equal(bad.status, 1);
   assert.equal(JSON.parse(readFileSync(join(dir, 'bad.json'), 'utf8')).exitCode, 1);
 });
@@ -92,10 +92,10 @@ test("a failing node --test run keeps node's exit status in its receipt", (t) =>
 test("a runner a test starts leaves a receipt in its parent's children folder naming that parent", (t) => {
   const { dir, run } = fixture(t);
   const out = join(dir, 'skips.jsonl');
-  assert.equal(run('a.test.mjs', { MIXDOG_RECEIPT: out }).status, 0);
+  assert.equal(run('a.test.mjs', { CACTUSCODE_RECEIPT: out }).status, 0);
   const parent = JSON.parse(readFileSync(out, 'utf8'));
   const kids = `${out}.children`;
-  const child = run('a.test.mjs', { MIXDOG_CHILD_RECEIPTS: kids });
+  const child = run('a.test.mjs', { CACTUSCODE_CHILD_RECEIPTS: kids });
   assert.equal(child.status, 0, child.stderr);
   const [kid] = readdirSync(kids);
   assert.equal(JSON.parse(readFileSync(join(kids, kid), 'utf8')).envelope.parentInvocation, parent.id);

@@ -51,7 +51,7 @@ const EDGE = [
   'x'.repeat(5000),
   'word '.repeat(300),
   '[Image: a.png 10x10]',
-  '[Mixdog-runtime] hi',
+  '[CactusCode-runtime] hi',
   'Reference files: Reference files: x',
   '!!! ???',
   '# Session\nCwd: /a\nModel: m\nWorkflow: w\nreal title',

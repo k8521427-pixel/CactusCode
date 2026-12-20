@@ -1,6 +1,6 @@
 import type { DesktopPetDrag, DesktopPetView } from './desktop-pet';
 
-/** `window.mixdogPet`: the pet window's whole bridge (preload/desktop-pet.ts).
+/** `window.cactuscodePet`: the pet window's whole bridge (preload/desktop-pet.ts).
  *  No session id, route or credential crosses it: main sends to the session
  *  the app window last published. */
 export interface DesktopPetBridge {
@@ -39,26 +39,26 @@ export interface DesktopPetBridge {
  *  and main import this file (a sandboxed preload cannot load shared chunks). */
 export const DESKTOP_PET_WINDOW_IPC = {
   /** main → pet: what to draw. */
-  view: 'mixdog-pet:view',
+  view: 'cactuscode-pet:view',
   /** pet → main. */
-  ready: 'mixdog-pet:ready',
-  painted: 'mixdog-pet:painted',
-  send: 'mixdog-pet:send',
-  open: 'mixdog-pet:open',
-  read: 'mixdog-pet:read',
-  copy: 'mixdog-pet:copy',
+  ready: 'cactuscode-pet:ready',
+  painted: 'cactuscode-pet:painted',
+  send: 'cactuscode-pet:send',
+  open: 'cactuscode-pet:open',
+  read: 'cactuscode-pet:read',
+  copy: 'cactuscode-pet:copy',
   /** pet → main (invoke): decide the shown approval. */
-  decide: 'mixdog-pet:decide',
-  command: 'mixdog-pet:command',
-  area: 'mixdog-pet:area',
-  drag: 'mixdog-pet:drag',
-  nudge: 'mixdog-pet:nudge',
-  reset: 'mixdog-pet:reset',
-  scale: 'mixdog-pet:scale',
-  interactive: 'mixdog-pet:interactive',
-  focusInput: 'mixdog-pet:focus-input',
+  decide: 'cactuscode-pet:decide',
+  command: 'cactuscode-pet:command',
+  area: 'cactuscode-pet:area',
+  drag: 'cactuscode-pet:drag',
+  nudge: 'cactuscode-pet:nudge',
+  reset: 'cactuscode-pet:reset',
+  scale: 'cactuscode-pet:scale',
+  interactive: 'cactuscode-pet:interactive',
+  focusInput: 'cactuscode-pet:focus-input',
   /** pet → main (invoke): the face's custom picture. */
-  avatarImage: 'mixdog-pet:avatar-image',
+  avatarImage: 'cactuscode-pet:avatar-image',
   /** main → pet: the window lost focus (closes the quick message). */
-  blurred: 'mixdog-pet:blurred',
+  blurred: 'cactuscode-pet:blurred',
 } as const;

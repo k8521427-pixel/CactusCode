@@ -55,7 +55,7 @@ test results.
 ## Rule packs
 
 v1 structural rules live at
-`native/core/crates/mixdog-services/data/tidy-rules/<language>/<rule-id>.yml`
+`native/core/crates/cactuscode-services/data/tidy-rules/<language>/<rule-id>.yml`
 (ast-grep YAML: `id`, `language`, `severity`, `message`, `note`, `rule`,
 optional `fix`).
 
@@ -90,7 +90,7 @@ directory and invoke `node_modules/.bin/ast-grep.cmd`. Do not commit that
 config or `node_modules`.
 
 Node kinds must be valid for the ast-grep grammars bundled in
-`mixdog-graph` (ast-grep-language 0.45.3). The `@ast-grep/cli` test is a
+`cactuscode-graph` (ast-grep-language 0.45.3). The `@ast-grep/cli` test is a
 convenience; the native binary is authoritative — a kind the grammar
 rejects (`Kind '…' is invalid`) exits 2 and, when packs are concatenated
 into one document, yields zero matches for every language. Kotlin uses
@@ -115,14 +115,14 @@ require a typed parameter, so tests use `catch (e) {}`.
 
 ## Tool reference
 
-Runtime: `native/core/crates/mixdog-services/src/tidy/`. Registered like `media` (tool defs in
-`native/core/crates/mixdog-tools/src/orch/defs/tidy.json`, dispatch in
-`native/core/crates/mixdog-services/src/tidy/tool.rs`, labels in
-`native/core/crates/mixdog-core/src/run_host/tool_surface.rs`). One JSON result per call.
+Runtime: `native/core/crates/cactuscode-services/src/tidy/`. Registered like `media` (tool defs in
+`native/core/crates/cactuscode-tools/src/orch/defs/tidy.json`, dispatch in
+`native/core/crates/cactuscode-services/src/tidy/tool.rs`, labels in
+`native/core/crates/cactuscode-core/src/run_host/tool_surface.rs`). One JSON result per call.
 
 `tidy` is an installable built-in, like Office: the tool ships with the runtime
 but stays off the session surface until the user installs it (Extensions →
-Built-in) or `MIXDOG_FEATURE_TIDY` is set. It is deliberately NOT grandfathered,
+Built-in) or `CACTUSCODE_FEATURE_TIDY` is set. It is deliberately NOT grandfathered,
 so an upgraded profile installs it once. The `code-tidy` skill declares
 `metadata.requires: tidy` and follows the same gate.
 
@@ -136,7 +136,7 @@ so an upgraded profile installs it once. The `code-tidy` skill declares
 | `install` | download the named managed engines (sha256-verified)     | managed dir only       |
 | `rules`   | list structural rule packs and their languages           | no                     |
 
-`scan` does not run structural rules. A mixdog-graph binary that does not
+`scan` does not run structural rules. A cactuscode-graph binary that does not
 answer `--langs` is a note on `scan` (formatters still resolve) and an
 `ok:false` error on `check` / `fix` / `rules`, naming that binary and the
 rebuild remedy. Pass `structural:false` to run only the formatters and
@@ -148,17 +148,17 @@ Arguments: `paths[]` (project-relative scope), `languages[]`, `engines[]`,
 ### Language detection
 
 Files come from `git ls-files` and map to languages by extension; the code
-language table in `native/core/crates/mixdog-services/src/tidy/languages.rs` mirrors
-`native/mixdog-graph/src/lang.rs` (a test pins the two together) and adds the
+language table in `native/core/crates/cactuscode-services/src/tidy/languages.rs` mirrors
+`native/cactuscode-graph/src/lang.rs` (a test pins the two together) and adds the
 formatter-only languages (powershell, json, yaml, markdown, toml, css, html).
-When the local `mixdog-graph` binary answers `mixdog-graph <cwd> --langs`, its
+When the local `cactuscode-graph` binary answers `cactuscode-graph <cwd> --langs`, its
 language list wins and the report says `languageSource:"graph-binary"`.
 
 ### Engine resolution
 
 Order, first hit wins — reported per engine as `source`:
 
-1. `project-config` — `.mixdog/tidy.json` → `{engines:{<id>:{command?,args?,cwd?}}, policy:{downloads}}`;
+1. `project-config` — `.cactuscode/tidy.json` → `{engines:{<id>:{command?,args?,cwd?}}, policy:{downloads}}`;
    an entry without `command` configures the engine the next steps find
 2. `project-local` — `node_modules/.bin`, `.venv/{bin,Scripts}`, `venv/{bin,Scripts}`
 3. `path` — PATH lookup
@@ -175,7 +175,7 @@ plugins that configuration lists (following `extends`), TOML only when the toml
 plugin is among them, and taplo stands down for TOML only then. An engine that will not run (skipped, or not installed)
 takes over from nothing; one that this run is about to download only keeps the
 engine it replaces from being downloaded beside it. An engine's configuration
-is looked for from the directory it runs in (`cwd` in `.mixdog/tidy.json`) up
+is looked for from the directory it runs in (`cwd` in `.cactuscode/tidy.json`) up
 to the project. tidy never writes or rewrites a project's formatter config.
 
 Formatters run through stdin (rustfmt, google-java-format, ktfmt, zig, mago's
@@ -210,7 +210,7 @@ fails, every file of the group it was given is reported as unprocessed.
 google-java-format and ktfmt have no configuration file for their style, so
 tidy passes one: `--aosp` (four-space) for Java, and `--kotlinlang-style
 --enable-editorconfig` for Kotlin. A project that wants another style names it
-in `.mixdog/tidy.json` (`{"engines":{"google-java-format":{"args":
+in `.cactuscode/tidy.json` (`{"engines":{"google-java-format":{"args":
 ["--style=google"]}}}`; without `command`, the engine tidy would have run gets
 the arguments); when the project gives arguments, tidy adds no style flag of
 its own.
@@ -258,12 +258,12 @@ time so two formatters never write the same file at once.
 
 ### Downloads
 
-`tidy.downloads` in `.mixdog/tidy.json` (or `MIXDOG_TIDY_DOWNLOADS`):
+`tidy.downloads` in `.cactuscode/tidy.json` (or `CACTUSCODE_TIDY_DOWNLOADS`):
 `auto` (default) | `ask` | `never`. Under `auto`, missing managed engines
 download without prompting. Under `ask` the call returns
 `needsApproval:{engines:[{id,version,bytes}],bytes}` and downloads nothing;
 re-call with `approveDownloads:true`. Toolchain engines are never downloaded.
-Assets come from `native/core/crates/mixdog-services/data/tidy-engines-manifest.json`, stream through the
+Assets come from `native/core/crates/cactuscode-services/data/tidy-engines-manifest.json`, stream through the
 shared bounded downloader, are sha256-verified before extraction (zip and
 tar.gz through a minimal ustar reader), and are renamed
 atomically into `<pluginData>/tools/<engine>/<version>/`.
@@ -273,7 +273,7 @@ atomically into `<pluginData>/tools/<engine>/<version>/`.
 `structural.rs` exposes `scan({cwd, rulesText, files, fix})` over exactly one
 implementation — there is no fallback engine:
 
-- `graph-binary` — `mixdog-graph <cwd> --scan --rules - [--files ...] [--fix]`,
+- `graph-binary` — `cactuscode-graph <cwd> --scan --rules - [--files ...] [--fix]`,
   rules YAML on stdin, JSONL on stdout with a final `{"summary":...}` line; exit
   0 ok, 1 internal, 2 usage/rule-parse (reported as `structural.error`). `--fix`
   only asks for fix payloads — the binary writes nothing. Each payload carries
@@ -281,15 +281,15 @@ implementation — there is no fallback engine:
   keeps it as the fix's `scanned` and writes the fix only to a file that still
   hashes to it. A fix without the digest (a binary from before it) is `stale`,
   reported with that reason and never written. Support is probed with
-  `mixdog-graph <cwd> --langs`, and the probe requires the language registry in
+  `cactuscode-graph <cwd> --langs`, and the probe requires the language registry in
   the output: a binary from before the scan mode accepts the flag, exits 0 and
   prints nothing, which would otherwise read as "no findings".
 
-mixdog-graph embeds the ast-grep crates, so the packs run against the grammars
+cactuscode-graph embeds the ast-grep crates, so the packs run against the grammars
 the code graph itself parses with; the `ast-grep` CLI is never installed. When
 the resolved binary does not answer `--langs`, structural actions fail with an
 explicit error naming that binary and the remedy (rebuild
-`native/mixdog-graph`, or update the packaged native tool) — rules are never
+`native/cactuscode-graph`, or update the packaged native tool) — rules are never
 skipped silently. `structural:false` runs only the formatters and linters.
 
 Rule packs are sent one language group at a time (`rules/<language>/*.yml`), the

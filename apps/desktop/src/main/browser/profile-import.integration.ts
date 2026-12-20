@@ -13,14 +13,14 @@ import { verifyPartitionedCookieImport } from './cookie-jar.integration';
 
 const execFileAsync = promisify(execFile);
 process.stdout.write('browser profile import integration loaded\n');
-const configuredRoot = String(process.env.MIXDOG_BROWSER_PROFILE_IMPORT_TEST_ROOT || '');
+const configuredRoot = String(process.env.CACTUSCODE_BROWSER_PROFILE_IMPORT_TEST_ROOT || '');
 const root = configuredRoot || makeTempDirSync('browser-profile-import');
 await mkdir(root, { recursive: true });
 app.setPath('userData', join(root, 'electron-user-data'));
 app.disableHardwareAcceleration();
 
 /** Every directory this integration reads or writes: a stand-in Chrome profile
- *  on one side, the Mixdog data directory the import fills on the other. */
+ *  on one side, the CactusCode data directory the import fills on the other. */
 interface ImportFixture {
   sourceUserData: string;
   sourceProfile: string;
@@ -46,11 +46,11 @@ async function verifyRunningBrowserIsClosed(root: string): Promise<void> {
     `
 using System;
 using System.Windows.Forms;
-public static class MixdogBrowserCloseFixture {
+public static class CactusCodeBrowserCloseFixture {
   [STAThread]
   public static void Main() {
     Application.EnableVisualStyles();
-    Application.Run(new Form { Text = "Mixdog browser close fixture", Width = 320, Height = 180 });
+    Application.Run(new Form { Text = "CactusCode browser close fixture", Width = 320, Height = 180 });
   }
 }
 `
@@ -460,7 +460,7 @@ async function run(): Promise<void> {
   const fixture: ImportFixture = {
     sourceUserData,
     sourceProfile: join(sourceUserData, 'Default'),
-    destinationUserData: join(root, 'Mixdog'),
+    destinationUserData: join(root, 'CactusCode'),
     temporaryDirectory: join(root, 'Temp'),
     chromeExecutable: join(root, 'chrome.exe'),
   };
@@ -471,7 +471,7 @@ async function run(): Promise<void> {
   if (process.platform === 'win32') await verifyRunningBrowserIsClosed(root);
   await seedChromeProfile(fixture);
 
-  const partition = session.fromPartition(`mixdog-import-test-${Date.now()}`);
+  const partition = session.fromPartition(`cactuscode-import-test-${Date.now()}`);
   const { service, importedCookies, preparationCalls } = createImportService(fixture, partition);
   await verifyDiscoveredSources(service, fixture, partition);
   await verifyApprovalIsRequired(service, preparationCalls);

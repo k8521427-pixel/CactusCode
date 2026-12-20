@@ -27,7 +27,7 @@ function setup(timeoutMs = 50) {
       return { generation: next++ };
     },
   };
-  const deliver = (port, { generation, slot, source = host, type = 'mixdog-core-port' }) =>
+  const deliver = (port, { generation, slot, source = host, type = 'cactuscode-core-port' }) =>
     listeners.forEach((l) => {
       l({ source, data: { type, generation, slot }, ports: [port] });
     });
@@ -241,7 +241,7 @@ test("main's explicit answer that the core ends the same way each time leaves th
   assert.equal(settled, false, 'pending: no rejection for the ladder to retry');
   assert.equal(bridge.opened.length, 1);
   bridge.open = async () => {
-    throw new Error('stderr said mixdog-core-launch-failed: and core is not ready: booting');
+    throw new Error('stderr said cactuscode-core-launch-failed: and core is not ready: booting');
   };
   await assert.rejects(connector.open({ id: 'core' }, sink), /not ready/);
 });

@@ -2,10 +2,10 @@
 // Removes, from a cargo build folder that a machine keeps between runs, every file of a program of the workspace, so the build
 // that follows writes each program it builds itself.
 //
-// cargo names an MSVC executable of a path package without the hash of the build that made it (deps/mixdog.exe, not
-// deps/mixdog-<hash>.exe), while the fingerprint that calls it fresh is kept per build (version, features, profile). A build whose
+// cargo names an MSVC executable of a path package without the hash of the build that made it (deps/cactuscode.exe, not
+// deps/cactuscode-<hash>.exe), while the fingerprint that calls it fresh is kept per build (version, features, profile). A build whose
 // fingerprint survived from an earlier run is fresh against a file another build wrote over it since, and hands that file on as
-// its own: run 46204864593 archived the mixdog of 1.5.1, built in the same folder the day before, beside the mixdogd of 1.5.0.
+// its own: run 46204864593 archived the cactuscode of 1.5.1, built in the same folder the day before, beside the cactusd of 1.5.0.
 // Without the file the unit is stale and built again; the third-party packages, the libraries and the test binaries (whose names
 // carry their build's hash) stay as they are. On Unix every program's name carries its hash, and nothing here is found to remove
 // but the copies cargo places again.
@@ -166,9 +166,9 @@ export function holdersOf(path) {
         '-NoProfile',
         '-NonInteractive',
         '-Command',
-        'Get-CimInstance Win32_Process | Where-Object { $_.ExecutablePath -eq $env:MIXDOG_HELD } | ForEach-Object { "$($_.ProcessId) $($_.CommandLine)" }',
+        'Get-CimInstance Win32_Process | Where-Object { $_.ExecutablePath -eq $env:CACTUSCODE_HELD } | ForEach-Object { "$($_.ProcessId) $($_.CommandLine)" }',
       ],
-      { encoding: 'utf8', env: { ...process.env, MIXDOG_HELD: path }, stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true }
+      { encoding: 'utf8', env: { ...process.env, CACTUSCODE_HELD: path }, stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true }
     );
     return out.split(/\r?\n/).filter(Boolean);
   } catch {

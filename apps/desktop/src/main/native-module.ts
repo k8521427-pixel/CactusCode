@@ -54,7 +54,7 @@ export function dlopenNativeModule<Exports>(library: string): Exports {
 
 const windowModules = new Map<string, unknown>();
 
-/** mixdog_window.node (native/mixdog-window) from `library`, loaded once per file: the Mica appearance and the foreground lease share it. */
+/** cactuscode_window.node (native/cactuscode-window) from `library`, loaded once per file: the Mica appearance and the foreground lease share it. */
 export function loadWindowModule<Exports>(library: string): Exports {
   if (!windowModules.has(library)) windowModules.set(library, dlopenNativeModule<Exports>(library));
   return windowModules.get(library) as Exports;
@@ -75,7 +75,7 @@ export function loadNativeModule<Exports>(spec: NativeModuleSpec<Exports>): Expo
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     throw new Error(
-      `[mixdog-native] The native module ${spec.packagedFile} could not be loaded from ${library}: ${message}.`
+      `[cactuscode-native] The native module ${spec.packagedFile} could not be loaded from ${library}: ${message}.`
     );
   }
 }

@@ -7,7 +7,7 @@ import { record } from './record-utils';
 import { invokeOrHeld } from './section-capabilities';
 import { getUsageDashboardSnapshot, subscribeUsageDashboardCache, type UsageApi } from './usage-dashboard-store';
 
-export const PROVIDER_ACCOUNTS_CHANGED = 'mixdog:provider-accounts-changed';
+export const PROVIDER_ACCOUNTS_CHANGED = 'cactuscode:provider-accounts-changed';
 
 export interface UsageAccount {
   id: string;

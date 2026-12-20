@@ -95,7 +95,7 @@ export function quietCueText(parts: QuietProgressParts): string {
 }
 
 function stopSession(sessionId: string): void {
-  void window.mixdogDesktop.abortSession(sessionId).catch((reason: unknown) => {
+  void window.cactuscodeDesktop.abortSession(sessionId).catch((reason: unknown) => {
     showLocalizedErrorToast(reason);
   });
 }

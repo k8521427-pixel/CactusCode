@@ -9,7 +9,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement'],
   actEnvironment: false,
 });
@@ -19,7 +19,7 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 window.HTMLElement.prototype.attachEvent = () => {};
 window.HTMLElement.prototype.detachEvent = () => {};
 window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
-window.mixdogDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {} };
+window.cactuscodeDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {} };
 
 const { WorkflowsPane } = await import('./WorkflowsView.tsx');
 const { adoptSidebarReferenceHost, resetSidebarReferenceCache, updateSidebarReference } = await import(

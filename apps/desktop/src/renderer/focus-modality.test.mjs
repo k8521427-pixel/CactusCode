@@ -9,7 +9,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body><button>tool</button></body></html>',
   jsdom: {
-    url: 'https://mixdog.test/',
+    url: 'https://cactuscode.test/',
   },
   actEnvironment: false,
 });

@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { promisify } from 'node:util';
 import test from 'node:test';
-import { MIXDOG_BOUNDED_UIA_CSHARP } from './native-source.ts';
+import { CACTUSCODE_BOUNDED_UIA_CSHARP } from './native-source.ts';
 
 // Stub MSAA provider: a walk that finds `Count` nodes and counts every refresh.
 const MSAA_STUB = `
@@ -26,9 +26,9 @@ public static class MixMsaa {
 test('an over-limit MSAA walk is refused before any node is refreshed, with or without a deadline', {
   skip: process.platform !== 'win32' && 'Windows only',
 }, async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-bounded-uia-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-bounded-uia-'));
   try {
-    await writeFile(join(directory, 'native.cs'), `${MSAA_STUB}\n${MIXDOG_BOUNDED_UIA_CSHARP}`);
+    await writeFile(join(directory, 'native.cs'), `${MSAA_STUB}\n${CACTUSCODE_BOUNDED_UIA_CSHARP}`);
     await writeFile(
       join(directory, 'test.ps1'),
       `

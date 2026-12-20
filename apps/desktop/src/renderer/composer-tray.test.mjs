@@ -28,7 +28,7 @@ class FakeResizeObserver {
 
 const { window, document, restore } = installTestDom(null, {
   html: '<!doctype html><body></body>',
-  jsdom: { url: 'https://mixdog.test/', pretendToBeVisual: true },
+  jsdom: { url: 'https://cactuscode.test/', pretendToBeVisual: true },
   expose: [
     'navigator',
     'Node',
@@ -73,7 +73,7 @@ window.HTMLElement.prototype.attachEvent = () => {};
 window.HTMLElement.prototype.detachEvent = () => {};
 
 const noop = () => {};
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   rendererDiagnostic: noop,
   invokeCapability: async (request) => {
     if (request.capability === 'skillsStatus') return { value: { skills: [] } };

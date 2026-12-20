@@ -34,7 +34,7 @@ export function useSshHosts(enabled = true): { hosts: DesktopSshHost[]; refresh(
       true
     );
     recoveryRef.current = recovery.replace;
-    const stopLink = followSettingsReadConnection(window.mixdogDesktop, recovery);
+    const stopLink = followSettingsReadConnection(window.cactuscodeDesktop, recovery);
     const unsubscribe = subscribeSshHostsChanged(refresh);
     return () => {
       live = false;

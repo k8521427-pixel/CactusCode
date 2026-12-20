@@ -43,7 +43,7 @@ async function copyImageToClipboard(url: string): Promise<void> {
 
 /** "Copy image" of a stored image whose original this window does not hold: it copies the host's file. */
 function storedImageCopyItem(source: AttachmentMenuSource, actions: AttachmentMenuActions): ScmContextMenuItem | null {
-  const read = window.mixdogDesktop?.readSessionAttachment;
+  const read = window.cactuscodeDesktop?.readSessionAttachment;
   if (source.kind !== 'image' || source.dataUrl || !source.stored || !read || !clipboardTakesImages()) return null;
   const { sessionId, id } = source.stored;
   return {
@@ -67,7 +67,7 @@ function menuItemsOf(source: AttachmentMenuSource, actions: AttachmentMenuAction
 export type AttachmentOpenFile = (project: string, rel: string, line?: number, accessToken?: string) => void;
 
 export function desktopAttachmentActions(onOpenFile?: AttachmentOpenFile | null): AttachmentMenuActions {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   const remote = isRemoteHostRenderer();
   const openRow = (row: DesktopLocalPathEntry | undefined) => {
     if (!row?.projectPath || !row.relPath || !onOpenFile) throw new Error(t('Action failed'));

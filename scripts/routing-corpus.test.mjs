@@ -16,7 +16,7 @@ const row = (session, ts, iteration, tool_name, tool_args, extra = {}) => ({
 });
 
 function corpusOf(rows) {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-routing-corpus-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-routing-corpus-'));
   try {
     const trace = join(dir, 'trace.jsonl');
     writeFileSync(trace, rows.map((r) => JSON.stringify(r)).join('\n'));

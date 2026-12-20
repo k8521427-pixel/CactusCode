@@ -16,7 +16,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import type { AttachmentOpenFile } from './attachment-context-menu';
-import { dataTransferHasDroppableFiles, MIXDOG_ABSOLUTE_PATHS_MIME, MIXDOG_PROJECT_PATHS_MIME } from './file-drag';
+import { dataTransferHasDroppableFiles, CACTUSCODE_ABSOLUTE_PATHS_MIME, CACTUSCODE_PROJECT_PATHS_MIME } from './file-drag';
 import { t } from './i18n';
 import { MarkdownOpenFileContext } from './MarkdownLink';
 import type { ScmContextMenuItem } from './ScmContextMenu';
@@ -117,7 +117,7 @@ export function studioSlotHolding(
 }
 
 /** The drag data of a recent file or a gallery work dragged toward the slots. */
-const STUDIO_ITEM_TYPE = 'application/x-mixdog-studio-item';
+const STUDIO_ITEM_TYPE = 'application/x-cactuscode-studio-item';
 
 /** Whether a drag carries an item a Studio pane started; files from outside never do. */
 function carriesStudioItem(transfer: DataTransfer | null): boolean {
@@ -135,7 +135,7 @@ function draggedFiles(transfer: DataTransfer): StudioDragSource {
   const inputs = new Set<StudioInput>();
   let other = false;
   const types = Array.from(transfer.types ?? []);
-  let unknown = types.includes(MIXDOG_PROJECT_PATHS_MIME) || types.includes(MIXDOG_ABSOLUTE_PATHS_MIME);
+  let unknown = types.includes(CACTUSCODE_PROJECT_PATHS_MIME) || types.includes(CACTUSCODE_ABSOLUTE_PATHS_MIME);
   let files = 0;
   for (const item of Array.from(transfer.items ?? [])) {
     if (item.kind !== 'file') continue;
@@ -167,7 +167,7 @@ export function studioDragOut(source: OwnDragSource, originalUrl: (assetId: stri
   const out = (mime: string, name: string, url: string) => (url ? `${mime}:${outFileName(name)}:${url}` : '');
   if (source.from === 'asset') {
     const { asset } = source;
-    return out(asset.mime, `mixdog-${asset.id}.${studioMediaExtension(asset.mime, asset.kind)}`, originalUrl(asset.id));
+    return out(asset.mime, `cactuscode-${asset.id}.${studioMediaExtension(asset.mime, asset.kind)}`, originalUrl(asset.id));
   }
   const entry = source.item;
   if (entry.kind === 'image') {
@@ -178,7 +178,7 @@ export function studioDragOut(source: OwnDragSource, originalUrl: (assetId: stri
   if (clip.assetId) {
     return out(
       clip.mime,
-      `mixdog-${clip.assetId}.${studioMediaExtension(clip.mime, clip.kind)}`,
+      `cactuscode-${clip.assetId}.${studioMediaExtension(clip.mime, clip.kind)}`,
       originalUrl(clip.assetId)
     );
   }

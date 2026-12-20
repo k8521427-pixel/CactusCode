@@ -32,7 +32,7 @@ async function main() {
     readFile(releasedPath, 'utf8').then(JSON.parse),
     readFile(bundledPath, 'utf8').then(JSON.parse),
   ])
-  const repository = String(process.env.GITHUB_REPOSITORY || 'tribgames/mixdog')
+  const repository = String(process.env.GITHUB_REPOSITORY || 'k8521427-pixel/CactusCode')
   const merged = await mergeVoiceRuntimeManifest(current, released, { repository })
   await writeFile(bundledPath, `${JSON.stringify(merged, null, 2)}\n`)
   console.log(`synchronized ${bundledPath} from ${releasedPath}`)

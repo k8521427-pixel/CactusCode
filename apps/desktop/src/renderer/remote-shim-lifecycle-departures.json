@@ -1571,7 +1571,7 @@
         "log": [
           "request:synchronizeViews@250",
           "close(1000,feed restore refused)@250",
-          "settled:gated:err(MIXDOG_REMOTE_CONNECTION_INTERRUPTED)@250"
+          "settled:gated:err(CACTUSCODE_REMOTE_CONNECTION_INTERRUPTED)@250"
         ],
         "pairingInvalid": [],
         "reconnected": 0,
@@ -1838,7 +1838,7 @@
         "log": [
           "request:synchronizeViews@250",
           "close(1000,feed restore refused)@250",
-          "settled:gated:err(MIXDOG_REMOTE_CONNECTION_INTERRUPTED)@250"
+          "settled:gated:err(CACTUSCODE_REMOTE_CONNECTION_INTERRUPTED)@250"
         ],
         "pairingInvalid": [],
         "reconnected": 0,

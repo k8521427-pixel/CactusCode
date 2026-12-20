@@ -12,7 +12,7 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 function harness(t) {
   const { dom, root } = installTestDom(null, {
     html: '<!doctype html><html><body><main id="root"></main></body></html>',
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
     expose: ['HTMLElement'],
     actEnvironment: false,
     rootId: 'root',

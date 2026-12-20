@@ -279,7 +279,7 @@ test('state errors expire too and X still dismisses errors immediately', async (
 test('a failed remote approval stays actionable and explains the failure', async () =>
   withDom(async ({ render }) => {
     let attempts = 0;
-    window.mixdogDesktop = {
+    window.cactuscodeDesktop = {
       resolveRemoteClientClaim: async () => {
         attempts++;
         throw new Error('connection temporarily lost');
@@ -309,7 +309,7 @@ test('a failed remote approval stays actionable and explains the failure', async
 test('successful remote screen reads do not erase an unsuccessful user gesture', async () =>
   withDom(async ({ render }) => {
     let controls = 0;
-    window.mixdogDesktop = {
+    window.cactuscodeDesktop = {
       remoteBrowserStream: async () => {},
       remoteBrowserStreamAck: () => {},
       onRemoteBrowserFrame: (listener) => {

@@ -6,7 +6,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement'],
   actEnvironment: false,
 });
@@ -16,7 +16,7 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 window.HTMLElement.prototype.attachEvent = () => {};
 window.HTMLElement.prototype.detachEvent = () => {};
 window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
-window.mixdogDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {} };
+window.cactuscodeDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {} };
 
 const { WorkflowsPane } = await import('./WorkflowsView.tsx');
 const { adoptSidebarReferenceHost, resetSidebarReferenceCache, updateSidebarReference } = await import(
@@ -90,7 +90,7 @@ test('Alt+Arrow moves a workflow one place into the saved order; the menu key st
       return [];
     },
   };
-  window.localStorage.removeItem('mixdog.sidebar-order.workflows.v1');
+  window.localStorage.removeItem('cactuscode.sidebar-order.workflows.v1');
   resetSidebarReferenceCache();
   adoptSidebarReferenceHost(api);
   updateSidebarReference('workflows', workflows);
@@ -106,7 +106,7 @@ test('Alt+Arrow moves a workflow one place into the saved order; the menu key st
     await act(async () => root.unmount());
     host.remove();
     resetSidebarReferenceCache();
-    window.localStorage.removeItem('mixdog.sidebar-order.workflows.v1');
+    window.localStorage.removeItem('cactuscode.sidebar-order.workflows.v1');
   });
   await act(async () => {
     root.render(React.createElement(WorkflowsPane, { api, active: true }));
@@ -123,9 +123,9 @@ test('Alt+Arrow moves a workflow one place into the saved order; the menu key st
     rows().map((row) => row.getAttribute('aria-label')),
     ids.map((id) => `Edit workflow ${workflows.find((entry) => entry.id === id).name}`)
   );
-  assert.deepEqual(JSON.parse(window.localStorage.getItem('mixdog.sidebar-order.workflows.v1')), ids);
+  assert.deepEqual(JSON.parse(window.localStorage.getItem('cactuscode.sidebar-order.workflows.v1')), ids);
   await key(rows()[0], { key: 'ArrowUp', altKey: true });
-  assert.deepEqual(JSON.parse(window.localStorage.getItem('mixdog.sidebar-order.workflows.v1')), ids, 'top stays');
+  assert.deepEqual(JSON.parse(window.localStorage.getItem('cactuscode.sidebar-order.workflows.v1')), ids, 'top stays');
   await key(rows()[0], { key: 'F10', shiftKey: true });
   assert.ok(document.querySelector('[role="menu"]'), 'the row keeps its menu key');
 });

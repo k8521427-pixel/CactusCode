@@ -2,12 +2,12 @@ import type { ContextBridge, IpcRenderer } from 'electron';
 
 /** The main process sends a MessagePort for the core on this channel; a sandboxed preload cannot hand
  *  it to the page through contextBridge, so it is forwarded as a window message carrying the port. */
-const PORT_CHANNEL = 'mixdog:core-port';
-const OPEN_CHANNEL = 'mixdog:core-port:open';
+const PORT_CHANNEL = 'cactuscode:core-port';
+const OPEN_CHANNEL = 'cactuscode:core-port:open';
 /** What the launcher's wait for the core reports (core-port/relay.ts `CORE_BOOT_CHANNEL`). */
-const BOOT_CHANNEL = 'mixdog:core-port:boot';
+const BOOT_CHANNEL = 'cactuscode:core-port:boot';
 /** `Try again` after a confirmed failure (core-port/relay.ts `CORE_PORT_RETRY_CHANNEL`). */
-const RETRY_CHANNEL = 'mixdog:core-port:retry';
+const RETRY_CHANNEL = 'cactuscode:core-port:retry';
 
 export interface CoreBootReport {
   progress: { done: number; total: number; boot: number | null } | null;
@@ -25,7 +25,7 @@ export function installCorePort(
 ): void {
   ipcRenderer.on(PORT_CHANNEL, (event, payload: { generation: number; slot?: CorePortSlot }) => {
     window.postMessage(
-      { type: 'mixdog-core-port', generation: payload.generation, slot: payload.slot ?? 'primary' },
+      { type: 'cactuscode-core-port', generation: payload.generation, slot: payload.slot ?? 'primary' },
       '*',
       [...event.ports]
     );
@@ -38,7 +38,7 @@ export function installCorePort(
     latest = report;
     for (const listener of [...listeners]) listener(report);
   });
-  contextBridge.exposeInMainWorld('mixdogCorePort', {
+  contextBridge.exposeInMainWorld('cactuscodeCorePort', {
     open: (
       options?: CorePortOpenOptions
     ): Promise<{ generation: number } | { launchFailed: CoreBootReport['failure'] }> =>

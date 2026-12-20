@@ -2,7 +2,7 @@
     "id": "1b1c17c0-6bf7-49e5-9ba6-52eeb2ccd3af",
     "task_name": "terminal-bench/pypi-server",
     "trial_name": "pypi-server__a3rvyan",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex/2026-08-02__12-19-11/pypi-server__a3rvyan",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex/2026-08-02__12-19-11/pypi-server__a3rvyan",
     "task_id": {
         "org": "terminal-bench",
         "name": "pypi-server",

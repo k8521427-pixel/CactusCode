@@ -5,7 +5,7 @@ import { JSDOM } from 'jsdom';
 
 const DOM_GLOBALS = ['window', 'document', 'navigator', 'Node', 'HTMLElement', 'Event'];
 const savedGlobals = DOM_GLOBALS.map((key) => [key, Object.getOwnPropertyDescriptor(globalThis, key)]);
-const dom = new JSDOM('<!doctype html><html><body></body></html>', { url: 'https://mixdog.test/' });
+const dom = new JSDOM('<!doctype html><html><body></body></html>', { url: 'https://cactuscode.test/' });
 for (const key of DOM_GLOBALS)
   Object.defineProperty(globalThis, key, { configurable: true, writable: true, value: dom.window[key] });
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -13,7 +13,7 @@ const preflights = [];
 let fitFor = () => ({ known: true, fits: true, willCompact: false, percent: 38 });
 Object.assign(window, {
   matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }),
-  mixdogDesktop: {
+  cactuscodeDesktop: {
     rendererDiagnostic() {},
     async invokeCapability(request) {
       if (request.capability === 'inheritancePreflight') {
@@ -50,7 +50,7 @@ const snapshot = {
 
 async function mount(t, props = {}, { setup, models } = {}) {
   resetSidebarReferenceCache();
-  adoptSidebarReferenceHost(window.mixdogDesktop);
+  adoptSidebarReferenceHost(window.cactuscodeDesktop);
   updateSidebarReference('providerSetup', setup);
   updateSidebarReference(
     'quickProviderModels',

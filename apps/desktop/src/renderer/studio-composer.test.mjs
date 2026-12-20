@@ -6,7 +6,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: [
     'navigator',
     'Element',
@@ -820,8 +820,8 @@ test('parking the Studio pane takes its open model catalog away', async (t) => {
 });
 
 test('on a phone the model sheet opens at rest, without focusing its search', async (t) => {
-  document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
-  t.after(() => document.documentElement.removeAttribute('data-mixdog-mobile-tabs'));
+  document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
+  t.after(() => document.documentElement.removeAttribute('data-cactuscode-mobile-tabs'));
   const view = mountStudioComposer(t, {
     modelEntries: [{ lane: 'gemini', laneLabel: 'Gemini', model: 'imagen', label: 'Imagen' }],
   });
@@ -834,11 +834,11 @@ test('on a phone the model sheet opens at rest, without focusing its search', as
 });
 
 test('on a phone surface, Enter keeps a line break and the send button generates', async (t) => {
-  const originalDesktop = window.mixdogDesktop;
+  const originalDesktop = window.cactuscodeDesktop;
   const originalUA = Object.getOwnPropertyDescriptor(window.navigator, 'userAgent');
   const originalTouch = Object.getOwnPropertyDescriptor(window.navigator, 'maxTouchPoints');
   const originalWidth = Object.getOwnPropertyDescriptor(window, 'innerWidth');
-  window.mixdogDesktop = { remoteMode: true };
+  window.cactuscodeDesktop = { remoteMode: true };
   Object.defineProperty(window.navigator, 'userAgent', {
     configurable: true,
     value: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15',
@@ -846,7 +846,7 @@ test('on a phone surface, Enter keeps a line break and the send button generates
   Object.defineProperty(window.navigator, 'maxTouchPoints', { configurable: true, value: 5 });
   Object.defineProperty(window, 'innerWidth', { configurable: true, value: 390 });
   t.after(() => {
-    window.mixdogDesktop = originalDesktop;
+    window.cactuscodeDesktop = originalDesktop;
     if (originalUA) Object.defineProperty(window.navigator, 'userAgent', originalUA);
     else delete window.navigator.userAgent;
     if (originalTouch) Object.defineProperty(window.navigator, 'maxTouchPoints', originalTouch);
@@ -876,16 +876,16 @@ test('on a phone surface, Enter keeps a line break and the send button generates
 });
 
 function remoteWideSurface(t, userAgent, maxTouchPoints) {
-  const originalDesktop = window.mixdogDesktop;
+  const originalDesktop = window.cactuscodeDesktop;
   const originalUA = Object.getOwnPropertyDescriptor(window.navigator, 'userAgent');
   const originalTouch = Object.getOwnPropertyDescriptor(window.navigator, 'maxTouchPoints');
   const originalWidth = Object.getOwnPropertyDescriptor(window, 'innerWidth');
-  window.mixdogDesktop = { remoteMode: true };
+  window.cactuscodeDesktop = { remoteMode: true };
   Object.defineProperty(window.navigator, 'userAgent', { configurable: true, value: userAgent });
   Object.defineProperty(window.navigator, 'maxTouchPoints', { configurable: true, value: maxTouchPoints });
   Object.defineProperty(window, 'innerWidth', { configurable: true, value: 1200 });
   t.after(() => {
-    window.mixdogDesktop = originalDesktop;
+    window.cactuscodeDesktop = originalDesktop;
     if (originalUA) Object.defineProperty(window.navigator, 'userAgent', originalUA);
     else delete window.navigator.userAgent;
     if (originalTouch) Object.defineProperty(window.navigator, 'maxTouchPoints', originalTouch);
@@ -1168,12 +1168,12 @@ test('pasted and picked files with empty MIME type classify by extension (e.g. c
 });
 
 test('opening Studio on an Android phone reporting a fine pointer still suppresses prompt autofocus', async (t) => {
-  const originalDesktop = window.mixdogDesktop;
+  const originalDesktop = window.cactuscodeDesktop;
   const originalUA = Object.getOwnPropertyDescriptor(window.navigator, 'userAgent');
   const originalTouch = Object.getOwnPropertyDescriptor(window.navigator, 'maxTouchPoints');
   const originalWidth = Object.getOwnPropertyDescriptor(window, 'innerWidth');
   const originalMatchMedia = window.matchMedia;
-  window.mixdogDesktop = { remoteMode: true };
+  window.cactuscodeDesktop = { remoteMode: true };
   Object.defineProperty(window.navigator, 'userAgent', {
     configurable: true,
     value:
@@ -1189,7 +1189,7 @@ test('opening Studio on an Android phone reporting a fine pointer still suppress
     removeEventListener() {},
   });
   t.after(() => {
-    window.mixdogDesktop = originalDesktop;
+    window.cactuscodeDesktop = originalDesktop;
     if (originalUA) Object.defineProperty(window.navigator, 'userAgent', originalUA);
     else delete window.navigator.userAgent;
     if (originalTouch) Object.defineProperty(window.navigator, 'maxTouchPoints', originalTouch);

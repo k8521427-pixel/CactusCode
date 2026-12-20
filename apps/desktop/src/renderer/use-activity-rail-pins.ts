@@ -12,7 +12,7 @@ import { isRemoteCallTimeoutError } from './remote-call-deadline';
 import { isRemoteConnectionInterruptedError, REMOTE_CONNECTION_READY_EVENT } from './remote-connection-state';
 import { t } from './i18n';
 
-const STORAGE_KEY = 'mixdog.desktop.activity-rail-pins.v1';
+const STORAGE_KEY = 'cactuscode.desktop.activity-rail-pins.v1';
 type PinsApi = Pick<DesktopApi, 'readActivityRailPins' | 'updateActivityRailPins' | 'subscribeActivityRailPins'>;
 
 function readLocalPins(): string[] {
@@ -48,7 +48,7 @@ function reportSyncError(error: unknown): void {
 }
 
 /** The host owns the order; localStorage only seeds Electron and paints boot. */
-export function useActivityRailPins(api: PinsApi | undefined = window.mixdogDesktop) {
+export function useActivityRailPins(api: PinsApi | undefined = window.cactuscodeDesktop) {
   const [pins, setPins] = useState(readLocalPins);
   const initialPins = useRef(pins);
   const currentPins = useRef(pins);

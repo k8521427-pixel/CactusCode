@@ -1,5 +1,5 @@
 //   node scripts/linux-update-smoke.mjs <executable> <feedDir> <expectedVersion> <AppImage|deb> <outDir>
-// Serves <feedDir> over loopback HTTP with Range support; the app runs with MIXDOG_UPDATER_DEV_FEED and MIXDOG_UPDATER_DEV_AUTO_INSTALL=1.
+// Serves <feedDir> over loopback HTTP with Range support; the app runs with CACTUSCODE_UPDATER_DEV_FEED and CACTUSCODE_UPDATER_DEV_AUTO_INSTALL=1.
 //   AppImage: AppImageUpdater replaces the file at $APPIMAGE and spawns it; its sha512 must equal the feed's.
 //   deb:      DebUpdater runs dpkg through sudo/pkexec and app.relaunch()es; the .deb's sha512 must equal the feed's.
 import { spawn } from 'node:child_process';
@@ -51,7 +51,7 @@ const server = createServer(async (req, res) => {
 });
 await new Promise((r) => server.listen(feedPort, '127.0.0.1', r));
 
-const profile = await mkdtemp(join(tmpdir(), 'mixdog-update-'));
+const profile = await mkdtemp(join(tmpdir(), 'cactuscode-update-'));
 const home = join(profile, 'home');
 const diagnosticsFile = join(profile, 'user-data', 'logs', 'desktop-diagnostics.jsonl');
 const log = createWriteStream(join(outDir, `update-${ext}-stderr.log`));
@@ -60,9 +60,9 @@ const child = spawn(exe, [...launchArgs, ...(sandbox ? [] : ['--no-sandbox'])], 
     ...process.env,
     HOME: home,
     XDG_CACHE_HOME: join(home, '.cache'),
-    MIXDOG_DESKTOP_USER_DATA: join(profile, 'user-data'),
-    MIXDOG_UPDATER_DEV_FEED: `http://127.0.0.1:${feedPort}`,
-    MIXDOG_UPDATER_DEV_AUTO_INSTALL: '1',
+    CACTUSCODE_DESKTOP_USER_DATA: join(profile, 'user-data'),
+    CACTUSCODE_UPDATER_DEV_FEED: `http://127.0.0.1:${feedPort}`,
+    CACTUSCODE_UPDATER_DEV_AUTO_INSTALL: '1',
   },
   stdio: ['ignore', 'pipe', 'pipe'],
   detached: true,
@@ -124,7 +124,7 @@ const events = async () => {
 };
 // Only the updater's own state lines count (the boot-phase log also prints status: 'ready').
 const updaterState = (status) =>
-  output.match(new RegExp(`Mixdog updater status: \\{[^}]*status: '${status}'[^}]*\\}`))?.[0];
+  output.match(new RegExp(`CactusCode updater status: \\{[^}]*status: '${status}'[^}]*\\}`))?.[0];
 
 const deadline = Date.now() + 360_000;
 let oldBoot;

@@ -6,7 +6,7 @@ import { harness, inheritedModeHarness } from './initial-surfaces-fixtures.mjs';
 test('orchestration selector inherits its mode and stages all four choices without changing workflow', async (t) => {
   const view = harness(t);
   const calls = [];
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     calls.push(request);
     return { value: 'none', snapshot: null };
   };
@@ -44,7 +44,7 @@ test('orchestration selector inherits its mode and stages all four choices witho
 test('the inherited orchestration mode is read once, shown in the first frame of every mount, and shared on change', async (t) => {
   const view = harness(t);
   const calls = [];
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     calls.push(request.capability);
     return {
       value: request.capability === 'getConfiguredOrchestrationMode' ? 'focused' : request.args[0],
@@ -106,9 +106,9 @@ test('a change of the configured default reaches open and later composers', asyn
 test('a read answered after a newer change is read again, not published', async (t) => {
   const { view, state, open, text } = await inheritedModeHarness(t);
   const release = Promise.withResolvers();
-  const answer = window.mixdogDesktop.invokeCapability;
+  const answer = window.cactuscodeDesktop.invokeCapability;
   let first = true;
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     if (first && request.capability === 'getConfiguredOrchestrationMode') {
       first = false;
       await release.promise; // the stale answer: 'focused', read before the change

@@ -227,7 +227,7 @@ export function installedSectionStore(): SectionStore | undefined {
   return installed;
 }
 
-/** The store of the window's api (`window.mixdogDesktop`), one per api object. */
+/** The store of the window's api (`window.cactuscodeDesktop`), one per api object. */
 export function sectionStoreFor(host: { readonly sections?: SectionsSource } | undefined): SectionStore | undefined {
   if (installed) return installed;
   if (!host?.sections) return undefined;
@@ -239,5 +239,5 @@ export function sectionStoreFor(host: { readonly sections?: SectionsSource } | u
 }
 
 export function windowSectionStore(): SectionStore | undefined {
-  return sectionStoreFor(typeof window === 'undefined' ? undefined : window.mixdogDesktop);
+  return sectionStoreFor(typeof window === 'undefined' ? undefined : window.cactuscodeDesktop);
 }

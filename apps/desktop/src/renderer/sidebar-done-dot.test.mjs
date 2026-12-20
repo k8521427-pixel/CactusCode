@@ -33,7 +33,7 @@ async function mountDoneDotApp(t) {
   Object.defineProperty(document, 'hasFocus', { configurable: true, value: () => state.focused });
   let push = () => {};
   let pushPool = () => {};
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async ({ capability }) =>
       capability === 'listAgents'
         ? { value: [{ id: 'watcher', custom: true, kind: 'bot', definition: { name: 'Watcher' } }] }

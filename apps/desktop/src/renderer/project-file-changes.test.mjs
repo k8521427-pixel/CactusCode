@@ -51,7 +51,7 @@ test('project file-change subscriptions share one recursive watcher', async () =
   const stops = [];
   let receive = () => {};
   globalThis.window = {
-    mixdogDesktop: {
+    cactuscodeDesktop: {
       folderWatch: async (path, recursive) => {
         starts.push([path, recursive]);
       },
@@ -105,7 +105,7 @@ test('on a core connection project file-change subscriptions share one fs/watch 
   const calls = [];
   let push = () => {};
   globalThis.window = {
-    mixdogDesktop: {
+    cactuscodeDesktop: {
       folderWatch: async () => assert.fail('the Node folder watcher is not used on a core connection'),
       folderUnwatch: async () => assert.fail('the Node folder watcher is not used on a core connection'),
       subscribeFolderChanges: () => assert.fail('the Node folder watcher is not used on a core connection'),
@@ -165,7 +165,7 @@ test('a project watch released while it is still starting leaves no listener and
   let listening = 0;
   let answerCore;
   globalThis.window = {
-    mixdogDesktop: {
+    cactuscodeDesktop: {
       sections: {
         core: () => new Promise((resolve) => (answerCore = resolve)),
         call: async (method, params) => void calls.push([method, params]),
@@ -200,7 +200,7 @@ test('a failed core fs/watch does not block a later subscriber from starting a l
   let push = () => {};
   let failNextWatch = true;
   globalThis.window = {
-    mixdogDesktop: {
+    cactuscodeDesktop: {
       sections: {
         core: async () => true,
         call: async (method, params) => {
@@ -272,7 +272,7 @@ test('a core watch refused during reconnect restore restarts for a mounted subsc
   const connection = createRendererConnection({ open: async () => client });
   await connection.start();
   const { sections } = createSectionsApi(createDirectContext(connection));
-  globalThis.window = { mixdogDesktop: { sections } };
+  globalThis.window = { cactuscodeDesktop: { sections } };
 
   try {
     const { subscribeProjectFileChanges } = await import('./project-file-changes.ts');
@@ -350,7 +350,7 @@ test('a core watch whose first fs/watch failed with connectionLost restarts for 
   const connection = createRendererConnection({ open: async () => clients.shift() });
   await connection.start();
   const { sections } = createSectionsApi(createDirectContext(connection));
-  globalThis.window = { mixdogDesktop: { sections } };
+  globalThis.window = { cactuscodeDesktop: { sections } };
 
   try {
     const { subscribeProjectFileChanges } = await import('./project-file-changes.ts');

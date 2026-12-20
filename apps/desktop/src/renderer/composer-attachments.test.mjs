@@ -12,7 +12,7 @@ function installBrowserImageHarness({ supportsWebp = true, stage = 'ok' } = {}) 
   const staged = [];
   const stageDeferred = stage === 'hold' ? Promise.withResolvers() : null;
   const dom = new JSDOM('<!doctype html><html><body></body></html>', {
-    url: 'https://mixdog.example/',
+    url: 'https://cactuscode.example/',
   });
   const keys = ['window', 'document', 'navigator', 'FileReader', 'Image', 'URL'];
   const previous = new Map(keys.map((key) => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
@@ -30,7 +30,7 @@ function installBrowserImageHarness({ supportsWebp = true, stage = 'ok' } = {}) 
     }
   }
 
-  Object.defineProperty(dom.window, 'mixdogDesktop', {
+  Object.defineProperty(dom.window, 'cactuscodeDesktop', {
     configurable: true,
     value: {
       invokeCapability(request) {
@@ -216,7 +216,7 @@ test('a phone image whose original exceeds the relay ceiling attaches the resize
   const harness = installBrowserImageHarness();
   const limits = createRelayPayloadLimits({ pending: new Map(), showToast() {} });
   try {
-    harness.dom.window.mixdogRemoteServer = 'https://relay.example';
+    harness.dom.window.cactuscodeRemoteServer = 'https://relay.example';
     // 16 KiB binary ceiling -> ~6 KiB raw limit; the 10 KiB original exceeds it,
     // while the 7-byte resized WebP fits easily.
     limits.learnRoutingCaps(relayUplinkCeilingFields({ capacity: 16_384, binary: 16_384, text: 16_384 }));

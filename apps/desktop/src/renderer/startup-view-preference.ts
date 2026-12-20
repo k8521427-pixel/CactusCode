@@ -2,11 +2,11 @@ import { isNativeDesktopWindow } from './remote-ui-projection';
 
 export type StartupView = 'last' | 'new-projectless';
 
-const STARTUP_VIEW_KEY = 'mixdog.desktop.startup-view.v1';
-const CHANGE_EVENT = 'mixdog:startup-view-changed';
+const STARTUP_VIEW_KEY = 'cactuscode.desktop.startup-view.v1';
+const CHANGE_EVENT = 'cactuscode:startup-view-changed';
 // sessionStorage outlives a window reload but not the window, so it tells a
 // launch apart from a reload of the running window.
-const WINDOW_LAUNCHED_KEY = 'mixdog.desktop.window-launched';
+const WINDOW_LAUNCHED_KEY = 'cactuscode.desktop.window-launched';
 let fallbackView: StartupView = 'new-projectless';
 let launchDecision: boolean | null = null;
 

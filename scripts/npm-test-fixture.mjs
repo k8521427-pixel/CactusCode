@@ -13,8 +13,8 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)));
 export const LAUNCHER_FILES = Object.freeze([
   'download.mjs',
   'invocation.mjs',
-  'mixdog-runtime.mjs',
-  'mixdog.mjs',
+  'cactuscode-runtime.mjs',
+  'cactuscode.mjs',
   'native-layout.mjs',
   'rename.mjs',
   'runtime.mjs',
@@ -28,7 +28,7 @@ export const programContents = (platform, text = '') =>
 /** The manifest entry of a runtime of `key` whose files hold `contents`, for archive bytes of `sha256`. */
 export function runtimeEntry({ key, version, contents, sha256 = '0'.repeat(64), length = 1, buildId = 'build-1' }) {
   const files = Object.fromEntries(Object.entries(contents).map(([path, data]) => [path, Buffer.byteLength(data)]));
-  return { asset: `mixdog-runtime-${key}.tar.gz`, length, sha256, version, buildId, files };
+  return { asset: `cactuscode-runtime-${key}.tar.gz`, length, sha256, version, buildId, files };
 }
 
 /** Writes the runtime of `key` with `contents` into the cache of `data`, marked ready for `entry`; returns its folder. */
@@ -48,7 +48,7 @@ export function writeReadyRuntime({ data, key, entry, contents }) {
 export function writePackage(dir, { version, targets, manifest = { schema: 1, repository: 'o/r', tag: `v${version}`, targets } }) {
   mkdirSync(join(dir, 'bin'), { recursive: true });
   mkdirSync(join(dir, 'src'), { recursive: true });
-  writeFileSync(join(dir, 'package.json'), JSON.stringify({ name: 'mixdog', version, type: 'module' }));
+  writeFileSync(join(dir, 'package.json'), JSON.stringify({ name: 'cactuscode', version, type: 'module' }));
   for (const file of LAUNCHER_FILES) copyFileSync(join(root, 'bin', file), join(dir, 'bin', file));
   writeFileSync(join(dir, 'src', 'skill-script-entry.mjs'), '');
   writePackageFiles(dir, manifest);

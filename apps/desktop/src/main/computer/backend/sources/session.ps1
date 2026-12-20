@@ -8,50 +8,50 @@ Add-Type -AssemblyName Accessibility
 Add-Type -AssemblyName System.Runtime.WindowsRuntime
 Add-Type -AssemblyName WindowsBase
 $AccessibilityAssemblyPath = [Accessibility.IAccessible].Assembly.Location
-$MixdogHostSource = @'
-@@MIXDOG_HOST_CSHARP@@
+$CactusCodeHostSource = @'
+@@CACTUSCODE_HOST_CSHARP@@
 '@
-# Kept apart from $MixdogHostSource: elevated cleanup compiles that source alone
+# Kept apart from $CactusCodeHostSource: elevated cleanup compiles that source alone
 # without the UIA client assemblies.
-$MixdogBoundedUiaSource = @'
-@@MIXDOG_BOUNDED_UIA_CSHARP@@
+$CactusCodeBoundedUiaSource = @'
+@@CACTUSCODE_BOUNDED_UIA_CSHARP@@
 '@
-$MixdogWorkerSource = $MixdogHostSource + "`n" + $MixdogBoundedUiaSource
-$MixdogHostRefs = @('System.dll', 'System.Core.dll', 'System.Drawing.dll', $AccessibilityAssemblyPath,
+$CactusCodeWorkerSource = $CactusCodeHostSource + "`n" + $CactusCodeBoundedUiaSource
+$CactusCodeHostRefs = @('System.dll', 'System.Core.dll', 'System.Drawing.dll', $AccessibilityAssemblyPath,
     [System.Windows.Automation.AutomationElement].Assembly.Location,
     [System.Windows.Automation.TreeScope].Assembly.Location,
     [System.Windows.Rect].Assembly.Location)
-$MixdogHostCacheDir = [string]$env:MIXDOG_COMPUTER_HOST_CACHE
-$MixdogHostBuild = [string]$env:MIXDOG_COMPUTER_HOST_BUILD
-$MixdogHostAssembly = ''
-if ($MixdogHostCacheDir -and $MixdogHostBuild) {
-    $MixdogHostAssembly = Join-Path $MixdogHostCacheDir ('mixdog-computer-host-' + $MixdogHostBuild + '.dll')
+$CactusCodeHostCacheDir = [string]$env:CACTUSCODE_COMPUTER_HOST_CACHE
+$CactusCodeHostBuild = [string]$env:CACTUSCODE_COMPUTER_HOST_BUILD
+$CactusCodeHostAssembly = ''
+if ($CactusCodeHostCacheDir -and $CactusCodeHostBuild) {
+    $CactusCodeHostAssembly = Join-Path $CactusCodeHostCacheDir ('cactuscode-computer-host-' + $CactusCodeHostBuild + '.dll')
 }
-$MixdogHostLoaded = $false
+$CactusCodeHostLoaded = $false
 # Loading the cached assembly skips the C# compile that every new worker would
 # otherwise repeat; a miss compiles once and publishes it for the next worker.
-if ($MixdogHostAssembly -and (Test-Path -LiteralPath $MixdogHostAssembly)) {
-    try { Add-Type -Path $MixdogHostAssembly; $MixdogHostLoaded = $true } catch { $MixdogHostLoaded = $false }
+if ($CactusCodeHostAssembly -and (Test-Path -LiteralPath $CactusCodeHostAssembly)) {
+    try { Add-Type -Path $CactusCodeHostAssembly; $CactusCodeHostLoaded = $true } catch { $CactusCodeHostLoaded = $false }
 }
-if (-not $MixdogHostLoaded -and $MixdogHostAssembly) {
+if (-not $CactusCodeHostLoaded -and $CactusCodeHostAssembly) {
     try {
-        New-Item -ItemType Directory -Force -Path $MixdogHostCacheDir | Out-Null
-        $MixdogHostStaging = $MixdogHostAssembly + '.' + [string]$PID + '.tmp'
-        Add-Type -ReferencedAssemblies $MixdogHostRefs -TypeDefinition $MixdogWorkerSource -OutputAssembly $MixdogHostStaging
+        New-Item -ItemType Directory -Force -Path $CactusCodeHostCacheDir | Out-Null
+        $CactusCodeHostStaging = $CactusCodeHostAssembly + '.' + [string]$PID + '.tmp'
+        Add-Type -ReferencedAssemblies $CactusCodeHostRefs -TypeDefinition $CactusCodeWorkerSource -OutputAssembly $CactusCodeHostStaging
         # A concurrent worker may publish the same build first; either file works.
-        Move-Item -LiteralPath $MixdogHostStaging -Destination $MixdogHostAssembly -Force -ErrorAction SilentlyContinue
-        if (Test-Path -LiteralPath $MixdogHostStaging) {
-            Remove-Item -LiteralPath $MixdogHostStaging -Force -ErrorAction SilentlyContinue
+        Move-Item -LiteralPath $CactusCodeHostStaging -Destination $CactusCodeHostAssembly -Force -ErrorAction SilentlyContinue
+        if (Test-Path -LiteralPath $CactusCodeHostStaging) {
+            Remove-Item -LiteralPath $CactusCodeHostStaging -Force -ErrorAction SilentlyContinue
         }
-        if (Test-Path -LiteralPath $MixdogHostAssembly) {
-            Add-Type -Path $MixdogHostAssembly
-            $MixdogHostLoaded = $true
+        if (Test-Path -LiteralPath $CactusCodeHostAssembly) {
+            Add-Type -Path $CactusCodeHostAssembly
+            $CactusCodeHostLoaded = $true
         }
     }
-    catch { $MixdogHostLoaded = $false }
+    catch { $CactusCodeHostLoaded = $false }
 }
-if (-not $MixdogHostLoaded) {
-    Add-Type -ReferencedAssemblies $MixdogHostRefs -TypeDefinition $MixdogWorkerSource
+if (-not $CactusCodeHostLoaded) {
+    Add-Type -ReferencedAssemblies $CactusCodeHostRefs -TypeDefinition $CactusCodeWorkerSource
 }
 [void][MixWin32]::MakeDpiAware()
 $AE = [System.Windows.Automation.AutomationElement]

@@ -5,7 +5,7 @@ import { execFile } from 'node:child_process';
  * phone's Windows-password sheet: only when it is not does the sheet ask for
  * an administrator account name too (the service's batch-logon path uses the
  * signed-in account when no name is sent, and refuses it unless it is an
- * administrator: native/mixdog-secure-desktop `logon.rs`, `not-admin`).
+ * administrator: native/cactuscode-secure-desktop `logon.rs`, `not-admin`).
  *
  * Read from the process token's groups (`whoami /groups`, which lists group
  * SIDs, so it holds on any Windows language). The Administrators group is in

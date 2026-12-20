@@ -38,7 +38,7 @@ const MIN_BYTES = 1024;
 const KEEP_RATIO = 0.95;
 // Quality 11 costs ~8s on the 7.6MB Monaco chunk for ~10% over quality 10.
 const LARGE_FILE_BYTES = 2 * 1024 * 1024;
-// Dev VPS deploys opt in via MIXDOG_DEV_VPS_FAST_BROTLI=1; production releases
+// Dev VPS deploys opt in via CACTUSCODE_DEV_VPS_FAST_BROTLI=1; production releases
 // leave it unset and keep quality 10/11.
 const DEV_VPS_FAST_BROTLI_QUALITY = 5;
 // zlib's async API runs on the libuv threadpool, so this is real parallelism;
@@ -46,7 +46,7 @@ const DEV_VPS_FAST_BROTLI_QUALITY = 5;
 const CONCURRENCY = 6;
 
 export function isFastDevBrotliEnabled(env = process.env) {
-  return /^(1|true|yes)$/i.test(String(env?.MIXDOG_DEV_VPS_FAST_BROTLI || '').trim());
+  return /^(1|true|yes)$/i.test(String(env?.CACTUSCODE_DEV_VPS_FAST_BROTLI || '').trim());
 }
 
 export function resolveBrotliQuality(byteLength, { fastBrotli = false } = {}) {
@@ -61,9 +61,9 @@ export function brotliCacheName(relativeName, quality) {
 
 export function stripDesktopFirstScreenHints(html) {
   return String(html).replace(
-    /(<template id="mixdog-first-screen">)([\s\S]*?)(<\/template>)/,
+    /(<template id="cactuscode-first-screen">)([\s\S]*?)(<\/template>)/,
     (_match, open, body, close) =>
-      `${open}${body.replace(/[ \t]*<link\b[^>]*\bdata-mixdog-surface="desktop"[^>]*>\r?\n?/g, '')}${close}`
+      `${open}${body.replace(/[ \t]*<link\b[^>]*\bdata-cactuscode-surface="desktop"[^>]*>\r?\n?/g, '')}${close}`
   );
 }
 

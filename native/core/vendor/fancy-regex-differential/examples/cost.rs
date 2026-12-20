@@ -1,4 +1,4 @@
-//! What the modified fancy-regex costs against crates.io's 0.19.2 (release profile; see MIXDOG.md for the result): over
+//! What the modified fancy-regex costs against crates.io's 0.19.2 (release profile; see CACTUSCODE.md for the result): over
 //! the shell analysis's patterns (`corpus/shell.json`), each with its own texts and one long text (the longest text it
 //! matches in, repeated to 256 KiB: a long shell command), the median of 31 rounds of each phase, the two engines
 //! alternating within a round so that drift touches both. Phases: building the regex, `is_match`, `find_iter`,

@@ -147,7 +147,7 @@ export function useConversationSubmission(
   const composerActions = useConversationPaneComposerActions({
     actions: {
       submit: shownElsewhere
-        ? (content, options) => window.mixdogDesktop.submitToSession(shownSessionId, content, options)
+        ? (content, options) => window.cactuscodeDesktop.submitToSession(shownSessionId, content, options)
         : pane.submit,
       invokeResult: pane.invokeResult,
       applySnapshot: pane.applySnapshot,

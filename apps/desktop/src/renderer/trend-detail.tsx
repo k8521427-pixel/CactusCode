@@ -18,7 +18,7 @@ import { acquireModalLayer } from './modal-layer';
 type TrendDetailMode = 'hover' | 'focus' | 'click';
 
 function placeTrendCard(host: HTMLElement, card: HTMLElement, anchor: HTMLElement) {
-  const bounds = host.closest('.mixdog-settings__body')?.getBoundingClientRect() || {
+  const bounds = host.closest('.cactuscode-settings__body')?.getBoundingClientRect() || {
     top: 0,
     left: 0,
     bottom: window.innerHeight,

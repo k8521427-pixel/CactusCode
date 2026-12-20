@@ -44,8 +44,8 @@ export function openCore({
       target: { id: 'core' },
       connector,
       clientInfo: {
-        name: 'mixdog-desktop',
-        title: 'Mixdog Desktop',
+        name: 'cactuscode-desktop',
+        title: 'CactusCode Desktop',
         version,
         kind: 'desktop',
         ...(build ? { build } : {}),
@@ -58,7 +58,7 @@ export function openCore({
       firstConnectDeadlineMs: DEFAULT_FIRST_CONNECT_DEADLINE_MS,
       ...(log ? { onDiagnostic: log } : {}),
     });
-    // The library's reply type comes from the installed @mixdog/protocol, which is the repository's own package once installed from it.
+    // The library's reply type comes from the installed @cactuscode/protocol, which is the repository's own package once installed from it.
     onInitialized?.(client.server as InitializeResponse);
     return client as unknown as ConnectionClient;
   };

@@ -115,7 +115,7 @@ test('the lines say how the request ended, then what the helper reported', () =>
     lines({
       offer: 'install',
       outcome: 'failed',
-      detail: 'the helper image was refused: it is not a signed, unrevoked Mixdog release build',
+      detail: 'the helper image was refused: it is not a signed, unrevoked CactusCode release build',
     }),
     [{ kind: 'copy', id: 'failed' }]
   );

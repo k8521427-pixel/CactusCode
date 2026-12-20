@@ -228,7 +228,7 @@ export function useAppPersistentPaneSurfaces({
                   fileSelection.accessToken
                     ? undefined
                     : (mode, symbol) =>
-                        window.mixdogDesktop?.codeGraphQuery?.(fileSelection.project, mode, symbol) ??
+                        window.cactuscodeDesktop?.codeGraphQuery?.(fileSelection.project, mode, symbol) ??
                         Promise.resolve('')
                 }
                 onOpenAt={

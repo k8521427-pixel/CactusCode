@@ -11,7 +11,7 @@ export interface NativeBrowserImporter {
 }
 
 /** The importer's fixed stderr messages the desktop reacts to
- *  (native/mixdog-browser-import/src/failure.rs). */
+ *  (native/cactuscode-browser-import/src/failure.rs). */
 export const NATIVE_FAILURE = {
   chromeRunning: 'Chrome is still running. Close Chrome and try again.',
   savedKeyRejected: 'The saved Chrome key was rejected.',
@@ -25,11 +25,11 @@ interface NativeBrowserImporterEnvironment {
 }
 
 export function nativeBrowserImporterPath(environment: NativeBrowserImporterEnvironment & { cwd: string }): string {
-  const fileName = environment.platform === 'win32' ? 'mixdog-browser-import.exe' : 'mixdog-browser-import';
+  const fileName = environment.platform === 'win32' ? 'cactuscode-browser-import.exe' : 'cactuscode-browser-import';
   if (environment.isPackaged) {
     return join(environment.resourcesPath, 'native-tools', fileName);
   }
-  return join(environment.cwd, 'native', 'mixdog-browser-import', 'target', 'release', fileName);
+  return join(environment.cwd, 'native', 'cactuscode-browser-import', 'target', 'release', fileName);
 }
 
 export async function resolvePackagedBrowserImporter(
@@ -37,7 +37,7 @@ export async function resolvePackagedBrowserImporter(
 ): Promise<NativeBrowserImporter | undefined> {
   if (!environment.isPackaged || environment.platform !== 'win32') return undefined;
   if (!environment.requestedPath) return undefined;
-  const expected = resolve(environment.resourcesPath, 'native-tools', 'mixdog-browser-import.exe');
+  const expected = resolve(environment.resourcesPath, 'native-tools', 'cactuscode-browser-import.exe');
   if (resolve(environment.requestedPath).toLowerCase() !== expected.toLowerCase()) {
     return undefined;
   }

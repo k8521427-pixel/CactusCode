@@ -49,7 +49,7 @@ const HARNESS = `
     provider: 'openai-oauth', model: 'test-model', label: 'Test model', fastCapable: true,
     modelParameterOptions: [{ id: 'serviceTier', label: 'Speed', kind: 'enum', options: [{ value: 'priority', label: 'Fast' }, { value: 'ultrafast', label: 'Ultrafast' }] }],
   };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async (request) => {
       if (request.capability === 'skillsStatus') return { value: { skills: [{ name: 'deploy', state: 'inUse' }] } };
       if (request.capability === 'getVoiceStatus') return { value: { installed: false } };
@@ -207,7 +207,7 @@ const HARNESS = `
         ),
         // The Studio's dragged ghost over a place that removes it.
         h(StudioDragGhost, { ghostRef: ghost, source: { from: 'recent', item: { kind: 'image' } }, action: 'remove' })),
-      h('div', { className: 'audit-block mixdog-settings', 'data-audit': 'settings' }, h(SkinPanel, {})),
+      h('div', { className: 'audit-block cactuscode-settings', 'data-audit': 'settings' }, h(SkinPanel, {})),
     );
   }
 
@@ -220,7 +220,7 @@ const HARNESS = `
     else if (theme.startsWith('preset:')) setActiveUserTheme(theme);
     else if (!importUserTheme(theme).ok) throw new Error('import refused');
     await frames();
-    return { theme: document.documentElement.dataset.mixdogTheme, user: document.documentElement.dataset.mixdogUserTheme ?? null };
+    return { theme: document.documentElement.dataset.cactuscodeTheme, user: document.documentElement.dataset.cactuscodeUserTheme ?? null };
   };
 
   const root = createRoot(document.getElementById('root'));
@@ -241,13 +241,13 @@ const HARNESS = `
   window.showSkin = async (plate) => {
     const html = document.documentElement;
     if (plate) {
-      html.dataset.mixdogSkin = 'glass-flow';
-      html.dataset.mixdogSkinPlate = plate;
+      html.dataset.cactuscodeSkin = 'glass-flow';
+      html.dataset.cactuscodeSkinPlate = plate;
       const vars = skinVars('glass-flow', { outerTransparency: 50, mainTransparency: 50, plate, accent: null }, plate);
       for (const [name, value] of Object.entries(vars)) html.style.setProperty(name, value);
     } else {
-      delete html.dataset.mixdogSkin;
-      delete html.dataset.mixdogSkinPlate;
+      delete html.dataset.cactuscodeSkin;
+      delete html.dataset.cactuscodeSkinPlate;
       for (const name of [...html.style].filter((name) => name.startsWith('--mx-skin-'))) html.style.removeProperty(name);
     }
     await frames();
@@ -649,20 +649,20 @@ async function openAudit(t) {
   await page.setRequestInterception(true);
   page.on('request', (request) => {
     const url = request.url();
-    const file = url.startsWith('http://mixdog.audit/') && served.get(url.slice('http://mixdog.audit/'.length));
+    const file = url.startsWith('http://cactuscode.audit/') && served.get(url.slice('http://cactuscode.audit/'.length));
     if (file)
       request.respond({
         contentType: url.endsWith('.jpg') ? 'image/jpeg' : 'application/octet-stream',
         body: Buffer.from(file),
       });
-    else if (url.startsWith('http://mixdog.audit/'))
+    else if (url.startsWith('http://cactuscode.audit/'))
       request.respond({
         contentType: 'text/html',
-        body: '<!doctype html><html data-mixdog-theme="basic"><head></head><body><div id="root"></div></body></html>',
+        body: '<!doctype html><html data-cactuscode-theme="basic"><head></head><body><div id="root"></div></body></html>',
       });
     else request.abort();
   });
-  await page.goto('http://mixdog.audit/');
+  await page.goto('http://cactuscode.audit/');
   for (const file of bundle.outputFiles.filter((entry) => entry.path.endsWith('.css'))) {
     await page.addStyleTag({ content: file.text });
   }
@@ -673,7 +673,7 @@ async function openAudit(t) {
       #root { display: block; }
       .audit-block { position: relative; width: 760px; padding: 16px; }
       .audit-block .transcript { overflow: visible !important; }
-      .audit-block.mixdog-settings { height: auto !important; max-height: none !important; overflow: visible !important; }
+      .audit-block.cactuscode-settings { height: auto !important; max-height: none !important; overflow: visible !important; }
       .audit-block .route-sheet { position: relative !important; inset: auto !important; transform: none !important; }`,
   });
   // Freeze Date.now so running-tool elapsed text cannot tick across a width boundary mid-auditPass.
@@ -786,9 +786,9 @@ const EXPECTED = [
   ['destructive button at rest', `${DANGER_BUTTON}:not(:hover)`],
   ['destructive button hovered', `${DANGER_BUTTON}:hover:not(:active)`],
   ['destructive button pressed', `${DANGER_BUTTON}:active`],
-  ['destructive button under a picture skin, at rest', `:root[data-mixdog-skin] ${DANGER_BUTTON}:not(:hover)`],
-  ['destructive button under a picture skin, hovered', `:root[data-mixdog-skin] ${DANGER_BUTTON}:hover:not(:active)`],
-  ['destructive button under a picture skin, pressed', `:root[data-mixdog-skin] ${DANGER_BUTTON}:active`],
+  ['destructive button under a picture skin, at rest', `:root[data-cactuscode-skin] ${DANGER_BUTTON}:not(:hover)`],
+  ['destructive button under a picture skin, hovered', `:root[data-cactuscode-skin] ${DANGER_BUTTON}:hover:not(:active)`],
+  ['destructive button under a picture skin, pressed', `:root[data-cactuscode-skin] ${DANGER_BUTTON}:active`],
   ['menu row', '.mx-menu .mx-menu-item:not([aria-selected="true"], :hover, :disabled)'],
   ['chosen row', '.mx-menu .mx-menu-item[aria-selected="true"]:not(:hover)'],
   ['active row', '.mx-menu .mx-menu-item:hover:not([aria-selected="true"])'],

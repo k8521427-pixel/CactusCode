@@ -11,7 +11,7 @@ const MANIFEST_BODY = JSON.stringify({ name: 'test', start_url: '/' });
 const ORIGINAL = '<p>asset content</p>'.repeat(200);
 
 async function withStaticServer(run) {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-static-validator-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-static-validator-'));
   const target = join(dir, 'index.html');
   const manifest = join(dir, 'manifest.webmanifest');
   writeFileSync(target, ORIGINAL);

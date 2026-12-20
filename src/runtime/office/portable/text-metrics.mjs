@@ -633,8 +633,8 @@ function statementSlides(boxes = []) {
 const HOLLOW_BAND = 108; // 1.5in at 72pt per inch
 
 const CARRIER_KINDS = new Set(['p:graphicFrame', 'p:pic', 'p:grpSp']);
-// The writer names a drawn vector `mixdog-svg:<svg>` and a drawn raster `mixdog-device:<kind>`; the normalizer renames the vector "Icon" once its SVG is attached.
-const DEVICE_NAME = /^(?:mixdog-svg:|mixdog-device:|Icon$)/;
+// The writer names a drawn vector `cactuscode-svg:<svg>` and a drawn raster `cactuscode-device:<kind>`; the normalizer renames the vector "Icon" once its SVG is attached.
+const DEVICE_NAME = /^(?:cactuscode-svg:|cactuscode-device:|Icon$)/;
 
 function carriesObject(content = []) {
   return content.some((shape) => CARRIER_KINDS.has(shape.kind) && !DEVICE_NAME.test(String(shape.name || '')));

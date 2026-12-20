@@ -9,7 +9,7 @@ type StepState = 'done' | 'now' | 'wait';
 
 const PHASE_STEP: Record<DesktopSshPhase, number> = { connect: 0, check: 1, install: 2, start: 3, ready: 3 };
 
-/** The progress list (C1). The Mixdog install step is shown only when the
+/** The progress list (C1). The CactusCode install step is shown only when the
  *  server actually installs; later connections skip it. */
 export function sshProgressSteps(
   phase: DesktopSshPhase,
@@ -189,7 +189,7 @@ export function SshForwardsDialog({
   );
 }
 
-/** Another Mixdog is running on the server: the user confirms stopping (or restarting) it. */
+/** Another CactusCode is running on the server: the user confirms stopping (or restarting) it. */
 export function SshDaemonDialog({
   view,
   name,

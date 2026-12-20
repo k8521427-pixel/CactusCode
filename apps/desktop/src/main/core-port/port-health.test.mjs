@@ -107,7 +107,7 @@ function rig() {
     id: 1,
     postMessage: (_channel, message, [port]) =>
       listeners.forEach((l) => {
-        l({ source: host, data: { type: 'mixdog-core-port', ...message }, ports: [port] });
+        l({ source: host, data: { type: 'cactuscode-core-port', ...message }, ports: [port] });
       }),
   });
   const bridge = { open: (o) => relay.open(webContents, o?.slot) };

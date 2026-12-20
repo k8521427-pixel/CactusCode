@@ -1,0 +1,37 @@
+[package]
+name = "cactuscode-statefile"
+version = "0.0.0"
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cactuscode-fsio = { workspace = true }
+cactuscode-rt = { workspace = true }
+cactuscode-js = { workspace = true }
+rand = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+cactuscode-workspace-hack = { version = "0.1", path = "../cactuscode-workspace-hack" }
+
+[target.'cfg(unix)'.dependencies]
+libc = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_Storage_FileSystem", "Win32_System_Threading"] }
+
+[dev-dependencies]
+base64 = { workspace = true }
+cactuscode-rt = { workspace = true, features = ["test-support", "virtual-clock"] }
+cactuscode-testkit = { workspace = true }
+sha2 = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["rt"] }
+# Every workspace crate this crate's tests build, with its test-only features, so a test build has one feature set
+# whatever packages are selected (<build-tools>\unify-test-features.py).
+cactuscode-js = { workspace = true, features = ["prefilter-probe"] }
+# Every workspace crate this crate's tests build, with its test-only features, so a test build has one feature set
+# whatever packages are selected (<build-tools>\unify-test-features.py).
+cactuscode-fsio = { workspace = true, features = ["elide-syncs"] }

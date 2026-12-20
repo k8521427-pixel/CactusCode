@@ -29,7 +29,7 @@ const PROVIDER_LABELS: Readonly<Record<string, string>> = {
   'acp-antigravity-cli': 'Antigravity ACP',
   'cursor-oauth': 'Cursor OAuth',
   'devin-oauth': 'Devin',
-  'mixdog-local': 'Local Provider',
+  'cactuscode-local': 'Local Provider',
   // Media Studio's NanoGPT lane (the key comes from a NanoGPT custom provider).
   'nano-gpt': 'NanoGPT',
   openai: 'OpenAI API',
@@ -67,7 +67,7 @@ const PROVIDER_RANKS: Readonly<Record<string, number>> = {
   deepseek: 90,
   'deepseek-api': 90,
   stepfun: 95,
-  'mixdog-local': 100,
+  'cactuscode-local': 100,
   // OpenRouter lists hundreds of models, so keep it behind every other provider.
   openrouter: 950,
 };
@@ -459,7 +459,7 @@ function providerIconKind(provider: string): ProviderIconKind {
   if (normalized === 'antigravity-oauth') return 'antigravity';
   if (normalized === 'opencode-go-oauth') return 'opencode';
   if (normalized === 'openrouter') return 'openrouter';
-  if (normalized === 'mixdog-local') return 'local';
+  if (normalized === 'cactuscode-local') return 'local';
   if (normalized.includes('deepseek')) return 'deepseek';
   if (normalized.includes('openai') || normalized.includes('codex')) return 'openai';
   if (normalized.includes('anthropic') || normalized.includes('claude')) return 'anthropic';

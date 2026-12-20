@@ -336,7 +336,7 @@
 .file-tone-pptx {
   --file-tone: var(--mx-amber-500);
 }
-:root[data-mixdog-theme="light"] .file-tone-pptx {
+:root[data-cactuscode-theme="light"] .file-tone-pptx {
   --file-tone: var(--mx-warning);
 }
 .file-tone-code {
@@ -582,7 +582,7 @@
 }
 /* Phone: previews stay inside the visible screen (notch, home bar, soft
    keyboard) on the dialog gutter, with finger-sized controls. */
-html[data-mixdog-mobile-tabs] :is(.transcript-artifact-preview, .image-lightbox) {
+html[data-cactuscode-mobile-tabs] :is(.transcript-artifact-preview, .image-lightbox) {
   max-width: calc(100vw - 2 * max(var(--mx-dialog-inset), env(safe-area-inset-left, 0px)));
   max-height: calc(
     var(--mx-visible-height, 100dvh) -
@@ -590,7 +590,7 @@ html[data-mixdog-mobile-tabs] :is(.transcript-artifact-preview, .image-lightbox)
     max(var(--mx-dialog-inset), env(safe-area-inset-bottom, 0px))
   );
 }
-html[data-mixdog-mobile-tabs] .image-lightbox {
+html[data-cactuscode-mobile-tabs] .image-lightbox {
   width: calc(100vw - 2 * max(var(--mx-dialog-inset), env(safe-area-inset-left, 0px)));
   height: calc(
     var(--mx-visible-height, 100dvh) -
@@ -598,14 +598,14 @@ html[data-mixdog-mobile-tabs] .image-lightbox {
     max(var(--mx-dialog-inset), env(safe-area-inset-bottom, 0px))
   );
 }
-html[data-mixdog-mobile-tabs] .transcript-artifact-preview {
+html[data-cactuscode-mobile-tabs] .transcript-artifact-preview {
   padding-top: calc(var(--mx-touch) + 8px);
 }
-html[data-mixdog-mobile-tabs] .transcript-artifact-preview > :is(img, video) {
+html[data-cactuscode-mobile-tabs] .transcript-artifact-preview > :is(img, video) {
   max-width: 100%;
   max-height: calc(var(--mx-visible-height, 100dvh) - 120px);
 }
-html[data-mixdog-mobile-tabs]
+html[data-cactuscode-mobile-tabs]
   :is(.transcript-artifact-preview > .icon-button, .image-lightbox-toolbar .icon-button, .image-lightbox-nav) {
   min-width: var(--mx-touch);
   min-height: var(--mx-touch);
@@ -1214,11 +1214,11 @@ html[data-mixdog-mobile-tabs]
 }
 /* Default light look: on their own washes the status inks fall short (4.25:1 and 3.99:1), so the counts take the
    inks and washes the theme guard fits for them. A colour theme is fitted by that guard and a skin brings its own. */
-:root[data-mixdog-theme="light"]:not([data-mixdog-user-theme]):not([data-mixdog-skin]) .tool-diff-counts > i {
+:root[data-cactuscode-theme="light"]:not([data-cactuscode-user-theme]):not([data-cactuscode-skin]) .tool-diff-counts > i {
   --mx-diff-added-fill: color-mix(in srgb, #077528 17%, transparent);
   color: #066b25;
 }
-:root[data-mixdog-theme="light"]:not([data-mixdog-user-theme]):not([data-mixdog-skin]) .tool-diff-counts > em {
+:root[data-cactuscode-theme="light"]:not([data-cactuscode-user-theme]):not([data-cactuscode-skin]) .tool-diff-counts > em {
   --mx-diff-removed-fill: color-mix(in srgb, #c8201f 14%, transparent);
   color: #b61d1c;
 }

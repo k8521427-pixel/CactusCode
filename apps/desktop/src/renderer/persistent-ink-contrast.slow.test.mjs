@@ -29,10 +29,10 @@ async function marksPage(t) {
       page.evaluate(
         ({ mode, skin, phone }) => {
           const root = document.documentElement;
-          root.dataset.mixdogTheme = mode;
-          if (skin) root.dataset.mixdogSkin = skin;
-          else delete root.dataset.mixdogSkin;
-          root.toggleAttribute('data-mixdog-mobile-tabs', phone);
+          root.dataset.cactuscodeTheme = mode;
+          if (skin) root.dataset.cactuscodeSkin = skin;
+          else delete root.dataset.cactuscodeSkin;
+          root.toggleAttribute('data-cactuscode-mobile-tabs', phone);
         },
         { mode, skin, phone }
       ),

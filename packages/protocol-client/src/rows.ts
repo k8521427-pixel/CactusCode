@@ -210,7 +210,7 @@ function envelopeExecution(envelope: string): Obj | null {
       .replaceAll('&amp;', '&') ?? '';
   const id = field('task-id');
   const summary = field('summary');
-  // A check-in's envelope says `running`; its delivery's status is `check-in` (mixdog-tools `CHECK_IN_STATUS`).
+  // A check-in's envelope says `running`; its delivery's status is `check-in` (cactuscode-tools `CHECK_IN_STATUS`).
   const status =
     field('status') === 'running' && summary.startsWith('Check-in, not a completion: ') ? 'check-in' : field('status');
   if (!id || !summary || !/^(completed|failed|cancelled|check-in)$/.test(status)) return null;

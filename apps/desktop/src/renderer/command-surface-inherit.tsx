@@ -88,7 +88,7 @@ export function InheritBody({
   // The heir's route starts as the session's own and is the user's to change.
   const [picked, setPicked] = useState<{ sessionId: string; route: DesktopModelSelection } | null>(null);
   const [chosenMode, setChosenMode] = useState<'original' | 'compact'>('original');
-  const { values } = useSidebarReferences(window.mixdogDesktop, INHERIT_REFERENCE_KEYS, true);
+  const { values } = useSidebarReferences(window.cactuscodeDesktop, INHERIT_REFERENCE_KEYS, true);
   // Configured providers only, built exactly like the Schedules editor.
   const models = useMemo(
     () => filterConfiguredModels(normalizeModelOptions(values.quickProviderModels), values.providerSetup),

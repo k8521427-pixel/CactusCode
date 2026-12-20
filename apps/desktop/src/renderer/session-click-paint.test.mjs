@@ -16,7 +16,7 @@ async function clickScenario(t, { mobile, warm }) {
   const doc = pane.dom.window.document;
   pane.defaultSessionLaneStore.apply(laneSnapshot('a'));
   if (warm) pane.defaultSessionLaneStore.apply(laneSnapshot('b'));
-  pane.dom.window.mixdogDesktop = {
+  pane.dom.window.cactuscodeDesktop = {
     prefetchSession: () => new Promise(() => {}),
     // The island's entry read: an empty review, answered at once.
     invokeCapability: async () => ({
@@ -24,7 +24,7 @@ async function clickScenario(t, { mobile, warm }) {
     }),
   };
   t.after(() => {
-    delete pane.dom.window.mixdogDesktop;
+    delete pane.dom.window.cactuscodeDesktop;
   });
   // One animation frame: every callback queued before it, in order.
   const runFrames = () =>
@@ -169,9 +169,9 @@ test('a reused pane lets the outgoing full snapshot go once its cold handoff end
   const pane = await installPhonePaneDom(t, { mobile: false });
   const store = pane.defaultSessionLaneStore;
   const doc = pane.dom.window.document;
-  pane.dom.window.mixdogDesktop = { prefetchSession: () => new Promise(() => {}) };
+  pane.dom.window.cactuscodeDesktop = { prefetchSession: () => new Promise(() => {}) };
   t.after(() => {
-    delete pane.dom.window.mixdogDesktop;
+    delete pane.dom.window.cactuscodeDesktop;
   });
   const settle = async () => {
     for (let round = 0; round < 10; round += 1) {
@@ -213,9 +213,9 @@ test('a reused pane lets the outgoing full snapshot go once its cold handoff end
 test('PC: a pane switching to a session whose lane is not read keeps the conversation it shows until the lane lands', async (t) => {
   const pane = await installPhonePaneDom(t, { mobile: false });
   const { PanePresentationContext } = await import('./pane-presentation.ts');
-  pane.dom.window.mixdogDesktop = { prefetchSession: () => new Promise(() => {}) };
+  pane.dom.window.cactuscodeDesktop = { prefetchSession: () => new Promise(() => {}) };
   t.after(() => {
-    delete pane.dom.window.mixdogDesktop;
+    delete pane.dom.window.cactuscodeDesktop;
   });
   const sessionId = 'cold-lane-hold';
   pane.defaultSessionLaneStore.setShownSessionIds([sessionId]);
@@ -270,7 +270,7 @@ test('PC: a cold handover is not held for contextStatus; the real rail portal pa
 
   const contextRequests = [];
   const resolversBySession = new Map();
-  win.mixdogDesktop = {
+  win.cactuscodeDesktop = {
     rendererDiagnostic: noop,
     listProviderModels: async () => [],
     sessionStreamPosition: async () => ({ epoch: 'unfed', seq: 1, order: 1 }),
@@ -290,7 +290,7 @@ test('PC: a cold handover is not held for contextStatus; the real rail portal pa
     },
   };
   t.after(() => {
-    delete win.mixdogDesktop;
+    delete win.cactuscodeDesktop;
   });
 
   const resolveNextContext = async (sessionId, value) => {

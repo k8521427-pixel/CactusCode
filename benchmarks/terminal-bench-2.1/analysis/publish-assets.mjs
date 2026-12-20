@@ -149,7 +149,7 @@ for (const [key, entry, f] of summary) {
         const dirty = runtime.sourceDirty === null || runtime.sourceDirty === undefined
             ? 'unknown'
             : String(runtime.sourceDirty);
-        console.log(`  source   commit ${short(runtime.sourceCommit)} (dirty ${dirty}), bundle ${short(runtime.bundleSha256)}, mixdog ${runtime.mixdogVersion || 'n/a'}`);
+        console.log(`  source   commit ${short(runtime.sourceCommit)} (dirty ${dirty}), bundle ${short(runtime.bundleSha256)}, cactuscode ${runtime.cactuscodeVersion || 'n/a'}`);
         if (runtime.sourceDirty) {
             console.log('           WARNING: tree differed from HEAD — this run is NOT attributable to a commit');
         }

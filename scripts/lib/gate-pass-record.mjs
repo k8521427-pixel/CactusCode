@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { linkSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const GATE_PASS_FILENAME = 'mixdog-gate-passes.json';
+const GATE_PASS_FILENAME = 'cactuscode-gate-passes.json';
 const SHA_RE = /^[0-9a-f]{40}$/;
 const DEFAULT_MAX_ENTRIES = 50;
 

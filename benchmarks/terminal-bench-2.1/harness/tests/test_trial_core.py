@@ -17,13 +17,13 @@ from harness.trial_core import TrialCoreError, trial_core
 
 class TrialCoreTests(unittest.TestCase):
     def _env(self, root: Path, *, prebake_bundle: str | None) -> dict[str, str]:
-        bundle = root / "mixdogd-linux-x64.tgz"
+        bundle = root / "cactusd-linux-x64.tgz"
         bundle.write_bytes(b"core build one")
-        prebake = root / "mixdog-core-prebake.tar.gz"
+        prebake = root / "cactuscode-core-prebake.tar.gz"
         if prebake_bundle is not None:
             prebake.write_bytes(b"prebake")
             (root / "prebake.json").write_text(json.dumps({"bundleSha256": prebake_bundle}), encoding="utf-8")
-        return {"MIXDOG_TB_CORE_BUNDLE": str(bundle), "MIXDOG_TB_PREBAKE_TAR": str(prebake)}
+        return {"CACTUSCODE_TB_CORE_BUNDLE": str(bundle), "CACTUSCODE_TB_PREBAKE_TAR": str(prebake)}
 
     def test_the_identity_is_the_bundle_digest(self) -> None:
         sha = hashlib.sha256(b"core build one").hexdigest()
@@ -44,7 +44,7 @@ class TrialCoreTests(unittest.TestCase):
     def test_a_missing_bundle_is_refused(self) -> None:
         with tempfile.TemporaryDirectory() as raw:
             with self.assertRaisesRegex(TrialCoreError, "prebake-rust.ps1"):
-                trial_core({"MIXDOG_TB_CORE_BUNDLE": str(Path(raw) / "absent.tgz")})
+                trial_core({"CACTUSCODE_TB_CORE_BUNDLE": str(Path(raw) / "absent.tgz")})
 
 
 if __name__ == "__main__":

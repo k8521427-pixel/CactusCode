@@ -1,26 +1,26 @@
 import { earlyUiT } from './early-ui-i18n';
 
 export const REMOTE_PAIRING_STORAGE_KEYS = {
-  token: 'mixdog.remote-token',
-  server: 'mixdog.remote-server',
-  paired: 'mixdog.remote-paired',
-  browserId: 'mixdog.remote-browser-id',
-  e2eePublicKey: 'mixdog.remote-e2ee-public-key',
-  e2eeSecret: 'mixdog.remote-e2ee-secret',
+  token: 'cactuscode.remote-token',
+  server: 'cactuscode.remote-server',
+  paired: 'cactuscode.remote-paired',
+  browserId: 'cactuscode.remote-browser-id',
+  e2eePublicKey: 'cactuscode.remote-e2ee-public-key',
+  e2eeSecret: 'cactuscode.remote-e2ee-secret',
   // Which desktop this container belongs to. A routing label, never a
   // credential: the installed app launches at /d/<deviceId>/ and needs it to
   // know whom to ask for approval.
-  device: 'mixdog.remote-device',
-  claim: 'mixdog.remote-claim',
+  device: 'cactuscode.remote-device',
+  claim: 'cactuscode.remote-claim',
   // When an approval last succeeded here. A credential rejected right after one
   // is a real failure, not something to paper over by asking again in a loop.
-  approvedAt: 'mixdog.remote-approved-at',
+  approvedAt: 'cactuscode.remote-approved-at',
   // Which linked file (path and conversation) each held file-grant token
   // names, so a token restored after a reload can be granted again.
-  fileGrants: 'mixdog.remote-file-grants',
+  fileGrants: 'cactuscode.remote-file-grants',
   // The public half of the device key made for this pairing; the key itself is
   // in the pairing's durable record. A record that lost it gets no other.
-  deviceKey: 'mixdog.remote-device-key',
+  deviceKey: 'cactuscode.remote-device-key',
 } as const;
 
 /** Per-PC pairing state. Everything here belongs to ONE desktop on ONE relay
@@ -76,7 +76,7 @@ export function migrateLegacyRemotePairing(
 
 const REMOTE_DEVICE_ID = /^[0-9a-f-]{8,64}$/u;
 const REMOTE_CLIENT_CREDENTIAL = /^[0-9a-f]{32,128}$/u;
-const DEVICE_COOKIE_NAME = 'mixdog_device';
+const DEVICE_COOKIE_NAME = 'cactuscode_device';
 
 /** The per-browser credential format the relay mints on registration and approval. */
 export function isRemoteClientCredential(value: string): boolean {

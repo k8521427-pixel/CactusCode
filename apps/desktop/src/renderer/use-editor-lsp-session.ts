@@ -23,7 +23,7 @@ import { currentRemoteConnectionState, subscribeRemoteConnectionState } from './
 
 type EditorInstance = import('monaco-editor').editor.IStandaloneCodeEditor;
 
-const REMOTE_RECONNECTED_EVENT = 'mixdog:remote-reconnected';
+const REMOTE_RECONNECTED_EVENT = 'cactuscode:remote-reconnected';
 
 let nextLspAttachmentSeq = 0;
 
@@ -58,7 +58,7 @@ export function useEditorLspSession({
   onOutline(rows: EditorOutlineItem[]): void;
   onLanguageError(reason: unknown): void;
 }) {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   const readModel = useCallback(
     () => editorRef.current?.getModel() ?? modelRef?.current ?? null,
     [editorRef, modelRef]

@@ -159,8 +159,8 @@ export function createSessionStates(connection: DirectContext['connection'], lan
         emit({ sessionId, snapshot: null } as unknown as DesktopSessionStateUpdate)
       );
       if (released.length > 0) {
-        globalThis.window?.mixdogDesktop?.perfLog?.(
-          `[mixdog-lane] baseline released count=${released.length} visible=${ids.length} ids=${released
+        globalThis.window?.cactuscodeDesktop?.perfLog?.(
+          `[cactuscode-lane] baseline released count=${released.length} visible=${ids.length} ids=${released
             .slice(0, 6)
             .map((sessionId) => sessionId.slice(-8))
             .join(',')}`

@@ -297,7 +297,7 @@
   max-height: 320px;
   overflow: auto;
 }
-html[data-mixdog-mobile-tabs] .agent-room-picks {
+html[data-cactuscode-mobile-tabs] .agent-room-picks {
   max-height: none;
   overflow: visible;
 }
@@ -473,33 +473,33 @@ html[data-mixdog-mobile-tabs] .agent-room-picks {
 }
 
 /* Phones: every control a 44px target, bigger faces. */
-html[data-mixdog-mobile-tabs] .agent-room-icon-button {
+html[data-cactuscode-mobile-tabs] .agent-room-icon-button {
   width: 44px;
   height: 44px;
 }
-html[data-mixdog-mobile-tabs] .agent-room-member {
+html[data-cactuscode-mobile-tabs] .agent-room-member {
   min-height: 52px;
 }
-html[data-mixdog-mobile-tabs] .agent-room-member > .agent-room-face {
+html[data-cactuscode-mobile-tabs] .agent-room-member > .agent-room-face {
   width: 38px;
   height: 38px;
 }
-html[data-mixdog-mobile-tabs] .agent-room-continue,
-html[data-mixdog-mobile-tabs] .agent-room-pick {
+html[data-cactuscode-mobile-tabs] .agent-room-continue,
+html[data-cactuscode-mobile-tabs] .agent-room-pick {
   min-height: 44px;
 }
 /* "추가" keeps its small look; its hit frame reaches the touch minimum
    (the Routines rows' pseudo-element frame). */
-html[data-mixdog-mobile-tabs] .agent-room-panel-body .conn-group-head > .conn-btn {
+html[data-cactuscode-mobile-tabs] .agent-room-panel-body .conn-group-head > .conn-btn {
   position: relative;
   min-width: var(--mx-touch-main);
 }
-html[data-mixdog-mobile-tabs] .agent-room-panel-body .conn-group-head > .conn-btn::after {
+html[data-cactuscode-mobile-tabs] .agent-room-panel-body .conn-group-head > .conn-btn::after {
   content: "";
   position: absolute;
   inset: min(0px, calc((100% - var(--mx-touch-main)) / 2));
 }
-html[data-mixdog-mobile-tabs] .agent-room-stepper > button {
+html[data-cactuscode-mobile-tabs] .agent-room-stepper > button {
   min-width: 44px;
   min-height: 44px;
 }

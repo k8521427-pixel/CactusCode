@@ -1,14 +1,14 @@
 #!/usr/bin/env node
-// Contract digests for a benchmark run, read from the Rust core (`mixdogd`): the K1 replacement of
+// Contract digests for a benchmark run, read from the Rust core (`cactusd`): the K1 replacement of
 // contract-hash.mjs, which loaded Node's provider request builders and tool schemas.
 //
 // A preset fingerprint pins the dataset, suite, and routes, never the prompt surface. These digests say
-// which contract produced a report. Each route is a thread started the way `mixdogd exec` starts it
+// which contract produced a report. Each route is a thread started the way `cactusd exec` starts it
 // (headless profile, web search on, memory off, no delegation); `tools/toolsStatus` with `snapshot` then
 // returns what that thread's first send would put on the wire: the session's tool catalog and active
 // tools, the request's system texts and tools, and the body the route's codec encodes. The hashes are of
-// those, so they pin the request body the Rust provider crates (mixdog-ai) build. The digest has Node's
-// shape plus `source: 'mixdogd'`; its hashes are the Rust core's own and are not comparable with a
+// those, so they pin the request body the Rust provider crates (cactuscode-ai) build. The digest has Node's
+// shape plus `source: 'cactusd'`; its hashes are the Rust core's own and are not comparable with a
 // Node-sourced digest of the same route.
 import { createHash } from 'node:crypto';
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
@@ -123,7 +123,7 @@ export function digestFromSnapshots(repoRoot, workflow, routes) {
   const promptContractPayload = promptPayloads.join('\n\0\n');
   return {
     schemaVersion: 2,
-    source: 'mixdogd',
+    source: 'cactusd',
     workflow,
     disabledTools: primary.disabledTools,
     rulesHash: rules.hash,
@@ -145,7 +145,7 @@ export function digestFromSnapshots(repoRoot, workflow, routes) {
   };
 }
 
-/** The `thread/start` params of `mixdogd exec` (exec/run.rs `thread_start_params`) with the harness's flags (`--web-search`). */
+/** The `thread/start` params of `cactusd exec` (exec/run.rs `thread_start_params`) with the harness's flags (`--web-search`). */
 export function execThreadParams(route, cwd, workflow) {
   return {
     kind: 'task',
@@ -173,7 +173,7 @@ export async function collectRouteSnapshots({ bin, workflow = 'headless', provid
     ...(fallbackProvider || fallbackModel ? [{ id: 'leadFallback', provider: fallbackProvider, model: fallbackModel }] : []),
   ];
   const { startCore } = await import('../../../scripts/rust-core/lib/core-session.mjs');
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-tb-contract-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-tb-contract-'));
   let core;
   try {
     core = await startCore({
@@ -198,8 +198,8 @@ export async function buildContractDigest({ repoRoot = REPO_ROOT, workflow = 'he
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url))) {
   const argv = process.argv;
-  const bin = optionValue(argv, '--mixdogd', process.env.MIXDOGD_BIN || '');
-  if (!bin) throw new Error('pass --mixdogd <path to the mixdogd binary> or set MIXDOGD_BIN');
+  const bin = optionValue(argv, '--cactusd', process.env.CACTUSD_BIN || '');
+  if (!bin) throw new Error('pass --cactusd <path to the cactusd binary> or set CACTUSD_BIN');
   const digest = await buildContractDigest({
     bin: resolve(bin),
     provider: optionValue(argv, '--provider'),

@@ -133,7 +133,7 @@ export function screenHelperPanel(
 /** Set the first time the notice is due for a PC, never cleared. Relay pages of
  *  every PC share one origin's storage, so the flag is namespaced by the
  *  connected PC's id (as the pairing keys are). */
-export const SCREEN_HELPER_NOTICE_KEY = 'mixdog.remote-screen.access-notice.v1';
+export const SCREEN_HELPER_NOTICE_KEY = 'cactuscode.remote-screen.access-notice.v1';
 
 export type ScreenHelperNoticeStorage = Pick<Storage, 'getItem' | 'setItem'>;
 

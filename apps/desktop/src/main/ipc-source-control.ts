@@ -58,7 +58,7 @@ export function registerSourceControlIpc({
     const temp = typeof app.getPath === 'function' ? app.getPath('temp') : '';
     if (!temp) throw new Error('Unable to open image: no temporary directory.');
     // A fresh private folder: a shared temp folder's fixed name could be pre-created, or hold a link, by another local user.
-    const directory = await mkdtemp(join(temp, 'mixdog-attachments-'));
+    const directory = await mkdtemp(join(temp, 'cactuscode-attachments-'));
     const digest = createHash('sha256').update(image.bytes).digest('hex').slice(0, 16);
     const file = join(directory, `${attachmentImageBaseName(name)}-${digest}.${image.extension}`);
     await writeFile(file, image.bytes, { mode: 0o600 });

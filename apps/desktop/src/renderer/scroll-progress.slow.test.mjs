@@ -225,8 +225,8 @@ test('desktop: no scroll-driven animation, fades follow the scroller over the fo
 
 test('phone layout: no scroll-driven animation, fades follow the scroller over the former ranges', async (t) => {
   const { page } = await fixture(t);
-  await page.evaluate(() => document.documentElement.setAttribute('data-mixdog-mobile-tabs', ''));
-  t.after(() => page.evaluate(() => document.documentElement.removeAttribute('data-mixdog-mobile-tabs')));
+  await page.evaluate(() => document.documentElement.setAttribute('data-cactuscode-mobile-tabs', ''));
+  t.after(() => page.evaluate(() => document.documentElement.removeAttribute('data-cactuscode-mobile-tabs')));
   check('phone', await measure(page));
   assert.deepEqual(await page.evaluate('scrollDriven()'), NONE, 'phone: no scroll-driven animation');
 });

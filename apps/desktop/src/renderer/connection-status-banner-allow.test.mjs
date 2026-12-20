@@ -22,7 +22,7 @@ test('a server window’s notices are information only: a sign-in notice has no 
     },
     getConnectionLink: () => Promise.resolve({ state: { status: 'connected' } }),
   };
-  dom.window.mixdogDesktop = api;
+  dom.window.cactuscodeDesktop = api;
   useConnectionsCore(api);
   globalThis.window = dom.window;
   await act(async () => dom.root.render(React.createElement(ConnectionStatusBanner)));

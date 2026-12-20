@@ -83,7 +83,7 @@ test('Goal tab controls stay in one visible row under the task list', async (t) 
     { width: 390, mobile: true },
   ]) {
     await page.setViewport({ width, height: 760 });
-    await page.setContent(`<!doctype html><html ${mobile ? 'data-mixdog-mobile-tabs' : ''}><head><style>
+    await page.setContent(`<!doctype html><html ${mobile ? 'data-cactuscode-mobile-tabs' : ''}><head><style>
       :root {
         --mx-icon-md: 16px;
         --mx-font-category: 15px; --mx-font-minor: 14px; --mx-font-meta: 13px;
@@ -350,7 +350,7 @@ async function openStopConfirmation(t) {
         import { createRoot } from 'react-dom/client';
         import { SessionGoalIsland } from './SessionGoalIsland.tsx';
         window.__calls = [];
-        window.mixdogDesktop = {
+        window.cactuscodeDesktop = {
           invokeCapability: async (request) => {
             window.__calls.push(request);
             return { value: { ok: true } };

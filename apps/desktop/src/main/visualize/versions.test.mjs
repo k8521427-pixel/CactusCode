@@ -41,7 +41,7 @@ setCoreLocalPages(
 );
 
 function workspace() {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-visualize-versions-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-visualize-versions-'));
   const cwd = join(root, 'project');
   const store = join(root, 'app-data', 'visualize-versions');
   mkdirSync(join(cwd, 'site', 'css'), { recursive: true });

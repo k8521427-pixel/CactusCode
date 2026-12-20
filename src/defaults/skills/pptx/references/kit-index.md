@@ -124,7 +124,7 @@ const SPEC = { badge, callout, chevrons, stat, table, structure, cards } each { 
 function spec(name) { … } // returns { slots, variants, … }
 // A spec carrier signs its shape: the receipt reads the name back (composition.md §9) and reports per slide and per deck
 // how many of each carrier the deck holds, in which variants, and whether their anatomy (type size and face) stayed one.
-const specName = (name, variant = '') => `mixdog-spec:${name}${variant ? `:${variant}` : ''}`;
+const specName = (name, variant = '') => `cactuscode-spec:${name}${variant ? `:${variant}` : ''}`;
 // tone: the field + type pair a toned carrier takes — neutral ink on tint, accent the mark form of the accent with the
 // type that reads on it (Kakao's yellow pill carries dark type; a blue one white), a state its word on its weak field
 // (direction.md §5: the solid form never sits under type).

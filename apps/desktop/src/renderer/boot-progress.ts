@@ -136,7 +136,7 @@ let shared: BootReportStore | undefined;
 function useBootReport(): BootReport {
   const remote = isRemoteHostRenderer();
   shared ??= createBootReportStore(
-    typeof window === 'undefined' ? undefined : (window as { mixdogCorePort?: CorePortBridge }).mixdogCorePort
+    typeof window === 'undefined' ? undefined : (window as { cactuscodeCorePort?: CorePortBridge }).cactuscodeCorePort
   );
   const store = shared;
   return useSyncExternalStore(

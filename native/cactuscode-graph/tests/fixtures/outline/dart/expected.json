@@ -1,0 +1,135 @@
+[
+  {
+    "name": "package:demo/a.dart",
+    "symbolType": "module",
+    "isImport": true,
+    "isExported": false,
+    "cactuscodeKind": "import"
+  },
+  {
+    "name": "./local.dart",
+    "symbolType": "module",
+    "isImport": true,
+    "isExported": false,
+    "cactuscodeKind": "import"
+  },
+  {
+    "name": "package:demo/a.dart",
+    "symbolType": "module",
+    "isImport": true,
+    "isExported": true,
+    "cactuscodeKind": "import"
+  },
+  {
+    "name": "sample.g.dart",
+    "symbolType": "module",
+    "isImport": true,
+    "isExported": false,
+    "cactuscodeKind": "import"
+  },
+  {
+    "name": "User",
+    "symbolType": "class",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "class"
+  },
+  {
+    "name": "greet",
+    "symbolType": "method",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "method"
+  },
+  {
+    "name": "label",
+    "symbolType": "method",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "method"
+  },
+  {
+    "name": "label",
+    "symbolType": "method",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "method"
+  },
+  {
+    "name": "+",
+    "symbolType": "method",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "method"
+  },
+  {
+    "name": "_secret",
+    "symbolType": "method",
+    "isImport": false,
+    "isExported": false,
+    "cactuscodeKind": "method"
+  },
+  {
+    "name": "Loggable",
+    "symbolType": "class",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "mixin"
+  },
+  {
+    "name": "log",
+    "symbolType": "method",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "method"
+  },
+  {
+    "name": "Status",
+    "symbolType": "enum",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "enum"
+  },
+  {
+    "name": "StatusX",
+    "symbolType": "class",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "extension"
+  },
+  {
+    "name": "isReady",
+    "symbolType": "method",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "method"
+  },
+  {
+    "name": "_Hidden",
+    "symbolType": "class",
+    "isImport": false,
+    "isExported": false,
+    "cactuscodeKind": "class"
+  },
+  {
+    "name": "add",
+    "symbolType": "function",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "function"
+  },
+  {
+    "name": "_privateTopLevel",
+    "symbolType": "function",
+    "isImport": false,
+    "isExported": false,
+    "cactuscodeKind": "function"
+  },
+  {
+    "name": "_PrivateMixin",
+    "symbolType": "class",
+    "isImport": false,
+    "isExported": false,
+    "cactuscodeKind": "mixin"
+  }
+]

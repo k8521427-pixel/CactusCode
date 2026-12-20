@@ -34,7 +34,7 @@ export const ExtensionsPane = memo(function ExtensionsPane({
     setCreateOpen(false);
     onSectionChange('plugins');
   });
-  const api = window.mixdogDesktop ?? {};
+  const api = window.cactuscodeDesktop ?? {};
   // The header's + belongs to the VISIBLE section: switching tabs drops a
   // half-filled form instead of carrying it into a different resource kind.
   // biome-ignore lint/correctness/useExhaustiveDependencies: section is the trigger: the form closes when the visible section changes.

@@ -12,7 +12,7 @@ globalThis.React = React;
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
 // Dev Electron window: served over http://localhost with a native desktop bridge.
-window.mixdogDesktop = { bootContext: { bootId: 'dev-boot-1' } };
+window.cactuscodeDesktop = { bootContext: { bootId: 'dev-boot-1' } };
 
 const { createRoot } = await import('react-dom/client');
 const { contentLocalStorage, purgeRemoteConversationCaches } = await import('./remote-conversation-privacy.ts');
@@ -73,7 +73,7 @@ const dreaminaReadyLane = {
 
 function clearAllStorage() {
   window.localStorage.clear();
-  contentLocalStorage().removeItem('mixdog.studio-draft.v1');
+  contentLocalStorage().removeItem('cactuscode.studio-draft.v1');
 }
 
 test('reloading in dev Electron restores the last kind and each kind’s last model, even when a lane catalog loads late', async () => {
@@ -139,9 +139,9 @@ test('reloading in dev Electron restores the last kind and each kind’s last mo
   }
 
   // In dev Electron, both the draft metadata and route preference land in localStorage and survive startup checks.
-  assert.ok(window.localStorage.getItem('mixdog.studio-draft.v1'), 'dev Electron persists mixdog.studio-draft.v1');
+  assert.ok(window.localStorage.getItem('cactuscode.studio-draft.v1'), 'dev Electron persists cactuscode.studio-draft.v1');
   purgeRemoteConversationCaches(window.localStorage, window.sessionStorage, undefined);
-  assert.ok(window.localStorage.getItem('mixdog.studio-draft.v1'), 'startup purge leaves dev Electron draft intact');
+  assert.ok(window.localStorage.getItem('cactuscode.studio-draft.v1'), 'startup purge leaves dev Electron draft intact');
   pushedDefaults.length = 0;
 
   // Session 2: Dreamina catalog is still loading while Gemini is already ready.

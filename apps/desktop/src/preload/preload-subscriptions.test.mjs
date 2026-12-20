@@ -19,12 +19,12 @@ const contextBridge = {
   exposeInMainWorld: (name, api) => exposed.set(name, api),
 };
 
-globalThis.__mixdogPreloadTestElectron = { contextBridge, ipcRenderer };
+globalThis.__cactuscodePreloadTestElectron = { contextBridge, ipcRenderer };
 registerHooks({
   resolve: (specifier, context, next) =>
     specifier === 'electron'
       ? {
-          url: 'data:text/javascript,export const { contextBridge, ipcRenderer } = globalThis.__mixdogPreloadTestElectron;',
+          url: 'data:text/javascript,export const { contextBridge, ipcRenderer } = globalThis.__cactuscodePreloadTestElectron;',
           shortCircuit: true,
         }
       : next(specifier, context),
@@ -42,9 +42,9 @@ const emit = (channel, payload) => {
 
 test('preload bridges return working unsubscribe functions that remove their ipcRenderer listeners', () => {
   const cases = [
-    ['mixdogBrowserLogin', 'onState', 'browser-login-state', { status: 'open' }],
-    ['mixdogTransportPeer', 'onCommand', 'remote-transport-peer:command', { type: 'ping' }],
-    ['mixdogWebrtcSender', 'onCommand', REMOTE_WEBRTC_SENDER_IPC.command, { type: 'stop' }],
+    ['cactuscodeBrowserLogin', 'onState', 'browser-login-state', { status: 'open' }],
+    ['cactuscodeTransportPeer', 'onCommand', 'remote-transport-peer:command', { type: 'ping' }],
+    ['cactuscodeWebrtcSender', 'onCommand', REMOTE_WEBRTC_SENDER_IPC.command, { type: 'stop' }],
   ];
   for (const [globalName, method, channel, sample] of cases) {
     const bridge = exposed.get(globalName);

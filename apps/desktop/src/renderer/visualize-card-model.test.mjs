@@ -451,7 +451,7 @@ test('outside-root exact targets never match a relative lead tab of the same suf
     false,
     'the host matches an outside file by its full path only'
   );
-  globalThis.window = { mixdogRemoteServer: 'pc' };
+  globalThis.window = { cactuscodeRemoteServer: 'pc' };
   try {
     assert.equal(
       sameTarget('preview.html', worktreeTarget, true),

@@ -73,30 +73,30 @@
 @media (min-width: 761px) {
   /* The joined desktop sheets: the chat's own frame stops above the dock row,
      and the dock floats one sheet gap below it instead of beside it. */
-  :root:not([data-mixdog-mobile-tabs]):not([data-surface-expanded][data-surface-expanded][data-surface-expanded])
+  :root:not([data-cactuscode-mobile-tabs]):not([data-surface-expanded][data-surface-expanded][data-surface-expanded])
     .main-panel[data-inline-dock="true"][data-inline-dock][data-inline-dock][data-inline-dock]
     .pane-cell[data-dock-placement="bottom"]::before,
-  :root:not([data-mixdog-mobile-tabs]):not([data-surface-expanded][data-surface-expanded][data-surface-expanded])
+  :root:not([data-cactuscode-mobile-tabs]):not([data-surface-expanded][data-surface-expanded][data-surface-expanded])
     .main-panel[data-inline-dock="true"][data-inline-dock][data-inline-dock][data-inline-dock]
     .pane-cell[data-dock-placement="bottom"]::after {
     grid-row: 1 / 5;
   }
   /* Holds exactly the row the inline dock took: its gap plus the frame's 1px
      side above it, less the ring it reached into on the outer edge. */
-  :root:not([data-mixdog-mobile-tabs]) .pane-cell[data-dock-placement="bottom"] > .pane-side-dock-spacer {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-cell[data-dock-placement="bottom"] > .pane-side-dock-spacer {
     margin: calc(var(--mx-sheet-gap) + 1px) 0 calc(-1px * var(--edge-bottom, 1)) 0;
   }
   /* While the cells draw the frame (pane-layout.css --frame) the dock reaches
      into the ring with the sheet, and its gap keeps 1px more for the frame's
      bottom side above it. */
-  :root:not([data-mixdog-mobile-tabs])
+  :root:not([data-cactuscode-mobile-tabs])
     .pane-cell[data-dock-placement="bottom"]
     > .pane-side-dock[data-open="true"]:not([data-overlay="true"]):not([data-expanded="true"]) {
     margin: calc(var(--mx-sheet-gap) + 1px * var(--frame, 0) * var(--no-bottom, 0))
       calc(-1px * var(--frame, 0) * var(--edge-right, 0)) calc(-1px * var(--frame, 0) * var(--edge-bottom, 0))
       calc(-1px * var(--frame, 0) * var(--edge-left, 0));
   }
-  :root:not([data-mixdog-mobile-tabs]):not([data-surface-expanded][data-surface-expanded][data-surface-expanded])
+  :root:not([data-cactuscode-mobile-tabs]):not([data-surface-expanded][data-surface-expanded][data-surface-expanded])
     .main-panel[data-inline-dock="true"][data-inline-dock][data-inline-dock][data-inline-dock]
     .pane-split-row
     > .pane-split-cell:first-child

@@ -182,7 +182,7 @@ test('the built sender document carries a closed CSP before its script; the dev 
 });
 
 test('the Vite plugin stamps a build and strips the dev server', () => {
-  const html = '<head><!--mixdog-sender-csp--></head>';
+  const html = '<head><!--cactuscode-sender-csp--></head>';
   const stamped = (command, source = html) => {
     const plugin = remoteWebrtcSenderCspPlugin();
     plugin.configResolved({ command });

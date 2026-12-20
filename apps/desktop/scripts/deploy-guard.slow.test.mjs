@@ -48,7 +48,7 @@ const base = async (t, prefix) => {
 };
 
 test('one deploy at a time per install: the claim names its holder, its worker keeps it, and it frees itself when they end', async (t) => {
-  const claim = join(await base(t, 'mixdog-deploy-claim-'), 'Mixdog.deploy-lock.json');
+  const claim = join(await base(t, 'cactuscode-deploy-claim-'), 'CactusCode.deploy-lock.json');
   const front = await holder(t);
   ps(`Enter-DeployClaim -Path ${quote(claim)} -DeployId first -HolderPid ${front.pid} -What 'the install'`);
   assert.throws(
@@ -71,7 +71,7 @@ test('one deploy at a time per install: the claim names its holder, its worker k
 });
 
 test('a holder is a process with its start time: another process reusing the pid holds nothing', async (t) => {
-  const claim = join(await base(t, 'mixdog-deploy-claim-'), 'Mixdog.deploy-lock.json');
+  const claim = join(await base(t, 'cactuscode-deploy-claim-'), 'CactusCode.deploy-lock.json');
   const live = await holder(t);
   await writeFile(
     claim,
@@ -120,21 +120,21 @@ test('Linux /proc/<pid>/stat parser extracts immutable start ticks even with spa
   );
 });
 
-test('a swap cut off after Mixdog.exe was moved aside, or after the new one was copied, is put back from its journal', async (t) => {
-  const root = await base(t, 'mixdog-deploy-journal-');
-  const install = join(root, 'Mixdog');
+test('a swap cut off after CactusCode.exe was moved aside, or after the new one was copied, is put back from its journal', async (t) => {
+  const root = await base(t, 'cactuscode-deploy-journal-');
+  const install = join(root, 'CactusCode');
   const backup = join(root, 'backup');
   await mkdir(join(install, 'resources'), { recursive: true });
   await mkdir(backup);
-  // Mixdog.exe moved aside, power lost before the new one was copied; app.asar replaced; a new entry copied in;
+  // CactusCode.exe moved aside, power lost before the new one was copied; app.asar replaced; a new entry copied in;
   // icudtl.dat journaled but not moved yet.
-  await writeFile(join(backup, 'Mixdog.exe'), 'old exe');
+  await writeFile(join(backup, 'CactusCode.exe'), 'old exe');
   await writeFile(join(backup, 'app.asar'), 'old asar');
   await writeFile(join(install, 'resources', 'app.asar'), 'new asar');
   await writeFile(join(install, 'new.pak'), 'new');
   await writeFile(join(install, 'icudtl.dat'), 'old icu');
   const entries = [
-    ['Mixdog.exe', join(backup, 'Mixdog.exe'), true],
+    ['CactusCode.exe', join(backup, 'CactusCode.exe'), true],
     [join('resources', 'app.asar'), join(backup, 'app.asar'), true],
     ['new.pak', join(backup, 'new.pak'), false],
     ['icudtl.dat', join(backup, 'icudtl.dat'), true],
@@ -146,38 +146,38 @@ test('a swap cut off after Mixdog.exe was moved aside, or after the new one was 
     .join(', ');
   ps(`Write-DeployJournal -InstallDir ${quote(install)} -DeployId cut -Phase swapping -Entries @(${entries})`);
   ps(`Undo-DeploySwap -Entries @((Read-DeployRecord (Get-DeployJournalPath ${quote(install)})).entries)`);
-  assert.equal(await readFile(join(install, 'Mixdog.exe'), 'utf8'), 'old exe');
+  assert.equal(await readFile(join(install, 'CactusCode.exe'), 'utf8'), 'old exe');
   assert.equal(await readFile(join(install, 'resources', 'app.asar'), 'utf8'), 'old asar');
   assert.equal(await readFile(join(install, 'icudtl.dat'), 'utf8'), 'old icu');
   await assert.rejects(readFile(join(install, 'new.pak')), { code: 'ENOENT' });
 });
 
 test('a swap refuses to start over a journal another deploy left, so the backups it records stay restorable', async (t) => {
-  const root = await base(t, 'mixdog-deploy-pending-');
-  const install = join(root, 'Mixdog');
+  const root = await base(t, 'cactuscode-deploy-pending-');
+  const install = join(root, 'CactusCode');
   const first = join(root, 'backup-first');
   await mkdir(install);
   await mkdir(first);
   await mkdir(join(root, 'new'));
-  // The first install was cut after it moved Mixdog.exe aside, before the new one was in place.
-  await writeFile(join(first, 'Mixdog.exe'), 'old exe');
-  await writeFile(join(root, 'new', 'Mixdog.exe'), 'new exe');
+  // The first install was cut after it moved CactusCode.exe aside, before the new one was in place.
+  await writeFile(join(first, 'CactusCode.exe'), 'old exe');
+  await writeFile(join(root, 'new', 'CactusCode.exe'), 'new exe');
   ps(
-    `Write-DeployJournal -InstallDir ${quote(install)} -DeployId first -Phase swapping -Entries @([pscustomobject]@{ Installed = ${quote(join(install, 'Mixdog.exe'))}; Backup = ${quote(join(first, 'Mixdog.exe'))}; HadInstalled = $true })`
+    `Write-DeployJournal -InstallDir ${quote(install)} -DeployId first -Phase swapping -Entries @([pscustomobject]@{ Installed = ${quote(join(install, 'CactusCode.exe'))}; Backup = ${quote(join(first, 'CactusCode.exe'))}; HadInstalled = $true })`
   );
-  const journal = join(root, 'Mixdog.deploy-journal.json');
+  const journal = join(root, 'CactusCode.deploy-journal.json');
   const recorded = await readFile(journal, 'utf8');
   assert.throws(
     () =>
       ps(
-        `$done = [Collections.Generic.List[object]]::new(); Invoke-DeploySwap -InstallDir ${quote(install)} -DeployId second -Done $done -Entries @([pscustomobject]@{ Installed = ${quote(join(install, 'Mixdog.exe'))}; Backup = ${quote(join(root, 'backup-second', 'Mixdog.exe'))}; Source = ${quote(join(root, 'new', 'Mixdog.exe'))} }) -Install { param($Entry) Copy-Item -LiteralPath $Entry.Source -Destination $Entry.Installed }`
+        `$done = [Collections.Generic.List[object]]::new(); Invoke-DeploySwap -InstallDir ${quote(install)} -DeployId second -Done $done -Entries @([pscustomobject]@{ Installed = ${quote(join(install, 'CactusCode.exe'))}; Backup = ${quote(join(root, 'backup-second', 'CactusCode.exe'))}; Source = ${quote(join(root, 'new', 'CactusCode.exe'))} }) -Install { param($Entry) Copy-Item -LiteralPath $Entry.Source -Destination $Entry.Installed }`
       ),
     /The deploy first left a swap of .+ unresolved/
   );
   assert.equal(await readFile(journal, 'utf8'), recorded, 'the first journal is kept as it was');
-  await assert.rejects(readFile(join(install, 'Mixdog.exe')), { code: 'ENOENT' }, 'nothing was installed');
+  await assert.rejects(readFile(join(install, 'CactusCode.exe')), { code: 'ENOENT' }, 'nothing was installed');
   ps(`[void](Resume-DeploySwap -InstallDir ${quote(install)} -Commit { throw 'not committed' })`);
-  assert.equal(await readFile(join(install, 'Mixdog.exe'), 'utf8'), 'old exe');
+  assert.equal(await readFile(join(install, 'CactusCode.exe'), 'utf8'), 'old exe');
 });
 
 test('dev-update-windows resolves a pending deploy before any route plans or installs, -SkipBuild included', () => {
@@ -208,8 +208,8 @@ test('dev-update-windows resolves a pending deploy before any route plans or ins
 });
 
 test('Windows PowerShell reads a deploy record as UTF-8: a non-ASCII install path survives', { skip: process.platform !== 'win32' }, async (t) => {
-  const record = join(await base(t, 'mixdog-deploy-record-'), 'record.json');
-  const installed = 'C:\\사용자\\Programs\\Mixdog';
+  const record = join(await base(t, 'cactuscode-deploy-record-'), 'record.json');
+  const installed = 'C:\\사용자\\Programs\\CactusCode';
   await writeFile(record, JSON.stringify({ installed }));
   const read = execFileSync(
     'powershell.exe',
@@ -226,14 +226,14 @@ test('Windows PowerShell reads a deploy record as UTF-8: a non-ASCII install pat
 });
 
 const OLD = {
-  'Mixdog.exe': 'old exe',
+  'CactusCode.exe': 'old exe',
   'resources/app.asar': 'old asar',
   'resources/app.asar.unpacked/a.txt': 'old a',
   'resources/app.asar.unpacked/b.txt': 'old b',
   'icudtl.dat': 'old icu',
 };
 const NEW = {
-  'Mixdog.exe': 'new exe',
+  'CactusCode.exe': 'new exe',
   'resources/app.asar': 'new asar',
   'resources/app.asar.unpacked/a.txt': 'new a',
   'resources/app.asar.unpacked/c.txt': 'new c',
@@ -270,7 +270,7 @@ $ledger = Join-Path $env:SWAP_ROOT 'ledger.txt'
 $sync = \${function:Sync-DeployPath}
 function Sync-DeployPath { param([string]$Path) Cut; & $sync $Path; Add-Content -LiteralPath $ledger -Value "synced\`t$Path"; Cut }
 $root = $env:SWAP_ROOT
-$installDir = Join-Path $root 'Mixdog'
+$installDir = Join-Path $root 'CactusCode'
 $backupDir = Join-Path $root 'backup'
 New-Item -ItemType Directory -Path $backupDir | Out-Null
 $entries = @(foreach ($entry in @(Get-ChildItem -LiteralPath (Join-Path $root 'new') -Force)) {
@@ -309,11 +309,11 @@ async function loseUnwritten(root) {
 }
 
 test('a swap cut by power loss at any step is recovered to one whole generation, the previous or the new, with its state', async (t) => {
-  const base = await mkdtemp(join(tmpdir(), 'mixdog-deploy-cut-'));
+  const base = await mkdtemp(join(tmpdir(), 'cactuscode-deploy-cut-'));
   t.after(() => rm(base, { recursive: true, force: true }));
   const fixture = async (name) => {
     const root = join(base, name);
-    await writeTree(join(root, 'Mixdog'), OLD);
+    await writeTree(join(root, 'CactusCode'), OLD);
     await writeTree(join(root, 'new'), NEW);
     await writeFile(join(root, 'state.txt'), 'old');
     await writeFile(join(root, 'plan.txt'), 'new');
@@ -347,14 +347,14 @@ test('a swap cut by power loss at any step is recovered to one whole generation,
   const recover = roots
     .map(
       (root) =>
-        `[void](Resume-DeploySwap -InstallDir ${quote(join(root, 'Mixdog'))} -Commit { param($Plan) Set-Content -LiteralPath ${quote(join(root, 'state.txt'))} -Value ([IO.File]::ReadAllText($Plan)) -NoNewline })`
+        `[void](Resume-DeploySwap -InstallDir ${quote(join(root, 'CactusCode'))} -Commit { param($Plan) Set-Content -LiteralPath ${quote(join(root, 'state.txt'))} -Value ([IO.File]::ReadAllText($Plan)) -NoNewline })`
     )
     .join('; ');
   ps(recover);
   const newGeneration = { ...NEW, 'icudtl.dat': OLD['icudtl.dat'] };
   for (const [index, root] of [whole, ...roots].entries()) {
     const at = index ? `cut at step ${index}` : 'uncut';
-    const installed = await readTree(join(root, 'Mixdog'));
+    const installed = await readTree(join(root, 'CactusCode'));
     const state = await readFile(join(root, 'state.txt'), 'utf8');
     const generation = state === 'new' ? newGeneration : OLD;
     assert.deepEqual(
@@ -363,7 +363,7 @@ test('a swap cut by power loss at any step is recovered to one whole generation,
       `${at}: the install is one whole generation, the one its state records (${state})`
     );
     await assert.rejects(
-      readFile(join(root, 'Mixdog.deploy-journal.json')),
+      readFile(join(root, 'CactusCode.deploy-journal.json')),
       { code: 'ENOENT' },
       `${at}: no journal left`
     );
@@ -371,7 +371,7 @@ test('a swap cut by power loss at any step is recovered to one whole generation,
 });
 
 async function repoWith(t, files) {
-  const repo = await base(t, 'mixdog-deploy-capture-');
+  const repo = await base(t, 'cactuscode-deploy-capture-');
   const git = (...args) => execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8' }).trim();
   git('init', '-q');
   git('config', 'user.email', 't@example.invalid');

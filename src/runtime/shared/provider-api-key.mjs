@@ -5,7 +5,7 @@ const require = createRequire(import.meta.url);
 const { getSecret, hasSecret } = require('../../lib/keychain-cjs.cjs');
 
 // Lightweight API-key lookup shared by pristine startup and the general config
-// loader. This module deliberately has no mixdog-config.json dependency: asking
+// loader. This module deliberately has no cactuscode-config.json dependency: asking
 // for one provider probes only that provider's environment/keychain account.
 export const AGENT_PROVIDER_ENV = Object.freeze({
   openai: 'OPENAI_API_KEY',
@@ -29,18 +29,18 @@ export function setBeforeStoredKeyRead(hook) {
 }
 
 function providerSecretEnv(provider) {
-  return `MIXDOG_AGENT_${String(provider || '')
+  return `CACTUSCODE_AGENT_${String(provider || '')
     .replace(/[.\s]+/g, '_')
     .toUpperCase()}_APIKEY`;
 }
 
 // The environment variable that supplies a provider's key, in the resolver's
-// precedence (standard name, MIXDOG_AGENT_<ID>_APIKEY, then aliases); null when none is set.
+// precedence (standard name, CACTUSCODE_AGENT_<ID>_APIKEY, then aliases); null when none is set.
 function environmentKeyName(id) {
   const standardEnv = AGENT_PROVIDER_ENV[id];
   if (standardEnv && process.env[standardEnv]) return standardEnv;
-  const mixdogEnv = providerSecretEnv(id);
-  if (process.env[mixdogEnv]) return mixdogEnv;
+  const cactuscodeEnv = providerSecretEnv(id);
+  if (process.env[cactuscodeEnv]) return cactuscodeEnv;
   return (AGENT_PROVIDER_ENV_ALIASES[id] || []).find((alias) => process.env[alias]) ?? null;
 }
 

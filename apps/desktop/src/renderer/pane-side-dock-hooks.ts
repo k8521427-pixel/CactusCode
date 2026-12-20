@@ -434,7 +434,7 @@ export function useInlineDockFlag(
 }
 
 /** Bottom placement: the dock's own height preference, shared by every pane. */
-export const PANE_SIDE_DOCK_HEIGHT_KEY = 'mixdog.desktop.pane-side-dock-height.v1';
+export const PANE_SIDE_DOCK_HEIGHT_KEY = 'cactuscode.desktop.pane-side-dock-height.v1';
 export const PANE_SIDE_DOCK_MIN_HEIGHT = 160;
 export const PANE_SIDE_DOCK_DEFAULT_HEIGHT = 320;
 /** The chat keeps at least this much of the cell above a bottom dock. */

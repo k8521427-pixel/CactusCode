@@ -458,7 +458,7 @@ test('a ready profile does not show an unattributed import time from a legacy st
 });
 
 test('one watcher error leaves one registration and no live watcher, reported once', async (t) => {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-lock-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-lock-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const lock = join(dir, 'lockfile');
   writeFileSync(lock, '');
@@ -480,7 +480,7 @@ test('one watcher error leaves one registration and no live watcher, reported on
 });
 
 test('a parent (recovery) watcher error also stops for good', async (t) => {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-lock-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-lock-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const folder = join(dir, 'User Data');
   mkdirSync(folder);
@@ -506,7 +506,7 @@ test('a parent (recovery) watcher error also stops for good', async (t) => {
 });
 
 test('repeated identical events followed by errors never register more than once per arm', async (t) => {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-lock-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-lock-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const lock = join(dir, 'lockfile');
   writeFileSync(lock, '');
@@ -659,7 +659,7 @@ test('the status shows the setting, the key, the last import and the last error'
 });
 
 test('the state file keeps only the status fields and the ready profiles, and survives a bad file', async (t) => {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-auto-state-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-auto-state-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const store = new CookieAutoImportStateStore(join(dir, 'state.json'));
   assert.deepEqual(await store.read(), {});
@@ -676,7 +676,7 @@ test('the state file keeps only the status fields and the ready profiles, and su
 });
 
 test('watchChromeLock reports the lock file being removed, once, and nothing else in the folder', async (t) => {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-lock-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-lock-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const lock = join(dir, 'lockfile');
   let exits = 0;
@@ -702,7 +702,7 @@ test('watchChromeLock reports the lock file being removed, once, and nothing els
 });
 
 test('on the real file system, deleting and recreating the watched folder keeps the next exit detectable', async (t) => {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-lock-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-lock-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const folder = join(dir, 'User Data');
   mkdirSync(folder);
@@ -751,7 +751,7 @@ function fakeFolderWatch() {
 }
 
 test('a removal notification without a file name still reports the exit, once', async (t) => {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-lock-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-lock-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const lock = join(dir, 'lockfile');
   writeFileSync(lock, '');
@@ -775,7 +775,7 @@ test('a removal notification without a file name still reports the exit, once', 
 });
 
 test('a deleted watched folder is awaited through its parent and re-attached when it returns; unrelated errors never re-arm', async (t) => {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-lock-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-lock-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const folder = join(dir, 'User Data');
   mkdirSync(folder);

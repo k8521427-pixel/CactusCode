@@ -13,7 +13,7 @@ const claimFor = (extra) => ({
   clientId: 'c1',
   name: 'iPhone',
   platform: 'iOS',
-  browser: 'Mixdog App',
+  browser: 'CactusCode App',
   desktop: false,
   method: 'qr',
   requestedAt: Date.now(),
@@ -23,7 +23,7 @@ const claimFor = (extra) => ({
 
 async function mountPrompt(t, claim, answers = []) {
   const { root, document, window } = installTestDom(t, { rootId: 'root', expose: ['KeyboardEvent', 'Event'] });
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     subscribeRemoteClientClaim: () => () => undefined,
     listRemoteClientClaims: () => Promise.resolve([claim]),
     resolveRemoteClientClaim: (id, approved) => {
@@ -48,10 +48,10 @@ test('with the Connect dialog closed a waiting request shows the B3 notice: titl
   assert.equal(document.querySelector('[role="alertdialog"]'), null);
 });
 
-test('a Mixdog PC claim names the bare device in the notice', async (t) => {
+test('a CactusCode PC claim names the bare device in the notice', async (t) => {
   const { document } = await mountPrompt(
     t,
-    claimFor({ name: 'Laptop · Mixdog Desktop', browser: 'Mixdog Desktop', desktop: true, method: 'code' })
+    claimFor({ name: 'Laptop · CactusCode Desktop', browser: 'CactusCode Desktop', desktop: true, method: 'code' })
   );
   assert.equal(document.querySelector('.remote-claim-notice span').textContent, 'Laptop');
 });
@@ -64,7 +64,7 @@ test('the notice cannot answer: Escape denies nothing; View asks Settings → Co
   });
   assert.deepEqual(answers, []);
   let opened = 0;
-  window.addEventListener('mixdog:open-connection-settings', () => (opened += 1));
+  window.addEventListener('cactuscode:open-connection-settings', () => (opened += 1));
   await act(async () => document.querySelector('.remote-claim-notice button').click());
   assert.equal(opened, 1);
   assert.equal(takeConnectionDialogRequest(), 'connect', 'the page opens with the dialog in the approval state');

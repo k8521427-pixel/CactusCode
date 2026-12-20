@@ -47,17 +47,17 @@ const SHELL = `
   </div>`;
 
 const PORTALED = `
-  <div class="mixdog-settings-layer" data-surface-active="true" style="z-index: auto">
-    <section class="mixdog-settings mixdog-settings-v2" role="dialog">
-      <aside class="mixdog-settings__rail"><nav><div class="mixdog-settings__rail-group">
+  <div class="cactuscode-settings-layer" data-surface-active="true" style="z-index: auto">
+    <section class="cactuscode-settings cactuscode-settings-v2" role="dialog">
+      <aside class="cactuscode-settings__rail"><nav><div class="cactuscode-settings__rail-group">
         <button type="button" class="active" id="settings-rail-active"><span>General</span></button>
         <button type="button" id="settings-rail"><span>Skin</span></button>
       </div></nav></aside>
-      <div class="mixdog-settings__panel">
-        <header class="mixdog-settings__header"><div class="mixdog-settings__header-title"><h1 id="settings-title">General</h1></div></header>
-        <div class="mixdog-settings__body"><div class="mixdog-settings__category-stage"><div class="capability-settings-content">
-          <div class="mixdog-settings__row skin-row"><div class="mixdog-settings__copy"><span class="mixdog-settings__row-title" id="settings-row">Profile</span><span class="skin-row-desc" id="settings-desc">How you are addressed.</span></div></div>
-          <p class="appearance-message" data-tone="error" id="settings-error">This file is not a Mixdog theme.</p>
+      <div class="cactuscode-settings__panel">
+        <header class="cactuscode-settings__header"><div class="cactuscode-settings__header-title"><h1 id="settings-title">General</h1></div></header>
+        <div class="cactuscode-settings__body"><div class="cactuscode-settings__category-stage"><div class="capability-settings-content">
+          <div class="cactuscode-settings__row skin-row"><div class="cactuscode-settings__copy"><span class="cactuscode-settings__row-title" id="settings-row">Profile</span><span class="skin-row-desc" id="settings-desc">How you are addressed.</span></div></div>
+          <p class="appearance-message" data-tone="error" id="settings-error">This file is not a CactusCode theme.</p>
           <div class="markdown"><p><a href="#x" id="settings-link">Theme format</a></p></div>
         </div></div></div>
       </div>
@@ -151,7 +151,7 @@ const PLATES = {
   'usage-popover': '.rail-usage-popup',
   'composer-pill': '.composer-island',
   'pane-dialog': '.pane-dialog-layer .schedules-dialog',
-  settings: '.mixdog-settings',
+  settings: '.cactuscode-settings',
   'schedule-editor': '.schedules-editor-dialog',
   'agent-editor': '.agent-create-dialog',
   'workflow-editor': '.workflows-dialog',
@@ -191,8 +191,8 @@ async function openFloatingProbe(t) {
   await page.addStyleTag({
     content: `body::before { background-image: none !important; }
       * { transition: none !important; animation: none !important; }
-      :is(.mixdog-settings-layer, .schedules-dialog-layer, .settings-confirm-layer, .onboarding-layer, .workbench-quick-access-layer, .pane-dialog-layer, .mx-dialog-layer) { position: static !important; background: none !important; backdrop-filter: none !important; display: block !important; width: auto !important; height: auto !important; padding: 0 !important; }
-      :is(.mixdog-settings, .schedules-dialog, .settings-confirm-dialog, .conn-dialog, .onboarding-dialog, .workbench-quick-access, .mx-dialog) { position: relative !important; height: auto !important; max-height: none !important; }`,
+      :is(.cactuscode-settings-layer, .schedules-dialog-layer, .settings-confirm-layer, .onboarding-layer, .workbench-quick-access-layer, .pane-dialog-layer, .mx-dialog-layer) { position: static !important; background: none !important; backdrop-filter: none !important; display: block !important; width: auto !important; height: auto !important; padding: 0 !important; }
+      :is(.cactuscode-settings, .schedules-dialog, .settings-confirm-dialog, .conn-dialog, .onboarding-dialog, .workbench-quick-access, .mx-dialog) { position: relative !important; height: auto !important; max-height: none !important; }`,
   });
   await page.evaluate((plates) => {
     for (const [name, selector] of Object.entries(plates)) document.querySelector(selector).id ||= `plate-${name}`;

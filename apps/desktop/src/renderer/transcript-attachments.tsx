@@ -192,7 +192,7 @@ export function loadAttachmentThumbnail(
     if (inflightThumbnails.get(key) !== request) return undefined;
     if (cached) return cached;
     if (failedThumbnails.has(key)) return undefined;
-    const read = window.mixdogDesktop?.readAttachmentThumbnail;
+    const read = window.cactuscodeDesktop?.readAttachmentThumbnail;
     if (!read) return undefined;
     let picture: string | null;
     try {
@@ -434,7 +434,7 @@ export function storedPasteIds(items: readonly TranscriptItem[], session: string
 /** Reads back those of `ids` (as `storedPasteIds` joins them) not read yet, for every row and find of the session, and
  *  keeps those pastes until the returned function drops the reads still outstanding. */
 export function readBackStoredPastes(session: string, ids: string): (() => void) | undefined {
-  const read = window.mixdogDesktop?.readSessionAttachment;
+  const read = window.cactuscodeDesktop?.readSessionAttachment;
   if (!session || !ids || !read) return undefined;
   const release = holdStoredPastes(storedPasteKeys(session, ids));
   const missing = storedPasteEntries(ids).filter(

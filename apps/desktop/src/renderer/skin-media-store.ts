@@ -1,5 +1,5 @@
 // Up to 20 MB of video does not fit the localStorage data URL that holds the picture and poster, so the moving media is one Blob in IndexedDB.
-const DB_NAME = 'mixdog-skin-media';
+const DB_NAME = 'cactuscode-skin-media';
 const STORE = 'media';
 const CUSTOM_KEY = 'custom';
 

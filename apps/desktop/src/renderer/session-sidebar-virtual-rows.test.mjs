@@ -207,7 +207,7 @@ test('dragging a row across the window edge keeps its source and reorders the fu
     fire(list.row('s-90'), 'drop');
     fire(list.row('s-3'), 'dragend');
   });
-  const stored = JSON.parse(window.localStorage.getItem('mixdog:session-sidebar-session-custom-order')).recent;
+  const stored = JSON.parse(window.localStorage.getItem('cactuscode:session-sidebar-session-custom-order')).recent;
   const all = catalog().map((session) => session.id);
   const expected = all.filter((id) => id !== 's-3');
   expected.splice(expected.indexOf('s-90'), 0, 's-3');

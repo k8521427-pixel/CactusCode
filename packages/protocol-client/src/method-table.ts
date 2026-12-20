@@ -1,6 +1,6 @@
-// Per-method facts from the generated method table exported by @mixdog/protocol.
-import { methodTable } from '@mixdog/protocol';
-import type { MethodSpec } from '@mixdog/protocol';
+// Per-method facts from the generated method table exported by @cactuscode/protocol.
+import { methodTable } from '@cactuscode/protocol';
+import type { MethodSpec } from '@cactuscode/protocol';
 import type { Json, MethodInfo, MethodLookup, OpScope } from './api.ts';
 import { isObj } from './obj.ts';
 

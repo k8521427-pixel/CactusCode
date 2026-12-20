@@ -89,7 +89,7 @@ function Assert-Pe32PlusX64Dll {
     if ([BitConverter]::ToUInt16($bytes, $pe + 24) -ne 0x020B) { throw "Expected PE32+ image: $Path" }
 }
 
-function Assert-MixdogWindowsVectorSignature {
+function Assert-CactusCodeWindowsVectorSignature {
     param(
         [Parameter(Mandatory = $true)][string]$Path,
         [Parameter(Mandatory = $true)][string]$Subject,
@@ -126,11 +126,11 @@ function Assert-MixdogWindowsVectorSignature {
 
 if ($Mode -eq 'Verify') {
     $fullFile = Resolve-RequiredPath -Name 'FilePath' -Value $FilePath
-    Assert-MixdogWindowsVectorSignature -Path $fullFile -Subject $ExpectedSubject -ProfileEku $ExpectedProfileEku
+    Assert-CactusCodeWindowsVectorSignature -Path $fullFile -Subject $ExpectedSubject -ProfileEku $ExpectedProfileEku
     return
 }
 
-$OutputName = "mixdog-runtime-${TargetOs}-${TargetArch}-pg${PgVersion}-pgvector${PgVectorVersion}.tar.gz"
+$OutputName = "cactuscode-runtime-${TargetOs}-${TargetArch}-pg${PgVersion}-pgvector${PgVectorVersion}.tar.gz"
 $fullStage = Resolve-RequiredPath -Name 'StageDir' -Value $StageDir
 $fullTarget = Resolve-RequiredPath -Name 'TargetDir' -Value $TargetDir
 if (-not (Test-Path -LiteralPath $fullStage -PathType Container)) { throw "StageDir not found: $fullStage" }
@@ -139,7 +139,7 @@ if ($Mode -eq 'Prepare') {
     Assert-PathSeparation -Paths @($fullStage, $fullTarget)
     if ($fullTarget -match '[,;\r\n]') { throw "TargetDir must not contain delimiters or newlines: $fullTarget" }
     Assert-NoReparsePoint -Path $fullStage
-    Assert-MixdogWindowsPgRuntime -RuntimeDir $fullStage -PgVectorVersion $PgVectorVersion
+    Assert-CactusCodeWindowsPgRuntime -RuntimeDir $fullStage -PgVectorVersion $PgVectorVersion
     $stageVector = Join-Path $fullStage 'lib\vector.dll'
     Assert-Pe32PlusX64Dll -Path $stageVector
     if (Test-Path -LiteralPath $fullTarget) { Remove-Item -Recurse -Force -LiteralPath $fullTarget }
@@ -160,9 +160,9 @@ if ($targetEntries.Count -ne 1 -or $targetEntries[0].PSIsContainer -or $targetEn
     throw "Unexpected contents in TargetDir (expected only vector.dll): [$((@($targetEntries | ForEach-Object Name)) -join ', ')]"
 }
 $targetVector = Join-Path $fullTarget 'vector.dll'
-Assert-MixdogWindowsVectorSignature -Path $targetVector -Subject $ExpectedSubject -ProfileEku $ExpectedProfileEku
+Assert-CactusCodeWindowsVectorSignature -Path $targetVector -Subject $ExpectedSubject -ProfileEku $ExpectedProfileEku
 Copy-Item -LiteralPath $targetVector -Destination (Join-Path $fullStage 'lib\vector.dll') -Force
-Assert-MixdogWindowsPgRuntime -RuntimeDir $fullStage -PgVectorVersion $PgVectorVersion
+Assert-CactusCodeWindowsPgRuntime -RuntimeDir $fullStage -PgVectorVersion $PgVectorVersion
 if (Test-Path -LiteralPath $fullOutput) { Remove-Item -Recurse -Force -LiteralPath $fullOutput }
-$archive = Write-MixdogWindowsRuntimeArchive -RuntimeDir $fullStage -DistDir $fullOutput -OutputName $OutputName
+$archive = Write-CactusCodeWindowsRuntimeArchive -RuntimeDir $fullStage -DistDir $fullOutput -OutputName $OutputName
 Write-Information "  PASS pack: $($archive.ArchivePath) (sha256=$($archive.Sha256), $([math]::Round($archive.Bytes / 1MB, 1)) MiB)" -InformationAction Continue

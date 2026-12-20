@@ -37,23 +37,23 @@ async function computerNativeNaming(embeddingTarget) {
   return evaluate(embeddingTarget);
 }
 
-/** index.ts's MIXDOG_COMPUTER_BIN selection and the executableSuffix it reads, run with a fake app and process. */
+/** index.ts's CACTUSCODE_COMPUTER_BIN selection and the executableSuffix it reads, run with a fake app and process. */
 async function selectedComputerBin({ platform, packaged, existing, env = {} }) {
   const main = await text('../src/main/index.ts');
   const suffix = statement(main, /^const executableSuffix = .+;$/m, 'executableSuffix');
   const selection = statement(
     main,
-    /^if \(!process\.env\.MIXDOG_COMPUTER_BIN\) \{$[\s\S]+?^\}$/m,
-    'The MIXDOG_COMPUTER_BIN selection'
+    /^if \(!process\.env\.CACTUSCODE_COMPUTER_BIN\) \{$[\s\S]+?^\}$/m,
+    'The CACTUSCODE_COMPUTER_BIN selection'
   );
   const fakeProcess = {
     platform,
     env: { ...env },
-    resourcesPath: platform === 'win32' ? 'C:\\Programs\\Mixdog\\resources' : '/opt/Mixdog/resources',
+    resourcesPath: platform === 'win32' ? 'C:\\Programs\\CactusCode\\resources' : '/opt/CactusCode/resources',
   };
   const app = {
     isPackaged: packaged,
-    getAppPath: () => (platform === 'win32' ? 'C:\\src\\mixdog\\apps\\desktop' : '/src/mixdog/apps/desktop'),
+    getAppPath: () => (platform === 'win32' ? 'C:\\src\\cactuscode\\apps\\desktop' : '/src/cactuscode/apps/desktop'),
   };
   new Function('app', 'process', 'existsSync', 'join', `${suffix}\n${selection}`)(
     app,
@@ -61,16 +61,16 @@ async function selectedComputerBin({ platform, packaged, existing, env = {} }) {
     (path) => existing.includes(path),
     platform === 'win32' ? win32.join : posix.join
   );
-  return fakeProcess.env.MIXDOG_COMPUTER_BIN;
+  return fakeProcess.env.CACTUSCODE_COMPUTER_BIN;
 }
 
 test('runtime preparation builds the Windows helper and stages it under the name cargo writes', async () => {
   const windows = await computerNativeNaming({ platform: 'win32', arch: 'x64', key: 'win32-x64' });
-  assert.equal(windows.computerNativeFileName, 'mixdog-computer.exe');
+  assert.equal(windows.computerNativeFileName, 'cactuscode-computer.exe');
   assert.equal(windows.computerRustTargets['win32-x64'], 'x86_64-pc-windows-msvc');
   assert.equal(windows.computerRustTargets['win32-arm64'], 'aarch64-pc-windows-msvc');
   const linux = await computerNativeNaming({ platform: 'linux', arch: 'x64', key: 'linux-x64' });
-  assert.equal(linux.computerNativeFileName, 'mixdog-computer');
+  assert.equal(linux.computerNativeFileName, 'cactuscode-computer');
 
   const preparation = await text('./prepare-runtime.mjs');
   const prepare = statement(
@@ -84,9 +84,9 @@ test('runtime preparation builds the Windows helper and stages it under the name
   assert.match(preparation, /if \(embeddingTarget\.platform !== 'win32'\) await chmod\(destination, 0o755\);/);
 });
 
-test('the desktop points MIXDOG_COMPUTER_BIN at the helper on Windows, packaged and in development', async () => {
-  const packaged = 'C:\\Programs\\Mixdog\\resources\\native-tools\\mixdog-computer.exe';
-  const built = 'C:\\src\\mixdog\\native\\mixdog-computer\\target\\release\\mixdog-computer.exe';
+test('the desktop points CACTUSCODE_COMPUTER_BIN at the helper on Windows, packaged and in development', async () => {
+  const packaged = 'C:\\Programs\\CactusCode\\resources\\native-tools\\cactuscode-computer.exe';
+  const built = 'C:\\src\\cactuscode\\native\\cactuscode-computer\\target\\release\\cactuscode-computer.exe';
   assert.equal(await selectedComputerBin({ platform: 'win32', packaged: true, existing: [packaged] }), packaged);
   assert.equal(await selectedComputerBin({ platform: 'win32', packaged: false, existing: [built] }), built);
   assert.equal(
@@ -99,12 +99,12 @@ test('the desktop points MIXDOG_COMPUTER_BIN at the helper on Windows, packaged 
       platform: 'win32',
       packaged: true,
       existing: [packaged],
-      env: { MIXDOG_COMPUTER_BIN: 'D:\\own.exe' },
+      env: { CACTUSCODE_COMPUTER_BIN: 'D:\\own.exe' },
     }),
     'D:\\own.exe',
     'a variable the user set is kept'
   );
-  const linux = '/opt/Mixdog/resources/native-tools/mixdog-computer';
+  const linux = '/opt/CactusCode/resources/native-tools/cactuscode-computer';
   assert.equal(await selectedComputerBin({ platform: 'linux', packaged: true, existing: [linux] }), linux);
 });
 
@@ -130,7 +130,7 @@ test('a prepared Windows runtime ships the helper for its architecture, which an
   if (!target?.startsWith('win32-')) {
     return t.skip(`no Windows runtime is prepared in this checkout (${target ?? 'none'})`);
   }
-  const helper = fileURLToPath(new URL('../.runtime/native-tools/mixdog-computer.exe', import.meta.url));
+  const helper = fileURLToPath(new URL('../.runtime/native-tools/cactuscode-computer.exe', import.meta.url));
   const image = await readFile(helper).catch((error) => {
     if (error?.code !== 'ENOENT') throw error;
     assert.fail(`the prepared ${target} runtime has no ${helper}; prepare it again (npm run prepare:runtime)`);
@@ -140,9 +140,9 @@ test('a prepared Windows runtime ships the helper for its architecture, which an
   if (process.platform !== 'win32' || !nativeBinaryRunsOn(image, process.arch)) {
     return t.skip(`a ${arch} helper does not run on ${process.platform}-${process.arch}`);
   }
-  const version = /^version\s*=\s*"([^"]+)"/m.exec(await text('../../../native/mixdog-computer/Cargo.toml'))?.[1];
+  const version = /^version\s*=\s*"([^"]+)"/m.exec(await text('../../../native/cactuscode-computer/Cargo.toml'))?.[1];
   const { stdout } = await execFileAsync(helper, ['--version'], { timeout: 10_000, windowsHide: true });
-  assert.equal(stdout.trim(), `mixdog-computer ${version}`);
+  assert.equal(stdout.trim(), `cactuscode-computer ${version}`);
 });
 
 /** The smallest PE image header native-binary-arch reads: MZ, e_lfanew = 64, PE signature, COFF machine. */
@@ -156,18 +156,18 @@ function peImage(machine) {
 }
 
 test('a staged Windows package without the helper for its architecture is refused by name', (t) => {
-  const resources = mkdtempSync(join(tmpdir(), 'mixdog-helper-verify-'));
+  const resources = mkdtempSync(join(tmpdir(), 'cactuscode-helper-verify-'));
   t.after(() => rmSync(resources, { recursive: true, force: true }));
   mkdirSync(join(resources, 'core'));
-  writeFileSync(join(resources, 'core', 'mixdogd.exe'), peImage(0x8664));
-  writeFileSync(join(resources, 'core', 'mixdog-askpass.exe'), 'askpass');
+  writeFileSync(join(resources, 'core', 'cactusd.exe'), peImage(0x8664));
+  writeFileSync(join(resources, 'core', 'cactuscode-askpass.exe'), 'askpass');
   const verify = () => verifyStagedResources({ resources, platform: 'win32', arch: 'x64', deleted: new Set() });
-  assert.throws(verify, /the Computer Use helper .*mixdog-computer\.exe is not in the package/);
+  assert.throws(verify, /the Computer Use helper .*cactuscode-computer\.exe is not in the package/);
 
   mkdirSync(join(resources, 'native-tools'));
-  writeFileSync(join(resources, 'native-tools', 'mixdog-computer.exe'), peImage(0xaa64));
-  assert.throws(verify, /the Computer Use helper .*mixdog-computer\.exe does not run on win32-x64/);
+  writeFileSync(join(resources, 'native-tools', 'cactuscode-computer.exe'), peImage(0xaa64));
+  assert.throws(verify, /the Computer Use helper .*cactuscode-computer\.exe does not run on win32-x64/);
 
-  writeFileSync(join(resources, 'native-tools', 'mixdog-computer.exe'), peImage(0x8664));
+  writeFileSync(join(resources, 'native-tools', 'cactuscode-computer.exe'), peImage(0x8664));
   assert.throws(verify, (error) => !/Computer Use helper/.test(error.message), 'a matching helper passes its check');
 });

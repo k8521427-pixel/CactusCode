@@ -182,7 +182,7 @@ function feedFixedTrace(pages: WebContents[]): () => void {
 }
 
 const suite: CoreHarnessSuite = async (harness) => {
-  const profile = mkdtempSync(join(tmpdir(), 'mixdog-browser-host-profile-'));
+  const profile = mkdtempSync(join(tmpdir(), 'cactuscode-browser-host-profile-'));
   const downloadsDirectory = join(profile, 'downloads');
   const uploadFixturePath = join(profile, 'browser-upload-fixture.txt');
   mkdirSync(downloadsDirectory, { recursive: true });
@@ -283,7 +283,7 @@ const suite: CoreHarnessSuite = async (harness) => {
 
     await runBrowserTaskLifecycleScenarios({ command, origin, browserSurfaceRequests, visibleGuest, progress });
 
-    if (process.env.MIXDOG_BROWSER_CONTINUATION_ONLY === '1') {
+    if (process.env.CACTUSCODE_BROWSER_CONTINUATION_ONLY === '1') {
       for (let index = 0; index < 101; index += 1) {
         const observed = await command({ action: 'read' });
         assert.match(observed.text, /Root fixture/);
@@ -354,12 +354,12 @@ const suite: CoreHarnessSuite = async (harness) => {
     );
     assert.equal(alphaGuest.isDestroyed(), false);
     progress('panel hide preserves foreground drafts and support pages');
-    if (process.env.MIXDOG_BROWSER_MOUSE_PROBE_ONLY === '1') {
+    if (process.env.CACTUSCODE_BROWSER_MOUSE_PROBE_ONLY === '1') {
       await probeMouseDispatch(alphaGuest, progress);
       progress('mouse dispatch probe passed');
       return;
     }
-    if (process.env.MIXDOG_BROWSER_MOUSE_FOCUS_PROBE === '1') await probeMouseFocus(alphaGuest, progress);
+    if (process.env.CACTUSCODE_BROWSER_MOUSE_FOCUS_PROBE === '1') await probeMouseFocus(alphaGuest, progress);
     assert.doesNotMatch(alpha.text, /do-not-leak-password/);
     const spaRef = refNamed(alpha.text, 'Update SPA');
     alpha = await command({
@@ -1126,7 +1126,7 @@ const suite: CoreHarnessSuite = async (harness) => {
     await command({
       action: 'cookies',
       operation: 'set',
-      name: 'mixdog-fixture',
+      name: 'cactuscode-fixture',
       value: 'cookie-ready',
       httpOnly: true,
       tab: 'beta',
@@ -1134,7 +1134,7 @@ const suite: CoreHarnessSuite = async (harness) => {
     const cookies = await command({
       action: 'cookies',
       operation: 'list',
-      name: 'mixdog-fixture',
+      name: 'cactuscode-fixture',
       tab: 'beta',
     });
     assert.doesNotMatch(cookies.text, /cookie-ready/);
@@ -1145,7 +1145,7 @@ const suite: CoreHarnessSuite = async (harness) => {
     // string that also names the embedding app contradicts them, and sites
     // answer that mismatch with a login wall or an unsupported-browser page.
     const agent = await command({ action: 'evaluate', script: 'navigator.userAgent', tab: 'beta' });
-    assert.doesNotMatch(agent.text, /Electron|mixdog/i);
+    assert.doesNotMatch(agent.text, /Electron|cactuscode/i);
     assert.match(agent.text, /Chrome\/\d+/);
     // Normalising the agent string must not take the session's language
     // negotiation with it: a request that carries no Accept-Language asks
@@ -1171,7 +1171,7 @@ const suite: CoreHarnessSuite = async (harness) => {
           'brands=' + navigator.userAgentData.brands.some((entry) => entry.brand === 'Google Chrome'),
           'chrome=' + Object.keys(window.chrome).join('+'),
           'alert=' + /\\[native code\\]/.test(String(window.alert)),
-          'globals=' + Object.getOwnPropertyNames(window).filter((name) => /mixdog/i.test(name)).length,
+          'globals=' + Object.getOwnPropertyNames(window).filter((name) => /cactuscode/i.test(name)).length,
           'notifications=' + notifications.state,
           'notification=' + Notification.permission,
         ].join(' '))`,
@@ -1186,7 +1186,7 @@ const suite: CoreHarnessSuite = async (harness) => {
       action: 'storage',
       operation: 'set',
       storageType: 'local',
-      name: 'mixdog-fixture',
+      name: 'cactuscode-fixture',
       value: 'storage-ready',
       tab: 'beta',
     });
@@ -1194,7 +1194,7 @@ const suite: CoreHarnessSuite = async (harness) => {
       action: 'storage',
       operation: 'get',
       storageType: 'local',
-      name: 'mixdog-fixture',
+      name: 'cactuscode-fixture',
       tab: 'beta',
     });
     assert.match(storage.text, /storage-ready/);
@@ -1273,7 +1273,7 @@ const suite: CoreHarnessSuite = async (harness) => {
     turnId = 37;
     await command({
       action: 'emulate',
-      headers: { 'x-mixdog-fixture': 'header-ready' },
+      headers: { 'x-cactuscode-fixture': 'header-ready' },
       latitude: 37.5665,
       longitude: 126.978,
       accuracy: 25,
@@ -1283,7 +1283,7 @@ const suite: CoreHarnessSuite = async (harness) => {
       action: 'evaluate',
       script: `fetch(${JSON.stringify(`${origin}/api/echo-headers`)})
         .then((response) => response.json())
-        .then((payload) => payload.headers['x-mixdog-fixture'] || 'missing')`,
+        .then((payload) => payload.headers['x-cactuscode-fixture'] || 'missing')`,
       tab: 'beta',
     });
     assert.match(echoedHeaders.text, /header-ready/);
@@ -1300,7 +1300,7 @@ const suite: CoreHarnessSuite = async (harness) => {
     const registered = await command({
       action: 'init_script',
       operation: 'add',
-      script: 'window.__mixdogSeed = "seeded-before-boot";',
+      script: 'window.__cactuscodeSeed = "seeded-before-boot";',
       tab: 'beta',
     });
     assert.match(registered.text, /Registered init script is\d+/);
@@ -1308,7 +1308,7 @@ const suite: CoreHarnessSuite = async (harness) => {
     await command({ action: 'navigate', url: `${origin}/secondary`, tab: 'beta' });
     const seedPresent = await command({
       action: 'evaluate',
-      script: 'window.__mixdogSeed || "absent"',
+      script: 'window.__cactuscodeSeed || "absent"',
       tab: 'beta',
     });
     assert.match(seedPresent.text, /seeded-before-boot/);
@@ -1321,7 +1321,7 @@ const suite: CoreHarnessSuite = async (harness) => {
     await command({ action: 'navigate', url: `${origin}/secondary`, tab: 'beta' });
     const seedGone = await command({
       action: 'evaluate',
-      script: 'window.__mixdogSeed || "absent"',
+      script: 'window.__cactuscodeSeed || "absent"',
       tab: 'beta',
     });
     assert.match(seedGone.text, /absent/);
@@ -1335,7 +1335,7 @@ const suite: CoreHarnessSuite = async (harness) => {
       deviceScaleFactor: 2,
       mobile: true,
       touch: true,
-      userAgent: 'MixdogMobileFixture/1.0',
+      userAgent: 'CactusCodeMobileFixture/1.0',
       locale: 'en-US',
       timezone: 'UTC',
       colorScheme: 'dark',
@@ -1354,7 +1354,7 @@ const suite: CoreHarnessSuite = async (harness) => {
     });
     assert.match(emulated.text, /"width": 390/);
     assert.match(emulated.text, /"touchPoints": 5/);
-    assert.match(emulated.text, /MixdogMobileFixture/);
+    assert.match(emulated.text, /CactusCodeMobileFixture/);
     assert.match(emulated.text, /"timezone": "UTC"/);
     assert.match(emulated.text, /"dark": true/);
     // A background tab's metrics never reframe the pane; only the visible

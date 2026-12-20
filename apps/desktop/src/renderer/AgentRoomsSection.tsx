@@ -182,7 +182,7 @@ function NewRoomDialog({ onClose, onCreated }: { onClose(): void; onCreated?: Op
     setBusy(true);
     setError('');
     try {
-      const created = (await window.mixdogDesktop?.agentRoomAction?.('create', [
+      const created = (await window.cactuscodeDesktop?.agentRoomAction?.('create', [
         { name: name.trim(), members: picked },
       ])) as { sessionId?: string } | undefined;
       onClose();

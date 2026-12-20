@@ -1,12 +1,12 @@
 // The process-tree helper (`treerun`, scripts/rust-core/tree-helper) is built by CI before the tests that need it run
 // (release-gate.yml, rust-core job). Without it every such test would only throw or, worse, wait out its 30-60 s timeouts for
 // a child that never reports. The absence is one named condition instead: with the helper missing the run fails with a single
-// test that says how to build it, and the tests that need it are not registered. MIXDOG_TESTS_WITHOUT_TREE_HELPER=1 is the
+// test that says how to build it, and the tests that need it are not registered. CACTUSCODE_TESTS_WITHOUT_TREE_HELPER=1 is the
 // explicit local opt-out (they are then skipped with the same reason); no lane sets it.
 import { test as nodeTest } from 'node:test';
 import { helperPath } from './process-tree.mjs';
 
-export const WITHOUT_HELPER_ENV = 'MIXDOG_TESTS_WITHOUT_TREE_HELPER';
+export const WITHOUT_HELPER_ENV = 'CACTUSCODE_TESTS_WITHOUT_TREE_HELPER';
 
 function absence() {
   try {

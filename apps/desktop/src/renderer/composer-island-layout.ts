@@ -320,7 +320,7 @@ type SlotPresence = 'open' | 'grace' | 'closing' | 'closed';
 /** The slot's height motion: one continuous change of the dock's height, which the transcript's tail rides. */
 export const SLOT_MOTION: KeyframeAnimationOptions = { duration: 200, easing: 'cubic-bezier(0.2, 0, 0, 1)' };
 
-const RESTING_SLOT_HEIGHTS_KEY = 'mixdog:composer-island-resting-heights';
+const RESTING_SLOT_HEIGHTS_KEY = 'cactuscode:composer-island-resting-heights';
 const RESTING_SLOT_HEIGHTS_MAX = 200;
 let restingSlotHeights: Map<string, number> | null = null;
 

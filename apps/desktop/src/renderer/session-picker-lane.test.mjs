@@ -7,14 +7,14 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'Node'],
   actEnvironment: false,
 });
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 window.requestAnimationFrame = (callback) => window.setTimeout(callback, 0);
 window.cancelAnimationFrame = (handle) => window.clearTimeout(handle);
-window.mixdogDesktop = { rendererDiagnostic() {} };
+window.cactuscodeDesktop = { rendererDiagnostic() {} };
 
 const { createSessionLane } = await import('../shared/core-lanes/session-lane.ts');
 const { sessionReducer } = await import('../../../../packages/protocol-client/src/session-state.ts');

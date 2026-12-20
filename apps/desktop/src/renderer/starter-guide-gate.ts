@@ -4,7 +4,7 @@
 import { useSyncExternalStore } from 'react';
 
 /** The guide's local copy (StarterGuide keeps it; the config file is the durable one). */
-export const STARTER_GUIDE_STORAGE_KEY = 'mixdog.desktop.starter-guide.v1';
+export const STARTER_GUIDE_STORAGE_KEY = 'cactuscode.desktop.starter-guide.v1';
 
 /** The local copy says the guide was closed for good: its chunk need not load. */
 export function starterGuideRetiredLocally(): boolean {

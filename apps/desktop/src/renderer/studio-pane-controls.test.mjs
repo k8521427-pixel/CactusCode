@@ -7,7 +7,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['navigator', 'Element', 'HTMLElement', 'HTMLButtonElement', 'CustomEvent'],
   actEnvironment: false,
 });
@@ -465,18 +465,18 @@ test('desktop video Download fetches the media protocol URL and never pulls orig
     };
     const actions = createStudioMediaActions({
       api,
-      assetUrl: (id, variant) => `mixdog-media://asset/${id}?variant=${variant}`,
+      assetUrl: (id, variant) => `cactuscode-media://asset/${id}?variant=${variant}`,
       setCopiedAssetId: () => {},
       setError: (notice) => errors.push(notice),
       setHoverId: () => {},
     });
 
     await actions.saveAsset(videoAsset);
-    assert.deepEqual(fetched, [`mixdog-media://asset/${videoAsset.id}?variant=original`]);
+    assert.deepEqual(fetched, [`cactuscode-media://asset/${videoAsset.id}?variant=original`]);
     assert.deepEqual(reads, [], 'desktop video Download must never read the original clip over RPC');
     assert.deepEqual(errors, []);
     assert.equal(saved.length, 1);
-    assert.equal(saved[0].download, `mixdog-${videoAsset.id}.mp4`);
+    assert.equal(saved[0].download, `cactuscode-${videoAsset.id}.mp4`);
     assert.deepEqual(new Uint8Array(await saved[0].blob.arrayBuffer()), clipBytes);
 
     // Without a byte-lane URL, video/audio Download must fail instead of falling back to RPC.
@@ -628,7 +628,7 @@ test('saveAsset still reads and saves a video after detail playback errors mark 
   };
 
   const api = {
-    mediaUrl: (id, variant) => `mixdog-media://asset/${id}?variant=${variant}`,
+    mediaUrl: (id, variant) => `cactuscode-media://asset/${id}?variant=${variant}`,
     invokeCapability: async ({ capability, args = [] }) => {
       reads.push([capability, args]);
       return { value: { base64: 'AAAA', mime: 'video/mp4' }, snapshot: null };
@@ -668,7 +668,7 @@ test('saveAsset still reads and saves a video after detail playback errors mark 
       root.render(React.createElement(Harness));
     });
     const video = host.querySelector('video');
-    assert.equal(video.getAttribute('src'), 'mixdog-media://asset/vid-unplayable-codec?variant=original');
+    assert.equal(video.getAttribute('src'), 'cactuscode-media://asset/vid-unplayable-codec?variant=original');
 
     // Simulate an unplayable codec error on the <video> element.
     await act(async () => {
@@ -685,9 +685,9 @@ test('saveAsset still reads and saves a video after detail playback errors mark 
     await latest.actions.saveAsset(videoAsset);
     assert.deepEqual(errors, [], 'saving must not fail with "Couldn\'t read media file." after a playback error');
     assert.deepEqual(reads, [], 'saving must not fall back to readMediaAsset RPC for video');
-    assert.deepEqual(fetched, ['mixdog-media://asset/vid-unplayable-codec?variant=original']);
+    assert.deepEqual(fetched, ['cactuscode-media://asset/vid-unplayable-codec?variant=original']);
     assert.equal(saved.length, 1);
-    assert.equal(saved[0].download, 'mixdog-vid-unplayable-codec.mp4');
+    assert.equal(saved[0].download, 'cactuscode-vid-unplayable-codec.mp4');
     assert.deepEqual(new Uint8Array(await saved[0].blob.arrayBuffer()), clipBytes);
   } finally {
     await act(async () => root.unmount());
@@ -702,7 +702,7 @@ test('saveAsset still reads and saves a video after detail playback errors mark 
 test('a new media session makes Studio media URLs again: a clip that failed meanwhile is tried again and plays on where it was', async () => {
   const { notifyMediaSessionChanged } = await import('./remote-file-preview.ts');
   let sid = 1;
-  const api = { mediaUrl: (id, variant) => `mixdog-media://asset/${id}?variant=${variant}&sid=${sid}` };
+  const api = { mediaUrl: (id, variant) => `cactuscode-media://asset/${id}?variant=${variant}&sid=${sid}` };
   const asset = { id: 'vid-reconnect', kind: 'video', lane: 'l', model: 'm', prompt: 'p', mime: 'video/mp4', bytes: 1 };
   const host = document.createElement('div');
   document.body.append(host);
@@ -749,7 +749,7 @@ test('a new media session makes Studio media URLs again: a clip that failed mean
     await act(async () => notifyMediaSessionChanged());
     await act(async () => new Promise((resolve) => setTimeout(resolve, 0)));
     assert.equal(host.querySelector('video'), video, 'the same player');
-    assert.equal(video.getAttribute('src'), 'mixdog-media://asset/vid-reconnect?variant=original&sid=2');
+    assert.equal(video.getAttribute('src'), 'cactuscode-media://asset/vid-reconnect?variant=original&sid=2');
     Object.assign(video, { readyState: 0, currentTime: 0, paused: true });
     emit('emptied');
     assert.equal(video.paused, false, 'the clip that was playing asks for its new source at once');
@@ -827,8 +827,8 @@ test('StudioDetailStage renders no empty src attribute on video or audio when th
         React.createElement(StudioDetailStage, {
           asset: videoAsset,
           displayUrl: '',
-          posterUrl: 'mixdog-media://asset/vid-no-lane?variant=thumb',
-          mediaSrc: 'mixdog-media://asset/vid-no-lane?variant=original',
+          posterUrl: 'cactuscode-media://asset/vid-no-lane?variant=thumb',
+          mediaSrc: 'cactuscode-media://asset/vid-no-lane?variant=original',
           localTransport: true,
           mediaForeground: true,
           onClose: () => {},
@@ -838,8 +838,8 @@ test('StudioDetailStage renders no empty src attribute on video or audio when th
       );
     });
     const readyVideo = host.querySelector('video');
-    assert.equal(readyVideo.getAttribute('src'), 'mixdog-media://asset/vid-no-lane?variant=original');
-    assert.equal(readyVideo.getAttribute('poster'), 'mixdog-media://asset/vid-no-lane?variant=thumb');
+    assert.equal(readyVideo.getAttribute('src'), 'cactuscode-media://asset/vid-no-lane?variant=original');
+    assert.equal(readyVideo.getAttribute('poster'), 'cactuscode-media://asset/vid-no-lane?variant=thumb');
   } finally {
     await act(async () => root.unmount());
     host.remove();

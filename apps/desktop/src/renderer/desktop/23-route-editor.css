@@ -725,7 +725,7 @@
   background: var(--mx-popup-bg);
   box-shadow: var(--mx-popup-shadow);
 }
-.command-surface[data-surface="context"] .mixdog-settings__panel {
+.command-surface[data-surface="context"] .cactuscode-settings__panel {
   max-height: var(--settings-panel-height);
   background: transparent;
 }
@@ -733,7 +733,7 @@
    (ContextReading) and the close box share the bar, which runs straight on
    into the usage bar under it — no hairline between them. Text rides the
    sections' 22px column. */
-.command-surface[data-surface="context"] .mixdog-settings__header {
+.command-surface[data-surface="context"] .cactuscode-settings__header {
   padding: 0 12px 0 22px;
   border-bottom: 0;
   background: transparent;
@@ -768,14 +768,14 @@
 .command-surface[data-surface="context"] {
   height: min(760px, var(--settings-panel-height));
 }
-.command-surface[data-surface="context"] .mixdog-settings__body {
+.command-surface[data-surface="context"] .cactuscode-settings__body {
   flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
   padding: 0;
 }
-.command-surface[data-surface="context"] .mixdog-settings__body > .pane-surface-gate,
-.command-surface[data-surface="context"] .mixdog-settings__body > .pane-surface-gate > .pane-surface-gate-content,
+.command-surface[data-surface="context"] .cactuscode-settings__body > .pane-surface-gate,
+.command-surface[data-surface="context"] .cactuscode-settings__body > .pane-surface-gate > .pane-surface-gate-content,
 .command-surface[data-surface="context"] .command-surface-content,
 .command-surface[data-surface="context"] .context-surface-view,
 .command-surface[data-surface="context"] .context-card {
@@ -793,10 +793,10 @@
 .command-surface[data-surface="context"] .context-usage-overview {
   flex: 0 0 auto;
 }
-.command-surface .mixdog-settings__body {
+.command-surface .cactuscode-settings__body {
   gap: 28px;
 }
-.command-surface .mixdog-settings__header h1 {
+.command-surface .cactuscode-settings__header h1 {
   flex: 1 1 auto;
 }
 .command-surface-header-actions {
@@ -935,18 +935,18 @@
   background: var(--mx-popup-bg);
   box-shadow: var(--mx-popup-shadow);
 }
-.command-surface[data-surface="inherit"] .mixdog-settings__panel {
+.command-surface[data-surface="inherit"] .cactuscode-settings__panel {
   max-height: 100%;
   background: transparent;
 }
-.command-surface[data-surface="inherit"] .mixdog-settings__header {
+.command-surface[data-surface="inherit"] .cactuscode-settings__header {
   padding: 0 12px 0 20px;
   border-bottom: var(--mx-hairline) solid var(--mx-border-muted);
   background: transparent;
 }
 /* The bands carry their own inset, and the reserved scrollbar gutter goes with
    the body padding — otherwise the footer hairline stops short of the frame. */
-.command-surface[data-surface="inherit"] .mixdog-settings__body {
+.command-surface[data-surface="inherit"] .cactuscode-settings__body {
   flex: 0 1 auto;
   gap: 0;
   padding: 0;
@@ -1024,16 +1024,16 @@
   background: var(--mx-popup-bg);
   box-shadow: var(--mx-popup-shadow);
 }
-.command-surface[data-surface="doctor"] .mixdog-settings__panel {
+.command-surface[data-surface="doctor"] .cactuscode-settings__panel {
   max-height: 100%;
   background: transparent;
 }
-.command-surface[data-surface="doctor"] .mixdog-settings__header {
+.command-surface[data-surface="doctor"] .cactuscode-settings__header {
   padding: 0 12px 0 20px;
   border-bottom: var(--mx-hairline) solid var(--mx-border-muted);
   background: transparent;
 }
-.command-surface[data-surface="doctor"] .mixdog-settings__body {
+.command-surface[data-surface="doctor"] .cactuscode-settings__body {
   flex: 0 1 auto;
   gap: 0;
   padding: 0;
@@ -1230,7 +1230,7 @@
   .route-controls {
     max-width: calc(100% - 56px);
   }
-  .command-surface .mixdog-settings__body {
+  .command-surface .cactuscode-settings__body {
     padding: 20px 16px 24px;
   }
   .command-surface .settings-group-body {

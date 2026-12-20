@@ -31,7 +31,7 @@ export { FRAME_NOT_SENT_MESSAGE } from './remote-frame-errors';
 /** The application data channel: one per transport peer connection, created
  *  by the desktop (the offerer) before its offer; reliable and ordered. It
  *  carries kinds 1 and 2 (app records and chunks) only. */
-export const REMOTE_TRANSPORT_CHANNEL_LABEL = 'mixdog-transport';
+export const REMOTE_TRANSPORT_CHANNEL_LABEL = 'cactuscode-transport';
 /** The control data channel on the SAME peer connection: reliable and
  *  ORDERED (a FIFO control lane, so the per-lane replay rule in remote-e2ee.ts
  *  never drops a genuine box), kind 3 only (acks, repair, ping/pong). Its
@@ -41,7 +41,7 @@ export const REMOTE_TRANSPORT_CHANNEL_LABEL = 'mixdog-transport';
  *  browsers, a control message waits at most for the one app message
  *  (≤ REMOTE_TRANSPORT_MAX_MESSAGE_BYTES) already on the wire. The receiver
  *  accepts kind 3 from either channel and from the relay. */
-export const REMOTE_TRANSPORT_CONTROL_CHANNEL_LABEL = 'mixdog-transport-control';
+export const REMOTE_TRANSPORT_CONTROL_CHANNEL_LABEL = 'cactuscode-transport-control';
 
 // ---------------------------------------------------------------------------
 // Bounds (each grounded in an existing limit; see docs/remote-transport.md)
@@ -167,7 +167,7 @@ export const REMOTE_TRANSPORT_PING_MS = 2_000;
  *    - as max_idle_timeout (RFC 9000 §10.1); the effective idle timeout is
  *      max(this, 3 × PTO) as §10.1 requires (`idleTimeoutMs`);
  *    - as the application-progress bound of the `no-progress` policy (a
- *      Mixdog policy, not an RFC rule; `RemoteTransportPathMonitor.stalled`). */
+ *      CactusCode policy, not an RFC rule; `RemoteTransportPathMonitor.stalled`). */
 export const REMOTE_TRANSPORT_MAX_IDLE_TIMEOUT_MS = 4_000 + 2_000;
 /** Offer to channel-open: one STUN transaction with RFC 5389 §7.2.1 defaults
  *  (as main/remote-webrtc/viewer.ts REMOTE_WEBRTC_NEGOTIATION_TIMEOUT_MS). */
@@ -254,7 +254,7 @@ export const REMOTE_TRANSPORT_MAX_PARTS = Math.ceil(
 );
 
 /** Longest diagnostic detail text a close signal or peer report carries. A
- *  Mixdog choice, not a protocol limit: enough for an ICE/DTLS failure
+ *  CactusCode choice, not a protocol limit: enough for an ICE/DTLS failure
  *  message, far below one control box (REMOTE_TRANSPORT_MAX_CONTROL_PLAINTEXT_BYTES). */
 export const REMOTE_TRANSPORT_MAX_DETAIL_CHARS = 200;
 
@@ -1456,7 +1456,7 @@ export class RemoteTransportSender {
   /** A carrier was demoted or closed: what was last handed to it becomes a
    *  re-send for the next carrier, held for `holdMs` — one PTO of the
    *  surviving carrier (`RemoteTransportPathMonitor.ptoMs`). The hold is a
-   *  Mixdog optimization, not something RFC 9002 prescribes: it only borrows
+   *  CactusCode optimization, not something RFC 9002 prescribes: it only borrows
    *  the PTO as "time to wait for an acknowledgment" — or until an
    *  ack newer than every control message observed before this point
    *  arrives, whichever is first. That ack is taken as the resume point; it
@@ -2032,7 +2032,7 @@ export interface RemoteTransportRttEstimate {
  *  advance.
  *    silent       no authenticated inbound (records, acks, pongs) for the idle
  *                 timeout: max(max_idle_timeout, 3 × PTO) (RFC 9000 §10.1);
- *    no-progress  an APPLICATION-PROGRESS POLICY (Mixdog's, not an RFC
+ *    no-progress  an APPLICATION-PROGRESS POLICY (CactusCode's, not an RFC
  *                 rule): records outstanding, and for the relay's own 6 s
  *                 bound (REMOTE_TRANSPORT_MAX_IDLE_TIMEOUT_MS, the source the
  *                 `silent` rule uses) since the work became outstanding,

@@ -9,7 +9,7 @@ const section = (name, value, revision) => ({ section: name, key: null, revision
  *  method and nothing else waits; `nativePush` also needs native platforms, which this relay offers none of. */
 function remoteCapabilities(repo) {
   const { flags } = JSON.parse(
-    readFileSync(new URL('native/core/crates/mixdog-app-protocol/src/remote_flags.json', repo), 'utf8')
+    readFileSync(new URL('native/core/crates/cactuscode-app-protocol/src/remote_flags.json', repo), 'utf8')
   );
   return Object.fromEntries(
     Object.entries(flags).map(([name, flag]) => {
@@ -63,7 +63,7 @@ export async function adapterWorld() {
   await world.advance(0);
   return {
     world,
-    api: globalThis.window.mixdogDesktop,
+    api: globalThis.window.cactuscodeDesktop,
     frames,
     push,
     /** A section change of the app feed, as the core publishes it. */

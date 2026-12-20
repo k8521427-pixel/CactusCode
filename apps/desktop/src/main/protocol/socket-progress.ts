@@ -20,7 +20,7 @@ export function observeSocketProgress(
     if (!missingLogged) {
       missingLogged = true;
       console.error(
-        '[mixdog] core socket progress unavailable: the ws library no longer exposes its raw socket; a large response may be taken for silence'
+        '[cactuscode] core socket progress unavailable: the ws library no longer exposes its raw socket; a large response may be taken for silence'
       );
     }
     return;

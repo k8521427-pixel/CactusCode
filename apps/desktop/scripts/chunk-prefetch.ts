@@ -2,9 +2,9 @@ import { resolve } from 'node:path';
 import type { Plugin } from 'vite';
 
 /** The renderer imports the file lists from this module (src/renderer/chunk-prefetch.ts). */
-export const CHUNK_PREFETCH_MODULE = 'virtual:mixdog-chunk-prefetch';
+export const CHUNK_PREFETCH_MODULE = 'virtual:cactuscode-chunk-prefetch';
 const RESOLVED = `\0${CHUNK_PREFETCH_MODULE}`;
-const PLACEHOLDER = '__MIXDOG_CHUNK_PREFETCH__';
+const PLACEHOLDER = '__CACTUSCODE_CHUNK_PREFETCH__';
 /** Reserved length of the lists' string literal: they are known only in generateBundle, after the sourcemap,
  *  so they are written into a slot of the same length and no generated position moves. */
 export const CHUNK_PREFETCH_SLOT = 16384;
@@ -58,7 +58,7 @@ function staticFiles(bundle: Record<string, BundleChunk>, home: BundleChunk): st
  *  evaluating them. */
 export function chunkPrefetchPlugin(targets: Record<string, string>): Plugin {
   return {
-    name: 'mixdog-chunk-prefetch',
+    name: 'cactuscode-chunk-prefetch',
     resolveId: (id) => (id === CHUNK_PREFETCH_MODULE ? RESOLVED : null),
     load: (id) => (id === RESOLVED ? CHUNK_PREFETCH_SOURCE : null),
     // vite:css-post deletes the JS chunks of CSS-only modules in its generateBundle; this must run after it.

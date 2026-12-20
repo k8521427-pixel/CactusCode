@@ -20,7 +20,7 @@ const scheduleRefusal = () =>
     })
   );
 const roomRefusal = () => bridged(roomMemberSwitchedOffError('Bench'));
-const MARKER = /\[(mixdog-error|worktree-details)\]/;
+const MARKER = /\[(cactuscode-error|worktree-details)\]/;
 
 test('the carried errors really hold the trailer', () => {
   assert.match(scheduleRefusal().message, MARKER);

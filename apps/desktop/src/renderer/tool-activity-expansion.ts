@@ -6,8 +6,8 @@ import { desktopToolActivitySurface } from './transcript-tool-core';
  *  and file changes, or every call. Open calls show a short preview first. */
 export type ToolActivityExpansion = 'collapsed' | 'commands' | 'all';
 
-const STORAGE_KEY = 'mixdog.desktop.tool-activity-expansion.v1';
-const CHANGE_EVENT = 'mixdog:tool-activity-expansion';
+const STORAGE_KEY = 'cactuscode.desktop.tool-activity-expansion.v1';
+const CHANGE_EVENT = 'cactuscode:tool-activity-expansion';
 const EXPANDING_CALLS = new Set([
   'shell',
   'bash',

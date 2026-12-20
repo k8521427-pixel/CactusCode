@@ -31,7 +31,7 @@ export function sessionSurfaceSessionFor(
   return source?.surface === surface ? source.sessionId : sessionId;
 }
 
-export const SESSION_DOCK_SURFACES_KEY = 'mixdog.desktop.session-dock-surfaces.v1';
+export const SESSION_DOCK_SURFACES_KEY = 'cactuscode.desktop.session-dock-surfaces.v1';
 
 /** An upgrade from the pane-keyed store: the sessions whose terminal it held
  *  open, read as the restored workspace shows them (the session each pane

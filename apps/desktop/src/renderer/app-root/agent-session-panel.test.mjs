@@ -10,10 +10,10 @@ import { useAppTabActions } from './use-app-tab-actions.ts';
  *  whose tabs the test sets. */
 async function mountShell(t, panes) {
   const { dom } = installTestDom(null, {
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
     expose: ['navigator', 'HTMLElement', 'Event', 'CustomEvent', 'localStorage'],
   });
-  window.mixdogDesktop = {};
+  window.cactuscodeDesktop = {};
   const { useSessionPaneSurfaces } = await import('../use-session-pane-surfaces.ts');
   const { usePaneSideDocks } = await import('../pane-side-dock-state.ts');
   const shell = { surfaces: null, docks: null, actions: null, panes, focused: 0, opened: [], commits: [] };
@@ -100,10 +100,10 @@ test('"Open in tab" moves the panel session to a tab', async (t) => {
 
 test('the agent session header is one row: its chip, then ⋯ holding Open in tab, and close; no external open', async (t) => {
   const { dom } = installTestDom(null, {
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
     expose: ['navigator', 'HTMLElement', 'Node', 'Event', 'MutationObserver'],
   });
-  window.mixdogDesktop = {};
+  window.cactuscodeDesktop = {};
   const { AgentSessionPanel } = await import('../AgentSessionPanel.tsx');
   const opened = [];
   const root = createRoot(dom.window.document.getElementById('root'));
@@ -207,8 +207,8 @@ test('the panel view and its session are kept per chat', async (t) => {
 });
 
 test('an ended sub-agent keeps its final transcript across a host chat switch, until its panel target goes', async (t) => {
-  const { dom } = installTestDom(null, { jsdom: { url: 'https://mixdog.test/' } });
-  window.mixdogDesktop = {};
+  const { dom } = installTestDom(null, { jsdom: { url: 'https://cactuscode.test/' } });
+  window.cactuscodeDesktop = {};
   const { defaultSessionLaneStore: store } = await import('../session-lane-store.ts');
   const { useSessionPaneSurfaces } = await import('../use-session-pane-surfaces.ts');
   const { AgentSessionPanel } = await import('../AgentSessionPanel.tsx');
@@ -361,13 +361,13 @@ async function panelOverLaneStore(t) {
   const { AgentSessionPanel } = await import('../AgentSessionPanel.tsx');
   const store = pane.defaultSessionLaneStore;
   const doc = pane.dom.window.document;
-  pane.dom.window.mixdogDesktop = {
+  pane.dom.window.cactuscodeDesktop = {
     invokeCapability: async () => ({
       value: { supported: true, authoritative: true, snapshotKind: 'worktree', patch: '', files: [], agents: [] },
     }),
   };
   t.after(() => {
-    delete pane.dom.window.mixdogDesktop;
+    delete pane.dom.window.cactuscodeDesktop;
     store.setShownSessionIds([]);
   });
   const painted = [];
@@ -513,7 +513,7 @@ test('a sub-agent whose read expired on an earlier visit of the side panel waits
 });
 
 test('an ended sub-agent stays read-only from the panel’s own copy, and a fresh frame makes it live again', async (t) => {
-  const { dom } = installTestDom(null, { jsdom: { url: 'https://mixdog.test/' } });
+  const { dom } = installTestDom(null, { jsdom: { url: 'https://cactuscode.test/' } });
   const { createSessionLaneStore } = await import('../session-lane-store.ts');
   const { useHeldSessionLane } = await import('../AgentSessionPanel.tsx');
   const store = createSessionLaneStore({ decorator: { decorate: (snapshot) => snapshot, clear() {} } });
@@ -548,7 +548,7 @@ test('an ended sub-agent stays read-only from the panel’s own copy, and a fres
 
 test('an open agent-session panel follows a closed sub-agent to its respawned session on the same owner and tag, while keeping unsuperseded historical sessions', async (t) => {
   const { dom } = installTestDom(null, {
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
     expose: ['navigator', 'HTMLElement', 'Event', 'CustomEvent', 'localStorage'],
   });
   let listener = () => {};
@@ -584,7 +584,7 @@ test('an open agent-session panel follows a closed sub-agent to its respawned se
       },
     },
   };
-  window.mixdogDesktop = host;
+  window.cactuscodeDesktop = host;
   const { sectionStoreFor } = await import('../section-store.ts');
   const { defaultSessionLaneStore: store } = await import('../session-lane-store.ts');
   const { useSessionPaneSurfaces } = await import('../use-session-pane-surfaces.ts');
@@ -706,7 +706,7 @@ test('an open agent-session panel follows a closed sub-agent to its respawned se
 
 test('an open agent-session panel respects parent scope, open tabs, explicit historical clicks, and ignores progress-only pool ticks', async (t) => {
   const { dom } = installTestDom(null, {
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
     expose: ['navigator', 'HTMLElement', 'Event', 'CustomEvent', 'localStorage'],
   });
   let listener = () => {};
@@ -752,7 +752,7 @@ test('an open agent-session panel respects parent scope, open tabs, explicit his
       },
     },
   };
-  window.mixdogDesktop = host;
+  window.cactuscodeDesktop = host;
   const { sectionStoreFor } = await import('../section-store.ts');
   const { useSessionPaneSurfaces } = await import('../use-session-pane-surfaces.ts');
   await sectionStoreFor(host).ready();
@@ -870,7 +870,7 @@ test('closing a claimed respawn tab re-reconciles agent-session panel under Stri
       },
     },
   };
-  window.mixdogDesktop = host;
+  window.cactuscodeDesktop = host;
   const { sectionStoreFor } = await import('../section-store.ts');
   const { useSessionPaneSurfaces } = await import('../use-session-pane-surfaces.ts');
   await sectionStoreFor(host).ready();

@@ -81,7 +81,7 @@ export function pathsFor(file: DesktopGitFile): string[] {
   return file.oldPath ? [file.oldPath, file.path] : [file.path];
 }
 
-export const SCM_SORT_KEY = 'mixdog.desktop.scm-sort-key.v1';
+export const SCM_SORT_KEY = 'cactuscode.desktop.scm-sort-key.v1';
 export type ScmSortKey = 'path' | 'name' | 'status';
 
 export function changedFilesLabel(total: number, visible: number): string {

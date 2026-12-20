@@ -40,8 +40,8 @@ interface BootSurfaceBarrier {
 
 declare global {
   interface Window {
-    __mixdogBootMetrics?: BootMetricEntry[];
-    __mixdogWindowShown?: boolean;
+    __cactuscodeBootMetrics?: BootMetricEntry[];
+    __cactuscodeWindowShown?: boolean;
   }
 }
 
@@ -51,8 +51,8 @@ function browserBootContext(): DesktopBootContext {
 }
 
 const context: DesktopBootContext =
-  typeof window !== 'undefined' && window.mixdogDesktop?.bootContext
-    ? window.mixdogDesktop.bootContext
+  typeof window !== 'undefined' && window.cactuscodeDesktop?.bootContext
+    ? window.cactuscodeDesktop.bootContext
     : browserBootContext();
 const contextFields = { bootId: context.bootId, ...(context.scenario ? { scenario: context.scenario } : {}) };
 const globalStages = new Set<string>();
@@ -167,17 +167,17 @@ function hashKey(value: string): string {
 
 function append(entry: BootMetricEntry): void {
   if (typeof window === 'undefined') return;
-  let metrics = window.__mixdogBootMetrics;
+  let metrics = window.__cactuscodeBootMetrics;
   if (!metrics) {
     metrics = [];
-    window.__mixdogBootMetrics = metrics;
+    window.__cactuscodeBootMetrics = metrics;
   }
   metrics.push(entry);
   if (metrics.length > BOOT_METRIC_ENTRY_LIMIT) {
     metrics.splice(0, metrics.length - BOOT_METRIC_ENTRY_LIMIT);
   }
   try {
-    window.mixdogDesktop?.perfLog?.(
+    window.cactuscodeDesktop?.perfLog?.(
       `boot id=${cleanToken(entry.bootId)}` +
         `${entry.scenario ? ` scenario=${cleanToken(entry.scenario)}` : ''}` +
         ` category=${entry.category}` +
@@ -191,7 +191,7 @@ function append(entry: BootMetricEntry): void {
     // Boot diagnostics must never become a launch failure.
   }
   try {
-    window.dispatchEvent(new CustomEvent('mixdog:boot-metric', { detail: entry }));
+    window.dispatchEvent(new CustomEvent('cactuscode:boot-metric', { detail: entry }));
   } catch {
     // Browser shims may not expose CustomEvent during early bootstrap.
   }
@@ -342,13 +342,13 @@ export function _resetBootMetricsForTest() {
   conversationPainted = false;
   conversationPaintListeners.clear();
   queuedBarrierRegistrations.clear();
-  if (typeof window !== 'undefined' && window.__mixdogBootMetrics) {
-    window.__mixdogBootMetrics.length = 0;
+  if (typeof window !== 'undefined' && window.__cactuscodeBootMetrics) {
+    window.__cactuscodeBootMetrics.length = 0;
   }
 }
 
 if (typeof window !== 'undefined') {
-  window.__mixdogBootMetrics ||= [];
-  if (window.__mixdogWindowShown) markBootStage('window-visible-frame');
-  else window.addEventListener('mixdog:window-shown', () => markBootStage('window-visible-frame'), { once: true });
+  window.__cactuscodeBootMetrics ||= [];
+  if (window.__cactuscodeWindowShown) markBootStage('window-visible-frame');
+  else window.addEventListener('cactuscode:window-shown', () => markBootStage('window-visible-frame'), { once: true });
 }

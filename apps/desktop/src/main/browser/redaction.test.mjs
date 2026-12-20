@@ -6,12 +6,12 @@ import { existsSync } from 'node:fs';
 import { nativeModulePath } from '../native-module.ts';
 import { browserPolicyModule } from './redaction.ts';
 
-// The rules are Rust, served by mixdog_main_native.node: these tests run against the built module and are skipped, not
-// failed, while it is absent (cargo build --release in native/mixdog-main-native; they never build it).
+// The rules are Rust, served by cactuscode_main_native.node: these tests run against the built module and are skipped, not
+// failed, while it is absent (cargo build --release in native/cactuscode-main-native; they never build it).
 const built = existsSync(nativeModulePath(browserPolicyModule));
 const skip = built
   ? false
-  : 'mixdog_main_native.node is not built (cargo build --release in native/mixdog-main-native)';
+  : 'cactuscode_main_native.node is not built (cargo build --release in native/cactuscode-main-native)';
 
 const { browserUrlContainsSecret, redactBrowserText, redactBrowserKnownSecrets, redactBrowserUrl } = built
   ? await import('./redaction.ts')
@@ -54,7 +54,7 @@ test('known browser credential redaction never amplifies short secrets', { skip 
 
 test('auth assignments redact the entire opaque credential and repeated redaction is stable', { skip }, () => {
   for (const value of [
-    'Authorization: Bearer MIXDOG_SYNTHETIC_ONLY_0123456789',
+    'Authorization: Bearer CACTUSCODE_SYNTHETIC_ONLY_0123456789',
     'authorization = Basic QUJDREVGR0hJSktMTU5PUFFSU1RVVldYWVo=',
     'token=synthetic-test-value',
     '{"password":"synthetic-test-value","name":"public"}',
@@ -62,12 +62,12 @@ test('auth assignments redact the entire opaque credential and repeated redactio
     'Authorization: [REDACTED STORED CREDENTIAL]',
   ]) {
     const once = redactBrowserText(value);
-    assert.doesNotMatch(once, /MIXDOG_SYNTHETIC|QUJDREV|synthetic-test-value/);
+    assert.doesNotMatch(once, /CACTUSCODE_SYNTHETIC|QUJDREV|synthetic-test-value/);
     assert.equal(redactBrowserText(once), once);
     assert.equal(redactBrowserText(redactBrowserText(once)), once);
   }
   assert.equal(
-    redactBrowserText('Authorization: Bearer MIXDOG_SYNTHETIC_ONLY_0123456789'),
+    redactBrowserText('Authorization: Bearer CACTUSCODE_SYNTHETIC_ONLY_0123456789'),
     'Authorization: [REDACTED]'
   );
 });

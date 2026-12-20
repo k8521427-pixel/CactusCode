@@ -9,7 +9,7 @@
 // tree (the creation-checked tree kill below on Windows, SIGTERM->SIGKILL of
 // every descendant on POSIX). No external dependencies.
 //
-// It also owns Mixdog's one Windows process-tree kill (treeKillCommand), which
+// It also owns CactusCode's one Windows process-tree kill (treeKillCommand), which
 // every other Windows tree kill runs, sync, async or detached.
 import { spawn, spawnSync } from 'node:child_process';
 import { runProcessOffThread } from '../../../shared/process-runner.mjs';

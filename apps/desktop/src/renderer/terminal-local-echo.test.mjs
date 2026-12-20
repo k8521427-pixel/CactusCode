@@ -124,6 +124,6 @@ test('a mounted terminal pane re-ensures on reconnect through its connect gate a
   const pane = await readFile(new URL('./TerminalPane.tsx', import.meta.url), 'utf8');
   // Every (re)connect goes through the gate, which starts none while one is in flight (terminal-connect-gate.test.mjs).
   assert.match(pane, /const attemptEnsure = \(\) => \{\s*if \(disposed[^}]*connectGate\.connect\(\);/);
-  assert.match(pane, /addEventListener\(\s*['"]mixdog:remote-reconnected['"],\s*onRemoteReconnected\s*\)/);
-  assert.match(pane, /removeEventListener\(\s*['"]mixdog:remote-reconnected['"],\s*onRemoteReconnected\s*\)/);
+  assert.match(pane, /addEventListener\(\s*['"]cactuscode:remote-reconnected['"],\s*onRemoteReconnected\s*\)/);
+  assert.match(pane, /removeEventListener\(\s*['"]cactuscode:remote-reconnected['"],\s*onRemoteReconnected\s*\)/);
 });

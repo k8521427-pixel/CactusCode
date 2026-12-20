@@ -1,11 +1,11 @@
-// Drives a RUNNING mixdogd through the cases of remote-protocol-chat-abort-cases.mjs, case for case as Node's recording
+// Drives a RUNNING cactusd through the cases of remote-protocol-chat-abort-cases.mjs, case for case as Node's recording
 // (remote-protocol-chat-abort.record.mjs) drove its daemon, through the phone's own stack: one protocol client per paired device
 // (packages/protocol-client `connect`, kind phone), the phone's router (remote-shim-protocol.ts) and its chat adapter
 // (remote-protocol-chat.ts `adapter`, the production one). It returns what each phone was told: the reply to each of its calls, each
 // change of the thread's state as the client folds it (`sessionStateOf`), each change of the thread's row in a roster the adapter
 // published, in the order they happened; then the thread's items and its list row once the turn(s) closed.
 //
-// The binary is `MIXDOGD_EXE`, the real-turn harness directory `REAL_TURN_HARNESS`: a missing one fails, and so does a binary older than
+// The binary is `CACTUSD_EXE`, the real-turn harness directory `REAL_TURN_HARNESS`: a missing one fails, and so does a binary older than
 // any source cargo built it from (`builtFrom`). Every wait is an event wait under one deadline that names what it waits for; nothing is
 // retried; everything started is ended on every path.
 import { spawnSync } from 'node:child_process';
@@ -36,7 +36,7 @@ export function builtFrom(bin) {
   const depInfo = `${bin.replace(/\.exe$/i, '')}.d`;
   if (!existsSync(depInfo))
     throw new Error(
-      `${bin} has no dep-info ${depInfo}: build it with cargo (cargo-gate build -p mixdog-app-server-daemon --bin mixdogd)`
+      `${bin} has no dep-info ${depInfo}: build it with cargo (cargo-gate build -p cactuscode-app-server-daemon --bin cactusd)`
     );
   const text = readFileSync(depInfo, 'utf8');
   const listed = text
@@ -97,10 +97,10 @@ function killCluster(dataDir) {
 export async function runAbortLive({ only } = {}) {
   const chosen = only === undefined ? ABORT_CASES : ABORT_CASES.filter((c) => c.name === only);
   if (!chosen.length) throw new Error(`--only names no abort case: ${JSON.stringify(only)}`);
-  const bin = process.env.MIXDOGD_EXE;
+  const bin = process.env.CACTUSD_EXE;
   const harness = process.env.REAL_TURN_HARNESS;
   if (!bin || !existsSync(bin))
-    throw new Error(`MIXDOGD_EXE must name the built mixdogd binary (got ${JSON.stringify(bin)})`);
+    throw new Error(`CACTUSD_EXE must name the built cactusd binary (got ${JSON.stringify(bin)})`);
   if (!harness || !existsSync(join(harness, 'lib', 'env.mjs')))
     throw new Error(`REAL_TURN_HARNESS must name the real-turn harness directory (got ${JSON.stringify(harness)})`);
   const built = builtFrom(bin);
@@ -129,7 +129,7 @@ export async function runAbortLive({ only } = {}) {
     writeFileSync(join(project, ASKED_PROJECT_FILE.name), ASKED_PROJECT_FILE.text);
     writeFileSync(join(paths.dataDir, 'hooks.json'), JSON.stringify(HOOK_RULES));
     writeFileSync(
-      join(paths.dataDir, 'mixdog-config.json'),
+      join(paths.dataDir, 'cactuscode-config.json'),
       JSON.stringify({
         agent: {
           providers: {
@@ -202,7 +202,7 @@ export async function runAbortLive({ only } = {}) {
             connector: createWsConnector(async () => endpoint),
             // The device a decision is stamped with is the paired device's name, which the relay's pairing gives a phone connection; this
             // run connects without the relay, so it names the device as a local client does, by its title (the core stamps that).
-            clientInfo: { name: 'mixdog-phone', title, version: '1.4.5', kind: 'tui' },
+            clientInfo: { name: 'cactuscode-phone', title, version: '1.4.5', kind: 'tui' },
             capabilities: { optOutNotificationMethods: [], experimentalApi: false },
             threadReducer: sessionReducer,
             // The client sleeps only on its reconnect ladder after a dropped transport; this run never drops one, and a drop fails it.
@@ -438,7 +438,7 @@ export async function runAbortLive({ only } = {}) {
       builtFrom: built,
       environment: 'one fresh environment per case (freshEnvironment), its own core',
       source:
-        "running mixdogd serve, isolated env (real-turn harness env.mjs / stage.mjs / proc.mjs), model endpoint remote-protocol-chat-abort-provider.mjs, driven through the phone's router and chat adapter over the protocol client",
+        "running cactusd serve, isolated env (real-turn harness env.mjs / stage.mjs / proc.mjs), model endpoint remote-protocol-chat-abort-provider.mjs, driven through the phone's router and chat adapter over the protocol client",
     },
     cases,
   };

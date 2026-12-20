@@ -36,14 +36,14 @@ test('the session catalog follows execution cwd instead of a stale project label
     },
     {
       id: 'other',
-      cwd: 'C:\\Project\\mixdog',
-      desktopSession: { classification: 'project', projectPath: 'C:\\Project\\mixdog' },
+      cwd: 'C:\\Project\\cactuscode',
+      desktopSession: { classification: 'project', projectPath: 'C:\\Project\\cactuscode' },
     },
     { id: 'task', cwd: 'C:\\workspace\\unclassified', desktopSession: { classification: 'task', projectPath: null } },
   ];
   const summaries = desktopSessionSummaries(rows.map((row) => ({ ...row, title: `Conversation ${row.id}` })));
   assert.equal(summaries.find((row) => row.id === 'changed').projectPath, 'C:\\Project\\GamerScroll');
-  assert.equal(summaries.find((row) => row.id === 'other').projectPath, 'C:\\Project\\mixdog');
+  assert.equal(summaries.find((row) => row.id === 'other').projectPath, 'C:\\Project\\cactuscode');
   assert.equal(summaries.find((row) => row.id === 'task').projectPath, null);
 });
 
@@ -73,23 +73,23 @@ test('a worktree-bound session stays grouped under its registered project', () =
       id: 'worktree',
       title: 'Conversation worktree',
       cwd: 'C:\\data\\worktrees-v1\\0123456789abcdef\\fix-login',
-      desktopSession: { classification: 'project', projectPath: 'C:\\Project\\mixdog' },
+      desktopSession: { classification: 'project', projectPath: 'C:\\Project\\cactuscode' },
       workspace: {
-        projectPath: 'C:\\Project\\mixdog',
+        projectPath: 'C:\\Project\\cactuscode',
         cwd: 'C:\\data\\worktrees-v1\\0123456789abcdef\\fix-login',
-        branch: 'mixdog/fix-login',
+        branch: 'cactuscode/fix-login',
         worktreeId: 'fix-login',
       },
     },
   ]);
-  assert.equal(summaries[0].projectPath, 'C:\\Project\\mixdog');
+  assert.equal(summaries[0].projectPath, 'C:\\Project\\cactuscode');
   assert.equal(summaries[0].cwd, 'C:\\data\\worktrees-v1\\0123456789abcdef\\fix-login');
   assert.equal(summaries[0].classification, 'project');
 });
 
 test('synthetic-only, resume-scratch and legacy rows are told apart by durable provenance when no title survives', () => {
-  const desktopSession = { classification: 'project', projectPath: 'C:\\Project\\mixdog' };
-  const base = { cwd: 'C:\\Project\\mixdog', desktopSession, title: '', preview: '', messageCount: 4 };
+  const desktopSession = { classification: 'project', projectPath: 'C:\\Project\\cactuscode' };
+  const base = { cwd: 'C:\\Project\\cactuscode', desktopSession, title: '', preview: '', messageCount: 4 };
   const summaries = desktopSessionSummaries([
     { ...base, id: 'synthetic', realTurnCount: 0 },
     { ...base, id: 'scratch', realTurnCount: 2, detachedReason: 'cli-resume' },
@@ -100,28 +100,28 @@ test('synthetic-only, resume-scratch and legacy rows are told apart by durable p
 });
 
 test('a compacted project session with no surviving title source stays in the catalog; abandoned and internal rows stay hidden', () => {
-  const desktopSession = { classification: 'project', projectPath: 'C:\\Project\\mixdog' };
-  const base = { cwd: 'C:\\Project\\mixdog', desktopSession, title: '', preview: '' };
+  const desktopSession = { classification: 'project', projectPath: 'C:\\Project\\cactuscode' };
+  const base = { cwd: 'C:\\Project\\cactuscode', desktopSession, title: '', preview: '' };
   const summaries = desktopSessionSummaries([
     { ...base, id: 'compacted', messageCount: 3 },
     { ...base, id: 'empty', messageCount: 0 },
-    { ...base, id: 'internal', messageCount: 1, preview: '[mixdog-runtime] resume' },
+    { ...base, id: 'internal', messageCount: 1, preview: '[cactuscode-runtime] resume' },
   ]);
   assert.deepEqual(
     summaries.map((row) => row.id),
     ['compacted']
   );
   assert.equal(summaries[0].title, 'Untitled session');
-  assert.equal(summaries[0].projectPath, 'C:\\Project\\mixdog');
+  assert.equal(summaries[0].projectPath, 'C:\\Project\\cactuscode');
   assert.equal(summaries[0].classification, 'project');
 });
 
 test("a legacy row is a task only in the host's exact task workspace", () => {
-  const taskWorkspace = 'C:\\Users\\u\\AppData\\Roaming\\mixdog-desktop\\workspace\\unclassified';
+  const taskWorkspace = 'C:\\Users\\u\\AppData\\Roaming\\cactuscode-desktop\\workspace\\unclassified';
   const legacy = (id, cwd) => ({ id, cwd, title: `Conversation ${id}` });
   const summaries = desktopSessionSummaries(
     [
-      legacy('inside', 'c:/users/u/appdata/roaming/mixdog-desktop/workspace/unclassified/'),
+      legacy('inside', 'c:/users/u/appdata/roaming/cactuscode-desktop/workspace/unclassified/'),
       legacy('lookalike', '/repos/customer/workspace/unclassified'),
     ],
     {},

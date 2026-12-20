@@ -28,7 +28,7 @@ const deciding = {
 async function selector(t) {
   const { restore } = installTestDom(null, {
     html: '<!doctype html><html><body><div id="root"></div></body></html>',
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
     expose: ['Element', 'HTMLElement', 'Node', 'Event', 'CustomEvent'],
   });
   t.after(restore);

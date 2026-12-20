@@ -43,7 +43,7 @@ test('requireGrant validates and sends token, project and relative path', async 
 });
 
 test('a refusal carrying a denial code becomes a LocalAccessDeniedError with that code', async () => {
-  for (const code of ['SELECTED_FILE_GRANT_UNAVAILABLE', 'MIXDOG_LOCAL_ACCESS_DENIED', 'PROJECT_UNAVAILABLE']) {
+  for (const code of ['SELECTED_FILE_GRANT_UNAVAILABLE', 'CACTUSCODE_LOCAL_ACCESS_DENIED', 'PROJECT_UNAVAILABLE']) {
     const { grants } = fake(Object.assign(new Error('refused'), { code }));
     await assert.rejects(grants.requireGrant('t', 'p', 'r'), (error) => {
       assert.ok(error instanceof LocalAccessDeniedError);

@@ -19,7 +19,7 @@ export const REMOTE_WEBRTC_SIGNAL_METHOD = 'browserRemoteWebrtcSignal';
 /** Desktop → phone: an encrypted push to that one client, payload `RemoteWebrtcDesktopSignal`. */
 export const REMOTE_WEBRTC_SIGNAL_EVENT = 'browserRemoteWebrtc';
 /** The one data channel: created by the desktop before its offer, reliable and ordered. */
-export const REMOTE_WEBRTC_INPUT_CHANNEL = 'mixdog-input';
+export const REMOTE_WEBRTC_INPUT_CHANNEL = 'cactuscode-input';
 
 /** Validation bounds, far above what a browser produces and far below a relay frame. */
 const MAX_SDP_LENGTH = 65_536;
@@ -456,7 +456,7 @@ export type RemoteScreenHelperInstallOutcome =
   | 'busy';
 
 /** The helper's advisory codes the phone is told about
- *  (native/mixdog-secure-desktop/docs/ipc-spec.md, "Error codes"). */
+ *  (native/cactuscode-secure-desktop/docs/ipc-spec.md, "Error codes"). */
 export type RemoteScreenHelperIssue =
   | 'grant_key_missing'
   | 'grant_expired'
@@ -1530,7 +1530,7 @@ export function readRemoteWebrtcScreenStatus(text: unknown): RemoteWebrtcScreenS
 
 /** The helper's 16-byte nonce and challenge, and the phone's 64-byte P-256
  *  `r ‖ s` signature: canonical padded base64, the helper's own wire encoding
- *  (native/mixdog-secure-desktop/docs/ipc-spec.md) and what
+ *  (native/cactuscode-secure-desktop/docs/ipc-spec.md) and what
  *  `signSecureDesktopGrant` takes and returns. 16 and 64 bytes both leave one
  *  byte over a multiple of three: a last group of two characters (the second
  *  with its four low bits zero) and `==`. */

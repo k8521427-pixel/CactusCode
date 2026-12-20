@@ -8,7 +8,7 @@ const PROJECT = 'C:/Project/notes';
 
 test("a document's local image mounted again holds its picture's box until the picture has loaded", async (t) => {
   const { dom, root } = installTestDom(t, { rootId: 'root' });
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     listProjects: async () => [{ path: PROJECT, name: 'notes' }],
     statProjectFile: async () => ({ size: 10, mtimeMs: 1 }),
     searchProjectFiles: async () => ['docs/chart.png'],
@@ -16,7 +16,7 @@ test("a document's local image mounted again holds its picture's box until the p
       { absolutePath, dir: false, name: 'chart.png', size: 10, projectPath: PROJECT, relPath: 'docs/chart.png' },
     ],
     previewProjectFile: async (_project, path) => ({
-      url: `mixdog-media://preview/token/${path}`,
+      url: `cactuscode-media://preview/token/${path}`,
       kind: 'image',
       mime: 'image/png',
     }),
@@ -43,7 +43,7 @@ test("a document's local image mounted again holds its picture's box until the p
     'width: 640px; height: 360px;'
   );
   await settleLookups();
-  assert.equal(doc.querySelector('img')?.getAttribute('src'), 'mixdog-media://preview/token/docs/chart.png');
+  assert.equal(doc.querySelector('img')?.getAttribute('src'), 'cactuscode-media://preview/token/docs/chart.png');
   assert.equal(doc.querySelector('img')?.getAttribute('style'), 'width: 640px; height: 360px;', 'held while it loads');
   await loadPicture();
   assert.equal(doc.querySelector('img')?.getAttribute('style') || null, null);

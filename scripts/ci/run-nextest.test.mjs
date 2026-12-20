@@ -47,7 +47,7 @@ test('compactWindowsPath deduplicates, drops missing dirs, and isolates host pro
   ]);
   const raw = [
     'C:\\Program Files\\Git\\usr\\bin',
-    'E:\\build-root\\runner\\mixdog-core-tests-build\\test-profile\\run-1\\home\\bin',
+    'E:\\build-root\\runner\\cactuscode-core-tests-build\\test-profile\\run-1\\home\\bin',
     'C:\\Users\\ci-user\\.cargo\\bin',
     'E:\\a\\_tool\\node\\22.23.5\\x64',
     'C:\\Program Files\\Git\\usr\\bin\\',
@@ -84,19 +84,19 @@ test('compactWindowsPath deduplicates, drops missing dirs, and isolates host pro
   ]);
 });
 
-test('applyWindowsPath replaces mixed-case Path, strips MIXDOG_ISOLATED_FROM_USERPROFILE, and leaves host profile entries alone when unset', () => {
+test('applyWindowsPath replaces mixed-case Path, strips CACTUSCODE_ISOLATED_FROM_USERPROFILE, and leaves host profile entries alone when unset', () => {
   const env = {
     Path: 'C:\\WINDOWS\\system32;C:\\Users\\ci-user\\.cargo\\bin;C:\\Users\\ci-user\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Huge.Pkg\\bin',
     CARGO_HOME: 'C:\\Users\\ci-user\\.cargo',
     USERPROFILE: 'E:\\build-root\\runner\\test-profile\\userprofile',
-    MIXDOG_ISOLATED_FROM_USERPROFILE: 'C:\\Users\\ci-user',
+    CACTUSCODE_ISOLATED_FROM_USERPROFILE: 'C:\\Users\\ci-user',
   };
   applyWindowsPath(env, { exists: () => true });
   assert.equal('Path' in env, false);
-  assert.equal('MIXDOG_ISOLATED_FROM_USERPROFILE' in env, false);
+  assert.equal('CACTUSCODE_ISOLATED_FROM_USERPROFILE' in env, false);
   assert.equal(env.PATH, 'C:\\WINDOWS\\system32;C:\\Users\\ci-user\\.cargo\\bin');
 
-  // Without MIXDOG_ISOLATED_FROM_USERPROFILE, host profile entries are kept (no guessing from CARGO_HOME).
+  // Without CACTUSCODE_ISOLATED_FROM_USERPROFILE, host profile entries are kept (no guessing from CARGO_HOME).
   const untouched = {
     Path: 'C:\\WINDOWS\\system32;C:\\Users\\ci-user\\.cargo\\bin;C:\\Users\\ci-user\\AppData\\Roaming\\npm',
     CARGO_HOME: 'C:\\Users\\ci-user\\.cargo',
@@ -112,7 +112,7 @@ test('applyWindowsPath replaces mixed-case Path, strips MIXDOG_ISOLATED_FROM_USE
 test('nextestWindowsPathAdditions and checkWindowsTestPath pass at 8191 chars and fail loudly with length and limit at 8192', () => {
   const binariesMeta = {
     'rust-build-meta': {
-      'build-directory': 'E:/build-root/runner/mixdog-core-tests-build/target-windows',
+      'build-directory': 'E:/build-root/runner/cactuscode-core-tests-build/target-windows',
       'base-output-directories': ['debug'],
       'linked-paths': Array.from(
         { length: 37 },
@@ -126,8 +126,8 @@ test('nextestWindowsPathAdditions and checkWindowsTestPath pass at 8191 chars an
   });
   assert.equal(additions.prepended.length, 40);
   assert.equal(additions.appended.length, 1);
-  assert.equal(additions.prepended[37], 'E:/build-root/runner/mixdog-core-tests-build/target-windows\\debug');
-  assert.equal(additions.prepended[38], 'E:/build-root/runner/mixdog-core-tests-build/target-windows\\debug\\deps');
+  assert.equal(additions.prepended[37], 'E:/build-root/runner/cactuscode-core-tests-build/target-windows\\debug');
+  assert.equal(additions.prepended[38], 'E:/build-root/runner/cactuscode-core-tests-build/target-windows\\debug\\deps');
   assert.equal(
     additions.prepended[39],
     'C:\\Users\\ci-user\\.rustup\\toolchains\\1.99.1-x86_64-pc-windows-msvc\\lib\\rustlib\\x86_64-pc-windows-msvc\\lib'
@@ -156,7 +156,7 @@ test('compacted Windows PATH stays under 8192 chars after 39 nextest build-out e
   const nextestPrefix = Array.from(
     { length: 39 },
     (_, i) =>
-      `E:/build-root/runner/mixdog-core-tests-build/target-windows\\debug\\build\\crate-${String(i).padStart(2, '0')}-0123456789abcdef\\out`
+      `E:/build-root/runner/cactuscode-core-tests-build/target-windows\\debug\\build\\crate-${String(i).padStart(2, '0')}-0123456789abcdef\\out`
   ).join(';');
   const bloatedHost = Array.from(
     { length: 40 },
@@ -167,7 +167,7 @@ test('compacted Windows PATH stays under 8192 chars after 39 nextest build-out e
     Path: `C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\Users\\ci-user\\.cargo\\bin;${bloatedHost}`,
     CARGO_HOME: 'C:\\Users\\ci-user\\.cargo',
     USERPROFILE: 'E:\\build-root\\runner\\test-profile\\userprofile',
-    MIXDOG_ISOLATED_FROM_USERPROFILE: 'C:\\Users\\ci-user',
+    CACTUSCODE_ISOLATED_FROM_USERPROFILE: 'C:\\Users\\ci-user',
   };
   const uncompactedWithNextest = `${nextestPrefix};${env.Path}`;
   assert.ok(
@@ -375,7 +375,7 @@ test('planPartitionThreads and buildParallelPlan cap total threads to machine co
   for (const overrides of [
     { platform: 'darwin', totalCores: 10, parallelPartitions: 2 },
     { platform: 'darwin' },
-    { scope: ['--profile', 'ci', '-E', 'package(=mixdog-exthost-worker)'] },
+    { scope: ['--profile', 'ci', '-E', 'package(=cactuscode-exthost-worker)'] },
     { extra: ['--run-ignored', 'only'] },
     { scope: ['--profile', 'default', '-E', 'all()'] },
     { totalCores: 16 },
@@ -641,7 +641,7 @@ if (mode === 'concurrency') {
 }
 
 test('runParallelPlan runs 4 partitions concurrently, deduplicates ignored cases, fails on duplicate execution, propagates failures, and checks Windows PATH', async () => {
-  const work = mkdtempSync(join(tmpdir(), 'mixdog-run-nextest-test-'));
+  const work = mkdtempSync(join(tmpdir(), 'cactuscode-run-nextest-test-'));
   try {
     const fakeScript = writeFakeNextestScript(work);
     const fakeSpawn = (_cmd, args, opts) => spawn(process.execPath, [fakeScript, ...args], opts);
@@ -815,8 +815,8 @@ test('runParallelPlan runs 4 partitions concurrently, deduplicates ignored cases
   }
 });
 
-test('PATH-check failure closes MIXDOG_RECEIPT with exit status 1 and the limit error so reconcile reports the real cause', () => {
-  const work = mkdtempSync(join(tmpdir(), 'mixdog-path-receipt-test-'));
+test('PATH-check failure closes CACTUSCODE_RECEIPT with exit status 1 and the limit error so reconcile reports the real cause', () => {
+  const work = mkdtempSync(join(tmpdir(), 'cactuscode-path-receipt-test-'));
   try {
     const receiptFile = join(work, 'ci.json');
     const envStub = {
@@ -824,8 +824,8 @@ test('PATH-check failure closes MIXDOG_RECEIPT with exit status 1 and the limit 
       GITHUB_WORKFLOW_REF: 'org/repo/.github/workflows/release-gate.yml@refs/heads/main',
       GITHUB_RUN_ID: '1',
       GITHUB_RUN_ATTEMPT: '1',
-      MIXDOG_LEG: 'windows/core-tests/1of1',
-      MIXDOG_LEG_OS: 'windows',
+      CACTUSCODE_LEG: 'windows/core-tests/1of1',
+      CACTUSCODE_LEG_OS: 'windows',
     };
     const errMsg = "Windows test PATH length 8456 exceeds cmd.exe's 8191-character limit";
     beginReceipt(receiptFile, 'nextest', { slot: 'ci' }, envStub);
@@ -873,15 +873,15 @@ test('PATH-check failure closes MIXDOG_RECEIPT with exit status 1 and the limit 
           env: {
             ...process.env,
             ...envStub,
-            MIXDOG_SLOT: 'ci',
-            MIXDOG_RECEIPT: cliReceipt,
+            CACTUSCODE_SLOT: 'ci',
+            CACTUSCODE_RECEIPT: cliReceipt,
           },
           encoding: 'utf8',
         }
       );
       assert.equal(res.status, 1);
       assert.match(res.stderr, /8191/);
-      assert.equal(existsSync(cliReceipt), true, 'single-process PATH failure must still write MIXDOG_RECEIPT');
+      assert.equal(existsSync(cliReceipt), true, 'single-process PATH failure must still write CACTUSCODE_RECEIPT');
       const cliParsed = JSON.parse(readFileSync(cliReceipt, 'utf8'));
       assert.equal(cliParsed.complete, true);
       assert.equal(cliParsed.exitCode, 1);
@@ -893,7 +893,7 @@ test('PATH-check failure closes MIXDOG_RECEIPT with exit status 1 and the limit 
 });
 
 test('the full Windows gate starts groups in the first freed slot and waits for it before exclusive tests', async (t) => {
-  const work = mkdtempSync(join(tmpdir(), 'mixdog-run-nextest-defer-'));
+  const work = mkdtempSync(join(tmpdir(), 'cactuscode-run-nextest-defer-'));
   t.after(() => rmSync(work, { recursive: true, force: true }));
   const flush = () => new Promise((resolve) => setImmediate(resolve));
   const active = new Map();

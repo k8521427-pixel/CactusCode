@@ -3,7 +3,7 @@ import test from 'node:test';
 import { JSDOM } from 'jsdom';
 
 // react-dom decides at import time whether a DOM exists, so the globals come first.
-const dom = new JSDOM('<!doctype html><div id="root"></div>', { url: 'https://mixdog.test/' });
+const dom = new JSDOM('<!doctype html><div id="root"></div>', { url: 'https://cactuscode.test/' });
 for (const key of ['window', 'document', 'HTMLElement', 'Element', 'Node', 'navigator']) {
   Object.defineProperty(globalThis, key, {
     configurable: true,
@@ -83,7 +83,7 @@ test('a connector changed elsewhere updates the open list on the settings-change
   assert.deepEqual(names(), ['gmail']);
   // Another window switches gmail off and installs Slack; the host announces it.
   await act(async () => {
-    window.dispatchEvent(new window.CustomEvent('mixdog:setup-changed', { detail: { action: 'settings_changed' } }));
+    window.dispatchEvent(new window.CustomEvent('cactuscode:setup-changed', { detail: { action: 'settings_changed' } }));
   });
   assert.equal(reads.length, 2, 'the open list reads again');
   reads[1].resolve({

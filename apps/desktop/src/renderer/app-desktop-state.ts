@@ -19,8 +19,8 @@ export function useDesktopState() {
   snapshotStoreRef.current ||= createDesktopSnapshotStore();
   const snapshotStore = snapshotStoreRef.current;
   const latestSnapshot = useRef<Snapshot>(EMPTY_SNAPSHOT);
-  const [connected, setConnected] = useState(Boolean(window.mixdogDesktop));
-  const [hydrated, setHydrated] = useState(!window.mixdogDesktop);
+  const [connected, setConnected] = useState(Boolean(window.cactuscodeDesktop));
+  const [hydrated, setHydrated] = useState(!window.cactuscodeDesktop);
   const [error, setError] = useState('');
   const applyReceivedSnapshot = useCallback(
     (next: SessionSnapshot | null, immediate = false) => {
@@ -42,7 +42,7 @@ export function useDesktopState() {
     [applyReceivedSnapshot]
   );
   useEffect(() => {
-    const host = window.mixdogDesktop;
+    const host = window.cactuscodeDesktop;
     if (!host) {
       setConnected(false);
       setHydrated(true);

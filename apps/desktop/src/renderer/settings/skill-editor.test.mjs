@@ -5,7 +5,7 @@ import { installTestDom } from '../test-support/test-dom.mjs';
 
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'FormData'],
   actEnvironment: false,
 });
@@ -15,7 +15,7 @@ Object.defineProperty(globalThis, 'navigator', { configurable: true, value: dom.
 window.HTMLElement.prototype.attachEvent = () => {};
 window.HTMLElement.prototype.detachEvent = () => {};
 window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
-window.mixdogDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {} };
+window.cactuscodeDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {} };
 const { createRoot } = await import('react-dom/client');
 const { SkillEditorDialog } = await import('./skill-editor.tsx');
 

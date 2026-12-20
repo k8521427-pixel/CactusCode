@@ -106,11 +106,11 @@ let bootTouchedSessions: Set<string> | null = null;
 
 function hostSupportsStartupHydrate(): boolean {
   if (typeof window === 'undefined') return false;
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   return typeof api?.onVisualizeChanged === 'function' && typeof api?.visualizeState === 'function';
 }
 
-const PANEL_MEMORY_KEY = 'mixdog.visualize.panels.v1';
+const PANEL_MEMORY_KEY = 'cactuscode.visualize.panels.v1';
 
 /** Sessions whose visualize panel is on screen right now (VisualizePane). */
 const onScreen = new Set<string>();
@@ -553,7 +553,7 @@ function rehydrateEvicted(): void {
     if (isActiveSession(sessionId) && !entry.failed) targets.push([sessionId, entry]);
   }
   if (!targets.length) return;
-  const api = typeof window === 'undefined' ? undefined : window.mixdogDesktop;
+  const api = typeof window === 'undefined' ? undefined : window.cactuscodeDesktop;
   if (!api?.visualizeState) {
     const emptied: string[] = [];
     for (const [sessionId, entry] of targets) {
@@ -796,7 +796,7 @@ export function openVisualizePageLink(sessionId: string, url: string, external =
     requestBrowserPage(sessionId, url, { newTab: true });
     return;
   }
-  void window.mixdogDesktop?.openExternal?.(url)?.catch(() => {});
+  void window.cactuscodeDesktop?.openExternal?.(url)?.catch(() => {});
 }
 
 function markUpdatedTab(
@@ -869,7 +869,7 @@ export function visualizeUpdateShows(
 }
 
 function sendActivate(sessionId: string, tabId: string): void {
-  void globalThis.window?.mixdogDesktop?.visualizeCommand?.({ sessionId, tabId, action: 'activate' })?.catch(() => {});
+  void globalThis.window?.cactuscodeDesktop?.visualizeCommand?.({ sessionId, tabId, action: 'activate' })?.catch(() => {});
 }
 
 function setUpdated(sessionId: string, tabId: string, updated: boolean): void {
@@ -1200,7 +1200,7 @@ export function resyncVisualizeStates(snapshot: readonly VisualizeSessionState[]
 /** Subscribe to main once; a reloaded renderer first reads the current tabs. */
 function connect(): void {
   if (connected) return;
-  const api = typeof window === 'undefined' ? undefined : window.mixdogDesktop;
+  const api = typeof window === 'undefined' ? undefined : window.cactuscodeDesktop;
   if (!api?.onVisualizeChanged) return;
   connected = true;
   const targetWindow = window;
@@ -1253,19 +1253,19 @@ function connect(): void {
         if (shouldRetry) scheduleRehydrateRetry();
       });
   };
-  targetWindow.addEventListener?.('mixdog:remote-reconnected', resync);
-  targetWindow.addEventListener?.('mixdog:remote-state-gap', resync);
+  targetWindow.addEventListener?.('cactuscode:remote-reconnected', resync);
+  targetWindow.addEventListener?.('cactuscode:remote-state-gap', resync);
   // The phone's visualize adapter asks for the same read when it knows events may have been missed (a dropped part sequence, a core
   // it follows through its section).
-  targetWindow.addEventListener?.('mixdog:visualize-resync', resync);
+  targetWindow.addEventListener?.('cactuscode:visualize-resync', resync);
   disconnectHost = () => {
     connected = false;
     disconnectHost = null;
     resetStartupHydrate(false);
     if (typeof stopChanged === 'function') stopChanged();
-    targetWindow.removeEventListener?.('mixdog:remote-reconnected', resync);
-    targetWindow.removeEventListener?.('mixdog:remote-state-gap', resync);
-    targetWindow.removeEventListener?.('mixdog:visualize-resync', resync);
+    targetWindow.removeEventListener?.('cactuscode:remote-reconnected', resync);
+    targetWindow.removeEventListener?.('cactuscode:remote-state-gap', resync);
+    targetWindow.removeEventListener?.('cactuscode:visualize-resync', resync);
   };
 }
 
@@ -1313,7 +1313,7 @@ export async function awaitVisualizeStateReady(sessionId: string): Promise<boole
 
 /** Reads main's snapshot again after the boot hydrate failed, as the new `startupHydrateRequest`. */
 function retryStartupHydrate(): void {
-  const api = typeof window === 'undefined' ? undefined : window.mixdogDesktop;
+  const api = typeof window === 'undefined' ? undefined : window.cactuscodeDesktop;
   if (!api?.visualizeState) return;
   const request = Promise.resolve()
     .then(() => api.visualizeState?.())
@@ -1585,7 +1585,7 @@ export function reopenVisualizeTargets(
     );
   };
   return userOpen(sessionId, matches, () =>
-    window.mixdogDesktop?.visualizeCommand?.({
+    window.cactuscodeDesktop?.visualizeCommand?.({
       sessionId,
       tabId,
       action: 'reopen',
@@ -1612,7 +1612,7 @@ export async function openTurnPreviews(
     };
     previewOpens.set(sessionId, [...(previewOpens.get(sessionId) ?? []), request]);
     try {
-      await window.mixdogDesktop?.visualizeCommand?.({
+      await window.cactuscodeDesktop?.visualizeCommand?.({
         sessionId,
         tabId: 'preview',
         action: 'reopen',
@@ -1681,7 +1681,7 @@ export function reopenVisualizeContent(
     return live.length === 1 && !!shown && sameInlineIdentity(shown, content);
   };
   return userOpen(sessionId, matches, () =>
-    window.mixdogDesktop?.visualizeCommand?.({
+    window.cactuscodeDesktop?.visualizeCommand?.({
       sessionId,
       tabId,
       action: 'reopen',
@@ -1696,7 +1696,7 @@ export function reopenVisualizeContent(
  *  when closed (no agent turn). The user's own request, so it lifts the
  *  user-closed rule like a chat card press. */
 export function openVisualizeHistory(sessionId: string, entry: string): Promise<void> {
-  const send = () => window.mixdogDesktop?.visualizeCommand?.({ sessionId, tabId: '', action: 'history', entry });
+  const send = () => window.cactuscodeDesktop?.visualizeCommand?.({ sessionId, tabId: '', action: 'history', entry });
   const item = states.get(sessionId)?.history?.find((candidate) => candidate.id === entry);
   if (item?.open) {
     // Open already: main only selects it and reveals nothing, so the panel
@@ -1718,7 +1718,7 @@ export async function exportVisualizeTab(
   pane: number
 ): Promise<VisualizeCommandResult | undefined> {
   return (
-    (await window.mixdogDesktop?.visualizeCommand?.({ sessionId, tabId, action: 'export', format, pane })) || undefined
+    (await window.cactuscodeDesktop?.visualizeCommand?.({ sessionId, tabId, action: 'export', format, pane })) || undefined
   );
 }
 
@@ -1742,7 +1742,7 @@ export function visualizeHistoryTime(at: number, now: number = Date.now()): stri
 }
 
 export function closeVisualizeTab(sessionId: string, tabId: string): void {
-  void window.mixdogDesktop?.visualizeCommand?.({ sessionId, tabId, action: 'close' })?.catch(() => {});
+  void window.cactuscodeDesktop?.visualizeCommand?.({ sessionId, tabId, action: 'close' })?.catch(() => {});
 }
 
 type VisualizeTabState = VisualizeSessionState['tabs'][number];
@@ -1789,7 +1789,7 @@ export async function requestVisualizeVersion(
   version: number | null,
   compare = false
 ): Promise<void> {
-  await window.mixdogDesktop?.visualizeCommand?.({
+  await window.cactuscodeDesktop?.visualizeCommand?.({
     sessionId,
     tabId,
     action: 'version',
@@ -1805,7 +1805,7 @@ export async function readVisualizeVersionThumbnail(
   tabId: string,
   version: number
 ): Promise<string | undefined> {
-  const result = await window.mixdogDesktop?.visualizeCommand?.({ sessionId, tabId, action: 'thumbnail', version });
+  const result = await window.cactuscodeDesktop?.visualizeCommand?.({ sessionId, tabId, action: 'thumbnail', version });
   return visualizeThumbnail(result?.thumbnail) || undefined;
 }
 
@@ -1829,7 +1829,7 @@ export function reportVisualizeRender(
   // Panes carry the id issued for this render (the desktop window's, or a
   // paired client's own); older hosts issue none to remote clients.
   if (!renderId) return;
-  void window.mixdogDesktop
+  void window.cactuscodeDesktop
     ?.visualizeCommand?.({
       sessionId,
       tabId,
@@ -1850,7 +1850,7 @@ export function reportVisualizeBlockedNetwork(
   url: string,
   resource: string
 ): void {
-  void window.mixdogDesktop
+  void window.cactuscodeDesktop
     ?.visualizeCommand?.({ sessionId, tabId, action: 'blocked', pane, url, resource })
     ?.catch(() => {});
 }
@@ -1864,7 +1864,7 @@ export function restoreVisualizeVersion(
   assets: string[] = []
 ): Promise<void> {
   return (
-    window.mixdogDesktop
+    window.cactuscodeDesktop
       ?.visualizeCommand?.({
         sessionId,
         tabId,

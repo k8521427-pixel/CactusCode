@@ -3,7 +3,7 @@ import test, { after } from 'node:test';
 import React, { act } from 'react';
 import { installTestDom } from './test-support/test-dom.mjs';
 
-const { restore } = installTestDom(null, { jsdom: { url: 'https://mixdog.test/' } });
+const { restore } = installTestDom(null, { jsdom: { url: 'https://cactuscode.test/' } });
 after(restore);
 
 const [{ buildSubmissionContent }, { promptTitle }, { displaySessionTitle, sessionDisplayTitle }, i18n] =
@@ -95,7 +95,7 @@ async function mountKoreanDom(t) {
     rootId: 'root',
     expose: ['Event', 'CustomEvent'],
   });
-  window.mixdogDesktop = { invokeCapability: async () => ({ value: [] }) };
+  window.cactuscodeDesktop = { invokeCapability: async () => ({ value: [] }) };
   window.requestAnimationFrame = (callback) => setTimeout(callback, 0);
   i18n.setUiLanguagePreference('ko');
   await i18n.initUiLanguage();

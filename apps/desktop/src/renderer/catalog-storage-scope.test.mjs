@@ -52,9 +52,9 @@ for (const catalog of catalogs) {
     route('/d/device-b/');
     assert.deepEqual(catalog.read(), []);
     route('/d/device-a/');
-    storage.set('mixdog.remote-server', 'https://other-relay.test');
+    storage.set('cactuscode.remote-server', 'https://other-relay.test');
     assert.deepEqual(catalog.read(), []);
-    storage.delete('mixdog.remote-server');
+    storage.delete('cactuscode.remote-server');
     assert.deepEqual(catalog.read(), expected);
   });
 
@@ -106,7 +106,7 @@ test('bare remote routes use the remembered device, never the desktop namespace'
   route('/');
   const unpaired = catalogStorageScope();
   assert.notEqual(unpaired, 'desktop');
-  storage.set('mixdog.remote-device', 'device-a');
+  storage.set('cactuscode.remote-device', 'device-a');
   const remembered = catalogStorageScope();
   route('/d/device-a/');
   assert.equal(catalogStorageScope(), remembered);
@@ -127,11 +127,11 @@ test('a native desktop dev window on http://localhost counts as desktop, while b
     };
   };
 
-  localDevWindow({ mixdogDesktop: { bootContext: { bootId: 'dev-boot' } } });
+  localDevWindow({ cactuscodeDesktop: { bootContext: { bootId: 'dev-boot' } } });
   assert.equal(catalogStorageScope(), 'desktop', 'native dev Electron window uses the desktop storage scope');
 
   localDevWindow({
-    mixdogDesktop: { bootContext: { bootId: 'dev-boot' } },
+    cactuscodeDesktop: { bootContext: { bootId: 'dev-boot' } },
     location: { pathname: '/', protocol: 'http:', hostname: '127.0.0.1', origin: 'http://127.0.0.1:5173' },
   });
   assert.equal(catalogStorageScope(), 'desktop', 'loopback 127.0.0.1 dev Electron window also counts as desktop');
@@ -140,24 +140,24 @@ test('a native desktop dev window on http://localhost counts as desktop, while b
   assert.notEqual(catalogStorageScope(), 'desktop', 'plain browser on localhost stays remote');
 
   localDevWindow({
-    mixdogDesktop: { bootContext: { bootId: 'dev-boot' } },
-    mixdogRemoteServer: 'http://localhost:5173',
+    cactuscodeDesktop: { bootContext: { bootId: 'dev-boot' } },
+    cactuscodeRemoteServer: 'http://localhost:5173',
   });
   assert.notEqual(catalogStorageScope(), 'desktop', 'remote-host Electron window stays remote');
 
   localDevWindow({
-    mixdogDesktop: { bootContext: { bootId: 'dev-boot' } },
+    cactuscodeDesktop: { bootContext: { bootId: 'dev-boot' } },
     location: { pathname: '/d/device-a/', protocol: 'https:', hostname: 'relay.test', origin: 'https://relay.test' },
   });
   assert.notEqual(catalogStorageScope(), 'desktop', 'relay route stays remote');
 });
 
 test('a relay page still reads the catalog it saved before the remote host marker was set', () => {
-  storage.set('mixdog.remote-server', 'https://relay.test');
+  storage.set('cactuscode.remote-server', 'https://relay.test');
   writeCachedProjectCatalog([{ path: 'C:/private', name: 'A' }]);
   const expected = readCachedProjectCatalog();
   assert.equal(expected.length, 1);
-  globalThis.window.mixdogRemoteServer = 'https://host.test';
+  globalThis.window.cactuscodeRemoteServer = 'https://host.test';
   assert.deepEqual(readCachedProjectCatalog(), expected);
 });
 
@@ -169,8 +169,8 @@ test('a packaged file: window driving a remote host stays remote and never write
         getItem: (key) => storage.get(key) ?? null,
         setItem: (key, value) => storage.set(key, value),
       },
-      mixdogRemoteServer: server,
-      mixdogDesktop: { bootContext: { bootId: 'packaged-boot' } },
+      cactuscodeRemoteServer: server,
+      cactuscodeDesktop: { bootContext: { bootId: 'packaged-boot' } },
       setTimeout,
       clearTimeout,
     };
@@ -178,7 +178,7 @@ test('a packaged file: window driving a remote host stays remote and never write
 
   fileRemoteWindow('https://host-a.test');
   const scopeA = catalogStorageScope();
-  assert.notEqual(scopeA, 'desktop', 'file: renderer with mixdogRemoteServer must never count as desktop');
+  assert.notEqual(scopeA, 'desktop', 'file: renderer with cactuscodeRemoteServer must never count as desktop');
 
   fileRemoteWindow('https://host-b.test');
   const scopeB = catalogStorageScope();

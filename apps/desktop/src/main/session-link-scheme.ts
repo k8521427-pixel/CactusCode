@@ -65,12 +65,12 @@ export function relaunchWithoutSessionLink(
  *  text in a link can be read as one. */
 const WINDOWS_SESSION_LINK_ARGS = ['--'];
 
-/** Makes this app the per-user handler of `mixdog://` links on Windows. The builder's
+/** Makes this app the per-user handler of `cactuscode://` links on Windows. The builder's
  *  `protocols` entry reaches the macOS bundle (CFBundleURLTypes) and the deb's desktop entry
  *  (x-scheme-handler), but no Windows installer step: there the installed app
- *  writes HKCU\Software\Classes\mixdog at each launch, which also restores it after another
+ *  writes HKCU\Software\Classes\cactuscode at each launch, which also restores it after another
  *  program took the scheme. A development run (unpackaged) or an isolated profile
- *  (MIXDOG_DESKTOP_USER_DATA) never touches it: the installed app's registration must keep
+ *  (CACTUSCODE_DESKTOP_USER_DATA) never touches it: the installed app's registration must keep
  *  opening the installed app. */
 export function registerSessionLinkScheme(
   app: {
@@ -79,14 +79,14 @@ export function registerSessionLinkScheme(
   },
   launch: { platform: NodeJS.Platform; env: NodeJS.ProcessEnv; execPath: string }
 ): boolean {
-  if (launch.platform !== 'win32' || !app.isPackaged || launch.env.MIXDOG_DESKTOP_USER_DATA) return false;
+  if (launch.platform !== 'win32' || !app.isPackaged || launch.env.CACTUSCODE_DESKTOP_USER_DATA) return false;
   return app.setAsDefaultProtocolClient(SESSION_LINK_SCHEME, launch.execPath, WINDOWS_SESSION_LINK_ARGS);
 }
 
 /** The desktop entry the deb installs (electron-builder names it after the executable). */
-const DEB_DESKTOP_ENTRY = 'mixdog-desktop.desktop';
+const DEB_DESKTOP_ENTRY = 'cactuscode-desktop.desktop';
 /** The per-user entry an AppImage run writes: a link handler only, kept apart from the deb's. */
-export const APPIMAGE_DESKTOP_ENTRY = 'mixdog-desktop-appimage.desktop';
+export const APPIMAGE_DESKTOP_ENTRY = 'cactuscode-desktop-appimage.desktop';
 const SCHEME_MIME_TYPE = `x-scheme-handler/${SESSION_LINK_SCHEME}`;
 
 export type AppImageLinkRegistration =
@@ -145,7 +145,7 @@ function systemDataDirs(env: NodeJS.ProcessEnv): string[] {
 
 const unsupportedPath = (path: string): boolean => !isAbsolute(path) || /\p{Cc}/u.test(path);
 
-/** Takes this app's AppImage entry out of a mimeapps.list's `mixdog` handler lists; other
+/** Takes this app's AppImage entry out of a mimeapps.list's `cactuscode` handler lists; other
  *  handlers named there stay. True when the file changed. */
 async function dropAppImageHandler(list: string): Promise<boolean> {
   let text: string;
@@ -189,7 +189,7 @@ async function dropAppImageHandler(list: string): Promise<boolean> {
  *  old text whole. A symlinked file (a dotfile link) is replaced at its target, keeping the link. */
 async function replaceFile(file: string, text: string): Promise<void> {
   const target = await realpath(file);
-  const next = `${target}.mixdog-new`;
+  const next = `${target}.cactuscode-new`;
   try {
     // Never through something already at that name: a link planted there would redirect the write.
     await writeFile(next, text, { flag: 'wx' });
@@ -269,7 +269,7 @@ async function entryRuns(entry: string, paths: readonly string[]): Promise<boole
   return tryExec !== undefined && paths.some((path) => entryString(path) === tryExec);
 }
 
-/** Makes the running AppImage the per-user handler of `mixdog://` links: no package installs an
+/** Makes the running AppImage the per-user handler of `cactuscode://` links: no package installs an
  *  entry for it. Each start rewrites the entry with the AppImage now running, so a moved or
  *  updated file is followed; TryExec makes the entry ignored once that file is gone, and an
  *  AppImage in a place another user can write is not registered, so a stale entry never starts
@@ -284,7 +284,7 @@ export async function registerAppImageSessionLinkScheme(
   host: Partial<AppImageRegistrationHost> = {}
 ): Promise<AppImageLinkRegistration> {
   const { env } = launch;
-  if (launch.platform !== 'linux' || !app.isPackaged || env.MIXDOG_DESKTOP_USER_DATA) {
+  if (launch.platform !== 'linux' || !app.isPackaged || env.CACTUSCODE_DESKTOP_USER_DATA) {
     return { outcome: 'skipped', reason: 'not-appimage' };
   }
   if (systemDataDirs(env).some((dir) => existsSync(join(dir, 'applications', DEB_DESKTOP_ENTRY)))) {
@@ -327,7 +327,7 @@ export async function registerAppImageSessionLinkScheme(
       [
         '[Desktop Entry]',
         'Type=Application',
-        'Name=Mixdog',
+        'Name=CactusCode',
         // `--` ends the switches: text arriving with the link is never read as one.
         `Exec=${execArgument(located.path)} -- %u`,
         `TryExec=${entryString(located.path)}`,

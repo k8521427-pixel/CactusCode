@@ -11,7 +11,7 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 function harness(context) {
   const { dom } = installTestDom(null, {
     html: '<!doctype html><html><body><main></main></body></html>',
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
     expose: ['HTMLElement', 'Node', 'history'],
     actEnvironment: false,
   });
@@ -351,7 +351,7 @@ test('two sightings of the list end read the next page once, and a failed page o
 
 test('a host that does not advertise the request log shows no tab, and a stored choice opens token usage', async (context) => {
   const { render } = harness(context);
-  window.localStorage.setItem('mixdog.desktop.usage-surface-mode.v1', 'requests');
+  window.localStorage.setItem('cactuscode.desktop.usage-surface-mode.v1', 'requests');
   const { api, asked } = requestApi(context, 3);
   await render({ surface: 'stats', open: true, onClose() {}, api: { ...api, remoteUsageRequests: false } });
   assert.equal(tab('Request log'), undefined);
@@ -362,7 +362,7 @@ test('a host that does not advertise the request log shows no tab, and a stored 
 
 test('an empty period shows one line', async (context) => {
   const { render } = harness(context);
-  window.localStorage.setItem('mixdog.desktop.usage-surface-mode.v1', 'requests');
+  window.localStorage.setItem('cactuscode.desktop.usage-surface-mode.v1', 'requests');
   const { api } = requestApi(context, 0);
   await render({ surface: 'stats', open: true, onClose() {}, api });
   assert.equal(bodyRows().length, 1);
@@ -372,7 +372,7 @@ test('an empty period shows one line', async (context) => {
 
 test('a request of an internal session shows its kind and an Internal tag, a session the user can open does not', async (context) => {
   const { render } = harness(context);
-  window.localStorage.setItem('mixdog.desktop.usage-surface-mode.v1', 'requests');
+  window.localStorage.setItem('cactuscode.desktop.usage-surface-mode.v1', 'requests');
   const api = sessionKindsApi(context, [
     // The summarising dispatch's title is the first line of its prompt: the core names the kind, not the title.
     ['memory', 'memory-cycle', { internalKind: 'memory-cycle' }],

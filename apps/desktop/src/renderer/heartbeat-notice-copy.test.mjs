@@ -13,13 +13,13 @@ test("the heartbeat's coded breaker warning shows in the reader's language with 
     code: 'heartbeat-breaker-tripped',
     params: { kind: 'parse', count: '3' },
     detail: 'unusable reply',
-    text: 'Heartbeat: the Maintainer model gave 3 unusable replies in a row, so heartbeat checks no longer ask it until Mixdog restarts or its model changes. Only failing routines wake Mixy meanwhile.',
+    text: 'Heartbeat: the Maintainer model gave 3 unusable replies in a row, so heartbeat checks no longer ask it until CactusCode restarts or its model changes. Only failing routines wake Mixy meanwhile.',
   };
   const failed = {
     code: 'heartbeat-breaker-tripped',
     params: { kind: 'provider', count: '5' },
     detail: '503 upstream unavailable',
-    text: 'Heartbeat: the Maintainer model gave 5 failed calls in a row, so heartbeat checks no longer ask it until Mixdog restarts or its model changes. Only failing routines wake Mixy meanwhile.',
+    text: 'Heartbeat: the Maintainer model gave 5 failed calls in a row, so heartbeat checks no longer ask it until CactusCode restarts or its model changes. Only failing routines wake Mixy meanwhile.',
   };
   assert.deepEqual(localizeSessionNotice(unusable), {
     code: 'heartbeat-breaker-tripped',

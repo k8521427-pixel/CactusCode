@@ -314,7 +314,7 @@ test('the dock panel switches 프로필 · 루틴, remembers the tab, and "프�
   assert.equal(view('.routines-pane').hidden, false);
   assert.equal(tabs()[1].getAttribute('aria-selected'), 'true');
   assert.equal(agentPanelTab(), 'routines', 'the last-used tab is kept for the dock toggle');
-  assert.equal(dom.window.localStorage.getItem('mixdog.desktop.agent-panel-tab.v1'), 'routines');
+  assert.equal(dom.window.localStorage.getItem('cactuscode.desktop.agent-panel-tab.v1'), 'routines');
 
   const requests = [];
   const listen = (event) => requests.push(event.detail.sessionId);

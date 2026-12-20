@@ -415,7 +415,7 @@ export function beginDaemonSpawnCapture({
   const startedAtMs = now();
   const capture = {
     record: {
-      kind: 'mixdog-daemon-crash-capture',
+      kind: 'cactuscode-daemon-crash-capture',
       launcher: String(launcher),
       launcherPid: Number(launcherPid) || 0,
       pid: null,

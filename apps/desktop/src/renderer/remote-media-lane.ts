@@ -1,13 +1,13 @@
 import { FILE_DOWNLOAD_MEDIA_VARIANT, type FileDownloadTransfer } from '../shared/file-downloads';
 import { MEDIA_SCHEME } from '../shared/remote-media-crypto';
 
-const KEY_MESSAGE = 'mixdog:media-key';
-const KEY_REVOKE_MESSAGE = 'mixdog:media-key-revoke';
-const KEY_REQUEST_MESSAGE = 'mixdog:media-key-request';
+const KEY_MESSAGE = 'cactuscode:media-key';
+const KEY_REVOKE_MESSAGE = 'cactuscode:media-key-revoke';
+const KEY_REQUEST_MESSAGE = 'cactuscode:media-key-request';
 /** Worker-only download route (public/sw-media.js). The relay never serves
  *  it, so a navigation the worker did not take can never come back as
  *  ciphertext handed to the browser's downloader. */
-const DOWNLOAD_PATH = '/__mixdog-download__/';
+const DOWNLOAD_PATH = '/__cactuscode-download__/';
 const LEASE_ASSET_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const VERSION = /^[A-Za-z0-9_-]{43}$/;
 

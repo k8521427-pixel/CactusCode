@@ -9,7 +9,7 @@ import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { homedir, userInfo } from 'node:os';
 
-const MARK = '__MIXDOG_LOGIN_ENV__';
+const MARK = '__CACTUSCODE_LOGIN_ENV__';
 // The marks bracket the dump so rc-file chatter before or after it is ignored.
 const DUMP_SCRIPT = `printf '\\0%s\\0' ${MARK}; command env -0 || exit 1; printf '\\0%s\\0' ${MARK}; exit 0`;
 const FALLBACK_SHELLS = ['/bin/zsh', '/bin/bash', '/bin/sh'];
@@ -64,7 +64,7 @@ export function extractLoginShellEnvironment(output: string): Record<string, str
 }
 
 /** The shell values this process should adopt. The shell wins, except for the
- *  probe's own process variables, Electron's runtime switches, and MIXDOG_*
+ *  probe's own process variables, Electron's runtime switches, and CACTUSCODE_*
  *  values the launcher already set (the desktop resolves those — bundled tool
  *  paths, isolated profiles — before the read). */
 export function loginShellOverrides(
@@ -74,7 +74,7 @@ export function loginShellOverrides(
   const overrides: Record<string, string> = {};
   for (const [key, value] of Object.entries(shell)) {
     if (PROBE_PROCESS_KEYS.has(key) || key.startsWith('ELECTRON_')) continue;
-    if (key.startsWith('MIXDOG_') && inherited[key] !== undefined) continue;
+    if (key.startsWith('CACTUSCODE_') && inherited[key] !== undefined) continue;
     if (inherited[key] !== value) overrides[key] = value;
   }
   return overrides;

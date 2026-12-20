@@ -25,7 +25,7 @@ export function useEditorDocumentPages({
   relPath,
   accessToken,
 }: {
-  api: typeof window.mixdogDesktop;
+  api: typeof window.cactuscodeDesktop;
   projectPath: string;
   relPath: string;
   accessToken?: string;
@@ -155,7 +155,7 @@ export function useEditorPreviewPoll({
   documentWidth,
   documentRefreshPending,
 }: {
-  api: typeof window.mixdogDesktop;
+  api: typeof window.cactuscodeDesktop;
   projectPath: string;
   relPath: string;
   accessToken?: string;

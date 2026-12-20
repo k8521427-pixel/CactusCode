@@ -461,7 +461,7 @@ export function readTurnChangesPatch(sessionId: string, checkpointId: string, fi
 }
 
 export async function invokeTurnChanges(capability: TurnChangesCapability, args: unknown[], sessionId: string) {
-  const reply = await window.mixdogDesktop.invokeCapability?.({ capability, args, sessionId });
+  const reply = await window.cactuscodeDesktop.invokeCapability?.({ capability, args, sessionId });
   const decoded = decodeTurnChangesReply(reply?.value);
   if (!decoded) throw new Error(t('Invalid turn changes reply.'));
   return decoded;

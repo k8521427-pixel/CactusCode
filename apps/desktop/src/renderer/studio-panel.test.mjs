@@ -5,7 +5,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: [
     'navigator',
     'Node',
@@ -88,7 +88,7 @@ function studioApi(calls = []) {
   const value = (result) => ({ value: result, snapshot: null });
   return {
     works,
-    mediaUrl: (id, variant) => `mixdog-media://asset/${id}?variant=${variant}`,
+    mediaUrl: (id, variant) => `cactuscode-media://asset/${id}?variant=${variant}`,
     invokeCapability: async ({ capability, args = [] }) => {
       calls.push({ capability, args });
       if (capability === 'listMediaLanes') return value([lane]);

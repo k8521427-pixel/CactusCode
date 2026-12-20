@@ -68,7 +68,7 @@ export async function mountConversation(t, { rows = false, mobile = false, capab
   const answers = [];
   const toasts = [];
   const sessionSubmits = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     submitToSession: async (sessionId, content, options) => {
       sessionSubmits.push({ to: sessionId, text: textOf(content), options });
       return true;
@@ -98,7 +98,7 @@ export async function mountConversation(t, { rows = false, mobile = false, capab
       return { value: null };
     },
   };
-  window.addEventListener('mixdog:desktop-toast', (event) => toasts.push(event.detail));
+  window.addEventListener('cactuscode:desktop-toast', (event) => toasts.push(event.detail));
   window.matchMedia ??= () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
   window.requestAnimationFrame ??= globalThis.requestAnimationFrame;
   window.cancelAnimationFrame ??= globalThis.cancelAnimationFrame;

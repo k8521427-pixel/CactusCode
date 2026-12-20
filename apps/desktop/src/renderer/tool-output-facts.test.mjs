@@ -39,12 +39,12 @@ const ROWS = [
 ];
 
 async function inLanguage(language, run) {
-  process.env.MIXDOG_UI_LANGUAGE = language;
+  process.env.CACTUSCODE_UI_LANGUAGE = language;
   await initUiLanguage();
   try {
     return await run();
   } finally {
-    process.env.MIXDOG_UI_LANGUAGE = 'en';
+    process.env.CACTUSCODE_UI_LANGUAGE = 'en';
     await initUiLanguage();
   }
 }

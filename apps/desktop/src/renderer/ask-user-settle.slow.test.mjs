@@ -30,7 +30,7 @@ const HARNESS = `
 
   // The core's reply to this device's answer, released when the test says.
   const replies = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async () => ({ value: null }),
     resolveToolApprovalForSession: () => new Promise((resolve) => replies.push(resolve)),
   };

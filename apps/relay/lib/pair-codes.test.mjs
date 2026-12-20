@@ -123,7 +123,7 @@ test('the whole code space shares one guess budget across sources', () => {
 });
 
 async function withRelay(run) {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-relay-paircode-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-relay-paircode-'));
   const relay = await startRelay({ port: 0, dataDir: join(dir, 'data') });
   const sockets = [];
   try {
@@ -336,13 +336,13 @@ test('relay: /app is a parameterless install page, never the web client or an ap
       assert.match(page.headers.get('content-type') || '', /text\/html/);
       const html = await page.text();
       assert.match(html, /https:\/\/testflight\.apple\.com\/join\/UNPBM2hU/);
-      assert.match(html, /github\.com\/tribgames\/mixdog\/releases/);
-      assert.match(html, /Install Mixdog/);
-      assert.doesNotMatch(html, /mixdog:\/\//);
+      assert.match(html, /github\.com\/tribgames\/cactuscode\/releases/);
+      assert.match(html, /Install CactusCode/);
+      assert.doesNotMatch(html, /cactuscode:\/\//);
       assert.doesNotMatch(html, /<a[^>]+href="[^"]*\/d\//);
     }
     const raw = await (await fetch(`${origin}/app`)).text();
-    assert.match(raw, /<h1 class="mxp-title" id="heading">Install Mixdog<\/h1>/);
+    assert.match(raw, /<h1 class="mxp-title" id="heading">Install CactusCode<\/h1>/);
     assert.match(raw, /<a[^>]+href="https:\/\/testflight\.apple\.com\/join\/UNPBM2hU"[^>]*>Get it for iPhone<\/a>/);
     assert.match(raw, /<a[^>]+href="[^"]*releases[^"]*"[^>]*>Get it for Android<\/a>/);
     assert.equal((await fetch(`${origin}/app`, { method: 'POST' })).status, 405);

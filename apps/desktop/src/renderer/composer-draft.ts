@@ -207,7 +207,7 @@ export function composerScopeOpensFreshDraft(nextScope: string): boolean {
  *  and handed back when that tab is shown again. Empty text drops the entry. */
 const composerDraftsByScope = new Map<string, string>();
 
-const PERSISTED_DRAFTS_KEY = 'mixdog.composer-drafts';
+const PERSISTED_DRAFTS_KEY = 'cactuscode.composer-drafts';
 const PERSISTED_DRAFTS_LIMIT = 50;
 let persistedDraftsLoaded = false;
 

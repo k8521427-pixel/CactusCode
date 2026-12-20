@@ -1,11 +1,11 @@
 // Native save sink contract: the JS↔native messages the phone shells must
 // implement so a paired device can write a downloaded host file
 // (shared/file-downloads.ts) to device storage and share it. Android:
-// `MixdogNativeHost.java` (`handle(method, args, bundledPage)`, replies are
-// JSON strings). iOS: `MixdogNativeBridge.swift`
+// `CactusCodeNativeHost.java` (`handle(method, args, bundledPage)`, replies are
+// JSON strings). iOS: `CactusCodeNativeBridge.swift`
 // (`userContentController(_:didReceive:replyHandler:)`). Both reach the page
-// through `MixdogNativeInfo.call` (shared/native-app.ts), whose
-// `MixdogNativeCalls` map includes the entries below.
+// through `CactusCodeNativeInfo.call` (shared/native-app.ts), whose
+// `CactusCodeNativeCalls` map includes the entries below.
 //
 // Rules both shells implement:
 // - Capability: `getNativeCapabilities` answers `{ fileSave: 1 }`. Older shells
@@ -127,7 +127,7 @@ export interface NativeFileShared {
   shared: boolean;
 }
 
-/** Entries merged into `MixdogNativeCalls` (shared/native-app.ts). Each reply
+/** Entries merged into `CactusCodeNativeCalls` (shared/native-app.ts). Each reply
  *  may also be `null` from a shell that predates the method. */
 export interface NativeFileSaveCalls {
   getNativeCapabilities: [undefined, NativeAppCapabilities | null];

@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-        <string>Mixdog</string>
+        <string>CactusCode</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -22,12 +22,12 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
-	<key>MixdogKeychainGroup</key>
-	<string>$(AppIdentifierPrefix)io.mixdog.app.shared</string>
+	<key>CactusCodeKeychainGroup</key>
+	<string>$(AppIdentifierPrefix)io.cactuscode.app.shared</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Mixdog uses the camera to scan the pairing QR code shown on your desktop.</string>
+	<string>CactusCode uses the camera to scan the pairing QR code shown on your desktop.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Mixdog uses the microphone for voice dictation in the composer.</string>
+	<string>CactusCode uses the microphone for voice dictation in the composer.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>
@@ -36,10 +36,10 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>io.mixdog.app</string>
+			<string>io.cactuscode.app</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>mixdog</string>
+				<string>cactuscode</string>
 			</array>
 		</dict>
 	</array>

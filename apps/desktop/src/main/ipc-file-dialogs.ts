@@ -42,7 +42,7 @@ export async function downloadToFile(
   // A short sibling name: appending to a long destination name could exceed
   // the filesystem's per-component limit. Not dot-prefixed: Windows cloud-sync
   // folders (Naver MYBOX, #138) refuse to create such names.
-  const temp = join(dirname(file), `mixdog-tmp-${randomBytes(8).toString('hex')}`);
+  const temp = join(dirname(file), `cactuscode-tmp-${randomBytes(8).toString('hex')}`);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(new Error('Download timed out.')), timeoutMs);
   // Only a temp file this call created is ever removed: a pre-existing file
@@ -98,7 +98,7 @@ export function registerFileDialogIpc({
     // This PC's folder dialog cannot pick a folder on the server.
     if (connectionKind === 'ssh') throw remotePickerRequired();
     const result = await dialog.showOpenDialog(window, {
-      title: nativeT('Choose a Mixdog project folder'),
+      title: nativeT('Choose a CactusCode project folder'),
       ...startIn(),
       properties: ['openDirectory', 'createDirectory'],
     });

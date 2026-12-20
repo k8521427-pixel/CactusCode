@@ -1,6 +1,6 @@
 // Settings → General → Sessions: auto-archive of unused sessions and
 // auto-delete of archived ones (the core's session auto-retention cycle runs the pass:
-// native/core/crates/mixdog-core-session/src/session/auto_retention.rs).
+// native/core/crates/cactuscode-core-session/src/session/auto_retention.rs).
 import { useState } from 'react';
 
 import {
@@ -58,13 +58,13 @@ export function SessionRetentionSettings({ pending }: Pick<PanelContext, 'pendin
           options={dayOptions(SESSION_AUTO_ARCHIVE_DAY_CHOICES)}
           onChange={(next) => saveDays('sessionAutoArchiveDays', next)}
         />
-        <div className="mixdog-settings__row">
-          <div className="mixdog-settings__copy">
-            <span className="mixdog-settings__row-title">{deleteTitle}</span>
-            <span className="mixdog-settings__row-desc">
+        <div className="cactuscode-settings__row">
+          <div className="cactuscode-settings__copy">
+            <span className="cactuscode-settings__row-title">{deleteTitle}</span>
+            <span className="cactuscode-settings__row-desc">
               {t('Counted from archive date (or when this turned on).')}
             </span>
-            <span className="mixdog-settings__row-desc session-retention-warning">
+            <span className="cactuscode-settings__row-desc session-retention-warning">
               {t('Deleted sessions cannot be restored.')}
             </span>
           </div>

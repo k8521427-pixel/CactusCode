@@ -4,7 +4,7 @@
 // (`ok: <scenario>`) and no check of it failed (`FAIL: <scenario>: <text>`); a case it did not report gets no record, and a file that reported none
 // ran no case, which the reconciliation reports. Output passes through unchanged; the exit status is bash's.
 //
-//   MIXDOG_RECEIPT=<file> node scripts/ci/run-shell-suite.mjs <file.test.sh>
+//   CACTUSCODE_RECEIPT=<file> node scripts/ci/run-shell-suite.mjs <file.test.sh>
 import { spawn } from 'node:child_process';
 import { relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -46,8 +46,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   }
   const env = { ...process.env };
   const receipt = receiptPath(env);
-  delete env.MIXDOG_RECEIPT;
-  delete env.MIXDOG_CHILD_RECEIPTS;
+  delete env.CACTUSCODE_RECEIPT;
+  delete env.CACTUSCODE_CHILD_RECEIPTS;
   if (receipt) beginReceipt(receipt, 'shell');
   const file = relative(ROOT, resolve(script)).split(sep).join('/');
   const child = spawn('bash', [resolve(script)], { env, stdio: ['ignore', 'pipe', 'pipe'] });

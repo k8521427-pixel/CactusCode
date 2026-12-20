@@ -13,8 +13,8 @@
  * has to hold below the browser.
  */
 export const BROWSER_WEBRTC_BLOCK_SCRIPT = `(() => {
-  if (window.__mixdogWebRtcBlocked) return;
-  window.__mixdogWebRtcBlocked = true;
+  if (window.__cactuscodeWebRtcBlocked) return;
+  window.__cactuscodeWebRtcBlocked = true;
   const refuse = function RTCPeerConnection() {
     throw new Error('WebRTC is blocked by the Browser Use domain policy.');
   };

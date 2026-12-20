@@ -209,7 +209,7 @@ function UpdatePanel({
   return (
     <Group title={onHost ? t('Update (host computer)') : t('Update')}>
       <ResourceRow
-        title={t('Mixdog {{version}}', { version: current || t('unknown') })}
+        title={t('CactusCode {{version}}', { version: current || t('unknown') })}
         meta={versionMeta}
         actions={
           <ActionButton

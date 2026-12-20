@@ -234,13 +234,13 @@ try {
   /* launch-speed optimization only */
 }
 const desktopBootId = `${desktopProcessStartedAt.toString(36)}-${process.pid.toString(36)}`;
-const desktopBootScenario = String(process.env.MIXDOG_BOOT_SCENARIO || '')
+const desktopBootScenario = String(process.env.CACTUSCODE_BOOT_SCENARIO || '')
   .replace(/[^A-Za-z0-9_.:-]/g, '')
   .slice(0, 80);
 const DESKTOP_WINDOW_SHOW_DEADLINE_MS = 3_000;
 // Start checks (app-start.electron.test.mjs) run the whole app with its window held off every display: the boot, the
 // renderer handshake and the core connection happen as usual, only the show step is skipped.
-const desktopWindowHeldHidden = process.env.MIXDOG_DESKTOP_HIDDEN_WINDOW === '1';
+const desktopWindowHeldHidden = process.env.CACTUSCODE_DESKTOP_HIDDEN_WINDOW === '1';
 let launchFollowsUpdate: Promise<boolean> | null = null;
 const launchVersionPath = () => join(app.getPath('userData'), LAUNCH_VERSION_FILE);
 const launchRecordWriteFailure = (error: unknown) =>
@@ -257,12 +257,12 @@ const profileFileFailure =
       ...errorDiagnosticFields(error),
     });
 
-// Unpackaged Electron derives userData from the package name (@mixdog/desktop); pin it to the packaged app's profile.
-const PACKAGED_USER_DATA_DIRECTORY = 'mixdog-desktop';
-if (process.env.MIXDOG_DESKTOP_USER_DATA) {
-  app.setPath('userData', resolve(process.env.MIXDOG_DESKTOP_USER_DATA));
-  if (!process.env.MIXDOG_DATA_DIR && !process.env.MIXDOG_BRIDGE_DISCOVERY_DIR) {
-    process.env.MIXDOG_BRIDGE_DISCOVERY_DIR = join(app.getPath('userData'), 'bridges');
+// Unpackaged Electron derives userData from the package name (@cactuscode/desktop); pin it to the packaged app's profile.
+const PACKAGED_USER_DATA_DIRECTORY = 'cactuscode-desktop';
+if (process.env.CACTUSCODE_DESKTOP_USER_DATA) {
+  app.setPath('userData', resolve(process.env.CACTUSCODE_DESKTOP_USER_DATA));
+  if (!process.env.CACTUSCODE_DATA_DIR && !process.env.CACTUSCODE_BRIDGE_DISCOVERY_DIR) {
+    process.env.CACTUSCODE_BRIDGE_DISCOVERY_DIR = join(app.getPath('userData'), 'bridges');
   }
 } else if (!app.isPackaged) {
   app.setPath('userData', join(app.getPath('appData'), PACKAGED_USER_DATA_DIRECTORY));
@@ -283,11 +283,11 @@ app.setPath('userData', desktopUserData);
 const holdsSingleInstanceLock = app.requestSingleInstanceLock();
 if (!holdsSingleInstanceLock) {
   // The dev shell now shares the installed app's profile, so a running
-  // Mixdog holds the lock. Say so instead of exiting silently.
+  // CactusCode holds the lock. Say so instead of exiting silently.
   if (!app.isPackaged) {
     console.error(
-      'Mixdog desktop: another instance already owns the shared user profile. ' +
-        'Close the running app, or set MIXDOG_DESKTOP_USER_DATA to run an isolated profile.'
+      'CactusCode desktop: another instance already owns the shared user profile. ' +
+        'Close the running app, or set CACTUSCODE_DESKTOP_USER_DATA to run an isolated profile.'
     );
   }
   app.exit(0);
@@ -352,16 +352,16 @@ let crashReporterErrorName = '';
 if (holdsSingleInstanceLock && process.platform === 'win32') {
   try {
     // Keep reports local: the handler must exist before any renderer starts,
-    // but Mixdog never uploads a user's dump without an explicit future policy.
+    // but CactusCode never uploads a user's dump without an explicit future policy.
     crashReporter.start({
       uploadToServer: false,
-      productName: 'Mixdog',
+      productName: 'CactusCode',
       globalExtra: { bootId: desktopBootId },
     });
     crashReporterStatus = 'local';
   } catch (error) {
     crashReporterErrorName = error instanceof Error ? error.name : typeof error;
-    console.warn('Mixdog desktop crash handler failed to start:', error);
+    console.warn('CactusCode desktop crash handler failed to start:', error);
   }
 }
 // A second crashReporter.start() is a silent no-op and children inherit CHROME_CRASHPAD_PIPE_NAME, so after the Crashpad
@@ -378,7 +378,7 @@ function startCrashHandlerWatch(): void {
         onEvent: (event) => {
           if (event.state === 'lost') {
             crashReporterStatus = 'lost';
-            console.error('Mixdog desktop crash handler is gone:', event);
+            console.error('CactusCode desktop crash handler is gone:', event);
           }
           diagnostics?.write(`crash-handler-${event.state}`, {
             ...event,
@@ -388,7 +388,7 @@ function startCrashHandlerWatch(): void {
       });
     })
     .catch((error: unknown) => {
-      console.warn('Mixdog desktop crash handler watcher failed to load:', error);
+      console.warn('CactusCode desktop crash handler watcher failed to load:', error);
     })
     .finally(() => {
       crashHandlerWatchStarting = null;
@@ -400,18 +400,18 @@ const executableSuffix = process.platform === 'win32' ? '.exe' : '';
 const bundledNativeToolKinds: string[] = [];
 if (app.isPackaged) {
   const nativeToolsDir = join(process.resourcesPath, 'native-tools');
-  const graphPath = join(nativeToolsDir, `mixdog-graph${executableSuffix}`);
+  const graphPath = join(nativeToolsDir, `cactuscode-graph${executableSuffix}`);
   const nativeOverrides = [
-    { kind: 'graph', names: ['MIXDOG_GRAPH_BIN', 'MIXDOG_SEARCH_SERVER_BIN'], path: graphPath },
+    { kind: 'graph', names: ['CACTUSCODE_GRAPH_BIN', 'CACTUSCODE_SEARCH_SERVER_BIN'], path: graphPath },
     {
       kind: 'patch',
-      names: ['MIXDOG_PATCH_NATIVE_BIN'],
-      path: join(nativeToolsDir, `mixdog-patch${executableSuffix}`),
+      names: ['CACTUSCODE_PATCH_NATIVE_BIN'],
+      path: join(nativeToolsDir, `cactuscode-patch${executableSuffix}`),
     },
     {
       kind: 'spawn',
-      names: ['MIXDOG_SPAWN_SERVER_BIN'],
-      path: join(nativeToolsDir, `mixdog-spawn${executableSuffix}`),
+      names: ['CACTUSCODE_SPAWN_SERVER_BIN'],
+      path: join(nativeToolsDir, `cactuscode-spawn${executableSuffix}`),
     },
   ];
   for (const { kind, names, path } of nativeOverrides) {
@@ -423,12 +423,12 @@ if (app.isPackaged) {
   }
 }
 
-if (!process.env.MIXDOG_COMPUTER_BIN) {
-  const computerHelperName = `mixdog-computer${executableSuffix}`;
+if (!process.env.CACTUSCODE_COMPUTER_BIN) {
+  const computerHelperName = `cactuscode-computer${executableSuffix}`;
   const computerBackend = app.isPackaged
     ? join(process.resourcesPath, 'native-tools', computerHelperName)
-    : join(app.getAppPath(), '..', '..', 'native', 'mixdog-computer', 'target', 'release', computerHelperName);
-  if (existsSync(computerBackend)) process.env.MIXDOG_COMPUTER_BIN = computerBackend;
+    : join(app.getAppPath(), '..', '..', 'native', 'cactuscode-computer', 'target', 'release', computerHelperName);
+  if (existsSync(computerBackend)) process.env.CACTUSCODE_COMPUTER_BIN = computerBackend;
 }
 
 const gpuFallbackEnvironment: GpuFallbackEnvironment = {
@@ -451,7 +451,7 @@ if (process.platform === 'win32') {
   app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion');
 }
 
-const configuredRendererHeapMb = Number(process.env.MIXDOG_RENDERER_HEAP_MB);
+const configuredRendererHeapMb = Number(process.env.CACTUSCODE_RENDERER_HEAP_MB);
 const rendererHeapMb =
   Number.isFinite(configuredRendererHeapMb) && configuredRendererHeapMb >= 0 ? Math.floor(configuredRendererHeapMb) : 0;
 if (rendererHeapMb > 0) {
@@ -464,7 +464,7 @@ if (rendererHeapMb > 0) {
 try {
   setPriority(0, osConstants.priority.PRIORITY_NORMAL);
 } catch (error) {
-  console.warn('Mixdog desktop main could not restore normal process priority:', error);
+  console.warn('CactusCode desktop main could not restore normal process priority:', error);
 }
 
 const launchOptions = optionsOfLaunch(process.argv);
@@ -476,13 +476,13 @@ if (acceptanceDebugPort && /^\d+$/.test(acceptanceDebugPort)) {
   app.commandLine.appendSwitch('remote-debugging-port', acceptanceDebugPort);
 }
 
-if (process.env.MIXDOG_DESKTOP_PERF === '1') installSyncSpawnDiagnostics(() => app.getPath('userData'));
+if (process.env.CACTUSCODE_DESKTOP_PERF === '1') installSyncSpawnDiagnostics(() => app.getPath('userData'));
 
 let diagnostics: DesktopDiagnostics | null = null;
 // An uncaught exception is recorded and the app keeps running. With no listener Electron shows a modal error box that
 // stops the main event loop until it is dismissed: the core's ping deadline passes and this window loses its host.
 process.on('uncaughtException', (error) => {
-  console.error('Mixdog desktop uncaught exception:', error);
+  console.error('CactusCode desktop uncaught exception:', error);
   diagnostics?.write('uncaught-exception', { name: error.name, message: error.message, stack: error.stack });
 });
 const bootTimeline = createBootTimeline();
@@ -582,10 +582,10 @@ const connectionDependencies: DesktopConnectionDependencies = {
                   pid,
                   createCoreControl(),
                   (core) => waitExit({ pid: core.pid, processStartTime: core.processStartTime }),
-                  (error) => console.error('The adopted Mixdog core cannot be waited on:', error)
+                  (error) => console.error('The adopted CactusCode core cannot be waited on:', error)
                 );
               } catch (error) {
-                console.error(`The Mixdog core ${pid} could not be adopted:`, error);
+                console.error(`The CactusCode core ${pid} could not be adopted:`, error);
               }
               if (!adopted) return;
               localCoreProcess = adopted;
@@ -649,11 +649,11 @@ const connectionDependencies: DesktopConnectionDependencies = {
       // first phases (client import, discovery probe, spawn) are exactly the
       // ones a boot investigation needs, so they wait here and flush in order.
       writeBootDiagnostic(event, entry);
-      console.error(`[mixdog] ${event}`, data);
+      console.error(`[cactuscode] ${event}`, data);
       return;
     }
     diagnostics?.write(event, { ...entry, connection: 'ssh' });
-    console.error(`[mixdog:${connection.name}] ${event}`, data);
+    console.error(`[cactuscode:${connection.name}] ${event}`, data);
   },
   onServiceReady: (connection, { generation }) => {
     if (connection.kind !== 'local') return;
@@ -680,7 +680,7 @@ const corePortRelay = new CorePortRelay({
   endpointFor: async (webContentsId, slot) => {
     const connectionId = windowRoutes.connectionIdFor(webContentsId);
     if (connectionId === undefined) {
-      throw new ConnectionError('connection-route-missing', 'This window is not attached to a Mixdog connection.');
+      throw new ConnectionError('connection-route-missing', 'This window is not attached to a CactusCode connection.');
     }
     const endpoint = await serverWindows.endpointFor(connectionId, slot);
     return endpoint ? [endpoint] : [];
@@ -709,9 +709,9 @@ setCoreLocalPages(
     localConnection.protocol
   )
 );
-// MIXDOG_SSH_TARGET (development and tests): the main window stays on this PC
+// CACTUSCODE_SSH_TARGET (development and tests): the main window stays on this PC
 // and a server window for that target opens beside it at startup.
-const envSshTarget = process.env.MIXDOG_SSH_TARGET?.trim() ? process.env.MIXDOG_SSH_TARGET : null;
+const envSshTarget = process.env.CACTUSCODE_SSH_TARGET?.trim() ? process.env.CACTUSCODE_SSH_TARGET : null;
 const connectionWindows = new Map<string, BrowserWindow>();
 // The daemon handshake starts before app.whenReady, when the diagnostics sink
 // does not exist yet; the first start is stamped here and written as soon as
@@ -748,7 +748,7 @@ function startDaemonService(): void {
           totalMs: Date.now() - desktopProcessStartedAt,
           errorName: error instanceof Error ? error.name : typeof error,
         });
-        console.error('Failed to start the Mixdog daemon:', error);
+        console.error('Failed to start the CactusCode daemon:', error);
       }
     );
   }
@@ -794,7 +794,7 @@ const primaryActivation = createPrimaryWindowActivation(
     if (!primaryWindowStarted || appQuitting()) return;
     void showConnectionWindow(localConnection)
       .then(() => primaryActivation.flush())
-      .catch((error: unknown) => console.error('Failed to recreate the Mixdog desktop window:', error));
+      .catch((error: unknown) => console.error('Failed to recreate the CactusCode desktop window:', error));
   }
 );
 function activatePrimaryWindow(): void {
@@ -836,7 +836,7 @@ function loadComputerSubsystem(): Promise<ComputerSubsystem> {
   if (loadedComputerSubsystem) return Promise.resolve(loadedComputerSubsystem);
   computerSubsystemPromise ??= import('./computer-subsystem').then(
     (mod) => {
-      // The foreground-lease owner (mixdog_window.node, the same module as Mica) is loaded from here before the first
+      // The foreground-lease owner (cactuscode_window.node, the same module as Mica) is loaded from here before the first
       // lease ask (host/computer-lease.ts, computer/host/powershell-host.ts). Windows only.
       if (process.platform === 'win32') {
         mod.setForegroundLeaseLibrary(
@@ -1019,7 +1019,7 @@ const playNotificationSound = async (): Promise<string> => {
 };
 /** An attachment-only session title (`[Image]` …) in this PC's UI language. */
 const nativeSessionTitleLabels = () => ({ image: nativeT('Image'), video: nativeT('Video'), file: nativeT('File') });
-// A Browser Use approval raised while Mixdog is in the background: the card is
+// A Browser Use approval raised while CactusCode is in the background: the card is
 // in the app; this notification (same toggle and look as turn notifications)
 // only points to it and opens the asking bot's chat when clicked.
 let latestSessions: readonly DesktopSessionSummary[] = [];
@@ -1053,7 +1053,7 @@ function installBrowserApprovalHooks(mod: BrowserSubsystem): void {
     notify: (window, { sessionId, name }) => {
       if (!Notification.isSupported()) return;
       const target = sessionId ? mod.approvalSurfaceSessionId(sessionId, approvalSources) : '';
-      // Raised only while Mixdog is in the background: nothing is on screen.
+      // Raised only while CactusCode is in the background: nothing is on screen.
       const decision = decideNotification({
         ...pcNotificationView(),
         event: 'approval',
@@ -1151,7 +1151,7 @@ function applyComputerControlSetting(enabled: boolean): void {
   computerControlApplied = true;
   // First, so that no host/computer/* effect commits once the setting went off, whatever the bridge's stop is still doing.
   computerSwitch.set(enabled);
-  // GNOME window control comes from Mixdog's own shell extension: the core keeps it in place and enabled exactly while
+  // GNOME window control comes from CactusCode's own shell extension: the core keeps it in place and enabled exactly while
   // Computer Use is on (s3-15).
   computerStart.setEnabled(enabled);
 }
@@ -1226,7 +1226,7 @@ const takeoverCapture = {
     localService.resolveToolApprovalForSession(sessionId, id, { approved: false, reason }),
   report: (event: string, details: Record<string, unknown>) => {
     diagnostics?.write(event, details);
-    console.error(`[mixdog-takeover] ${event}`, details);
+    console.error(`[cactuscode-takeover] ${event}`, details);
   },
 };
 const onTakeoverState = createTakeoverStateHandler({
@@ -1274,9 +1274,9 @@ const hostRole = createLocalHostRole({
   browser: async () => (await ensureBrowserHost()).hostRole(),
   browserLoaded: () => browserHost?.hostRole() ?? null,
   // The engine lane's record of every host/browser/* call, for the golden replay: a development build only, into the folder
-  // MIXDOG_BROWSER_TRANSCRIPT names (a diagnostics location, not a choice of implementation).
+  // CACTUSCODE_BROWSER_TRANSCRIPT names (a diagnostics location, not a choice of implementation).
   browserEngineTranscript: createTranscriptTap({
-    dir: process.env.MIXDOG_BROWSER_TRANSCRIPT,
+    dir: process.env.CACTUSCODE_BROWSER_TRANSCRIPT,
     devBuild: !app.isPackaged,
   }),
   visualize: async () => {
@@ -1327,7 +1327,7 @@ const hostRole = createLocalHostRole({
     environment: {
       ready: app.whenReady(),
       sources: () => ({ power: powerMonitor, screen }),
-      onError: (error) => console.warn('[mixdog-computer] environment takeover report failed:', error),
+      onError: (error) => console.warn('[cactuscode-computer] environment takeover report failed:', error),
     },
     desktopHostScreen: async () => {
       const host = await computerStart.forCommand();
@@ -1594,7 +1594,7 @@ const backgroundWindow = createBackgroundWindow({
 });
 
 function trayIconPath(): string | null {
-  const name = process.platform === 'win32' ? 'mixdog.ico' : 'mixdog.png';
+  const name = process.platform === 'win32' ? 'cactuscode.ico' : 'cactuscode.png';
   return (
     [...(app.isPackaged ? [join(process.resourcesPath, name)] : []), join(app.getAppPath(), 'build', name)].find(
       (candidate) => existsSync(candidate)
@@ -2008,7 +2008,7 @@ function disposeDesktopResources(): Promise<void> {
     ])
       .then(() => undefined)
       .catch((error: unknown) => {
-        console.error('Failed to dispose Mixdog session during quit:', error);
+        console.error('Failed to dispose CactusCode session during quit:', error);
       });
     let timeout: NodeJS.Timeout | null = null;
     const deadline = new Promise<void>((resolve) => {
@@ -2025,7 +2025,7 @@ function disposeDesktopResources(): Promise<void> {
       .then(
         () => undefined,
         (error: unknown) => {
-          console.error('Failed to detach from the Mixdog core during quit:', error);
+          console.error('Failed to detach from the CactusCode core during quit:', error);
         }
       );
   }
@@ -2065,7 +2065,7 @@ async function stopLocalCore(): Promise<void> {
       coreHandedOff = await handOffCore(resolveRuntimeRoot(), core?.pid, createCoreControl());
     } catch (refused) {
       error = refused;
-      console.error('The Mixdog core could not be handed off to the next app; it is stopped instead:', refused);
+      console.error('The CactusCode core could not be handed off to the next app; it is stopped instead:', refused);
     }
     diagnostics?.write('desktop-core-released', {
       pid: core?.pid ?? null,
@@ -2089,7 +2089,7 @@ async function stopLocalCore(): Promise<void> {
       diagnostics?.write('desktop-daemon-stop', { pid: core?.pid ?? null, ...outcome });
       await diagnostics?.flush();
       if (!outcome.exited) {
-        console.error(`The Mixdog core did not stop within ${outcome.timeoutMs}ms of the quit; it is ended now.`);
+        console.error(`The CactusCode core did not stop within ${outcome.timeoutMs}ms of the quit; it is ended now.`);
         await forceEndCore(core, {
           by: 'desktop-quit',
           reason: `core did not stop within ${outcome.timeoutMs}ms (request=${outcome.request}${outcome.error ? `: ${outcome.error}` : ''})`,
@@ -2130,7 +2130,7 @@ const quitSequence = createDesktopQuitSequence({
     app.quit();
   },
   relaunch: (sessionId) => relaunchWithoutSessionLink(app, process.argv, sessionId),
-  onError: (error) => console.error('Mixdog desktop quit step failed:', error),
+  onError: (error) => console.error('CactusCode desktop quit step failed:', error),
 });
 
 function handleGpuChildCrash(reason: string, exitCode: number): void {
@@ -2170,9 +2170,9 @@ function handleGpuChildCrash(reason: string, exitCode: number): void {
   gpuFallbackPromptOpen = true;
   const options = {
     type: 'warning' as const,
-    title: nativeT('Restart Mixdog?'),
-    message: nativeT("Mixdog's graphics process has crashed repeatedly."),
-    detail: nativeT('Restart with software rendering to keep Mixdog from disrupting video playback in other apps.'),
+    title: nativeT('Restart CactusCode?'),
+    message: nativeT("CactusCode's graphics process has crashed repeatedly."),
+    detail: nativeT('Restart with software rendering to keep CactusCode from disrupting video playback in other apps.'),
     buttons: [nativeT('Restart with software rendering'), nativeT('Keep running')],
     defaultId: 0,
     cancelId: 1,
@@ -2231,8 +2231,8 @@ function resolveRendererTarget(): {
   // of Explorer's stale icon cache after an in-place installer upgrade.
   const brandIconPath =
     [
-      ...(app.isPackaged ? [join(process.resourcesPath, 'mixdog.ico')] : []),
-      ...['mixdog.ico', 'mixdog.png'].map((name) => join(app.getAppPath(), 'build', name)),
+      ...(app.isPackaged ? [join(process.resourcesPath, 'cactuscode.ico')] : []),
+      ...['cactuscode.ico', 'cactuscode.png'].map((name) => join(app.getAppPath(), 'build', name)),
     ].find((candidate) => existsSync(candidate)) ?? null;
   const rendererUrl = developmentUrl
     ? configuredDevelopmentUrl(developmentUrl)
@@ -2280,14 +2280,14 @@ function createMainBrowserWindow(
       ...(connection.kind === 'ssh' ? { webviewTag: false } : {}),
       preload: join(import.meta.dirname, '../preload/index.js'),
       additionalArguments: [
-        `--mixdog-boot-id=${desktopBootId}`,
-        `--mixdog-process-started-at=${desktopProcessStartedAt}`,
-        ...(desktopBootScenario ? [`--mixdog-boot-scenario=${desktopBootScenario}`] : []),
-        ...(afterUpdate ? ['--mixdog-after-update=1'] : []),
+        `--cactuscode-boot-id=${desktopBootId}`,
+        `--cactuscode-process-started-at=${desktopProcessStartedAt}`,
+        ...(desktopBootScenario ? [`--cactuscode-boot-scenario=${desktopBootScenario}`] : []),
+        ...(afterUpdate ? ['--cactuscode-after-update=1'] : []),
         // The window's identity: the title bar names the server it drives.
-        `--mixdog-connection-id=${encodeURIComponent(connection.id)}`,
-        `--mixdog-connection-kind=${connection.kind}`,
-        `--mixdog-connection-name=${encodeURIComponent(connection.name)}`,
+        `--cactuscode-connection-id=${encodeURIComponent(connection.id)}`,
+        `--cactuscode-connection-kind=${connection.kind}`,
+        `--cactuscode-connection-name=${encodeURIComponent(connection.name)}`,
       ],
     },
   });
@@ -2334,7 +2334,7 @@ function connectionRendererCaches(connection: ConnectionIdentity): RendererCache
  *  in its own persistent partition: those ids belong to the server's daemon
  *  and must never be read back by this PC's window, or the other way round. */
 function connectionPartition(connection: ConnectionIdentity): string | undefined {
-  return connection.kind === 'local' ? undefined : `persist:mixdog-ssh-${connectionStorageKey(connection)}`;
+  return connection.kind === 'local' ? undefined : `persist:cactuscode-ssh-${connectionStorageKey(connection)}`;
 }
 
 // Set once the app is ready; every renderer session uses the same policy.
@@ -2492,7 +2492,7 @@ function installRendererCrashRecovery(
     void dialog
       .showMessageBox(window, {
         type: 'error',
-        title: nativeT('Mixdog needs to recover'),
+        title: nativeT('CactusCode needs to recover'),
         message: nativeT('The interface stopped repeatedly.'),
         detail: nativeT('Your active task remains in the desktop host. Reload the interface to continue.'),
         buttons: [nativeT('Reload interface'), nativeT('Close window')],
@@ -2525,8 +2525,8 @@ function installRendererHangPrompt(window: BrowserWindow, reloadInterface: () =>
     void dialog
       .showMessageBox(window, {
         type: 'warning',
-        title: nativeT('Mixdog needs to recover'),
-        message: nativeT('Mixdog needs to recover'),
+        title: nativeT('CactusCode needs to recover'),
+        message: nativeT('CactusCode needs to recover'),
         detail: nativeT('Your active task remains in the desktop host. Reload the interface to continue.'),
         buttons: [nativeT('Reload interface'), nativeT('Cancel')],
         defaultId: 0,
@@ -2586,8 +2586,8 @@ function createWindowPresentation(
     void window.webContents
       .executeJavaScript(`new Promise((resolve) => {
       requestAnimationFrame(() => requestAnimationFrame(() => {
-        window.__mixdogWindowShown = true;
-        window.dispatchEvent(new Event("mixdog:window-shown"));
+        window.__cactuscodeWindowShown = true;
+        window.dispatchEvent(new Event("cactuscode:window-shown"));
         resolve(true);
       }));
     })`)
@@ -2710,7 +2710,7 @@ function createDesktopPetController(): DesktopPet {
         // Activatable from the start (shown inactive, focused only on a
         // click): a window made unfocusable and switched with setFocusable
         // left the IME composing outside its quick message.
-        title: 'Mixdog bot overlay',
+        title: 'CactusCode bot overlay',
         webPreferences: {
           preload: join(import.meta.dirname, '../preload/desktop-pet.js'),
           contextIsolation: true,
@@ -3166,7 +3166,7 @@ const stopHostListsFeed = holdsSingleInstanceLock
         notifyHostListsChanged();
         void serverHostSettings.refresh().catch(() => undefined);
       },
-      (message) => console.error(`[mixdog] ${message}`)
+      (message) => console.error(`[cactuscode] ${message}`)
     )
   : () => undefined;
 
@@ -3605,8 +3605,8 @@ function watchPowerAndNetwork(): void {
         systemMemory: currentSystemMemory(),
       });
     },
-    // MIXDOG_MEMORY_SAMPLE_MS shortens the period for a development run that attributes memory.
-    Math.max(2_000, Number(process.env.MIXDOG_MEMORY_SAMPLE_MS) || 5 * 60 * 1000)
+    // CACTUSCODE_MEMORY_SAMPLE_MS shortens the period for a development run that attributes memory.
+    Math.max(2_000, Number(process.env.CACTUSCODE_MEMORY_SAMPLE_MS) || 5 * 60 * 1000)
   );
   diagnosticsMemoryTimer.unref();
 }
@@ -3642,7 +3642,7 @@ if (holdsSingleInstanceLock) {
     .then(async () => {
       const appReadyAt = Date.now();
       // Separate shell registrations keep dev/test Electron shortcuts from
-      // replacing the installed Mixdog name and icon.
+      // replacing the installed CactusCode name and icon.
       if (process.platform === 'win32') {
         app.setAppUserModelId(desktopBrand.appId);
       }
@@ -3698,7 +3698,7 @@ if (holdsSingleInstanceLock) {
       });
       await showConnectionWindow(localConnection);
       // The core reopens the windows it remembers once the host has claimed (host/window/open).
-      // MIXDOG_SSH_TARGET: the core connects the target and asks this desktop for its window, beside this PC's.
+      // CACTUSCODE_SSH_TARGET: the core connects the target and asks this desktop for its window, beside this PC's.
       if (envSshTarget) {
         void hostRole.firstClaim
           .then(() => openEnvSshTarget(localProtocol, envSshTarget))
@@ -3706,7 +3706,7 @@ if (holdsSingleInstanceLock) {
             diagnostics?.write('ssh-target-window-failed', {
               errorName: error instanceof Error ? error.name : typeof error,
             });
-            console.error('Failed to open the MIXDOG_SSH_TARGET server window:', error);
+            console.error('Failed to open the CACTUSCODE_SSH_TARGET server window:', error);
           });
       }
       primaryWindowStarted = true;
@@ -3723,7 +3723,7 @@ if (holdsSingleInstanceLock) {
         // This PC's window is gone: bring it back even while server windows
         // stay open. A second click while it is being built only waits.
         void showConnectionWindow(localConnection).catch((error: unknown) => {
-          console.error('Failed to recreate the Mixdog desktop window:', error);
+          console.error('Failed to recreate the CactusCode desktop window:', error);
         });
       });
     })
@@ -3735,7 +3735,7 @@ if (holdsSingleInstanceLock) {
             ? String((error as NodeJS.ErrnoException).code || '')
             : '',
       });
-      console.error('Failed to initialize the Mixdog desktop window:', error);
+      console.error('Failed to initialize the CactusCode desktop window:', error);
       noteQuitCause('desktop-initialize-failed');
       quitApproved = true;
       app.quit();

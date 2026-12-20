@@ -2,7 +2,7 @@
    Loaded in fixed order from ../desktop.css; the cascade depends on that
    order, so rules must never move between layers or be re-sorted. */
 /* Settings dialog: compact modal frame with an independently scrolling capability surface. */
-.mixdog-settings-layer {
+.cactuscode-settings-layer {
   /* Air above and below a panel dialog, roomier on a taller window: panels
      grow with the window down to it instead of stopping at a fixed height
      and leaving the rest empty. */
@@ -31,10 +31,10 @@
 /* Closed-but-mounted (idle prewarm keeps the ~330ms dialog tree alive):
    display:none is the one hiding primitive no descendant can override, so
    the fixed z-60 layer can never paint or hit-test while closed. */
-.mixdog-settings-layer[data-surface-active="false"] {
+.cactuscode-settings-layer[data-surface-active="false"] {
   display: none;
 }
-.mixdog-settings {
+.cactuscode-settings {
   position: relative;
   inset: auto;
   z-index: auto;
@@ -60,7 +60,7 @@
   line-height: var(--mx-line-ui);
   animation: mx-dialog-in var(--mx-motion-chrome);
 }
-.mixdog-settings__panel {
+.cactuscode-settings__panel {
   position: relative;
   min-width: 0;
   min-height: 0;
@@ -71,7 +71,7 @@
   border-radius: 0;
   background: var(--mx-bg-base);
 }
-.mixdog-settings__header {
+.cactuscode-settings__header {
   position: relative;
   z-index: 4;
   width: auto;
@@ -83,11 +83,11 @@
   border-bottom: 0;
   background: var(--mx-bg-base);
 }
-.mixdog-settings__header-title {
+.cactuscode-settings__header-title {
   min-width: 0;
   gap: 8px;
 }
-.mixdog-settings__header h1 {
+.cactuscode-settings__header h1 {
   position: static;
   width: auto;
   height: auto;
@@ -104,7 +104,7 @@
   line-height: var(--mx-line-page-title);
   letter-spacing: var(--mx-tracking-tight);
 }
-.mixdog-settings__close {
+.cactuscode-settings__close {
   width: 24px;
   height: 24px;
   flex: 0 0 24px;
@@ -114,16 +114,16 @@
   border-radius: var(--mx-radius-sm);
   color: var(--mx-icon-muted);
 }
-.mixdog-settings__close svg {
+.cactuscode-settings__close svg {
   width: var(--mx-icon-md);
   height: var(--mx-icon-md);
   flex: 0 0 var(--mx-icon-md);
 }
-.mixdog-settings__close:hover {
+.cactuscode-settings__close:hover {
   color: var(--mx-icon);
   background: var(--mx-hover);
 }
-.mixdog-settings__body {
+.cactuscode-settings__body {
   width: auto;
   min-height: 0;
   flex: 1 1 auto;
@@ -133,13 +133,13 @@
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
 }
-.mixdog-settings__body::-webkit-scrollbar {
+.cactuscode-settings__body::-webkit-scrollbar {
   width: var(--mx-scrollbar-size);
 }
-.mixdog-settings__body::-webkit-scrollbar-track {
+.cactuscode-settings__body::-webkit-scrollbar-track {
   background: transparent;
 }
-.mixdog-settings__body::-webkit-scrollbar-thumb {
+.cactuscode-settings__body::-webkit-scrollbar-thumb {
   border: 2px solid transparent;
   border-radius: var(--mx-radius-pill);
   background: var(--mx-scrollbar-thumb);
@@ -180,7 +180,7 @@
   background: var(--mx-bg-layer-1);
   box-shadow: var(--mx-card-outline);
 }
-.mixdog-settings__row,
+.cactuscode-settings__row,
 .settings-form-row,
 .settings-resource {
   min-height: 0;
@@ -188,7 +188,7 @@
   gap: 16px;
   border-bottom: var(--mx-hairline) solid var(--mx-border-muted);
 }
-.mixdog-settings-v2 .mixdog-settings__row {
+.cactuscode-settings-v2 .cactuscode-settings__row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(140px, 220px);
   align-items: center;
@@ -219,63 +219,63 @@
   min-width: 0;
   max-width: none;
 }
-.mixdog-settings-v2 .settings-form-row,
-.mixdog-settings-v2 .settings-resource {
+.cactuscode-settings-v2 .settings-form-row,
+.cactuscode-settings-v2 .settings-resource {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(140px, 220px);
   align-items: center;
   min-height: 56px;
   padding: 12px 0;
 }
-.mixdog-settings-v2 .settings-form-row > div:first-child,
-.mixdog-settings-v2 .settings-resource > div:first-child {
+.cactuscode-settings-v2 .settings-form-row > div:first-child,
+.cactuscode-settings-v2 .settings-resource > div:first-child {
   flex: none;
 }
 /* Narrow window or phone: the fixed 160-280px value column above loads after
    settings.css and took the whole row, squeezing every label to 0px. Restore
    the narrow layout's 45% value column so the label keeps the rest. */
 @media (max-width: 640px) {
-  .mixdog-settings-v2 :is(.mixdog-settings__row, .settings-form-row, .settings-resource) {
+  .cactuscode-settings-v2 :is(.cactuscode-settings__row, .settings-form-row, .settings-resource) {
     grid-template-columns: minmax(0, 1fr) var(--settings-narrow-value-column);
   }
   /* Two time pickers, or the volume slider with its figure and test button,
      outgrow that column: they take the line under the label. */
-  .mixdog-settings-v2
-    .mixdog-settings__row:has(> .notification-volume-control, > .settings-row-control > .notif-times) {
+  .cactuscode-settings-v2
+    .cactuscode-settings__row:has(> .notification-volume-control, > .settings-row-control > .notif-times) {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 8px;
   }
-  .mixdog-settings-v2 .notification-volume-control {
+  .cactuscode-settings-v2 .notification-volume-control {
     justify-content: flex-start;
   }
-  .mixdog-settings-v2 .notification-volume-control > :is(output, .settings-action) {
+  .cactuscode-settings-v2 .notification-volume-control > :is(output, .settings-action) {
     flex: none;
     white-space: nowrap;
   }
-  .mixdog-settings-v2 .notif-times {
+  .cactuscode-settings-v2 .notif-times {
     display: flex;
     width: 100%;
   }
-  .mixdog-settings-v2 .notif-times > .settings-select.mx-select-root {
+  .cactuscode-settings-v2 .notif-times > .settings-select.mx-select-root {
     flex: 1 1 0;
     min-width: 0;
     max-width: none;
   }
 }
-.mixdog-settings-v2 .settings-form-controls,
-.mixdog-settings-v2 .settings-resource-control {
+.cactuscode-settings-v2 .settings-form-controls,
+.cactuscode-settings-v2 .settings-resource-control {
   width: 100%;
   min-width: 0;
   flex: none;
   justify-content: flex-end;
   gap: 8px;
 }
-.mixdog-settings-v2 .settings-form-controls input,
-.mixdog-settings-v2 .settings-form-controls .mx-select-root {
+.cactuscode-settings-v2 .settings-form-controls input,
+.cactuscode-settings-v2 .settings-form-controls .mx-select-root {
   min-width: 0;
   flex: 1 1 130px;
 }
-.mixdog-settings-v2 .settings-resource-meta {
+.cactuscode-settings-v2 .settings-resource-meta {
   display: block;
   margin-top: 6px;
   min-width: 0;
@@ -329,12 +329,12 @@
   color: var(--mx-danger);
   background: color-mix(in srgb, var(--mx-danger) 10%, transparent);
 }
-.mixdog-settings__row:last-child,
+.cactuscode-settings__row:last-child,
 .settings-form-row:last-child,
 .settings-resource:last-child {
   border-bottom: 0;
 }
-.mixdog-settings__row-title,
+.cactuscode-settings__row-title,
 .settings-form-row b,
 .settings-resource b {
   color: var(--mx-text);
@@ -345,7 +345,7 @@
   line-height: var(--mx-line-ui);
   letter-spacing: 0;
 }
-.mixdog-settings__copy,
+.cactuscode-settings__copy,
 .settings-form-row > div:first-child {
   gap: 8px;
 }
@@ -360,22 +360,22 @@
    CompactSwitch also renders in the usage flyout, where a late sheet let the
    native checkbox flash. Layered so the unlayered visuals keep outranking it. */
 @layer settings-base {
-  .mixdog-settings__switch {
+  .cactuscode-settings__switch {
     position: relative;
     display: inline-flex;
     flex: 0 0 auto;
   }
-  .mixdog-settings__switch input {
+  .cactuscode-settings__switch input {
     position: absolute;
     opacity: 0;
     pointer-events: none;
   }
-  .mixdog-settings__switch span::after {
+  .cactuscode-settings__switch span::after {
     display: block;
     content: "";
   }
 }
-.mixdog-settings__switch span {
+.cactuscode-settings__switch span {
   box-sizing: border-box;
   width: 32px;
   height: 20px;
@@ -388,7 +388,7 @@
     background var(--mx-motion-ink),
     opacity var(--mx-motion-ink);
 }
-.mixdog-settings__switch span::after {
+.cactuscode-settings__switch span::after {
   width: 16px;
   height: 16px;
   margin: 0;
@@ -398,26 +398,26 @@
   box-shadow: var(--mx-switch-thumb-shadow);
   transition: transform var(--mx-motion-ink);
 }
-.mixdog-settings__switch:hover span {
+.cactuscode-settings__switch:hover span {
   background:
     linear-gradient(var(--mx-hover), var(--mx-hover)), linear-gradient(180deg, transparent, var(--mx-alpha-light-20)),
     var(--mx-bg-layer-3);
 }
-.mixdog-settings__switch input:checked + span {
+.cactuscode-settings__switch input:checked + span {
   /* v2 checked switch: blue-600 accent under an alpha-light-10 depth wash. */
   background: linear-gradient(180deg, transparent, var(--mx-alpha-light-10)), var(--mx-accent-bg);
   box-shadow: var(--mx-switch-on);
 }
-.mixdog-settings__switch:hover input:checked + span {
+.cactuscode-settings__switch:hover input:checked + span {
   background:
     linear-gradient(var(--mx-contrast-hover), var(--mx-contrast-hover)),
     linear-gradient(180deg, transparent, var(--mx-alpha-light-10)), var(--mx-accent-bg);
 }
-.mixdog-settings__switch input:checked + span::after {
+.cactuscode-settings__switch input:checked + span::after {
   background: linear-gradient(180deg, var(--mx-grey-50), transparent), var(--mx-grey-300);
   transform: translateX(12px);
 }
-.mixdog-settings__switch input:focus-visible + span {
+.cactuscode-settings__switch input:focus-visible + span {
   outline: 2px solid var(--mx-focus);
   outline-offset: 2px;
 }
@@ -430,7 +430,7 @@
   border: 0;
   background: transparent;
 }
-.settings-row-control .mixdog-settings__switch {
+.settings-row-control .cactuscode-settings__switch {
   justify-self: end;
 }
 .settings-form-controls .mx-select-root {
@@ -828,7 +828,7 @@
   color: var(--mx-icon);
   background: var(--mx-hover);
 }
-html[data-mixdog-mobile-tabs] .desktop-loading-cancel {
+html[data-cactuscode-mobile-tabs] .desktop-loading-cancel {
   width: 44px;
   height: 44px;
 }
@@ -923,7 +923,7 @@ html[data-mixdog-mobile-tabs] .desktop-loading-cancel {
   overflow-y: auto;
   overscroll-behavior: contain;
 }
-html[data-mixdog-mobile-tabs] .model-mgmt-dialog-body {
+html[data-cactuscode-mobile-tabs] .model-mgmt-dialog-body {
   padding-inline: var(--mx-dialog-inset);
 }
 .model-mgmt-head {

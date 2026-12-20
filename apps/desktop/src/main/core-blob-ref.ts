@@ -1,6 +1,6 @@
 // A payload that may be larger than one inbound frame goes to the core as a blob (`blob/put`, content-addressed, in chunks) and the
 // request carries `{ $blobRef, as }` where the string would be; the app server expands it at the pointers `blob_fields.json` lists
-// before the method runs (mixdog-core-domains blob/param_refs.rs).
+// before the method runs (cactuscode-core-domains blob/param_refs.rs).
 import type { ProtocolConnection } from './protocol/connection';
 import { uploadBlob } from './computer/pixels/blob-upload';
 import { blobDigestOf } from './host/browser-engine/blob-upload';

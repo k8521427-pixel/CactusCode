@@ -5,7 +5,7 @@ export function runtimePackageSource(rootDir, entryPath) {
   const relativePath = String(entryPath).replaceAll('/', sep);
   const source = resolve(rootDir, relativePath);
   if (source !== rootDir && !source.startsWith(`${rootDir}${sep}`)) {
-    throw new Error(`Refusing to package a path outside the Mixdog root: ${entryPath}`);
+    throw new Error(`Refusing to package a path outside the CactusCode root: ${entryPath}`);
   }
   return { relativePath, source };
 }

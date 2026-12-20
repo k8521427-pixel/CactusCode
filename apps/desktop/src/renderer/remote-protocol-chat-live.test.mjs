@@ -1,5 +1,5 @@
-// The phone's thread list against a RUNNING mixdogd. `remote-protocol-chat-live.core` is what `remote-protocol-chat-live.record.mjs` saw
-// from a real `mixdogd serve`: its `thread/list` and every app-feed edge, per scripted action. After each action, the roster the phone
+// The phone's thread list against a RUNNING cactusd. `remote-protocol-chat-live.core` is what `remote-protocol-chat-live.record.mjs` saw
+// from a real `cactusd serve`: its `thread/list` and every app-feed edge, per scripted action. After each action, the roster the phone
 // feed publishes from that action's real edges (over the list before it) is the core's own list after it.
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -55,9 +55,9 @@ function feedOver(listing) {
   };
 }
 
-test('the live recording is of a real mixdogd and its harness is pinned', () => {
+test('the live recording is of a real cactusd and its harness is pinned', () => {
   assert.match(live.manifest.binarySha256, /^[0-9a-f]{64}$/);
-  assert.match(live.manifest.source, /running mixdogd serve/);
+  assert.match(live.manifest.source, /running cactusd serve/);
   assert.deepEqual(Object.keys(live.manifest.harness).sort(), [
     'lib/deadline.mjs',
     'lib/env.mjs',

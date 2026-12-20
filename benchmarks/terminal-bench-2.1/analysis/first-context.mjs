@@ -2,7 +2,7 @@
 // request ("how much is in the context before any work is done" — system
 // instructions, tool descriptions, and the task prompt).
 // Sources, from the raw session logs of the published runs:
-//   mixdog     <trial>/agent/agent-trace.jsonl   first usage_raw .input_tokens
+//   cactuscode     <trial>/agent/agent-trace.jsonl   first usage_raw .input_tokens
 //   Codex CLI  <trial>/agent/sessions/**/*.jsonl first token_count
 //              payload.info.last_token_usage.input_tokens
 // A published pair is archived only when every trial on both sides yields a
@@ -41,7 +41,7 @@ function jsonlFiles(p, out = []) {
     }
     return out;
 }
-function mixdogFirst(trial) {
+function cactuscodeFirst(trial) {
     const file = join(trial, 'agent', 'agent-trace.jsonl');
     if (!existsSync(file)) return null;
     return firstRow(file, 'usage_raw', (row) => (row.kind === 'usage_raw' ? row.input_tokens : null));
@@ -66,7 +66,7 @@ for (const [key, entry] of Object.entries(published)) {
     // that ran it; only its location under this directory is portable.
     const baselineDir = report.pair?.jobsDir ? resolve(root, report.pair.jobsDir) : null;
     if (!baselineDir || !existsSync(baselineDir)) continue;
-    const ours = stat(trials(join(root, entry.jobsDir)).map(mixdogFirst));
+    const ours = stat(trials(join(root, entry.jobsDir)).map(cactuscodeFirst));
     const baseline = stat(trials(baselineDir).map(codexFirst));
     if (!ours || !baseline) {
         console.log(`${key}: no first-request figure (logs missing on one side)`);

@@ -243,7 +243,7 @@ test('without a cache folder every call is a plain esbuild build and nothing is 
   });
   const temp = join(root, 'temp');
   mkdirSync(temp);
-  const { MIXDOG_TEST_BUNDLE_CACHE_DIR: _, ...inherited } = process.env;
+  const { CACTUSCODE_TEST_BUNDLE_CACHE_DIR: _, ...inherited } = process.env;
   const env = { ...inherited, TEMP: temp, TMP: temp, TMPDIR: temp };
   const script = `
     import { join } from 'node:path';

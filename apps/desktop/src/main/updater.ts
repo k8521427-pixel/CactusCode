@@ -76,6 +76,10 @@ export function startAutoUpdater(
   report?: UpdaterLog
 ): void {
   if (controller || checkInterval || startPromise) return;
+  // CactusCode fork: auto-update disabled until the fork publishes its own
+  // releases; never check the upstream Mixdog feed.
+  publish({ status: 'disabled' });
+  return;
   if (!app.isPackaged || process.env.ELECTRON_RENDERER_URL) {
     // Dev/unpackaged builds silently disable updates; the state is already
     // published to the Settings UI. A console.info here leaks into whatever
@@ -112,10 +116,10 @@ export function startAutoUpdater(
     autoUpdater.autoInstallOnAppQuit = false;
     // The packaged dev loop serves artifacts on 127.0.0.1. Never let an
     // inherited environment redirect the shipping updater to a remote feed.
-    const requestedDevFeed = String(process.env.MIXDOG_UPDATER_DEV_FEED || '').trim();
+    const requestedDevFeed = String(process.env.CACTUSCODE_UPDATER_DEV_FEED || '').trim();
     const devFeed = normalizeUpdaterDevFeed(requestedDevFeed);
     if (requestedDevFeed && !devFeed) {
-      console.warn('Mixdog ignored a non-loopback updater dev feed.');
+      console.warn('CactusCode ignored a non-loopback updater dev feed.');
     }
     // The updater's lines reach the launching terminal only in the loopback dev loop, whose smoke reads them
     // (scripts/linux-update-smoke.mjs); a shipped app keeps them in its diagnostics alone.
@@ -124,10 +128,10 @@ export function startAutoUpdater(
       autoUpdater.allowPrerelease = true;
       autoUpdater.allowDowngrade = true;
       autoUpdater.setFeedURL({ provider: 'generic', url: devFeed });
-      console.info('Mixdog updater dev feed:', devFeed);
+      console.info('CactusCode updater dev feed:', devFeed);
     }
     // Nobody is sitting in Settings to press Install during an automated loop.
-    const devAutoInstall = Boolean(devFeed) && process.env.MIXDOG_UPDATER_DEV_AUTO_INSTALL === '1';
+    const devAutoInstall = Boolean(devFeed) && process.env.CACTUSCODE_UPDATER_DEV_AUTO_INSTALL === '1';
     controller = createUpdaterController({
       enabled: true,
       currentVersion: app.getVersion(),
@@ -143,16 +147,16 @@ export function startAutoUpdater(
       // The packaged app's own core (extraResources `core/`) reports the old core's exit.
       core: createCoreUpdateGate({
         waitExit: ctlWaitExit(
-          join(process.resourcesPath, 'core', process.platform === 'win32' ? 'mixdogd.exe' : 'mixdogd')
+          join(process.resourcesPath, 'core', process.platform === 'win32' ? 'cactusd.exe' : 'cactusd')
         ),
       }),
       log(message, data) {
-        if (devFeed) console.info(`Mixdog ${message}`, data ?? '');
+        if (devFeed) console.info(`CactusCode ${message}`, data ?? '');
         report?.(message, data as Readonly<Record<string, unknown>> | undefined);
       },
     });
     controller.subscribe((next) => {
-      if (devFeed) console.info('Mixdog updater status:', next);
+      if (devFeed) console.info('CactusCode updater status:', next);
       report?.('updater state', next);
       publish(next);
     });
@@ -162,7 +166,7 @@ export function startAutoUpdater(
       ? startUnattendedInstall(controller, {
           allowed: automaticAllowed,
           log(message, data) {
-            console.warn(`Mixdog ${message}`, data ?? '');
+            console.warn(`CactusCode ${message}`, data ?? '');
             report?.(message, data as Readonly<Record<string, unknown>> | undefined);
           },
         })
@@ -180,7 +184,7 @@ export function startAutoUpdater(
     await startup;
   })().catch((error) => {
     // Missing or unreachable publish metadata must never delay application startup.
-    console.warn('Mixdog auto-update initialization skipped:', error);
+    console.warn('CactusCode auto-update initialization skipped:', error);
     report?.('updater initialization skipped', {
       error: error instanceof Error ? error.message : String(error),
     });

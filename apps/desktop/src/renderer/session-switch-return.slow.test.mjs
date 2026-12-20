@@ -148,7 +148,7 @@ test('phone: a notification opens the latest reply instead of restoring the save
     core.seed('A', 40, { tools: 1 });
     core.hold();
     ws.open(ws.session('A'));
-    window.dispatchEvent(new CustomEvent('mixdog:notification-jump-latest', { detail: 'A' }));
+    window.dispatchEvent(new CustomEvent('cactuscode:notification-jump-latest', { detail: 'A' }));
   });
   const frames = paneFrames(await p.frames(({ core }) => core.release()));
   const arrived = frames.findIndex((view) => view.session === 'A' && view.shown !== null);

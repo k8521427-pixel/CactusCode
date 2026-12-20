@@ -18,7 +18,7 @@ export interface CaptureRoute {
   model: string;
 }
 
-/** The `agent` section of the profile's mixdog-config.json: onboarding done (a fresh profile would cover the UI with
+/** The `agent` section of the profile's cactuscode-config.json: onboarding done (a fresh profile would cover the UI with
  *  the wizard), every action allowed (the showcase's tools run without an approval card), the stored settings above, the
  *  scripted provider and the Lead's route to it. */
 export function captureAgentConfig(

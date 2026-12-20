@@ -25,7 +25,7 @@ const builderConfig = () =>
   require('app-builder-lib/out/util/config/config.js').getConfig(desktopDir, 'electron-builder.yml');
 const asArray = (value) => (value == null ? [] : Array.isArray(value) ? value : [value]);
 
-const INSTALLED_EXE = 'C:\\Users\\me\\AppData\\Local\\Programs\\Mixdog\\Mixdog.exe';
+const INSTALLED_EXE = 'C:\\Users\\me\\AppData\\Local\\Programs\\CactusCode\\CactusCode.exe';
 
 /** Electron's Windows registration: HKCU\Software\Classes\<scheme> whose open command runs
  *  `"<path>" <args> "%1"`, %1 being the clicked link. */
@@ -48,25 +48,25 @@ function windowsApp(isPackaged) {
 const launchArgv = (command, link) =>
   [...command.replace('%1', link).matchAll(/"([^"]*)"|(\S+)/g)].map((part) => part[1] ?? part[2]);
 
-test('Windows: the installed app registers mixdog:// per user, and the launch it causes opens the linked session', () => {
+test('Windows: the installed app registers cactuscode:// per user, and the launch it causes opens the linked session', () => {
   const app = windowsApp(true);
   registerSessionLinkScheme(app, { platform: 'win32', env: {}, execPath: INSTALLED_EXE });
-  const command = app.registry.get('HKCU\\Software\\Classes\\mixdog\\shell\\open\\command');
+  const command = app.registry.get('HKCU\\Software\\Classes\\cactuscode\\shell\\open\\command');
   assert.ok(command, 'the per-user handler exists');
-  const argv = launchArgv(command, 'mixdog://session/sess_1_2_3_abc');
+  const argv = launchArgv(command, 'cactuscode://session/sess_1_2_3_abc');
   assert.equal(argv[0], INSTALLED_EXE);
   // Everything after `--` is an argument, never a Chromium switch.
-  assert.ok(argv.indexOf('--') < argv.indexOf('mixdog://session/sess_1_2_3_abc'));
+  assert.ok(argv.indexOf('--') < argv.indexOf('cactuscode://session/sess_1_2_3_abc'));
   const opened = [];
   assert.equal(openLinkedSession({ activate: (...args) => opened.push(args) }, argv), true);
   assert.deepEqual(opened, [['sess_1_2_3_abc', 'link']]);
 });
 
 test('text that arrives with a link is never one of the launch options', () => {
-  const handed = [INSTALLED_EXE, '--', 'mixdog://session/sess_1', '--remote-debugging-port=9222', '--updated'];
+  const handed = [INSTALLED_EXE, '--', 'cactuscode://session/sess_1', '--remote-debugging-port=9222', '--updated'];
   assert.deepEqual(optionsOfLaunch(handed), [INSTALLED_EXE]);
   // An invalid link changes nothing: what follows `--` is still not an option.
-  assert.deepEqual(optionsOfLaunch([INSTALLED_EXE, '--', 'mixdog://nowhere', '--remote-debugging-port=9222']), [
+  assert.deepEqual(optionsOfLaunch([INSTALLED_EXE, '--', 'cactuscode://nowhere', '--remote-debugging-port=9222']), [
     INSTALLED_EXE,
   ]);
   const own = [INSTALLED_EXE, '--updated', '--remote-debugging-port=9222'];
@@ -93,15 +93,15 @@ test('a restarted instance does not open the link that launched the one before i
   const command = (() => {
     const app = windowsApp(true);
     registerSessionLinkScheme(app, { platform: 'win32', env: {}, execPath: INSTALLED_EXE });
-    return app.registry.get('HKCU\\Software\\Classes\\mixdog\\shell\\open\\command');
+    return app.registry.get('HKCU\\Software\\Classes\\cactuscode\\shell\\open\\command');
   })();
   for (const [launched, kept] of [
-    [launchArgv(command, 'mixdog://session/sess_1'), [INSTALLED_EXE]],
+    [launchArgv(command, 'cactuscode://session/sess_1'), [INSTALLED_EXE]],
     // Text that broke out of the link's quotes is inert after `--`; a restart must not free it.
-    [[INSTALLED_EXE, '--', 'mixdog://session/sess_1', '--remote-debugging-port=9222', ''], [INSTALLED_EXE]],
+    [[INSTALLED_EXE, '--', 'cactuscode://session/sess_1', '--remote-debugging-port=9222', ''], [INSTALLED_EXE]],
     [
-      ['/opt/Mixdog/mixdog-desktop', '--remote-debugging-port=9222', 'mixdog://session/sess_1'],
-      ['/opt/Mixdog/mixdog-desktop', '--remote-debugging-port=9222'],
+      ['/opt/CactusCode/cactuscode-desktop', '--remote-debugging-port=9222', 'cactuscode://session/sess_1'],
+      ['/opt/CactusCode/cactuscode-desktop', '--remote-debugging-port=9222'],
     ],
   ]) {
     const opened = [];
@@ -120,20 +120,20 @@ test('a restarted instance does not open the link that launched the one before i
 
 test('a restart for a link clicked while quitting opens that session, and its text is never an option', () => {
   for (const launched of [
-    [INSTALLED_EXE, '--updated', '--', 'mixdog://session/sess_1', '--remote-debugging-port=9222'],
-    ['/opt/Mixdog/mixdog-desktop', '--remote-debugging-port=9222'],
+    [INSTALLED_EXE, '--updated', '--', 'cactuscode://session/sess_1', '--remote-debugging-port=9222'],
+    ['/opt/CactusCode/cactuscode-desktop', '--remote-debugging-port=9222'],
   ]) {
     const restarted = restartedArgv(launched, 'sess_2');
     const opened = [];
     assert.equal(openLinkedSession({ activate: (...args) => opened.push(args) }, restarted), true);
     assert.deepEqual(opened, [['sess_2', 'link']], 'the requested session, not the one this launch opened');
     assert.deepEqual(optionsOfLaunch(restarted), optionsOfLaunch(launched), 'the options stay what they were');
-    assert.ok(!optionsOfLaunch(restarted).includes('mixdog://session/sess_2'));
+    assert.ok(!optionsOfLaunch(restarted).includes('cactuscode://session/sess_2'));
   }
 });
 
 test('macOS: a link handed over by open-url during a quit reopens the app on the latest session, not the quitting window', async () => {
-  const MAC_APP = '/Applications/Mixdog.app/Contents/MacOS/Mixdog';
+  const MAC_APP = '/Applications/CactusCode.app/Contents/MacOS/CactusCode';
   const opened = [];
   const activation = { activate: (...args) => opened.push(args) };
   const restarts = [];
@@ -148,12 +148,12 @@ test('macOS: a link handed over by open-url during a quit reopens the app on the
     exit: () => {},
     relaunch: (sessionId) => restarts.push(restartedArgv([MAC_APP], sessionId)),
   });
-  assert.equal(receiveSessionLink(quit, activation, 'mixdog://session/sess_open'), 'opened', 'while running it opens');
-  assert.equal(receiveSessionLink(quit, activation, 'mixdog://nowhere'), 'unopened');
+  assert.equal(receiveSessionLink(quit, activation, 'cactuscode://session/sess_open'), 'opened', 'while running it opens');
+  assert.equal(receiveSessionLink(quit, activation, 'cactuscode://nowhere'), 'unopened');
 
   const quitting = quit.begin();
-  assert.equal(receiveSessionLink(quit, activation, 'mixdog://session/sess_1'), 'relaunch');
-  assert.equal(receiveSessionLink(quit, activation, 'mixdog://session/sess_2'), 'relaunch');
+  assert.equal(receiveSessionLink(quit, activation, 'cactuscode://session/sess_1'), 'relaunch');
+  assert.equal(receiveSessionLink(quit, activation, 'cactuscode://session/sess_2'), 'relaunch');
   assert.deepEqual(opened, [['sess_open', 'link']], 'the quitting window takes no link');
   await new Promise((resolve) => setImmediate(resolve));
   finishTeardown();
@@ -172,7 +172,7 @@ test("Windows: a development run or an isolated profile leaves the installed app
   const isolated = windowsApp(true);
   registerSessionLinkScheme(isolated, {
     platform: 'win32',
-    env: { MIXDOG_DESKTOP_USER_DATA: 'D:\\profiles\\try' },
+    env: { CACTUSCODE_DESKTOP_USER_DATA: 'D:\\profiles\\try' },
     execPath: INSTALLED_EXE,
   });
   assert.equal(isolated.registry.size, 0);
@@ -181,7 +181,7 @@ test("Windows: a development run or an isolated profile leaves the installed app
 test('macOS and the deb register the scheme through the package itself, not at runtime', async () => {
   for (const platform of ['darwin', 'linux']) {
     const app = windowsApp(true);
-    registerSessionLinkScheme(app, { platform, env: {}, execPath: '/opt/Mixdog/mixdog-desktop' });
+    registerSessionLinkScheme(app, { platform, env: {}, execPath: '/opt/CactusCode/cactuscode-desktop' });
     assert.equal(app.registry.size, 0, platform);
   }
   const config = await builderConfig();
@@ -189,13 +189,13 @@ test('macOS and the deb register the scheme through the package itself, not at r
   const macSchemes = asArray(config.protocols)
     .concat(asArray(config.mac?.protocols))
     .flatMap((protocol) => asArray(protocol.schemes));
-  assert.ok(macSchemes.includes('mixdog'), 'the macOS bundle declares mixdog://');
+  assert.ok(macSchemes.includes('cactuscode'), 'the macOS bundle declares cactuscode://');
   // The desktop entry the deb installs, generated as the build does. The AppImage installs
   // none: the running AppImage writes its own (registerAppImageSessionLinkScheme).
   const { LinuxTargetHelper } = require('app-builder-lib/out/targets/LinuxTargetHelper.js');
   const entry = await new LinuxTargetHelper({
-    appInfo: { productName: 'Mixdog', sanitizedProductName: 'Mixdog', description: 'Mixdog' },
-    executableName: 'mixdog-desktop',
+    appInfo: { productName: 'CactusCode', sanitizedProductName: 'CactusCode', description: 'CactusCode' },
+    executableName: 'cactuscode-desktop',
     info: { metadata: {} },
     platformSpecificBuildOptions: config.linux,
     config,
@@ -207,9 +207,9 @@ test('macOS and the deb register the scheme through the package itself, not at r
       .filter((line) => line.includes('='))
       .map((line) => [line.slice(0, line.indexOf('=')), line.slice(line.indexOf('=') + 1)])
   );
-  assert.ok(keys.MimeType.split(';').includes('x-scheme-handler/mixdog'), entry);
+  assert.ok(keys.MimeType.split(';').includes('x-scheme-handler/cactuscode'), entry);
   // %U hands the clicked link to the app as an argument, where a launch reads it.
-  const argv = keys.Exec.replace('%U', 'mixdog://session/sess_9').split(' ');
+  const argv = keys.Exec.replace('%U', 'cactuscode://session/sess_9').split(' ');
   const opened = [];
   openLinkedSession({ activate: (...args) => opened.push(args) }, argv);
   assert.deepEqual(opened, [['sess_9', 'link']]);
@@ -228,7 +228,7 @@ async function linuxStarts(t, { files = {}, links = {}, xdgMime = true } = {}) {
   const dataHome = join(root, 'home', '.local', 'share');
   const configHome = join(root, 'home', '.config');
   const dataDir = join(root, 'usr', 'share');
-  const entryPath = join(dataHome, 'applications', 'mixdog-desktop-appimage.desktop');
+  const entryPath = join(dataHome, 'applications', 'cactuscode-desktop-appimage.desktop');
   const host = (defaults) => ({
     uid: USER,
     run: async (file, args) => {
@@ -258,7 +258,7 @@ async function linuxStarts(t, { files = {}, links = {}, xdgMime = true } = {}) {
   };
   const installDeb = async () => {
     await mkdir(join(dataDir, 'applications'), { recursive: true });
-    await writeFile(join(dataDir, 'applications', 'mixdog-desktop.desktop'), '[Desktop Entry]\n');
+    await writeFile(join(dataDir, 'applications', 'cactuscode-desktop.desktop'), '[Desktop Entry]\n');
   };
   return { start, installDeb, dataHome, configHome };
 }
@@ -285,14 +285,14 @@ function argvFromExec(exec, link) {
 }
 
 test('Linux AppImage: a start makes the running AppImage the handler, and a followed link opens its session', async (t) => {
-  const appImage = '/home/me/Apps/Mixdog "1.5" $HOME \\ 100%.AppImage';
+  const appImage = '/home/me/Apps/CactusCode "1.5" $HOME \\ 100%.AppImage';
   const first = await (await linuxStarts(t)).start({ APPIMAGE: appImage });
   assert.equal(first.registration.outcome, 'registered');
   const keys = entryKeys(first.entry);
-  assert.ok(keys.MimeType.split(';').includes('x-scheme-handler/mixdog'), first.entry);
-  assert.deepEqual(first.defaults, [['mixdog-desktop-appimage.desktop', 'x-scheme-handler/mixdog']]);
+  assert.ok(keys.MimeType.split(';').includes('x-scheme-handler/cactuscode'), first.entry);
+  assert.deepEqual(first.defaults, [['cactuscode-desktop-appimage.desktop', 'x-scheme-handler/cactuscode']]);
   assert.equal(entryValue(keys.TryExec), appImage, 'the entry is ignored once that file is gone');
-  const argv = argvFromExec(keys.Exec, 'mixdog://session/sess_7');
+  const argv = argvFromExec(keys.Exec, 'cactuscode://session/sess_7');
   assert.equal(argv[0], appImage);
   const opened = [];
   openLinkedSession({ activate: (...args) => opened.push(args) }, argv);
@@ -302,30 +302,30 @@ test('Linux AppImage: a start makes the running AppImage the handler, and a foll
 
 test('Linux AppImage: a moved or updated AppImage moves the handler with it', async (t) => {
   const { start } = await linuxStarts(t);
-  await start({ APPIMAGE: '/home/me/Downloads/Mixdog-1.5.3.AppImage' });
-  const moved = await start({ APPIMAGE: '/home/me/Apps/Mixdog-1.5.4.AppImage' });
+  await start({ APPIMAGE: '/home/me/Downloads/CactusCode-1.5.3.AppImage' });
+  const moved = await start({ APPIMAGE: '/home/me/Apps/CactusCode-1.5.4.AppImage' });
   assert.equal(
-    argvFromExec(entryKeys(moved.entry).Exec, 'mixdog://session/s')[0],
-    '/home/me/Apps/Mixdog-1.5.4.AppImage'
+    argvFromExec(entryKeys(moved.entry).Exec, 'cactuscode://session/s')[0],
+    '/home/me/Apps/CactusCode-1.5.4.AppImage'
   );
-  assert.equal(entryValue(entryKeys(moved.entry).TryExec), '/home/me/Apps/Mixdog-1.5.4.AppImage');
-  assert.deepEqual(moved.defaults, [['mixdog-desktop-appimage.desktop', 'x-scheme-handler/mixdog']]);
+  assert.equal(entryValue(entryKeys(moved.entry).TryExec), '/home/me/Apps/CactusCode-1.5.4.AppImage');
+  assert.deepEqual(moved.defaults, [['cactuscode-desktop-appimage.desktop', 'x-scheme-handler/cactuscode']]);
 });
 
 test("Linux AppImage: a plain path is written bare, so xdg-open's whitespace-splitting fallback finds it", async (t) => {
-  const first = await (await linuxStarts(t)).start({ APPIMAGE: '/home/me/Apps/Mixdog-1.5.4.AppImage' });
+  const first = await (await linuxStarts(t)).start({ APPIMAGE: '/home/me/Apps/CactusCode-1.5.4.AppImage' });
   const [program, ...rest] = entryKeys(first.entry).Exec.split(/\s+/);
-  assert.equal(program, '/home/me/Apps/Mixdog-1.5.4.AppImage');
+  assert.equal(program, '/home/me/Apps/CactusCode-1.5.4.AppImage');
   assert.deepEqual(rest, ['--', '%u']);
 });
 
 test('Linux: the deb, a development run, an isolated profile and other platforms write no AppImage handler', async (t) => {
-  const APPIMAGE = '/home/me/Mixdog.AppImage';
+  const APPIMAGE = '/home/me/CactusCode.AppImage';
   for (const [name, env, launch, deb] of [
     ['deb run', {}, {}, true],
     ['AppImage beside an installed deb', { APPIMAGE }, {}, true],
     ['development run', { APPIMAGE }, { isPackaged: false }, false],
-    ['isolated profile', { APPIMAGE, MIXDOG_DESKTOP_USER_DATA: '/home/me/profiles/try' }, {}, false],
+    ['isolated profile', { APPIMAGE, CACTUSCODE_DESKTOP_USER_DATA: '/home/me/profiles/try' }, {}, false],
     ['macOS', { APPIMAGE }, { platform: 'darwin' }, false],
     ['Windows', { APPIMAGE }, { platform: 'win32' }, false],
   ]) {
@@ -343,22 +343,22 @@ test('Linux: once the deb is installed, a start removes the AppImage handler and
     [
       '[Default Applications]',
       'text/html=firefox.desktop',
-      `x-scheme-handler/mixdog=${handlers}`,
+      `x-scheme-handler/cactuscode=${handlers}`,
       '',
       '[Added Associations]',
-      'x-scheme-handler/mixdog=mixdog-desktop-appimage.desktop;other-handler.desktop;',
+      'x-scheme-handler/cactuscode=cactuscode-desktop-appimage.desktop;other-handler.desktop;',
       '',
     ].join('\n');
   for (const [name, env] of [
-    ['the AppImage run that sees the deb', { APPIMAGE: '/home/me/Mixdog.AppImage' }],
+    ['the AppImage run that sees the deb', { APPIMAGE: '/home/me/CactusCode.AppImage' }],
     ["the deb's own start", {}],
   ]) {
     const starts = await linuxStarts(t);
-    assert.equal((await starts.start({ APPIMAGE: '/home/me/Mixdog.AppImage' })).registration.outcome, 'registered');
+    assert.equal((await starts.start({ APPIMAGE: '/home/me/CactusCode.AppImage' })).registration.outcome, 'registered');
     // What xdg-mime default leaves in the user's lists, in the current place and the older one.
     const lists = [join(starts.configHome, 'mimeapps.list'), join(starts.dataHome, 'applications', 'mimeapps.list')];
     await mkdir(starts.configHome, { recursive: true });
-    for (const list of lists) await writeFile(list, mimeApps('mixdog-desktop-appimage.desktop;'));
+    for (const list of lists) await writeFile(list, mimeApps('cactuscode-desktop-appimage.desktop;'));
     await starts.installDeb();
 
     const after = await starts.start(env);
@@ -367,9 +367,9 @@ test('Linux: once the deb is installed, a start removes the AppImage handler and
     assert.deepEqual(after.defaults, [], name);
     for (const list of lists) {
       const text = await readFile(list, 'utf8');
-      assert.ok(!text.includes('mixdog-desktop-appimage.desktop'), `${name}: ${text}`);
+      assert.ok(!text.includes('cactuscode-desktop-appimage.desktop'), `${name}: ${text}`);
       assert.ok(text.includes('text/html=firefox.desktop'), `${name}: ${text}`);
-      assert.ok(text.includes('x-scheme-handler/mixdog=other-handler.desktop;'), `${name}: ${text}`);
+      assert.ok(text.includes('x-scheme-handler/cactuscode=other-handler.desktop;'), `${name}: ${text}`);
     }
   }
 
@@ -377,7 +377,7 @@ test('Linux: once the deb is installed, a start removes the AppImage handler and
   await starts.installDeb();
   const foreign = join(starts.configHome, 'mimeapps.list');
   await mkdir(starts.configHome, { recursive: true });
-  const before = '[Default Applications]\nx-scheme-handler/mixdog=someone-else.desktop;\n';
+  const before = '[Default Applications]\nx-scheme-handler/cactuscode=someone-else.desktop;\n';
   await writeFile(foreign, before);
   const after = await starts.start({});
   assert.equal(after.registration.removed, false, 'a list naming only other handlers is left as it is');
@@ -385,9 +385,9 @@ test('Linux: once the deb is installed, a start removes the AppImage handler and
 });
 
 test('Linux AppImage: a file or folder another user could write to is never registered', async (t) => {
-  const appImage = '/home/me/Apps/Mixdog.AppImage';
+  const appImage = '/home/me/Apps/CactusCode.AppImage';
   for (const [name, APPIMAGE, options] of [
-    ['file in sticky /tmp', '/tmp/Mixdog.AppImage', { files: { '/tmp': { uid: 0, mode: 0o1777 } } }],
+    ['file in sticky /tmp', '/tmp/CactusCode.AppImage', { files: { '/tmp': { uid: 0, mode: 0o1777 } } }],
     ['file of another user', appImage, { files: { [appImage]: { uid: 1001 } } }],
     ['group-writable file', appImage, { files: { [appImage]: { mode: 0o775 } } }],
     ['group-writable folder', appImage, { files: { '/home/me/Apps': { mode: 0o775 } } }],
@@ -410,11 +410,11 @@ test('Linux AppImage: a file or folder another user could write to is never regi
     APPIMAGE: appImage,
   });
   assert.equal(linked.registration.outcome, 'registered', 'a symlinked folder of this user is registered');
-  assert.equal(argvFromExec(entryKeys(linked.entry).Exec, 'mixdog://session/s')[0], '/home/me/.apps/Mixdog.AppImage');
+  assert.equal(argvFromExec(entryKeys(linked.entry).Exec, 'cactuscode://session/s')[0], '/home/me/.apps/CactusCode.AppImage');
 });
 
 test('Linux AppImage: a place that became writable by others takes back the entry an earlier start wrote for it', async (t) => {
-  const appImage = '/home/me/Apps/Mixdog.AppImage';
+  const appImage = '/home/me/Apps/CactusCode.AppImage';
   const files = {};
   const starts = await linuxStarts(t, { files });
   assert.equal((await starts.start({ APPIMAGE: appImage })).registration.outcome, 'registered');
@@ -422,7 +422,7 @@ test('Linux AppImage: a place that became writable by others takes back the entr
   await mkdir(starts.configHome, { recursive: true });
   await writeFile(
     list,
-    '[Default Applications]\nx-scheme-handler/mixdog=mixdog-desktop-appimage.desktop;other-handler.desktop;\n'
+    '[Default Applications]\nx-scheme-handler/cactuscode=cactuscode-desktop-appimage.desktop;other-handler.desktop;\n'
   );
   files['/home/me/Apps'] = { mode: 0o775 };
 
@@ -430,13 +430,13 @@ test('Linux AppImage: a place that became writable by others takes back the entr
   assert.equal(after.registration.reason, 'unsafe-location');
   assert.equal(after.registration.removed, true);
   assert.equal(after.entry, null, 'the link no longer runs the file another user could replace');
-  assert.equal(await readFile(list, 'utf8'), '[Default Applications]\nx-scheme-handler/mixdog=other-handler.desktop;\n');
+  assert.equal(await readFile(list, 'utf8'), '[Default Applications]\nx-scheme-handler/cactuscode=other-handler.desktop;\n');
 
   // The entry of another AppImage, still in a private place, is not this start's to take back.
   const other = await linuxStarts(t, { files: { '/tmp': { uid: 0, mode: 0o1777 } } });
-  const kept = (await other.start({ APPIMAGE: '/home/me/Other/Mixdog.AppImage' })).entry;
+  const kept = (await other.start({ APPIMAGE: '/home/me/Other/CactusCode.AppImage' })).entry;
   assert.ok(kept);
-  const unsafe = await other.start({ APPIMAGE: '/tmp/Mixdog.AppImage' });
+  const unsafe = await other.start({ APPIMAGE: '/tmp/CactusCode.AppImage' });
   assert.equal(unsafe.registration.reason, 'unsafe-location');
   assert.equal(unsafe.registration.removed, false);
   assert.equal(unsafe.entry, kept);
@@ -447,23 +447,23 @@ test('Linux AppImage: root-owned places count as safe, and every folder above mu
   for (const [name, APPIMAGE, files] of [
     [
       'AppImage an admin installed in /opt',
-      '/opt/Mixdog/Mixdog.AppImage',
-      { '/opt/Mixdog/Mixdog.AppImage': root, '/opt/Mixdog': root, '/opt': root, '/': root },
+      '/opt/CactusCode/CactusCode.AppImage',
+      { '/opt/CactusCode/CactusCode.AppImage': root, '/opt/CactusCode': root, '/opt': root, '/': root },
     ],
   ]) {
     const first = await (await linuxStarts(t, { files })).start({ APPIMAGE });
     assert.equal(first.registration.outcome, 'registered', name);
-    assert.equal(argvFromExec(entryKeys(first.entry).Exec, 'mixdog://session/s')[0], APPIMAGE, name);
+    assert.equal(argvFromExec(entryKeys(first.entry).Exec, 'cactuscode://session/s')[0], APPIMAGE, name);
   }
 
   // Once /tmp/me is cleared, another user can create it again: the sticky bit only guards what exists.
   const inTmp = await (await linuxStarts(t, { files: { '/tmp': { uid: 0, mode: 0o1777 }, '/': root } })).start({
-    APPIMAGE: '/tmp/me/Mixdog.AppImage',
+    APPIMAGE: '/tmp/me/CactusCode.AppImage',
   });
   assert.equal(inTmp.registration.reason, 'unsafe-location', 'own folder inside sticky /tmp');
   assert.equal(inTmp.written, false);
 
-  const appImage = '/home/me/Apps/Mixdog.AppImage';
+  const appImage = '/home/me/Apps/CactusCode.AppImage';
   for (const [name, files] of [
     ['root-owned file writable by group', { [appImage]: { uid: 0, mode: 0o775 } }],
     ['parent owned by another user', { '/home/me': { uid: 1001 } }],
@@ -478,34 +478,34 @@ test('Linux AppImage: root-owned places count as safe, and every folder above mu
 });
 
 test('Linux AppImage: a path with braces is quoted, so a shell never expands it', async (t) => {
-  const appImage = '/home/me/Apps/Mixdog-{1,2}.AppImage';
+  const appImage = '/home/me/Apps/CactusCode-{1,2}.AppImage';
   const first = await (await linuxStarts(t)).start({ APPIMAGE: appImage });
   const exec = entryKeys(first.entry).Exec;
   assert.ok(exec.startsWith('"'), exec);
-  assert.equal(argvFromExec(exec, 'mixdog://session/s')[0], appImage);
+  assert.equal(argvFromExec(exec, 'cactuscode://session/s')[0], appImage);
 });
 
 test('Linux: a failed rewrite of mimeapps.list leaves it whole, and the next start finishes the removal', async (t) => {
   const starts = await linuxStarts(t);
-  await starts.start({ APPIMAGE: '/home/me/Mixdog.AppImage' });
+  await starts.start({ APPIMAGE: '/home/me/CactusCode.AppImage' });
   const list = join(starts.configHome, 'mimeapps.list');
   const original =
-    '[Default Applications]\ntext/html=firefox.desktop\nx-scheme-handler/mixdog=mixdog-desktop-appimage.desktop;\n';
+    '[Default Applications]\ntext/html=firefox.desktop\nx-scheme-handler/cactuscode=cactuscode-desktop-appimage.desktop;\n';
   await mkdir(starts.configHome, { recursive: true });
   await writeFile(list, original);
   await starts.installDeb();
   // A folder where the new text would be written: that write fails as a full disk would.
-  await mkdir(`${list}.mixdog-new`);
+  await mkdir(`${list}.cactuscode-new`);
 
   const failed = await starts.start({});
   assert.equal(failed.registration.outcome, 'failed');
   assert.equal(await readFile(list, 'utf8'), original);
 
-  await rm(`${list}.mixdog-new`, { recursive: true });
+  await rm(`${list}.cactuscode-new`, { recursive: true });
   const removed = await starts.start({});
   assert.deepEqual(removed.registration, { outcome: 'skipped', reason: 'deb-installed', removed: true });
   assert.equal(await readFile(list, 'utf8'), '[Default Applications]\ntext/html=firefox.desktop\n');
-  assert.equal(existsSync(`${list}.mixdog-new`), false);
+  assert.equal(existsSync(`${list}.cactuscode-new`), false);
 });
 
 test('Linux: a mimeapps.list kept as a symlink stays a symlink when the AppImage handler is removed', {
@@ -516,7 +516,7 @@ test('Linux: a mimeapps.list kept as a symlink stays a symlink when the AppImage
   await mkdir(dotfiles, { recursive: true });
   await mkdir(starts.configHome, { recursive: true });
   const target = join(dotfiles, 'mimeapps.list');
-  await writeFile(target, '[Default Applications]\nx-scheme-handler/mixdog=mixdog-desktop-appimage.desktop;\n');
+  await writeFile(target, '[Default Applications]\nx-scheme-handler/cactuscode=cactuscode-desktop-appimage.desktop;\n');
   const list = join(starts.configHome, 'mimeapps.list');
   await symlink(target, list);
   await starts.installDeb();
@@ -527,14 +527,14 @@ test('Linux: a mimeapps.list kept as a symlink stays a symlink when the AppImage
 });
 
 test('Linux AppImage: an unsupported path or a missing xdg-mime writes nothing, and a failed write is reported', async (t) => {
-  for (const APPIMAGE of ['Apps/Mixdog.AppImage', '/home/me/Mixdog\n--inspect.AppImage']) {
+  for (const APPIMAGE of ['Apps/CactusCode.AppImage', '/home/me/CactusCode\n--inspect.AppImage']) {
     const first = await (await linuxStarts(t)).start({ APPIMAGE });
     assert.equal(first.registration.outcome, 'unavailable', JSON.stringify(APPIMAGE));
     assert.equal(first.registration.reason, 'unsupported-path', JSON.stringify(APPIMAGE));
     assert.equal(first.written, false, JSON.stringify(APPIMAGE));
   }
 
-  const noTool = await (await linuxStarts(t, { xdgMime: false })).start({ APPIMAGE: '/home/me/Mixdog.AppImage' });
+  const noTool = await (await linuxStarts(t, { xdgMime: false })).start({ APPIMAGE: '/home/me/CactusCode.AppImage' });
   assert.equal(noTool.registration.outcome, 'unavailable');
   assert.equal(noTool.registration.reason, 'xdg-mime-missing');
   assert.equal(noTool.written, false);
@@ -543,7 +543,7 @@ test('Linux AppImage: an unsupported path or a missing xdg-mime writes nothing, 
   await mkdir(starts.dataHome, { recursive: true });
   // A file where the applications folder belongs: the entry cannot be written.
   await writeFile(join(starts.dataHome, 'applications'), '');
-  const blocked = await starts.start({ APPIMAGE: '/home/me/Mixdog.AppImage' });
+  const blocked = await starts.start({ APPIMAGE: '/home/me/CactusCode.AppImage' });
   assert.equal(blocked.registration.outcome, 'failed');
   assert.ok(blocked.registration.message);
   assert.deepEqual(blocked.defaults, [], 'no handler is set for an entry that was not written');
@@ -552,32 +552,32 @@ test('Linux AppImage: an unsupported path or a missing xdg-mime writes nothing, 
 test('macOS open-url and launch arguments open only a well-formed session link', () => {
   const opened = [];
   const activation = { activate: (...args) => opened.push(args) };
-  assert.equal(openLinkedSession(activation, 'MIXDOG://Session/sess_A-b_9'), true);
+  assert.equal(openLinkedSession(activation, 'CACTUSCODE://Session/sess_A-b_9'), true);
   const ignored = [
-    'mixdog://pair?link=https%3A%2F%2Frelay.mixdog.test%2Fd%2Fabc%2F',
-    'mixdog://sessions/sess_1',
-    'mixdog://evil.example/session/sess_1',
-    'mixdog://session/',
-    'mixdog://session/sess_1/extra',
-    'mixdog://session/sess_1/',
-    'mixdog://session/sess_1?send=hi',
-    'mixdog://session/sess_1#top',
-    'mixdog://session/sess%5F1',
-    'mixdog://session/../sess_1',
-    'mixdog://user@session/sess_1',
-    'mixdog://session:80/sess_1',
-    'mixdog:session/sess_1',
+    'cactuscode://pair?link=https%3A%2F%2Frelay.cactuscode.test%2Fd%2Fabc%2F',
+    'cactuscode://sessions/sess_1',
+    'cactuscode://evil.example/session/sess_1',
+    'cactuscode://session/',
+    'cactuscode://session/sess_1/extra',
+    'cactuscode://session/sess_1/',
+    'cactuscode://session/sess_1?send=hi',
+    'cactuscode://session/sess_1#top',
+    'cactuscode://session/sess%5F1',
+    'cactuscode://session/../sess_1',
+    'cactuscode://user@session/sess_1',
+    'cactuscode://session:80/sess_1',
+    'cactuscode:session/sess_1',
     'https://session/sess_1',
-    `mixdog://session/${'a'.repeat(257)}`,
-    'mixdog://session/sess_1\u0000',
-    'mixdog://session/sess_1\n--inspect',
-    'mixdog://session/sess\u202e1',
-    'mixdog://session/sess\u200f1',
-    ' mixdog://session/sess_1',
+    `cactuscode://session/${'a'.repeat(257)}`,
+    'cactuscode://session/sess_1\u0000',
+    'cactuscode://session/sess_1\n--inspect',
+    'cactuscode://session/sess\u202e1',
+    'cactuscode://session/sess\u200f1',
+    ' cactuscode://session/sess_1',
   ];
   for (const link of ignored) assert.equal(openLinkedSession(activation, link), false, JSON.stringify(link));
-  assert.equal(openLinkedSession(activation, ['Mixdog.exe', '--', ...ignored]), false);
-  assert.equal(openLinkedSession(activation, `mixdog://session/${'a'.repeat(256)}`), true);
+  assert.equal(openLinkedSession(activation, ['CactusCode.exe', '--', ...ignored]), false);
+  assert.equal(openLinkedSession(activation, `cactuscode://session/${'a'.repeat(256)}`), true);
   assert.deepEqual(opened, [
     ['sess_A-b_9', 'link'],
     ['a'.repeat(256), 'link'],

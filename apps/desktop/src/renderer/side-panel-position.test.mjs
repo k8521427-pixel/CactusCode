@@ -22,9 +22,9 @@ import {
 } from './pane-side-dock-hooks.ts';
 import { PaneSideDock } from './pane-side-dock.tsx';
 
-const POSITION_KEY = 'mixdog.desktop.side-panel-position.v1';
-const HEIGHT_KEY = 'mixdog.desktop.pane-side-dock-height.v1';
-const SESSION_INFO_KEY = 'mixdog.desktop.session-info-display.v1';
+const POSITION_KEY = 'cactuscode.desktop.side-panel-position.v1';
+const HEIGHT_KEY = 'cactuscode.desktop.pane-side-dock-height.v1';
+const SESSION_INFO_KEY = 'cactuscode.desktop.session-info-display.v1';
 
 function dom() {
   return installTestDom(null, {

@@ -33,12 +33,12 @@ test('lockKeyForPackageJson maps installed package manifests to lock keys', () =
   );
   assert.equal(lockKeyForPackageJson('/package.json'), null);
   assert.equal(lockKeyForPackageJson('/node_modules/zod/dist/package.json'), null);
-  assert.equal(lockKeyForPackageJson('/node_modules/mixdog/src/defaults/skills/x/package.json'), null);
+  assert.equal(lockKeyForPackageJson('/node_modules/cactuscode/src/defaults/skills/x/package.json'), null);
   assert.equal(lockKeyForPackageJson('/node_modules/zod/README.md'), null);
 });
 
 const lockPackages = {
-  '': { name: 'mixdog', version: '1.3.2' },
+  '': { name: 'cactuscode', version: '1.3.2' },
   'node_modules/zod': { version: '3.25.76' },
   'node_modules/@scope/pkg': { version: '2.0.0' },
   'node_modules/a/node_modules/zod': { version: '3.0.0' },
@@ -49,7 +49,7 @@ test('compareShippedVersions accepts a runtime that matches the lockfile', () =>
     { key: 'node_modules/zod', version: '3.25.76', source: 'runtime.asar' },
     { key: 'node_modules/@scope/pkg', version: '2.0.0', source: 'runtime.asar.unpacked' },
     { key: 'node_modules/a/node_modules/zod', version: '3.0.0', source: 'runtime.asar' },
-    { key: 'node_modules/mixdog', version: '1.3.2', source: 'runtime.asar' },
+    { key: 'node_modules/cactuscode', version: '1.3.2', source: 'runtime.asar' },
   ];
   assert.deepEqual(compareShippedVersions({ lockPackages, shipped }), []);
 });
@@ -59,14 +59,14 @@ test('compareShippedVersions lists every drifted, unlocked and stale-root packag
     { key: 'node_modules/zod', version: '3.25.0', source: 'runtime.asar' },
     { key: 'node_modules/@scope/pkg', version: '1.0.0', source: 'runtime.asar.unpacked' },
     { key: 'node_modules/extra', version: '1.0.0', source: 'runtime.asar' },
-    { key: 'node_modules/mixdog', version: '1.3.1', source: 'runtime.asar' },
+    { key: 'node_modules/cactuscode', version: '1.3.1', source: 'runtime.asar' },
   ];
   const mismatches = compareShippedVersions({ lockPackages, shipped });
   assert.equal(mismatches.length, 4);
   assert.match(mismatches[0], /node_modules\/zod: shipped 3\.25\.0, lockfile 3\.25\.76 \(runtime\.asar\)/);
   assert.match(mismatches[1], /@scope\/pkg: shipped 1\.0\.0, lockfile 2\.0\.0 \(runtime\.asar\.unpacked\)/);
   assert.match(mismatches[2], /node_modules\/extra: .*absent from the lockfile/);
-  assert.match(mismatches[3], /node_modules\/mixdog: shipped 1\.3\.1, lockfile 1\.3\.2/);
+  assert.match(mismatches[3], /node_modules\/cactuscode: shipped 1\.3\.1, lockfile 1\.3\.2/);
 });
 
 test('readSidecarPackages reads versions from an unpacked sidecar tree', async () => {
@@ -85,7 +85,7 @@ test('readSidecarPackages reads versions from an unpacked sidecar tree', async (
 
 test('compareShippedVersions resolves linked lock entries to their target', () => {
   const linkLock = {
-    '': { name: 'mixdog', version: '1.3.2' },
+    '': { name: 'cactuscode', version: '1.3.2' },
     'node_modules/linked': { resolved: 'packages/linked', link: true },
     'node_modules/dangling': { resolved: 'packages/gone', link: true },
     'packages/linked': { version: '1.0.0' },
@@ -108,7 +108,7 @@ async function writeJson(path, value) {
   await writeFile(path, JSON.stringify(value));
 }
 
-// Windows keeps a fixture .asar open while an installed Mixdog (Electron) has touched it, so unlink fails with EBUSY; that must not fail a test that already verified.
+// Windows keeps a fixture .asar open while an installed CactusCode (Electron) has touched it, so unlink fails with EBUSY; that must not fail a test that already verified.
 async function removeFixture({ base }) {
   try {
     await rm(base, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
@@ -130,7 +130,7 @@ async function buildRuntimeFixture({ zodVersion }) {
   await writeJson(join(modules, 'outer', 'dist', 'package.json'), { type: 'module' });
   await writeJson(join(modules, 'native', 'package.json'), { name: 'native', version: '3.0.0' });
   await writeFile(join(modules, 'native', 'addon.node'), 'binary');
-  await writeJson(join(modules, 'mixdog', 'package.json'), { name: 'mixdog', version: '1.3.2' });
+  await writeJson(join(modules, 'cactuscode', 'package.json'), { name: 'cactuscode', version: '1.3.2' });
   await mkdir(runtimeDir);
   await finished(
     await asar.createPackageWithOptions(source, join(runtimeDir, 'runtime.asar'), {
@@ -139,7 +139,7 @@ async function buildRuntimeFixture({ zodVersion }) {
   );
   const lock = (packages) => ({
     lockfileVersion: 3,
-    packages: { '': { name: 'mixdog', version: '1.3.2' }, ...packages },
+    packages: { '': { name: 'cactuscode', version: '1.3.2' }, ...packages },
   });
   await writeJson(
     join(base, 'package-lock.json'),
@@ -163,7 +163,7 @@ test('readArchivePackages lists packed manifests and leaves unpacked ones to the
     const packed = (await readArchivePackages(archive)).map(({ key, version }) => `${key}@${version}`).sort();
     assert.deepEqual(packed, [
       'node_modules/@scope/pkg@2.0.0',
-      'node_modules/mixdog@1.3.2',
+      'node_modules/cactuscode@1.3.2',
       'node_modules/outer/node_modules/inner@0.5.0',
       'node_modules/outer@1.0.0',
       'node_modules/zod@3.25.76',

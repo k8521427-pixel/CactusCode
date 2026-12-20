@@ -19,7 +19,7 @@ import type { GitActionRunner } from './use-source-control-runner';
 import { invokeWorktree, worktreeFailure, worktreeFailureText } from './worktree-branch-model';
 
 type SourceControlActionContext = {
-  api: Window['mixdogDesktop'];
+  api: Window['cactuscodeDesktop'];
   projectPath: string;
   run: GitActionRunner;
   setError: (message: string) => void;
@@ -52,7 +52,7 @@ export function stashReasons({
   status,
   fileCount,
 }: {
-  api: Window['mixdogDesktop'];
+  api: Window['cactuscodeDesktop'];
   busy: string;
   status: DesktopGitStatus | null;
   fileCount: number;

@@ -1,5 +1,5 @@
 // The Dreamina connector as the host reports it (media/getDreaminaConnector): its CLI, the CLI's
-// sign-in and account, whether Mixdog is connected to it, and the most credits one Studio generation
+// sign-in and account, whether CactusCode is connected to it, and the most credits one Studio generation
 // may spend. A connection that changes announces itself, so Studio lists or drops the Dreamina models.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { announceConnectorsChanged, CONNECTORS_CHANGED_EVENT, invoke } from './connector-connect';
@@ -13,7 +13,7 @@ export interface DreaminaConnector {
   /** Why the credit balance could not be read while signed in. */
   accountError?: string | null;
   connected: boolean;
-  /** True when Mixdog remembers a connection whose CLI is missing, signed out, or failing auth. */
+  /** True when CactusCode remembers a connection whose CLI is missing, signed out, or failing auth. */
   needsReconnect?: boolean;
   creditLimit: number;
   /** A device sign-in the user is completing on the Dreamina page. */

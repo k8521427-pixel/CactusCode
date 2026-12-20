@@ -3,7 +3,7 @@
 import type { DesktopSessionContentMatch, DesktopSessionSummary } from '../shared/contract';
 import { sessionDisplayTitle } from './session-display-title';
 
-export const SESSION_SEARCH_OPEN_EVENT = 'mixdog:open-session-search';
+export const SESSION_SEARCH_OPEN_EVENT = 'cactuscode:open-session-search';
 
 export function openSessionSearch(): void {
   window.dispatchEvent(new window.CustomEvent(SESSION_SEARCH_OPEN_EVENT));

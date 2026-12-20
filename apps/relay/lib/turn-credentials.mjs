@@ -62,7 +62,7 @@ function parsePort(value, fallback, name) {
   return port;
 }
 
-/** TURN settings from the environment the deploy writes (/etc/mixdog-relay/turn.env):
+/** TURN settings from the environment the deploy writes (/etc/cactuscode-relay/turn.env):
  *    TURN_AUTH_SECRET  the shared secret (same value as coturn's static-auth-secret)
  *    TURN_HOST         the name clients dial (also the TLS certificate name)
  *    TURN_PORT         UDP/TCP port, default coturn's 3478

@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-// Upgrade check: a packaged (unpacked or installed) Mixdog started on a 1.4.5-shaped profile.
-//   node scripts/live/upgrade-145.mjs --app=<unpacked dir or Mixdog executable> --profile-vector=<dir> [--out=<dir>] [--iso-root=<dir>] [--backup-enabled] [--restart] [--keep]
+// Upgrade check: a packaged (unpacked or installed) CactusCode started on a 1.4.5-shaped profile.
+//   node scripts/live/upgrade-145.mjs --app=<unpacked dir or CactusCode executable> --profile-vector=<dir> [--out=<dir>] [--iso-root=<dir>] [--backup-enabled] [--restart] [--keep]
 //
-// The vector directory holds `profile/` (the 1.4.5 Electron userData files), optionally `.mixdog/` (a 1.4.5 MIXDOG_HOME:
-// `data/`, `projects.json`; the recorded one is native/core/fixtures/migration-145/.mixdog) and optionally `expect.json`:
+// The vector directory holds `profile/` (the 1.4.5 Electron userData files), optionally `.cactuscode/` (a 1.4.5 CACTUSCODE_HOME:
+// `data/`, `projects.json`; the recorded one is native/core/fixtures/migration-145/.cactuscode) and optionally `expect.json`:
 //   { "projects": [<path>], "sshHosts": [<id>], "remoteHosts": [<id>], "notifications": true | {<key>: <value>}, "owedRevokes": [<key>] }
 // With no explicit expectations, SSH ids and the saved-PC consumer's URL-derived ids/alias view come from the profile files. Both
 // folders are copied under an isolated root (the vector is never written), the app is started on them with
-// MIXDOG_DESKTOP_USER_DATA, and once the core serves the run asserts the migration markers (complete.json,
+// CACTUSCODE_DESKTOP_USER_DATA, and once the core serves the run asserts the migration markers (complete.json,
 // profile-gen.json at the candidate's generation) and reads projects, SSH hosts, paired PCs, notification preferences and owed revokes
 // back through core methods. Exits 0 when every check passes.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -25,7 +25,7 @@ import { sleep } from './lib/sleep.mjs';
 
 export const GENERATION = Number(
   readFileSync(
-    new URL('../../native/core/crates/mixdog-migrate/src/desktop_profile/supplement.rs', import.meta.url),
+    new URL('../../native/core/crates/cactuscode-migrate/src/desktop_profile/supplement.rs', import.meta.url),
     'utf8'
   ).match(/pub const GENERATION: u32 = (\d+);/)?.[1]
 );
@@ -51,7 +51,7 @@ async function effectiveDesktopSettings(config) {
   return (await desktopReader)(config);
 }
 
-/** The Mixdog executable of an unpacked folder (or the executable itself). */
+/** The CactusCode executable of an unpacked folder (or the executable itself). */
 export function findApp(
   app,
   { exists = existsSync, isDir = (p) => statSync(p).isDirectory(), platform = process.platform } = {}
@@ -61,16 +61,16 @@ export function findApp(
   if (!isDir(path)) return path;
   const names =
     platform === 'win32'
-      ? ['Mixdog.exe']
+      ? ['CactusCode.exe']
       : platform === 'darwin'
-        ? [join('Contents', 'MacOS', 'Mixdog'), 'Mixdog']
-        : ['mixdog', 'Mixdog'];
+        ? [join('Contents', 'MacOS', 'CactusCode'), 'CactusCode']
+        : ['cactuscode', 'CactusCode'];
   const found = names.map((name) => join(path, name)).find((candidate) => exists(candidate));
-  if (!found) throw new Error(`no Mixdog executable in ${path} (looked for ${names.join(', ')})`);
+  if (!found) throw new Error(`no CactusCode executable in ${path} (looked for ${names.join(', ')})`);
   return found;
 }
 
-/** The saved-host consumer's view (`mixdog-connections/remote_hosts.rs`), never the stored id or a raw URL hash.
+/** The saved-host consumer's view (`cactuscode-connections/remote_hosts.rs`), never the stored id or a raw URL hash.
  * Invalid automatic expectations are a fixture error before launch. A deliberately malformed-source vector can
  * supply explicit remoteHostRecords instead, to assert the consumer's intended recovery/filtering behavior. */
 function expectedRemoteHost(row, index) {
@@ -118,12 +118,12 @@ function expectedRemoteHost(row, index) {
   };
 }
 
-/** What the vector directory holds: its profile, its MIXDOG_HOME (or null) and what a start must read back. */
+/** What the vector directory holds: its profile, its CACTUSCODE_HOME (or null) and what a start must read back. */
 export function loadVector(dir, { exists = existsSync, read = readJson } = {}) {
   const root = resolve(dir);
   const profile = join(root, 'profile');
   if (!exists(profile)) throw new Error(`the vector has no profile/ folder: ${root}`);
-  const home = exists(join(root, '.mixdog')) ? join(root, '.mixdog') : null;
+  const home = exists(join(root, '.cactuscode')) ? join(root, '.cactuscode') : null;
   const expect = exists(join(root, 'expect.json')) ? read(join(root, 'expect.json')) : {};
   if (!expect.sshHosts && exists(join(profile, 'ssh-hosts.json')))
     expect.sshHosts = read(join(profile, 'ssh-hosts.json')).hosts.map((host) => host.id);
@@ -180,9 +180,9 @@ export function subsetProblems(actual, expected, path = '') {
 
 export function upgradeEnvironment(paths, backupEnabled = false) {
   return isolatedEnv(paths, {
-    MIXDOG_SKIP_USER_DATA_BACKUP: backupEnabled ? '0' : '1',
-    MIXDOG_USER_DATA_BACKUP_ROOT: join(paths.root, 'user-data-backups'),
-    MIXDOG_RELAY_URL: 'off',
+    CACTUSCODE_SKIP_USER_DATA_BACKUP: backupEnabled ? '0' : '1',
+    CACTUSCODE_USER_DATA_BACKUP_ROOT: join(paths.root, 'user-data-backups'),
+    CACTUSCODE_RELAY_URL: 'off',
   });
 }
 
@@ -211,19 +211,19 @@ export function vectorDigest(vector) {
     }
   };
   visit(vector.profile, 'profile');
-  if (vector.home) visit(vector.home, '.mixdog');
+  if (vector.home) visit(vector.home, '.cactuscode');
   return entries;
 }
 
 function verifyBackups(backupRoot, dataDir, expected) {
-  const instanceId = readJson(join(dataDir, '.mixdog-user-data.json')).instanceId;
+  const instanceId = readJson(join(dataDir, '.cactuscode-user-data.json')).instanceId;
   const manifests = readdirSync(backupRoot, { recursive: true })
     .map(String)
     .filter((name) => name.replaceAll('\\', '/').endsWith('/backup.json'));
   const failures = [];
   for (const relative of manifests) {
     const file = join(backupRoot, relative);
-    const configFile = join(file, '..', 'mixdog-config.json');
+    const configFile = join(file, '..', 'cactuscode-config.json');
     let manifest, config;
     try {
       manifest = readJson(file);
@@ -386,7 +386,7 @@ export function checksFor({ expect, dataDir, backupRoot, performWrite = false })
     list.push({
       name: 'stored configuration sentinels',
       run: async ({ read = readJson }) => {
-        const stored = read(join(dataDir, 'mixdog-config.json'));
+        const stored = read(join(dataDir, 'cactuscode-config.json'));
         const differ = subsetProblems(stored, expect.storedConfig);
         for (const path of expect.storedConfigAbsent ?? []) {
           const parts = path.split('.');
@@ -472,26 +472,26 @@ async function main() {
   const args = parseLiveArgs(process.argv.slice(2));
   if (typeof args.app !== 'string' || typeof args['profile-vector'] !== 'string') {
     throw new Error(
-      'usage: --app=<unpacked or installed Mixdog> --profile-vector=<dir> [--out=<dir>] [--iso-root=<dir>] [--keep]'
+      'usage: --app=<unpacked or installed CactusCode> --profile-vector=<dir> [--out=<dir>] [--iso-root=<dir>] [--keep]'
     );
   }
   const exe = findApp(args.app);
   const vector = loadVector(args['profile-vector']);
   const sourceBefore = vectorDigest(vector);
   const isoRoot = resolve(
-    typeof args['iso-root'] === 'string' ? args['iso-root'] : join(tmpdir(), `mixdog-upgrade-145-${process.pid}`)
+    typeof args['iso-root'] === 'string' ? args['iso-root'] : join(tmpdir(), `cactuscode-upgrade-145-${process.pid}`)
   );
   if (existsSync(isoRoot) && readdirSync(isoRoot).length) throw new Error(`the isolated root is not empty: ${isoRoot}`);
   const paths = isolatedPaths(isoRoot);
-  const userData = join(paths.appData, 'Mixdog');
+  const userData = join(paths.appData, 'CactusCode');
   for (const dir of [paths.runtimeRoot, paths.localAppData, paths.tmp, paths.workspace])
     mkdirSync(dir, { recursive: true });
   cpSync(vector.profile, userData, { recursive: true });
-  if (vector.home) cpSync(vector.home, paths.mixdogHome, { recursive: true });
+  if (vector.home) cpSync(vector.home, paths.cactuscodeHome, { recursive: true });
   mkdirSync(paths.dataDir, { recursive: true });
 
   const out =
-    typeof args.out === 'string' ? resolve(args.out) : join(tmpdir(), `mixdog-upgrade-145-out-${process.pid}`);
+    typeof args.out === 'string' ? resolve(args.out) : join(tmpdir(), `cactuscode-upgrade-145-out-${process.pid}`);
   mkdirSync(out, { recursive: true });
   const backupEnabled = args['backup-enabled'] === true;
   if (backupEnabled && !Object.keys(vector.expect.backupConfig ?? vector.expect.storedConfig ?? {}).length) {

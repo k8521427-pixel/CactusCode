@@ -1,0 +1,8 @@
+{
+  "uuid": "cactuscode-windows@cactuscode.io",
+  "name": "CactusCode Windows",
+  "description": "Exposes the window list and basic window control to CactusCode Computer Use over D-Bus (io.cactuscode.Windows).",
+  "shell-version": ["45", "46", "47", "48"],
+  "version": 3,
+  "url": "https://github.com/cactuscode-io/cactuscode"
+}

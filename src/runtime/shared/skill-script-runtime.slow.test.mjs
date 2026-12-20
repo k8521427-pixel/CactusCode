@@ -37,12 +37,12 @@ const identity = (value) => value;
 const SCRIPT = 'src/defaults/skills/pptx/scripts/qc-pages.mjs';
 
 test('a built-in script under the sidecar maps back into the archive that holds the package (Windows)', () => {
-  const packageRoot = 'C:\\Program Files\\Mixdog\\resources\\runtime.asar\\node_modules\\mixdog';
+  const packageRoot = 'C:\\Program Files\\CactusCode\\resources\\runtime.asar\\node_modules\\cactuscode';
   const options = { packageRoot, platform: 'win32', cwd: 'C:\\Work', realpath: identity };
-  const expected = `C:\\Program Files\\Mixdog\\resources\\runtime.asar\\node_modules\\mixdog\\${SCRIPT.replaceAll('/', '\\')}`;
+  const expected = `C:\\Program Files\\CactusCode\\resources\\runtime.asar\\node_modules\\cactuscode\\${SCRIPT.replaceAll('/', '\\')}`;
   assert.equal(
     canonicalSkillScriptPath(
-      `C:/Program Files/Mixdog/resources/runtime.asar.unpacked/node_modules/mixdog/${SCRIPT}`,
+      `C:/Program Files/CactusCode/resources/runtime.asar.unpacked/node_modules/cactuscode/${SCRIPT}`,
       options
     ),
     expected
@@ -50,7 +50,7 @@ test('a built-in script under the sidecar maps back into the archive that holds 
   // Drive and folder case differ between what the model typed and the package.
   assert.equal(
     canonicalSkillScriptPath(
-      `c:\\program files\\mixdog\\resources\\runtime.asar.unpacked\\node_modules\\mixdog\\${SCRIPT}`,
+      `c:\\program files\\cactuscode\\resources\\runtime.asar.unpacked\\node_modules\\cactuscode\\${SCRIPT}`,
       options
     ),
     expected
@@ -65,17 +65,17 @@ test('a built-in script under the sidecar maps back into the archive that holds 
 });
 
 test('a built-in script under the sidecar maps back into the archive (POSIX)', () => {
-  const packageRoot = '/Applications/Mixdog.app/Contents/Resources/runtime.asar/node_modules/mixdog';
+  const packageRoot = '/Applications/CactusCode.app/Contents/Resources/runtime.asar/node_modules/cactuscode';
   const options = { packageRoot, platform: 'darwin', cwd: '/work', realpath: identity };
   assert.equal(
     canonicalSkillScriptPath(
-      `/Applications/Mixdog.app/Contents/Resources/runtime.asar.unpacked/node_modules/mixdog/${SCRIPT}`,
+      `/Applications/CactusCode.app/Contents/Resources/runtime.asar.unpacked/node_modules/cactuscode/${SCRIPT}`,
       options
     ),
     `${packageRoot}/${SCRIPT}`
   );
   // POSIX paths are case-sensitive: a different case is a different file.
-  const other = `/applications/Mixdog.app/Contents/Resources/runtime.asar.unpacked/node_modules/mixdog/${SCRIPT}`;
+  const other = `/applications/CactusCode.app/Contents/Resources/runtime.asar.unpacked/node_modules/cactuscode/${SCRIPT}`;
   assert.equal(canonicalSkillScriptPath(other, options), other);
 });
 
@@ -89,19 +89,19 @@ test('source trees and npm installs keep the real script path', () => {
     }),
     `C:\\Project\\sample\\${SCRIPT.replaceAll('/', '\\')}`
   );
-  const npmRoot = '/usr/lib/node_modules/mixdog';
+  const npmRoot = '/usr/lib/node_modules/cactuscode';
   // Even a path that looks like some other app's sidecar is left alone.
-  const lookalike = `/opt/Other/resources/runtime.asar.unpacked/node_modules/mixdog/${SCRIPT}`;
+  const lookalike = `/opt/Other/resources/runtime.asar.unpacked/node_modules/cactuscode/${SCRIPT}`;
   assert.equal(
     canonicalSkillScriptPath(lookalike, { packageRoot: npmRoot, platform: 'linux', cwd: '/', realpath: identity }),
     lookalike
   );
   // Symlinks resolve, as the ESM loader resolves them for import.meta.url.
-  const linked = canonicalSkillScriptPath('/usr/bin/mixdog-link/x.mjs', {
+  const linked = canonicalSkillScriptPath('/usr/bin/cactuscode-link/x.mjs', {
     packageRoot: npmRoot,
     platform: 'linux',
     cwd: '/',
-    realpath: (value) => value.replace('/usr/bin/mixdog-link', npmRoot),
+    realpath: (value) => value.replace('/usr/bin/cactuscode-link', npmRoot),
   });
   assert.equal(linked, `${npmRoot}/x.mjs`);
   assert.equal(archiveRootOf(npmRoot, 'linux'), null);
@@ -111,16 +111,16 @@ test('source trees and npm installs keep the real script path', () => {
 
 test('the runtime is Electron only when this process is Electron', () => {
   const electron = skillScriptRuntime({
-    execPath: 'C:\\Mixdog\\Mixdog.exe',
+    execPath: 'C:\\CactusCode\\CactusCode.exe',
     versions: { node: '24.0.0', electron: '41.0.0' },
-    packageRoot: 'C:\\Mixdog\\resources\\runtime.asar\\node_modules\\mixdog',
+    packageRoot: 'C:\\CactusCode\\resources\\runtime.asar\\node_modules\\cactuscode',
     platform: 'win32',
   });
   assert.equal(electron.electron, true);
-  assert.equal(electron.interpreter, 'C:\\Mixdog\\Mixdog.exe');
+  assert.equal(electron.interpreter, 'C:\\CactusCode\\CactusCode.exe');
   assert.equal(
     electron.entry,
-    'C:\\Mixdog\\resources\\runtime.asar\\node_modules\\mixdog\\src\\skill-script-entry.mjs'
+    'C:\\CactusCode\\resources\\runtime.asar\\node_modules\\cactuscode\\src\\skill-script-entry.mjs'
   );
   const node = skillScriptRuntime({
     execPath: '/usr/bin/node',
@@ -134,7 +134,7 @@ test('the runtime is Electron only when this process is Electron', () => {
 
 test('the Windows launcher sets node mode for its own child and forwards every argument and the exit code', () => {
   const text = renderWindowsSkillLauncher({
-    interpreter: 'C:\\A&B 100%!\\Mixdog.exe',
+    interpreter: 'C:\\A&B 100%!\\CactusCode.exe',
     entry: "C:\\it's\\entry.mjs",
     electron: true,
   });
@@ -142,39 +142,39 @@ test('the Windows launcher sets node mode for its own child and forwards every a
   assert.equal(lines[0], '@echo off');
   assert.ok(lines.includes('setlocal EnableExtensions DisableDelayedExpansion'));
   assert.ok(lines.includes('set "ELECTRON_RUN_AS_NODE=1"'));
-  assert.ok(lines.includes(`"C:\\A&B 100%%!\\Mixdog.exe" "C:\\it's\\entry.mjs" %*`));
-  assert.ok(lines.includes('exit /b %MIXDOG_SKILL_EXIT%'));
+  assert.ok(lines.includes(`"C:\\A&B 100%%!\\CactusCode.exe" "C:\\it's\\entry.mjs" %*`));
+  assert.ok(lines.includes('exit /b %CACTUSCODE_SKILL_EXIT%'));
   assert.doesNotMatch(text, /chcp/);
-  assert.doesNotMatch(text, /TOKEN|SECRET|MIXDOG_HOME|MIXDOG_DATA_DIR/);
+  assert.doesNotMatch(text, /TOKEN|SECRET|CACTUSCODE_HOME|CACTUSCODE_DATA_DIR/);
   const unicode = renderWindowsSkillLauncher({
     interpreter: 'C:\\사용자\\node.exe',
     entry: 'C:\\e.mjs',
     electron: false,
   });
   assert.match(unicode, /chcp 65001 >nul/);
-  assert.match(unicode, /if defined MIXDOG_SKILL_CP chcp %MIXDOG_SKILL_CP% >nul/);
+  assert.match(unicode, /if defined CACTUSCODE_SKILL_CP chcp %CACTUSCODE_SKILL_CP% >nul/);
   assert.doesNotMatch(unicode, /ELECTRON_RUN_AS_NODE/);
 });
 
 test('the POSIX launcher is a sh script that execs with "$@"', () => {
   const text = renderPosixSkillLauncher({
-    interpreter: "/opt/Mix dog/it's/mixdog",
+    interpreter: "/opt/Mix dog/it's/cactuscode",
     entry: '/opt/한글 & 100%!/src/skill-script-entry.mjs',
     electron: true,
   });
   assert.deepEqual(text.split('\n'), [
     '#!/bin/sh',
-    '# Mixdog skill-script launcher, generated for one installation. Do not edit.',
+    '# CactusCode skill-script launcher, generated for one installation. Do not edit.',
     'ELECTRON_RUN_AS_NODE=1',
     'export ELECTRON_RUN_AS_NODE',
-    `exec '/opt/Mix dog/it'\\''s/mixdog' '/opt/한글 & 100%!/src/skill-script-entry.mjs' "$@"`,
+    `exec '/opt/Mix dog/it'\\''s/cactuscode' '/opt/한글 & 100%!/src/skill-script-entry.mjs' "$@"`,
     '',
   ]);
   assert.doesNotMatch(renderPosixSkillLauncher({ interpreter: '/n', entry: '/e', electron: false }), /ELECTRON/);
 });
 
 test('one launcher directory per installation holds the sh launcher and, on Windows, the .cmd of the same name', () => {
-  const dataDir = mkdtempSync(join(tmpdir(), 'mixdog-skill-launcher-'));
+  const dataDir = mkdtempSync(join(tmpdir(), 'cactuscode-skill-launcher-'));
   try {
     const runtime = skillScriptRuntime({
       execPath: '/x/node',
@@ -184,24 +184,24 @@ test('one launcher directory per installation holds the sh launcher and, on Wind
     });
     const dir = ensureSkillLauncherDir(runtime, dataDir);
     assert.equal(dir, skillLauncherDir(runtime, dataDir));
-    const names = process.platform === 'win32' ? ['mixdog-skill-node', 'mixdog-skill-node.cmd'] : ['mixdog-skill-node'];
+    const names = process.platform === 'win32' ? ['cactuscode-skill-node', 'cactuscode-skill-node.cmd'] : ['cactuscode-skill-node'];
     assert.deepEqual(readdirSync(dir).sort(), names);
-    assert.equal(readFileSync(join(dir, 'mixdog-skill-node'), 'utf8'), renderPosixSkillLauncher(runtime));
-    if (process.platform !== 'win32') assert.equal(statSync(join(dir, 'mixdog-skill-node')).mode & 0o777, 0o700);
+    assert.equal(readFileSync(join(dir, 'cactuscode-skill-node'), 'utf8'), renderPosixSkillLauncher(runtime));
+    if (process.platform !== 'win32') assert.equal(statSync(join(dir, 'cactuscode-skill-node')).mode & 0o777, 0o700);
     // Removed launchers are restored; a different runtime gets its own directory.
     rmSync(join(dir, names.at(-1)));
     assert.equal(ensureSkillLauncherDir(runtime, dataDir), dir);
     assert.deepEqual(readdirSync(dir).sort(), names);
     const moved = ensureSkillLauncherDir({ ...runtime, interpreter: '/y/node' }, dataDir);
     assert.notEqual(moved, dir);
-    assert.match(readFileSync(join(moved, 'mixdog-skill-node'), 'utf8'), /\/y\/node/);
+    assert.match(readFileSync(join(moved, 'cactuscode-skill-node'), 'utf8'), /\/y\/node/);
   } finally {
     rmSync(dataDir, { recursive: true, force: true });
   }
 });
 
 test('the launcher directory goes first on PATH of the given env only, without duplicates', () => {
-  const dataDir = mkdtempSync(join(tmpdir(), 'mixdog-skill-path-'));
+  const dataDir = mkdtempSync(join(tmpdir(), 'cactuscode-skill-path-'));
   try {
     const win = { ...skillScriptRuntime(), platform: 'win32' };
     const dir = skillLauncherDir(win, dataDir);
@@ -226,12 +226,12 @@ function run(file, args, options = {}) {
   });
 }
 
-/** `mixdog-skill-node <args>` by bare name through cmd (Windows) or sh. */
+/** `cactuscode-skill-node <args>` by bare name through cmd (Windows) or sh. */
 function runByName(args, options) {
   if (process.platform !== 'win32') {
-    return run('/bin/sh', ['-c', 'mixdog-skill-node "$@"', 'sh', ...args], options);
+    return run('/bin/sh', ['-c', 'cactuscode-skill-node "$@"', 'sh', ...args], options);
   }
-  const line = ['mixdog-skill-node', ...args.map((arg) => `"${arg}"`)].join(' ');
+  const line = ['cactuscode-skill-node', ...args.map((arg) => `"${arg}"`)].join(' ');
   return run(process.env.ComSpec || 'cmd.exe', ['/d', '/s', '/c', `"${line}"`], {
     ...options,
     windowsVerbatimArguments: true,
@@ -261,7 +261,7 @@ const PROBE = [
   '  args: process.argv.slice(2),',
   '  main: import.meta.url === pathToFileURL(resolve(process.argv[1])).href,',
   "  electronMode: 'ELECTRON_RUN_AS_NODE' in process.env,",
-  "  argvEnv: 'MIXDOG_SKILL_ARGV' in process.env,",
+  "  argvEnv: 'CACTUSCODE_SKILL_ARGV' in process.env,",
   '}));',
   'process.exitCode = 7;',
 ].join('\n');
@@ -269,8 +269,8 @@ const PROBE = [
 const SPECIAL_ARGS = ['two words', 'üñí 한글', "it's", 'a & b', 'a&b', '50 %', '50%', 'wow !', 'wow!', ''];
 const SPECIAL_DATA_DIR = "Jo O'Neil 한글 & 100% wow!";
 
-test('mixdog-skill-node by name runs a script as the main module with every argument, its exit code, and no node-mode variable', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog skill run '));
+test('cactuscode-skill-node by name runs a script as the main module with every argument, its exit code, and no node-mode variable', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode skill run '));
   try {
     const { script, env } = launcherEnv(root, SPECIAL_DATA_DIR);
     const result = await runByName([script, ...SPECIAL_ARGS], { cwd: root, env });
@@ -328,10 +328,10 @@ const PS_ARGS = [
 test('the argument hand-over survives every argument shape', () => {
   assert.equal(decodeSkillArgv(undefined), null);
   assert.equal(decodeSkillArgv('other'), null);
-  assert.deepEqual(decodeSkillArgv('mixdog1'), []);
-  assert.deepEqual(decodeSkillArgv('mixdog1,'), ['']);
-  assert.deepEqual(decodeSkillArgv('mixdog1,,'), ['', '']);
-  const encoded = `mixdog1${PS_ARGS.map((arg) => `,${Buffer.from(arg).toString('base64')}`).join('')}`;
+  assert.deepEqual(decodeSkillArgv('cactuscode1'), []);
+  assert.deepEqual(decodeSkillArgv('cactuscode1,'), ['']);
+  assert.deepEqual(decodeSkillArgv('cactuscode1,,'), ['', '']);
+  const encoded = `cactuscode1${PS_ARGS.map((arg) => `,${Buffer.from(arg).toString('base64')}`).join('')}`;
   assert.deepEqual(decodeSkillArgv(encoded), PS_ARGS);
 });
 
@@ -350,8 +350,8 @@ const STREAMS_SCRIPT = [
 ].join('\n');
 
 for (const shell of powerShells()) {
-  test(`${basename(shell)}: mixdog-skill-node output behaves as a native command's`, async () => {
-    const root = mkdtempSync(join(tmpdir(), 'mixdog skill ps streams '));
+  test(`${basename(shell)}: cactuscode-skill-node output behaves as a native command's`, async () => {
+    const root = mkdtempSync(join(tmpdir(), 'cactuscode skill ps streams '));
     try {
       writeFileSync(join(root, 'streams.mjs'), STREAMS_SCRIPT);
       const fn = renderPowerShellSkillFunction({ interpreter: process.execPath, entry: ENTRY, electron: false });
@@ -367,7 +367,7 @@ for (const shell of powerShells()) {
       // its own order. PowerShell reads the child's two pipes independently,
       // so the interleaving between the streams is not defined and is not
       // asserted.
-      const merged = await ps(`mixdog-skill-node 'streams.mjs' small 0 2>&1 | ${tag}; "after:$LASTEXITCODE"`);
+      const merged = await ps(`cactuscode-skill-node 'streams.mjs' small 0 2>&1 | ${tag}; "after:$LASTEXITCODE"`);
       assert.equal(merged.code, 0, merged.stderr);
       const mergedLines = lines(merged.stdout);
       assert.equal(mergedLines.pop(), 'after:0');
@@ -382,12 +382,12 @@ for (const shell of powerShells()) {
       );
 
       // Early stop ends the producer and the command goes on.
-      const flood = await ps("mixdog-skill-node 'streams.mjs' flood 0 | Select-Object -First 1; 'end'");
+      const flood = await ps("cactuscode-skill-node 'streams.mjs' flood 0 | Select-Object -First 1; 'end'");
       assert.equal(flood.code, 0, flood.stderr);
       assert.deepEqual(lines(flood.stdout), ['o0', 'end']);
 
       // A failing script still fails the command, redirected or not.
-      const failing = await ps(`mixdog-skill-node 'streams.mjs' small 7 2>&1 | Out-Null; 'not reached'`);
+      const failing = await ps(`cactuscode-skill-node 'streams.mjs' small 7 2>&1 | Out-Null; 'not reached'`);
       assert.equal(failing.code, 7, failing.stderr);
       assert.equal(failing.stdout.trim(), '');
     } finally {
@@ -395,8 +395,8 @@ for (const shell of powerShells()) {
     }
   });
 
-  test(`${basename(shell)}: mixdog-skill-node runs the script directly with verbatim arguments and fails the command with its exit code`, async () => {
-    const root = mkdtempSync(join(tmpdir(), 'mixdog skill ps '));
+  test(`${basename(shell)}: cactuscode-skill-node runs the script directly with verbatim arguments and fails the command with its exit code`, async () => {
+    const root = mkdtempSync(join(tmpdir(), 'cactuscode skill ps '));
     try {
       const { script, env } = launcherEnv(root, SPECIAL_DATA_DIR);
       writeFileSync(join(root, 'ok.mjs'), '');
@@ -405,13 +405,13 @@ for (const shell of powerShells()) {
       const fn = renderPowerShellSkillFunction({ interpreter: process.execPath, entry: ENTRY, electron: true });
       const prefix = process.platform === 'win32' ? `${POWERSHELL_UTF8_PREFIX}\n` : '';
       const flags = ['-NoLogo', '-NoProfile', '-NonInteractive', '-Command'];
-      const state = '"state:$($null -eq $env:MIXDOG_SKILL_ARGV):$($null -eq $env:ELECTRON_RUN_AS_NODE):$LASTEXITCODE"';
+      const state = '"state:$($null -eq $env:CACTUSCODE_SKILL_ARGV):$($null -eq $env:ELECTRON_RUN_AS_NODE):$LASTEXITCODE"';
       // Both variables are removed after the call, or get their old value back.
       const command = [
         `${prefix}${fn}`,
-        `mixdog-skill-node 'ok.mjs'; ${state}`,
-        `$env:ELECTRON_RUN_AS_NODE = 'prev'; mixdog-skill-node 'ok.mjs'; "prev:$env:ELECTRON_RUN_AS_NODE"; $env:ELECTRON_RUN_AS_NODE = $null`,
-        `mixdog-skill-node ${[script, ...PS_ARGS].map(psQuote).join(' ')}`,
+        `cactuscode-skill-node 'ok.mjs'; ${state}`,
+        `$env:ELECTRON_RUN_AS_NODE = 'prev'; cactuscode-skill-node 'ok.mjs'; "prev:$env:ELECTRON_RUN_AS_NODE"; $env:ELECTRON_RUN_AS_NODE = $null`,
+        `cactuscode-skill-node ${[script, ...PS_ARGS].map(psQuote).join(' ')}`,
         "'not reached'",
       ].join('\n');
       const result = await run(shell, [...flags, command], { cwd: root, env });
@@ -430,7 +430,7 @@ for (const shell of powerShells()) {
 test('a Windows launcher whose runtime path is not ASCII still starts it', {
   skip: process.platform !== 'win32' && 'cmd code pages are Windows-only',
 }, async () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog skill unicode '));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode skill unicode '));
   try {
     const nodeDir = join(root, '노드 런타임');
     symlinkSync(dirname(process.execPath), nodeDir, 'junction');
@@ -439,7 +439,7 @@ test('a Windows launcher whose runtime path is not ASCII still starts it', {
     const runtime = { ...skillScriptRuntime(), interpreter: join(nodeDir, basename(process.execPath)), entry: ENTRY };
     const env = withSkillLauncherPath({ ...process.env }, { runtime, dataDir: join(root, 'data') });
     assert.match(
-      readFileSync(join(skillLauncherDir(runtime, join(root, 'data')), 'mixdog-skill-node.cmd'), 'utf8'),
+      readFileSync(join(skillLauncherDir(runtime, join(root, 'data')), 'cactuscode-skill-node.cmd'), 'utf8'),
       /chcp 65001/
     );
     const result = await runByName([script, '한글 인자'], { cwd: root, env });
@@ -453,7 +453,7 @@ test('a Windows launcher whose runtime path is not ASCII still starts it', {
 });
 
 test('the bootstrap rewrites argv, removes node mode, and preserves exit codes', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog skill entry '));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode skill entry '));
   try {
     const script = join(root, 'probe.mjs');
     writeFileSync(script, PROBE);
@@ -464,13 +464,13 @@ test('the bootstrap rewrites argv, removes node mode, and preserves exit codes',
 
     // argv in the environment (the PowerShell function) only counts when the
     // command line carries none, and never reaches the script.
-    const handed = `mixdog1,${Buffer.from('probe.mjs').toString('base64')},${Buffer.from('a&b').toString('base64')},`;
-    const viaEnv = await run(process.execPath, [ENTRY], { cwd: root, env: { ...env, MIXDOG_SKILL_ARGV: handed } });
+    const handed = `cactuscode1,${Buffer.from('probe.mjs').toString('base64')},${Buffer.from('a&b').toString('base64')},`;
+    const viaEnv = await run(process.execPath, [ENTRY], { cwd: root, env: { ...env, CACTUSCODE_SKILL_ARGV: handed } });
     assert.equal(viaEnv.code, 7, viaEnv.stderr);
     assert.deepEqual(JSON.parse(viaEnv.stdout), { args: ['a&b', ''], main: true, electronMode: false, argvEnv: false });
     const both = await run(process.execPath, [ENTRY, 'probe.mjs', 'cli'], {
       cwd: root,
-      env: { ...env, MIXDOG_SKILL_ARGV: handed },
+      env: { ...env, CACTUSCODE_SKILL_ARGV: handed },
     });
     assert.deepEqual(JSON.parse(both.stdout).args, ['cli']);
 

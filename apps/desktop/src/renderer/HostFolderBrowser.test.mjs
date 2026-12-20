@@ -21,7 +21,7 @@ test('HostFolderBrowser still lets a typed folder be selected when listing is re
   const { act } = await import('react');
   const { createRoot } = await import('react-dom/client');
   const { HostFolderBrowser } = await import('./HostFolderBrowser.tsx');
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listProjectDir: async () => {
       throw new Error('Project is not available.');
     },
@@ -55,7 +55,7 @@ test('HostFolderBrowser lists through listHostDirectories with no project and se
   const { createRoot } = await import('react-dom/client');
   const { HostFolderBrowser } = await import('./HostFolderBrowser.tsx');
   const asked = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listProjectDir: async () => {
       throw new Error('Project is not available.');
     },

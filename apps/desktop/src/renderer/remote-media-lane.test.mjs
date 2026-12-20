@@ -43,8 +43,8 @@ test('the lane needs the host capability and a controlling worker', () => {
   publishMediaKey('S'.repeat(43), key);
   revokeMediaKey('S'.repeat(43));
   assert.deepEqual(posted, [
-    { type: 'mixdog:media-key', sid: 'S'.repeat(43), key },
-    { type: 'mixdog:media-key-revoke', sid: 'S'.repeat(43) },
+    { type: 'cactuscode:media-key', sid: 'S'.repeat(43), key },
+    { type: 'cactuscode:media-key-revoke', sid: 'S'.repeat(43) },
   ]);
   Reflect.deleteProperty(globalThis, 'navigator');
 });
@@ -77,7 +77,7 @@ test('download lane URLs exist only with a media lease, a controlling worker and
     serviceWorker.controller = { postMessage: () => undefined };
     assert.equal(
       fileDownloadLaneUrl(transfer),
-      `https://relay.test/__mixdog-download__/${LEASE}?sid=${SID}&enc=e2ee1&v=${'v'.repeat(43)}&size=42&name=a+b%26c.txt&token=tok`
+      `https://relay.test/__cactuscode-download__/${LEASE}?sid=${SID}&enc=e2ee1&v=${'v'.repeat(43)}&size=42&name=a+b%26c.txt&token=tok`
     );
     // An older host: the transfer has no media lease.
     assert.equal(fileDownloadLaneUrl({ ...transfer, media: undefined }), null);
@@ -113,7 +113,7 @@ test('a lane URL is stale once its media session ended, and no other URL ever is
     );
     for (const other of [
       'blob:https://relay.test/1',
-      'mixdog-media://asset/a',
+      'cactuscode-media://asset/a',
       'https://relay.test/media/healthz?variant=original',
       'not a url',
     ]) {

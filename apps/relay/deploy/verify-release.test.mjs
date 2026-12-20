@@ -14,8 +14,8 @@ import { verifyRelease } from './verify-release.mjs';
 const version = 'a'.repeat(64);
 const html =
   '<!doctype html><head>' +
-  `<meta name="mixdog-shell-version" content="${version}">` +
-  '<meta name="mixdog-shell-assets" content="assets/main-12345678.js">' +
+  `<meta name="cactuscode-shell-version" content="${version}">` +
+  '<meta name="cactuscode-shell-assets" content="assets/main-12345678.js">' +
   '<script type="module" src="./assets/main-12345678.js"></script>' +
   '<link rel="stylesheet" href="./assets/style-12345678.css">' +
   '</head><body></body>';
@@ -37,7 +37,7 @@ async function rendererFixture(root) {
 }
 
 test('deployed renderer and WebSocket gates verify without registering any device', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-release-probe-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-release-probe-'));
   let relay;
   try {
     await rendererFixture(join(root, 'renderer'));
@@ -57,7 +57,7 @@ test('deployed renderer and WebSocket gates verify without registering any devic
 });
 
 test('readiness notices missing bootstrap, CSS and imported worker files while liveness stays healthy', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-release-files-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-release-files-'));
   let relay;
   try {
     await rendererFixture(root);
@@ -88,7 +88,7 @@ test('readiness notices missing bootstrap, CSS and imported worker files while l
 });
 
 test('renderer traversal and invalid release metadata never pass readiness', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-release-metadata-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-release-metadata-'));
   try {
     await rendererFixture(root);
     await writeFile(join(root, 'index.html'), html.replace('content="assets/main', 'content="../main'));

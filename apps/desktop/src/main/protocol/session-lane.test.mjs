@@ -1007,9 +1007,9 @@ test('the catalog is read to its last page and answered as sidebar rows; a reope
     title: `T ${id}`,
     updatedAt: activityAt,
     messageCount: 2,
-    cwd: 'C:\\Project\\mixdog',
+    cwd: 'C:\\Project\\cactuscode',
     classification: 'project',
-    projectPath: 'C:\\Project\\mixdog',
+    projectPath: 'C:\\Project\\cactuscode',
     activityAt,
   });
   const core = connection(async (method, params) => {
@@ -1029,8 +1029,8 @@ test('the catalog is read to its last page and answered as sidebar rows; a reope
   assert.deepEqual(
     rows.map(({ id, title, classification, projectPath }) => ({ id, title, classification, projectPath })),
     [
-      { id: 'sess_a', title: 'T sess_a', classification: 'project', projectPath: 'C:\\Project\\mixdog' },
-      { id: 'sess_b', title: 'T sess_b', classification: 'project', projectPath: 'C:\\Project\\mixdog' },
+      { id: 'sess_a', title: 'T sess_a', classification: 'project', projectPath: 'C:\\Project\\cactuscode' },
+      { id: 'sess_b', title: 'T sess_b', classification: 'project', projectPath: 'C:\\Project\\cactuscode' },
     ]
   );
   assert.equal(rows[1].inheritedFromSessionId, 'sess_a');
@@ -1053,9 +1053,9 @@ test('the roster stays detached until subscribeSessions or listSessions is calle
           title: 'Lazy',
           updatedAt: 10,
           messageCount: 1,
-          cwd: 'C:\\Project\\mixdog',
+          cwd: 'C:\\Project\\cactuscode',
           classification: 'project',
-          projectPath: 'C:\\Project\\mixdog',
+          projectPath: 'C:\\Project\\cactuscode',
           activityAt: 10,
         },
       ],
@@ -1077,7 +1077,7 @@ test('the roster stays detached until subscribeSessions or listSessions is calle
   await new Promise((resolve) => setImmediate(resolve));
   assert.equal(core.calls.length, 1, 'initial subscriber catches up against already-folded appFeed');
   assert.deepEqual(pushed, [['sess_lazy']]);
-  assert.equal(lane.currentSession('sess_lazy')?.cwd, 'C:\\Project\\mixdog');
+  assert.equal(lane.currentSession('sess_lazy')?.cwd, 'C:\\Project\\cactuscode');
 
   // Disposing detaches the roster so later snapshots/replacements send no requests.
   lane.dispose();
@@ -1123,9 +1123,9 @@ test('an unlisted session leaves the pushed catalog with its event and is told a
     title: `T ${id}`,
     updatedAt: activityAt,
     messageCount: 2,
-    cwd: 'C:\\Project\\mixdog',
+    cwd: 'C:\\Project\\cactuscode',
     classification: 'project',
-    projectPath: 'C:\\Project\\mixdog',
+    projectPath: 'C:\\Project\\cactuscode',
     activityAt,
   });
   const core = connection(async () => ({ data: [row('sess_room', 2), row('sess_lead', 1)] }));

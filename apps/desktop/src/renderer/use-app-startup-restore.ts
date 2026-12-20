@@ -96,10 +96,10 @@ export function useAppStartupRestore({
 
   useEffect(() => {
     const settleStartup = () => {
-      (window as { __mixdogStartupSettled?: boolean }).__mixdogStartupSettled = true;
+      (window as { __cactuscodeStartupSettled?: boolean }).__cactuscodeStartupSettled = true;
       setStartupSettled(true);
       markBootStage('startup-settled');
-      window.dispatchEvent(new Event('mixdog:startup-settled'));
+      window.dispatchEvent(new Event('cactuscode:startup-settled'));
     };
     if (restoredStartupNavigation.current) return;
     // Overrides both the restored panes and the last-session/project fallback;
@@ -171,7 +171,7 @@ export function useAppStartupRestore({
       }
     }
     try {
-      window.mixdogDesktop?.perfLog?.(
+      window.cactuscodeDesktop?.perfLog?.(
         `startup-restore action=${plan.action} target=${plan.sessionId || '(none)'}` +
           ` stored=${storedSessionId || '(none)'}` +
           ` engine=${String(snapshot.sessionId || '') || '(none)'}`

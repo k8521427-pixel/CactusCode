@@ -106,7 +106,7 @@ export function shouldPublishSessionState(
   return snapshot === null || visibleSessionIds.has(sessionId) || requestedReads.has(sessionId);
 }
 
-const STREAMING_TAIL_TEXT_EPOCH = Symbol.for('mixdog.streaming-tail-text-epoch');
+const STREAMING_TAIL_TEXT_EPOCH = Symbol.for('cactuscode.streaming-tail-text-epoch');
 const STREAMING_TAIL_WIRE_EPOCH = '__streamingTailTextEpoch';
 const STREAMING_PARTIAL_APPEND = '__streamingPartialAppend';
 const WIRE_FIELDS = new Set([
@@ -450,7 +450,7 @@ const COMPACT_WIRE_VERSION = 2;
  *  a whole E2EE envelope — box, nonce and base64 — to deliver what the
  *  receiver already holds. The encoder keeps its revision, so the next real
  *  patch still chains onto the baseline the receiver has. */
-const REMOTE_NO_DELTA = Symbol.for('mixdog.remote-no-delta');
+const REMOTE_NO_DELTA = Symbol.for('cactuscode.remote-no-delta');
 
 export function isNoDelta(wire: unknown): boolean {
   return wire === REMOTE_NO_DELTA;

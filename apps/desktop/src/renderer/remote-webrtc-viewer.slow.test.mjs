@@ -30,7 +30,7 @@ const geometry = (generation = 1) => ({
   pixelHeight: 720,
 });
 const id = (n) => `conn${String(n).padStart(16, '0')}`;
-const turn = [{ urls: ['turns:turn.mixdog.test:443?transport=tcp'], username: 'u', credential: 'c' }];
+const turn = [{ urls: ['turns:turn.cactuscode.test:443?transport=tcp'], username: 'u', credential: 'c' }];
 const offerBody = (generation, extra = {}) => ({
   v: 1,
   source,
@@ -55,7 +55,7 @@ const settle = async () => {
 
 class FakeChannel {
   constructor() {
-    this.label = 'mixdog-input';
+    this.label = 'cactuscode-input';
     this.readyState = 'open';
     this.sent = [];
   }
@@ -242,7 +242,7 @@ test('the offer is answered direct-first with this side’s fingerprints; early 
 });
 
 test('a STUN-only or server-less offer still builds a peer; an older host’s relay policy is applied as sent', async () => {
-  for (const iceServers of [[{ urls: ['stun:stun.mixdog.test:3478'] }], []]) {
+  for (const iceServers of [[{ urls: ['stun:stun.cactuscode.test:3478'] }], []]) {
     const h = harness();
     h.viewer.start();
     h.viewer.handle(offer(1, { iceServers }));

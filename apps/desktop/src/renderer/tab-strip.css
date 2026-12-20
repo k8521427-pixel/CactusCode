@@ -76,7 +76,7 @@
   background: color-mix(in srgb, var(--mx-text) 14%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mx-text) 18%, transparent);
 }
-:root[data-mixdog-theme="light"] .browser-tab.is-active::before {
+:root[data-cactuscode-theme="light"] .browser-tab.is-active::before {
   background: color-mix(in srgb, var(--mx-text) 10%, transparent);
   box-shadow: none;
 }
@@ -386,8 +386,8 @@
    (`.browser-tab`: floors 30px / 56px active). */
 :is(
   .visualize-tabs .dock-header-chip,
-  :root:not([data-mixdog-mobile-tabs]) .browser-tab-list > .dock-header-chip:not(:only-child),
-  :root:not([data-mixdog-mobile-tabs]) .session-diff-tabs > .browser-tab
+  :root:not([data-cactuscode-mobile-tabs]) .browser-tab-list > .dock-header-chip:not(:only-child),
+  :root:not([data-cactuscode-mobile-tabs]) .session-diff-tabs > .browser-tab
 ) {
   container-type: inline-size;
   /* The container drops the label from the tab's own size: without this a
@@ -398,8 +398,8 @@
 }
 :is(
   .visualize-tabs .dock-header-chip,
-  :root:not([data-mixdog-mobile-tabs]) .browser-tab-list > .dock-header-chip:not(:only-child),
-  :root:not([data-mixdog-mobile-tabs]) .session-diff-tabs > .browser-tab
+  :root:not([data-cactuscode-mobile-tabs]) .browser-tab-list > .dock-header-chip:not(:only-child),
+  :root:not([data-cactuscode-mobile-tabs]) .session-diff-tabs > .browser-tab
 ).is-active {
   min-width: 136px;
 }
@@ -408,8 +408,8 @@
 @container (max-width: 104px) {
   :is(
       .visualize-tabs .dock-header-chip,
-      :root:not([data-mixdog-mobile-tabs]) .browser-tab-list > .dock-header-chip:not(:only-child),
-      :root:not([data-mixdog-mobile-tabs]) .session-diff-tabs > .browser-tab
+      :root:not([data-cactuscode-mobile-tabs]) .browser-tab-list > .dock-header-chip:not(:only-child),
+      :root:not([data-cactuscode-mobile-tabs]) .session-diff-tabs > .browser-tab
     ):not(.is-active)
     .browser-tab-close {
     display: none;
@@ -447,33 +447,33 @@
 }
 /* `.dock-header-chip` released the floor for a lone chip; with several the
    inactive ones get the pane strip's 30px floor back (active keeps 56px). */
-html[data-mixdog-mobile-tabs] .browser-tab-list > .dock-header-chip:not(:only-child):not(.is-active) {
+html[data-cactuscode-mobile-tabs] .browser-tab-list > .dock-header-chip:not(:only-child):not(.is-active) {
   min-width: 30px;
 }
 /* Phone sheet strips (file, terminal, visualize): a tab is as wide as its name,
    up to the strip, and a run of tabs past the strip scrolls sideways. */
-html[data-mixdog-mobile-tabs] .dock-header-row .browser-tab-list > .browser-tab,
-html[data-mixdog-mobile-tabs] .visualize-pane .visualize-tabs > .dock-header-chip.browser-tab {
+html[data-cactuscode-mobile-tabs] .dock-header-row .browser-tab-list > .browser-tab,
+html[data-cactuscode-mobile-tabs] .visualize-pane .visualize-tabs > .dock-header-chip.browser-tab {
   container-type: normal;
   flex: 0 0 auto;
   max-width: 100%;
 }
-html[data-mixdog-mobile-tabs] .dock-header-row .browser-tab-new {
+html[data-cactuscode-mobile-tabs] .dock-header-row .browser-tab-new {
   min-width: var(--mx-touch);
 }
 /* A phone never hovers: the selected tab shows its X with a touch-sized hit
    frame, and the others carry none, so a tap at a tab's end selects that tab
    instead of closing it unseen. */
-html[data-mixdog-mobile-tabs] .browser-tab.is-active .browser-tab-close {
+html[data-cactuscode-mobile-tabs] .browser-tab.is-active .browser-tab-close {
   position: relative;
   opacity: 1;
 }
-html[data-mixdog-mobile-tabs] .browser-tab.is-active .browser-tab-close::after {
+html[data-cactuscode-mobile-tabs] .browser-tab.is-active .browser-tab-close::after {
   content: "";
   position: absolute;
   inset: min(0px, calc((100% - var(--mx-touch-min)) / 2));
 }
-html[data-mixdog-mobile-tabs] .browser-tab:not(.is-active) .browser-tab-close {
+html[data-cactuscode-mobile-tabs] .browser-tab:not(.is-active) .browser-tab-close {
   display: none;
 }
 /* Side-dock file tabs: a preview tab (the next link replaces it) is italic,

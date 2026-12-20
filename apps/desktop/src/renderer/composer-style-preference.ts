@@ -1,10 +1,10 @@
 export const COMPOSER_STYLES = ['simple', 'basic', 'detail'] as const;
 export type ComposerStyle = (typeof COMPOSER_STYLES)[number];
 
-const STYLE_KEY = 'mixdog.desktop.composer-style.v1';
+const STYLE_KEY = 'cactuscode.desktop.composer-style.v1';
 // The earlier "Show workflow and delegation" switch, cleared on the first save.
-const LEGACY_ROUTE_LABEL_KEY = 'mixdog.desktop.route-label.v1';
-const CHANGE_EVENT = 'mixdog:composer-style-changed';
+const LEGACY_ROUTE_LABEL_KEY = 'cactuscode.desktop.route-label.v1';
+const CHANGE_EVENT = 'cactuscode:composer-style-changed';
 let fallbackStyle: ComposerStyle = 'detail';
 
 function isStyle(value: unknown): value is ComposerStyle {

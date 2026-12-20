@@ -45,7 +45,7 @@
 The overlay uses a dedicated sandboxed preload and per-WebContents IPC, rather
 than custom-scheme navigation. The handler validates its owning main frame,
 action, generation and payload. Requests receive acknowledgements. The visible
-surface distinguishes "Mixdog 사용 중", "사용자 조작 중" and "확인 필요", and
+surface distinguishes "CactusCode 사용 중", "사용자 조작 중" and "확인 필요", and
 shows the guidance line (quiet-resume countdown, cleanup state, request
 failure) on the pill itself. Two controls exist: Stop is always present;
 Resume appears only while the user holds control. There is no pause button:

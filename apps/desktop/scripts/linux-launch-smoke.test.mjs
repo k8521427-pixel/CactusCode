@@ -17,9 +17,9 @@ test('the events the launch smoke waits for are written by the main process to t
   }
   assert.match(main, /const writeBootDiagnostic = bootTimeline\.write;/);
   assert.match(main, /bootTimeline\.open\(log,/);
-  // Where the smoke reads them: <MIXDOG_DESKTOP_USER_DATA>/logs/desktop-diagnostics.jsonl.
+  // Where the smoke reads them: <CACTUSCODE_DESKTOP_USER_DATA>/logs/desktop-diagnostics.jsonl.
   assert.match(main, /createDesktopDiagnostics\(join\(app\.getPath\('userData'\), 'logs', 'desktop-diagnostics\.jsonl'\)/);
-  assert.match(smoke, /MIXDOG_DESKTOP_USER_DATA: join\(profile, 'user-data'\)/);
+  assert.match(smoke, /CACTUSCODE_DESKTOP_USER_DATA: join\(profile, 'user-data'\)/);
   assert.match(smoke, /join\(profile, 'user-data', 'logs', 'desktop-diagnostics\.jsonl'\)/);
 });
 

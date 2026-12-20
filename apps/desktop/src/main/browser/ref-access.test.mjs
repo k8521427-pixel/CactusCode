@@ -13,7 +13,7 @@ function fixture(t, ax) {
   t.after(() => dom.window.close());
   const { window } = dom;
   const field = window.document.querySelector('#field');
-  window.__mixdogAgentSnapshot = { refs: new Map([['ref', field]]) };
+  window.__cactuscodeAgentSnapshot = { refs: new Map([['ref', field]]) };
   const realms = [];
   // CDP returns JSON-serialized values, never live page objects. The fixture
   // crosses the same boundary so no page realm's prototype reaches the caller.
@@ -47,7 +47,7 @@ test('the page realm binds the element behind either ref table shape', (t) => {
   const f = fixture(t, false);
   const read = `(() => { ${browserRefElementSource('ref')} return element.id; })()`;
   assert.equal(f.window.eval(read), 'field');
-  f.window.__mixdogAgentSnapshot = { refs: new Map([['ref', { element: f.field, frames: [] }]]) };
+  f.window.__cactuscodeAgentSnapshot = { refs: new Map([['ref', { element: f.field, frames: [] }]]) };
   assert.equal(f.window.eval(read), 'field');
 });
 

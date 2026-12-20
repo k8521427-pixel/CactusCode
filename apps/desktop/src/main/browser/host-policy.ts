@@ -14,8 +14,8 @@ import type { BrowserUrlPolicy } from './url-policy';
 export function browserUrlPolicyFromEnvironment(session: { remote: boolean }): BrowserUrlPolicy {
   return {
     allowPrivateNetwork:
-      !session.remote || /^(?:1|true|yes)$/i.test(String(process.env.MIXDOG_BROWSER_ALLOW_PRIVATE_NETWORK || '')),
-    allowedDomains: String(process.env.MIXDOG_BROWSER_ALLOWED_DOMAINS || '')
+      !session.remote || /^(?:1|true|yes)$/i.test(String(process.env.CACTUSCODE_BROWSER_ALLOW_PRIVATE_NETWORK || '')),
+    allowedDomains: String(process.env.CACTUSCODE_BROWSER_ALLOWED_DOMAINS || '')
       .split(',')
       .map((domain) => domain.trim())
       .filter(Boolean),

@@ -8,7 +8,7 @@ import { installTestDom, toolModulesSource } from '../test-support/test-dom.mjs'
 installTestDom(null, {
   html: '<!doctype html><html><body><main></main></body></html>',
   jsdom: {
-    url: 'https://mixdog.test/',
+    url: 'https://cactuscode.test/',
   },
   expose: ['navigator'],
 });
@@ -16,7 +16,7 @@ installTestDom(null, {
 window.matchMedia ??= () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
 // The built-in cards read the core's `toolModules` section; the fake daemon below publishes it as the core would.
 const section = toolModulesSource();
-window.mixdogDesktop = { sections: section.sections };
+window.cactuscodeDesktop = { sections: section.sections };
 
 const { CapabilitySettings, preloadCapabilitySettings } = await import('./CapabilitySettings.tsx');
 const { invalidateCapabilitySettings } = await import('./capability-data.ts');

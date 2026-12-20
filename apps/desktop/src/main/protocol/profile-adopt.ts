@@ -37,7 +37,7 @@ export async function adoptProfileIfBehind(
     const result = (await client.call('migrate/profile/adopt', params)) as MigrateProfileAdopted;
     return { adopted: true, moved: result.moved };
   } catch (error) {
-    console.error(`[mixdog] profile adoption failed: ${error instanceof Error ? error.message : String(error)}`);
+    console.error(`[cactuscode] profile adoption failed: ${error instanceof Error ? error.message : String(error)}`);
     return { adopted: false, moved: [] };
   }
 }

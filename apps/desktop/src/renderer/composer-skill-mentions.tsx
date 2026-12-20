@@ -62,11 +62,11 @@ async function readSkillsStatus(sessionId?: string | null, projectPath?: string 
   if (sessionId) {
     // Scoped to the session's own folder: only what this session can run.
     return (
-      await window.mixdogDesktop.invokeCapability({ capability: 'skillsStatus', sessionId, args: [{ scoped: true }] })
+      await window.cactuscodeDesktop.invokeCapability({ capability: 'skillsStatus', sessionId, args: [{ scoped: true }] })
     ).value;
   }
   // No Project is the empty project identity: the task workspace the task will run in.
-  const [result] = await window.mixdogDesktop.readCapabilities([
+  const [result] = await window.cactuscodeDesktop.readCapabilities([
     { capability: 'skillsStatus', args: [{ projectPath: projectPath || '' }] },
   ]);
   if (!result?.ok) throw new Error(result && !result.ok ? result.error : t('Skills unavailable.'));
@@ -205,15 +205,15 @@ export function useSkillCatalog(
     if (mounted) mounted.count += 1;
     else mountedCatalogs.set(key, { sessionId: session, projectPath: project, count: 1 });
     const unsubscribeSetup = subscribeSetupChanges(refreshMountedCatalogs);
-    window.addEventListener('mixdog:remote-state-gap', refreshMountedCatalogs);
-    window.addEventListener('mixdog:remote-reconnected', refreshMountedCatalogs);
+    window.addEventListener('cactuscode:remote-state-gap', refreshMountedCatalogs);
+    window.addEventListener('cactuscode:remote-reconnected', refreshMountedCatalogs);
     return () => {
       const entry = mountedCatalogs.get(key);
       if (entry && entry.count > 1) entry.count -= 1;
       else mountedCatalogs.delete(key);
       unsubscribeSetup();
-      window.removeEventListener('mixdog:remote-state-gap', refreshMountedCatalogs);
-      window.removeEventListener('mixdog:remote-reconnected', refreshMountedCatalogs);
+      window.removeEventListener('cactuscode:remote-state-gap', refreshMountedCatalogs);
+      window.removeEventListener('cactuscode:remote-reconnected', refreshMountedCatalogs);
     };
   }, [key]);
   return catalog;

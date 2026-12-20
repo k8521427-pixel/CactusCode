@@ -201,7 +201,7 @@ function ConnectBody({
           )}
           <Steps
             items={[
-              t('Scan with your phone camera to install the Mixdog app'),
+              t('Scan with your phone camera to install the CactusCode app'),
               t('In the app, tap Connect with a code and enter this code'),
             ]}
           />
@@ -517,7 +517,7 @@ export function ServerFolderDialog({
   );
   return createPortal(
     <ConnDialog
-      title={t('Choose a Mixdog project folder')}
+      title={t('Choose a CactusCode project folder')}
       description={serverName ? t('These folders are on {{server}}.', { server: serverName }) : undefined}
       onEscape={onClose}
       footer={

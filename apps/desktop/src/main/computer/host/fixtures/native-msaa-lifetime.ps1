@@ -8,14 +8,14 @@ using System.Drawing;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
 
-public sealed class MixdogMsaaLifetimeControl : Control {
+public sealed class CactusCodeMsaaLifetimeControl : Control {
   readonly List<WeakReference> visitedLeaves = new List<WeakReference>();
   public int VisitedLeaves { get { return visitedLeaves.Count; } }
   public int LaterBranchChecks { get; private set; }
   public bool KeptDuringTraversal { get; private set; }
   public int Invocations { get; private set; }
 
-  public MixdogMsaaLifetimeControl() { KeptDuringTraversal = true; }
+  public CactusCodeMsaaLifetimeControl() { KeptDuringTraversal = true; }
   protected override AccessibleObject CreateAccessibilityInstance() { return new Root(this); }
 
   [MethodImpl(MethodImplOptions.NoInlining)]
@@ -39,8 +39,8 @@ public sealed class MixdogMsaaLifetimeControl : Control {
   }
 
   sealed class Root : ControlAccessibleObject {
-    readonly MixdogMsaaLifetimeControl owner;
-    public Root(MixdogMsaaLifetimeControl owner) : base(owner) { this.owner = owner; }
+    readonly CactusCodeMsaaLifetimeControl owner;
+    public Root(CactusCodeMsaaLifetimeControl owner) : base(owner) { this.owner = owner; }
     public override int GetChildCount() { return 2; }
     public override AccessibleObject GetChild(int index) {
       if (index == 0) return new Branch(owner, false);
@@ -61,9 +61,9 @@ public sealed class MixdogMsaaLifetimeControl : Control {
   }
 
   sealed class Branch : NamedNode {
-    readonly MixdogMsaaLifetimeControl owner;
+    readonly CactusCodeMsaaLifetimeControl owner;
     readonly bool later;
-    public Branch(MixdogMsaaLifetimeControl owner, bool later)
+    public Branch(CactusCodeMsaaLifetimeControl owner, bool later)
       : base(later ? "later branch" : "earlier branch", AccessibleRole.Grouping) {
       this.owner = owner; this.later = later;
     }
@@ -78,9 +78,9 @@ public sealed class MixdogMsaaLifetimeControl : Control {
   }
 
   sealed class OmittedLeaf : NamedNode {
-    readonly MixdogMsaaLifetimeControl owner;
+    readonly CactusCodeMsaaLifetimeControl owner;
     bool observed;
-    public OmittedLeaf(MixdogMsaaLifetimeControl owner) : base("omitted leaf", AccessibleRole.ScrollBar) {
+    public OmittedLeaf(CactusCodeMsaaLifetimeControl owner) : base("omitted leaf", AccessibleRole.ScrollBar) {
       this.owner = owner;
     }
     public override Rectangle Bounds {
@@ -95,8 +95,8 @@ public sealed class MixdogMsaaLifetimeControl : Control {
   }
 
   sealed class Button : NamedNode {
-    readonly MixdogMsaaLifetimeControl owner;
-    public Button(MixdogMsaaLifetimeControl owner) : base("live button", AccessibleRole.PushButton) {
+    readonly CactusCodeMsaaLifetimeControl owner;
+    public Button(CactusCodeMsaaLifetimeControl owner) : base("live button", AccessibleRole.PushButton) {
       this.owner = owner;
     }
     public override string DefaultAction { get { return "Press"; } }
@@ -105,7 +105,7 @@ public sealed class MixdogMsaaLifetimeControl : Control {
 }
 '@
 
-$control = New-Object MixdogMsaaLifetimeControl
+$control = New-Object CactusCodeMsaaLifetimeControl
 $control.Location = New-Object System.Drawing.Point(-30000, -30000)
 $control.Size = New-Object System.Drawing.Size(320, 240)
 try {

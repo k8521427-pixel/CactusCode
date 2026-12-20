@@ -14,10 +14,10 @@ import { selectedSkillName } from '../shared/core-src/runtime/shared/skill-selec
 
 const { dom } = installTestDom(null, {
   html: '<html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['sessionStorage', 'navigator'],
 });
-window.mixdogDesktop = { rendererDiagnostic() {} };
+window.cactuscodeDesktop = { rendererDiagnostic() {} };
 dom.window.HTMLElement.prototype.attachEvent ??= () => {};
 dom.window.HTMLElement.prototype.detachEvent ??= () => {};
 
@@ -158,7 +158,7 @@ test('selection survives rejected submission and scope switches, clears only aft
 
 test('a deleted session releases its selected skill and an empty choice is never stored', async () => {
   const { releaseComposerSkill } = await import('./composer-skill.ts');
-  const key = 'mixdog:composer-skill:release-me';
+  const key = 'cactuscode:composer-skill:release-me';
   window.sessionStorage.setItem(key, 'pdf');
   releaseComposerSkill('release-me');
   assert.equal(window.sessionStorage.getItem(key), null);

@@ -5,7 +5,7 @@ import test from 'node:test';
 import { runElevatedRequest } from './elevated-launcher.ts';
 import { processIdentityGone, readProcessStartTicks } from './inactive-ledger-registry.ts';
 
-process.env.MIXDOG_COMPUTER_BIN ||= 'mixdog-computer';
+process.env.CACTUSCODE_COMPUTER_BIN ||= 'cactuscode-computer';
 
 function fixture() {
   const child = Object.assign(new EventEmitter(), {

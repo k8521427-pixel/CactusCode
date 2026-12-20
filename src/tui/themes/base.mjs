@@ -10,9 +10,9 @@ export const basePalette = {
   claude: 'rgb(97,175,239)', // blue accent
   logo: 'rgb(120,195,255)', // welcome banner — brighter than the accent
   claudeShimmer: 'rgb(140,200,245)', // lighter blue
-  mixdogOrange: 'rgb(97,175,239)', // signature accent (blue)
-  mixdogAmber: 'rgb(140,200,245)', // lighter accent
-  mixdogIvory: 'rgb(171,178,191)', // fg #abb2bf
+  cactuscodeOrange: 'rgb(97,175,239)', // signature accent (blue)
+  cactuscodeAmber: 'rgb(140,200,245)', // lighter accent
+  cactuscodeIvory: 'rgb(171,178,191)', // fg #abb2bf
   spinnerGlyph: 'rgb(97,175,239)',
   spinnerText: 'rgb(97,175,239)',
   spinnerShimmer: 'rgb(140,200,245)',

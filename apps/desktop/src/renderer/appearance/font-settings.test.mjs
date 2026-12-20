@@ -67,9 +67,9 @@ test('settings paint the root, persist on this device, and reset clears every pr
   assert.equal(root.style.getPropertyValue('--mx-font-mono-user'), '"Fira Code",');
   assert.equal(root.style.getPropertyValue('--mx-ui-scale'), '1.1');
   assert.equal(root.style.getPropertyValue('--mx-code-scale'), String(Math.round((15 / 13) * 1e4) / 1e4));
-  assert.equal(root.dataset.mixdogMonoLigatures, 'off');
+  assert.equal(root.dataset.cactuscodeMonoLigatures, 'off');
   assert.equal(events, 1);
-  assert.deepEqual(JSON.parse(window.localStorage.getItem('mixdog.desktop.fonts.v1')), {
+  assert.deepEqual(JSON.parse(window.localStorage.getItem('cactuscode.desktop.fonts.v1')), {
     ui: 'Inter',
     mono: 'Fira Code',
     uiScale: 1.1,
@@ -77,15 +77,15 @@ test('settings paint the root, persist on this device, and reset clears every pr
     ligatures: false,
   });
   // A hostile stored record never reaches CSS.
-  window.localStorage.setItem('mixdog.desktop.fonts.v1', JSON.stringify({ ui: 'a"; x: y', mono: 'Fira Code' }));
+  window.localStorage.setItem('cactuscode.desktop.fonts.v1', JSON.stringify({ ui: 'a"; x: y', mono: 'Fira Code' }));
   fonts.applyFontSettings();
   assert.equal(root.style.getPropertyValue('--mx-font-ui-user'), '');
   fonts.resetFontSettings();
   for (const name of ['--mx-font-ui-user', '--mx-font-mono-user', '--mx-ui-scale', '--mx-code-scale']) {
     assert.equal(root.style.getPropertyValue(name), '', name);
   }
-  assert.equal(root.dataset.mixdogMonoLigatures, undefined);
-  assert.equal(window.localStorage.getItem('mixdog.desktop.fonts.v1'), null);
+  assert.equal(root.dataset.cactuscodeMonoLigatures, undefined);
+  assert.equal(window.localStorage.getItem('cactuscode.desktop.fonts.v1'), null);
   stop();
 });
 

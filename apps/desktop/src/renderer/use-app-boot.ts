@@ -155,7 +155,7 @@ export function useAppModuleWarmup(startupSettled: boolean) {
           id: 'data:quota-usage',
           priority: BOOT_WARMUP.quotaUsage,
           run: () => {
-            cancelQuotaUsage = prefetchQuotaUsage(window.mixdogDesktop);
+            cancelQuotaUsage = prefetchQuotaUsage(window.cactuscodeDesktop);
           },
         }),
         () => cancelQuotaUsage?.()
@@ -171,7 +171,7 @@ export function useAppModuleWarmup(startupSettled: boolean) {
         scheduleBootWarmup({
           id: 'data:sidebar-workflows',
           priority: BOOT_WARMUP.sidebarPanel,
-          run: () => loadSidebarReferences(window.mixdogDesktop, WORKFLOW_REFERENCE_KEYS).catch(() => {}),
+          run: () => loadSidebarReferences(window.cactuscodeDesktop, WORKFLOW_REFERENCE_KEYS).catch(() => {}),
         })
       );
     }
@@ -186,13 +186,13 @@ export function useStartupCommitMeasurement() {
   useEffect(() => {
     if (!import.meta.env?.DEV || measured.current) return;
     measured.current = true;
-    performance.mark('mixdog:startup:first-commit');
+    performance.mark('cactuscode:startup:first-commit');
     performance.measure(
-      'mixdog:startup:entry-to-first-commit',
-      'mixdog:startup:renderer-entry',
-      'mixdog:startup:first-commit'
+      'cactuscode:startup:entry-to-first-commit',
+      'cactuscode:startup:renderer-entry',
+      'cactuscode:startup:first-commit'
     );
-    const duration = performance.getEntriesByName('mixdog:startup:entry-to-first-commit').at(-1)?.duration;
+    const duration = performance.getEntriesByName('cactuscode:startup:entry-to-first-commit').at(-1)?.duration;
     console.info(`[perf] desktop startup first commit: ${duration?.toFixed(1) ?? '?'}ms`);
   }, []);
 }
@@ -210,21 +210,21 @@ export function useAppAgentRailPreload() {
     // The agents panel is not on a phone's first screen: its catalog read
     // waits in the idle lane, behind the opening conversation.
     if (!hiddenPanelsStayCold()) {
-      preloadAgentPool(window.mixdogDesktop);
+      preloadAgentPool(window.cactuscodeDesktop);
       return undefined;
     }
     const cancels = [
       scheduleBootWarmup({
         id: 'data:agent-pool',
         priority: BOOT_WARMUP.agentPool,
-        run: () => preloadAgentPool(window.mixdogDesktop),
+        run: () => preloadAgentPool(window.cactuscodeDesktop),
       }),
       // Whether Mixy exists: the closed drawer's bot section reads it only when
       // shown, so its first opening added Mixy's row above the list in view.
       scheduleBootWarmup({
         id: 'data:mixy-status',
         priority: BOOT_WARMUP.agentPool,
-        run: () => readMixyStatus(window.mixdogDesktop),
+        run: () => readMixyStatus(window.cactuscodeDesktop),
       }),
     ];
     return () => {
@@ -271,12 +271,12 @@ export function useAppOnboarding(setSettingsOpen: Dispatch<SetStateAction<boolea
       setSettingsOpen(false);
       setOnboardingOpen(true);
     };
-    window.addEventListener('mixdog:open-onboarding', openOnboarding);
-    return () => window.removeEventListener('mixdog:open-onboarding', openOnboarding);
+    window.addEventListener('cactuscode:open-onboarding', openOnboarding);
+    return () => window.removeEventListener('cactuscode:open-onboarding', openOnboarding);
   }, [setSettingsOpen]);
   useEffect(() => {
     let live = true;
-    const invoke = window.mixdogDesktop?.invokeCapability;
+    const invoke = window.cactuscodeDesktop?.invokeCapability;
     // Phones and tablets never auto-open the wizard: setup belongs to the PC.
     if (!invoke || isMobileDeviceSurface()) {
       setOnboardingReady(true);
@@ -284,7 +284,7 @@ export function useAppOnboarding(setSettingsOpen: Dispatch<SetStateAction<boolea
         live = false;
       };
     }
-    void invokeOrHeld<RecordValue>(window.mixdogDesktop, { capability: 'getOnboardingStatus' })
+    void invokeOrHeld<RecordValue>(window.cactuscodeDesktop, { capability: 'getOnboardingStatus' })
       .then(async (result) => {
         if (asRecord(result?.value)?.completed !== false) return;
         // Keep the current frame while the wizard loads; Settings is not part of it.
@@ -305,8 +305,8 @@ export function useAppOnboarding(setSettingsOpen: Dispatch<SetStateAction<boolea
 /** Launch tab geometry for boot measurements: a dev build or a boot scenario run only. */
 export function useLaunchTabMeasurements() {
   useEffect(() => {
-    if (!window.mixdogDesktop?.perfLog) return undefined;
-    if (!import.meta.env?.DEV && !window.mixdogDesktop.bootContext?.scenario) return undefined;
+    if (!window.cactuscodeDesktop?.perfLog) return undefined;
+    if (!import.meta.env?.DEV && !window.cactuscodeDesktop.bootContext?.scenario) return undefined;
     const startedAt = performance.now();
     let last = '';
     const timers = [100, 400, 1000, 2000, 3500].map((delay) =>
@@ -318,7 +318,7 @@ export function useLaunchTabMeasurements() {
           : 'tabs=0';
         if (line !== last) {
           last = line;
-          window.mixdogDesktop?.perfLog?.(`launch-tab t=${(performance.now() - startedAt).toFixed(0)}ms ${line}`);
+          window.cactuscodeDesktop?.perfLog?.(`launch-tab t=${(performance.now() - startedAt).toFixed(0)}ms ${line}`);
         }
       }, delay)
     );
@@ -401,10 +401,10 @@ function useBootWarmupArm(ready: boolean) {
   useEffect(() => {
     if (!ready) return undefined;
     const nativeWindow = isNativeDesktopWindow();
-    const host = window as typeof window & { __mixdogWindowShown?: boolean };
+    const host = window as typeof window & { __cactuscodeWindowShown?: boolean };
     let fallbackTimer = 0;
     const arm = () => {
-      window.removeEventListener('mixdog:window-shown', arm);
+      window.removeEventListener('cactuscode:window-shown', arm);
       window.clearTimeout(fallbackTimer);
       armBootWarmup(BOOT_WARMUP_ARM_DELAY_MS);
     };
@@ -412,14 +412,14 @@ function useBootWarmupArm(ready: boolean) {
     // the same link the opening transcript arrives on: the lane opens only
     // once that first conversation has painted.
     if (hiddenPanelsStayCold()) return onFirstConversationPaint(arm);
-    if (!nativeWindow || host.__mixdogWindowShown) arm();
+    if (!nativeWindow || host.__cactuscodeWindowShown) arm();
     else {
-      window.addEventListener('mixdog:window-shown', arm, { once: true });
+      window.addEventListener('cactuscode:window-shown', arm, { once: true });
       // Recover a missed native show event without holding the idle lane forever.
       fallbackTimer = window.setTimeout(arm, 1_200);
     }
     return () => {
-      window.removeEventListener('mixdog:window-shown', arm);
+      window.removeEventListener('cactuscode:window-shown', arm);
       window.clearTimeout(fallbackTimer);
     };
   }, [ready]);
@@ -452,7 +452,7 @@ function useSidebarChunkWarmup(ready: boolean) {
 export function useAppDockWarmup(ready: boolean, projectPath: string) {
   useEffect(() => {
     if (!ready || !projectPath) return undefined;
-    if (backgroundWarmupThrottled() || !window.mixdogDesktop?.gitStatus) return undefined;
+    if (backgroundWarmupThrottled() || !window.cactuscodeDesktop?.gitStatus) return undefined;
     return scheduleBootWarmup({
       id: 'dock:git-state',
       priority: BOOT_WARMUP.dockGitState,
@@ -464,7 +464,7 @@ export function useAppDockWarmup(ready: boolean, projectPath: string) {
     return scheduleBootWarmup({
       id: 'dock:explorer-root',
       priority: BOOT_WARMUP.dockExplorerRoot,
-      run: () => prefetchExplorerRoot(window.mixdogDesktop, projectPath).catch(() => {}),
+      run: () => prefetchExplorerRoot(window.cactuscodeDesktop, projectPath).catch(() => {}),
     });
   }, [ready, projectPath]);
   const [dockBodyWarm, setDockBodyWarm] = useState(false);

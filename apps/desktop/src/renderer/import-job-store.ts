@@ -80,7 +80,7 @@ function createImportJobStore(getApi: () => StoreApi | undefined) {
 }
 
 export const importJobStore = createImportJobStore(() =>
-  typeof window === 'undefined' ? undefined : (window as unknown as { mixdogDesktop?: StoreApi }).mixdogDesktop
+  typeof window === 'undefined' ? undefined : (window as unknown as { cactuscodeDesktop?: StoreApi }).cactuscodeDesktop
 );
 
 export const startImportJobStore = () => importJobStore.start();

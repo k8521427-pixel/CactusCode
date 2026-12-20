@@ -9,7 +9,7 @@ import { waitFor } from './test-support/wait-for.mjs';
 
 const { restore } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['Node', 'HTMLElement', 'Event', 'KeyboardEvent', 'navigator'],
 });
 window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
@@ -48,7 +48,7 @@ const roster = {
 let served = roster;
 let reads = 0;
 let lastRead = Promise.resolve();
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   rendererDiagnostic() {},
   invokeCapability({ capability, args }) {
     assert.equal(capability, 'getProviderAccounts');

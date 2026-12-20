@@ -6,7 +6,7 @@ const { overrideConfirmAction } = await import('./app-confirm.tsx');
 
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['navigator', 'Element', 'HTMLElement', 'CustomEvent'],
   actEnvironment: false,
 });
@@ -18,8 +18,8 @@ const { SERVER_FILE_REVEAL_EVENT } = await import('./server-transfers.tsx');
  *  resolves to a Project entry or a one-file grant. */
 function serverWindow(t, { grant = false } = {}) {
   const calls = { local: [], resolved: [], reveals: [], copied: [], confirms: [] };
-  const assetPath = grant ? '/root/.mixdog-remote/user-data/media/assets/a.png' : '/srv/repo/media/a.png';
-  window.mixdogDesktop = {
+  const assetPath = grant ? '/root/.cactuscode-remote/user-data/media/assets/a.png' : '/srv/repo/media/a.png';
+  window.cactuscodeDesktop = {
     connection: { kind: 'ssh' },
     resolveLocalPaths: async (paths) => {
       calls.resolved.push(...paths);
@@ -27,7 +27,7 @@ function serverWindow(t, { grant = false } = {}) {
         ? [
             {
               absolutePath: paths[0],
-              projectPath: '/root/.mixdog-remote/user-data/media/assets',
+              projectPath: '/root/.cactuscode-remote/user-data/media/assets',
               relPath: 'a.png',
               accessToken: 'grant-1',
               dir: false,
@@ -58,7 +58,7 @@ function serverWindow(t, { grant = false } = {}) {
   t.after(() => {
     window.removeEventListener(SERVER_FILE_REVEAL_EVENT, onReveal);
     overrideConfirmAction(null);
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   });
   return { api, calls, assetPath };
 }
@@ -91,7 +91,7 @@ test('a server window copies the server path of an asset outside any Project', a
 
 test("a local window keeps opening Studio assets with this PC's apps", async (t) => {
   const { api, calls } = serverWindow(t);
-  window.mixdogDesktop.connection = { kind: 'local' };
+  window.cactuscodeDesktop.connection = { kind: 'local' };
   await openMediaAssetFromWindow(api, 'asset-1');
   await openMediaFolderFromWindow(api, 'asset-1');
   assert.deepEqual(calls.local, [

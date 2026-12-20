@@ -102,7 +102,7 @@ export function useAppSubmitRouting({
   // biome-ignore lint/correctness/useExhaustiveDependencies: refs and stable setters are read at call time; the listed callbacks are the only inputs that change the identity
   const submitFromRoute = useCallback(
     async (route: SubmitRoute, content: DesktopPromptContent, options?: DesktopSubmitOptions): Promise<unknown> => {
-      const host = window.mixdogDesktop;
+      const host = window.cactuscodeDesktop;
       if (!host) return false;
       const routeSelection = route.selection;
       const draftKey = routeSelection.kind === 'new' ? navigationKey(routeSelection) : '';
@@ -231,7 +231,7 @@ export function useAppSubmitRouting({
   const paneSessionSubmitCache = useRef(new Map<string, SubmitFn>());
   const paneSubmitFor = (sessionId: string) =>
     cachedSubmit(paneSessionSubmitCache.current, sessionId, async (content, options) => {
-      const host = window.mixdogDesktop;
+      const host = window.cactuscodeDesktop;
       if (!host) return false;
       return await host.submitToSession(sessionId, content, options);
     });

@@ -1,7 +1,7 @@
 export type ChatTextSize = 'small' | 'default' | 'large' | 'extra-large';
 
-const CHAT_TEXT_SIZE_KEY = 'mixdog.desktop.chat-text-size.v1';
-const CHANGE_EVENT = 'mixdog:chat-text-size-changed';
+const CHAT_TEXT_SIZE_KEY = 'cactuscode.desktop.chat-text-size.v1';
+const CHANGE_EVENT = 'cactuscode:chat-text-size-changed';
 const CHAT_SCALE_PROPERTY = '--mx-chat-scale';
 
 export const CHAT_TEXT_SCALES: Readonly<Record<ChatTextSize, number>> = {

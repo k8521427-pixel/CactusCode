@@ -126,7 +126,7 @@ test('native boot keeps the mounted content inert until its ready frame, with bo
 
 test('remote boot cannot bypass connection or hydration and renders no connection card', async (t) => {
   const view = harness(t);
-  window.mixdogRemoteServer = 'https://mixdog.test';
+  window.cactuscodeRemoteServer = 'https://cactuscode.test';
   const { DesktopBootGate } = await import('./PaneSurfaceGate.tsx');
   const { _resetBootMetricsForTest } = await import('./boot-metrics.ts');
   const { setRemoteConnectionState } = await import('./remote-connection-state.ts');
@@ -165,16 +165,16 @@ test('remote boot cannot bypass connection or hydration and renders no connectio
 
 test('failed remote snapshot stays unhydrated and recovers on connection without remounting', async (t) => {
   const view = harness(t);
-  window.mixdogRemoteServer = 'https://mixdog.test';
+  window.cactuscodeRemoteServer = 'https://cactuscode.test';
   const { useDesktopState } = await import('./app-desktop-state.ts');
   const { setRemoteConnectionState } = await import('./remote-connection-state.ts');
   let calls = 0;
   const recovered = Promise.withResolvers();
-  window.mixdogDesktop.getSnapshot = () => {
+  window.cactuscodeDesktop.getSnapshot = () => {
     calls++;
     return calls === 1 ? Promise.reject(new Error('Host offline')) : recovered.promise;
   };
-  window.mixdogDesktop.subscribeState = () => () => {};
+  window.cactuscodeDesktop.subscribeState = () => () => {};
   function Probe() {
     const { hydrated, error } = useDesktopState();
     return React.createElement('output', { 'data-hydrated': String(hydrated) }, error);
@@ -196,15 +196,15 @@ test('failed remote snapshot stays unhydrated and recovers on connection without
 
 test('a snapshot read cut off by a dropped connection is read again once connected', async (t) => {
   const view = harness(t);
-  window.mixdogRemoteServer = 'https://mixdog.test';
+  window.cactuscodeRemoteServer = 'https://cactuscode.test';
   const { useDesktopState } = await import('./app-desktop-state.ts');
   const { remoteConnectionInterruptedError, setRemoteConnectionState } = await import('./remote-connection-state.ts');
   let calls = 0;
-  window.mixdogDesktop.getSnapshot = () => {
+  window.cactuscodeDesktop.getSnapshot = () => {
     calls++;
     return calls === 1 ? Promise.reject(remoteConnectionInterruptedError()) : Promise.resolve({ sessionId: '' });
   };
-  window.mixdogDesktop.subscribeState = () => () => {};
+  window.cactuscodeDesktop.subscribeState = () => () => {};
   function Probe() {
     const { hydrated } = useDesktopState();
     return React.createElement('output', { 'data-hydrated': String(hydrated) });
@@ -267,11 +267,11 @@ test('start screen preference defaults to a projectless draft on desktop and to 
   harness(t);
   const { setStartupView } = await import('./startup-view-preference.ts');
   window.sessionStorage.clear();
-  window.localStorage.removeItem('mixdog.desktop.startup-view.v1');
+  window.localStorage.removeItem('cactuscode.desktop.startup-view.v1');
   const { startsOnProjectlessDraft: phoneLaunch } = await import('./startup-view-preference.ts?phone');
   assert.equal(phoneLaunch(), false, 'the phone and web clients keep reopening their last conversation');
-  const previousDesktop = window.mixdogDesktop;
-  window.mixdogDesktop = { ...previousDesktop, bootContext: { bootId: 'boot-test' } };
+  const previousDesktop = window.cactuscodeDesktop;
+  window.cactuscodeDesktop = { ...previousDesktop, bootContext: { bootId: 'boot-test' } };
   try {
     window.sessionStorage.clear();
     const { startsOnProjectlessDraft: firstLaunch } = await import('./startup-view-preference.ts?default');
@@ -281,7 +281,7 @@ test('start screen preference defaults to a projectless draft on desktop and to 
     const { startsOnProjectlessDraft: relaunch } = await import('./startup-view-preference.ts?launch');
     assert.equal(relaunch(), false, 'a launch set to the last working position resumes it');
   } finally {
-    window.mixdogDesktop = previousDesktop;
+    window.cactuscodeDesktop = previousDesktop;
   }
 });
 

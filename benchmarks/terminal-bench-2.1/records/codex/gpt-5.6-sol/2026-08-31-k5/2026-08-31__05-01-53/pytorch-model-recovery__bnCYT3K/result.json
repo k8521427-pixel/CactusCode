@@ -2,7 +2,7 @@
     "id": "5f73e4ce-e271-41f2-b0d3-76bbbbbe75ac",
     "task_name": "terminal-bench/pytorch-model-recovery",
     "trial_name": "pytorch-model-recovery__bnCYT3K",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/pytorch-model-recovery__bnCYT3K",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/pytorch-model-recovery__bnCYT3K",
     "task_id": {
         "org": "terminal-bench",
         "name": "pytorch-model-recovery",

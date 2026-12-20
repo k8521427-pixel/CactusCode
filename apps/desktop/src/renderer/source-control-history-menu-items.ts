@@ -15,7 +15,7 @@ export function createHistoryMenuItems({
   guarded,
   commitActions,
 }: {
-  api: Window['mixdogDesktop'];
+  api: Window['cactuscodeDesktop'];
   ctx: Parameters<typeof copyText>[0];
   status: DesktopGitStatus | null;
   conflictCount: number;

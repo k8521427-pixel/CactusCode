@@ -2,7 +2,7 @@
     "id": "59f36304-e6a1-4b59-856f-0e90444cb602",
     "task_name": "terminal-bench/qemu-alpine-ssh",
     "trial_name": "qemu-alpine-ssh__MxjLg2u",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/qemu-alpine-ssh__MxjLg2u",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/qemu-alpine-ssh__MxjLg2u",
     "task_id": {
         "org": "terminal-bench",
         "name": "qemu-alpine-ssh",

@@ -9,7 +9,7 @@ import {
 } from './electron-harness.mjs';
 
 await withTempWorkspace(
-  'mixdog-cookie-persistence-',
+  'cactuscode-cookie-persistence-',
   async (staging) => {
     const entry = join(staging, 'cookie-persistence.mjs');
     await bundleElectronEntry({
@@ -18,8 +18,8 @@ await withTempWorkspace(
     });
     for (const phase of ['write', 'read']) {
       const env = electronProcessEnv({
-        MIXDOG_COOKIE_PERSISTENCE_TEST_ROOT: join(staging, 'profile'),
-        MIXDOG_COOKIE_PERSISTENCE_TEST_PHASE: phase,
+        CACTUSCODE_COOKIE_PERSISTENCE_TEST_ROOT: join(staging, 'profile'),
+        CACTUSCODE_COOKIE_PERSISTENCE_TEST_PHASE: phase,
       });
       const child = spawnElectron(entry, { env });
       const code = await waitForChildExit(child, {

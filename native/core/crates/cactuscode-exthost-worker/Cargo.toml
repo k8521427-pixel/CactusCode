@@ -1,0 +1,94 @@
+[package]
+name = "cactuscode-exthost-worker"
+version = "0.0.0"
+edition.workspace = true
+publish.workspace = true
+autotests = false
+
+[lints]
+workspace = true
+
+[features]
+# The scripted worker the pool tests drive (`ext_worker_dev`).
+test-support = ["cactuscode-rt/test-support"]
+
+[[bin]]
+name = "ext_worker_dev"
+path = "src/bin/ext_worker_dev.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+
+[dependencies]
+base64 = { workspace = true }
+bytes = { workspace = true }
+dunce = { workspace = true }
+cactuscode-fonts = { workspace = true }
+cactuscode-fsio = { workspace = true }
+cactuscode-imaging = { workspace = true }
+cactuscode-js = { workspace = true }
+cactuscode-office-base = { workspace = true }
+cactuscode-office-com = { workspace = true }
+cactuscode-office-pdf = { workspace = true }
+cactuscode-ooxml = { workspace = true }
+cactuscode-ooxml-text = { workspace = true }
+cactuscode-pdf = { workspace = true }
+cactuscode-rt = { workspace = true }
+cactuscode-skill-scripts = { workspace = true }
+reqwest = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "sync", "time", "io-util", "io-std", "fs", "macros", "process"] }
+tokio-util = { workspace = true }
+cactuscode-workspace-hack = { version = "0.1", path = "../cactuscode-workspace-hack" }
+async-trait = { workspace = true }
+cactuscode-core-api = { workspace = true }
+cactuscode-office = { workspace = true }
+cactuscode-office-author = { workspace = true }
+cactuscode-office-design = { workspace = true }
+cactuscode-office-quality = { workspace = true }
+cactuscode-raster = { workspace = true }
+
+[target.'cfg(unix)'.dependencies]
+libc = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_System_Console",
+    "Win32_System_Threading",
+] }
+
+[dev-dependencies]
+cactuscode-exthost = { workspace = true, features = ["test-support"] }
+cactuscode-protocol = { workspace = true }
+cactuscode-rt = { workspace = true, features = ["test-support", "virtual-clock"] }
+cactuscode-testkit = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "macros", "io-util", "sync", "time"] }
+# Every workspace crate this crate's tests build, with its test-only features, so a test build has one feature set
+# whatever packages are selected (<build-tools>\unify-test-features.py).
+fancy-regex = { workspace = true, features = ["probe"] }
+cactuscode-agent = { workspace = true, features = ["test-support"] }
+cactuscode-ai = { workspace = true, features = ["count-work", "replay-bytes", "test-support", "virtual-clock"] }
+cactuscode-browser-engine = { workspace = true, features = ["test-support"] }
+cactuscode-core-api = { workspace = true, features = ["mock"] }
+cactuscode-core-base = { workspace = true, features = ["test-support"] }
+cactuscode-exthost-worker = { path = ".", features = ["test-support"] }
+cactuscode-fsio = { workspace = true, features = ["elide-syncs"] }
+cactuscode-js = { workspace = true, features = ["prefilter-probe"] }
+cactuscode-mcp = { workspace = true, features = ["test-support"] }
+cactuscode-office-com = { workspace = true, features = ["test-support"] }
+cactuscode-scm = { workspace = true, features = ["write-queue-hook"] }
+cactuscode-secrets = { workspace = true, features = ["count-work", "test-support"] }
+cactuscode-skill-scripts = { workspace = true, features = ["test-support"] }
+cactuscode-spawn = { workspace = true, features = ["core", "core-test", "lease-clock", "scripted-shell"] }
+cactuscode-store = { workspace = true, features = ["crash-hook", "test-support"] }
+cactuscode-tools = { workspace = true, features = ["policy-observer", "test-support"] }
+cactuscode-workspace = { workspace = true, features = ["count-jobs", "kill-points", "replay-controls", "test-support"] }
+cactuscode-image-egress = { workspace = true, features = ["test-support"] }
+cactuscode-imaging = { workspace = true, features = ["test-support"] }
+cactuscode-graph-host = { workspace = true, features = ["test-support"] }

@@ -53,7 +53,7 @@
   outline: 2px solid var(--mx-border-strong, var(--mx-focus));
   outline-offset: 1px;
 }
-.network-proxy-row .mixdog-settings__row-desc code {
+.network-proxy-row .cactuscode-settings__row-desc code {
   color: var(--mx-text);
   font: 12.5px var(--mx-font-mono, Consolas, monospace);
 }

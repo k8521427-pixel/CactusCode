@@ -6,7 +6,7 @@ import { installTestDom } from '../test-support/test-dom.mjs';
 // react-dom reads the DOM at load time (input-event support), so the window must exist first.
 const { restore } = installTestDom(null, {
   html: '<!doctype html><html><body><main></main></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'HTMLInputElement', 'HTMLTextAreaElement', 'Event', 'MouseEvent', 'Node', 'Element'],
   actEnvironment: false,
 });
@@ -39,11 +39,11 @@ test('an unsafe fallback store shows the repair hint and the folder in the keych
   const alert = await renderWithKeychain(t, {
     state: 'unsafe-store',
     message: 'Repair the secrets folder permissions (chmod 700 / chmod 600) or save the key again.',
-    path: '/home/u/.mixdog/secrets',
+    path: '/home/u/.cactuscode/secrets',
   });
   assert.equal(alert.getAttribute('data-keychain-state'), 'unsafe-store');
   assert.ok(alert.textContent.includes('chmod 700'));
-  assert.equal(alert.querySelector('code').textContent, '/home/u/.mixdog/secrets');
+  assert.equal(alert.querySelector('code').textContent, '/home/u/.cactuscode/secrets');
   assert.equal(alert.querySelector('button'), null);
 });
 

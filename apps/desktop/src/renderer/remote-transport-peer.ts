@@ -573,7 +573,7 @@ const carrierSend = (s: PeerState, path: Path, kind: 'app' | 'control', message:
     s.directBytesSent += message.byteLength;
     if (kind === 'app' && !s.directCarried) {
       s.directCarried = true;
-      s.options.log(`[mixdog-remote-transport] carrying path=${(path as Direct).turn ? 'turn' : 'direct'}`);
+      s.options.log(`[cactuscode-remote-transport] carrying path=${(path as Direct).turn ? 'turn' : 'direct'}`);
     }
   }
   s.bytesSent += message.byteLength;
@@ -825,7 +825,7 @@ const promote = (s: PeerState, d: Direct, now: number): void => {
   s.receiver.carrierChanged(now);
   s.ackPending = true;
   s.reason = 'channel-open';
-  s.options.log(`[mixdog-remote-transport] path=${d.turn ? 'turn' : 'direct'} reason=channel-open`);
+  s.options.log(`[cactuscode-remote-transport] path=${d.turn ? 'turn' : 'direct'} reason=channel-open`);
   // What the relay still holds unacknowledged goes again on the direct path; its relay copies arrive as duplicates the
   // receiver drops. A TURN path runs through the same host as the relay: a copy there buys nothing.
   if (!d.turn) s.sender.carrierFailed(s.relayPath.carrier, now, 0);
@@ -845,7 +845,7 @@ const toRelay = (s: PeerState, now: number, why: RemoteTransportPathReason): voi
   s.receiver.carrierChanged(now);
   s.ackPending = true;
   s.reason = why;
-  s.options.log(`[mixdog-remote-transport] path=relay reason=${why}`);
+  s.options.log(`[cactuscode-remote-transport] path=relay reason=${why}`);
   ack(s, now);
   flush(s);
 };
@@ -895,7 +895,7 @@ const closePeer = (
 /** A failure this side saw: the PC hears why (on the relay), the peer closes. */
 const failDirect = (s: PeerState, d: Direct, why: RemoteTransportCloseReason, detail?: string): void => {
   if (s.direct !== d) return;
-  s.options.log(`[mixdog-remote-transport] closing ${d.connectionId}: ${why}${detail ? ` (${detail})` : ''}`);
+  s.options.log(`[cactuscode-remote-transport] closing ${d.connectionId}: ${why}${detail ? ` (${detail})` : ''}`);
   control(
     s,
     {
@@ -961,7 +961,7 @@ const bindChannel = (s: PeerState, d: Direct, ch: RTCDataChannel): void => {
 
 const addCandidate = (s: PeerState, d: Direct, candidate: RTCIceCandidateInit | null): void => {
   addIceCandidate(d.pc, d, candidate, (error) => {
-    s.options.log(`[mixdog-remote-transport] candidate refused: ${String(error)}`);
+    s.options.log(`[cactuscode-remote-transport] candidate refused: ${String(error)}`);
   });
 };
 
@@ -1035,7 +1035,7 @@ const signal = (s: PeerState, message: RemoteTransportSignal, now: number): void
   if (!d || d.connectionId !== message.connectionId || message.generation !== d.generation) return;
   if (message.t === 'candidate') addCandidate(s, d, message.candidate);
   else if (message.t === 'close') {
-    s.options.log(`[mixdog-remote-transport] closed by the PC ${d.connectionId}: ${message.reason}`);
+    s.options.log(`[cactuscode-remote-transport] closed by the PC ${d.connectionId}: ${message.reason}`);
     closePeer(s, d, PATH_REASONS[message.reason] ?? 'channel-failed');
   }
 };
@@ -1391,7 +1391,7 @@ function closeSession(s: PeerState, told: RemoteTransportSignalRef | null = null
   s.held = null;
   wakeRoom(s);
   s.options.log(
-    `[mixdog-remote-transport] ended tx=${s.bytesSent} rx=${s.bytesReceived}` +
+    `[cactuscode-remote-transport] ended tx=${s.bytesSent} rx=${s.bytesReceived}` +
       ` direct-tx=${s.directBytesSent} direct-rx=${s.directBytesReceived}`
   );
 }
@@ -1477,7 +1477,7 @@ const resumeRelay = (s: PeerState): void => {
   s.hiddenSeen = false;
   s.receiver.carrierChanged(now);
   s.ackPending = true;
-  s.options.log('[mixdog-remote-transport] path=relay reason=resumed');
+  s.options.log('[cactuscode-remote-transport] path=relay reason=resumed');
   ack(s, now);
   flush(s);
 };

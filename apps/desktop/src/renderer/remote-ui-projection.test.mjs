@@ -20,7 +20,7 @@ function withGlobals(values, run) {
 
 test('remote host detection follows the shim, not the user agent', () => {
   const electron = { userAgent: 'Mozilla/5.0 Electron/40.8.4' };
-  withGlobals({ window: { mixdogRemoteServer: 'https://relay.test' }, navigator: electron }, () => {
+  withGlobals({ window: { cactuscodeRemoteServer: 'https://relay.test' }, navigator: electron }, () => {
     assert.equal(isRemoteHostRenderer(), true);
     assert.equal(isElectronRenderer(), true);
     assert.equal(isNativeDesktopWindow(), false);
@@ -29,7 +29,7 @@ test('remote host detection follows the shim, not the user agent', () => {
     assert.equal(isRemoteHostRenderer(), false);
     assert.equal(isElectronRenderer(), false);
   });
-  withGlobals({ window: { mixdogDesktop: { bootContext: { bootId: 'b' } } }, navigator: electron }, () => {
+  withGlobals({ window: { cactuscodeDesktop: { bootContext: { bootId: 'b' } } }, navigator: electron }, () => {
     assert.equal(isNativeDesktopWindow(), true);
   });
 });

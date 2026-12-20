@@ -25,7 +25,7 @@ const EXISTING = new Set([
 async function mentionStates(t) {
   const { dom, root } = installTestDom(t, { rootId: 'root' });
   const answers = [];
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     statProjectFile: (_project, path) =>
       new Promise((resolve, reject) => {
         answers.push(() =>

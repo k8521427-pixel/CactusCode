@@ -19,7 +19,7 @@ window.matchMedia ??= () => ({ matches: false, addEventListener() {}, removeEven
 
 let host = { newTaskDefault: 'branch', branchPrefix: 'team/', sizeWarnBytes: 1024 ** 3, autoCleanup: false };
 let reads = 0;
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   invokeCapability: async ({ capability }) => {
     assert.equal(capability, 'getWorktreeSettings');
     reads++;
@@ -100,8 +100,8 @@ test('the branch example follows a custom prefix while it is typed, before it is
   const example = () =>
     document
       .querySelector('[role="combobox"][aria-label="Branch prefix"]')
-      ?.closest('.mixdog-settings__row')
-      ?.querySelector('.mixdog-settings__row-desc')?.textContent ?? '';
+      ?.closest('.cactuscode-settings__row')
+      ?.querySelector('.cactuscode-settings__row-desc')?.textContent ?? '';
   try {
     await act(async () => root.render(React.createElement(WorktreeSettings, { active: false })));
     await settle();

@@ -2,7 +2,7 @@
     "id": "04dbbfb1-c2b3-41aa-8b6c-0fd0c6dc2e88",
     "task_name": "terminal-bench/sparql-university",
     "trial_name": "sparql-university__WoNA68Y",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-codex-sol61-xhigh-full/2026-10-15__13-09-29/sparql-university__WoNA68Y",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-codex-sol61-xhigh-full/2026-10-15__13-09-29/sparql-university__WoNA68Y",
     "task_id": {
         "org": "terminal-bench",
         "name": "sparql-university",

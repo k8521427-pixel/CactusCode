@@ -560,7 +560,7 @@ const PROJECT_REFERENCE_KEYS = ['projects'] as const;
 // Inbound-webhooks panel (rail -> Webhooks): the Schedules grammar — a
 // compact session-panel list with search, drag reorder, and a popup editor.
 export function WebhooksPane({
-  api = window.mixdogDesktop,
+  api = window.cactuscodeDesktop,
   active = true,
   runningNames,
 }: {
@@ -604,7 +604,7 @@ export function WebhooksPane({
   const busy = Boolean(pending) || loading;
 
   const webhooks = rows(setup.webhooks);
-  const [sort, setSort] = useSortChoice<WebhookSort>('mixdog.sidebar-sort.webhooks.v1', WEBHOOK_SORTS, 'recent');
+  const [sort, setSort] = useSortChoice<WebhookSort>('cactuscode.sidebar-sort.webhooks.v1', WEBHOOK_SORTS, 'recent');
   const [runningName, setRunningName] = useState('');
   // "Run now" re-runs the latest received event in the owner bot's chat.
   const runNow = async (name: string) => {

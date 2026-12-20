@@ -46,7 +46,7 @@ function reset(settings) {
 reset({});
 // Every answer the host gave; `settle` waits for them.
 const answers = [];
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   invokeCapability: (request) => {
     const answer = answerCapability(request);
     answers.push(answer);
@@ -77,9 +77,9 @@ const settle = () => act(async () => void (await Promise.allSettled(answers.spli
 const select = () => document.querySelector('.network-proxy-select');
 const row = (title) =>
   [...document.querySelectorAll('.network-proxy-row')].find(
-    (el) => el.querySelector('.mixdog-settings__row-title')?.textContent === title
+    (el) => el.querySelector('.cactuscode-settings__row-title')?.textContent === title
   );
-const desc = (title) => row(title)?.querySelector('.mixdog-settings__row-desc')?.textContent ?? '';
+const desc = (title) => row(title)?.querySelector('.cactuscode-settings__row-desc')?.textContent ?? '';
 const input = (title) => row(title)?.querySelector('input');
 const type = (el, text) =>
   act(async () => {

@@ -82,7 +82,7 @@ function publish(patch: Partial<Pick<NotificationSnapshot, 'overrides' | 'scope'
 
 /** Re-read the override list and this device's scope. */
 export async function refreshConversationNotifications(): Promise<void> {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   if (isSshConnectionWindow() || !api?.listConversationNotifications) return;
   const mine = ++refreshSeq;
   const [overrides, preferences] = await Promise.allSettled([
@@ -131,7 +131,7 @@ export const notificationSnapshot = () => snapshot;
 export const conversationNotificationsAvailable = () =>
   !isSshConnectionWindow() &&
   typeof window !== 'undefined' &&
-  typeof window.mixdogDesktop?.setConversationNotification === 'function';
+  typeof window.cactuscodeDesktop?.setConversationNotification === 'function';
 
 /** A session's overrides apply in this order: the session, its room, its bot. */
 function chainOf(target: NotificationTarget): NotificationTarget[] {
@@ -188,7 +188,7 @@ export async function setConversationNotification(
   target: NotificationTarget,
   setting: ConversationNotificationSetting
 ): Promise<void> {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   if (isSshConnectionWindow() || !api?.setConversationNotification) return;
   try {
     const overrides = await api.setConversationNotification(target, setting);

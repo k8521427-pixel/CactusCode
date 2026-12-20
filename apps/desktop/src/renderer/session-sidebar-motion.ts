@@ -8,7 +8,7 @@ import type { SidebarStatusPlacement } from './session-sidebar-status-groups';
 /** Dispatched on the Sessions scroller whenever active category FLIP
  *  animations finish or are cancelled, so any deferred layout measurement
  *  (such as virtualized row geometry) replays on clean layout coordinates. */
-export const SIDEBAR_MOTION_SETTLED_EVENT = 'mixdog:sidebar-motion-settled';
+export const SIDEBAR_MOTION_SETTLED_EVENT = 'cactuscode:sidebar-motion-settled';
 
 const DURATION_MS = 180;
 const EASING = 'cubic-bezier(0.2, 0.8, 0.2, 1)';

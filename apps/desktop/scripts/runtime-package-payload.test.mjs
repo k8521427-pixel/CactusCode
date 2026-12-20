@@ -8,10 +8,10 @@ import { fastRuntimeMarker, prepareFastRuntimeCode } from './prepare-fast-runtim
 import { copyRuntimePackagePayload } from './runtime-package-payload.mjs';
 
 async function fixture(context) {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-runtime-payload-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-runtime-payload-'));
   context.after(() => rm(root, { recursive: true, force: true }));
   await mkdir(join(root, 'src'), { recursive: true });
-  await writeFile(join(root, 'package.json'), '{"name":"mixdog"}');
+  await writeFile(join(root, 'package.json'), '{"name":"cactuscode"}');
   await writeFile(join(root, 'src', 'entry.mjs'), 'export const ready = true;');
   return {
     root,
@@ -34,7 +34,7 @@ test('FastDirect replaces stale runtime files and emits the new dependency ident
   const destination = join(root, 'fast-runtime-code');
   const stale = ['src/rules/agent/99-stale-agent.md', 'src/runtime/stale-module.mjs'];
   for (const relative of stale) {
-    const target = join(destination, 'node_modules', 'mixdog', relative);
+    const target = join(destination, 'node_modules', 'cactuscode', relative);
     await mkdir(join(target, '..'), { recursive: true });
     await writeFile(target, 'stale runtime content');
   }
@@ -46,7 +46,7 @@ test('FastDirect replaces stale runtime files and emits the new dependency ident
     destination,
   });
 
-  const marker = JSON.parse(await readFile(join(destination, '.mixdog-fast-runtime.json'), 'utf8'));
+  const marker = JSON.parse(await readFile(join(destination, '.cactuscode-fast-runtime.json'), 'utf8'));
   assert.deepEqual(
     marker,
     fastRuntimeMarker({
@@ -55,10 +55,10 @@ test('FastDirect replaces stale runtime files and emits the new dependency ident
     })
   );
   assert.equal(
-    await readFile(join(destination, 'node_modules', 'mixdog', 'src', 'entry.mjs'), 'utf8'),
+    await readFile(join(destination, 'node_modules', 'cactuscode', 'src', 'entry.mjs'), 'utf8'),
     'export const ready = true;'
   );
   for (const relative of stale) {
-    await assert.rejects(access(join(destination, 'node_modules', 'mixdog', relative)), { code: 'ENOENT' });
+    await assert.rejects(access(join(destination, 'node_modules', 'cactuscode', relative)), { code: 'ENOENT' });
   }
 });

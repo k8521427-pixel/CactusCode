@@ -41,7 +41,7 @@ import type {
   SentClaim,
   StreamPosition,
 } from './api.ts';
-import type { FeedHeadsResponse, OpStatusEntry } from '@mixdog/protocol';
+import type { FeedHeadsResponse, OpStatusEntry } from '@cactuscode/protocol';
 import { DEFAULT_LADDER, WIRE } from './api.ts';
 import { isKnownNotification, isOfferedRequest, isScopedMethod, isSectionMethod, methodInfo } from './method-table.ts';
 import { createLinkLog } from './link-log.mjs';

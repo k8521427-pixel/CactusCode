@@ -24,7 +24,7 @@ async function mount(t, text, configure = () => {}, session = '') {
     this.open = false;
     this.dispatchEvent(new dom.window.Event('close'));
   };
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     listProjects: async () => [{ path: PROJECT, name: 'conversation' }],
     statProjectFile: async (_project, path) => {
       if (FILES.includes(path)) return { size: 10, mtimeMs: 1 };
@@ -38,13 +38,13 @@ async function mount(t, text, configure = () => {}, session = '') {
     },
     previewProjectFile: async (_project, path) => {
       if (path === 'output/broken.png') throw new Error('unsupported');
-      return { url: `mixdog-media://preview/token/${path}`, kind: 'image', mime: 'image/png' };
+      return { url: `cactuscode-media://preview/token/${path}`, kind: 'image', mime: 'image/png' };
     },
     openFilePath: async (...args) => {
       local.push(args);
     },
   };
-  configure(dom.window.mixdogDesktop);
+  configure(dom.window.cactuscodeDesktop);
   const tree = React.createElement(
     MarkdownSessionContext.Provider,
     { value: session },
@@ -78,7 +78,7 @@ test('a local image becomes a thumbnail rendered with <img>, svg included', asyn
   const thumbs = [...f.doc.querySelectorAll('button.markdown-local-image img')];
   assert.deepEqual(
     thumbs.map((img) => img.getAttribute('src')),
-    ['mixdog-media://preview/token/output/a.png', 'mixdog-media://preview/token/output/b.svg']
+    ['cactuscode-media://preview/token/output/a.png', 'cactuscode-media://preview/token/output/b.svg']
   );
   assert.equal(f.doc.querySelector('a'), null);
   assert.equal(f.doc.querySelector('svg, iframe'), null);
@@ -115,7 +115,7 @@ test("an image mounted again holds its picture's box until the picture has loade
   await settleLookups();
   assert.equal(
     f.doc.querySelector('.markdown-local-image img')?.getAttribute('src'),
-    'mixdog-media://preview/token/output/a.png'
+    'cactuscode-media://preview/token/output/a.png'
   );
   assert.equal(heldBox(f), 'width: 360px; height: 203px;', 'held while the picture loads');
   await loadPicture(f);
@@ -174,7 +174,7 @@ test('a lookup that settles after its image is gone shows in no later mount', as
           ? Promise.reject(new Error('ENOENT'))
           : new Promise((resolve) => {
               settleLate = () =>
-                resolve({ url: `mixdog-media://preview/late/${path}`, kind: 'image', mime: 'image/png' });
+                resolve({ url: `cactuscode-media://preview/late/${path}`, kind: 'image', mime: 'image/png' });
             });
     },
     'box-late'
@@ -196,7 +196,7 @@ test('an image mounted again paints no URL an earlier mount resolved', async (t)
     '![chart](output/a.png)',
     (api) => {
       api.previewProjectFile = async (_project, path) => ({
-        url: `mixdog-media://preview/${token}/${path}`,
+        url: `cactuscode-media://preview/${token}/${path}`,
         kind: 'image',
         mime: 'image/png',
       });
@@ -211,7 +211,7 @@ test('an image mounted again paints no URL an earlier mount resolved', async (t)
   await settleLookups();
   assert.equal(
     f.doc.querySelector('.markdown-local-image img')?.getAttribute('src'),
-    'mixdog-media://preview/second/output/a.png'
+    'cactuscode-media://preview/second/output/a.png'
   );
 });
 
@@ -257,7 +257,7 @@ test('an image outside the Project is resolved for the conversation that links i
   );
   assert.equal(
     f.doc.querySelector('.markdown-local-image img')?.getAttribute('src'),
-    'mixdog-media://preview/token/out.png'
+    'cactuscode-media://preview/token/out.png'
   );
 });
 
@@ -267,7 +267,7 @@ test('a picture that fails to load gives way for itself alone: the next URL is s
   const f = await mount(t, '![a](output/a.png)\n\n![d](output/d.png)', (api) => {
     // d.png's preview is a small data URL: it is also the copy kept of it.
     api.previewProjectFile = async (_project, path) => ({
-      url: path === 'output/d.png' ? kept : `mixdog-media://preview/${media}/${path}`,
+      url: path === 'output/d.png' ? kept : `cactuscode-media://preview/${media}/${path}`,
       kind: 'image',
       mime: 'image/png',
     });
@@ -277,16 +277,16 @@ test('a picture that fails to load gives way for itself alone: the next URL is s
     act(async () =>
       f.doc.querySelector(`.markdown-local-image img[src="${src}"]`).dispatchEvent(new f.dom.window.Event('error'))
     );
-  assert.deepEqual(sources(), ['mixdog-media://preview/1/output/a.png', kept]);
-  await fail('mixdog-media://preview/1/output/a.png');
+  assert.deepEqual(sources(), ['cactuscode-media://preview/1/output/a.png', kept]);
+  await fail('cactuscode-media://preview/1/output/a.png');
   assert.deepEqual(sources(), [kept], 'the image that failed shows its link');
   // A new media session: the image resolves again, to a URL that has not failed.
   media = 2;
   await act(async () => notifyMediaSessionChanged());
   await act(async () => new Promise((resolve) => setTimeout(resolve, 0)));
-  assert.deepEqual(sources(), ['mixdog-media://preview/2/output/a.png', kept]);
+  assert.deepEqual(sources(), ['cactuscode-media://preview/2/output/a.png', kept]);
   await fail(kept);
-  assert.deepEqual(sources(), ['mixdog-media://preview/2/output/a.png'], 'a kept copy that fails shows the link too');
+  assert.deepEqual(sources(), ['cactuscode-media://preview/2/output/a.png'], 'a kept copy that fails shows the link too');
   assert.deepEqual(
     [...f.doc.querySelectorAll('a')].map((link) => link.getAttribute('href')),
     ['output/d.png']
@@ -304,20 +304,20 @@ test('the lightbox navigates across the message images, zooms, pans and closes',
   const f = await mount(t, '![one](output/a.png)\n\n![two](output/b.svg)');
   assert.equal(f.doc.querySelector('dialog'), null);
   await f.press(f.doc.querySelector('button.markdown-local-image'));
-  assert.equal(dialogImage(f.doc).getAttribute('src'), 'mixdog-media://preview/token/output/a.png');
+  assert.equal(dialogImage(f.doc).getAttribute('src'), 'cactuscode-media://preview/token/output/a.png');
   assert.match(f.doc.querySelector('.image-lightbox-count').textContent, /1 \/ 2/);
 
   await f.press(button(f.doc, 'Next image'));
-  assert.equal(dialogImage(f.doc).getAttribute('src'), 'mixdog-media://preview/token/output/b.svg');
+  assert.equal(dialogImage(f.doc).getAttribute('src'), 'cactuscode-media://preview/token/output/b.svg');
   const dialog = f.doc.querySelector('dialog');
   const key = (name) =>
     act(async () => {
       dialog.dispatchEvent(new f.dom.window.KeyboardEvent('keydown', { key: name, bubbles: true, cancelable: true }));
     });
   await key('ArrowRight');
-  assert.equal(dialogImage(f.doc).getAttribute('src'), 'mixdog-media://preview/token/output/a.png');
+  assert.equal(dialogImage(f.doc).getAttribute('src'), 'cactuscode-media://preview/token/output/a.png');
   await key('ArrowLeft');
-  assert.equal(dialogImage(f.doc).getAttribute('src'), 'mixdog-media://preview/token/output/b.svg');
+  assert.equal(dialogImage(f.doc).getAttribute('src'), 'cactuscode-media://preview/token/output/b.svg');
 
   await f.press(button(f.doc, 'Zoom in'));
   assert.match(dialogImage(f.doc).style.transform, /scale\(1\.25\)/);
@@ -344,10 +344,10 @@ test('the lightbox navigates across the message images, zooms, pans and closes',
 
 test('on a paired device the lightbox drops the host-only default app and offers Download / Share', async (t) => {
   t.after(() => {
-    delete globalThis.window.mixdogRemoteServer;
+    delete globalThis.window.cactuscodeRemoteServer;
   });
   const f = await mount(t, '![one](output/a.png)', () => {
-    globalThis.window.mixdogRemoteServer = 'wss://relay.example';
+    globalThis.window.cactuscodeRemoteServer = 'wss://relay.example';
   });
   await f.press(f.doc.querySelector('button.markdown-local-image'));
   assert.equal(button(f.doc, 'Open in default app'), null);

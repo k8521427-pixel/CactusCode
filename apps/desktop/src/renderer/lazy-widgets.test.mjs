@@ -15,7 +15,7 @@ function intentHost(t) {
   const saved = { setTimeout: window.setTimeout, clearTimeout: window.clearTimeout };
   window.setTimeout = setTimeout;
   window.clearTimeout = clearTimeout;
-  window.__mixdogDesktopRevealed = true;
+  window.__cactuscodeDesktopRevealed = true;
   const loads = [];
   const savedLoad = widgets.editorPaneModule.load;
   widgets.editorPaneModule.load = () => {

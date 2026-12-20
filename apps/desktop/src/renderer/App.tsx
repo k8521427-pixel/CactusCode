@@ -15,7 +15,7 @@ export function App() {
   markBootStage('app-render');
   useLayoutEffect(() => {
     markBootStage('react-committed');
-    window.dispatchEvent(new Event('mixdog:react-committed'));
+    window.dispatchEvent(new Event('cactuscode:react-committed'));
   }, []);
   const shell = useAppWorkspaceShell();
   const nav = useAppNavigationShell(shell);

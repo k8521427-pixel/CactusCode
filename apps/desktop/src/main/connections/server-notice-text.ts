@@ -6,7 +6,7 @@
 const FIXED_BODIES: readonly string[] = [
   'A tool is waiting for your approval.',
   'The turn stopped with an error.',
-  'Mixdog is reconnecting automatically.',
+  'CactusCode is reconnecting automatically.',
   'Open the server window to reconnect.',
   'The server window is working again.',
 ];

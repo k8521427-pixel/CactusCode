@@ -93,7 +93,7 @@ export function useProjectEntryRename(options: ProjectEntryTabSyncOptions) {
         fromRel,
         toRel,
         unsavedError: (name) => t('Save or revert {{name}} before renaming it.', { name }),
-        commit: () => Promise.resolve(window.mixdogDesktop.renameProjectEntry?.(projectPath, relPath, newName)),
+        commit: () => Promise.resolve(window.cactuscodeDesktop.renameProjectEntry?.(projectPath, relPath, newName)),
       });
     },
     [retarget]
@@ -113,7 +113,7 @@ export function useProjectEntryMove(options: ProjectEntryTabSyncOptions) {
         fromRel,
         toRel,
         unsavedError: (unsavedName) => t('Save or revert {{name}} before moving it.', { name: unsavedName }),
-        commit: () => Promise.resolve(window.mixdogDesktop.moveProjectEntry?.(projectPath, relPath, targetDirRel)),
+        commit: () => Promise.resolve(window.cactuscodeDesktop.moveProjectEntry?.(projectPath, relPath, targetDirRel)),
       });
     },
     [retarget]

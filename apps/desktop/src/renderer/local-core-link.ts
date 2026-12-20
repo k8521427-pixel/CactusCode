@@ -63,7 +63,7 @@ function createLocalCoreLinkStore(bridge: unknown): LocalCoreLinkStore {
 let shared: LocalCoreLinkStore | undefined;
 function store(): LocalCoreLinkStore {
   shared ??= createLocalCoreLinkStore(
-    typeof window === 'undefined' ? undefined : (window as { mixdogCorePort?: CorePortBridge }).mixdogCorePort
+    typeof window === 'undefined' ? undefined : (window as { cactuscodeCorePort?: CorePortBridge }).cactuscodeCorePort
   );
   return shared;
 }

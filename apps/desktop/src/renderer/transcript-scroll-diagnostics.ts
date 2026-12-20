@@ -1,12 +1,12 @@
 /**
  * Opt-in transcript scroll diagnostics, off by default. Enable from DevTools:
- *   window.__mixdogTranscriptScroll = true
+ *   window.__cactuscodeTranscriptScroll = true
  * or persist the flag:
- *   localStorage.setItem('mixdog.transcript-scroll-diagnostics', '1')
+ *   localStorage.setItem('cactuscode.transcript-scroll-diagnostics', '1')
  */
-type DiagnosticsHost = typeof globalThis & { __mixdogTranscriptScroll?: boolean };
+type DiagnosticsHost = typeof globalThis & { __cactuscodeTranscriptScroll?: boolean };
 
-const STORAGE_KEY = 'mixdog.transcript-scroll-diagnostics';
+const STORAGE_KEY = 'cactuscode.transcript-scroll-diagnostics';
 
 function diagnosticsHost(): DiagnosticsHost {
   return globalThis as DiagnosticsHost;
@@ -14,16 +14,16 @@ function diagnosticsHost(): DiagnosticsHost {
 
 // Resolved once at module load: the persisted flag has to be readable before
 // the first row measures. An explicit runtime flag always wins over storage.
-if (typeof window !== 'undefined' && diagnosticsHost().__mixdogTranscriptScroll === undefined) {
+if (typeof window !== 'undefined' && diagnosticsHost().__cactuscodeTranscriptScroll === undefined) {
   try {
-    if (window.localStorage.getItem(STORAGE_KEY) === '1') diagnosticsHost().__mixdogTranscriptScroll = true;
+    if (window.localStorage.getItem(STORAGE_KEY) === '1') diagnosticsHost().__cactuscodeTranscriptScroll = true;
   } catch {
     /* storage unavailable: diagnostics stay off */
   }
 }
 
 export function transcriptScrollDiagnosticsEnabled(): boolean {
-  return diagnosticsHost().__mixdogTranscriptScroll === true;
+  return diagnosticsHost().__cactuscodeTranscriptScroll === true;
 }
 
 let eventSink: ((event: string) => void) | null = null;

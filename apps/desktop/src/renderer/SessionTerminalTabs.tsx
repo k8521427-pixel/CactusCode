@@ -44,7 +44,7 @@ const ARROW_OFFSETS: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1 };
 /** The default shell's name as last detected, so a terminal opened before
  *  this run's detection answers already names it (no "Default shell" →
  *  "PowerShell" swap in the tab). */
-const DEFAULT_SHELL_LABEL_KEY = 'mixdog.desktop.terminal-default-shell-label.v1';
+const DEFAULT_SHELL_LABEL_KEY = 'cactuscode.desktop.terminal-default-shell-label.v1';
 
 function rememberedDefaultShellLabel(): string {
   try {

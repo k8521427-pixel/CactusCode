@@ -50,14 +50,14 @@ const groups = Object.fromEntries(
     { hash: `${name}-same`, newestMtimeMs: 10 },
   ])
 );
-const coreName = process.platform === 'win32' ? 'mixdogd.exe' : 'mixdogd';
-const askpassName = process.platform === 'win32' ? 'mixdog-askpass.exe' : 'mixdog-askpass';
+const coreName = process.platform === 'win32' ? 'cactusd.exe' : 'cactusd';
+const askpassName = process.platform === 'win32' ? 'cactuscode-askpass.exe' : 'cactuscode-askpass';
 groups.core = {
   ...groups.core,
-  files: { [coreName]: 'mixdogd-same', [askpassName]: 'askpass-same' },
+  files: { [coreName]: 'cactusd-same', [askpassName]: 'askpass-same' },
   templates: 'templates-same',
 };
-const installed = { coreExe: 'mixdogd-same', coreAskpass: 'askpass-same', coreTemplates: 'templates-same' };
+const installed = { coreExe: 'cactusd-same', coreAskpass: 'askpass-same', coreTemplates: 'templates-same' };
 const previous = {
   schemaVersion: 4,
   groups: Object.fromEntries(Object.entries(groups).map(([name, value]) => [name, { hash: value.hash }])),
@@ -70,15 +70,15 @@ test('ASAR API paths always use native separators', () => {
 });
 
 test('FastDirect identifies the installed runtime by its real files: the package ships no runtime archive', () => {
-  const modules = join('C:', 'Mixdog', 'resources', 'runtime.asar.unpacked', 'node_modules');
-  assert.deepEqual(fastDirectRuntimeIdentityFiles(join('C:', 'Mixdog', 'resources')), [
-    join(modules, 'mixdog', 'package.json'),
-    join(modules, 'mixdog-core-closure.json'),
+  const modules = join('C:', 'CactusCode', 'resources', 'runtime.asar.unpacked', 'node_modules');
+  assert.deepEqual(fastDirectRuntimeIdentityFiles(join('C:', 'CactusCode', 'resources')), [
+    join(modules, 'cactuscode', 'package.json'),
+    join(modules, 'cactuscode-core-closure.json'),
   ]);
 });
 
 test('FastDirect notices changed dependency bytes even when both runtime manifests are unchanged', async (t) => {
-  const resources = await mkdtemp(join(tmpdir(), 'mixdog-fast-runtime-hash-'));
+  const resources = await mkdtemp(join(tmpdir(), 'cactuscode-fast-runtime-hash-'));
   t.after(() => rm(resources, { recursive: true, force: true }));
   const modules = join(resources, 'runtime.asar.unpacked', 'node_modules');
   await mkdir(join(modules, 'dependency'), { recursive: true });
@@ -111,20 +111,20 @@ test('FastDirect shell applies the full package output exclusions', () => {
 });
 
 test('FastDirect fingerprints browser importer source and installed native tools', async (context) => {
-  assert.ok(targetInputs.runtime.some((path) => path.endsWith(join('native', 'mixdog-browser-import'))));
+  assert.ok(targetInputs.runtime.some((path) => path.endsWith(join('native', 'cactuscode-browser-import'))));
   // The secure-desktop helper ships in native-tools too: a crate change must
   // refresh the prepared runtime FastDirect installs.
-  assert.ok(targetInputs.runtimeDependencies.some((path) => path.endsWith(join('native', 'mixdog-secure-desktop'))));
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-fast-direct-native-tools-'));
+  assert.ok(targetInputs.runtimeDependencies.some((path) => path.endsWith(join('native', 'cactuscode-secure-desktop'))));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-fast-direct-native-tools-'));
   context.after(() => rm(root, { recursive: true, force: true }));
   const missingHash = await hashBrowserImportNativeTools(root);
-  await writeFile(join(root, 'mixdog-browser-import.exe'), 'fixture');
+  await writeFile(join(root, 'cactuscode-browser-import.exe'), 'fixture');
   const presentHash = await hashBrowserImportNativeTools(root);
   assert.notEqual(presentHash, missingHash);
 });
 
 test('FastDirect keeps Electron ESM entry points packed', async (context) => {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-fast-direct-asar-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-fast-direct-asar-'));
   context.after(() => rm(root, { recursive: true, force: true }));
   const staging = join(root, 'staging');
   const archive = join(root, 'app.asar');
@@ -173,16 +173,16 @@ test('a plan is current only while the core inputs it builds from are: sources, 
   assert.deepEqual(changedPlanGroups(planned, current()), []);
   assert.deepEqual(changedPlanGroups(planned, current({ sources: 'sources-new' })), ['core']);
   assert.deepEqual(changedPlanGroups(planned, current({ templates: 'templates-new' })), ['core']);
-  const binaryPlan = { ...planned, core: { ...planned.core, binary: 'mixdogd', hash: 'built' } };
+  const binaryPlan = { ...planned, core: { ...planned.core, binary: 'cactusd', hash: 'built' } };
   assert.deepEqual(changedPlanGroups(binaryPlan, current({ hash: 'built' })), []);
   assert.deepEqual(changedPlanGroups(binaryPlan, current({ hash: 'rebuilt' })), ['core']);
 
   // Read from a checkout: a Rust or a template edit is a different core input.
-  const base = await mkdtemp(join(tmpdir(), 'mixdog-core-inputs-'));
+  const base = await mkdtemp(join(tmpdir(), 'cactuscode-core-inputs-'));
   context.after(() => rm(base, { recursive: true, force: true }));
   const checkout = async (name, { rust, template }) => {
     const root = join(base, name);
-    const templates = join(root, 'native', 'core', 'crates', 'mixdog-office-design', 'assets', 'templates');
+    const templates = join(root, 'native', 'core', 'crates', 'cactuscode-office-design', 'assets', 'templates');
     await mkdir(join(root, 'native', 'core', 'src'), { recursive: true });
     await mkdir(templates, { recursive: true });
     await writeFile(join(root, 'native', 'core', 'src', 'lib.rs'), rust);
@@ -246,7 +246,7 @@ test('renderer-only change builds only renderer', () => {
 
 test('a core change swaps only the core; a runtime change swaps only the package root', () => {
   const coreGroups = structuredClone(groups);
-  coreGroups.core.files[coreName] = 'mixdogd-new';
+  coreGroups.core.files[coreName] = 'cactusd-new';
   const core = decidePlan({ previous, groups: coreGroups, installedMatches: true, installed });
   assert.deepEqual(core.targets, []);
   assert.equal(core.core, true);
@@ -293,23 +293,23 @@ test('an install this script did not deploy last is replaced completely', () => 
   assert.equal(decidePlan({ previous, groups, installedMatches: false }).full, true);
 });
 
-test('a prebuilt core is stamped with what mixdogd.d reads: vendored crates, the crates beside the workspace, include_str! targets', () => {
+test('a prebuilt core is stamped with what cactusd.d reads: vendored crates, the crates beside the workspace, include_str! targets', () => {
   const root = join('checkout');
   const inputs = coreInputs(root).map((path) => relative(root, path).replaceAll('\\', '/'));
   const covered = (file) => inputs.some((input) => file === input || file.startsWith(`${input}/`));
   for (const expected of [
     'native/core/Cargo.lock',
     'native/core/vendor/regress/src/lib.rs',
-    'native/core/crates/mixdog-cli/src/main.rs',
-    'native/mixdog-spawn/src/tasks.rs',
-    'native/mixdog-graph/rules/calls/bash.yml',
-    'native/mixdog-patch/src/lib.rs',
-    'native/mixdog-secure-desktop/src/protocol.rs',
+    'native/core/crates/cactuscode-cli/src/main.rs',
+    'native/cactuscode-spawn/src/tasks.rs',
+    'native/cactuscode-graph/rules/calls/bash.yml',
+    'native/cactuscode-patch/src/lib.rs',
+    'native/cactuscode-secure-desktop/src/protocol.rs',
     'src/defaults/agents.json',
     'src/runtime/shared/secret-search.json',
     'src/runtime/agent/orchestrator/tools/graph-manifest.json',
     'apps/desktop/src/shared/native-ui-catalogs.json',
-    'apps/desktop/build/mixdog.ico',
+    'apps/desktop/build/cactuscode.ico',
   ]) {
     assert.ok(covered(expected), expected);
   }
@@ -337,7 +337,7 @@ test('a deploy restarts the core when only its bytes, its package root or its re
 
 test('the core is swapped exactly when the built programs differ from the installed ones', () => {
   const with_ = (artifact) => ({ ...groups, core: { ...coreGroup(artifact), templates: 'templates-same' } });
-  const sameFiles = { [coreName]: 'mixdogd-same', [askpassName]: 'askpass-same' };
+  const sameFiles = { [coreName]: 'cactusd-same', [askpassName]: 'askpass-same' };
   const same = decidePlan({
     previous,
     groups: with_({ digest: 'digest-1', dir: 'a', files: sameFiles }),
@@ -363,7 +363,7 @@ test('what decides a core swap is the installed core, never a marker the last de
     true,
     'a build still running is not the installed core'
   );
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-core-binary-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-core-binary-'));
   context.after(() => rm(dir, { recursive: true, force: true }));
   await writeFile(join(dir, coreName), 'second binary');
   await writeFile(join(dir, askpassName), 'askpass');
@@ -385,11 +385,11 @@ test('an edit of the Office templates alone deploys the core group, which copies
   edited.core.templates = 'templates-edited';
   const plan = decidePlan({ previous, groups: edited, installedMatches: true, installed });
   assert.equal(plan.core, true);
-  assert.equal(deployKind({ ...plan, installed: { coreExe: 'mixdogd-same' } }), 'core');
+  assert.equal(deployKind({ ...plan, installed: { coreExe: 'cactusd-same' } }), 'core');
 });
 
 test('the templates are hashed with their contents, so an edited template is a different core group', async (context) => {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-templates-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-templates-'));
   context.after(() => rm(dir, { recursive: true, force: true }));
   await writeFile(join(dir, 'deck.pptx'), 'one');
   const before = await hashTree(dir);
@@ -399,7 +399,7 @@ test('the templates are hashed with their contents, so an edited template is a d
 });
 
 test('an Electron target is rebuilt when a file it bundled from outside its folders changed (the protocol client)', async (context) => {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-fast-bundle-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-fast-bundle-'));
   context.after(() => rm(root, { recursive: true, force: true }));
   const rel = 'packages/protocol-client/src/session-state.ts';
   await mkdir(join(root, 'packages', 'protocol-client', 'src'), { recursive: true });
@@ -418,13 +418,13 @@ test('an Electron target is rebuilt when a file it bundled from outside its fold
 
 test('developer scripts do not invalidate the packaged application', () => {
   const first = packagingManifestForFingerprint({
-    name: '@mixdog/desktop',
+    name: '@cactuscode/desktop',
     main: './out/main/index.js',
     scripts: { test: 'node --test one.test.mjs' },
     dependencies: { ws: '^8.21.1' },
   });
   const second = packagingManifestForFingerprint({
-    name: '@mixdog/desktop',
+    name: '@cactuscode/desktop',
     main: './out/main/index.js',
     scripts: { test: 'node --test one.test.mjs two.test.mjs' },
     dependencies: { ws: '^8.21.1' },
@@ -453,7 +453,7 @@ test('runtime fingerprint excludes developer-only package files but keeps build 
 });
 
 async function packProductionDependencyFixture(context, files) {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-fast-direct-prod-deps-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-fast-direct-prod-deps-'));
   context.after(() => rm(root, { recursive: true, force: true }));
   const staging = join(root, 'staging');
   for (const [relative, contents] of Object.entries(files)) {
@@ -594,7 +594,7 @@ test('a packed package.json parse error does not fall through to the unpacked tr
 });
 
 test('a corrupt asar is not treated as a missing production dependency for planning', async (context) => {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-fast-direct-corrupt-asar-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-fast-direct-corrupt-asar-'));
   context.after(() => rm(root, { recursive: true, force: true }));
   const archive = join(root, 'app.asar');
   await writeFile(archive, 'not an asar archive');
@@ -621,7 +621,7 @@ const stagedShellFixtureFiles = {
 };
 
 async function packStagedShellFixture(context) {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-fast-direct-staged-shell-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-fast-direct-staged-shell-'));
   context.after(() => rm(root, { recursive: true, force: true }));
   const source = join(root, 'source');
   for (const [file, content] of Object.entries(stagedShellFixtureFiles)) {
@@ -725,27 +725,27 @@ test('FastDirect staging still fails when a file it keeps is unreadable', async 
 });
 
 test('packagingManifestForFingerprint ignores synthetic snapshot packageManager while keeping real ones', () => {
-  const plain = packagingManifestForFingerprint({ name: 'mixdog', scripts: { a: '1' } });
+  const plain = packagingManifestForFingerprint({ name: 'cactuscode', scripts: { a: '1' } });
   const snapshot = packagingManifestForFingerprint({
-    name: 'mixdog',
+    name: 'cactuscode',
     packageManager: 'traversal@0.0.0',
     scripts: { a: '2' },
   });
-  const realPm = packagingManifestForFingerprint({ name: 'mixdog', packageManager: 'npm@10.0.0' });
+  const realPm = packagingManifestForFingerprint({ name: 'cactuscode', packageManager: 'npm@10.0.0' });
   assert.deepEqual(plain, snapshot);
   assert.notDeepEqual(plain, realPm);
 });
 
 test('after the swap the install is checked against the deploy that recorded it: a replaced core is named', async (context) => {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-fast-verify-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-fast-verify-'));
   context.after(() => rm(dir, { recursive: true, force: true }));
   const install = join(dir, 'install');
   const resources = join(install, 'resources');
-  await mkdir(join(resources, 'runtime.asar.unpacked', 'node_modules', 'mixdog'), { recursive: true });
+  await mkdir(join(resources, 'runtime.asar.unpacked', 'node_modules', 'cactuscode'), { recursive: true });
   await mkdir(join(resources, 'core'), { recursive: true });
   await writeFile(join(resources, 'app.asar'), 'shell');
-  await writeFile(join(resources, 'runtime.asar.unpacked', 'node_modules', 'mixdog', 'package.json'), '{}');
-  const coreName = process.platform === 'win32' ? 'mixdogd.exe' : 'mixdogd';
+  await writeFile(join(resources, 'runtime.asar.unpacked', 'node_modules', 'cactuscode', 'package.json'), '{}');
+  const coreName = process.platform === 'win32' ? 'cactusd.exe' : 'cactusd';
   await writeFile(join(resources, 'core', coreName), 'core-1');
   const coreDigest = createHash('sha256').update('core-1').digest('hex');
   const plan = join(dir, 'plan.json');

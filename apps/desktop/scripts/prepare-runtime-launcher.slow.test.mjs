@@ -23,7 +23,7 @@ const put = (file, text) => {
 
 /** A package root holding exactly the launcher file set. */
 function minimalPackage(work) {
-  const packageDir = join(work, 'node_modules', 'mixdog');
+  const packageDir = join(work, 'node_modules', 'cactuscode');
   for (const file of launcherRuntimeFiles(rootDir)) {
     mkdirSync(dirname(join(packageDir, file)), { recursive: true });
     cpSync(join(rootDir, file), join(packageDir, file));
@@ -31,7 +31,7 @@ function minimalPackage(work) {
   return join(packageDir, SKILL_LAUNCHER_ENTRY);
 }
 
-const argvCarrier = (args) => `mixdog1${args.map((arg) => `,${Buffer.from(arg, 'utf8').toString('base64')}`).join('')}`;
+const argvCarrier = (args) => `cactuscode1${args.map((arg) => `,${Buffer.from(arg, 'utf8').toString('base64')}`).join('')}`;
 
 const run = (entry, args, env = {}) =>
   spawnSync(process.execPath, [entry, ...args], {
@@ -74,10 +74,10 @@ test('a non-ASCII path and empty arguments carried the PowerShell way reach the 
   const script = join(work, '스킬 폴더', 'scripts', '실행.mjs');
   put(
     script,
-    'console.log(JSON.stringify({ args: process.argv.slice(2), carried: process.env.MIXDOG_SKILL_ARGV ?? null }));'
+    'console.log(JSON.stringify({ args: process.argv.slice(2), carried: process.env.CACTUSCODE_SKILL_ARGV ?? null }));'
   );
   const args = [script, '', 'quote"d', '한글', ''];
-  const result = run(entry, [], { MIXDOG_SKILL_ARGV: argvCarrier(args) });
+  const result = run(entry, [], { CACTUSCODE_SKILL_ARGV: argvCarrier(args) });
   assert.equal(result.status, 0, result.stderr);
   assert.deepEqual(JSON.parse(result.stdout), { args: ['', 'quote"d', '한글', ''], carried: null });
 });

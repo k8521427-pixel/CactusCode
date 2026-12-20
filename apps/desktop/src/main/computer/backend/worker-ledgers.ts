@@ -31,11 +31,11 @@ export function createWorkerLedgers(
     }
     let recovery: ChildProcessWithoutNullStreams | ReturnType<typeof spawn>;
     try {
-      // mixdog-computer's --abort-cleanup undoes the ledgers it is named (MIXDOG_ABORT_LEDGERS).
+      // cactuscode-computer's --abort-cleanup undoes the ledgers it is named (CACTUSCODE_ABORT_LEDGERS).
       recovery = spawnProcess(computerNativeBinary(), ['--abort-cleanup'], {
         windowsHide: true,
         stdio: 'ignore',
-        env: computerNativeEnvironment(inputMarker, { MIXDOG_ABORT_LEDGERS: path }),
+        env: computerNativeEnvironment(inputMarker, { CACTUSCODE_ABORT_LEDGERS: path }),
       });
     } catch {
       return; // the ledger stays pending for the abort cleanup

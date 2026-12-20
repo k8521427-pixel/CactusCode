@@ -165,7 +165,7 @@ const held = (id) => queued(id, { steer: 'held', queueEntry: { id, text: `messag
 async function mountSteer(t, { steerItems, turnId = 'turn-a', capability = () => null }) {
   const { root } = mount(t);
   const view = { steer: null, taken: [], restored: [], takeovers: [], calls: [] };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async (request) => {
       view.calls.push([request.capability, ...request.args]);
       return { value: capability(request.capability, request.args) };
@@ -954,7 +954,7 @@ function finger(window, target, type, x, y = 600) {
 
 test('on the phone a long press on the disc that then slides sideways opens the menu and never drags a drawer', async (t) => {
   const { window, document, disc, counts, hold } = await mountDisc(t);
-  document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+  document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
   const sheets = { left: document.createElement('div'), right: document.createElement('div') };
   const opened = [];
   const drawers = Object.entries(sheets).map(([side, element]) => {

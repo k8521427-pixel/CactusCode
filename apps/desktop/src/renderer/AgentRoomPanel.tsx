@@ -67,7 +67,7 @@ function useRoomPanelActions(room: DesktopAgentRoomSummary, leafId: string | und
   const act = async (action: string, args: unknown[]): Promise<boolean> => {
     setBusy(true);
     try {
-      await window.mixdogDesktop?.agentRoomAction?.(action, args);
+      await window.cactuscodeDesktop?.agentRoomAction?.(action, args);
       return true;
     } catch (error) {
       showLocalizedErrorToast(error);
@@ -97,7 +97,7 @@ function useRoomPanelActions(room: DesktopAgentRoomSummary, leafId: string | und
             {
               scope: `room:reset:${room.id}`,
               running,
-              reset: async () => window.mixdogDesktop?.agentRoomAction?.('reset', [room.id]),
+              reset: async () => window.cactuscodeDesktop?.agentRoomAction?.('reset', [room.id]),
             }
           ).finally(() => setBusy(false));
         },

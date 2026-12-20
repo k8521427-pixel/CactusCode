@@ -61,7 +61,7 @@ test("a long turn at the end of a session longer than its window: follow holds i
   });
   await p.run(() => {
     window.__releases = [];
-    window.mixdogDesktop.perfLog = (line) => {
+    window.cactuscodeDesktop.perfLog = (line) => {
       if (line.startsWith('transcript-follow-release')) window.__releases.push(line);
     };
   });

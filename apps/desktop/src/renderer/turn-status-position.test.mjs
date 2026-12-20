@@ -81,7 +81,7 @@ function mount(t) {
     rootId: 'root',
   });
   dom.window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
-  dom.window.mixdogDesktop = {};
+  dom.window.cactuscodeDesktop = {};
   return { root, document: dom.window.document };
 }
 

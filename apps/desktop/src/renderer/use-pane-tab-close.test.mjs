@@ -28,7 +28,7 @@ async function mounted({ leaves, focusedLeafId = 'a', dirtyFileKeys = new Set(),
   });
   const calls = [];
   const released = [];
-  window.mixdogDesktop = { browserReleasePage: (id) => released.push(id) };
+  window.cactuscodeDesktop = { browserReleasePage: (id) => released.push(id) };
   const lastSessionStorageKey = 'last-session';
   window.localStorage.setItem(lastSessionStorageKey, 'x');
   const refs = {

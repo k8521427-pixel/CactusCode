@@ -22,7 +22,7 @@ async function desktop(t, { windowUp = true, ready = true, transcript = '' } = {
   Object.defineProperty(window.navigator, 'serviceWorker', { configurable: true, value: new window.EventTarget() });
   const handlers = new Map();
   const invoked = [];
-  window.mixdogDesktop = createHostApi({
+  window.cactuscodeDesktop = createHostApi({
     invokeIpc: (...args) => {
       invoked.push(args[0]);
       return Promise.resolve(undefined);
@@ -124,12 +124,12 @@ test('a session link while the app runs reveals the open tab or opens the sessio
   const app = await desktop(t);
   await app.render(true);
   // Windows/Linux: the second launch's arguments.
-  await app.follow(['C:\\Mixdog\\Mixdog.exe', '--', 'mixdog://session/open-tab']);
+  await app.follow(['C:\\CactusCode\\CactusCode.exe', '--', 'cactuscode://session/open-tab']);
   assert.equal(app.activeTab(), 'session:open-tab');
   assert.deepEqual(app.selection(), session('open-tab'));
   assert.deepEqual(app.opened, [], 'an open tab is revealed, not reopened');
   // macOS: open-url.
-  await app.follow('mixdog://session/closed');
+  await app.follow('cactuscode://session/closed');
   assert.deepEqual(app.opened, ['closed']);
   assert.equal(app.focused(), 2, 'the window comes forward for each link');
   // Nothing was asked of main: no session created, message sent or setting changed.
@@ -138,8 +138,8 @@ test('a session link while the app runs reveals the open tab or opens the sessio
 });
 
 for (const [platform, handed] of [
-  ['Windows/Linux launch arguments', ['/opt/Mixdog/mixdog-desktop', 'mixdog://session/closed']],
-  ['macOS open-url before ready', 'mixdog://session/closed'],
+  ['Windows/Linux launch arguments', ['/opt/CactusCode/cactuscode-desktop', 'cactuscode://session/closed']],
+  ['macOS open-url before ready', 'cactuscode://session/closed'],
 ]) {
   test(`a link that launched the app (${platform}) opens its session once the window and catalog exist`, async (t) => {
     const app = await desktop(t, { windowUp: false, ready: false });
@@ -155,7 +155,7 @@ for (const [platform, handed] of [
 test('a link to a session this PC does not have says so and opens nothing', async (t) => {
   const app = await desktop(t, { ready: false });
   await app.render(false);
-  await app.follow('mixdog://session/sess_from_another_pc');
+  await app.follow('cactuscode://session/sess_from_another_pc');
   await app.render(true);
   assert.deepEqual(app.opened, []);
   assert.deepEqual(app.selection(), session('other-tab'));
@@ -166,13 +166,13 @@ test('a malformed, foreign-host, oversized or control-character link does nothin
   const app = await desktop(t);
   await app.render(true);
   for (const handed of [
-    'mixdog://session/closed/extra',
-    'mixdog://evil.example/session/closed',
-    'mixdog://pair?link=https%3A%2F%2Frelay.mixdog.test%2Fd%2Fabc%2F',
-    `mixdog://session/${'c'.repeat(257)}`,
-    'mixdog://session/closed\u0007',
-    'mixdog://session/clo\u202esed',
-    ['Mixdog.exe', '--', 'mixdog://session/closed?prompt=delete%20everything'],
+    'cactuscode://session/closed/extra',
+    'cactuscode://evil.example/session/closed',
+    'cactuscode://pair?link=https%3A%2F%2Frelay.cactuscode.test%2Fd%2Fabc%2F',
+    `cactuscode://session/${'c'.repeat(257)}`,
+    'cactuscode://session/closed\u0007',
+    'cactuscode://session/clo\u202esed',
+    ['CactusCode.exe', '--', 'cactuscode://session/closed?prompt=delete%20everything'],
   ]) {
     await app.follow(handed);
   }
@@ -184,11 +184,11 @@ test('a malformed, foreign-host, oversized or control-character link does nothin
 
 test('a session link in a reply opens the session in the app, never the system browser', async (t) => {
   const app = await desktop(t, {
-    transcript: 'Pick up in mixdog://session/closed, or [the other one](mixdog://session/open-tab).',
+    transcript: 'Pick up in cactuscode://session/closed, or [the other one](cactuscode://session/open-tab).',
   });
   await app.render(true);
   const [bare, written] = app.links();
-  assert.equal(bare.textContent, 'mixdog://session/closed');
+  assert.equal(bare.textContent, 'cactuscode://session/closed');
   const click = async (link) => {
     const event = new app.window.MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
     await act(async () => link.dispatchEvent(event));
@@ -204,18 +204,18 @@ test('a session link in a reply opens the session in the app, never the system b
 
 test('a bare session link in a reply is linked only when the whole text is one', async (t) => {
   const notLinks = [
-    'mixdog://session/closed/def',
-    'mixdog://session/closed?send=hi',
-    'mixdog://session/closed#x',
-    'mixdog://session/closed/',
+    'cactuscode://session/closed/def',
+    'cactuscode://session/closed?send=hi',
+    'cactuscode://session/closed#x',
+    'cactuscode://session/closed/',
   ];
   const app = await desktop(t, {
-    transcript: [...notLinks, 'Open mixdog://session/open-tab.', 'mixdog://session/closed에서 확인'].join('\n\n'),
+    transcript: [...notLinks, 'Open cactuscode://session/open-tab.', 'cactuscode://session/closed에서 확인'].join('\n\n'),
   });
   await app.render(true);
   assert.deepEqual(
     app.links().map((link) => link.textContent),
-    ['mixdog://session/open-tab', 'mixdog://session/closed']
+    ['cactuscode://session/open-tab', 'cactuscode://session/closed']
   );
   const text = app.window.document.body.textContent;
   for (const plain of notLinks) assert.ok(text.includes(plain), `${plain} stays plain text`);

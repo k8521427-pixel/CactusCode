@@ -85,7 +85,7 @@ test('auto close needs an explicit trusted rule; none ship, and a rule never fir
   assert.equal(loginRefusal('https://accounts.google.com/v3/signin/identifier'), '');
 });
 
-test('the window is about 480×720, centred on Mixdog and kept inside the work area', () => {
+test('the window is about 480×720, centred on CactusCode and kept inside the work area', () => {
   const work = { x: 0, y: 0, width: 1920, height: 1040 };
   assert.deepEqual(loginPopupBounds({ x: 100, y: 100, width: 1200, height: 800 }, work), {
     x: 460,
@@ -93,7 +93,7 @@ test('the window is about 480×720, centred on Mixdog and kept inside the work a
     width: 480,
     height: 720,
   });
-  // Mixdog at the screen's edge: the window stays on screen.
+  // CactusCode at the screen's edge: the window stays on screen.
   assert.deepEqual(loginPopupBounds({ x: 1700, y: 900, width: 400, height: 300 }, work), {
     x: 1440,
     y: 320,

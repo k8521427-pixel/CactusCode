@@ -7,7 +7,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['Element', 'HTMLElement', 'Node', 'MutationObserver', 'MouseEvent', 'Event', 'navigator'],
 });
 window.requestAnimationFrame = (callback) => window.setTimeout(callback, 0);
@@ -80,7 +80,7 @@ test('opening a digest-derived review file loads its diff through readTranscript
   resetTurnReviewDigestDiffs();
   const reads = [];
   const answer = hostOf(items);
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readTranscriptItem: async (sessionId, rowId) => {
       reads.push([sessionId, rowId]);
       return answer(sessionId, rowId);
@@ -115,7 +115,7 @@ test('file names match exactly: opening src/A.ts never draws src/a.ts', async ()
   const review = summarizeSessionTranscriptReview(mixedPhone);
   const desktop = summarizeSessionTranscriptReview(mixed);
   assert.deepEqual([...review.files.keys()], ['src/A.ts', 'src/a.ts']);
-  window.mixdogDesktop = { readTranscriptItem: hostOf(mixed) };
+  window.cactuscodeDesktop = { readTranscriptItem: hostOf(mixed) };
   for (const name of ['src/A.ts', 'src/a.ts']) {
     const view = await mount({ sessionId: 's1', entry: review.files.get(name), name, cwd: '', mode: 'unified' });
     await settle();
@@ -127,7 +127,7 @@ test('file names match exactly: opening src/A.ts never draws src/a.ts', async ()
   const rootedPhone = remoteTranscriptSnapshot({ items: rooted }).items;
   const rootedReview = summarizeSessionTranscriptReview(rootedPhone, '/repo');
   const rootedDesktop = summarizeSessionTranscriptReview(rooted, '/repo');
-  window.mixdogDesktop = { readTranscriptItem: hostOf(rooted) };
+  window.cactuscodeDesktop = { readTranscriptItem: hostOf(rooted) };
   assert.deepEqual([...rootedReview.files.keys()], [...rootedDesktop.files.keys()]);
   for (const name of rootedReview.files.keys()) {
     const view = await mount({
@@ -185,7 +185,7 @@ test('a row that changed is read again, and a late answer for the old revision i
   assert.notEqual(old.slots[0].revision, next.slots[0].revision);
   let release;
   const reads = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readTranscriptItem: (_sessionId, rowId) => {
       reads.push(reads.length);
       if (reads.length === 1) {
@@ -211,7 +211,7 @@ test('a row that changed is read again, and a late answer for the old revision i
 test('a failed read says so, offers Retry, and Retry shows the diff', async () => {
   resetTurnReviewDigestDiffs();
   let attempts = 0;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readTranscriptItem: async (_sessionId, rowId) => {
       attempts += 1;
       if (attempts <= 1) throw new Error('relay dropped');
@@ -233,7 +233,7 @@ test('a failed read says so, offers Retry, and Retry shows the diff', async () =
 
 test('a withheld row is not drawn and not retried into a loop', async () => {
   resetTurnReviewDigestDiffs();
-  window.mixdogDesktop = { readTranscriptItem: async (_sessionId, rowId) => ({ id: rowId, withheld: true }) };
+  window.cactuscodeDesktop = { readTranscriptItem: async (_sessionId, rowId) => ({ id: rowId, withheld: true }) };
   const view = await mount({
     sessionId: 's1',
     entry: phoneReview.files.get('src/b.ts'),

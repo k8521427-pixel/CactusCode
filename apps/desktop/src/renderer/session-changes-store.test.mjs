@@ -26,11 +26,11 @@ import {
 } from './session-diff-cache.ts';
 
 const h = React.createElement;
-const SOURCE_KEY = 'mixdog.session-changes-source.v1';
+const SOURCE_KEY = 'cactuscode.session-changes-source.v1';
 
 function mount(t, desktop) {
   const view = installTestDom(t, { expose: ['navigator', 'HTMLElement', 'Node', 'Event'], rootId: 'root' });
-  view.window.mixdogDesktop = desktop;
+  view.window.cactuscodeDesktop = desktop;
   const settle = (ms = 0) =>
     act(async () => {
       if (ms) t.mock.timers.tick(ms);
@@ -544,7 +544,7 @@ test('a session-source refresh adopts a file whose patch moved while its counts 
   assert.match(states.a.rows[0].parts[0].patch, /\+y\n/);
   line = 'z';
   // Git evidence with the same counts.
-  await act(async () => view.window.dispatchEvent(new view.window.Event('mixdog:git-changed')));
+  await act(async () => view.window.dispatchEvent(new view.window.Event('cactuscode:git-changed')));
   await view.settle(3_000);
   await view.settle(200);
   assert.match(states.a.rows[0].parts[0].patch, /\+z\n/);
@@ -585,7 +585,7 @@ test('a session-source refresh re-reads a file listed without its patch', async 
   assert.match(state.drawn[0].parts[0]?.patch ?? '', /\+y\n/);
   line = 'z';
   // Git evidence: same listing, same counts.
-  await act(async () => view.window.dispatchEvent(new view.window.Event('mixdog:git-changed')));
+  await act(async () => view.window.dispatchEvent(new view.window.Event('cactuscode:git-changed')));
   await view.settle(3_000);
   await view.settle(200);
   await view.settle(200);
@@ -821,7 +821,7 @@ function mountEvidence(t, name) {
   const gitChanged = (count = 1) =>
     act(async () => {
       for (let event = 0; event < count; event += 1) {
-        view.window.dispatchEvent(new view.window.Event('mixdog:git-changed'));
+        view.window.dispatchEvent(new view.window.Event('cactuscode:git-changed'));
       }
     });
   const setVisibility = (visibility) =>
@@ -926,7 +926,7 @@ test('staged and unstaged count lines afresh on evidence and refresh; nothing re
   await view.settle();
   assert.equal(states.a.summary.additions, 1);
   lines = 3;
-  await act(async () => view.window.dispatchEvent(new view.window.Event('mixdog:git-changed')));
+  await act(async () => view.window.dispatchEvent(new view.window.Event('cactuscode:git-changed')));
   await view.settle(3_000);
   assert.equal(states.a.summary.additions, 3, 'Git evidence counts the grown file');
   lines = 5;
@@ -998,7 +998,7 @@ function mountTree(t, root, count, { omit = () => false, patchOf: patchFor } = {
     await view.settle(100);
   };
   const gitChanged = async () => {
-    await act(async () => view.window.dispatchEvent(new view.window.Event('mixdog:git-changed')));
+    await act(async () => view.window.dispatchEvent(new view.window.Event('cactuscode:git-changed')));
     await view.settle(3_000);
     await drain();
   };
@@ -1095,7 +1095,7 @@ test('staged and unstaged carry no revision: Git evidence re-reads the drawn fil
   const shown = drawn;
   // `git add` of new content with the same counts: only evidence tells.
   text['a.ts'] = 'uno';
-  await act(async () => view.window.dispatchEvent(new view.window.Event('mixdog:git-changed')));
+  await act(async () => view.window.dispatchEvent(new view.window.Event('cactuscode:git-changed')));
   await view.settle(3_000);
   await drain();
   assert.equal(reads.length, 4, 'evidence re-reads each drawn file once');
@@ -1456,7 +1456,7 @@ test('a read that only failed is unknown, never an answered empty list; the next
   let fail = true;
   const view = mount(t, {
     gitReview: async () => {
-      if (fail) throw new Error('Mixdog session request timed out: invokeDesktopOperation (gitReview).');
+      if (fail) throw new Error('CactusCode session request timed out: invokeDesktopOperation (gitReview).');
       return { repository: true, root: 'C:/unknown', base: 'HEAD', files: [reviewFile('a.ts', 3)] };
     },
   });
@@ -1471,7 +1471,7 @@ test('a read that only failed is unknown, never an answered empty list; the next
   assert.equal(states.a.repository, false);
   fail = false;
   // Retried on the next evidence, like any read.
-  await act(async () => view.window.dispatchEvent(new view.window.Event('mixdog:git-changed')));
+  await act(async () => view.window.dispatchEvent(new view.window.Event('cactuscode:git-changed')));
   await view.settle(3_000);
   assert.equal(states.a.ready, true);
   assert.equal(states.a.error, '');
@@ -1503,7 +1503,7 @@ test('failed reads keep the last good rows and retry on the next evidence, never
   await act(async () =>
     view.root.render(h(Probe, { name: 'a', cwd: 'C:/backoff', sessionId: 'backoff', active: true }))
   );
-  const evidence = () => act(async () => view.window.dispatchEvent(new view.window.Event('mixdog:git-changed')));
+  const evidence = () => act(async () => view.window.dispatchEvent(new view.window.Event('cactuscode:git-changed')));
   await view.settle();
   assert.equal(reads, 1);
   await evidence();
@@ -1575,7 +1575,7 @@ test('a root that is not a repository falls back to the session diff', async (t)
     ['notes.txt']
   );
   // The Git watch is gone: Git evidence no longer asks Git.
-  await act(async () => view.window.dispatchEvent(new view.window.Event('mixdog:git-changed')));
+  await act(async () => view.window.dispatchEvent(new view.window.Event('cactuscode:git-changed')));
   await view.settle(10_000);
   assert.equal(reviews, 1);
 });
@@ -1811,7 +1811,7 @@ test('in-flight non-session read settling during transient unmount stays cached 
 
   setSessionChangesSource('uncommitted');
   let rootChecked = '';
-  view.window.mixdogDesktop = {
+  view.window.cactuscodeDesktop = {
     gitStatus: async () => ({ repository: true, root: 'C:/repo-root-new', files: [] }),
     gitReview: async () => ({
       repository: true,

@@ -49,14 +49,14 @@ const ancestors = (jobs, name, seen = new Set()) => {
 };
 
 test('no job of the release holds a runner to poll for another job’s artifacts', () => {
-  for (const name of ['release.yml', 'release-gate.yml', 'server-cores-build.yml', 'mixdogd-build.yml'])
+  for (const name of ['release.yml', 'release-gate.yml', 'server-cores-build.yml', 'cactusd-build.yml'])
     for (const [job, body] of Object.entries(load(name).jobs))
       for (const step of body.steps ?? [])
         assert.doesNotMatch(step.run ?? '', /wait-for-artifact\.sh/, `${name} ${job} polls for an artifact`);
 });
 
 test('the relay and gate wait only for their programs, but publication waits for all platforms', () => {
-  const calls = Object.entries(release.jobs).filter(([, job]) => job.uses === './.github/workflows/mixdogd-build.yml');
+  const calls = Object.entries(release.jobs).filter(([, job]) => job.uses === './.github/workflows/cactusd-build.yml');
   const platformsBefore = (job) => {
     const before = ancestors(release.jobs, job);
     return calls
@@ -110,7 +110,7 @@ test('a macOS package transfers beside its smoke, and takes its asset names only
   const run = step.run;
   const at = (pattern) => run.search(pattern);
   const stage = at(/node scripts\/ci\/release-assets\.mjs stage "\$\{assets\[@\]\}" &/);
-  const smoke = at(/smoke-mixdogd\.mjs/);
+  const smoke = at(/smoke-cactusd\.mjs/);
   const checked = at(/test "\$smoke_status" -eq 0 \|\| exit 1/);
   const promote = at(/node scripts\/ci\/release-assets\.mjs promote "\$\{assets\[@\]\}"/);
   assert.ok(stage >= 0 && stage < smoke, 'the transfer starts before the smoke');
@@ -152,7 +152,7 @@ test('the job that pushes the refs reads the complete draft itself, right before
       assert.ok(needsOf(job).includes(dep), `push-release-refs needs ${dep} directly`);
 });
 
-test('Linux arm64 source tests run before Linux packaging or mixdogd completes', () => {
+test('Linux arm64 source tests run before Linux packaging or cactusd completes', () => {
   const testsJob = release.jobs['linux-verify-tests'];
   const fullJob = release.jobs['linux-verify-full'];
   const shaGate = release.jobs['linux-verify-sha-gate'];
@@ -168,10 +168,10 @@ test('Linux arm64 source tests run before Linux packaging or mixdogd completes',
     'desktop-linux-arm64',
     'desktop-linux-x64-prepare',
     'desktop-linux-arm64-prepare',
-    'mixdogd-linux-x64',
-    'mixdogd-macos-arm64',
-    'mixdogd-unix-extra',
-    'mixdogd-windows',
+    'cactusd-linux-x64',
+    'cactusd-macos-arm64',
+    'cactusd-unix-extra',
+    'cactusd-windows',
     'server-cores',
   ])
     assert.ok(!before.has(blocked), `linux-verify-tests does not wait for ${blocked}`);
@@ -196,7 +196,7 @@ test('publish-npm downloads only the npm tarball artifact into staged-npm/npm-ta
 });
 
 test('macOS packages use separate native runners for Apple Silicon and Intel', () => {
-  assert.equal(release.jobs['desktop-darwin-arm64'].with.runner, 'mixdog-m4-gate');
+  assert.equal(release.jobs['desktop-darwin-arm64'].with.runner, 'cactuscode-m4-gate');
   assert.equal(release.jobs['desktop-darwin-x64-prepare'].with.runner, 'macos-15-intel');
   assert.equal(release.jobs['desktop-darwin-x64'].with.runner, 'macos-15-intel');
   assert.equal(load('desktop-package.yml').jobs.package['runs-on'], '${{ inputs.runner }}');
@@ -229,7 +229,7 @@ test('macOS packaging overlaps npm ci with runtime staging after artifact downlo
   assert.ok(reqId < dlRt && dlRt < macIn);
   for (const name of ['Download common desktop output', 'Take the process-tree helper', 'Download the server manifest'])
     assert.ok(mustIdx((s) => s.name === name, name) < macIn, name);
-  assert.ok(mustIdx((s) => s.uses === './.github/actions/stage-mixdogd', 'stage-mixdogd') < macIn);
+  assert.ok(mustIdx((s) => s.uses === './.github/actions/stage-cactusd', 'stage-cactusd') < macIn);
   assert.ok(
     macIn < selectOut && selectOut < unixPkg && unixPkg < cleanup && cleanup < verifySig && cleanup < macAssets
   );
@@ -251,7 +251,7 @@ test('macOS packaging overlaps npm ci with runtime staging after artifact downlo
   assert.equal(spawnSync(bash, ['--noprofile', '--norc', '-n'], { input: rendered, encoding: 'utf8' }).status, 0);
   const runCase = (mode) =>
     new Promise((done, fail) => {
-      const root = mkdtempSync(join(tmpdir(), `mixdog-mac-in-${mode}-`));
+      const root = mkdtempSync(join(tmpdir(), `cactuscode-mac-in-${mode}-`));
       t.after(() => rmSync(root, { recursive: true, force: true }));
       mkdirSync(join(root, 'apps/desktop'), { recursive: true });
       mkdirSync(join(root, 'runner-temp/prepared-runtime'), { recursive: true });
@@ -340,7 +340,7 @@ test('notarize-mac reports archive, notarize, and staple timings and keeps retry
         throw new Error('unexpected ' + cmd);
       };
       const notarize = require(${script});
-      const ctx = { electronPlatformName: 'darwin', appOutDir: '/tmp/mac', packager: { appInfo: { productFilename: 'Mixdog' } } };
+      const ctx = { electronPlatformName: 'darwin', appOutDir: '/tmp/mac', packager: { appInfo: { productFilename: 'CactusCode' } } };
       (async () => {
         try {
           if (${JSON.stringify(mode)} === 'skip') { await notarize({ ...ctx, electronPlatformName: 'linux' }); await notarize(ctx); }

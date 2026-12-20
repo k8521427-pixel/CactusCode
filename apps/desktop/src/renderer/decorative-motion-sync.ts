@@ -76,7 +76,7 @@ function tickShimmerMasks(): void {
 function refreshShimmerMasks(): void {
   const [first] = maskGlints.keys();
   if (!first) return;
-  const phone = first.ownerDocument.documentElement.hasAttribute('data-mixdog-mobile-tabs');
+  const phone = first.ownerDocument.documentElement.hasAttribute('data-cactuscode-mobile-tabs');
   const reads = [...maskGlints].map(([glint, previous]) => {
     const mask = phone ? readShimmerMask(glint) : null;
     if (mask && previous) mask.step = previous.step;

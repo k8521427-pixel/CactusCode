@@ -32,12 +32,12 @@ export function parsePairingLink(text: unknown): { url: string; deviceId: string
   return { url: `${url.origin}/d/${deviceId}/`, deviceId };
 }
 
-/** The pairing text a URL the app was opened with carries: `mixdog://pair?link=<pairing link>`,
- *  or a plain https pairing link. Null for every other `mixdog://` link (a desktop session
+/** The pairing text a URL the app was opened with carries: `cactuscode://pair?link=<pairing link>`,
+ *  or a plain https pairing link. Null for every other `cactuscode://` link (a desktop session
  *  link), which is not for pairing. */
 export function pairingTextFromAppUrl(url: string): string | null {
   // By text: an older WebView parses a custom scheme's URL with no host.
-  if (/^mixdog:/iu.test(url) && !/^mixdog:\/\/pair(?=[/?#]|$)/iu.test(url)) return null;
+  if (/^cactuscode:/iu.test(url) && !/^cactuscode:\/\/pair(?=[/?#]|$)/iu.test(url)) return null;
   try {
     return new URL(url).searchParams.get('link') ?? url;
   } catch {
@@ -147,15 +147,15 @@ export function readHostBook(raw: string | null | undefined): HostBook {
   }
 }
 
-/** Build-time override (scripts/build-web.mjs, MIXDOG_MOBILE_RELAY_ORIGIN) for
+/** Build-time override (scripts/build-web.mjs, CACTUSCODE_MOBILE_RELAY_ORIGIN) for
  *  verification builds that pair against a staging relay. */
-declare const __MIXDOG_RELAY_ORIGIN__: string | undefined;
+declare const __CACTUSCODE_RELAY_ORIGIN__: string | undefined;
 
 /** The relay every install dials unless told otherwise; where a 6-digit code
  *  typed on a fresh phone is redeemed. */
 export const DEFAULT_RELAY_ORIGIN =
-  typeof __MIXDOG_RELAY_ORIGIN__ === 'string' && __MIXDOG_RELAY_ORIGIN__
-    ? __MIXDOG_RELAY_ORIGIN__
+  typeof __CACTUSCODE_RELAY_ORIGIN__ === 'string' && __CACTUSCODE_RELAY_ORIGIN__
+    ? __CACTUSCODE_RELAY_ORIGIN__
     : 'https://192-255-139-161.sslip.io';
 
 /** The six digits in what was typed (`482·917`, `482 917`), or null. */

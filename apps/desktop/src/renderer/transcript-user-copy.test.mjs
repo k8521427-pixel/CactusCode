@@ -30,7 +30,7 @@ Object.defineProperty(navigator, 'clipboard', {
 });
 
 async function renderRow(item) {
-  window.mixdogDesktop = {};
+  window.cactuscodeDesktop = {};
   const host = document.createElement('div');
   document.body.append(host);
   const root = createRoot(host);
@@ -109,7 +109,7 @@ test('user rows carry no live region at rest; a copy is announced through the on
 test('on touch a queued message’s Copy and its 28px ✕ stand together: Copy copies, ✕ cancels', async (t) => {
   const cancelled = [];
   const actions = { sendNow() {}, retry() {}, cancel: (id) => cancelled.push(id) };
-  window.mixdogDesktop = {};
+  window.cactuscodeDesktop = {};
   const style = document.createElement('style');
   style.textContent = readFileSync(new URL('./desktop/12-transcript.css', import.meta.url), 'utf8');
   document.head.append(style);

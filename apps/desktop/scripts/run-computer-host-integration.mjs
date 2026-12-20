@@ -10,7 +10,7 @@ import {
   withTempWorkspace,
 } from './electron-harness.mjs';
 
-await withTempWorkspace('mixdog-computer-host-integration-', async (staging) => {
+await withTempWorkspace('cactuscode-computer-host-integration-', async (staging) => {
   const output = join(staging, 'computer-host-integration.mjs');
   const progressPath = join(staging, 'progress.log');
   await bundleElectronEntry({
@@ -22,8 +22,8 @@ await withTempWorkspace('mixdog-computer-host-integration-', async (staging) => 
 
   await withComputerCore(async ({ env: coreEnv }) => {
     const env = electronProcessEnv({
-      MIXDOG_COMPUTER_INTEGRATION_LOG: progressPath,
-      MIXDOG_COMPUTER_INTEGRATION_PROFILE: join(staging, 'profile'),
+      CACTUSCODE_COMPUTER_INTEGRATION_LOG: progressPath,
+      CACTUSCODE_COMPUTER_INTEGRATION_PROFILE: join(staging, 'profile'),
       ...coreEnv,
     });
     const child = spawnElectron(output, { env });

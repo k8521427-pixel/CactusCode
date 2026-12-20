@@ -17,7 +17,7 @@ function subscribe(listener: () => void): () => void {
 
 /** Read the identities of bots not asked about yet; a failed read is retried on the next mark. */
 export function loadArchivedBotIdentities(agentIds: readonly string[]): void {
-  const api = typeof window === 'undefined' ? undefined : window.mixdogDesktop;
+  const api = typeof window === 'undefined' ? undefined : window.cactuscodeDesktop;
   const ids = agentIds.filter((id) => id && !requested.has(id));
   if (!ids.length || !api?.invokeCapability) return;
   for (const id of ids) requested.add(id);

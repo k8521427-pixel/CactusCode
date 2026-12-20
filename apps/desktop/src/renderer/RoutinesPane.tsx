@@ -85,7 +85,7 @@ function RoutineSection({ title, count, children }: { title: string; count: numb
 export function AgentPanel({
   sessionId,
   active,
-  api = window.mixdogDesktop,
+  api = window.cactuscodeDesktop,
   leafId,
 }: {
   sessionId: string;
@@ -151,7 +151,7 @@ export function AgentPanel({
 export function RoutinesPane({
   sessionId,
   active,
-  api = window.mixdogDesktop,
+  api = window.cactuscodeDesktop,
 }: {
   sessionId: string;
   active: boolean;

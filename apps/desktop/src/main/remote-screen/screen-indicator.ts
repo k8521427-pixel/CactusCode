@@ -49,7 +49,7 @@ function openIndicatorWindow(bounds: Rect, handlers: IndicatorWindowHandlers): I
   let tooltip = '';
   const publish = (): void => {
     const view = { title: '', tooltip, accent: REMOTE_ACCENT, generation: 0, renderRevision: ++revision };
-    const script = `window.mixdogComputerOverlay?.(${JSON.stringify(view).replaceAll('<', '\\u003c')})`;
+    const script = `window.cactuscodeComputerOverlay?.(${JSON.stringify(view).replaceAll('<', '\\u003c')})`;
     void next.webContents.executeJavaScript(script).catch(() => {});
   };
   const ready = (async () => {

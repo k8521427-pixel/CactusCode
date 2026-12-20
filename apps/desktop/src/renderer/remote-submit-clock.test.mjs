@@ -13,7 +13,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['localStorage', 'location', 'sessionStorage', 'navigator'],
 });
 // The page's timers are the global ones, which each test's mock clock drives.
@@ -678,7 +678,7 @@ test('a new task waiting for the page to be shown again lets go of the page once
   const watching = hiddenDocument(t);
   phone.hide();
   const sending = phone.api.submitNewTask('start while hidden', { id: 'hidden-task' }, {});
-  const failed = assert.rejects(sending, { code: 'MIXDOG_REMOTE_CONNECTION_INTERRUPTED' });
+  const failed = assert.rejects(sending, { code: 'CACTUSCODE_REMOTE_CONNECTION_INTERRUPTED' });
   await until('the new task waits for the page', () => watching.size === 1);
   await phone.repair();
   await failed;
@@ -693,7 +693,7 @@ test('a hidden new task whose attempt fails only after its send has ended waits 
   const watching = hiddenDocument(t);
   phone.hide();
   const sending = phone.api.submitNewTask('start while hidden', { id: 'late-task' }, {});
-  const failed = assert.rejects(sending, { code: 'MIXDOG_REMOTE_CONNECTION_INTERRUPTED' });
+  const failed = assert.rejects(sending, { code: 'CACTUSCODE_REMOTE_CONNECTION_INTERRUPTED' });
   await settle();
   await phone.repair();
   await failed;

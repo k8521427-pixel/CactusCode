@@ -137,7 +137,7 @@ export async function evaluateStable(client, expression, timeoutMs) {
  *  `graceMs`. Profile-level cleanup stays with the caller that owns it. */
 export async function stopApp(client, child, { graceMs = 4_000 } = {}) {
   try {
-    await client.evaluate('window.mixdogDesktop?.quit?.()', 5_000);
+    await client.evaluate('window.cactuscodeDesktop?.quit?.()', 5_000);
   } catch {
     // Process termination below is the bounded fallback.
   }

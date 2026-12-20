@@ -42,7 +42,7 @@ const PAGE = `
     { id: "c3", title: "Plain Lead without helpers", preview: "Reading the config", updatedAt: NOW - 90000, messageCount: 1 },
   ];
   window.matchMedia = window.matchMedia || (() => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     // The core pushes the bot list and the pool as sections; the order and Mixy's status stay capabilities.
     sections: {
       core: async () => false,
@@ -78,7 +78,7 @@ const PAGE = `
 `;
 test('sub-agent trees under Lead and bot rows, and agent faces, in real CSS', async (t) => {
   const resolveDir = fileURLToPath(new URL('.', import.meta.url));
-  const shots = process.env.MIXDOG_QA_DIR || '';
+  const shots = process.env.CACTUSCODE_QA_DIR || '';
   if (shots) mkdirSync(shots, { recursive: true });
   const [bundle, styles] = await Promise.all([
     build({
@@ -89,7 +89,7 @@ test('sub-agent trees under Lead and bot rows, and agent faces, in real CSS', as
       loader: { '.jpg': 'dataurl', '.png': 'dataurl', '.svg': 'dataurl', '.woff': 'dataurl', '.woff2': 'dataurl' },
       format: 'iife',
       jsx: 'automatic',
-      define: { 'process.env.NODE_ENV': '"production"', 'import.meta.url': '"http://mixdog.test/assets/index.js"' },
+      define: { 'process.env.NODE_ENV': '"production"', 'import.meta.url': '"http://cactuscode.test/assets/index.js"' },
       plugins: [lazyChunkBoundary],
     }),
     build({
@@ -117,11 +117,11 @@ test('sub-agent trees under Lead and bot rows, and agent faces, in real CSS', as
   page.on('request', (request) =>
     request.respond({
       contentType: 'text/html',
-      body: '<!doctype html><html data-mixdog-theme="dark"><head></head><body style="margin:0"><div id="root"></div></body></html>',
+      body: '<!doctype html><html data-cactuscode-theme="dark"><head></head><body style="margin:0"><div id="root"></div></body></html>',
     })
   );
   const load = async (query, width) => {
-    await page.goto(`http://mixdog.test/${query}`);
+    await page.goto(`http://cactuscode.test/${query}`);
     await page.evaluate((w) => document.documentElement.style.setProperty('--probe-width', `${w}px`), width);
     for (const file of [...styles.outputFiles, ...bundle.outputFiles.filter((f) => f.path.endsWith('.css'))])
       await page.addStyleTag({ content: file.text });
@@ -163,8 +163,8 @@ test('sub-agent trees under Lead and bot rows, and agent faces, in real CSS', as
     await load('', width);
     await page.waitForSelector('[data-agent-lead="c1"]');
     await page.evaluate((cfg) => {
-      document.documentElement.setAttribute('data-mixdog-theme', cfg.theme);
-      if (cfg.phone) document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+      document.documentElement.setAttribute('data-cactuscode-theme', cfg.theme);
+      if (cfg.phone) document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
     }, config);
     await page.evaluate(() => document.fonts.ready);
     // The shared stack: toggle centred under the face, text centred on face + toggle,

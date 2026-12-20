@@ -14,7 +14,7 @@ const distDir = () => fileURLToPath(new URL('../../dist', import.meta.url));
 
 async function packagedResources() {
   const expected = packagedOutputName(process.platform, process.arch);
-  const { MIXDOG_PACKAGED_OUTPUT: name, MIXDOG_PACKAGED_BUILD_STARTED_AT: startedAt } = process.env;
+  const { CACTUSCODE_PACKAGED_OUTPUT: name, CACTUSCODE_PACKAGED_BUILD_STARTED_AT: startedAt } = process.env;
   assert.ok(name && startedAt, 'an explicit package output and pre-build timestamp are required');
   assert.equal(name, expected, 'package lane handed off the wrong Electron Builder output');
   const cutoff = Number(startedAt);
@@ -28,7 +28,7 @@ async function packagedResources() {
   assert.ok(info.isDirectory(), `${output} is not an unpacked package directory`);
   assert.ok(info.birthtimeMs >= cutoff, `${output} existed before this package build`);
   const resources =
-    process.platform === 'darwin' ? join(output, 'Mixdog.app', 'Contents', 'Resources') : join(output, 'resources');
+    process.platform === 'darwin' ? join(output, 'CactusCode.app', 'Contents', 'Resources') : join(output, 'resources');
   await artifactPath(output, resources);
   assert.ok((await stat(resources)).isDirectory(), `${resources} is not a directory`);
   return resources;
@@ -131,7 +131,7 @@ test('electron-vite emitted the preload entry the main process loads', async () 
 
 test('the build staged the core the app starts, with its js-runtime manifest beside it', async () => {
   const core = fileURLToPath(new URL('../../.runtime/core/', import.meta.url));
-  await access(join(core, process.platform === 'win32' ? 'mixdogd.exe' : 'mixdogd'));
+  await access(join(core, process.platform === 'win32' ? 'cactusd.exe' : 'cactusd'));
   await access(join(core, 'js-runtime.json'));
 });
 
@@ -148,11 +148,11 @@ async function assertRuntimeEmitted(resources, stagedModules, stagedFiles) {
   );
   const builtModules = join(resources, UNPACKED_NODE_MODULES);
   const files = await filesUnder(builtModules);
-  for (const required of ['mixdog/package.json', ...CORE_READS.files.map((file) => `mixdog/${file}`)]) {
+  for (const required of ['cactuscode/package.json', ...CORE_READS.files.map((file) => `cactuscode/${file}`)]) {
     assert.ok(files.includes(required), `the built runtime is missing ${required}`);
   }
   assert.equal(
-    files.some((entry) => /\.mixdog-edit\.[^/]+$/i.test(entry)),
+    files.some((entry) => /\.cactuscode-edit\.[^/]+$/i.test(entry)),
     false,
     'the built runtime contains an Office authoring copy'
   );
@@ -181,7 +181,7 @@ async function assertRuntimeEmitted(resources, stagedModules, stagedFiles) {
   // Every staged file reached the package unchanged (a signed macOS binary: same code and data segments).
   const builtSet = new Set(files);
   for (const entry of stagedFiles.filter(
-    (file) => /\.(?:node|dll|dylib|so(?:\.\d+)*)$/i.test(file) || file.startsWith('mixdog/src/defaults/skills/')
+    (file) => /\.(?:node|dll|dylib|so(?:\.\d+)*)$/i.test(file) || file.startsWith('cactuscode/src/defaults/skills/')
   )) {
     assert.ok(builtSet.has(entry), `${entry} is not in the built runtime`);
     assert.deepEqual(

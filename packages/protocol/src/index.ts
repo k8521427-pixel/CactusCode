@@ -1,4 +1,4 @@
-// Generated from the Rust crates mixdog-protocol and mixdog-app-protocol
+// Generated from the Rust crates cactuscode-protocol and cactuscode-app-protocol
 // (run `npm run protocol:codegen` from the repo root). Do not edit.
 
 /**
@@ -522,12 +522,12 @@ export type BrowserDownloadsOp = "list" | "take";
 export type BrowserEngineCapability = { version: number, features: Array<string>, };
 
 /**
- * One CDP event of the allowlist (`BROWSER_ENGINE_EVENT_METHODS`), or a synthetic `Mixdog.*` one.
+ * One CDP event of the allowlist (`BROWSER_ENGINE_EVENT_METHODS`), or a synthetic `CactusCode.*` one.
  */
 export type BrowserEngineEvent = { sessionId?: string, method: string, params: JsonValue, t: number, };
 
 /**
- * `test/browserEngine/run`: one tool call run through the engine. Registered only when mixdogd starts with MIXDOGD_TEST_HOOKS=1.
+ * `test/browserEngine/run`: one tool call run through the engine. Registered only when cactusd starts with CACTUSD_TEST_HOOKS=1.
  */
 export type BrowserEngineTestRunParams = { threadId: ThreadId, tool: BrowserTestTool, args: JsonValue, };
 
@@ -701,7 +701,7 @@ export type BrowserUserInputReason = "pointer" | "key" | "dialog" | "takeover" |
  * A phone's live-view signal (`browser/webrtcSignal` request, Node's `browserRemoteWebrtcSignal`
  * call) and the core's signal to that phone (the `browser/webrtcSignal` push, Node's
  * `browserRemoteWebrtc` event). `signal` is the validated wire object of
- * `mixdog-remote::webrtc::signal` (`ClientSignal` / `DesktopSignal`).
+ * `cactuscode-remote::webrtc::signal` (`ClientSignal` / `DesktopSignal`).
  */
 export type BrowserWebrtcSignalParams = { signal: JsonValue, };
 
@@ -1375,7 +1375,7 @@ export type ConnectionInfo = { origin: Origin,
  */
 device: string,
 /**
- * The id of the desktop window this connection is the socket of (`Mixdog-Window`); absent for any other connection.
+ * The id of the desktop window this connection is the socket of (`CactusCode-Window`); absent for any other connection.
  */
 window?: string, };
 
@@ -1621,7 +1621,7 @@ export type DevComputerRunError = { code: string, message: string, };
 
 /**
  * Params of `dev/computer/run` (client -> core): one command through the harness, refused with -32601 unless the core
- * was started with `MIXDOGD_TEST_HOOKS=1`.
+ * was started with `CACTUSD_TEST_HOOKS=1`.
  */
 export type DevComputerRunParams = { sessionThreadId: ThreadId, command: JsonValue,
 /**
@@ -2690,7 +2690,7 @@ serves?: Array<string>, };
 
 /**
  * Where the desktop keeps what the core launches: `host/claim` `resources`. The core reads them after the environment
- * variables `MIXDOG_SERVER_CORES_DIR` and `MIXDOG_ASKPASS_HELPER`.
+ * variables `CACTUSCODE_SERVER_CORES_DIR` and `CACTUSCODE_ASKPASS_HELPER`.
  */
 export type HostClaimResources = {
 /**
@@ -2698,7 +2698,7 @@ export type HostClaimResources = {
  */
 serverCoresDir?: string,
 /**
- * The `mixdog-askpass` binary ssh runs as `SSH_ASKPASS`.
+ * The `cactuscode-askpass` binary ssh runs as `SSH_ASKPASS`.
  */
 askpassHelper?: string, };
 
@@ -2896,7 +2896,7 @@ export type HostComputerDisplaysParams = Record<string, never>;
 
 /**
  * Params of `host/computer/foregroundLease` (core → host): one foreground-lock request of a Computer Use helper. Windows
- * lets only a process that may set the foreground take the lock, which while the user works in a Mixdog window is the
+ * lets only a process that may set the foreground take the lock, which while the user works in a CactusCode window is the
  * desktop, so the core relays the request there (`foreground-lock-host.ts` `handle`). A number the op does not use is 0.
  */
 export type HostComputerForegroundLeaseParams = { op: HostComputerLeaseOp,
@@ -2990,7 +2990,7 @@ windowIds: Array<string>, };
 
 /**
  * What a `host/computer/foregroundLease` request does (`foreground-lock-host.ts` `LeaseThreadRequest`): `acquire` and
- * `release` relay a helper's `@@MIXDOG_FGLOCK@@` line; `gone` says the helper exited, so a lease it holds ends now
+ * `release` relay a helper's `@@CACTUSCODE_FGLOCK@@` line; `gone` says the helper exited, so a lease it holds ends now
  * (`workerGone`).
  */
 export type HostComputerLeaseOp = "acquire" | "release" | "gone";
@@ -3084,7 +3084,7 @@ export type HostComputerPoint = { x: number, y: number, };
 
 /**
  * Params of `host/computer/pointerFeedback` (core → host): a helper's pointer progress, which the overlay draws as the
- * agent's arrow. Each event is a `@@MIXDOG_POINTER@@` line the core checked against the request it belongs to
+ * agent's arrow. Each event is a `@@CACTUSCODE_POINTER@@` line the core checked against the request it belongs to
  * (`worker-pool.ts` `reportPointerProgress`). The host answers `null`.
  */
 export type HostComputerPointerFeedbackParams = { sessionId: ThreadId,
@@ -5759,7 +5759,7 @@ mediaE2ee: boolean, };
  * Client notification `remote/connectionTimeline` (paired phone → core): the phone's own account of a slow reconnect (phase,
  * state and issue tokens with ms offsets), Node's `reportConnectionTimeline`. The core writes it to its log as Node's PC did
  * (`remote-relay-client-calls.ts:181-186`): the first 1500 UTF-16 units, without any character outside `[A-Za-z0-9_=@:. -]`, as
- * `[mixdog-remote-timeline] client=<the relay client id's first 8 units> <text>`, nothing when that leaves no text. Only an
+ * `[cactuscode-remote-timeline] client=<the relay client id's first 8 units> <text>`, nothing when that leaves no text. Only an
  * attached relay connection is heard. No response.
  */
 export type RemoteConnectionTimelineParams = { text: string, };
@@ -6351,7 +6351,7 @@ export type SshConfigSummary = { hostName: string, user: string | null, port: nu
  */
 proxyCommand: boolean,
 /**
- * Only when Mixdog could not set them aside: the Local/Remote/DynamicForward lines of the user's ssh config that apply while connected.
+ * Only when CactusCode could not set them aside: the Local/Remote/DynamicForward lines of the user's ssh config that apply while connected.
  */
 forwards?: Array<string>, };
 
@@ -6482,7 +6482,7 @@ host: string,
  */
 removeCommand: string,
 /**
- * The old key is in Mixdog's own known_hosts, so Mixdog may replace it; `false`: only the command above does.
+ * The old key is in CactusCode's own known_hosts, so CactusCode may replace it; `false`: only the command above does.
  */
 replaceable: boolean, hops?: Array<SshHopKey>, } | { "status": "revoked", fingerprint: string, host: string, } | { "status": "unreachable", message: string, notice?: SshMessage, sshMissing?: SshMissing, };
 
@@ -6576,7 +6576,7 @@ export type SshModelLogin = "pc" | "server";
 export type SshNodeProblem = "missing" | "too-old";
 
 /**
- * `connections/ssh/openEphemeral`: a dev window for `MIXDOG_SSH_TARGET`, not remembered.
+ * `connections/ssh/openEphemeral`: a dev window for `CACTUSCODE_SSH_TARGET`, not remembered.
  */
 export type SshOpenEphemeralParams = { target: string, name: string, };
 
@@ -6891,7 +6891,7 @@ export type TerminalResumeParams = { tabId: TerminalTabId, };
 export type TerminalTabId = string;
 
 /**
- * Active-state flags of a loaded thread (Codex flags plus Mixdog's).
+ * Active-state flags of a loaded thread (Codex flags plus CactusCode's).
  */
 export type ThreadActiveFlag = "waitingOnApproval" | "waitingOnUserInput" | "quotaWaiting" | "goalActive" | "backgroundJobs";
 
@@ -7336,7 +7336,7 @@ export type ThreadSectionParams<T> = { threadId: ThreadId, value: T, };
 export type ThreadSelectBranchParams = { opId: OpId, threadId?: ThreadId, input: JsonValue, };
 
 /**
- * The session options Node's `createMixdogSessionRuntime` takes (headless exec sets all of
+ * The session options Node's `createCactusCodeSessionRuntime` takes (headless exec sets all of
  * them, `headless-exec.mjs` `createHeadlessSessionRuntime`). Stored in the thread's header.
  */
 export type ThreadSessionOptions = {
@@ -7362,11 +7362,11 @@ disallowDelegation?: boolean,
  */
 autoWakeCompletions?: boolean,
 /**
- * The web-search feature switch for this session (`MIXDOG_FEATURE_WEB_SEARCH`).
+ * The web-search feature switch for this session (`CACTUSCODE_FEATURE_WEB_SEARCH`).
  */
 webSearch?: boolean,
 /**
- * The memory feature switch for this session (`MIXDOG_FEATURE_MEMORY`).
+ * The memory feature switch for this session (`CACTUSCODE_FEATURE_MEMORY`).
  */
 memory?: boolean, };
 
@@ -7676,7 +7676,7 @@ callIds: Array<string>,
 categoryOrder: Array<string>, categories: { [key in string]?: AggregateCategory }, doneCategories: { [key in string]?: AggregateCategory }, completedCount: number, };
 
 /**
- * Mixdog's `ToolApprovalDecision` without `device`: the core stamps the
+ * CactusCode's `ToolApprovalDecision` without `device`: the core stamps the
  * device from the answering connection (P §8.1). The result type of every
  * approval server request.
  */
@@ -8107,7 +8107,7 @@ export type TurnNotificationParams = { threadId: ThreadId, turn: Turn, };
 export type TurnRetryFailedParams = { threadId: ThreadId, opId: OpId, turnKey: string, };
 
 /**
- * Closed refusal/conflict cause for per-turn change card undo/reapply (`mixdog-core-review`).
+ * Closed refusal/conflict cause for per-turn change card undo/reapply (`cactuscode-core-review`).
  */
 export type TurnReviewErrorCode = "changedAfterTurn" | "fileMissing" | "fileAlreadyExists" | "conflict" | "notARepo" | "rootUnavailable" | "patchUnavailable" | "invalidPatch" | "turnRunning" | "recordMissing" | "staleRevision" | "notInTurn" | "alreadyInState" | "notRevertable" | "stateUnknown" | "stateWriteFailed" | "invalidRequest";
 
@@ -13741,7 +13741,7 @@ export const methodTable = {
         "relay"
       ],
       "params": "ConfigGetToolModuleSettingsParams",
-      "result": "mixdog_protocol::ToolModuleSettings",
+      "result": "cactuscode_protocol::ToolModuleSettings",
       "scope": {
         "field": "threadId",
         "key": "config",

@@ -147,10 +147,10 @@ export const CapabilitySettings = memo(function CapabilitySettings({
       setData(next.data);
       setLoadError(next.error);
       setHydrating(false);
-      // Perf diagnostics (dropped unless MIXDOG_DESKTOP_PERF=1): how long the
+      // Perf diagnostics (dropped unless CACTUSCODE_DESKTOP_PERF=1): how long the
       // panel showed skeleton/stale values before real data landed.
       if (!cached) {
-        window.mixdogDesktop?.perfLog?.(`settings-hydrate ms=${(performance.now() - startedAt).toFixed(0)}`);
+        window.cactuscodeDesktop?.perfLog?.(`settings-hydrate ms=${(performance.now() - startedAt).toFixed(0)}`);
       }
     },
     [api]

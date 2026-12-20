@@ -8,7 +8,7 @@ const css = (name) => readFileSync(new URL(`./desktop/${name}`, import.meta.url)
 test('phone drawer rail scrolls instead of clipping and keeps every item whole', (t) => {
   // Rendered: the real stylesheet is injected and jsdom's cascade decides what the rail and its items get.
   const dom = new JSDOM(
-    '<!doctype html><html data-mixdog-mobile-tabs><body><div class="sidebar-drawer-frame"><nav class="activity-rail"><button id="item">x</button></nav></div></body></html>'
+    '<!doctype html><html data-cactuscode-mobile-tabs><body><div class="sidebar-drawer-frame"><nav class="activity-rail"><button id="item">x</button></nav></div></body></html>'
   );
   t.after(() => dom.window.close());
   const { document } = dom.window;

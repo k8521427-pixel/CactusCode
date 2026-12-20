@@ -72,7 +72,7 @@ export function GitDiffPane({
   onClose?(): void;
   onReady?(): void;
 }) {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   const onReadyRef = useRef(onReady);
   onReadyRef.current = onReady;
   const metricKey = navigationKey(selection);
@@ -189,7 +189,7 @@ export function GitDiffPane({
     try {
       await api.gitApplyPatch(selection.project, selection.rel, hunk.patch, selection.source === 'staged');
       await load();
-      window.dispatchEvent(new Event('mixdog:git-changed'));
+      window.dispatchEvent(new Event('cactuscode:git-changed'));
     } catch (reason) {
       setError(isOutcomeUnknown(reason) ? gitActionFailureText(reason) : rawNotice(reason));
     } finally {

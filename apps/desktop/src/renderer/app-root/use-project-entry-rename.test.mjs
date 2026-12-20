@@ -7,7 +7,7 @@ import { installTestDom } from '../test-support/test-dom.mjs';
 installTestDom(null, {
   html: '<!doctype html><html><body><div id="root"></div></body></html>',
   jsdom: {
-    url: 'https://mixdog.test/',
+    url: 'https://cactuscode.test/',
   },
   expose: ['navigator', 'HTMLElement', 'Event', 'CustomEvent'],
 });
@@ -26,7 +26,7 @@ async function mountRename(t, { leaves, docks = {}, dirty = [], dirtySide = [] }
   const promoted = [];
   const registered = [];
   const retargets = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     renameProjectEntry: async (...args) => {
       renamed.push(args);
     },
@@ -55,7 +55,7 @@ async function mountRename(t, { leaves, docks = {}, dirty = [], dirtySide = [] }
   await act(async () => root.render(React.createElement(Harness)));
   t.after(async () => {
     await act(async () => root.unmount());
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   });
   return {
     rename: (...args) => rename(...args),

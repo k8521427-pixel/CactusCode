@@ -56,7 +56,7 @@ test('session release leaves focus alone, and background input returns it only w
   skip: process.platform !== 'win32' && 'Windows only',
   timeout: 120000,
 }, async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-focus-ownership-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-focus-ownership-'));
   try {
     await writeFile(join(directory, 'runtime.ps1'), PS_RUNTIME);
     await writeFile(join(directory, 'input.ps1'), PS_INPUT);
@@ -708,7 +708,7 @@ test('the end of a turn lets go of held keys and buttons and keeps the session r
   skip: process.platform !== 'win32' && 'Windows only',
   timeout: 20000,
 }, async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-turn-end-release-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-turn-end-release-'));
   try {
     await writeFile(join(directory, 'runtime.ps1'), PS_RUNTIME);
     await writeFile(join(directory, 'input.ps1'), PS_INPUT);

@@ -163,7 +163,7 @@ export function fileDownloadReasonMessage(reason: FileDownloadErrorReason): stri
     case 'expired':
       return t('The download expired. Try again.');
     case 'host-too-old':
-      return t('Update Mixdog on the PC to download its files.');
+      return t('Update CactusCode on the PC to download its files.');
     case 'not-found':
       return t('The file no longer exists on the PC.');
     case 'not-a-file':
@@ -179,10 +179,10 @@ export function fileDownloadReasonMessage(reason: FileDownloadErrorReason): stri
 export function fileSaveFailureMessage(reason: FileSaveFailureReason): string {
   switch (reason) {
     case 'no-sink':
-      return t('Update the Mixdog app on this device to save files from the PC.');
+      return t('Update the CactusCode app on this device to save files from the PC.');
     case 'browser-too-large':
       return t(
-        'This file is too large to download in this browser. Update Mixdog on the PC and on this device to download it.'
+        'This file is too large to download in this browser. Update CactusCode on the PC and on this device to download it.'
       );
     case 'storage':
       return t('This device ran out of space or could not write the file.');
@@ -958,7 +958,7 @@ export async function deliverPreferNative(
 /** This page's download environment. */
 export function defaultFileDownloadEnvironment(): FileDownloadEnvironment {
   return {
-    api: window.mixdogDesktop?.fileDownloads,
+    api: window.cactuscodeDesktop?.fileDownloads,
     sink: cachedSink,
     laneUrl: fileDownloadLaneUrl,
     probeLane: probeLaneUrl,

@@ -1,5 +1,5 @@
 // The HOST half of the desktop bridge: Electron and OS methods the renderer reaches through the preload
-// (window.mixdogDesktopHost). Built from the preload's own deps so it can be exercised without Electron.
+// (window.cactuscodeDesktopHost). Built from the preload's own deps so it can be exercised without Electron.
 import type { IpcRenderer, WebUtils } from 'electron';
 
 import { DESKTOP_IPC, type DesktopCapabilityReadRequest, type DesktopCapabilityRequest } from '../shared/contract';
@@ -93,7 +93,7 @@ export function createHostApi({
     openExternal: (url) => invokeIpc(DESKTOP_IPC.openExternal, url),
     openLocalFileLink: (projectPath, href, confirmedPath) =>
       invokeIpc(DESKTOP_IPC.openLocalFileLink, projectPath, href, confirmedPath),
-    // The preview is a `mixdog-media://preview/<token>` URL the main process serves by range, so a large video plays
+    // The preview is a `cactuscode-media://preview/<token>` URL the main process serves by range, so a large video plays
     // without being read whole; a server window's file is streamed from its server there.
     previewProjectFile: (projectPath, relPath, accessToken) =>
       invokeIpc(DESKTOP_IPC.previewProjectFile, projectPath, relPath, accessToken),
@@ -245,12 +245,12 @@ export function createHostApi({
     // Byte lane for gallery media: a plain URL the DOM fetches itself (cached
     // by Chromium, range-able for video), never an IPC base64 payload.
     mediaUrl: (assetId, variant) =>
-      `mixdog-media://asset/${encodeURIComponent(assetId)}?variant=${encodeURIComponent(variant || 'original')}`,
+      `cactuscode-media://asset/${encodeURIComponent(assetId)}?variant=${encodeURIComponent(variant || 'original')}`,
     quit: () => invokeIpc(DESKTOP_IPC.quit),
     // Keep perf instrumentation entirely off the production renderer hot path.
     // Renderer call sites use optional chaining, so omitting the bridge prevents
     // them from scheduling measurements that the daemon would only discard.
-    ...(process.env.MIXDOG_DESKTOP_PERF === '1'
+    ...(process.env.CACTUSCODE_DESKTOP_PERF === '1'
       ? {
           perfLog: (line: string) => {
             try {

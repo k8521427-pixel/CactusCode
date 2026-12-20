@@ -27,7 +27,7 @@ async function mount(item, named) {
   window.addEventListener(DESKTOP_TOAST_EVENT, (event) =>
     calls.toasts.push([event.detail.text, event.detail.details].filter(Boolean).join('\n'))
   );
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     // The host serves only ids the session's transcript names.
     readSessionAttachment: async (session, id) => {
       calls.reads.push([session, id]);

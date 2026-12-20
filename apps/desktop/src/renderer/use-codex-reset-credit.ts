@@ -13,7 +13,7 @@ import { subscriptionRow, usageNumber as number } from './usage-pin-entries';
 import { usageTimestamp as timestamp } from './usage-window-text';
 import { t } from './i18n';
 
-const SIDEBAR_CODEX_RESET_ATTEMPT_KEY = 'mixdog.desktop.codex-reset-attempt.v1';
+const SIDEBAR_CODEX_RESET_ATTEMPT_KEY = 'cactuscode.desktop.codex-reset-attempt.v1';
 const SIDEBAR_CODEX_RESET_TIMEOUT_MS = 90_000;
 
 function resetCreditKey(credit: UsageRecord, index: number): string {

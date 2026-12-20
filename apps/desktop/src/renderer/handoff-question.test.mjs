@@ -7,7 +7,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/', pretendToBeVisual: true },
+  jsdom: { url: 'https://cactuscode.test/', pretendToBeVisual: true },
   expose: ['navigator', 'Node', 'Element', 'HTMLElement', 'MutationObserver'],
   globals: {
     ResizeObserver: class {
@@ -88,7 +88,7 @@ function harness(t, chat = HOME) {
   const root = createRoot(host);
   const calls = [];
   let answer = true;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     resolveToolApprovalForSession: async (...callArgs) => {
       calls.push(callArgs);
       return answer;
@@ -98,15 +98,15 @@ function harness(t, chat = HOME) {
   const onOpen = (event) => opened.push(event.detail.sessionId);
   const NodeCustomEvent = globalThis.CustomEvent;
   globalThis.CustomEvent = window.CustomEvent;
-  window.addEventListener('mixdog:open-task-session', onOpen);
+  window.addEventListener('cactuscode:open-task-session', onOpen);
   t.after(async () => {
     await act(async () => root.unmount());
     host.remove();
     globalThis.CustomEvent = NodeCustomEvent;
-    window.removeEventListener('mixdog:open-task-session', onOpen);
+    window.removeEventListener('cactuscode:open-task-session', onOpen);
     publishSessionGlances([]);
     publishCatalogApprovalSessions([]);
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   });
   const options = {
     snapshot: { sessionId: chat },

@@ -677,7 +677,7 @@ const contextStatusLatestGen = new Map<string, number>();
 const activeContextSessionCounts = new Map<string, number>();
 let contextStatusGenSeq = 0;
 
-export const SESSION_RAIL_CONTEXT_PARTS_KEY = 'mixdog.desktop.session-rail-context-parts.v1';
+export const SESSION_RAIL_CONTEXT_PARTS_KEY = 'cactuscode.desktop.session-rail-context-parts.v1';
 const CONTEXT_PART_COUNTS_MAX = 200;
 let parsedContextPartCountsStorage: Storage | null = null;
 let parsedContextPartCountsRaw = '';
@@ -1567,7 +1567,7 @@ export function prefetchContextStatus(
       return options?.unleased ? () => {} : leasePrefetchEntry(promotable, options?.owner);
     }
   }
-  const invoke = window.mixdogDesktop?.invokeCapability;
+  const invoke = window.cactuscodeDesktop?.invokeCapability;
   if (typeof invoke !== 'function') return () => {};
   for (const staleInFlight of inFlightEntries(sessionId)) {
     if (!staleInFlight.adopted && staleInFlight.ownerRefs.size === 0) {
@@ -1984,7 +1984,7 @@ function useContextStatus(
     });
     const fetchFresh = (): Promise<PrefetchOutcome> => {
       const freshGen = nextContextStatusGen(sessionId);
-      return Promise.resolve(window.mixdogDesktop.invokeCapability({ capability: 'contextStatus', sessionId }))
+      return Promise.resolve(window.cactuscodeDesktop.invokeCapability({ capability: 'contextStatus', sessionId }))
         .then(
           (result): PrefetchOutcome => ({ ok: true, value: result?.value ?? null }),
           (): PrefetchOutcome => ({ ok: false, value: null })

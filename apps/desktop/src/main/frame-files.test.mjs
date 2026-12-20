@@ -4,8 +4,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 
-const dataDirectory = await mkdtemp(join(tmpdir(), 'mixdog-frames-'));
-process.env.MIXDOG_DATA_DIR = dataDirectory;
+const dataDirectory = await mkdtemp(join(tmpdir(), 'cactuscode-frames-'));
+process.env.CACTUSCODE_DATA_DIR = dataDirectory;
 const { persistFrameImage, setFrameRemoverForTest } = await import('./frame-files.ts');
 test.after(() => rm(dataDirectory, { recursive: true, force: true }));
 

@@ -16,14 +16,14 @@ import { writeDevInstall } from './dev-core-install.mjs';
 function devTree() {
   const top = makeTempDirSync('dev-core-install');
   modulesTree(join(top, 'modules'), 'linux', 'x64');
-  put(join(top, 'target/debug/mixdogd'));
+  put(join(top, 'target/debug/cactusd'));
   put(join(top, 'node'));
   return {
     top,
     options: {
-      exe: join(top, 'target/debug/mixdogd'),
+      exe: join(top, 'target/debug/cactusd'),
       ortLibrary: join(top, 'modules/onnxruntime-node/bin/napi-v6/linux/x64/libonnxruntime.so.1'),
-      packageRoot: join(top, 'modules/mixdog'),
+      packageRoot: join(top, 'modules/cactuscode'),
       program: join(top, 'node'),
     },
   };

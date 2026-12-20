@@ -20,7 +20,7 @@ const { NtExecutable, NtExecutableResource, Resource } = require('resedit');
 
 const desktopDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = resolve(desktopDir, '../..');
-// 3: the Node daemon group and the installed `fast-runtime` tree are gone; the core is `resources/core/mixdogd`.
+// 3: the Node daemon group and the installed `fast-runtime` tree are gone; the core is `resources/core/cactusd`.
 // 4: the package ships no runtime.asar (the installed runtime is the real-file tree under runtime.asar.unpacked).
 // A state written by an older schema never matches, so the first deploy over an older install is a complete one.
 const schemaVersion = 4;
@@ -43,7 +43,7 @@ export function fastDirectAsarOptions() {
  *  the install skipped (the package ships no archive of it). */
 export function fastDirectRuntimeIdentityFiles(installedResources) {
   const modules = join(installedResources, 'runtime.asar.unpacked', 'node_modules');
-  return [join(modules, 'mixdog', 'package.json'), join(modules, 'mixdog-core-closure.json')];
+  return [join(modules, 'cactuscode', 'package.json'), join(modules, 'cactuscode-core-closure.json')];
 }
 
 /** Replaces the old archive-byte hash: cover every real payload file, not just two
@@ -185,7 +185,7 @@ export async function assertPackagedProductionDependencyClosure(archivePath, opt
 
 const repoPackageManifest = join(repoRoot, 'package.json');
 const browserImportNativeFileNames = [
-  'mixdog-browser-import.exe',
+  'cactuscode-browser-import.exe',
   'bitwarden_chromium_import_helper.exe',
   'LICENSE_GPL.txt',
   'browser-import-NOTICE.txt',
@@ -203,23 +203,23 @@ const runtimeDependencyInputs = [
   join(desktopDir, 'scripts', 'prepare-fast-runtime-code.mjs'),
   join(desktopDir, 'scripts', 'cli-args.mjs'),
   join(desktopDir, 'scripts', 'runtime-package-payload.mjs'),
-  join(repoRoot, 'native', 'mixdog-browser-import'),
-  join(repoRoot, 'native', 'mixdog-computer'),
-  join(repoRoot, 'native', 'mixdog-secure-desktop'),
-  join(repoRoot, 'native', 'mixdog-window'),
+  join(repoRoot, 'native', 'cactuscode-browser-import'),
+  join(repoRoot, 'native', 'cactuscode-computer'),
+  join(repoRoot, 'native', 'cactuscode-secure-desktop'),
+  join(repoRoot, 'native', 'cactuscode-window'),
 ];
-/** What decides the bytes of a prebuilt `mixdogd` (`-CoreBinary`, stamped with these): the workspace with its vendored
- *  crates, the toolchain pin, and what mixdogd.d names outside the workspace (the crates beside it, `include_str!`
+/** What decides the bytes of a prebuilt `cactusd` (`-CoreBinary`, stamped with these): the workspace with its vendored
+ *  crates, the toolchain pin, and what cactusd.d names outside the workspace (the crates beside it, `include_str!`
  *  targets, build-script rules). A deploy that builds its core keys the artifact by its own dep-info instead
  *  (deploy-core-artifact.mjs). `root` is the checkout the core is built in. */
 export function coreInputs(root) {
   return [
     join(root, 'rust-toolchain.toml'),
     join(root, 'native', 'core'),
-    join(root, 'native', 'mixdog-graph'),
-    join(root, 'native', 'mixdog-patch'),
-    join(root, 'native', 'mixdog-secure-desktop'),
-    join(root, 'native', 'mixdog-spawn'),
+    join(root, 'native', 'cactuscode-graph'),
+    join(root, 'native', 'cactuscode-patch'),
+    join(root, 'native', 'cactuscode-secure-desktop'),
+    join(root, 'native', 'cactuscode-spawn'),
     join(root, 'src', 'defaults', 'agents.json'),
     join(root, 'src', 'rules', 'agent'),
     join(root, 'src', 'runtime', 'shared'),
@@ -227,7 +227,7 @@ export function coreInputs(root) {
     join(root, 'src', 'runtime', 'memory', 'data', 'runtime-manifest.json'),
     join(root, 'src', 'runtime', 'agent', 'orchestrator', 'tools', 'graph-manifest.json'),
     join(root, 'apps', 'desktop', 'src', 'shared', 'native-ui-catalogs.json'),
-    join(root, 'apps', 'desktop', 'build', 'mixdog.ico'),
+    join(root, 'apps', 'desktop', 'build', 'cactuscode.ico'),
   ];
 }
 
@@ -277,7 +277,7 @@ export const targetInputs = {
     join(desktopDir, 'src', 'shared'),
     join(desktopDir, 'electron.vite.config.ts'),
     join(desktopDir, 'scripts', 'computer-source-assets.mjs'),
-    join(repoRoot, 'native', 'core', 'crates', 'mixdog-browser-engine', 'assets', 'page'),
+    join(repoRoot, 'native', 'core', 'crates', 'cactuscode-browser-engine', 'assets', 'page'),
     // Embedded into the main bundle at build time (electron.vite.config.ts bundledSourceModule, content.ts).
     echartsBrowserFile,
     join(desktopDir, 'node_modules', 'mermaid', 'dist', 'mermaid.min.js'),
@@ -546,12 +546,12 @@ export function coreGroup(artifact) {
   return { hash: artifact.digest, artifactDir: artifact.dir, files: artifact.files, commit: artifact.commit };
 }
 
-const coreExeName = process.platform === 'win32' ? 'mixdogd.exe' : 'mixdogd';
-const askpassExeName = process.platform === 'win32' ? 'mixdog-askpass.exe' : 'mixdog-askpass';
-/** The Office templates the core reads beside mixdogd (installed as `resources/core/assets/templates`). */
-const officeTemplates = (root) => join(root, 'native', 'core', 'crates', 'mixdog-office-design', 'assets', 'templates');
+const coreExeName = process.platform === 'win32' ? 'cactusd.exe' : 'cactusd';
+const askpassExeName = process.platform === 'win32' ? 'cactuscode-askpass.exe' : 'cactuscode-askpass';
+/** The Office templates the core reads beside cactusd (installed as `resources/core/assets/templates`). */
+const officeTemplates = (root) => join(root, 'native', 'core', 'crates', 'cactuscode-office-design', 'assets', 'templates');
 
-/** The `core` group of a prebuilt mixdogd (`-CoreBinary`): its bytes and the askpass helper's beside it. */
+/** The `core` group of a prebuilt cactusd (`-CoreBinary`): its bytes and the askpass helper's beside it. */
 export async function binaryGroup(binary) {
   const files = {
     [coreExeName]: await hashFile(binary),
@@ -632,9 +632,9 @@ const buildTargets = (changed) => electronTargets.filter((name) => changed[name]
 
 /** What an incremental deploy touches. Anything the installed layout cannot take piecemeal (packaging, the
  *  runtime's dependency tree, a state or install this script did not write) is the complete directory build.
- *  `core` swaps `resources/core` (mixdogd, its askpass helper, the Office templates) whenever they are not what is
+ *  `core` swaps `resources/core` (cactusd, its askpass helper, the Office templates) whenever they are not what is
  *  installed (`installed`, the install's hashes); `runtime` ('code') swaps the real-file package root the core reads
- *  (`runtime.asar.unpacked/node_modules/mixdog`). */
+ *  (`runtime.asar.unpacked/node_modules/cactuscode`). */
 export function decidePlan({ previous, groups, installedMatches, installed, forceFull = false, bundleChanged = {} }) {
   if (forceFull) {
     const changed = changedByGroup(
@@ -709,7 +709,7 @@ async function currentPrebuilt(groups) {
   return prebuilt;
 }
 
-// An install of the Node core has no `mixdogd`; its empty hash is a mismatch with any state, so it plans a complete deploy.
+// An install of the Node core has no `cactusd`; its empty hash is a mismatch with any state, so it plans a complete deploy.
 async function hashCoreExe(path) {
   try {
     return await hashFile(path);
@@ -1070,8 +1070,8 @@ async function stageShell({ installDir, artifactDir }) {
   }
   await assertPackagedProductionDependencyClosure(artifactArchive);
   assertBuiltOutputPathsInAsar(artifactArchive);
-  const artifactExe = join(artifactDir, 'Mixdog.exe');
-  await cp(join(installDir, 'Mixdog.exe'), artifactExe);
+  const artifactExe = join(artifactDir, 'CactusCode.exe');
+  await cp(join(installDir, 'CactusCode.exe'), artifactExe);
   // app.asar is the only archive the package carries.
   await replaceWinAsarIntegrity(artifactExe, {
     'resources/app.asar': await hashAsarHeader(artifactArchive),

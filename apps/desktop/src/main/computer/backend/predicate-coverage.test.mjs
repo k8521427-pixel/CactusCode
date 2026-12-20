@@ -71,7 +71,7 @@ foreach ($case in @('empty','complete','truncated','long-text','partial-provider
 }
 $rows | ConvertTo-Json -Compress -Depth 6
 `;
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-predicate-coverage-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-predicate-coverage-'));
   const path = join(directory, 'probe.ps1');
   try {
     await writeFile(path, script);

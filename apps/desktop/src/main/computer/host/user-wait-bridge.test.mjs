@@ -13,7 +13,7 @@ import { computerUseOverlayPresentation } from '../overlay/model.ts';
 const endpoint = { signal: new AbortController().signal, commit() {}, track() {} };
 
 test('user wait bypasses execution queues, permits concurrent discovery and releases on resume', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-user-wait-bridge-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-user-wait-bridge-'));
   let serial = 0,
     aborts = 0,
     announce;
@@ -79,7 +79,7 @@ test('user wait bypasses execution queues, permits concurrent discovery and rele
 });
 
 test('a cancelled turn that held a pause ends it, so nothing is left on screen', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-abort-pause-bridge-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-abort-pause-bridge-'));
   let aborts = 0;
   const server = createCommandService({
     powerShellBySession: new Map(),
@@ -110,7 +110,7 @@ test('a cancelled turn that held a pause ends it, so nothing is left on screen',
 });
 
 test('idle preference persists and malformed preferences fail closed to manual mode', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-idle-preference-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-idle-preference-'));
   const options = {
     directory,
     enabled: () => false,

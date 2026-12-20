@@ -11,32 +11,32 @@ DESKTOP_VERSION="${3:-}"
 # mobile-release.json at startup). Deploy passes the newest release whose
 # APK it verified downloadable; without one the installed link is kept.
 ANDROID_URL="${4:-}"
-DATA_DIR=/var/lib/mixdog-relay
+DATA_DIR=/var/lib/cactuscode-relay
 [[ "$DOMAIN" =~ ^[A-Za-z0-9.-]+$ ]]
 [[ "$RELEASE_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
 [[ -z "$DESKTOP_VERSION" || "$DESKTOP_VERSION" =~ ^[0-9A-Za-z][0-9A-Za-z.+_-]{0,63}$ ]]
-[[ -z "$ANDROID_URL" || "$ANDROID_URL" =~ ^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/releases$ || "$ANDROID_URL" =~ ^https://github\.com/tribgames/mixdog/releases/download/mobile-v[0-9]+\.[0-9]+\.[0-9]+/[A-Za-z0-9_.-]+\.apk$ ]]
+[[ -z "$ANDROID_URL" || "$ANDROID_URL" =~ ^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/releases$ || "$ANDROID_URL" =~ ^https://github\.com/k8521427-pixel/CactusCode/releases/download/mobile-v[0-9]+\.[0-9]+\.[0-9]+/[A-Za-z0-9_.-]+\.apk$ ]]
 [[ "$(id -u)" = 0 ]]
 
 SRC_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-INSTALL_DIR=/opt/mixdog-relay
+INSTALL_DIR=/opt/cactuscode-relay
 # Where the unit must find the binary, and the drop-in that points a unit still
 # running the previous (Node) release at it (release-transaction.sh).
-RELAY_BINARY="$INSTALL_DIR/mixdog-relay"
-EXEC_DROPIN=/etc/systemd/system/mixdog-relay.service.d/exec.conf
+RELAY_BINARY="$INSTALL_DIR/cactuscode-relay"
+EXEC_DROPIN=/etc/systemd/system/cactuscode-relay.service.d/exec.conf
 # The previous release when it was a Node tree: kept for a manual return, never
 # touched by the cleanup globs below.
-HANDOVER_DIR=/opt/mixdog-relay.handover
-NEXT_DIR="/opt/mixdog-relay.next-${RELEASE_TAG}"
-BACKUP_DIR="/opt/mixdog-relay.backup-${RELEASE_TAG}"
-LOCK_FILE=/run/mixdog-relay-deploy.lock
+HANDOVER_DIR=/opt/cactuscode-relay.handover
+NEXT_DIR="/opt/cactuscode-relay.next-${RELEASE_TAG}"
+BACKUP_DIR="/opt/cactuscode-relay.backup-${RELEASE_TAG}"
+LOCK_FILE=/run/cactuscode-relay-deploy.lock
 RENDERER_MODE="reused"
 RENDERER_DELTA_DIR="$SRC_DIR/.cache/renderer-delta"
 RENDERER_MANIFEST="$SRC_DIR/.cache/renderer-manifest.json"
 if [[ -d "$RENDERER_DELTA_DIR" && -f "$RENDERER_MANIFEST" ]]; then
 	# Provenance, not just presence: a delta reconstructs its release only on top
 	# of the exact installed tree it was computed from. The manifest records that
-	# base and `mixdog-relay renderer-delta --action=apply` refuses any other tree, so a
+	# base and `cactuscode-relay renderer-delta --action=apply` refuses any other tree, so a
 	# cache left over from an earlier release can no longer rebuild stale content
 	# that then passes the post-swap hash check (taken from the same rebuild).
 	# The manifest is the tool's own pretty JSON: its top-level "base" is the only
@@ -51,7 +51,7 @@ if [[ -d "$RENDERER_DELTA_DIR" && -f "$RENDERER_MANIFEST" ]]; then
 	else
 		echo "[deploy] cached renderer delta at $RENDERER_DELTA_DIR has no base provenance, and this upload carries no renderer/." >&2
 		echo "[deploy] fix: rm -rf '$SRC_DIR/.cache' and re-run to keep the installed renderer, or rebuild the delta:" >&2
-		echo "[deploy]   '$SRC_DIR/mixdog-relay' renderer-delta --action=create --root=<renderer> --base=<installed manifest> --delta='$RENDERER_DELTA_DIR' --manifest='$RENDERER_MANIFEST'" >&2
+		echo "[deploy]   '$SRC_DIR/cactuscode-relay' renderer-delta --action=create --root=<renderer> --base=<installed manifest> --delta='$RENDERER_DELTA_DIR' --manifest='$RENDERER_MANIFEST'" >&2
 		exit 1
 	fi
 elif [[ -f "$SRC_DIR/renderer/index.html" ]]; then
@@ -62,7 +62,7 @@ fi
 source "$SRC_DIR/deploy/release-transaction.sh"
 
 # One release at a time: the staging globs below sweep every
-# /opt/mixdog-relay.* directory, so a concurrent run would delete the other's
+# /opt/cactuscode-relay.* directory, so a concurrent run would delete the other's
 # work in progress — including a backup mid-swap.
 exec 9>"$LOCK_FILE"
 if ! flock -n 9; then
@@ -72,11 +72,11 @@ fi
 
 cleanup_stale_releases() {
 	rm -rf \
-		/opt/mixdog-relay.rollback \
-		/opt/mixdog-relay.previous \
-		/opt/mixdog-relay.bak-* \
-		/opt/mixdog-relay.backup-* \
-		/opt/mixdog-relay.next-*
+		/opt/cactuscode-relay.rollback \
+		/opt/cactuscode-relay.previous \
+		/opt/cactuscode-relay.bak-* \
+		/opt/cactuscode-relay.backup-* \
+		/opt/cactuscode-relay.next-*
 }
 
 # Host tuning reports its own gaps; it never holds back a release.
@@ -87,13 +87,13 @@ test -f "/etc/letsencrypt/live/$DOMAIN/fullchain.pem"
 rm -rf "$NEXT_DIR" "$BACKUP_DIR"
 arm_release_transaction
 mkdir -p "$NEXT_DIR"
-if [[ -f "$SRC_DIR/mixdog-relay" ]]; then
-	install -m 0755 -o root -g root "$SRC_DIR/mixdog-relay" "$NEXT_DIR/mixdog-relay"
+if [[ -f "$SRC_DIR/cactuscode-relay" ]]; then
+	install -m 0755 -o root -g root "$SRC_DIR/cactuscode-relay" "$NEXT_DIR/cactuscode-relay"
 elif [[ -x "$RELAY_BINARY" ]]; then
 	# An upload without a binary is a renderer-only deploy: the installed relay stays.
-	install -m 0755 -o root -g root "$RELAY_BINARY" "$NEXT_DIR/mixdog-relay"
+	install -m 0755 -o root -g root "$RELAY_BINARY" "$NEXT_DIR/cactuscode-relay"
 else
-	echo "[deploy] the upload carries no mixdog-relay binary and $INSTALL_DIR has none to keep" >&2
+	echo "[deploy] the upload carries no cactuscode-relay binary and $INSTALL_DIR has none to keep" >&2
 	exit 1
 fi
 cp -r "$SRC_DIR/deploy" "$NEXT_DIR/"
@@ -104,7 +104,7 @@ elif [[ -f "$INSTALL_DIR/mobile-release.json" ]]; then
 	cp "$INSTALL_DIR/mobile-release.json" "$NEXT_DIR/"
 fi
 if [[ "$RENDERER_MODE" = "delta" ]]; then
-	"$NEXT_DIR/mixdog-relay" renderer-delta --action=apply \
+	"$NEXT_DIR/cactuscode-relay" renderer-delta --action=apply \
 		"--base=$INSTALL_DIR/renderer" \
 		"--delta=$RENDERER_DELTA_DIR" \
 		"--manifest=$RENDERER_MANIFEST" \
@@ -137,7 +137,7 @@ if [[ ! -f "$INSTALL_DIR/renderer-releases/index.json" && -f "$INSTALL_DIR/rende
 	# The renderer serving today becomes the `legacy` release.
 	LEGACY_ARGS=("--legacy=$INSTALL_DIR/renderer")
 fi
-RELEASE_RESULT="$("$NEXT_DIR/mixdog-relay" renderer-releases --action=prepare \
+RELEASE_RESULT="$("$NEXT_DIR/cactuscode-relay" renderer-releases --action=prepare \
 	"--releases=$RELEASES_DIR" "--renderer=$NEXT_DIR/renderer" \
 	"--desktop-version=$DESKTOP_VERSION" "--devices=$DATA_DIR/devices.json" \
 	${LEGACY_ARGS[@]+"${LEGACY_ARGS[@]}"})"
@@ -150,7 +150,7 @@ activate_release
 # Verification runs the installed binary, the one this service runs. Failure is
 # still inside the rollback transaction: a listening process alone is not a
 # usable web deployment.
-systemctl is-active --quiet mixdog-relay
+systemctl is-active --quiet cactuscode-relay
 test "$(sha256sum "$INSTALL_DIR/renderer/index.html" | awk '{print $1}')" = "$LOCAL_HASH"
 "$RELAY_BINARY" verify-release \
 	"--origin=https://$DOMAIN" "--address=127.0.0.1" "--expected-index=$LOCAL_HASH" \

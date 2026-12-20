@@ -21,7 +21,7 @@ const SCALE_OPTIONS = DESKTOP_PET_SCALES.map((scale) => ({ value: String(scale),
 function DesktopPetToggle() {
   const config = useDesktopPetConfig();
   // The same answer the Bots page and the overlay use (mixy-first.tsx).
-  const created = useMixyCreated(window.mixdogDesktop);
+  const created = useMixyCreated(window.cactuscodeDesktop);
   const inFlight = useRef(false);
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);

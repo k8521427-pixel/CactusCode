@@ -1,4 +1,4 @@
-// mixdogd's own resident memory and CPU while the instance is idle and while it serves browser snapshots (CU frames, AX
+// cactusd's own resident memory and CPU while the instance is idle and while it serves browser snapshots (CU frames, AX
 // trees, DOMSnapshot) and protocol reads. The numbers go into the run output; a limit is checked only where the owner
 // names one (--max-rss-mb, --max-cpu-percent, percent of one core), otherwise the check records and passes.
 import { execFile } from 'node:child_process';
@@ -11,7 +11,7 @@ import { parseLiveArgs } from '../lib/paths.mjs';
 const exec = promisify(execFile);
 import { sleep } from '../lib/sleep.mjs';
 
-export const name = 'mixdogd memory and cpu budget';
+export const name = 'cactusd memory and cpu budget';
 
 /** Seconds out of ps `cputime` ([[dd-]hh:]mm:ss[.ff]). */
 export function parsePsCpu(text) {

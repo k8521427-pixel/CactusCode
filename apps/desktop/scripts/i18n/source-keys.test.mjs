@@ -26,12 +26,12 @@ test('untranslated check is per locale and honours terms and locale exceptions',
 });
 
 test('UI extraction covers TS data, variable phrases, JSX, and direct translations', () => {
-  const directory = mkdtempSync(join(tmpdir(), 'mixdog-i18n-'));
+  const directory = mkdtempSync(join(tmpdir(), 'cactuscode-i18n-'));
   try {
     writeFileSync(
       join(directory, 'commands.ts'),
       `export const commands = [{ description: "Start a fresh chat", desktopDescription: "Close this task" }];
-       const UI_EVENT = "mixdog:internal-event";`
+       const UI_EVENT = "cactuscode:internal-event";`
     );
     writeFileSync(
       join(directory, 'screen.tsx'),
@@ -50,7 +50,7 @@ test('UI extraction covers TS data, variable phrases, JSX, and direct translatio
       assert.ok(found.has(key), key);
     }
     assert.equal(found.has('Start a fresh chat'), false, 'the desktop override is the rendered description');
-    assert.equal(found.has('mixdog:internal-event'), false);
+    assert.equal(found.has('cactuscode:internal-event'), false);
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
@@ -73,7 +73,7 @@ test('catalog validation rejects missing entries and damaged interpolation', () 
 });
 
 test('native and early UI extraction excludes diagnostics and retains exact translation keys', () => {
-  const directory = mkdtempSync(join(tmpdir(), 'mixdog-i18n-native-'));
+  const directory = mkdtempSync(join(tmpdir(), 'cactuscode-i18n-native-'));
   try {
     writeFileSync(
       join(directory, 'dialogs.ts'),

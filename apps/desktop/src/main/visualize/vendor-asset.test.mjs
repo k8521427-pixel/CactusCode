@@ -13,10 +13,10 @@ test('mermaid and echarts are shipped as asset files read on demand, not virtual
   const inlinePage = await readFile(join(import.meta.dirname, 'inline-page.ts'), 'utf8');
   const exportOffscreen = await readFile(join(import.meta.dirname, 'export-offscreen.ts'), 'utf8');
 
-  assert.equal(config.includes('virtual:mixdog-echarts-source'), false);
-  assert.equal(config.includes('virtual:mixdog-mermaid-source'), false);
-  assert.equal(inlinePage.includes('virtual:mixdog-echarts-source'), false);
-  assert.equal(exportOffscreen.includes('virtual:mixdog-mermaid-source'), false);
+  assert.equal(config.includes('virtual:cactuscode-echarts-source'), false);
+  assert.equal(config.includes('virtual:cactuscode-mermaid-source'), false);
+  assert.equal(inlinePage.includes('virtual:cactuscode-echarts-source'), false);
+  assert.equal(exportOffscreen.includes('virtual:cactuscode-mermaid-source'), false);
   assert.match(config, /assets\/echarts\.min\.js/);
   assert.match(config, /assets\/mermaid\.min\.js/);
 
@@ -27,7 +27,7 @@ test('mermaid and echarts are shipped as asset files read on demand, not virtual
 });
 
 test('readVisualizeVendorAsset reads from bundled assets directory without caching in V8', async (t) => {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-vendor-asset-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-vendor-asset-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   await mkdir(join(dir, 'assets'), { recursive: true });
   const assetFile = join(dir, 'assets', 'sample.min.js');

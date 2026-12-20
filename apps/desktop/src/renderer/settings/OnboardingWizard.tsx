@@ -37,10 +37,10 @@ type RunCapability = <T = unknown>(
   refresh?: boolean,
   silent?: boolean
 ) => Promise<T | undefined>;
-const MIXDOG_REPO_URL = 'https://github.com/tribgames/mixdog';
+const CACTUSCODE_REPO_URL = 'https://github.com/k8521427-pixel/CactusCode';
 const CLI_DOWNLOAD_URL = 'https://cli.github.com';
 // Resume marker: reopening the wizard continues from the last step reached.
-const ONBOARDING_STEP_KEY = 'mixdog.onboarding.step';
+const ONBOARDING_STEP_KEY = 'cactuscode.onboarding.step';
 
 const STEPS = [
   {
@@ -72,7 +72,7 @@ const STEPS = [
     id: 'star',
     label: () => t('Star'),
     title: () => t('You’re all set!'),
-    subtitle: () => t('Mixdog is free and open source — a GitHub star genuinely helps it grow.'),
+    subtitle: () => t('CactusCode is free and open source — a GitHub star genuinely helps it grow.'),
   },
 ] as const;
 
@@ -193,7 +193,7 @@ export function OnboardingWizard({ api, onDone }: { api: DesktopApi; onDone(): v
           starAttemptedRef.current = false;
           return;
         }
-        void api.openExternal(MIXDOG_REPO_URL).catch(() => {
+        void api.openExternal(CACTUSCODE_REPO_URL).catch(() => {
           starAttemptedRef.current = false;
         });
       };
@@ -385,7 +385,7 @@ function OnboardingSkipConfirmation({ onCancel, onConfirm }: { onCancel(): void;
         data-settings-nested-dialog
       >
         <header>
-          <h3 id="onboarding-skip-title">{t('Skip Mixdog setup?')}</h3>
+          <h3 id="onboarding-skip-title">{t('Skip CactusCode setup?')}</h3>
           <button type="button" aria-label={t('Close skip confirmation')} data-settings-nested-close onClick={onCancel}>
             <X aria-hidden="true" size={16} />
           </button>
@@ -925,7 +925,7 @@ function CompleteStep({ title: heading, note, starred }: { title: string; note: 
           fill={starred ? 'currentColor' : 'none'}
           aria-hidden="true"
         />
-        <span>{starred ? t('Thank you for the star — it genuinely helps Mixdog grow!') : note}</span>
+        <span>{starred ? t('Thank you for the star — it genuinely helps CactusCode grow!') : note}</span>
       </p>
     </div>
   );

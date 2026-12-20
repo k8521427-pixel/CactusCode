@@ -9,14 +9,14 @@ function builderFeed(arch, { version = '1.1.1', zipSha = `zip-${arch}==` } = {})
   return [
     `version: ${version}`,
     'files:',
-    `  - url: mixdog-desktop-mac-${arch}.zip`,
+    `  - url: cactuscode-desktop-mac-${arch}.zip`,
     `    sha512: ${zipSha}`,
     '    size: 111',
     '    blockMapSize: 22',
-    `  - url: mixdog-desktop-mac-${arch}.dmg`,
+    `  - url: cactuscode-desktop-mac-${arch}.dmg`,
     `    sha512: dmg-${arch}+/==`,
     '    size: 333',
-    `path: mixdog-desktop-mac-${arch}.zip`,
+    `path: cactuscode-desktop-mac-${arch}.zip`,
     `sha512: ${zipSha}`,
     `releaseDate: '2025-01-0${arch === 'x64' ? 1 : 2}T00:00:00.000Z'`,
     '',
@@ -36,15 +36,15 @@ test('the merged feed lists both zips and dmgs with their checksums, whatever th
     assert.deepEqual(
       feed.files.map((file) => file.url),
       [
-        'mixdog-desktop-mac-arm64.zip',
-        'mixdog-desktop-mac-arm64.dmg',
-        'mixdog-desktop-mac-x64.zip',
-        'mixdog-desktop-mac-x64.dmg',
+        'cactuscode-desktop-mac-arm64.zip',
+        'cactuscode-desktop-mac-arm64.dmg',
+        'cactuscode-desktop-mac-x64.zip',
+        'cactuscode-desktop-mac-x64.dmg',
       ]
     );
     assert.ok(merged.includes('    sha512: zip-arm64==\n    size: 111\n    blockMapSize: 22\n'));
     assert.ok(merged.includes('    sha512: zip-x64==\n    size: 111\n    blockMapSize: 22\n'));
-    assert.ok(merged.includes('\npath: mixdog-desktop-mac-x64.zip\nsha512: zip-x64==\n'));
+    assert.ok(merged.includes('\npath: cactuscode-desktop-mac-x64.zip\nsha512: zip-x64==\n'));
     assert.ok(merged.endsWith("releaseDate: '2025-01-01T00:00:00.000Z'\n"));
   }
 });

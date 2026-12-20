@@ -120,7 +120,7 @@ function twoConnectionFixture(t) {
       },
       connectionKind: kind,
       ...(kind === 'ssh'
-        ? { serviceUserDataPath: () => '/root/.mixdog-remote/user-data' }
+        ? { serviceUserDataPath: () => '/root/.cactuscode-remote/user-data' }
         : {
             corePort: { open: () => ({ kind: 'test-port' }), retryLaunch: async () => {} },
             updater,

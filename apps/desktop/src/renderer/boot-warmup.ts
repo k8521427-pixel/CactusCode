@@ -131,7 +131,7 @@ function publishDrained(): void {
   // Probe hook: the boot-scenario harness waits for a drained lane before it
   // measures menu entry, so it times a WARM app rather than the warm-up.
   if (typeof window === 'undefined') return;
-  (window as unknown as { __mixdogBootWarmupDrained?: boolean }).__mixdogBootWarmupDrained =
+  (window as unknown as { __cactuscodeBootWarmupDrained?: boolean }).__cactuscodeBootWarmupDrained =
     armed && !running && pending.length === 0;
 }
 

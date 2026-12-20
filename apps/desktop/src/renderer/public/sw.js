@@ -1,4 +1,4 @@
-const ASSET_CACHE = 'mixdog-assets-v2';
+const ASSET_CACHE = 'cactuscode-assets-v2';
 importScripts('/sw-shell.js');
 importScripts('/ui-language.js');
 importScripts('/sw-media.js');
@@ -19,8 +19,8 @@ function hashedAssetKey(url) {
   return match ? `${url.origin}${match[1]}` : null;
 }
 
-const SHARE_CACHE = 'mixdog-share-v1';
-const SHARE_ENTRY_PREFIX = '/__mixdog-share__/';
+const SHARE_CACHE = 'cactuscode-share-v1';
+const SHARE_ENTRY_PREFIX = '/__cactuscode-share__/';
 const SHARE_INDEX_NAME = 'index.json';
 const MAX_SHARED_FILES = 8;
 // A payload no intake ever claimed (share cancelled, app closed before it
@@ -30,16 +30,16 @@ const SHARE_ENTRY_TTL_MS = 10 * 60 * 1000;
 // route (/d/<deviceId>/share-target).
 const SHARE_TARGET_PATH = /^\/(?:d\/[^/]+\/)?share-target$/;
 
-const APP_STATE_CACHE = 'mixdog-app-state-v1';
-const APP_SCOPE_ENTRY = '/__mixdog-app__/scope';
-const UI_LANGUAGE_ENTRY = '/__mixdog-app__/ui-language';
-const NOTIFICATION_CLICK_ENTRY = '/__mixdog-app__/notification-click';
+const APP_STATE_CACHE = 'cactuscode-app-state-v1';
+const APP_SCOPE_ENTRY = '/__cactuscode-app__/scope';
+const UI_LANGUAGE_ENTRY = '/__cactuscode-app__/ui-language';
+const NOTIFICATION_CLICK_ENTRY = '/__cactuscode-app__/notification-click';
 // A tap the app never came back for stops meaning anything.
 // biome-ignore lint/correctness/noUnusedVariables: read by sw-test-harness.mjs and push-notification-click.test.mjs as a worker global.
 const NOTIFICATION_CLICK_TTL_MS = 10 * 60 * 1000;
-const OPEN_SESSION_MESSAGE = 'mixdog:open-session';
+const OPEN_SESSION_MESSAGE = 'cactuscode:open-session';
 // Mirrors push-notification-bridge.ts PUSH_SUBSCRIPTION_CHANGED_MESSAGE.
-const PUSH_SUBSCRIPTION_CHANGED_MESSAGE = 'mixdog:push-subscription-changed';
+const PUSH_SUBSCRIPTION_CHANGED_MESSAGE = 'cactuscode:push-subscription-changed';
 
 const TURN_FINISHED_TEXT = {
   de: 'Arbeit abgeschlossen.',
@@ -336,9 +336,9 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   // Encrypted media (sw-media.js): the relay only carries ciphertext, so an
   // <img>/<video>/<audio> request is answered here, decrypted, with Range.
-  const mediaRoute = mixdogMediaLane.match(request, url);
+  const mediaRoute = cactuscodeMediaLane.match(request, url);
   if (mediaRoute) {
-    event.respondWith(mixdogMediaLane.answer(request, mediaRoute));
+    event.respondWith(cactuscodeMediaLane.answer(request, mediaRoute));
     return;
   }
   if (request.mode === 'navigate') {
@@ -379,7 +379,7 @@ self.addEventListener('fetch', (event) => {
 // The app hands this worker the session's media key (and withdraws it) by
 // message; see remote-media-lane.ts.
 self.addEventListener('message', (event) => {
-  mixdogMediaLane.acceptKey(event.data);
+  cactuscodeMediaLane.acceptKey(event.data);
 });
 
 // Relay device ids, the same shape the /d/<deviceId>/ route accepts. Anything
@@ -392,7 +392,7 @@ function notificationHostId(value) {
 }
 
 function notificationTag(hostId, sessionId) {
-  if (!sessionId) return 'mixdog';
+  if (!sessionId) return 'cactuscode';
   return hostId ? `session:${hostId}:${sessionId}` : `session:${sessionId}`;
 }
 
@@ -412,7 +412,7 @@ self.addEventListener('push', (event) => {
   } catch {
     payload = null;
   }
-  const title = (payload && typeof payload.title === 'string' && payload.title.trim()) || 'Mixdog';
+  const title = (payload && typeof payload.title === 'string' && payload.title.trim()) || 'CactusCode';
   const supplied = payload && typeof payload.body === 'string' ? payload.body.trim() : '';
   const sessionId = payload?.data && typeof payload.data.sessionId === 'string' ? payload.data.sessionId : '';
   const reason = payload?.data?.reason;
@@ -430,8 +430,8 @@ self.addEventListener('push', (event) => {
       const body = supplied || standIn[await notificationLanguage()] || standIn.en;
       await self.registration.showNotification(title, {
         body,
-        icon: '/mixdog-192.png',
-        badge: '/mixdog-192.png',
+        icon: '/cactuscode-192.png',
+        badge: '/cactuscode-192.png',
         // One session collapses onto one notification instead of stacking a row
         // per finished turn, and the replacement re-alerts. Two PCs may share a
         // session id, so the PC is part of the identity.

@@ -100,7 +100,7 @@ function fakeSpawn({ stdout, code = 0, record }) {
 test('one exec per text, carrying the route, the usage log and the text as its last argument', async () => {
   const record = [];
   const tokens = await execInputTokens({
-    bin: 'mixdogd',
+    bin: 'cactusd',
     provider: 'anthropic-oauth',
     model: 'claude-opus-5-5',
     effort: 'low',
@@ -115,7 +115,7 @@ test('one exec per text, carrying the route, the usage log and the text as its l
   });
   assert.equal(tokens, 35);
   const [[bin, args]] = record;
-  assert.equal(bin, 'mixdogd');
+  assert.equal(bin, 'cactusd');
   assert.deepEqual(args.slice(0, 9), [
     'exec',
     '--json',
@@ -131,7 +131,7 @@ test('one exec per text, carrying the route, the usage log and the text as its l
   assert.equal(args.at(-1), 'line one\nline two');
   const noEffort = [];
   await execInputTokens({
-    bin: 'mixdogd',
+    bin: 'cactusd',
     provider: 'gemini',
     model: 'g',
     text: 't',
@@ -147,14 +147,14 @@ test('a failed exec is an error that names its exit and stderr', async () => {
     c.stdout = new EventEmitter();
     c.stderr = new EventEmitter();
     queueMicrotask(() => {
-      c.stderr.emit('data', 'mixdog: provider "x" is not available\n');
+      c.stderr.emit('data', 'cactuscode: provider "x" is not available\n');
       c.emit('close', 1);
     });
     return c;
   };
   await assert.rejects(
-    execInputTokens({ bin: 'mixdogd', provider: 'x', model: 'm', text: 't', cwd: '/w', spawnImpl: child }),
-    /exited 1: mixdog: provider "x" is not available/
+    execInputTokens({ bin: 'cactusd', provider: 'x', model: 'm', text: 't', cwd: '/w', spawnImpl: child }),
+    /exited 1: cactuscode: provider "x" is not available/
   );
 });
 
@@ -179,7 +179,7 @@ test('an exec that does not finish by the deadline is ended and reported, not wa
   const ended = [];
   await assert.rejects(
     execInputTokens({
-      bin: 'mixdogd',
+      bin: 'cactusd',
       provider: 'x',
       model: 'm',
       text: 't',
@@ -202,7 +202,7 @@ test('a child that cannot start is ended and rejects', async () => {
   };
   await assert.rejects(
     execInputTokens({
-      bin: 'mixdogd',
+      bin: 'cactusd',
       provider: 'x',
       model: 'm',
       text: 't',
@@ -222,7 +222,7 @@ test('a tree that cannot be ended is reported beside the deadline', async () => 
   };
   await assert.rejects(
     execInputTokens({
-      bin: 'mixdogd',
+      bin: 'cactusd',
       provider: 'x',
       model: 'm',
       text: 't',
@@ -261,7 +261,7 @@ test('at the deadline the exec and everything it started are gone, on a real pro
   const dir = mkdtempSync(join(tmpdir(), 'measure-exec-tree-'));
   const previous = process.env.NODE_OPTIONS;
   try {
-    // `node exec --json ...` stands for mixdogd: the preload starts a grandchild, records both pids and blocks, which is a hung core with a tool process under it.
+    // `node exec --json ...` stands for cactusd: the preload starts a grandchild, records both pids and blocks, which is a hung core with a tool process under it.
     const preload = join(dir, 'hang.cjs').replaceAll('\\', '/');
     writeFileSync(
       preload,
@@ -294,12 +294,12 @@ test('at the deadline the exec and everything it started are gone, on a real pro
 test('the command fails when a selected model fails, and leaves results.json as it was', async () => {
   const results = new URL('./results/results.json', import.meta.url);
   const before = readFileSync(results, 'utf8');
-  // node is the "mixdogd" here: `node exec --json ...` exits 1, which is a failed measurement of the selected model.
+  // node is the "cactusd" here: `node exec --json ...` exits 1, which is a failed measurement of the selected model.
   const run = await runTree(
     process.execPath,
     [
       fileURLToPath(new URL('./measure-exec.mjs', import.meta.url)),
-      '--mixdogd',
+      '--cactusd',
       process.execPath,
       '--models',
       'kimi',

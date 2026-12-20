@@ -20,7 +20,7 @@ export interface BootBlock {
   readonly kind: string;
   readonly image: string | null;
   readonly commandLine: string | null;
-  /** The core may be told the process is not Mixdog (`release{pid}`); otherwise the way past it is its stop. */
+  /** The core may be told the process is not CactusCode (`release{pid}`); otherwise the way past it is its stop. */
   readonly releasable: boolean;
   /** The process is the earlier version's daemon. */
   readonly legacy: boolean;

@@ -3,7 +3,7 @@ import { packPlaintext, relayE2EECompressionSupported, unpackPlaintext } from '.
 export { packPlaintext as packRelayE2EEPlaintext, relayE2EECompressionSupported } from './remote-e2ee-compression';
 
 const E2EE_VERSION = 1 as const;
-const E2EE_CONTEXT = 'mixdog-relay-e2ee-v1';
+const E2EE_CONTEXT = 'cactuscode-relay-e2ee-v1';
 const E2EE_BINARY_MAGIC = new Uint8Array([0x4d, 0x58, 0x45, 0x01]);
 const E2EE_BINARY_HEADER_BYTES = 24;
 const encoder = new TextEncoder();

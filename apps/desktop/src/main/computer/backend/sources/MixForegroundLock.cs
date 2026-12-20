@@ -1,5 +1,5 @@
 /// Milliseconds on QueryPerformanceCounter, the clock the bridge host's lease
-/// thread reads too (native/mixdog-window foreground_lease.rs), so a lease deadline and the
+/// thread reads too (native/cactuscode-window foreground_lease.rs), so a lease deadline and the
 /// timestamps of both sides compare across the two processes.
 public static class MixLeaseClock
 {
@@ -333,8 +333,8 @@ public interface IMixLeaseChannel
 /// release the lease). Anything else is dropped.
 public sealed class MixForegroundLockHost : IMixLeaseChannel
 {
-    public const string LinePrefix = "@@MIXDOG_FGLOCK@@";
-    public const string ReplyPrefix = "@@MIXDOG_FGLOCK_REPLY@@";
+    public const string LinePrefix = "@@CACTUSCODE_FGLOCK@@";
+    public const string ReplyPrefix = "@@CACTUSCODE_FGLOCK_REPLY@@";
     public const int AnswerTimeoutMs = 250;
     sealed class Waiter
     {
@@ -348,7 +348,7 @@ public sealed class MixForegroundLockHost : IMixLeaseChannel
     static bool inputEnded;
     public static IMixLeaseChannel FromEnvironment()
     {
-        if (System.Environment.GetEnvironmentVariable("MIXDOG_COMPUTER_HOST_FOREGROUND_LOCK") != "1") return null;
+        if (System.Environment.GetEnvironmentVariable("CACTUSCODE_COMPUTER_HOST_FOREGROUND_LOCK") != "1") return null;
         return new MixForegroundLockHost();
     }
     static bool TryId(string text, out long value)
@@ -454,7 +454,7 @@ public sealed class MixWorkerInput : System.IO.TextReader
         var reader = new System.IO.StreamReader(stream, System.Text.Encoding.UTF8);
         var thread = new System.Threading.Thread(delegate () { Pump(reader); });
         thread.IsBackground = true;
-        thread.Name = "Mixdog worker input";
+        thread.Name = "CactusCode worker input";
         thread.Start();
     }
     void Pump(System.IO.StreamReader reader)

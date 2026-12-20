@@ -208,7 +208,7 @@ const define = (target, name, value, enumerable = true) =>
     configurable: true,
   });
 
-const INSTALLED = Symbol.for('mixdog.bounded-assert.installed');
+const INSTALLED = Symbol.for('cactuscode.bounded-assert.installed');
 
 /** Replace the comparison helpers on a `node:assert/strict` namespace object in
  *  place. The desktop test preload (scripts/test-env.mjs) installs this before

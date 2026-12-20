@@ -473,12 +473,12 @@ test('a pending retry runs as soon as the remote connection is back', async (t) 
   const release = holdUsageDashboardCadence(api);
   await refreshUsageDashboard(api);
   assert.equal(getUsageDashboardSnapshot().status, 'loading');
-  dataset.mixdogRemoteConnection = 'reconnecting';
-  clock.win.emit('mixdog:remote-connection-state');
+  dataset.cactuscodeRemoteConnection = 'reconnecting';
+  clock.win.emit('cactuscode:remote-connection-state');
   await clock.settle();
   assert.equal(calls, 1, 'a connection that is not back yet leaves the retry armed');
-  dataset.mixdogRemoteConnection = 'connected';
-  clock.win.emit('mixdog:remote-connection-state');
+  dataset.cactuscodeRemoteConnection = 'connected';
+  clock.win.emit('cactuscode:remote-connection-state');
   await clock.settle();
   assert.equal(calls, 2);
   assert.equal(getUsageDashboardSnapshot().status, 'ready');

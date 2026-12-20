@@ -2,7 +2,7 @@
     "id": "f88a3009-a976-4b5c-9800-0831cec7dbfe",
     "task_name": "terminal-bench/chess-best-move",
     "trial_name": "chess-best-move__Kz57trr",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/chess-best-move__Kz57trr",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/chess-best-move__Kz57trr",
     "task_id": {
         "org": "terminal-bench",
         "name": "chess-best-move",

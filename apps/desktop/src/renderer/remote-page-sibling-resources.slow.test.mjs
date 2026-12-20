@@ -169,7 +169,7 @@ test('a remote visualize page embeds images above 2 MiB each and more than 64 si
   for (const img of loadedImages) {
     const src = img.getAttribute('src') ?? '';
     assert.ok(src.startsWith('data:image/png;base64,'), `expected inlined data: src, got: ${src}`);
-    assert.equal(img.hasAttribute('data-mixdog-src'), false);
+    assert.equal(img.hasAttribute('data-cactuscode-src'), false);
   }
   for (const id of ['b1', 'b2', 'b3']) {
     const src = doc.getElementById(id).getAttribute('src');

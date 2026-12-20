@@ -173,7 +173,7 @@ export function reportRendererFailure(
   if (Number.isFinite(Number(location.line))) diagnostic.line = Math.max(0, Math.floor(Number(location.line)));
   if (Number.isFinite(Number(location.column))) diagnostic.column = Math.max(0, Math.floor(Number(location.column)));
   try {
-    window.mixdogDesktop?.rendererDiagnostic?.(diagnostic);
+    window.cactuscodeDesktop?.rendererDiagnostic?.(diagnostic);
   } catch {
     // Diagnostics must never become a second renderer failure.
   }
@@ -196,7 +196,7 @@ export function reportRendererNotice(text: unknown, options: { bridge?: boolean 
   if (noticeReportedAt.size > 100) noticeReportedAt.clear();
   noticeReportedAt.set(fingerprint, now);
   try {
-    window.mixdogDesktop?.rendererDiagnostic?.({
+    window.cactuscodeDesktop?.rendererDiagnostic?.({
       phase: 'notice',
       errorName: options.bridge ? 'BridgeError' : 'ToastError',
       fingerprint,
@@ -209,7 +209,7 @@ export function reportRendererNotice(text: unknown, options: { bridge?: boolean 
 
 export function installGlobalRendererDiagnostics(): () => void {
   type DiagnosticsHost = Window & {
-    __mixdogLongTaskObserver?: PerformanceObserver;
+    __cactuscodeLongTaskObserver?: PerformanceObserver;
   };
   const host = window as DiagnosticsHost;
   let longTaskObserver: PerformanceObserver | undefined;
@@ -217,13 +217,13 @@ export function installGlobalRendererDiagnostics(): () => void {
   try {
     // One observer per renderer, not one per mounted conversation pane.
     // Split panes otherwise report and process the same browser entry N times.
-    host.__mixdogLongTaskObserver?.disconnect();
+    host.__cactuscodeLongTaskObserver?.disconnect();
     if (typeof PerformanceObserver !== 'undefined') {
       longTaskObserver = new PerformanceObserver((list) => {
         let peakDurationMs = 0;
         for (const entry of list.getEntries()) {
           if (entry.duration >= 50) {
-            window.mixdogDesktop?.perfLog?.(
+            window.cactuscodeDesktop?.perfLog?.(
               `renderer-longtask ms=${Math.round(entry.duration)} start=${Math.round(entry.startTime)}`
             );
           }
@@ -232,21 +232,21 @@ export function installGlobalRendererDiagnostics(): () => void {
         const now = Date.now();
         if (peakDurationMs >= 250 && now - lastLongTaskDiagnosticAt >= 5_000) {
           lastLongTaskDiagnosticAt = now;
-          window.mixdogDesktop?.rendererDiagnostic?.({
+          window.cactuscodeDesktop?.rendererDiagnostic?.({
             kind: 'long-task',
             durationMs: Math.round(peakDurationMs),
           });
         }
       });
       longTaskObserver.observe({ entryTypes: ['longtask'] });
-      host.__mixdogLongTaskObserver = longTaskObserver;
+      host.__cactuscodeLongTaskObserver = longTaskObserver;
     }
   } catch {
     longTaskObserver = undefined;
   }
   const onError = (event: ErrorEvent) => {
     if (isResizeObserverDeliveryWarning(event.error, event.message)) {
-      window.mixdogDesktop?.perfLog?.('renderer-resize-observer-delivery-warning');
+      window.cactuscodeDesktop?.perfLog?.('renderer-resize-observer-delivery-warning');
       return;
     }
     reportRendererFailure('window-error', event.error || event.message, {
@@ -258,7 +258,7 @@ export function installGlobalRendererDiagnostics(): () => void {
   const onUnhandledRejection = (event: PromiseRejectionEvent) => {
     if (isMonacoRestoreCancellation(event.reason)) {
       event.preventDefault();
-      window.mixdogDesktop?.perfLog?.('renderer-monaco-restore-cancelled');
+      window.cactuscodeDesktop?.perfLog?.('renderer-monaco-restore-cancelled');
       return;
     }
     reportRendererFailure('unhandled-rejection', event.reason);
@@ -269,8 +269,8 @@ export function installGlobalRendererDiagnostics(): () => void {
     window.removeEventListener('error', onError);
     window.removeEventListener('unhandledrejection', onUnhandledRejection);
     longTaskObserver?.disconnect();
-    if (host.__mixdogLongTaskObserver === longTaskObserver) {
-      delete host.__mixdogLongTaskObserver;
+    if (host.__cactuscodeLongTaskObserver === longTaskObserver) {
+      delete host.__cactuscodeLongTaskObserver;
     }
   };
 }
@@ -297,13 +297,13 @@ function LoadingCancel({ onCancel }: { onCancel: () => void }) {
 /** What the cover says while the core works before it serves: the conversion of the earlier version's data and the wait for the
  *  earlier version's daemon are long enough to need words; the index rebuild is its bar alone. */
 function stageCaption(stage: string | undefined): string | null {
-  if (stage === 'migration') return t('Updating your data from the earlier version of Mixdog…');
-  if (stage === 'legacy') return t('Waiting for the earlier version of Mixdog to finish its running work and close…');
+  if (stage === 'migration') return t('Updating your data from the earlier version of CactusCode…');
+  if (stage === 'legacy') return t('Waiting for the earlier version of CactusCode to finish its running work and close…');
   return null;
 }
 
 function stageLabel(stage: string | undefined): string {
-  if (stage === 'migration') return t('Updating your data from the earlier version of Mixdog…');
+  if (stage === 'migration') return t('Updating your data from the earlier version of CactusCode…');
   return t('Organizing your conversation history');
 }
 
@@ -386,27 +386,27 @@ interface BootBlockView {
 }
 
 /** The card of a start blocked on another process: which process, why it matters, and the one action past it (the core's
- *  `release` for a process it could not prove to be Mixdog's; the earlier version's stop otherwise). The window attaches by
+ *  `release` for a process it could not prove to be CactusCode's; the earlier version's stop otherwise). The window attaches by
  *  itself once that process has gone: the action does not reload it. */
 function BlockedStartCard({ blocked, message }: { blocked: BootBlockView; message: string }) {
   const process = [blocked.image, blocked.pid !== null ? t('process {{pid}}', { pid: blocked.pid }) : null]
     .filter(Boolean)
     .join(' · ');
   const detail = [message, blocked.commandLine, blocked.retireError].filter(Boolean).join('\n');
-  const bridge = (window as { mixdogCorePort?: { retry?: () => Promise<void> } }).mixdogCorePort;
+  const bridge = (window as { cactuscodeCorePort?: { retry?: () => Promise<void> } }).cactuscodeCorePort;
   return (
     <div className="desktop-loading-surface desktop-boot-failure" role="alert">
       <div className="desktop-boot-failure-card">
         <h2 className="desktop-boot-failure-title">
-          {blocked.releasable ? t('Another program holds your Mixdog data') : t('An earlier Mixdog is still running')}
+          {blocked.releasable ? t('Another program holds your CactusCode data') : t('An earlier CactusCode is still running')}
         </h2>
         <p className="desktop-boot-failure-body">
           {blocked.releasable
             ? t(
-                'Mixdog cannot tell whether this program is an earlier Mixdog. If it is not, let Mixdog continue; if it is, close it first.'
+                'CactusCode cannot tell whether this program is an earlier CactusCode. If it is not, let CactusCode continue; if it is, close it first.'
               )
             : t(
-                'It holds your Mixdog data, so this version cannot start beside it. Stop it to continue; whatever it is still running ends.'
+                'It holds your CactusCode data, so this version cannot start beside it. Stop it to continue; whatever it is still running ends.'
               )}
         </p>
         {process && <p className="desktop-boot-failure-body">{process}</p>}
@@ -424,7 +424,7 @@ function BlockedStartCard({ blocked, message }: { blocked: BootBlockView; messag
           {blocked.releasable
             ? blocked.resolving
               ? t('Releasing…')
-              : t('It is not Mixdog: continue')
+              : t('It is not CactusCode: continue')
             : blocked.resolving
               ? t('Stopping…')
               : t('Stop it and continue')}
@@ -460,7 +460,7 @@ export function DesktopBootFailure({
           className="desktop-boot-failure-retry"
           onClick={() => {
             // Main launches the core again only once told to; then the window loads again and asks for it.
-            const bridge = (window as { mixdogCorePort?: { retry?: () => Promise<void> } }).mixdogCorePort;
+            const bridge = (window as { cactuscodeCorePort?: { retry?: () => Promise<void> } }).cactuscodeCorePort;
             const retried = Promise.resolve(bridge?.retry?.());
             void (reload ? retried.finally(() => window.location.reload()) : retried);
           }}

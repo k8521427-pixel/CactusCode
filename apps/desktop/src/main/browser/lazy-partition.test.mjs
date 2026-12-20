@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 
-const userData = mkdtempSync(join(tmpdir(), 'mixdog-lazy-partition-'));
+const userData = mkdtempSync(join(tmpdir(), 'cactuscode-lazy-partition-'));
 const fromPartitionCalls = [];
 let cookieSetGate = null;
 let cookieSetCalls = 0;
@@ -42,7 +42,7 @@ function fakePartitionSession() {
 globalThis.__lazyPartitionElectron = {
   app: {
     getPath: (name) => (name === 'userData' ? userData : tmpdir()),
-    userAgentFallback: 'Mixdog/1.0 Chrome/130.0.0.0 Electron/43.0.0',
+    userAgentFallback: 'CactusCode/1.0 Chrome/130.0.0.0 Electron/43.0.0',
     on() {},
     getSystemLocale: () => 'en-US',
     getPreferredSystemLanguages: () => ['en-US'],
@@ -121,7 +121,7 @@ const { createBrowserHostFoundation } = await import('./host-foundation.ts');
 const { createBrowserPageOwner } = await import('./page-owner.ts');
 const { BROWSER_PARTITION } = await import('./host-types.ts');
 
-test('createBrowserHostFoundation defers persist:mixdog-browser partition until first browser use', async () => {
+test('createBrowserHostFoundation defers persist:cactuscode-browser partition until first browser use', async () => {
   const windowSession = { setUserAgent() {} };
   const fakeWindow = {
     isDestroyed: () => false,
@@ -141,7 +141,7 @@ test('createBrowserHostFoundation defers persist:mixdog-browser partition until 
   });
 
   try {
-    // Startup construction, idle queries and profileImporter status reads must not create persist:mixdog-browser.
+    // Startup construction, idle queries and profileImporter status reads must not create persist:cactuscode-browser.
     assert.deepEqual(fromPartitionCalls, []);
     assert.equal(readyCount, 0);
     assert.equal(foundation.partition.permissions.refused('https://example.test', 'geolocation'), false);
@@ -152,7 +152,7 @@ test('createBrowserHostFoundation defers persist:mixdog-browser partition until 
     await foundation.profileImporter.cookieAutoImportState.read();
     assert.deepEqual(fromPartitionCalls, []);
 
-    // First actual browser use creates persist:mixdog-browser once.
+    // First actual browser use creates persist:cactuscode-browser once.
     const first = foundation.partition.session;
     const second = foundation.partition.session;
     assert.equal(first, second);

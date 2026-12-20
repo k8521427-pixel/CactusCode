@@ -26,10 +26,10 @@ import { safeLocalStorage } from '../local-storage';
 
 export type StoredTheme = ThemeSource;
 
-const THEMES_KEY = 'mixdog.desktop.user-themes.v1';
-const ACTIVE_KEY = 'mixdog.desktop.user-theme.v1';
-const CHANGE_EVENT = 'mixdog:user-theme-changed';
-const STYLE_ID = 'mixdog-user-theme';
+const THEMES_KEY = 'cactuscode.desktop.user-themes.v1';
+const ACTIVE_KEY = 'cactuscode.desktop.user-theme.v1';
+const CHANGE_EVENT = 'cactuscode:user-theme-changed';
+const STYLE_ID = 'cactuscode-user-theme';
 /** Imported themes kept per device (each is a few KB of JSON). */
 const MAX_THEMES = 24;
 
@@ -93,7 +93,7 @@ function activeTheme(): Active | null {
 }
 
 function appMode(): Appearance {
-  return document.documentElement.dataset.mixdogTheme === 'light' ? 'light' : 'dark';
+  return document.documentElement.dataset.cactuscodeTheme === 'light' ? 'light' : 'dark';
 }
 
 /** The active theme for the current appearance, or null (built-in theme). */
@@ -159,11 +159,11 @@ function paintTheme(): void {
   const root = document.documentElement;
   const active = activeTheme();
   if (!active || 'error' in active) {
-    delete root.dataset.mixdogUserTheme;
+    delete root.dataset.cactuscodeUserTheme;
     document.getElementById(STYLE_ID)?.remove();
     return;
   }
-  root.dataset.mixdogUserTheme = active.stored.id;
+  root.dataset.cactuscodeUserTheme = active.stored.id;
   // boot.js may have injected this very sheet: identical text is left alone.
   const style = styleElement();
   const text = themeStyleText(active.resolve(appMode()));
@@ -229,7 +229,7 @@ export function removeUserTheme(id: string): void {
 export function exportThemeFile(): { name: string; text: string } {
   const active = activeTheme();
   if (active) return { name: themeFileName(active.stored.name), text: active.stored.source };
-  return { name: themeFileName('Mixdog'), text: builtinThemeFile() };
+  return { name: themeFileName('CactusCode'), text: builtinThemeFile() };
 }
 
 let observedRoot: HTMLElement | null = null;
@@ -252,5 +252,5 @@ export function applyStoredUserTheme(): void {
   const root = document.documentElement;
   if (observedRoot === root || typeof MutationObserver === 'undefined') return;
   observedRoot = root;
-  new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ['data-mixdog-theme'] });
+  new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ['data-cactuscode-theme'] });
 }

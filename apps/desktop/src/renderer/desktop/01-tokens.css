@@ -645,7 +645,7 @@
   }
 }
 
-:root[data-mixdog-theme="light"] {
+:root[data-cactuscode-theme="light"] {
   /* Neutral paper: equal RGB channels keep the chrome free of a violet
      cast. Shared by desktop, browser and APK surfaces. */
 
@@ -758,9 +758,9 @@
    reads as a staggered wipe. desktop-theme.ts marks the swap and drops the
    flag two frames later, so ONLY transitions pause — spinners and other
    keyframe animations keep running. */
-:root[data-mixdog-theme-swap] *,
-:root[data-mixdog-theme-swap] *::before,
-:root[data-mixdog-theme-swap] *::after {
+:root[data-cactuscode-theme-swap] *,
+:root[data-cactuscode-theme-swap] *::before,
+:root[data-cactuscode-theme-swap] *::after {
   transition: none !important;
 }
 
@@ -782,6 +782,6 @@
 /* Settings → Theme → Code ligatures off. Coding ligatures (=>, !=, …)
    are contextual alternates in JetBrains Mono, Fira Code and Cascadia, so
    this turns them off everywhere while prose keeps its standard ligatures. */
-:root[data-mixdog-mono-ligatures="off"] {
+:root[data-cactuscode-mono-ligatures="off"] {
   font-variant-ligatures: no-contextual;
 }

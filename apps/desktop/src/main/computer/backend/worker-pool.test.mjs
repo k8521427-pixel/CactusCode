@@ -19,7 +19,7 @@ import { underEndpoint } from '../host/command-fence.ts';
 
 // macOS and Linux spawn the native backend: the pool names its binary before
 // handing the spawn to these tests' fakes, which never run it.
-process.env.MIXDOG_COMPUTER_BIN ||= 'mixdog-computer';
+process.env.CACTUSCODE_COMPUTER_BIN ||= 'cactuscode-computer';
 
 const windowsOnly = { skip: process.platform !== 'win32' && 'Windows only' };
 
@@ -41,7 +41,7 @@ function fakeChild(pid) {
 
 /** A pool over fake workers; `launcher` answers each elevated launch spawn. */
 async function fakePool(t, options = {}) {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-worker-pool-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-worker-pool-'));
   const workers = [];
   const spawns = [];
   const retired = [];
@@ -154,7 +154,7 @@ test('a lease request is answered on the asking worker’s stdin, and the lease 
     ],
     ['locked', child.pid, 4242]
   );
-  if (process.platform === 'win32') assert.equal(spawns[0].options.env.MIXDOG_COMPUTER_HOST_FOREGROUND_LOCK, '1');
+  if (process.platform === 'win32') assert.equal(spawns[0].options.env.CACTUSCODE_COMPUTER_HOST_FOREGROUND_LOCK, '1');
 });
 
 test('a null, malformed or foreign lease line is ignored and the worker is kept', async (t) => {
@@ -313,13 +313,13 @@ test('a Windows worker launches the native helper with its own ledger, never Pow
   });
   pool.ensurePowerShell('a');
   const [{ command, args, options }] = spawns;
-  assert.equal(command, process.env.MIXDOG_COMPUTER_BIN);
+  assert.equal(command, process.env.CACTUSCODE_COMPUTER_BIN);
   assert.deepEqual(args, []);
   assert.equal(options.windowsHide, true);
-  assert.equal(options.env.MIXDOG_COMPUTER_HOST_FOREGROUND_LOCK, '1');
-  assert.equal(options.env.MIXDOG_COMPUTER_HOST_CACHE, undefined);
-  assert.equal(options.env.MIXDOG_COMPUTER_INPUT_MARKER, pool.inputMarker);
-  const ledger = options.env.MIXDOG_COMPUTER_INACTIVE_LEDGER;
+  assert.equal(options.env.CACTUSCODE_COMPUTER_HOST_FOREGROUND_LOCK, '1');
+  assert.equal(options.env.CACTUSCODE_COMPUTER_HOST_CACHE, undefined);
+  assert.equal(options.env.CACTUSCODE_COMPUTER_INPUT_MARKER, pool.inputMarker);
+  const ledger = options.env.CACTUSCODE_COMPUTER_INACTIVE_LEDGER;
   assert.match(ledger, /computer-inactive-[0-9a-f]{24}\.ledger$/);
   assert.equal(ledger.startsWith(directory), true);
   writeFileSync(ledger, '');
@@ -327,9 +327,9 @@ test('a Windows worker launches the native helper with its own ledger, never Pow
   workers[0].emit('exit', 0);
   // The ledger is undone by the helper's --abort-cleanup (through the pool's spawn), never PowerShell.
   const recovery = spawns.at(-1);
-  assert.equal(recovery.command, process.env.MIXDOG_COMPUTER_BIN);
+  assert.equal(recovery.command, process.env.CACTUSCODE_COMPUTER_BIN);
   assert.deepEqual(recovery.args, ['--abort-cleanup']);
-  assert.equal(recovery.options.env.MIXDOG_ABORT_LEDGERS, ledger);
+  assert.equal(recovery.options.env.CACTUSCODE_ABORT_LEDGERS, ledger);
   assert.deepEqual(pool.pendingInactiveLedgers(), [ledger]);
   pool.inactiveLedgersRecovered([ledger]);
   assert.deepEqual(pool.pendingInactiveLedgers(), []);
@@ -356,7 +356,7 @@ test('a Windows host request is read-only unless it releases what the helper hol
 test('the helper is the only Windows worker', windowsOnly, async (t) => {
   const { pool, spawns } = await fakePool(t);
   pool.ensurePowerShell('a');
-  assert.equal(spawns[0].command, process.env.MIXDOG_COMPUTER_BIN);
+  assert.equal(spawns[0].command, process.env.CACTUSCODE_COMPUTER_BIN);
 });
 
 function exitLauncher(code, messages = []) {

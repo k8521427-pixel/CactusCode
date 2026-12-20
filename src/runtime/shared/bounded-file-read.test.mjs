@@ -15,7 +15,7 @@ import {
 } from './bounded-file-read.mjs';
 
 function fixture(t) {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-bounded-read-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-bounded-read-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   return dir;
 }

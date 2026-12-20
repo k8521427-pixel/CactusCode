@@ -22,7 +22,7 @@ class GraphRuntimeTest(unittest.TestCase):
     def test_cache_tracks_source_and_binary_content_and_preserves_build_failure(self):
         with tempfile.TemporaryDirectory() as raw:
             root = Path(raw)
-            source = root / "native" / "mixdog-graph"
+            source = root / "native" / "cactuscode-graph"
             source.mkdir(parents=True)
             code = source / "main.rs"
             code.write_text("first source", encoding="utf-8")
@@ -33,7 +33,7 @@ class GraphRuntimeTest(unittest.TestCase):
                     arg[:-5] for arg in arguments if arg.endswith(":/out")
                 )
                 payload = code.read_bytes()
-                (Path(destination) / "mixdog-graph-linux-x64").write_bytes(payload)
+                (Path(destination) / "cactuscode-graph-linux-x64").write_bytes(payload)
                 builds.append(payload)
                 return ""
 

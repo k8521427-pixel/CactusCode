@@ -5,7 +5,7 @@
 //   - the release asset set matches the asset contract (release.yml
 //     "Verify complete hidden release"), and every url/sha512 listed in
 //     latest.yml, latest-mac.yml and latest-linux*.yml matches the uploaded assets
-//   - mixdog resolves at the release version on npm (its native runtime archives are release assets)
+//   - cactuscode resolves at the release version on npm (its native runtime archives are release assets)
 //   - production relay /app answers 200 and links an existing, published
 //     mobile-v* release
 //   - the effort-judge manifest release exists, is published, and is not Latest
@@ -31,32 +31,32 @@ export const ASSET_CONTRACT = Object.freeze([
   'latest-linux.yml',
   'latest-mac.yml',
   'latest.yml',
-  'mixdog-desktop-linux-amd64.deb',
-  'mixdog-desktop-linux-arm64.AppImage',
-  'mixdog-desktop-linux-arm64.deb',
-  'mixdog-desktop-linux-x86_64.AppImage',
-  'mixdog-desktop-mac-arm64.dmg',
-  'mixdog-desktop-mac-arm64.zip',
-  'mixdog-desktop-mac-arm64.zip.blockmap',
-  'mixdog-desktop-mac-x64.dmg',
-  'mixdog-desktop-mac-x64.zip',
-  'mixdog-desktop-mac-x64.zip.blockmap',
-  'mixdog-desktop-win-x64.exe',
-  'mixdog-desktop-win-x64.exe.blockmap',
+  'cactuscode-desktop-linux-amd64.deb',
+  'cactuscode-desktop-linux-arm64.AppImage',
+  'cactuscode-desktop-linux-arm64.deb',
+  'cactuscode-desktop-linux-x86_64.AppImage',
+  'cactuscode-desktop-mac-arm64.dmg',
+  'cactuscode-desktop-mac-arm64.zip',
+  'cactuscode-desktop-mac-arm64.zip.blockmap',
+  'cactuscode-desktop-mac-x64.dmg',
+  'cactuscode-desktop-mac-x64.zip',
+  'cactuscode-desktop-mac-x64.zip.blockmap',
+  'cactuscode-desktop-win-x64.exe',
+  'cactuscode-desktop-win-x64.exe.blockmap',
   // The server bundles a desktop fetches for an ssh install (scripts/ci/release-assets.mjs SERVER_BUNDLE_ASSET_NAMES).
-  'mixdog-server-darwin-arm64.tgz',
-  'mixdog-server-darwin-x64.tgz',
-  'mixdog-server-linux-arm64.tgz',
-  'mixdog-server-linux-x64.tgz',
+  'cactuscode-server-darwin-arm64.tgz',
+  'cactuscode-server-darwin-x64.tgz',
+  'cactuscode-server-linux-arm64.tgz',
+  'cactuscode-server-linux-x64.tgz',
   // The native runtime of each platform, which the npm package fetches (scripts/ci/publish-npm.mjs uploads them).
   ...PLATFORMS.map(({ key }) => runtimeAssetName(key)),
 ]);
 
-const MAC_ZIPS = ['mixdog-desktop-mac-arm64.zip', 'mixdog-desktop-mac-x64.zip'];
+const MAC_ZIPS = ['cactuscode-desktop-mac-arm64.zip', 'cactuscode-desktop-mac-x64.zip'];
 // What each Linux feed must list: its architecture's AppImage (AppImageUpdater) and .deb (DebUpdater).
 export const LINUX_FEEDS = Object.freeze({
-  'latest-linux.yml': ['mixdog-desktop-linux-x86_64.AppImage', 'mixdog-desktop-linux-amd64.deb'],
-  'latest-linux-arm64.yml': ['mixdog-desktop-linux-arm64.AppImage', 'mixdog-desktop-linux-arm64.deb'],
+  'latest-linux.yml': ['cactuscode-desktop-linux-x86_64.AppImage', 'cactuscode-desktop-linux-amd64.deb'],
+  'latest-linux-arm64.yml': ['cactuscode-desktop-linux-arm64.AppImage', 'cactuscode-desktop-linux-arm64.deb'],
 });
 
 export function checkLatest(tag, latestTag) {
@@ -166,7 +166,7 @@ export async function waitForNpm({
 
 /** The package is published at the release version; it carries no native program, so nothing else is on npm. */
 export async function waitForNpmPackages(options) {
-  return waitForNpm({ ...options, name: 'mixdog' });
+  return waitForNpm({ ...options, name: 'cactuscode' });
 }
 
 const ANDROID_LINK_RE =
@@ -368,7 +368,7 @@ async function main() {
       async () => (release && !release.draft ? checkLatest(tag, latestTag) : [`${tag} is not a published release`]),
     ],
     ['Release assets', async () => checkAssetSet(assets)],
-    ['latest.yml', () => feed('latest.yml', ['mixdog-desktop-win-x64.exe'])],
+    ['latest.yml', () => feed('latest.yml', ['cactuscode-desktop-win-x64.exe'])],
     ['latest-mac.yml', () => feed('latest-mac.yml', MAC_ZIPS)],
     ...Object.entries(LINUX_FEEDS).map(([name, files]) => [name, () => feed(name, files)]),
     ['Relay /app', () => checkRelayApp({ domain, getRelease, mobileVersion: process.env.MOBILE_VERSION ?? '' })],

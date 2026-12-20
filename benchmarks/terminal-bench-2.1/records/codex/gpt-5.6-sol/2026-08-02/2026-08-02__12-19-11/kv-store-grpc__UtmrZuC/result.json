@@ -2,7 +2,7 @@
     "id": "d73779b2-3b0a-4085-8c46-a22c63111a72",
     "task_name": "terminal-bench/kv-store-grpc",
     "trial_name": "kv-store-grpc__UtmrZuC",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex/2026-08-02__12-19-11/kv-store-grpc__UtmrZuC",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex/2026-08-02__12-19-11/kv-store-grpc__UtmrZuC",
     "task_id": {
         "org": "terminal-bench",
         "name": "kv-store-grpc",

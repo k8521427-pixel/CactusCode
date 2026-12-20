@@ -2,7 +2,7 @@
     "id": "fec4de24-f48d-4204-a4b3-09732f99d267",
     "task_name": "terminal-bench/path-tracing",
     "trial_name": "path-tracing__FinbLDx",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex/2026-08-02__12-19-11/path-tracing__FinbLDx",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex/2026-08-02__12-19-11/path-tracing__FinbLDx",
     "task_id": {
         "org": "terminal-bench",
         "name": "path-tracing",

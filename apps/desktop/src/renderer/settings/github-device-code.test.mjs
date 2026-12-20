@@ -5,7 +5,7 @@ import { installTestDom } from '../test-support/test-dom.mjs';
 
 const { restore } = installTestDom(null, {
   html: '<!doctype html><html><body><main></main></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'Event', 'Node', 'Element'],
   actEnvironment: false,
 });
@@ -17,9 +17,9 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 const FLOW = { flowId: 'flow-1', state: 'code', code: 'ABCD-1234', url: 'https://github.com/login/device' };
 
 async function openGithub(t, { remote, hostOpens }) {
-  if (remote) window.mixdogRemoteServer = 'https://host.test';
+  if (remote) window.cactuscodeRemoteServer = 'https://host.test';
   t.after(() => {
-    delete window.mixdogRemoteServer;
+    delete window.cactuscodeRemoteServer;
   });
   const opened = [];
   const hostCalls = [];

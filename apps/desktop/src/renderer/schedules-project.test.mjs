@@ -24,7 +24,7 @@ Object.defineProperty(window.navigator, 'userAgent', {
 const { resetSidebarReferenceCache, updateSidebarReference } = await import('./sidebar-reference-cache.ts');
 const { SchedulesPane } = await import('./SchedulesView.tsx');
 
-const INTERNAL = 'C:\\Users\\u\\AppData\\Roaming\\mixdog-desktop\\workspace\\unclassified';
+const INTERNAL = 'C:\\Users\\u\\AppData\\Roaming\\cactuscode-desktop\\workspace\\unclassified';
 
 /** Mount the pane over one schedule stored in the task workspace; the host's
  *  workspace answer is held until `resolveWorkspace()`. */

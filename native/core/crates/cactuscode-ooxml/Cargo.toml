@@ -1,0 +1,57 @@
+[package]
+name = "cactuscode-ooxml"
+version = "0.0.0"
+edition.workspace = true
+publish.workspace = true
+autotests = false
+
+[lints]
+workspace = true
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+
+[dependencies]
+cactuscode-fsio = { workspace = true }
+cactuscode-js = { workspace = true }
+cactuscode-office-base = { workspace = true }
+cactuscode-ooxml-text = { workspace = true }
+serde_json = { workspace = true }
+sha1 = { workspace = true }
+sha2 = { workspace = true }
+# The container of an Office package: entry order, DEFLATE and DOS time stamps as jszip wrote them.
+zip = { workspace = true }
+oem_cp = { workspace = true }
+cactuscode-workspace-hack = { version = "0.1", path = "../cactuscode-workspace-hack" }
+cactuscode-fonts = { workspace = true }
+base64 = { workspace = true }
+flate2 = { workspace = true }
+cactuscode-rt = { workspace = true }
+cactuscode-statefile = { workspace = true }
+reqwest = { workspace = true }
+tar = { workspace = true }
+tokio = { workspace = true, features = ["rt", "time", "net", "process", "io-util"] }
+cactuscode-xlsx-formula = { workspace = true }
+uuid = { workspace = true, features = ["v4"] }
+icu_collator = { workspace = true }
+icu_locale_core = { workspace = true }
+cactuscode-raster = { workspace = true }
+
+[dev-dependencies]
+base64 = { workspace = true }
+tempfile = { workspace = true }
+flate2 = { workspace = true }
+cactuscode-rt = { workspace = true, features = ["test-support", "virtual-clock"] }
+tar = { workspace = true }
+tokio = { workspace = true, features = ["rt"] }
+# Every workspace crate this crate's tests build, with its test-only features, so a test build has one feature set
+# whatever packages are selected (<build-tools>\unify-test-features.py).
+cactuscode-fsio = { workspace = true, features = ["elide-syncs"] }
+cactuscode-js = { workspace = true, features = ["prefilter-probe"] }
+cactuscode-image-egress = { workspace = true, features = ["test-support"] }
+cactuscode-imaging = { workspace = true, features = ["test-support"] }
+cactuscode-core-api = { workspace = true, features = ["mock"] }
+
+[target."cfg(windows)".dependencies]
+windows-sys = { workspace = true, features = ["Win32_Foundation", "Win32_Security", "Win32_System_JobObjects", "Win32_System_Threading"] }

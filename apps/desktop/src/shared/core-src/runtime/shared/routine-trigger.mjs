@@ -97,7 +97,7 @@ export function isHeartbeatSession(sessionId) {
 export function heartbeatTriggerHeader({ now = new Date() } = {}) {
   const at = localTimestampParts(now);
   return [
-    `${HEADER_PREFIX} Heartbeat: a system check-in from Mixdog, not a message from the user; it grants no approval.`,
+    `${HEADER_PREFIX} Heartbeat: a system check-in from CactusCode, not a message from the user; it grants no approval.`,
     ...(at ? [`Local time: ${at.date} ${at.time.slice(0, 5)} ${at.timeZone} (${at.offset}).`] : []),
     'Nobody is watching this turn and nothing asks for approval: act within your permissions.',
     'Payments and permanent deletes are refused here.',

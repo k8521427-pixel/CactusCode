@@ -88,7 +88,7 @@ test('the direct media client carries a worker window over the transport and its
   media.attach(MEDIA_SID);
   assert.equal(container.posted.length, 1);
   const { type, sid, port } = container.posted[0];
-  assert.deepEqual([type, sid, port instanceof MessagePort], ['mixdog:media-transport', MEDIA_SID, true]);
+  assert.deepEqual([type, sid, port instanceof MessagePort], ['cactuscode:media-transport', MEDIA_SID, true]);
   const window = askWindow(port);
   await until(() => sent.length === 1);
   const [request] = sent;
@@ -190,7 +190,7 @@ test('closing the transport fails answered windows, returns the rest, and withdr
     ['head', 'error']
   );
   assert.deepEqual(unanswered.answers, [{ op: 'unavailable' }]);
-  assert.deepEqual(container.posted.at(-1), { type: 'mixdog:media-transport', sid: MEDIA_SID, port: null });
+  assert.deepEqual(container.posted.at(-1), { type: 'cactuscode:media-transport', sid: MEDIA_SID, port: null });
   assert.equal(container.listeners.size, 0);
   const late = askWindow(port);
   await until(() => late.answers.length === 1);
@@ -205,7 +205,7 @@ test('a restarted worker asking for the session key gets the transport port agai
   const media = createRemoteTransportMediaClient({ send: () => undefined, container });
   media.attach(MEDIA_SID);
   const ask = (sid) => {
-    for (const listener of container.listeners) listener({ data: { type: 'mixdog:media-key-request', sid } });
+    for (const listener of container.listeners) listener({ data: { type: 'cactuscode:media-key-request', sid } });
   };
   ask('O'.repeat(43));
   assert.equal(container.posted.length, 1);

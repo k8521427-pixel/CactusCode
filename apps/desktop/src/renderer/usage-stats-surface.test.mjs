@@ -57,7 +57,7 @@ test('statistics open before the response and repaint cached figures immediately
   assert.equal(document.querySelectorAll('.stats-card > b')[2].textContent, '1.2K');
   assert.equal(document.querySelector('.stats-refresh-status').textContent, t('Refreshing…'));
   assert.ok(document.querySelector('.command-surface-header-actions .stats-refresh-status'));
-  assert.equal(document.querySelector('.mixdog-settings__body .stats-refresh-status'), null);
+  assert.equal(document.querySelector('.cactuscode-settings__body .stats-refresh-status'), null);
   await act(async () => resolve({ value: snapshot('hour', 2400) }));
   assert.equal(document.querySelectorAll('.stats-card > b')[2].textContent, '2.4K');
 });

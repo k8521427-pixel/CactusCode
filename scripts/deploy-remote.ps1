@@ -5,15 +5,15 @@
     npm run deploy:fast  # builds all local + dev-VPS targets first, then swaps dev VPS and hands off local install
 
   Targets ONLY the isolated development relay instance (dev.192-255-139-161.sslip.io:8443,
-  /opt/mixdog-relay-dev, mixdog-relay-dev.service); refuses any target matching production
+  /opt/cactuscode-relay-dev, cactuscode-relay-dev.service); refuses any target matching production
   (which is published exclusively by .github/workflows/release.yml).
 
   Renderer and relay fingerprints are independent:
     - unchanged inputs skip build, stage, and upload
     - relay-only changes reuse the installed dev VPS renderer
-    - the relay is the Linux mixdog-relay binary of a CI run whose relay sources
-      equal the local tree: a successful run of mixdogd-build.yml (dispatched by
-      hand), of deploy.yml (its release calls mixdogd-build, so the artifact
+    - the relay is the Linux cactuscode-relay binary of a CI run whose relay sources
+      equal the local tree: a successful run of cactusd-build.yml (dispatched by
+      hand), of deploy.yml (its release calls cactusd-build, so the artifact
       belongs to the Deploy run) or of linux-desktop-verify.yml, within the 2 days
       the artifact is kept; without such a run only the renderer is deployed and
       exact manual steps are printed
@@ -36,7 +36,7 @@ param(
     # Everything up to the first ssh/scp: plan, builds, staging, the upload archive. Prints what would be sent and run;
     # touches no server and records no deploy state.
     [switch]$PlanOnly,
-    [string]$InstallDir = (Join-Path $env:LOCALAPPDATA 'Programs\mixdog-desktop'),
+    [string]$InstallDir = (Join-Path $env:LOCALAPPDATA 'Programs\cactuscode-desktop'),
     [string]$ReceiptPath = ''
 )
 $ErrorActionPreference = 'Stop'
@@ -58,7 +58,7 @@ $deployStatePath = Join-Path $relayDir '.cache\deploy-dev-state.json'
 $deployPlanPath = Join-Path $relayDir ('.cache\deploy-dev-plan-' + [guid]::NewGuid().ToString('N').Substring(0, 8) + '.json')
 $deployReceiptHelper = Join-Path $desktopDir 'scripts\deploy-receipt.mjs'
 $snapshotScript = Join-Path $desktopDir 'scripts\dev-fast-snapshot.ps1'
-$resolvedReceiptPath = if ($ReceiptPath) { $ReceiptPath } else { Join-Path $env:USERPROFILE '.mixdog\data\dev-fast-deploy.json' }
+$resolvedReceiptPath = if ($ReceiptPath) { $ReceiptPath } else { Join-Path $env:USERPROFILE '.cactuscode\data\dev-fast-deploy.json' }
 
 function Assert-DevRelayTarget([object]$Target) {
     $domain = [string]$Target.domain
@@ -69,9 +69,9 @@ function Assert-DevRelayTarget([object]$Target) {
     if ([string]::Equals($domain, '192-255-139-161.sslip.io', [StringComparison]::OrdinalIgnoreCase) -or
         ($env:RELAY_DOMAIN -and [string]::Equals($domain, $env:RELAY_DOMAIN.Trim(), [StringComparison]::OrdinalIgnoreCase)) -or
         $port -eq 443 -or
-        $installDir -eq '/opt/mixdog-relay' -or
-        $dataDir -eq '/var/lib/mixdog-relay' -or
-        $serviceName -eq 'mixdog-relay') {
+        $installDir -eq '/opt/cactuscode-relay' -or
+        $dataDir -eq '/var/lib/cactuscode-relay' -or
+        $serviceName -eq 'cactuscode-relay') {
         throw "Refusing to target production relay ($domain`:$port / $installDir); production is published only by release CI."
     }
 }
@@ -120,15 +120,15 @@ function Invoke-ReceiptHelper {
 # A reusable workflow may check out a ref different from the event head, and a
 # Deploy run may build a version commit created later. Only the provenance
 # recorded beside the exact binary establishes which source it built.
-# The Linux relay binary the VPS runs: the mixdog-relay-x86_64-unknown-linux-gnu
+# The Linux relay binary the VPS runs: the cactuscode-relay-x86_64-unknown-linux-gnu
 # artifact of a successful CI run whose relay sources (what the binary is built
 # from: relayInputs of apps/relay/scripts/deploy-plan.mjs without deploy/) equal
 # the local tree. The artifact of a called workflow belongs to the caller's run,
-# so a Deploy run is searched as well as the hand-dispatched mixdogd-build runs.
+# so a Deploy run is searched as well as the hand-dispatched cactusd-build runs.
 # Returns the folder holding it, or $null.
-$relaySources = @('native/core/crates/mixdog-relay', 'native/core/crates/mixdog-js',
-    'native/core/crates/mixdog-fsio', 'native/core/crates/mixdog-rt',
-    'native/core/crates/mixdog-workspace-hack', 'native/core/vendor/regress',
+$relaySources = @('native/core/crates/cactuscode-relay', 'native/core/crates/cactuscode-js',
+    'native/core/crates/cactuscode-fsio', 'native/core/crates/cactuscode-rt',
+    'native/core/crates/cactuscode-workspace-hack', 'native/core/vendor/regress',
     'native/core/vendor/icu_collator', 'native/core/Cargo.toml', 'native/core/Cargo.lock')
 function Get-RelayBinaryDir([string]$cacheDir, [string]$gitRepo = $repo) {
     $sources = $relaySources
@@ -138,7 +138,7 @@ function Get-RelayBinaryDir([string]$cacheDir, [string]$gitRepo = $repo) {
     Push-Location $gitRepo
     try {
         if (git ls-files --others --exclude-standard -- @sources) { return $null }
-        $workflows = @('mixdogd-build.yml', 'deploy.yml', 'linux-desktop-verify.yml')
+        $workflows = @('cactusd-build.yml', 'deploy.yml', 'linux-desktop-verify.yml')
         $handles = [ordered]@{}
         $fetchHandle = $null
         $runsById = @{}
@@ -202,13 +202,13 @@ function Get-RelayBinaryDir([string]$cacheDir, [string]$gitRepo = $repo) {
         # 1. Already cached locally (zero network)
         # 2. headSha matches local relay sources via git diff --quiet
         # 3. Fallback for workflows whose built provenance can differ from headSha
-        #    (mixdogd-build.yml -f ref=..., deploy.yml version bump commits, or unknown headSha)
+        #    (cactusd-build.yml -f ref=..., deploy.yml version bump commits, or unknown headSha)
         $shaStatus = @{}
         $headMatchRuns = [System.Collections.Generic.List[object]]::new()
         $fallbackRuns = [System.Collections.Generic.List[object]]::new()
         foreach ($run in $sortedRuns) {
             $target = Join-Path $cacheDir "relay-binary-$($run.databaseId)"
-            if (Test-Path -LiteralPath (Join-Path $target 'mixdog-relay') -PathType Leaf) {
+            if (Test-Path -LiteralPath (Join-Path $target 'cactuscode-relay') -PathType Leaf) {
                 if (& $verifyCandidate $target) { return $target }
                 continue
             }
@@ -230,14 +230,14 @@ function Get-RelayBinaryDir([string]$cacheDir, [string]$gitRepo = $repo) {
             if ($status -eq 'match') {
                 $headMatchRuns.Add($run)
             }
-            elseif ($status -eq 'missing' -or $run.workflow -in @('mixdogd-build.yml', 'deploy.yml')) {
+            elseif ($status -eq 'missing' -or $run.workflow -in @('cactusd-build.yml', 'deploy.yml')) {
                 $fallbackRuns.Add($run)
             }
         }
 
         foreach ($run in (@($headMatchRuns) + @($fallbackRuns))) {
             $target = Join-Path $cacheDir "relay-binary-$($run.databaseId)"
-            & gh run download $run.databaseId --name mixdog-relay-x86_64-unknown-linux-gnu --dir $target 2>$null
+            & gh run download $run.databaseId --name cactuscode-relay-x86_64-unknown-linux-gnu --dir $target 2>$null
             if ($LASTEXITCODE -ne 0) { continue }
             if (& $verifyCandidate $target) { return $target }
         }
@@ -303,11 +303,11 @@ function Get-RelayManualContext([string]$sourceRepo, [bool]$fastDirectMode, [boo
     }
 }
 
-# The Linux relay of this working tree, built by the command CI runs (mixdogd-build.yml, the x86_64 leg): the pinned
+# The Linux relay of this working tree, built by the command CI runs (cactusd-build.yml, the x86_64 leg): the pinned
 # manylinux_2_28 image and apps/desktop/scripts/linux-build-core-old-glibc.sh. Differences from CI, all outside the
-# build command: the repo is mounted read-only, the binary lands in $outDir (MIXDOG_OUT_DIR), only the relay is
-# compiled (MIXDOG_RELAY_ONLY), and the target directory, cargo registry/git and rustup live in named Docker volumes
-# (never C:\mixdog-build\pool\mixdog-target or native\core\target), so a second build is incremental.
+# build command: the repo is mounted read-only, the binary lands in $outDir (CACTUSCODE_OUT_DIR), only the relay is
+# compiled (CACTUSCODE_RELAY_ONLY), and the target directory, cargo registry/git and rustup live in named Docker volumes
+# (never C:\cactuscode-build\pool\cactuscode-target or native\core\target), so a second build is incremental.
 # relay-build.json beside the binary says build=local, dirty or not, and which relay-source fingerprint it was built
 # from: relay-artifact.mjs verify (the CI check) refuses it. Returns $outDir.
 function Build-LocalRelay([string]$outDir, [string]$fingerprint, [string]$sourceRepo = $repo) {
@@ -320,9 +320,9 @@ function Build-LocalRelay([string]$outDir, [string]$fingerprint, [string]$source
             return $outDir
         }
     }
-    $workflow = Get-Content (Join-Path $repo '.github\workflows\mixdogd-build.yml') -Raw
+    $workflow = Get-Content (Join-Path $repo '.github\workflows\cactusd-build.yml') -Raw
     if ($workflow -notmatch 'target: x86_64-unknown-linux-gnu,[^}]*image: "([^"]+)"') {
-        throw 'the x86_64 Linux leg of mixdogd-build.yml names no container image'
+        throw 'the x86_64 Linux leg of cactusd-build.yml names no container image'
     }
     $image = $Matches[1]
     docker info *>$null
@@ -330,15 +330,15 @@ function Build-LocalRelay([string]$outDir, [string]$fingerprint, [string]$source
     Step "building the Linux relay from the working tree in $image"
     if (Test-Path -LiteralPath $outDir) { Remove-Item -LiteralPath $outDir -Recurse -Force }
     New-Item -ItemType Directory -Path $outDir -Force | Out-Null
-    & docker run --rm -e MIXDOG_BUILD_RELAY=1 -e MIXDOG_RELAY_ONLY=1 -e MIXDOG_OUT_DIR=/out `
+    & docker run --rm -e CACTUSCODE_BUILD_RELAY=1 -e CACTUSCODE_RELAY_ONLY=1 -e CACTUSCODE_OUT_DIR=/out `
         -v "${sourceRepo}:/w:ro" -v "${outDir}:/out" `
-        -v mixdog-relay-build-target:/tmp/target `
-        -v mixdog-relay-build-cargo-registry:/root/.cargo/registry `
-        -v mixdog-relay-build-cargo-git:/root/.cargo/git `
-        -v mixdog-relay-build-rustup:/root/.rustup `
+        -v cactuscode-relay-build-target:/tmp/target `
+        -v cactuscode-relay-build-cargo-registry:/root/.cargo/registry `
+        -v cactuscode-relay-build-cargo-git:/root/.cargo/git `
+        -v cactuscode-relay-build-rustup:/root/.rustup `
         $image bash /w/apps/desktop/scripts/linux-build-core-old-glibc.sh | Out-Host
     if ($LASTEXITCODE -ne 0) { throw "container relay build exited with $LASTEXITCODE" }
-    if (-not (Test-Path -LiteralPath (Join-Path $outDir 'mixdog-relay'))) { throw 'the container build left no mixdog-relay' }
+    if (-not (Test-Path -LiteralPath (Join-Path $outDir 'cactuscode-relay'))) { throw 'the container build left no cactuscode-relay' }
     Push-Location $sourceRepo
     try {
         $commit = (git rev-parse HEAD).Trim()
@@ -403,7 +403,7 @@ try {
     $workRelayDir = $relayDir
 
     if ($FastDirect) {
-        $env:MIXDOG_FASTDIRECT_STARTED_AT = $deployStartedAtUtc.ToString('o')
+        $env:CACTUSCODE_FASTDIRECT_STARTED_AT = $deployStartedAtUtc.ToString('o')
         $snapshotInfoPath = Join-Path $env:TEMP ("mxsnapinfo-" + [guid]::NewGuid().ToString('N').Substring(0, 8) + '.json')
         Step 'preparing frozen snapshot shared by VPS and FastDirect'
         $snapshotArgs = @(
@@ -423,10 +423,10 @@ try {
         $workDesktopDir = Join-Path $workRepo 'apps\desktop'
         $workRelayDir = Join-Path $workRepo 'apps\relay'
         $realDesktopCache = Join-Path $desktopDir '.cache'
-        $env:MIXDOG_FASTDIRECT_SNAPSHOT_TIMINGS = ($snapshotTimings | ConvertTo-Json -Compress)
-        $env:MIXDOG_FASTDIRECT_SOURCE_ROOT = [string]$repo
-        $env:MIXDOG_RUNTIME_DEPENDENCY_CACHE = Join-Path $realDesktopCache 'runtime-dependencies\win32-x64'
-        $env:MIXDOG_RUNTIME_NPM_CACHE = Join-Path $realDesktopCache 'runtime-npm-cache'
+        $env:CACTUSCODE_FASTDIRECT_SNAPSHOT_TIMINGS = ($snapshotTimings | ConvertTo-Json -Compress)
+        $env:CACTUSCODE_FASTDIRECT_SOURCE_ROOT = [string]$repo
+        $env:CACTUSCODE_RUNTIME_DEPENDENCY_CACHE = Join-Path $realDesktopCache 'runtime-dependencies\win32-x64'
+        $env:CACTUSCODE_RUNTIME_NPM_CACHE = Join-Path $realDesktopCache 'runtime-npm-cache'
         Invoke-ReceiptHelper -Action 'update' -Payload ([ordered]@{
                 mode      = 'deploy-fast'
                 status    = 'snapshot-ready'
@@ -491,7 +491,7 @@ try {
                 foreach ($line in @($stepsOutput)) { Write-Host $line -ForegroundColor Yellow }
             }
             else {
-                Write-Warning 'Relay sources changed and no matching CI relay artifact is available; commit, push, dispatch mixdogd-build.yml, and re-deploy.'
+                Write-Warning 'Relay sources changed and no matching CI relay artifact is available; commit, push, dispatch cactusd-build.yml, and re-deploy.'
             }
         }
         finally {
@@ -524,25 +524,25 @@ try {
         $rendererSw = [Diagnostics.Stopwatch]::StartNew()
         Push-Location $workDesktopDir
         try {
-            $previousTargets = $env:MIXDOG_ELECTRON_BUILD_TARGETS
-            $previousUnminified = $env:MIXDOG_DEV_UNMINIFIED
-            $env:MIXDOG_ELECTRON_BUILD_TARGETS = 'renderer'
-            Remove-Item Env:MIXDOG_DEV_UNMINIFIED -ErrorAction SilentlyContinue
+            $previousTargets = $env:CACTUSCODE_ELECTRON_BUILD_TARGETS
+            $previousUnminified = $env:CACTUSCODE_DEV_UNMINIFIED
+            $env:CACTUSCODE_ELECTRON_BUILD_TARGETS = 'renderer'
+            Remove-Item Env:CACTUSCODE_DEV_UNMINIFIED -ErrorAction SilentlyContinue
             & npx.cmd electron-vite build
             if ($LASTEXITCODE -ne 0) { throw "renderer build exited with $LASTEXITCODE" }
         }
         finally {
             if ($null -eq $previousTargets) {
-                Remove-Item Env:MIXDOG_ELECTRON_BUILD_TARGETS -ErrorAction SilentlyContinue
+                Remove-Item Env:CACTUSCODE_ELECTRON_BUILD_TARGETS -ErrorAction SilentlyContinue
             }
             else {
-                $env:MIXDOG_ELECTRON_BUILD_TARGETS = $previousTargets
+                $env:CACTUSCODE_ELECTRON_BUILD_TARGETS = $previousTargets
             }
             if ($null -eq $previousUnminified) {
-                Remove-Item Env:MIXDOG_DEV_UNMINIFIED -ErrorAction SilentlyContinue
+                Remove-Item Env:CACTUSCODE_DEV_UNMINIFIED -ErrorAction SilentlyContinue
             }
             else {
-                $env:MIXDOG_DEV_UNMINIFIED = $previousUnminified
+                $env:CACTUSCODE_DEV_UNMINIFIED = $previousUnminified
             }
             Pop-Location
         }
@@ -557,20 +557,20 @@ try {
     if ($deployPlan.stageRenderer) {
         Step 'staging changed web renderer beside the relay'
         $stageSw = [Diagnostics.Stopwatch]::StartNew()
-        $previousFastBrotli = $env:MIXDOG_DEV_VPS_FAST_BROTLI
+        $previousFastBrotli = $env:CACTUSCODE_DEV_VPS_FAST_BROTLI
         try {
             if ([string]::IsNullOrWhiteSpace($previousFastBrotli)) {
-                $env:MIXDOG_DEV_VPS_FAST_BROTLI = '1'
+                $env:CACTUSCODE_DEV_VPS_FAST_BROTLI = '1'
             }
             npm run stage:web --prefix $workRelayDir
             if ($LASTEXITCODE -ne 0) { throw "stage:web exited with $LASTEXITCODE" }
         }
         finally {
             if ($null -eq $previousFastBrotli) {
-                Remove-Item Env:MIXDOG_DEV_VPS_FAST_BROTLI -ErrorAction SilentlyContinue
+                Remove-Item Env:CACTUSCODE_DEV_VPS_FAST_BROTLI -ErrorAction SilentlyContinue
             }
             else {
-                $env:MIXDOG_DEV_VPS_FAST_BROTLI = $previousFastBrotli
+                $env:CACTUSCODE_DEV_VPS_FAST_BROTLI = $previousFastBrotli
             }
         }
         $stageSw.Stop()
@@ -606,15 +606,15 @@ try {
         if ([string]::Equals($domain, '192-255-139-161.sslip.io', [StringComparison]::OrdinalIgnoreCase) -or
             ($env:RELAY_DOMAIN -and [string]::Equals($domain, $env:RELAY_DOMAIN.Trim(), [StringComparison]::OrdinalIgnoreCase)) -or
             $port -eq 443 -or
-            $installDir -eq '/opt/mixdog-relay' -or $dataDir -eq '/var/lib/mixdog-relay' -or $serviceName -eq 'mixdog-relay') {
+            $installDir -eq '/opt/cactuscode-relay' -or $dataDir -eq '/var/lib/cactuscode-relay' -or $serviceName -eq 'cactuscode-relay') {
             throw "Refusing to write to production relay ($domain`:$port / $installDir); local deploys target only the dev relay."
         }
-        if ([string]$remoteStageRoot -notmatch '^/tmp/mixdog-relay-dev-stage-[0-9]{8}T[0-9]{6}Z-[0-9a-f]{8}$') {
+        if ([string]$remoteStageRoot -notmatch '^/tmp/cactuscode-relay-dev-stage-[0-9]{8}T[0-9]{6}Z-[0-9a-f]{8}$') {
             throw "Refusing unexpected remote staging path: '$remoteStageRoot'"
         }
         $uploadDir = "$remoteStageRoot/upload"
         $uploadArchive = "$remoteStageRoot/upload.tar"
-        $remoteToolPath = "$remoteStageRoot/mixdog-relay-tool"
+        $remoteToolPath = "$remoteStageRoot/cactuscode-relay-tool"
         $jobTimings = [ordered]@{}
         $logs = [System.Collections.Generic.List[string]]::new()
         $remoteTouched = $false
@@ -640,7 +640,7 @@ try {
                     }
                     # Connectivity + isolated staging dir creation + binary existence + remote manifest in one SSH call.
                     $manifestSw = [Diagnostics.Stopwatch]::StartNew()
-                    $manifestCmd = "mkdir -m 0700 '$remoteStageRoot' || exit 43; if [ -x '$installDir/mixdog-relay' ]; then '$installDir/mixdog-relay' renderer-delta --action=manifest '--root=$installDir/renderer'; else exit 42; fi"
+                    $manifestCmd = "mkdir -m 0700 '$remoteStageRoot' || exit 43; if [ -x '$installDir/cactuscode-relay' ]; then '$installDir/cactuscode-relay' renderer-delta --action=manifest '--root=$installDir/renderer'; else exit 42; fi"
                     $remoteManifest = & ssh -o BatchMode=yes $SshHost $manifestCmd
                     $manifestExit = $LASTEXITCODE
                     if ($manifestExit -eq 43) {
@@ -653,7 +653,7 @@ try {
                     if ($manifestExit -ne 0 -and $manifestExit -ne 255 -and $relayBinaryDir) {
                         # Installed binary missing or incompatible: upload the new relay binary
                         # into this deploy's isolated staging dir and run chmod + manifest in one SSH call.
-                        & scp -o BatchMode=yes -q -C (Join-Path $relayBinaryDir 'mixdog-relay') "${SshHost}:${remoteToolPath}" | Out-Null
+                        & scp -o BatchMode=yes -q -C (Join-Path $relayBinaryDir 'cactuscode-relay') "${SshHost}:${remoteToolPath}" | Out-Null
                         if ($LASTEXITCODE -ne 0) { throw "renderer manifest tool upload exited with $LASTEXITCODE" }
                         $remoteManifest = & ssh -o BatchMode=yes $SshHost `
                             "chmod 0755 '$remoteToolPath' && '$remoteToolPath' renderer-delta --action=manifest '--root=$installDir/renderer'"
@@ -693,7 +693,7 @@ try {
             $tarSw = [Diagnostics.Stopwatch]::StartNew()
             # Uncompressed tar avoids re-compressing precompressed .br renderer assets.
             $tarArguments = @('-cf', $localArchive, '-C', $relayDir) + $entries
-            if ($uploadRelay) { $tarArguments += @('-C', $relayBinaryDir, 'mixdog-relay') }
+            if ($uploadRelay) { $tarArguments += @('-C', $relayBinaryDir, 'cactuscode-relay') }
             & tar @tarArguments | Out-Null
             if ($LASTEXITCODE -ne 0) { throw "tar exited with $LASTEXITCODE" }
             $archiveSha256 = (Get-FileHash -LiteralPath $localArchive -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -753,7 +753,7 @@ try {
             [System.Collections.IDictionary]$Timings
         )
         Assert-DevRelayTarget $DevTarget
-        if ($RemoteStageRoot -notmatch '^/tmp/mixdog-relay-dev-stage-[0-9]{8}T[0-9]{6}Z-[0-9a-f]{8}$') {
+        if ($RemoteStageRoot -notmatch '^/tmp/cactuscode-relay-dev-stage-[0-9]{8}T[0-9]{6}Z-[0-9a-f]{8}$') {
             throw "Refusing unexpected remote staging path: '$RemoteStageRoot'"
         }
         if ($ArchiveSha256 -notmatch '^[0-9a-f]{64}$') {
@@ -851,8 +851,8 @@ try {
     $vpsPrepResult = $null
     if ($deployPlan.deploy) {
         $deployNonce = $deployStartedAtUtc.ToString('yyyyMMddTHHmmssZ') + '-' + [guid]::NewGuid().ToString('N').Substring(0, 8)
-        $localArchive = Join-Path $env:TEMP ("mixdog-relay-dev-upload-$deployNonce.tar")
-        $remoteStageRoot = "/tmp/mixdog-relay-dev-stage-$deployNonce"
+        $localArchive = Join-Path $env:TEMP ("cactuscode-relay-dev-upload-$deployNonce.tar")
+        $remoteStageRoot = "/tmp/cactuscode-relay-dev-stage-$deployNonce"
     }
 
     $devUpdate = Join-Path $workDesktopDir 'scripts\dev-update-windows.ps1'
@@ -1104,10 +1104,10 @@ try {
             exit $localExitCode
         }
         # The detached worker (or the no-op branch of dev-update-windows.ps1) now owns
-        # receipt completion and snapshot cleanup; return immediately so a Mixdog session
+        # receipt completion and snapshot cleanup; return immediately so a CactusCode session
         # shell exits cleanly before the worker restarts the app and daemon.
         $snapshotHandedOff = $true
-        Write-Host "installed app relay : $($devTarget.wsUrl) (per-user MIXDOG_RELAY_URL)"
+        Write-Host "installed app relay : $($devTarget.wsUrl) (per-user CACTUSCODE_RELAY_URL)"
         exit 0
     }
 
@@ -1119,12 +1119,12 @@ try {
             startedAt = $deployStartedAtUtc.ToString('o')
             vps       = $vpsSummary
         })
-    $currentUserRelay = [Environment]::GetEnvironmentVariable('MIXDOG_RELAY_URL', 'User')
+    $currentUserRelay = [Environment]::GetEnvironmentVariable('CACTUSCODE_RELAY_URL', 'User')
     $installedRelayDisplay = if ([string]::IsNullOrWhiteSpace($currentUserRelay)) {
-        'wss://192-255-139-161.sslip.io (production default; per-user MIXDOG_RELAY_URL unset)'
+        'wss://192-255-139-161.sslip.io (production default; per-user CACTUSCODE_RELAY_URL unset)'
     }
     else {
-        "$($currentUserRelay.Trim()) (per-user MIXDOG_RELAY_URL)"
+        "$($currentUserRelay.Trim()) (per-user CACTUSCODE_RELAY_URL)"
     }
     Write-Host "dev relay deployed  : $($devTarget.origin)"
     Write-Host "installed app relay : $installedRelayDisplay"
@@ -1163,7 +1163,7 @@ catch {
 }
 finally {
     if ($vpsPrepPs) { Stop-VpsPrepRunspace }
-    if ($remoteNeedsCleanup -and -not $PlanOnly -and $remoteStageRoot -match '^/tmp/mixdog-relay-dev-stage-[0-9]{8}T[0-9]{6}Z-[0-9a-f]{8}$') {
+    if ($remoteNeedsCleanup -and -not $PlanOnly -and $remoteStageRoot -match '^/tmp/cactuscode-relay-dev-stage-[0-9]{8}T[0-9]{6}Z-[0-9a-f]{8}$') {
         & ssh -o BatchMode=yes -o ConnectTimeout=10 $SshHost `
             "rm -rf -- '$remoteStageRoot'" 2>$null
     }

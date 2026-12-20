@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 
 /** Bots the user hid from the Sessions sidebar's 봇 list (device-local). The bot
  *  keeps running and stays on the 봇 page; only the sidebar row is hidden. */
-const STORAGE_KEY = 'mixdog.sidebarHiddenBots';
+const STORAGE_KEY = 'cactuscode.sidebarHiddenBots';
 const EMPTY: ReadonlySet<string> = new Set();
 
 let cache: ReadonlySet<string> | null = null;

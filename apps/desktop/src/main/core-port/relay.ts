@@ -17,14 +17,14 @@ export interface CoreEndpoint {
   readonly role: 'main' | `server:${string}`;
 }
 
-export const CORE_PORT_CHANNEL = 'mixdog:core-port';
-/** The window's request for a port (preload/core-port.ts `mixdogCorePort.open`). */
-export const CORE_PORT_OPEN_CHANNEL = 'mixdog:core-port:open';
+export const CORE_PORT_CHANNEL = 'cactuscode:core-port';
+/** The window's request for a port (preload/core-port.ts `cactuscodeCorePort.open`). */
+export const CORE_PORT_OPEN_CHANNEL = 'cactuscode:core-port:open';
 /** What the window is told while its `open` waits for the core: a `BootReport` (what the core does before it serves, with its counts,
  *  or null; the failure of a start that ends the same way each time, or is blocked, or null; and whether an update is replacing the core). */
-export const CORE_BOOT_CHANNEL = 'mixdog:core-port:boot';
-/** The window's `Try again` after a confirmed failure (preload/core-port.ts `mixdogCorePort.retry`). */
-export const CORE_PORT_RETRY_CHANNEL = 'mixdog:core-port:retry';
+export const CORE_BOOT_CHANNEL = 'cactuscode:core-port:boot';
+/** The window's `Try again` after a confirmed failure (preload/core-port.ts `cactuscodeCorePort.retry`). */
+export const CORE_PORT_RETRY_CHANNEL = 'cactuscode:core-port:retry';
 /** Close code of every socket `closeAll` ends. */
 export const CLOSE_ALL_CODE = 4000;
 const MAX_INBOUND_BYTES = 16 * 1024 * 1024;
@@ -241,14 +241,14 @@ export class CorePortRelay {
       if (!current()) throw superseded();
       if (scope === null && !this.loggedNoScope) {
         this.loggedNoScope = true;
-        this.log('[mixdog] core-lacks-window-scope: opening the window port without it');
+        this.log('[cactuscode] core-lacks-window-scope: opening the window port without it');
       }
       const endpoint = endpoints.find((candidate) => candidate.slot === slot);
       if (!endpoint) throw new Error(`No core endpoint for slot "${slot}".`);
       const socket = (this.options.createSocket ?? defaultSocket)(endpoint.url, {
         Authorization: `Bearer ${endpoint.token}`,
-        'Mixdog-Window': windowId,
-        'Mixdog-Window-Role': endpoint.role,
+        'CactusCode-Window': windowId,
+        'CactusCode-Window-Role': endpoint.role,
       });
       entry.socket = socket;
       // An error always precedes a close event that carries the code. This listener is the link's one place that sees the
@@ -265,7 +265,7 @@ export class CorePortRelay {
         if (this.live.get(key) === entry) this.live.delete(key);
         // Why the link went is known here and nowhere after.
         this.log(
-          `[mixdog] core socket closed window=${windowId} slot=${slot} code=${code} reason=${JSON.stringify(text.slice(0, 300))}`
+          `[cactuscode] core socket closed window=${windowId} slot=${slot} code=${code} reason=${JSON.stringify(text.slice(0, 300))}`
         );
         entry.port.postMessage({ t: 'closed', code, reason: text });
         entry.port.close();
@@ -320,7 +320,7 @@ export class CorePortRelay {
     });
     socket.on('message', (data, isBinary) => {
       if (isBinary) {
-        this.log('[mixdog] core sent a binary frame on a window port; dropped');
+        this.log('[cactuscode] core sent a binary frame on a window port; dropped');
         return;
       }
       if (!entry.ended) port.postMessage(data.toString('utf8'));

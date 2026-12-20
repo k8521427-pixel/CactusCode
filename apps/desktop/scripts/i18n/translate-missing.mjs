@@ -15,7 +15,7 @@ const signal = AbortSignal.any([cancellation.signal, AbortSignal.timeout(15 * 60
 const { catalogs } = catalogState();
 const { terms: neutral } = neutralAllowlist();
 const protectedLiteral =
-  /\{\{[^}]+\}\}|--[a-z][\w-]*|\b(?:Mixdog|mixdog|GitHub|Git|OAuth|MCP|API|TUI|CLI|HEAD|Whisper|ffmpeg|soft|mixed|hard)\b/g;
+  /\{\{[^}]+\}\}|--[a-z][\w-]*|\b(?:CactusCode|cactuscode|GitHub|Git|OAuth|MCP|API|TUI|CLI|HEAD|Whisper|ffmpeg|soft|mixed|hard)\b/g;
 
 function protect(key, variant) {
   const literals = [];

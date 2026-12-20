@@ -109,7 +109,7 @@ export async function openRecording(name, bin) {
     seedPgRuntime(paths);
     const provider = await startFakeProvider({ workspace: paths.workspace });
     undo.push(() => provider.close());
-    writeFileSync(join(paths.dataDir, 'mixdog-config.json'), CONFIG(provider.baseURL));
+    writeFileSync(join(paths.dataDir, 'cactuscode-config.json'), CONFIG(provider.baseURL));
 
     core = launch(bin, ['serve'], { env: daemonEnv(paths, { RUST_LOG: 'warn' }), cwd: paths.envRoot });
     undo.push(async () => {

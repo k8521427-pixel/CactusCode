@@ -33,7 +33,7 @@ test('registry-driven developer option strings are required catalog keys', () =>
 });
 
 test('catalog loading rejects duplicate keys before JSON parsing can hide them', (context) => {
-  const directory = mkdtempSync(join(tmpdir(), 'mixdog-i18n-keys-'));
+  const directory = mkdtempSync(join(tmpdir(), 'cactuscode-i18n-keys-'));
   context.after(() => rmSync(directory, { recursive: true, force: true }));
   const path = join(directory, 'catalog.json');
   for (const text of [
@@ -47,7 +47,7 @@ test('catalog loading rejects duplicate keys before JSON parsing can hide them',
 });
 
 test('catalog loading preserves distinct objects, arrays and literal template values', (context) => {
-  const directory = mkdtempSync(join(tmpdir(), 'mixdog-i18n-keys-'));
+  const directory = mkdtempSync(join(tmpdir(), 'cactuscode-i18n-keys-'));
   context.after(() => rmSync(directory, { recursive: true, force: true }));
   const path = join(directory, 'catalog.json');
   const value = { left: { Agent: '{{name}}' }, right: { Agent: 'Agent' }, list: ['Agent', 'Agent'] };

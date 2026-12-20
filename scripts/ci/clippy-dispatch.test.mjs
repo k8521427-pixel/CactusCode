@@ -93,10 +93,10 @@ function runWrapper(args, envOverrides = {}) {
   delete env.CARGO_CFG_TARGET_OS;
   delete env.CARGO_PKG_NAME;
   delete env.RUSTC_BOOTSTRAP;
-  delete env.MIXDOG_CLIPPY_DRIVER;
-  delete env.MIXDOG_CLIPPY_ALL_TARGETS;
-  delete env.MIXDOG_CLIPPY_LIB_TARGETS;
-  delete env.MIXDOG_CLIPPY_WARNINGS_FILE;
+  delete env.CACTUSCODE_CLIPPY_DRIVER;
+  delete env.CACTUSCODE_CLIPPY_ALL_TARGETS;
+  delete env.CACTUSCODE_CLIPPY_LIB_TARGETS;
+  delete env.CACTUSCODE_CLIPPY_WARNINGS_FILE;
   delete env.STUB_STDERR;
   delete env.STUB_EXIT;
   delete env.STUB_ROLE;
@@ -114,10 +114,10 @@ function runWrapper(args, envOverrides = {}) {
 
 function baseEnv(warnFile, extra = {}) {
   return {
-    MIXDOG_CLIPPY_DRIVER: clippyStub,
-    MIXDOG_CLIPPY_ALL_TARGETS: 'pkg-daemon',
-    MIXDOG_CLIPPY_LIB_TARGETS: 'pkg-dep, pkg-macro',
-    MIXDOG_CLIPPY_WARNINGS_FILE: warnFile,
+    CACTUSCODE_CLIPPY_DRIVER: clippyStub,
+    CACTUSCODE_CLIPPY_ALL_TARGETS: 'pkg-daemon',
+    CACTUSCODE_CLIPPY_LIB_TARGETS: 'pkg-dep, pkg-macro',
+    CACTUSCODE_CLIPPY_WARNINGS_FILE: warnFile,
     ...extra,
   };
 }
@@ -154,7 +154,7 @@ test('routes ALL_TARGETS to clippy-driver on every target and LIB_TARGETS on lib
   const cases = [
     // pkg-daemon (ALL_TARGETS): every target goes to clippy-driver
     ['daemon lib', 'pkg-daemon', ['--crate-name', 'pkg_daemon', '--crate-type', 'lib', 'src/lib.rs'], 'clippy'],
-    ['daemon bin', 'pkg-daemon', ['--crate-name', 'mixdogd', '--crate-type', 'bin', 'src/main.rs'], 'clippy'],
+    ['daemon bin', 'pkg-daemon', ['--crate-name', 'cactusd', '--crate-type', 'bin', 'src/main.rs'], 'clippy'],
     ['daemon --test', 'pkg-daemon', ['--crate-name', 'daemon_it', '--test', 'tests/it.rs'], 'clippy'],
     [
       'daemon build script',
@@ -251,10 +251,10 @@ test('propagates compiler exit codes and fails on missing arguments or driver', 
 
   const noDriver = runWrapper(
     [rustcStub, '--crate-name', 'pkg_daemon', '--crate-type', 'lib', 'src/lib.rs'],
-    baseEnv(warnFile, { CARGO_PKG_NAME: 'pkg-daemon', MIXDOG_CLIPPY_DRIVER: '' })
+    baseEnv(warnFile, { CARGO_PKG_NAME: 'pkg-daemon', CACTUSCODE_CLIPPY_DRIVER: '' })
   );
   assert.equal(noDriver.status, 2);
-  assert.match(noDriver.stderr, /MIXDOG_CLIPPY_DRIVER is not set/);
+  assert.match(noDriver.stderr, /CACTUSCODE_CLIPPY_DRIVER is not set/);
 
   const clippyFail = runWrapper(
     [rustcStub, '--crate-name', 'pkg_daemon', '--crate-type', 'lib', 'src/lib.rs'],
@@ -269,7 +269,7 @@ test('propagates compiler exit codes and fails on missing arguments or driver', 
   assert.equal(rustcFail.status, 42);
 });
 
-test('fails the compile when a warning is emitted and MIXDOG_CLIPPY_WARNINGS_FILE cannot be opened or is unset', () => {
+test('fails the compile when a warning is emitted and CACTUSCODE_CLIPPY_WARNINGS_FILE cannot be opened or is unset', () => {
   const jsonWarn = '{"$message_type":"diagnostic","message":"warn","level":"warning"}\n';
 
   // Non-existent parent directory -> OpenOptions::open fails -> must exit non-zero, never drop warning
@@ -291,11 +291,11 @@ test('fails the compile when a warning is emitted and MIXDOG_CLIPPY_WARNINGS_FIL
   assert.notEqual(isDir.status, 0, 'directory as warnings file must fail the compile');
   assert.match(isDir.stderr, /cannot record warning/);
 
-  // Unset MIXDOG_CLIPPY_WARNINGS_FILE when warning emitted -> must exit non-zero
+  // Unset CACTUSCODE_CLIPPY_WARNINGS_FILE when warning emitted -> must exit non-zero
   const unsetPath = runWrapper(
     [rustcStub, '--crate-name', 'pkg_daemon', '--crate-type', 'lib', 'src/lib.rs'],
     baseEnv(undefined, { CARGO_PKG_NAME: 'pkg-daemon', STUB_STDERR: jsonWarn })
   );
   assert.notEqual(unsetPath.status, 0, 'unset warnings file must fail the compile on warning');
-  assert.match(unsetPath.stderr, /MIXDOG_CLIPPY_WARNINGS_FILE is not set/);
+  assert.match(unsetPath.stderr, /CACTUSCODE_CLIPPY_WARNINGS_FILE is not set/);
 });

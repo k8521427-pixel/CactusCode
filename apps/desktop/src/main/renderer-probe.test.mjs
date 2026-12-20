@@ -22,7 +22,7 @@ const script = (overrides = {}) => ({
   invoker: 'DIV#root.onclick',
   invokerType: 'event-listener',
   sourceURL:
-    'file:///C:/Users/someone/AppData/Local/Programs/Mixdog/resources/app.asar/out/renderer/assets/index-abc.js',
+    'file:///C:/Users/someone/AppData/Local/Programs/CactusCode/resources/app.asar/out/renderer/assets/index-abc.js',
   sourceFunctionName: 'publishAgentPool',
   sourceCharPosition: 120,
   duration: 61.25,
@@ -112,7 +112,7 @@ test('at most N scripts and N channels of one message are read', () => {
 });
 
 test('a slow disk drops lines beyond the queue bound and the next summary counts them', async (t) => {
-  const dataDir = mkdtempSync(join(tmpdir(), 'mixdog-renderer-probe-'));
+  const dataDir = mkdtempSync(join(tmpdir(), 'cactuscode-renderer-probe-'));
   t.after(() => rmSync(dataDir, { recursive: true, force: true }));
   const log = createRendererProbeLog(() => dataDir);
   void log.write(frame());
@@ -135,7 +135,7 @@ test('a slow disk drops lines beyond the queue bound and the next summary counts
 });
 
 test('renderer-profile.on expires 24 h after its mtime and touching it starts a fresh window', async (t) => {
-  const dataDir = mkdtempSync(join(tmpdir(), 'mixdog-renderer-probe-ttl-'));
+  const dataDir = mkdtempSync(join(tmpdir(), 'cactuscode-renderer-probe-ttl-'));
   t.after(() => rmSync(dataDir, { recursive: true, force: true }));
   const flagPath = join(dataDir, RENDERER_PROBE_FLAG_FILE);
   const baseMs = Date.parse('2026-06-01T12:00:00Z');

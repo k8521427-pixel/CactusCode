@@ -323,7 +323,7 @@ export function HarnessDelegationPanel(context: PanelContext) {
         subscribeOrchestrationModeChanged?: (listener: (change: { mode: string }) => void) => () => void;
       }
     )?.subscribeOrchestrationModeChanged;
-    const hostSubscribe = subscribe ?? window.mixdogDesktop?.subscribeOrchestrationModeChanged;
+    const hostSubscribe = subscribe ?? window.cactuscodeDesktop?.subscribeOrchestrationModeChanged;
     return hostSubscribe?.((change) => {
       if (typeof change?.mode === 'string' && change.mode) setSyncedDefaultMode(change.mode);
     });

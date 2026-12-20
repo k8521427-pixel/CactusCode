@@ -2,7 +2,7 @@
 // Values stored before this marker carry no source: they count as local only when they differ from the default.
 import { safeLocalStorage } from './local-storage';
 
-const SOURCE_KEY = 'mixdog.display-preference-source.v1';
+const SOURCE_KEY = 'cactuscode.display-preference-source.v1';
 
 export type DisplaySetting = 'theme' | 'language';
 type Source = 'local' | 'host';

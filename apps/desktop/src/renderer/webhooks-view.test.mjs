@@ -5,13 +5,13 @@ import { JSDOM } from 'jsdom';
 
 const DOM_GLOBALS = ['window', 'document', 'navigator', 'Node', 'HTMLElement', 'Event', 'FormData', 'localStorage'];
 const savedGlobals = DOM_GLOBALS.map((key) => [key, Object.getOwnPropertyDescriptor(globalThis, key)]);
-const dom = new JSDOM('<!doctype html><html><body></body></html>', { url: 'https://mixdog.test/' });
+const dom = new JSDOM('<!doctype html><html><body></body></html>', { url: 'https://cactuscode.test/' });
 for (const key of DOM_GLOBALS)
   Object.defineProperty(globalThis, key, { configurable: true, writable: true, value: dom.window[key] });
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 Object.assign(window, {
   matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }),
-  mixdogDesktop: { rendererDiagnostic() {} },
+  cactuscodeDesktop: { rendererDiagnostic() {} },
 });
 after(() => {
   dom.window.close();
@@ -37,7 +37,7 @@ async function mountLegacyWebhookPane(t) {
   resetSidebarReferenceCache();
   adoptSidebarReferenceHost(api);
   updateSidebarReference('channelSetup', {
-    webhook: { publicUrl: 'https://hooks.mixdog.test' },
+    webhook: { publicUrl: 'https://hooks.cactuscode.test' },
     webhooks: [{ name: 'legacy', enabled: true, secretSet: true }],
   });
   updateSidebarReference('projects', []);
@@ -114,7 +114,7 @@ async function mountWithAgents(t, webhooks) {
       return { value: undefined };
     },
   };
-  const setup = { webhook: { publicUrl: 'https://hooks.mixdog.test' }, webhooks };
+  const setup = { webhook: { publicUrl: 'https://hooks.cactuscode.test' }, webhooks };
   resetSidebarReferenceCache();
   adoptSidebarReferenceHost(api);
   updateSidebarReference('channelSetup', setup);
@@ -194,7 +194,7 @@ const chip = (host, label) =>
   [...host.querySelectorAll('.routine-sort-chips > button')].find((b) => b.textContent === label);
 
 test('최근 이벤트 (default): latest event first, each row with its bot face, status and 실패 tag', async (t) => {
-  localStorage.removeItem('mixdog.sidebar-sort.webhooks.v1');
+  localStorage.removeItem('cactuscode.sidebar-sort.webhooks.v1');
   const { host } = await mountWithAgents(t, HOOKS);
   assert.deepEqual(
     [...host.querySelectorAll('.routine-sort-chips > button')].map((b) => [
@@ -223,10 +223,10 @@ test('최근 이벤트 (default): latest event first, each row with its bot face
 });
 
 test('봇별 groups under each bot (face, name, count) and is remembered', async (t) => {
-  localStorage.removeItem('mixdog.sidebar-sort.webhooks.v1');
+  localStorage.removeItem('cactuscode.sidebar-sort.webhooks.v1');
   const { host, calls } = await mountWithAgents(t, HOOKS);
   await act(async () => chip(host, 'By bot').click());
-  assert.equal(localStorage.getItem('mixdog.sidebar-sort.webhooks.v1'), 'bot');
+  assert.equal(localStorage.getItem('cactuscode.sidebar-sort.webhooks.v1'), 'bot');
   assert.deepEqual(
     [...host.querySelectorAll('.routine-side-head')].map((head) => [
       Boolean(head.querySelector('.automation-agent-face')),
@@ -284,10 +284,10 @@ test('with no bot at all: no chips, no "+", one line and the representative bot 
 });
 
 test('the remembered chip applies on the next mount', async (t) => {
-  localStorage.setItem('mixdog.sidebar-sort.webhooks.v1', 'bot');
+  localStorage.setItem('cactuscode.sidebar-sort.webhooks.v1', 'bot');
   const { host } = await mountWithAgents(t, HOOKS);
   assert.equal(chip(host, 'By bot').getAttribute('aria-selected'), 'true');
-  localStorage.removeItem('mixdog.sidebar-sort.webhooks.v1');
+  localStorage.removeItem('cactuscode.sidebar-sort.webhooks.v1');
 });
 
 test('without a cryptographic random source, regenerating a signing secret reports an error instead of a weak secret', async (t) => {
@@ -324,7 +324,7 @@ async function mountForTest(t, reply, answer = () => ({ value: undefined })) {
   resetSidebarReferenceCache();
   adoptSidebarReferenceHost(api);
   updateSidebarReference('channelSetup', {
-    webhook: { publicUrl: 'https://hooks.mixdog.test' },
+    webhook: { publicUrl: 'https://hooks.cactuscode.test' },
     webhooks: [{ name: 'legacy', enabled: true, secretSet: true }],
   });
   updateSidebarReference('projects', []);
@@ -484,7 +484,7 @@ test('a save that fails after its editor closed is reported as a toast', async (
   );
 });
 
-const WORKSPACE_INTERNAL = 'C:\\Users\\u\\AppData\\Roaming\\mixdog-desktop\\workspace\\unclassified';
+const WORKSPACE_INTERNAL = 'C:\\Users\\u\\AppData\\Roaming\\cactuscode-desktop\\workspace\\unclassified';
 
 async function mountEditorBeforeWorkspace(t) {
   const calls = [];
@@ -501,7 +501,7 @@ async function mountEditorBeforeWorkspace(t) {
     },
   };
   const setup = {
-    webhook: { publicUrl: 'https://hooks.mixdog.test' },
+    webhook: { publicUrl: 'https://hooks.cactuscode.test' },
     webhooks: [{ name: 'hook', instructions: 'Triage', enabled: true, secretSet: true, cwd: WORKSPACE_INTERNAL }],
   };
   resetSidebarReferenceCache();

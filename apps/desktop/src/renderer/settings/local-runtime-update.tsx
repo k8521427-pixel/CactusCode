@@ -127,7 +127,7 @@ export function LocalRuntimeUpdate({
   const job = localProviderInstallations(status).find(runtimeLineJob);
   const updating = update.state === 'updating';
   const checking = update.state === 'checking';
-  // Moving to the pinned build is Mixdog's own step, not the user's update.
+  // Moving to the pinned build is CactusCode's own step, not the user's update.
   const migrating = !updating && job?.kind === 'pin_migration' && installationActive(job);
   const paused = !updating && job?.kind === 'user_update' && job.state === 'paused';
   const running = updating || checking || migrating;

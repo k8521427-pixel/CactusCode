@@ -22,7 +22,7 @@ export async function run({ env, outputMs = 30_000 }) {
   });
   try {
     await core.request('terminal/attach', { tabId: id });
-    core.client.notify('terminal/input', { tabId: id, data: 'echo mixdog-live-smoke\r' });
+    core.client.notify('terminal/input', { tabId: id, data: 'echo cactuscode-live-smoke\r' });
     await new Promise((resolve, reject) => {
       const timer = setTimeout(
         () =>
@@ -34,7 +34,7 @@ export async function run({ env, outputMs = 30_000 }) {
         outputMs
       );
       wake = () => {
-        if (!/mixdog-live-smoke/.test(received)) return;
+        if (!/cactuscode-live-smoke/.test(received)) return;
         clearTimeout(timer);
         resolve();
       };

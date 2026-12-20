@@ -10,7 +10,7 @@ import { powershellHostProgram } from './program.ts';
 test('Windows OCR accepts a lossless source larger than its engine limit and returns the recognized coordinate size', {
   skip: process.platform !== 'win32' && 'Windows only',
 }, async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-ocr-resolution-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-ocr-resolution-'));
   try {
     await writeFile(join(directory, 'host.ps1'), powershellHostProgram());
     const script = `
@@ -32,7 +32,7 @@ $bitmap = [Drawing.Bitmap]::new($width,500)
 $graphics = [Drawing.Graphics]::FromImage($bitmap)
 $graphics.Clear([Drawing.Color]::White)
 $font = [Drawing.Font]::new('Arial',48)
-$graphics.DrawString('MIXDOG TEST', $font, [Drawing.Brushes]::Black, 50, 50)
+$graphics.DrawString('CACTUSCODE TEST', $font, [Drawing.Brushes]::Black, 50, 50)
 $memory = [IO.MemoryStream]::new()
 try {
   $bitmap.Save($memory, [Drawing.Imaging.ImageFormat]::Png)

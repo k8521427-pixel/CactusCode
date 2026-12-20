@@ -27,7 +27,7 @@ async function packagedFuses(t) {
   const start = binary.indexOf(SENTINEL);
   assert.ok(start >= 0, 'the Electron binary carries a fuse wire');
   const wireLength = binary[start + SENTINEL.length + 1];
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-fuses-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-fuses-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const wire = join(dir, 'fuse-wire.bin');
   await writeFile(wire, binary.subarray(start, start + SENTINEL.length + 2 + wireLength));
@@ -39,7 +39,7 @@ async function packagedFuses(t) {
 test('the packaged executable keeps every fuse the product needs', async (t) => {
   const { shipped, packaged, wireLength } = await packagedFuses(t);
   const needed = [
-    // The core starts the executable with ELECTRON_RUN_AS_NODE=1 (mixdog-mcp launcher.rs, office script_runtime.rs).
+    // The core starts the executable with ELECTRON_RUN_AS_NODE=1 (cactuscode-mcp launcher.rs, office script_runtime.rs).
     [FuseV1Options.RunAsNode, FuseState.ENABLE],
     // The packaged renderer is loaded with loadFile, and its module scripts are file:// fetches.
     [FuseV1Options.GrantFileProtocolExtraPrivileges, FuseState.ENABLE],

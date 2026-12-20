@@ -84,7 +84,7 @@ export const PaneDockFilesSurface = memo(function PaneDockFilesSurface({
           onOpen: () =>
             void (folder.rel
               ? revealFileFromWindow(folder.project, folder.rel)
-              : window.mixdogDesktop?.openProjectInExplorer(folder.project)),
+              : window.cactuscodeDesktop?.openProjectInExplorer(folder.project)),
         };
   return (
     <div className="pane-dock-files">

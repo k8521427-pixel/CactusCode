@@ -7,7 +7,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['navigator', 'HTMLElement', 'Node', 'Event', 'CustomEvent'],
 });
 globalThis.HTMLElement.prototype.scrollIntoView = () => {};
@@ -32,7 +32,7 @@ const catalogModel = (model, display) => ({
 const modelA = catalogModel('gpt-draft-a', 'Draft A');
 const modelB = catalogModel('gpt-draft-b', 'Draft B');
 const routeWrites = [];
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   rendererDiagnostic() {},
   listProviderModels: async () => [modelA, modelB],
   invokeCapability: async ({ capability }) =>

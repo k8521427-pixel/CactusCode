@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 /** The folder the runner script owns for this run (and removes itself, whatever becomes of this process). */
-export const PROFILE_DIR_ENV = 'MIXDOG_CORE_HARNESS_PROFILE_DIR';
+export const PROFILE_DIR_ENV = 'CACTUSCODE_CORE_HARNESS_PROFILE_DIR';
 
 export interface DisposableProfile {
   readonly dir: string;
@@ -15,7 +15,7 @@ export interface DisposableProfile {
 /** Chromium can hold profile files briefly after the host closes, so removal retries. */
 export function disposableProfile(env: NodeJS.ProcessEnv = process.env): DisposableProfile {
   const owned = env[PROFILE_DIR_ENV];
-  const dir = owned || mkdtempSync(join(tmpdir(), 'mixdog-browser-core-profile-'));
+  const dir = owned || mkdtempSync(join(tmpdir(), 'cactuscode-browser-core-profile-'));
   mkdirSync(dir, { recursive: true });
   return {
     dir,

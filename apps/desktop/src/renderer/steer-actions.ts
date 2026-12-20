@@ -287,7 +287,7 @@ export function useSteerActions({
         }
         // One command for the press: the core decides it against the turn that runs and the queue as they are then.
         receipt = await run(() =>
-          window.mixdogDesktop.takeOverTurn(pressedIn, { opId: newOperationId(), turnId: seen, queuedId: id })
+          window.cactuscodeDesktop.takeOverTurn(pressedIn, { opId: newOperationId(), turnId: seen, queuedId: id })
         );
       } finally {
         // Accepted or already consumed stays marked sent until the queue or durable row replaces it.

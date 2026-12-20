@@ -57,13 +57,13 @@ interface PendingRemoteBrowserApproval {
 }
 
 export const DEVICE_STORAGE_KEY = REMOTE_PAIRING_STORAGE_KEYS.device;
-export const REMOTE_CREDENTIAL_READY_EVENT = 'mixdog:remote-credential-ready';
+export const REMOTE_CREDENTIAL_READY_EVENT = 'cactuscode:remote-credential-ready';
 export { REMOTE_CONNECTION_READY_EVENT };
-export const REMOTE_PAIRING_INVALID_EVENT = 'mixdog:remote-pairing-invalid';
+export const REMOTE_PAIRING_INVALID_EVENT = 'cactuscode:remote-pairing-invalid';
 /** The E2EE channel to the PC is up (before any view sync). */
-export const REMOTE_SECURE_CHANNEL_READY_EVENT = 'mixdog:remote-secure-channel-ready';
-export const VISIBLE_SESSIONS_STORAGE_KEY = 'mixdog.remote-visible-sessions';
-const LAST_SESSION_STORAGE_KEY = 'mixdog.desktop-last-session.v1';
+export const REMOTE_SECURE_CHANNEL_READY_EVENT = 'cactuscode:remote-secure-channel-ready';
+export const VISIBLE_SESSIONS_STORAGE_KEY = 'cactuscode.remote-visible-sessions';
+const LAST_SESSION_STORAGE_KEY = 'cactuscode.desktop-last-session.v1';
 export const MAX_RESTORED_VISIBLE_SESSIONS = 8;
 
 /** The connection's mutable state. */

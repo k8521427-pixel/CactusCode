@@ -5,12 +5,12 @@ import { installTestDom } from '../test-support/test-dom.mjs';
 
 const { restore } = installTestDom(null, {
   html: '<!doctype html><html><body><div id="root"></div></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['navigator', 'HTMLElement', 'Event', 'CustomEvent'],
   actEnvironment: true,
 });
 test.after(restore);
-globalThis.window.mixdogDesktop = { invokeCapability: async () => ({}) };
+globalThis.window.cactuscodeDesktop = { invokeCapability: async () => ({}) };
 
 const { createPaneConversationRenderer } = await import('./app-conversation-pane-renderer.tsx');
 const { initUiLanguage, setUiLanguagePreference } = await import('../i18n.ts');

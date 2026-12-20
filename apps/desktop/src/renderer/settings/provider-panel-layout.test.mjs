@@ -6,7 +6,7 @@ import { installTestDom } from '../test-support/test-dom.mjs';
 // react-dom reads the DOM at load time (input-event support), so the window must exist first.
 const { restore } = installTestDom(null, {
   html: '<!doctype html><html><body><main></main></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'HTMLInputElement', 'FormData', 'Event', 'MouseEvent', 'Node', 'Element'],
   actEnvironment: false,
 });
@@ -19,7 +19,7 @@ const ROSTERS = {
   'layout-full': {
     selectedId: 'a1',
     auto: true,
-    accounts: [{ id: 'a1', label: 'Account 1', email: 'one@mixdog.test', authenticated: true }],
+    accounts: [{ id: 'a1', label: 'Account 1', email: 'one@cactuscode.test', authenticated: true }],
   },
   'layout-empty': { selectedId: null, auto: true, accounts: [] },
 };
@@ -36,7 +36,7 @@ const SETUP = {
 };
 
 async function mountPanel(t, setup = SETUP, saveKey = async () => true, extraData = {}) {
-  window.mixdogDesktop = { getQuotaAutoResume: async () => true, setQuotaAutoResume: async (next) => next };
+  window.cactuscodeDesktop = { getQuotaAutoResume: async () => true, setQuotaAutoResume: async (next) => next };
   const runs = [];
   let root = null;
   // Every answer the daemon gave; `settle` waits for them.
@@ -136,7 +136,7 @@ test('an account without usage shows the note under its email', async (t) => {
   const row = document.querySelector('[data-account-id="a1"]');
   assert.deepEqual(
     [...row.querySelectorAll('.provider-account-copy .provider-account-meta')].map((el) => el.textContent),
-    ['one@mixdog.test', 'Usage not checked yet']
+    ['one@cactuscode.test', 'Usage not checked yet']
   );
   assert.equal(row.querySelector('.provider-account-usage'), null);
 });
@@ -402,7 +402,7 @@ test('a provider moves between the groups when its accounts change, also across 
     auto: true,
     accounts: [{ id: 'y1', label: 'Y', authenticated: true }],
   };
-  await act(async () => window.dispatchEvent(new window.Event('mixdog:provider-accounts-changed')));
+  await act(async () => window.dispatchEvent(new window.Event('cactuscode:provider-accounts-changed')));
   await settle();
   assert.deepEqual(emptyNames(), ['Flip A']);
   assert.ok(connected('layout-flip-b') && !connected('layout-flip-a'));
@@ -427,7 +427,7 @@ test('a provider signed in from another window leaves the empty group on the cor
   await unmount();
   // The window's sections feed; reads are still the test daemon's (no core endpoint behind it).
   let push = null;
-  window.mixdogDesktop.sections = {
+  window.cactuscodeDesktop.sections = {
     core: async () => false,
     snapshot: async () => ({ status: 'ready', entries: [] }),
     subscribe: (listener) => {
@@ -488,11 +488,11 @@ test('Antigravity ACP renders once under OAuth providers and hides empty legacy 
     selectedId: 'ag-1',
     auto: true,
     accounts: [
-      { id: 'ag-1', label: 'Work', email: 'work@mixdog.test', authenticated: true },
-      { id: 'ag-2', label: 'Personal', email: 'personal@mixdog.test', authenticated: true },
+      { id: 'ag-1', label: 'Work', email: 'work@cactuscode.test', authenticated: true },
+      { id: 'ag-2', label: 'Personal', email: 'personal@cactuscode.test', authenticated: true },
     ],
   };
-  await act(async () => window.dispatchEvent(new window.Event('mixdog:provider-accounts-changed')));
+  await act(async () => window.dispatchEvent(new window.Event('cactuscode:provider-accounts-changed')));
   await settle();
 
   assert.equal(document.querySelector('[data-acp-agents]'), null);
@@ -534,7 +534,7 @@ test('OAuthControl for acp-antigravity supports manual redirect paste, wait labe
   let pushLoginUpdate = null;
   const opened = [];
   const begin = Promise.withResolvers();
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     openExternal: async (url) => opened.push(url),
     sections: {
       subscribeLoginUpdated(listener) {
@@ -703,7 +703,7 @@ test('closing Antigravity ACP during startup cancels the late flow without openi
   const begin = Promise.withResolvers();
   const cancelled = [];
   const opened = [];
-  window.mixdogDesktop = { openExternal: async (url) => opened.push(url) };
+  window.cactuscodeDesktop = { openExternal: async (url) => opened.push(url) };
   const root = createRoot(document.querySelector('main'));
   t.after(() => act(async () => root.unmount()));
   await act(async () =>

@@ -6,7 +6,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body><main id="root"></main></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['navigator', 'Element', 'HTMLElement', 'Node', 'window', 'MouseEvent'],
   actEnvironment: false,
 });
@@ -19,7 +19,7 @@ globalThis.ResizeObserver = class {
 globalThis.requestAnimationFrame = (callback) => setTimeout(callback, 0);
 globalThis.cancelAnimationFrame = (handle) => clearTimeout(handle);
 const commands = [];
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   visualizeCommand: async (command) => {
     commands.push(command);
     return {};

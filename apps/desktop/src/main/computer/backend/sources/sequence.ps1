@@ -62,7 +62,7 @@ function Invoke-SequenceStep($req) {
         $result = Handle $step
         $deliveredAt = $clock.Elapsed.TotalMilliseconds
         $deliveryMs = $deliveredAt - $beforeMs
-        $settleMs = @@MIXDOG_SEQUENCE_SETTLE_MS@@
+        $settleMs = @@CACTUSCODE_SEQUENCE_SETTLE_MS@@
         $creditMs = 0
         # A wait sends no input. Its elapsed time already satisfies this part of the
         # settle budget. Actual input always retains the full post-delivery interval.

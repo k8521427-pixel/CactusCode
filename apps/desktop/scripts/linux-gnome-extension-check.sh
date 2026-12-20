@@ -3,7 +3,7 @@
 #   linux-gnome-extension-check.sh source <repoRoot>   (pre-build: dir exists, uuid == dir name, modes normalized)
 #   linux-gnome-extension-check.sh payload <debRoot> <appImageRoot>   (built packages carry it in both places)
 set -euo pipefail
-uuid='mixdog-windows@mixdog.io'
+uuid='cactuscode-windows@cactuscode.io'
 check_dir() { # <dir> <label>
 	local d=$1 label=$2
 	[ -f "$d/metadata.json" ] || {
@@ -47,9 +47,9 @@ payload)
 	deb=$2 ai=$3
 	check_dir "$deb/usr/share/gnome-shell/extensions/$uuid" ".deb system-wide"
 	check_modes "$deb/usr/share/gnome-shell/extensions/$uuid"
-	check_dir "$deb/opt/Mixdog/resources/gnome-extension/$uuid" ".deb app resources"
+	check_dir "$deb/opt/CactusCode/resources/gnome-extension/$uuid" ".deb app resources"
 	check_dir "$ai/resources/gnome-extension/$uuid" "AppImage app resources"
-	diff -r "$deb/usr/share/gnome-shell/extensions/$uuid" "$deb/opt/Mixdog/resources/gnome-extension/$uuid"
+	diff -r "$deb/usr/share/gnome-shell/extensions/$uuid" "$deb/opt/CactusCode/resources/gnome-extension/$uuid"
 	diff -r "$deb/usr/share/gnome-shell/extensions/$uuid" "$ai/resources/gnome-extension/$uuid"
 	echo "system-wide, .deb resources and AppImage resources copies are identical"
 	;;

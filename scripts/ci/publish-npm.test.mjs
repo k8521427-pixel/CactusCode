@@ -3,7 +3,7 @@ import test from 'node:test';
 
 import { alreadyPublished, untilPublished } from './publish-npm.mjs';
 
-const PKG = { name: 'mixdog', version: '1.5.1', integrity: 'sha512-verified==' };
+const PKG = { name: 'cactuscode', version: '1.5.1', integrity: 'sha512-verified==' };
 
 // npm answered the publish of 1.5.0 with "being processed" and served the version four minutes later; the release failed on
 // the one lookup made at once.

@@ -39,7 +39,7 @@ export function PullRequestEditor({
     number,
     active
   );
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   const [detailTab, setDetailTab] = useState<PullRequestDetailTab>(mode === 'changes' ? 'files' : 'conversation');
   const [mergeMethod, setMergeMethod] = useState<'merge' | 'squash' | 'rebase'>('merge');
 

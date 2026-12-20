@@ -71,7 +71,7 @@ type QuickAccessRow =
 
 type ProjectSymbolRow = Extract<QuickAccessRow, { kind: 'project-symbol' }>;
 
-/** file:// URI → project-relative path (Mixdog is project-scoped; symbols
+/** file:// URI → project-relative path (CactusCode is project-scoped; symbols
  *  outside the project root are dropped). */
 function projectRelativePath(projectPath: string, uri: string): string | null {
   if (!/^file:/i.test(uri)) return null;
@@ -261,7 +261,7 @@ export function WorkbenchQuickAccess({
   useEffect(() => {
     const generation = ++searchGeneration.current;
     if (projectSymbolMode) {
-      const request = window.mixdogDesktop?.lspRequest;
+      const request = window.cactuscodeDesktop?.lspRequest;
       if (!activeDocument) {
         setProjectSymbols([]);
         setLoading(false);
@@ -314,7 +314,7 @@ export function WorkbenchQuickAccess({
       setError('');
       return undefined;
     }
-    if (!projectPath || !window.mixdogDesktop?.searchProjectFiles) {
+    if (!projectPath || !window.cactuscodeDesktop?.searchProjectFiles) {
       setFiles([]);
       setLoading(false);
       setError(projectPath ? t('File search is unavailable.') : t('Open a project to search files.'));
@@ -323,7 +323,7 @@ export function WorkbenchQuickAccess({
     setLoading(true);
     setError('');
     const timer = window.setTimeout(() => {
-      void window.mixdogDesktop
+      void window.cactuscodeDesktop
         ?.searchProjectFiles?.(projectPath, fileQuery.query, 100)
         .then((paths) => {
           if (searchGeneration.current !== generation) return;

@@ -34,7 +34,7 @@ export function useUtilityDockProject({
   useEffect(() => {
     if (!open) return undefined;
     let live = true;
-    void window.mixdogDesktop
+    void window.cactuscodeDesktop
       ?.listProjects?.()
       .then((rows) => {
         if (live) setKnownProjects(rows ?? []);

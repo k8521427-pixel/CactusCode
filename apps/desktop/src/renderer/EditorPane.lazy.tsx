@@ -99,7 +99,7 @@ export default function EditorPane({
    *  first open claims the keyboard only once it is visible. */
   revealed?: boolean;
 }) {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   const abs = `${projectPath.replace(/[\\/]+$/, '')}/${relPath}`;
   const viewStateKey = normalizedFilePath(abs);
   // A preview's zoom is remembered per file and surface (dock vs. tab).
@@ -591,7 +591,7 @@ export default function EditorPane({
           surfaceKey={surfaceKey ?? abs}
           zoomKey={zoomKey}
           active={active}
-          theme={lightTheme ? 'mixdog-light' : 'mixdog-dark'}
+          theme={lightTheme ? 'cactuscode-light' : 'cactuscode-dark'}
           options={options}
           modelRef={modelRef}
           onComplete={completePreview}

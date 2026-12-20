@@ -68,7 +68,7 @@ await publish('starting');
 
 try {
   process.env.NODE_ENV_ELECTRON_VITE = 'production';
-  process.env.MIXDOG_ELECTRON_BUILD_TARGETS = 'renderer';
+  process.env.CACTUSCODE_ELECTRON_BUILD_TARGETS = 'renderer';
   const resolved = await resolveConfig(
     { root: desktopDir, mode: 'production', logLevel: 'info', clearScreen: false },
     'build',

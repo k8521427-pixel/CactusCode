@@ -71,10 +71,10 @@ const ROLE_TOKENS: Record<ThemeRole, TokenRule[]> = {
   'terminal-text': [{ token: '--mx-terminal-fg' }],
 };
 
-const BASE = ':root[data-mixdog-user-theme][data-mixdog-theme]';
+const BASE = ':root[data-cactuscode-user-theme][data-cactuscode-theme]';
 const SELECTORS: Record<Owner | 'base', string> = {
   base: BASE,
-  skin: `${BASE}:not([data-mixdog-skin])`,
+  skin: `${BASE}:not([data-cactuscode-skin])`,
 };
 
 /** Every role's tokens as the theme would paint them (supplied or not): what the reading surfaces are composed from. */

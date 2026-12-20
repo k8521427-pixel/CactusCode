@@ -37,7 +37,7 @@ function mount(t) {
     globalThis.ResizeObserver = previousResizeObserver;
   });
   dom.window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
-  dom.window.mixdogDesktop = {};
+  dom.window.cactuscodeDesktop = {};
   return { root, document: dom.window.document, window: dom.window };
 }
 
@@ -243,7 +243,7 @@ async function settleIslandReview(t, hasDiff) {
   // session diff; the turn review read still backs the expanded file list.
   const pending = [];
   const sessionPending = [];
-  window.mixdogDesktop.invokeCapability = (request) => {
+  window.cactuscodeDesktop.invokeCapability = (request) => {
     const queue = { getTurnReviewDiff: pending, getSessionReviewDiff: sessionPending }[request.capability];
     assert.ok(queue, `unexpected capability ${request.capability}`);
     return new Promise((resolve) => queue.push(resolve));
@@ -337,7 +337,7 @@ test('the island segment shows its counts and expands to the turn file list unti
 test('the island slot belongs to one session: a switch starts a fresh slot instead of animating the old one', async (t) => {
   const { root, document, window } = mount(t);
   await import('./TurnReview');
-  window.mixdogDesktop.invokeCapability = () => new Promise(() => {});
+  window.cactuscodeDesktop.invokeCapability = () => new Promise(() => {});
   const render = (reviewSessionId) =>
     act(async () =>
       root.render(
@@ -376,7 +376,7 @@ test('a transcript tail without its prompt row keeps the turn review of that tur
   await import('./TurnReview');
   const pending = [];
   // Only the turn review read is observed; the session diff is left unanswered.
-  window.mixdogDesktop.invokeCapability = (request) =>
+  window.cactuscodeDesktop.invokeCapability = (request) =>
     new Promise((resolve) => (request.capability === 'getTurnReviewDiff' ? pending : []).push(resolve));
   const sessionId = 'review-truncated';
   // An earlier read under the shared `none` scope left an unrelated review.
@@ -447,7 +447,7 @@ test('a transcript tail without its prompt row keeps the turn review of that tur
 
 test('media preview frames survive decoding, metadata and fallback failures', async (t) => {
   const { root, document, window } = mount(t);
-  window.mixdogDesktop.mediaUrl = (id, variant) => `https://mixdog.test/media/${id}/${variant}`;
+  window.cactuscodeDesktop.mediaUrl = (id, variant) => `https://cactuscode.test/media/${id}/${variant}`;
   const items = ['image', 'video'].map((kind) => ({
     kind: 'tool',
     name: 'media',
@@ -479,7 +479,7 @@ test('media preview frames survive decoding, metadata and fallback failures', as
 
 test('media cards keep the requested ratio until decoded and turn four or more into squares', async (t) => {
   const { root, document, window } = mount(t);
-  window.mixdogDesktop.mediaUrl = (id, variant) => `https://mixdog.test/media/${id}/${variant}`;
+  window.cactuscodeDesktop.mediaUrl = (id, variant) => `https://cactuscode.test/media/${id}/${variant}`;
   const generated = (id, settings) => ({
     kind: 'tool',
     name: 'media',

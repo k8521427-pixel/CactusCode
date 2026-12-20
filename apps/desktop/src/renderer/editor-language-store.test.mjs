@@ -102,7 +102,7 @@ test("a document's own LSP answer enables palette commands without a status broa
 test('a released document and a stopped server leave no LSP diagnostics', () => {
   let diagnostics;
   let status;
-  globalThis.window.mixdogDesktop = {
+  globalThis.window.cactuscodeDesktop = {
     subscribeLspDiagnostics: (listener) => {
       diagnostics = listener;
       return () => {};
@@ -138,7 +138,7 @@ test('a released document and a stopped server leave no LSP diagnostics', () => 
 
 test('case-sensitive POSIX paths keep Foo.rs and foo.rs status and diagnostics distinct while Windows paths fold case', () => {
   let diagnostics;
-  globalThis.window.mixdogDesktop = {
+  globalThis.window.cactuscodeDesktop = {
     subscribeLspDiagnostics: (listener) => {
       diagnostics = listener;
       return () => {};
@@ -216,7 +216,7 @@ test('case-sensitive POSIX paths keep Foo.rs and foo.rs status and diagnostics d
 
 test('empty LSP diagnostic clear removes stale problems without redundant publishes', () => {
   let diagnostics;
-  globalThis.window.mixdogDesktop = {
+  globalThis.window.cactuscodeDesktop = {
     subscribeLspDiagnostics: (listener) => {
       diagnostics = listener;
       return () => {};
@@ -250,9 +250,9 @@ test('empty LSP diagnostic clear removes stale problems without redundant publis
 
 test('POSIX paths stay case-sensitive regardless of renderer OS and forward-slash UNC paths fold case', () => {
   let diagnostics;
-  const previousHost = globalThis.window.mixdogDesktopHost;
-  globalThis.window.mixdogDesktopHost = { platform: 'darwin' };
-  globalThis.window.mixdogDesktop = {
+  const previousHost = globalThis.window.cactuscodeDesktopHost;
+  globalThis.window.cactuscodeDesktopHost = { platform: 'darwin' };
+  globalThis.window.cactuscodeDesktop = {
     subscribeLspDiagnostics: (listener) => {
       diagnostics = listener;
       return () => {};
@@ -324,14 +324,14 @@ test('POSIX paths stay case-sensitive regardless of renderer OS and forward-slas
       0
     );
   } finally {
-    if (previousHost === undefined) delete globalThis.window.mixdogDesktopHost;
-    else globalThis.window.mixdogDesktopHost = previousHost;
+    if (previousHost === undefined) delete globalThis.window.cactuscodeDesktopHost;
+    else globalThis.window.cactuscodeDesktopHost = previousHost;
   }
 });
 
 test('unchanged non-empty LSP diagnostics do not trigger redundant store publishes', () => {
   let diagnostics;
-  globalThis.window.mixdogDesktop = {
+  globalThis.window.cactuscodeDesktop = {
     subscribeLspDiagnostics: (listener) => {
       diagnostics = listener;
       return () => {};
@@ -381,7 +381,7 @@ test('unchanged non-empty LSP diagnostics do not trigger redundant store publish
 
 test('dropping a nested project feed does not clear parent project diagnostics in either publish order', () => {
   let diagnostics;
-  globalThis.window.mixdogDesktop = {
+  globalThis.window.cactuscodeDesktop = {
     subscribeLspDiagnostics: (listener) => {
       diagnostics = listener;
       return () => {};
@@ -448,7 +448,7 @@ test('dropping a nested project feed does not clear parent project diagnostics i
 
 test('split panes sharing one model URI across parent and nested projects release each project independently', () => {
   let diagnostics;
-  globalThis.window.mixdogDesktop = {
+  globalThis.window.cactuscodeDesktop = {
     subscribeLspDiagnostics: (listener) => {
       diagnostics = listener;
       return () => {};
@@ -522,7 +522,7 @@ test('split panes sharing one model URI across parent and nested projects releas
 
 test('a cursor move publishes the position without rebuilding problems or recomputing bound markers', () => {
   let diagnostics;
-  globalThis.window.mixdogDesktop = {
+  globalThis.window.cactuscodeDesktop = {
     subscribeLspDiagnostics: (listener) => {
       diagnostics = listener;
       return () => {};
@@ -603,7 +603,7 @@ test('a cursor move publishes the position without rebuilding problems or recomp
 test('split-pane model binding teardown preserves parent markers and does not recreate closed document status', () => {
   let diagnostics;
   let status;
-  globalThis.window.mixdogDesktop = {
+  globalThis.window.cactuscodeDesktop = {
     subscribeLspDiagnostics: (listener) => {
       diagnostics = listener;
       return () => {};
@@ -622,7 +622,7 @@ test('split-pane model binding teardown preserves parent markers and does not re
   const sharedUri = 'file:///bind-monorepo/packages/app/src/shared.ts';
   const parentOwner = lspMarkerOwner(parent);
   const nestedOwner = lspMarkerOwner(nested);
-  assert.equal(isLspMarkerOwner('mixdog-lsp'), true);
+  assert.equal(isLspMarkerOwner('cactuscode-lsp'), true);
   assert.equal(isLspMarkerOwner(parentOwner), true);
   assert.equal(isLspMarkerOwner(nestedOwner), true);
   assert.equal(isLspMarkerOwner('typescript'), false);
@@ -731,7 +731,7 @@ test('split-pane model binding teardown preserves parent markers and does not re
 
 test('project-level statuses clean up on last project release or stopped server, and stale in-flight replies cannot repopulate closed docs', () => {
   let status;
-  globalThis.window.mixdogDesktop = {
+  globalThis.window.cactuscodeDesktop = {
     subscribeLspDiagnostics: () => () => {},
     subscribeLspStatus: (listener) => {
       status = listener;

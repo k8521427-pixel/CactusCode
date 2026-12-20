@@ -293,7 +293,7 @@ test('intercept rules are normalised, matched with hit counts and rolled back wh
 });
 
 test('performance: metrics, then a trace that starts once and stops with its summary and export', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-trace-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-trace-'));
   try {
     const h = harness();
     const metrics = await h.call('host/browser/performance', { pageId: 'p1', op: 'metrics' });
@@ -331,7 +331,7 @@ test('performance: metrics, then a trace that starts once and stops with its sum
 });
 
 test('performance: saveTrace saves into the host-chosen directory; without one it is unavailable', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-trace-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-trace-'));
   try {
     const h = harness({ traceDirectory: () => dir });
     await h.call('host/browser/performance', { pageId: 'p1', op: 'start', saveTrace: true });
@@ -431,7 +431,7 @@ test('the emulation method answers what the agent now has and refuses a stale pa
 });
 
 test('downloads list what changed since, and take hands the file over as a blob', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-dl-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-dl-'));
   try {
     const path = join(dir, 'a.txt');
     writeFileSync(path, 'hello');

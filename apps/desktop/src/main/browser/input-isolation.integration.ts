@@ -8,9 +8,9 @@ import { createBrowserHost } from './host';
 import { createPolling } from '../host-harness-poll';
 import { exerciseBrowserInputSurface, readyBrowserFrame } from './input-surface.integration';
 
-const directory = process.env.MIXDOG_INPUT_ISOLATION_DIRECTORY!;
-const logPath = process.env.MIXDOG_INPUT_ISOLATION_LOG!;
-process.env.MIXDOG_DATA_DIR = join(directory, 'data');
+const directory = process.env.CACTUSCODE_INPUT_ISOLATION_DIRECTORY!;
+const logPath = process.env.CACTUSCODE_INPUT_ISOLATION_LOG!;
+process.env.CACTUSCODE_DATA_DIR = join(directory, 'data');
 app.setPath('userData', join(directory, 'profile'));
 if (!process.argv.includes('--gpu')) app.disableHardwareAcceleration();
 const log = (text: string) => appendFileSync(logPath, `${text}\n`);

@@ -53,7 +53,7 @@ function rowProps(over) {
 test('pressing a session row requests its lane read at once, with no timer, and the open joins it', async (t) => {
   let reads = 0;
   let finish;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     prefetchSession: () => {
       reads += 1;
       return new Promise((resolve) => {
@@ -68,7 +68,7 @@ test('pressing a session row requests its lane read at once, with no timer, and 
     },
   };
   t.after(() => {
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   });
   const root = createRoot(document.querySelector('main'));
   t.after(async () => act(async () => root.unmount()));
@@ -105,10 +105,10 @@ async function pressScenario(t, id, over = {}) {
       stop();
     };
   };
-  window.mixdogDesktop = { prefetchSession: async () => true };
+  window.cactuscodeDesktop = { prefetchSession: async () => true };
   t.after(() => {
     defaultSessionLaneStore.subscribe = subscribe;
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   });
   const root = createRoot(document.querySelector('main'));
   t.after(async () => act(async () => root.unmount()));
@@ -264,7 +264,7 @@ test('pressing a sidebar row warms Context at once, click joins the same IPC, an
   const resolvers = new Map();
   let dockCoveredFor = '';
 
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     prefetchSession: async () => true,
     invokeCapability: (request) => {
       if (request?.capability !== 'contextStatus') return Promise.resolve({ value: null });
@@ -288,7 +288,7 @@ test('pressing a sidebar row warms Context at once, click joins the same IPC, an
     publishSessionRailSlot(leafId, null);
     defaultSessionLaneStore.clear();
     setSessionPanelShown(true);
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   });
 
   const warm = (sessionId, targetLeafId) =>
@@ -567,7 +567,7 @@ test('pressing a workspace session tab warms Context for its own pane, joins cli
   const hostA = document.createElement('div');
   const hostB = document.createElement('div');
   const asked = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     prefetchSession: async () => true,
     invokeCapability: (request) => {
       if (request?.capability === 'contextStatus') asked.push(request.sessionId);
@@ -588,7 +588,7 @@ test('pressing a workspace session tab warms Context for its own pane, joins cli
     publishSessionRailSlot(targetLeaf, null);
     defaultSessionLaneStore.clear();
     setSessionPanelShown(true);
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   });
 
   const warm = (sessionId, leafId) => warmSessionContextStatus(sessionId, { leafId: leafId || focusedLeaf });

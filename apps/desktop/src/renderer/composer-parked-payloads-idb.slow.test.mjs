@@ -28,7 +28,7 @@ const bundle = await build({
         remove: (id) => window.store.remove(id),
         sweep: (owner) => sweepClosedOwners(backend, navigator.locks, owner),
         // Granted once the browser has let go of a closed page's owner lock (a close releases it a moment later).
-        released: (owner) => navigator.locks.request(\`mixdog-composer-payloads:\${owner}\`, () => {}),
+        released: (owner) => navigator.locks.request(\`cactuscode-composer-payloads:\${owner}\`, () => {}),
         owners: () => backend.owners(),
       };
     `,

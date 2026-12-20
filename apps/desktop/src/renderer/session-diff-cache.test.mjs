@@ -34,7 +34,7 @@ const RESULT = {
 
 function stubBackend(calls) {
   globalThis.window = {
-    mixdogDesktop: {
+    cactuscodeDesktop: {
       invokeCapability: async ({ sessionId }) => {
         calls.push(sessionId);
         await new Promise((resolve) => setTimeout(resolve, 5));
@@ -57,7 +57,7 @@ test('N change signals during one in-flight read cause exactly one follow-up rea
   const gates = [];
   let calls = 0;
   globalThis.window = {
-    mixdogDesktop: {
+    cactuscodeDesktop: {
       invokeCapability: () => {
         calls += 1;
         const gate = deferred();
@@ -83,7 +83,7 @@ test('N change signals during one in-flight read cause exactly one follow-up rea
 
 test('a file slice comes from the settled result while a re-read is still running', async () => {
   const gate = deferred();
-  globalThis.window = { mixdogDesktop: { invokeCapability: () => gate.promise } };
+  globalThis.window = { cactuscodeDesktop: { invokeCapability: () => gate.promise } };
   primeSessionDiff('cache-slice', { ...RESULT });
   const reread = fetchSessionDiff('cache-slice', { force: true });
   const standalone = fetchSessionDiffFilePatch('cache-slice', 'src/owned.ts');
@@ -117,7 +117,7 @@ test('matching patch length and digest cannot substitute an older file or parsed
   const old = { ...RESULT };
   const newer = { ...RESULT, patch: PATCH.replace('+new', '+now') };
   let reply = old;
-  globalThis.window = { mixdogDesktop: { invokeCapability: async () => ({ value: reply }) } };
+  globalThis.window = { cactuscodeDesktop: { invokeCapability: async () => ({ value: reply }) } };
   await fetchSessionDiff('collision');
   reply = newer;
   await fetchSessionDiff('collision', { force: true });
@@ -129,7 +129,7 @@ test('reopening after idle reclaim joins an outstanding refresh and receives the
   const gate = deferred();
   let reads = 0;
   globalThis.window = {
-    mixdogDesktop: {
+    cactuscodeDesktop: {
       invokeCapability: () => {
         reads += 1;
         return gate.promise;
@@ -171,7 +171,7 @@ test('a file slice reuses the shared result', async () => {
 test('a file listed without its patch is read on its own, once per result revision', async () => {
   const reads = [];
   globalThis.window = {
-    mixdogDesktop: {
+    cactuscodeDesktop: {
       invokeCapability: async ({ capability, args }) => {
         reads.push(capability);
         if (capability === 'getSessionReviewFilePatch') {
@@ -208,7 +208,7 @@ test('a forced read invalidates omitted-file patches even when counts and metada
   let content = 'first';
   let patchReads = 0;
   globalThis.window = {
-    mixdogDesktop: {
+    cactuscodeDesktop: {
       invokeCapability: async ({ capability, args }) => {
         if (capability === 'getSessionReviewFilePatch') {
           patchReads += 1;
@@ -245,7 +245,7 @@ test('a forced read invalidates omitted-file patches even when counts and metada
 });
 
 test('answered signals are bounded like the result cache and released with the session', () => {
-  globalThis.window = { mixdogDesktop: {} };
+  globalThis.window = { cactuscodeDesktop: {} };
   for (let index = 0; index < 50; index += 1) answerSessionDiffSignal(`sig-${index}`, 'r');
   assert.equal(answeredSessionDiffSignal('sig-0'), undefined, 'the oldest entries are dropped');
   assert.equal(answeredSessionDiffSignal('sig-49'), 'r');
@@ -283,7 +283,7 @@ function deferred() {
 
 test('deleting a session fences its pending diff completion', async () => {
   const gate = deferred();
-  globalThis.window = { mixdogDesktop: { invokeCapability: () => gate.promise } };
+  globalThis.window = { cactuscodeDesktop: { invokeCapability: () => gate.promise } };
   const pending = fetchSessionDiff('deleted');
   releaseSessionDiff('deleted');
   gate.resolve({ value: RESULT });
@@ -296,7 +296,7 @@ test('a session opened under a released id does not join a deleted file patch re
   const old = deferred();
   let calls = 0;
   globalThis.window = {
-    mixdogDesktop: {
+    cactuscodeDesktop: {
       invokeCapability: () => (++calls === 1 ? old.promise : Promise.resolve({ value: { patch: 'new' } })),
     },
   };
@@ -327,7 +327,7 @@ test('an older completion or failure never replaces or releases a newer request'
     const old = deferred(),
       fresh = deferred();
     let calls = 0;
-    globalThis.window = { mixdogDesktop: { invokeCapability: () => (++calls === 1 ? old : fresh).promise } };
+    globalThis.window = { cactuscodeDesktop: { invokeCapability: () => (++calls === 1 ? old : fresh).promise } };
     const before = fetchSessionDiff('race');
     const observed = before.catch(() => null);
     releaseSessionDiff('race');
@@ -344,7 +344,7 @@ test('an older completion or failure never replaces or releases a newer request'
 
 test('oversized diffs are delivered without being retained', async () => {
   const result = { ...RESULT, patch: 'x'.repeat(SESSION_DIFF_CACHE_MAX_CHARS + 1) };
-  globalThis.window = { mixdogDesktop: { invokeCapability: async () => ({ value: result }) } };
+  globalThis.window = { cactuscodeDesktop: { invokeCapability: async () => ({ value: result }) } };
   assert.equal((await fetchSessionDiff('large')).patch, result.patch);
   assert.equal(peekSessionDiff('large'), null);
 });
@@ -354,7 +354,7 @@ test('a raw patch that fits alone is not cached if its parsed representations ex
   const patch = PATCH.replace('@@ -1 +1 @@\n-old\n+new', `@@ context\n-old\n${body}`);
   const result = { ...RESULT, patch };
   const previousWindow = globalThis.window;
-  globalThis.window = { mixdogDesktop: { invokeCapability: async () => ({ value: result }) } };
+  globalThis.window = { cactuscodeDesktop: { invokeCapability: async () => ({ value: result }) } };
   try {
     assert.equal(await fetchSessionDiff('large-parsed'), result);
     assert.equal(

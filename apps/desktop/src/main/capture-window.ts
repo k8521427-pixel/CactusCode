@@ -29,8 +29,8 @@ const outputArgIndex = process.argv.findIndex((argument, index) => index > 0 && 
 const requestedOutputPath = outputArgIndex >= 0 ? process.argv[outputArgIndex] : '';
 const outputPath = requestedOutputPath ? resolve(requestedOutputPath) : '';
 const captureId = outputArgIndex >= 0 ? process.argv[outputArgIndex + 1] : '';
-if (process.env.MIXDOG_CAPTURE_USER_DATA) {
-  app.setPath('userData', resolve(process.env.MIXDOG_CAPTURE_USER_DATA));
+if (process.env.CACTUSCODE_CAPTURE_USER_DATA) {
+  app.setPath('userData', resolve(process.env.CACTUSCODE_CAPTURE_USER_DATA));
 }
 
 // Dictation E2E: synthesize a Chromium fake microphone so MediaRecorder
@@ -197,15 +197,15 @@ function createCaptureRendererWindow(relay: CorePortRelay): {
 /** Bring the renderer up in the capture's fixed theme and language: the first
  *  document only stores them, the reload is the document every pass measures. */
 async function loadCaptureRenderer(window: BrowserWindow): Promise<void> {
-  const captureRendererUrl = String(process.env.MIXDOG_CAPTURE_RENDERER_URL || '').trim();
+  const captureRendererUrl = String(process.env.CACTUSCODE_CAPTURE_RENDERER_URL || '').trim();
   if (captureRendererUrl) await window.loadURL(captureRendererUrl);
   else await window.loadFile(join(__dirname, '../renderer/index.html'));
   const reloadedWithDarkTheme = new Promise<void>((resolveReload) => {
     window.webContents.once('did-finish-load', () => resolveReload());
   });
   await window.webContents.executeJavaScript(`(() => {
-      localStorage.setItem('mixdog.desktop-theme-preference', 'dark');
-      localStorage.setItem('mixdog.desktop.ui-language.v1', 'en');
+      localStorage.setItem('cactuscode.desktop-theme-preference', 'dark');
+      localStorage.setItem('cactuscode.desktop.ui-language.v1', 'en');
       setTimeout(() => location.reload(), 0);
       return true;
     })()`);
@@ -360,7 +360,7 @@ async function runCaptureMobilePass(window: BrowserWindow): Promise<{
  *  not imported: that module is the renderer's React tree). */
 async function showCaptureStackingToast(window: BrowserWindow): Promise<void> {
   await withCaptureTimeout(
-    window.webContents.executeJavaScript(`window.dispatchEvent(new CustomEvent('mixdog:desktop-toast', {
+    window.webContents.executeJavaScript(`window.dispatchEvent(new CustomEvent('cactuscode:desktop-toast', {
       detail: { id: 'capture-toast', text: 'Capture stacking check', tone: 'info', lifetime: 'state' },
     }))`),
     'raise stacking toast'
@@ -375,7 +375,7 @@ async function openCaptureSettings(window: BrowserWindow): Promise<void> {
   await new Promise((resolve) => setTimeout(resolve, 250));
   const settingsAlreadyOpen = (await withCaptureTimeout(
     window.webContents.executeJavaScript(
-      'Boolean(document.querySelector(\'.mixdog-settings-layer[data-surface-active="true"]\'))'
+      'Boolean(document.querySelector(\'.cactuscode-settings-layer[data-surface-active="true"]\'))'
     ),
     'read settings state'
   )) as boolean;
@@ -385,8 +385,8 @@ async function openCaptureSettings(window: BrowserWindow): Promise<void> {
   }
   await waitForRenderer(
     window,
-    `document.querySelector('.mixdog-settings__body .settings-group')
-        && !document.querySelector('.mixdog-settings__body .settings-loading')`,
+    `document.querySelector('.cactuscode-settings__body .settings-group')
+        && !document.querySelector('.cactuscode-settings__body .settings-loading')`,
     'populated General settings pane'
   );
 }
@@ -435,7 +435,7 @@ async function runCaptureLightThemePass(window: BrowserWindow): Promise<{
   lightPng: Buffer;
 }> {
   await selectCaptureTheme(window, 'White');
-  await waitForRenderer(window, `document.documentElement.dataset.mixdogTheme === 'light'`, 'Light theme');
+  await waitForRenderer(window, `document.documentElement.dataset.cactuscodeTheme === 'light'`, 'Light theme');
   await waitForRenderer(
     window,
     `(() => {
@@ -452,7 +452,7 @@ async function runCaptureLightThemePass(window: BrowserWindow): Promise<{
   );
   const lightTheme = await readLightThemeAssertions(window);
   await window.webContents.executeJavaScript(`(() => {
-      const layer = document.querySelector('.mixdog-settings-layer');
+      const layer = document.querySelector('.cactuscode-settings-layer');
       if (!(layer instanceof HTMLElement)) throw new Error('Settings layer is missing for light shell capture.');
       layer.style.display = 'none';
     })()`);
@@ -467,10 +467,10 @@ async function runCaptureLightThemePass(window: BrowserWindow): Promise<{
   const lightShellTopEdge = measureShellTopEdge(lightImage, 'light');
   const lightPng = lightImage.toPNG();
   await window.webContents.executeJavaScript(
-    "document.querySelector('.mixdog-settings-layer')?.style.removeProperty('display')"
+    "document.querySelector('.cactuscode-settings-layer')?.style.removeProperty('display')"
   );
   await selectCaptureTheme(window, 'Dark');
-  await waitForRenderer(window, `document.documentElement.dataset.mixdogTheme === 'basic'`, 'restored Basic theme');
+  await waitForRenderer(window, `document.documentElement.dataset.cactuscodeTheme === 'basic'`, 'restored Basic theme');
   return { lightTheme, lightShellTopEdge, lightPng };
 }
 
@@ -575,7 +575,7 @@ async function runCaptureDesktopPass(window: BrowserWindow): Promise<{
   finalBounds: Electron.Rectangle;
   liveDesktop: LiveCaptureAssertions['desktop'];
 }> {
-  await window.webContents.executeJavaScript("document.querySelector('.mixdog-settings__close')?.click()");
+  await window.webContents.executeJavaScript("document.querySelector('.cactuscode-settings__close')?.click()");
   await new Promise((resolve) => setTimeout(resolve, 150));
   window.setMinimumSize(DESKTOP_WINDOW_OPTIONS.minWidth, DESKTOP_WINDOW_OPTIONS.minHeight);
   window.setSize(targetSize.width, targetSize.height);
@@ -878,8 +878,8 @@ async function captureWindow(): Promise<void> {
       finalBounds,
     };
     const rendererState = (await window.webContents.executeJavaScript(`(() => ({
-      bridgePresent: typeof window.mixdogDesktop === 'object'
-        && typeof window.mixdogDesktop.getSnapshot === 'function',
+      bridgePresent: typeof window.cactuscodeDesktop === 'object'
+        && typeof window.cactuscodeDesktop.getSnapshot === 'function',
       inlineErrors: Array.from(document.querySelectorAll('.inline-error, [role="alert"]'))
         .filter((node) => !node.closest('.mx-toast-region'))
         .map((node) => (node.textContent || '').trim())
@@ -897,7 +897,7 @@ async function captureWindow(): Promise<void> {
       captureEnvironment: {
         rendererAssets: 'built',
         packaged: app.isPackaged,
-        host: 'mixdogd',
+        host: 'cactusd',
         sessionMode: 'empty-session',
       },
       captureMethod,

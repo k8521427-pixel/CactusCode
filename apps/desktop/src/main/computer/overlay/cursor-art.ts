@@ -56,7 +56,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent
 export function cursorScript(): string {
   return `(() => {
     const surface = document.getElementById('surface');
-    window.mixdogAgentCursor = state => {
+    window.cactuscodeAgentCursor = state => {
       surface.style.setProperty('--accent', state.accent || '#58a6ff');
       surface.dataset.mode = state.mode === 'background' ? 'background' : 'foreground';
       surface.dataset.pointer = state.systemPointer ? 'system' : 'own';

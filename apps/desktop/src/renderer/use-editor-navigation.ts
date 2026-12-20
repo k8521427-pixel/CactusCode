@@ -129,7 +129,7 @@ export function useEditorNavigation({
         void openEditorFileExternally(cleanProject, cleanRel, accessToken);
         return;
       }
-      void primeEditorFileLoad(window.mixdogDesktop, cleanProject, cleanRel, accessToken)?.catch(() => {});
+      void primeEditorFileLoad(window.cactuscodeDesktop, cleanProject, cleanRel, accessToken)?.catch(() => {});
       void prefetchEditorPane()
         .then(() => reportEditorLoadStage(cleanProject, cleanRel, accessToken, 'module'))
         .catch(() => {});
@@ -192,7 +192,7 @@ export function useEditorNavigation({
         stop();
         window.requestAnimationFrame(() =>
           window.dispatchEvent(
-            new CustomEvent('mixdog:editor-action', {
+            new CustomEvent('cactuscode:editor-action', {
               detail: {
                 action: 'quickFix',
                 line: problem.startLineNumber,

@@ -464,7 +464,7 @@ test("a secret fill binds each element's node and the main-frame document, and r
   assert.deepEqual(fill.params.arguments.slice(1), [{ objectId: 'node-42' }, { objectId: 'node-43' }]);
   assert.equal(fill.params.arguments[0].value.types, 'password email');
   // Each world of one fill service has its own object group (the inspect's was the first).
-  assert.equal(fill.params.objectGroup, 'mixdog-browser-credential-fill-2');
+  assert.equal(fill.params.objectGroup, 'cactuscode-browser-credential-fill-2');
 
   // A bound node is gone: stale, and the value never left this process.
   page.nodeAlive = false;

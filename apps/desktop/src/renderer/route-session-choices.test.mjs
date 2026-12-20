@@ -7,7 +7,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { restore } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['Node', 'HTMLElement', 'Event', 'KeyboardEvent', 'navigator'],
 });
 window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
@@ -16,7 +16,7 @@ window.cancelAnimationFrame = (handle) => window.clearTimeout(handle);
 after(restore);
 
 const calls = [];
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   rendererDiagnostic() {},
   async invokeCapability(request) {
     calls.push(request);

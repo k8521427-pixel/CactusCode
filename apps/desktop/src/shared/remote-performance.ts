@@ -57,7 +57,7 @@ export function formatRemoteByteReport(report: RemoteByteReport): string {
     .map((lane) => `${lane.lane}=${size(lane.bytes)}(${share(lane.bytes)},${lane.frames}f)`)
     .join(' ');
   return (
-    `[mixdog-remote-meter] ${Math.round(seconds)}s` +
+    `[cactuscode-remote-meter] ${Math.round(seconds)}s` +
     ` frames=${report.frames} total=${size(report.bytes)}` +
     ` rate=${(report.bytes / seconds / 1024).toFixed(1)}KB/s` +
     ' direction=desktop-to-relay unit=ws-message' +

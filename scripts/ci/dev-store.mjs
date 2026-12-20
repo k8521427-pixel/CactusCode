@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { parseDepInfo } from '../../apps/desktop/scripts/deploy-core-artifact.mjs';
 import { devTestSource } from './core-select.mjs';
 
-const programs = { mixdogd: 'mixdog-cli', mixdog: 'mixdog-entry', 'mixdog-askpass': 'mixdog-askpass' };
+const programs = { cactusd: 'cactuscode-cli', cactuscode: 'cactuscode-entry', 'cactuscode-askpass': 'cactuscode-askpass' };
 
 export function devStoreProblem(root, names, read) {
   for (const name of names) {
@@ -22,7 +22,7 @@ export function devStoreProblem(root, names, read) {
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const target = process.env.CARGO_TARGET_DIR || 'native/core/target';
-  const names = process.argv[2] === 'dev-controls' ? Object.keys(programs) : ['mixdogd'];
+  const names = process.argv[2] === 'dev-controls' ? Object.keys(programs) : ['cactusd'];
   const problem = devStoreProblem(process.cwd(), names, (name) =>
     readFileSync(join(target, 'debug', `${name}.d`), 'utf8')
   );

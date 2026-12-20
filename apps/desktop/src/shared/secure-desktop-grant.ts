@@ -1,16 +1,16 @@
 /**
  * Control grants for the secure-desktop helper (protocol v4,
- * native/mixdog-secure-desktop/docs/ipc-spec.md "Control grants").
+ * native/cactuscode-secure-desktop/docs/ipc-spec.md "Control grants").
  *
  * The helper (a SYSTEM process) injects input and presses Ctrl+Alt+Del only
  * under a grant the paired phone signed, because the pipe it listens on admits
- * every process of the PC user — not only the Mixdog app — and its input is
+ * every process of the PC user — not only the CactusCode app — and its input is
  * not subject to UIPI. The phone holds a P-256 signing key generated on the
  * phone as a **non-extractable** Web Crypto key; its public half is enrolled in
  * the helper's protected install state when the phone asks for the helper to
  * be installed. For every helper challenge the phone signs
  *
- *   "mixdog-secure-desktop-grant-v1" ‖ 0x00 ‖ nonce(16) ‖ challenge(16) ‖ epoch (u64 BE)
+ *   "cactuscode-secure-desktop-grant-v1" ‖ 0x00 ‖ nonce(16) ‖ challenge(16) ‖ epoch (u64 BE)
  *
  * where `nonce` is the helper connection's handshake nonce, `challenge` a
  * one-shot challenge the helper issued, and `epoch` the video run the phone is
@@ -19,7 +19,7 @@
  * Pure Web Crypto, so it runs in the phone's browser and in Node tests alike.
  */
 
-export const SECURE_DESKTOP_GRANT_CONTEXT = 'mixdog-secure-desktop-grant-v1';
+export const SECURE_DESKTOP_GRANT_CONTEXT = 'cactuscode-secure-desktop-grant-v1';
 
 /** Raw (uncompressed) P-256 public key length, and the signature length. */
 const PUBLIC_KEY_BYTES = 65;

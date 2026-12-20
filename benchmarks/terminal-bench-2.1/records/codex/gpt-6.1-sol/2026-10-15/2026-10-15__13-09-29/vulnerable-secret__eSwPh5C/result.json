@@ -2,7 +2,7 @@
     "id": "30dd905c-162a-4216-9a99-d3b1fbc5d2ab",
     "task_name": "terminal-bench/vulnerable-secret",
     "trial_name": "vulnerable-secret__eSwPh5C",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-codex-sol61-xhigh-full/2026-10-15__13-09-29/vulnerable-secret__eSwPh5C",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-codex-sol61-xhigh-full/2026-10-15__13-09-29/vulnerable-secret__eSwPh5C",
     "task_id": {
         "org": "terminal-bench",
         "name": "vulnerable-secret",

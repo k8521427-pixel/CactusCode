@@ -1,4 +1,4 @@
-// Set MIXDOG_TABLE_CAPTURES to a folder to keep screenshots of the table
+// Set CACTUSCODE_TABLE_CAPTURES to a folder to keep screenshots of the table
 // scrolled in from the parking reach's edge, and of any blank view found.
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
@@ -10,7 +10,7 @@ import puppeteer from 'puppeteer-core';
 import { launchPuppeteerBrowser } from '../../../../src/runtime/shared/browser-launch.mjs';
 import { VIRTUAL_CLOCK } from './test-support/virtual-clock.mjs';
 
-const CAPTURES = process.env.MIXDOG_TABLE_CAPTURES ?? '';
+const CAPTURES = process.env.CACTUSCODE_TABLE_CAPTURES ?? '';
 
 const HARNESS = `
   import { useRef } from 'react';
@@ -25,7 +25,7 @@ const HARNESS = `
   import { useTranscriptFollow } from './use-transcript-follow';
   import { transcriptUnsettled } from './test-support/transcript-settle.mjs';
 
-  window.mixdogDesktop = {};
+  window.cactuscodeDesktop = {};
   const store = createSessionLaneStore();
   const root = createRoot(document.getElementById('root'));
   const noop = () => {};

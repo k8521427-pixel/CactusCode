@@ -25,11 +25,11 @@ if [ -f "$APPARMOR_PROFILE_DEST" ]; then
   fi
   rm -f "$APPARMOR_PROFILE_DEST"
 fi
-# --- Mixdog: Computer Use input (/dev/uinput) -------------------------------
+# --- CactusCode: Computer Use input (/dev/uinput) -------------------------------
 # Only on real removal; an upgrade ships the same files again.
 case "$1" in
     remove|purge)
-        rm -f /usr/lib/udev/rules.d/70-mixdog-uinput.rules /usr/lib/modules-load.d/mixdog-uinput.conf
+        rm -f /usr/lib/udev/rules.d/70-cactuscode-uinput.rules /usr/lib/modules-load.d/cactuscode-uinput.conf
         if hash udevadm 2>/dev/null; then
             udevadm control --reload-rules >/dev/null 2>&1 || true
             udevadm trigger --action=add --subsystem-match=misc --sysname-match=uinput >/dev/null 2>&1 || true

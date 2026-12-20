@@ -7,7 +7,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'KeyboardEvent', 'Event', 'CustomEvent', 'navigator'],
 });
 window.requestAnimationFrame = (callback) => window.setTimeout(callback, 0);
@@ -47,7 +47,7 @@ const frame = (url) => ({
 async function mount(url) {
   const controls = [];
   const current = frame(url);
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     browserPageFrame: async () => current,
     browserPageMetadata: async () => current,
     browserPageControl: async (_id, action) => {

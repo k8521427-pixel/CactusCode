@@ -28,7 +28,7 @@ export type BrowserViewportPreset = Readonly<{
 
 type BrowserViewportPreferenceStorage = Pick<Storage, 'getItem' | 'setItem'>;
 
-const BROWSER_VIEWPORT_STORAGE_PREFIX = 'mixdog.browser-viewport.v1:';
+const BROWSER_VIEWPORT_STORAGE_PREFIX = 'cactuscode.browser-viewport.v1:';
 const AUTO_FIT_CONTENT_WIDTH = 1440;
 const MIN_AUTO_FIT_ZOOM = 0.25;
 const IPHONE_USER_AGENT =

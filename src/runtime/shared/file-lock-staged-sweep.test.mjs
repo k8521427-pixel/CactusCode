@@ -10,7 +10,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { sweepStagedLockFiles, withFileLock, withFileLockSync } from './file-lock.mjs';
 
 test('taking a lock never waits for the staged-file sweep of a crowded directory', async (t) => {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-lock-sweep-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-lock-sweep-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const deadPid = spawnSync(process.execPath, ['-e', '']).pid;
   const old = new Date(Date.now() - 5 * 60_000);
@@ -74,7 +74,7 @@ test('taking a lock never waits for the staged-file sweep of a crowded directory
 });
 
 test('a stale staged owner record of a dead process is swept once per lock path', async (t) => {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-lock-sweep-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-lock-sweep-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   // A pid that certainly exited: a child that already ran to completion.
   const deadPid = spawnSync(process.execPath, ['-e', '']).pid;

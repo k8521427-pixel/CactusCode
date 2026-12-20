@@ -7,7 +7,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['Element', 'HTMLElement', 'KeyboardEvent', 'MouseEvent', 'Event', 'CustomEvent', 'navigator'],
 });
 window.requestAnimationFrame = (callback) => window.setTimeout(callback, 0);
@@ -32,7 +32,7 @@ const releaseRow = {
   preview: '',
   updatedAt: 1,
   messageCount: 2,
-  cwd: 'C:\\work\\mixdog',
+  cwd: 'C:\\work\\cactuscode',
   classification: 'user',
   projectPath: null,
   favorite: false,
@@ -116,7 +116,7 @@ test('single tab: the title opens the session’s actions, and each runs the app
   assert.equal(items().length, 0, 'choosing an action closes the menu');
   await choose('Copy working directory');
   await choose('Copy session ID');
-  assert.deepEqual(calls.copies, ['C:\\work\\mixdog', 'release']);
+  assert.deepEqual(calls.copies, ['C:\\work\\cactuscode', 'release']);
 });
 
 test('single tab: Rename edits the name in place; Enter saves it, Escape keeps the old name', async (t) => {

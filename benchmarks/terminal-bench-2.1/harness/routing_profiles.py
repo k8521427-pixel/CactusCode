@@ -10,7 +10,7 @@ from typing import Any
 PROFILE_PATH = Path(__file__).with_name("route_profiles.json")
 PRISTINE_CONTRACT_PATH = (
     Path(__file__).resolve().parents[3]
-    / "native/core/crates/mixdog-cli/src/exec/pristine-contract.json"
+    / "native/core/crates/cactuscode-cli/src/exec/pristine-contract.json"
 )
 PRISTINE_CONTRACT = json.loads(PRISTINE_CONTRACT_PATH.read_text(encoding="utf-8"))
 PROFILE_ROLES = (
@@ -130,7 +130,7 @@ def load_route_profile(
 
 
 def exec_route_profile(profile: dict[str, Any]) -> dict[str, Any]:
-    """The profile as `mixdog exec --route-profile` takes it: every role's route and the Lead fallback."""
+    """The profile as `cactuscode exec --route-profile` takes it: every role's route and the Lead fallback."""
     document: dict[str, Any] = {"routes": copy.deepcopy(profile["routes"])}
     if "leadFallback" in profile:
         document["leadFallback"] = copy.deepcopy(profile["leadFallback"])

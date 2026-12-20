@@ -91,7 +91,7 @@ function useModalSurfaceFocus(
 export function CommandSurface({
   surface,
   open = true,
-  api = window.mixdogDesktop,
+  api = window.cactuscodeDesktop,
   snapshot,
   sessionId: explicitSessionId = '',
   onInherit,
@@ -144,7 +144,7 @@ export function CommandSurface({
   return createPortal(
     <div
       ref={surfaceLayer}
-      className="mixdog-settings-layer stable-surface-preserved"
+      className="cactuscode-settings-layer stable-surface-preserved"
       data-surface-active={open ? 'true' : 'false'}
       inert={open ? undefined : true}
       aria-hidden={open ? undefined : true}
@@ -152,7 +152,7 @@ export function CommandSurface({
     >
       <section
         ref={dialog}
-        className="mixdog-settings command-surface"
+        className="cactuscode-settings command-surface"
         data-surface={surface}
         role="dialog"
         aria-modal={open ? 'true' : 'false'}
@@ -161,8 +161,8 @@ export function CommandSurface({
         tabIndex={-1}
         aria-busy={loading || refreshing || Boolean(pending)}
       >
-        <div className="mixdog-settings__panel">
-          <header className="mixdog-settings__header">
+        <div className="cactuscode-settings__panel">
+          <header className="cactuscode-settings__header">
             <h1 id="command-surface-title" className={surface === 'stats' ? 'sr-only' : undefined}>
               {title}
             </h1>
@@ -180,7 +180,7 @@ export function CommandSurface({
               )}
               <button
                 type="button"
-                className="mixdog-settings__close"
+                className="cactuscode-settings__close"
                 onClick={onClose}
                 aria-label={t('Close {{title}}', { title })}
               >
@@ -188,7 +188,7 @@ export function CommandSurface({
               </button>
             </div>
           </header>
-          <div className="mixdog-settings__body">
+          <div className="cactuscode-settings__body">
             <PaneSurfaceGate ready={!loading || paintsFromSnapshot} label={t('Loading {{title}}…', { title })}>
               <div className="command-surface-content">
                 <p id="command-surface-description" className="sr-only">

@@ -131,9 +131,9 @@ test('a custom provider is named by its registered name in the table and the cha
   const render = harness(context);
   const custom = 'custom-c07a1b4c-4df1-4f8a-9c10-2e5b8d9f0117';
   const api = { invokeCapability: async () => ({ value: undefined }), rendererDiagnostic() {} };
-  window.mixdogDesktop = api;
+  window.cactuscodeDesktop = api;
   context.after(() => {
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
     resetSidebarReferenceCache();
   });
   resetSidebarReferenceCache();

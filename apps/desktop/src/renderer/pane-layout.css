@@ -48,7 +48,7 @@ html[data-resizing="true"] webview {
   overflow: hidden;
   position: relative;
   isolation: isolate;
-  /* The pane container (mixdog-pane) is the .pane-cell inside: a single
+  /* The pane container (cactuscode-pane) is the .pane-cell inside: a single
      pane has a cell but no leaf. */
 }
 /* Monaco's fixed context view remains inside its leaf stacking context.
@@ -196,7 +196,7 @@ html[data-resizing="true"] webview {
   }
   /* The PC's Activity Rail stays docked beside the sheet, as beside the ≤760px
      side sheet (shell-overrides.css): Usage and Settings stay in reach. */
-  :root:not([data-mixdog-mobile-tabs]) .bottom-panel {
+  :root:not([data-cactuscode-mobile-tabs]) .bottom-panel {
     left: 48px;
   }
   .bottom-panel:not([data-settled="true"]) {
@@ -634,11 +634,11 @@ html[data-resizing="true"] webview {
   /* Every pane follows the same inset/column ladder from ITS width, not the
      outer workbench. Declared on the cell, which every pane has (a single
      pane renders it straight into .main-panel, a split wraps it in a
-     .pane-leaf, the phone carousel in an item), so `@container mixdog-pane`
+     .pane-leaf, the phone carousel in an item), so `@container cactuscode-pane`
      matches in all three. A size container (container-type) only applies
      inline-size and style containment: fixed descendants (Monaco context
      menus) stay anchored to the viewport (checked in Electron's Chromium). */
-  container-name: mixdog-pane;
+  container-name: cactuscode-pane;
   container-type: inline-size;
 }
 .pane-cell > .workspace-tabs-shell {
@@ -733,7 +733,7 @@ html[data-resizing="true"] webview {
 }
 /* Mica clears --mx-window-band inside the main panel; the widened header must
    stay opaque over the pane strip, so it takes the dock's own solid plate. */
-html:is([data-window-material="mica"], [data-mixdog-skin]) .pane-side-dock-header[data-surface-expanded="true"] {
+html:is([data-window-material="mica"], [data-cactuscode-skin]) .pane-side-dock-header[data-surface-expanded="true"] {
   background: var(--mx-mica-panel-solid);
 }
 .pane-side-dock-main {
@@ -1000,7 +1000,7 @@ html:is([data-window-material="mica"], [data-mixdog-skin]) .pane-side-dock-heade
 }
 /* The phone keeps its fixed right sheet; the pair column has no place in
    that band. */
-html[data-mixdog-mobile-tabs] .pane-dock-diff-column {
+html[data-cactuscode-mobile-tabs] .pane-dock-diff-column {
   display: none;
 }
 /* ── Sheet framing (desktop) ──
@@ -1020,20 +1020,20 @@ html[data-mixdog-mobile-tabs] .pane-dock-diff-column {
   --mx-sheet-surface: var(--mx-sheet-ink, var(--mx-workspace-sheet));
   --mx-shell-base: color-mix(in srgb, var(--mx-workspace-sheet) 68%, #000);
 }
-:root[data-mixdog-theme="light"] {
+:root[data-cactuscode-theme="light"] {
   --mx-shell-base: var(--mx-window-band);
 }
-html:is([data-window-material="mica"], [data-mixdog-skin]),
-html[data-window-material="mica"][data-mixdog-theme="light"] {
+html:is([data-window-material="mica"], [data-cactuscode-skin]),
+html[data-window-material="mica"][data-cactuscode-theme="light"] {
   --mx-shell-base: transparent;
 }
 @media (min-width: 761px) {
-  :root:not([data-mixdog-mobile-tabs]) .app-shell,
-  :root:not([data-mixdog-mobile-tabs]) .desktop-body,
-  :root:not([data-mixdog-mobile-tabs]) .activity-rail {
+  :root:not([data-cactuscode-mobile-tabs]) .app-shell,
+  :root:not([data-cactuscode-mobile-tabs]) .desktop-body,
+  :root:not([data-cactuscode-mobile-tabs]) .activity-rail {
     background: var(--mx-shell-base);
   }
-  :root:not([data-mixdog-mobile-tabs]) .desktop-body {
+  :root:not([data-cactuscode-mobile-tabs]) .desktop-body {
     border-top-color: transparent;
   }
   /* ONE joined surface: left panel | workspace cell(s) | dock. The left
@@ -1042,7 +1042,7 @@ html[data-window-material="mica"][data-mixdog-theme="light"] {
      sheet tone inside its rounded border. Splits and docks add one 1px
      divider each (resize handle / dock border-left). The outer edges keep
      --mx-sheet-gap from the rail, the window's right edge and its bottom. */
-  :root:not([data-mixdog-mobile-tabs]) .workbench-side-panel[data-side="left"] {
+  :root:not([data-cactuscode-mobile-tabs]) .workbench-side-panel[data-side="left"] {
     /* The base rule's height:100% would push the margin below the window. */
     height: calc(100% - var(--mx-sheet-gap));
     align-self: flex-start;
@@ -1055,17 +1055,17 @@ html[data-window-material="mica"][data-mixdog-theme="light"] {
        wrapper below clips and rounds the panel's own body. */
     overflow: visible;
   }
-  :root:not([data-mixdog-mobile-tabs]) .workbench-side-panel[data-side="left"] > .workbench-side-panel-content {
+  :root:not([data-cactuscode-mobile-tabs]) .workbench-side-panel[data-side="left"] > .workbench-side-panel-content {
     border-radius: calc(var(--mx-sheet-radius) - 1px) 0 0 calc(var(--mx-sheet-radius) - 1px);
   }
-  :root:not([data-mixdog-mobile-tabs]) .session-sidebar {
+  :root:not([data-cactuscode-mobile-tabs]) .session-sidebar {
     --mx-rail-pin-bg: var(--mx-shell-base);
   }
-  :root:not([data-mixdog-mobile-tabs]) .session-sidebar .task-link,
-  :root:not([data-mixdog-mobile-tabs]) .session-sidebar .session-row {
+  :root:not([data-cactuscode-mobile-tabs]) .session-sidebar .task-link,
+  :root:not([data-cactuscode-mobile-tabs]) .session-sidebar .session-row {
     --session-row-action-surface: var(--mx-shell-base);
   }
-  :root:not([data-mixdog-mobile-tabs]) .main-panel {
+  :root:not([data-cactuscode-mobile-tabs]) .main-panel {
     margin: 0 var(--mx-sheet-gap) var(--mx-sheet-gap) 0;
     border: 1px solid var(--mx-border);
     /* The left panel's right border is the divider. */
@@ -1084,13 +1084,13 @@ html[data-window-material="mica"][data-mixdog-theme="light"] {
   }
   /* The rail is flat: the sheets carry every border. Mica draws its own seam
      whenever the sidebar folds; it sat beside the first border, a double line. */
-  :root:not([data-mixdog-mobile-tabs]) .app-shell .activity-rail,
-  :root:not([data-mixdog-mobile-tabs]) .app-shell.sidebar-collapsed .activity-rail {
+  :root:not([data-cactuscode-mobile-tabs]) .app-shell .activity-rail,
+  :root:not([data-cactuscode-mobile-tabs]) .app-shell.sidebar-collapsed .activity-rail {
     border-right-color: transparent;
   }
   /* Folded sidebar: the workspace is the leftmost element and takes the left
      corners and its own left edge. */
-  :root:not([data-mixdog-mobile-tabs]) .app-shell.sidebar-collapsed .main-panel {
+  :root:not([data-cactuscode-mobile-tabs]) .app-shell.sidebar-collapsed .main-panel {
     margin-left: var(--mx-sheet-gap);
     border-left: 1px solid var(--mx-border);
     border-radius: var(--mx-sheet-radius);
@@ -1098,18 +1098,18 @@ html[data-window-material="mica"][data-mixdog-theme="light"] {
   /* Workspace cell = strip + surface stack + footer: flat rows of the joined
      surface (no borders or gaps of their own). The stack shows the sheet
      painted beneath it. */
-  :root:not([data-mixdog-mobile-tabs]) .pane-cell > .workspace-tabs-shell,
-  :root:not([data-mixdog-mobile-tabs]) .pane-cell > .pane-surface-stack,
-  :root:not([data-mixdog-mobile-tabs]) .pane-cell > .pane-footer-slot {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-cell > .workspace-tabs-shell,
+  :root:not([data-cactuscode-mobile-tabs]) .pane-cell > .pane-surface-stack,
+  :root:not([data-cactuscode-mobile-tabs]) .pane-cell > .pane-footer-slot {
     margin: 0;
     border: 0;
     border-radius: 0;
     background: var(--mx-sheet-surface);
   }
-  :root:not([data-mixdog-mobile-tabs]) .pane-cell > .pane-surface-stack {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-cell > .pane-surface-stack {
     background: transparent;
   }
-  :root:not([data-mixdog-mobile-tabs]) .pane-cell > .pane-footer-slot {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-cell > .pane-footer-slot {
     overflow: hidden;
   }
   /* Outer corners. Nothing that holds the transcript scroller may clip with
@@ -1118,7 +1118,7 @@ html[data-window-material="mica"][data-mixdog-theme="light"] {
      sheet's outer edge, 0 = a neighbour cell follows; the left corners are
      outer only while the sidebar is folded. --mx-cell-corner is the radius
      inside the sheet's 1px border. */
-  :root:not([data-mixdog-mobile-tabs]) .pane-cell {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-cell {
     --no-top: 1;
     --no-bottom: 1;
     --no-left: 1;
@@ -1126,45 +1126,45 @@ html[data-window-material="mica"][data-mixdog-theme="light"] {
     --folded: 0;
     --mx-cell-corner: calc(var(--mx-sheet-radius) - 1px);
   }
-  :root:not([data-mixdog-mobile-tabs]) .app-shell.sidebar-collapsed .pane-cell {
+  :root:not([data-cactuscode-mobile-tabs]) .app-shell.sidebar-collapsed .pane-cell {
     --folded: 1;
   }
-  :root:not([data-mixdog-mobile-tabs]) .pane-split-column > .pane-split-cell:last-child .pane-cell {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-split-column > .pane-split-cell:last-child .pane-cell {
     --no-top: 0;
   }
-  :root:not([data-mixdog-mobile-tabs]) .pane-split-column > .pane-split-cell:first-child .pane-cell {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-split-column > .pane-split-cell:first-child .pane-cell {
     --no-bottom: 0;
   }
-  :root:not([data-mixdog-mobile-tabs]) .pane-split-row > .pane-split-cell:last-child .pane-cell {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-split-row > .pane-split-cell:last-child .pane-cell {
     --no-left: 0;
   }
-  :root:not([data-mixdog-mobile-tabs]) .pane-split-row > .pane-split-cell:first-child .pane-cell {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-split-row > .pane-split-cell:first-child .pane-cell {
     --open-right: 0;
   }
   /* The sheet's ring: which sides of a box of the split chain lie on the main
      panel's outer edge (1) or face a neighbour pane (0), inherited down the
      chain. --frame is 1 while the cells draw the frame (the data-inline-dock
      rule below sets it on the panel). */
-  :root:not([data-mixdog-mobile-tabs]) .main-panel {
+  :root:not([data-cactuscode-mobile-tabs]) .main-panel {
     --frame: 0;
     --edge-top: 1;
     --edge-right: 1;
     --edge-bottom: 1;
     --edge-left: 0;
   }
-  :root:not([data-mixdog-mobile-tabs]) .app-shell.sidebar-collapsed .main-panel {
+  :root:not([data-cactuscode-mobile-tabs]) .app-shell.sidebar-collapsed .main-panel {
     --edge-left: 1;
   }
-  :root:not([data-mixdog-mobile-tabs]) .pane-split-row > .pane-split-cell:first-child {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-split-row > .pane-split-cell:first-child {
     --edge-right: 0;
   }
-  :root:not([data-mixdog-mobile-tabs]) .pane-split-row > .pane-split-cell:last-child {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-split-row > .pane-split-cell:last-child {
     --edge-left: 0;
   }
-  :root:not([data-mixdog-mobile-tabs]) .pane-split-column > .pane-split-cell:first-child {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-split-column > .pane-split-cell:first-child {
     --edge-bottom: 0;
   }
-  :root:not([data-mixdog-mobile-tabs]) .pane-split-column > .pane-split-cell:last-child {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-split-column > .pane-split-cell:last-child {
     --edge-top: 0;
   }
   /* While the cells draw the frame the main panel's border only turns
@@ -1174,7 +1174,7 @@ html[data-window-material="mica"][data-mixdog-theme="light"] {
      content box stays put, so no pane edge, divider, strip, chat or composer
      moves. Only the cell frames (::before/::after) and an inline dock reach
      into the ring, where the panel's border was. */
-  :root:not([data-mixdog-mobile-tabs]) .main-panel :is(.pane-split, .pane-split-cell, .pane-leaf, .pane-cell) {
+  :root:not([data-cactuscode-mobile-tabs]) .main-panel :is(.pane-split, .pane-split-cell, .pane-leaf, .pane-cell) {
     margin: calc(-1px * var(--frame) * var(--edge-top)) calc(-1px * var(--frame) * var(--edge-right))
       calc(-1px * var(--frame) * var(--edge-bottom)) calc(-1px * var(--frame) * var(--edge-left));
     padding: calc(1px * var(--frame) * var(--edge-top)) calc(1px * var(--frame) * var(--edge-right))
@@ -1185,49 +1185,49 @@ html[data-window-material="mica"][data-mixdog-theme="light"] {
      where it meets the ring, the ring's border over it (two offset shadows:
      the border over the plate), so its hairline, its column and the ring
      above and below it read exactly as with no dock open. */
-  :root:not([data-mixdog-mobile-tabs]) .main-panel .pane-resize-handle {
+  :root:not([data-cactuscode-mobile-tabs]) .main-panel .pane-resize-handle {
     background: color-mix(in srgb, var(--mx-workspace-plate) calc(100% * var(--frame)), transparent);
   }
-  :root:not([data-mixdog-mobile-tabs]) .main-panel .pane-split-row > .pane-resize-handle {
+  :root:not([data-cactuscode-mobile-tabs]) .main-panel .pane-split-row > .pane-resize-handle {
     box-shadow:
       0 calc(-1px * var(--frame) * var(--edge-top)) 0 0 var(--mx-border),
       0 calc(-1px * var(--frame) * var(--edge-top)) 0 0 var(--mx-workspace-plate),
       0 calc(1px * var(--frame) * var(--edge-bottom)) 0 0 var(--mx-border),
       0 calc(1px * var(--frame) * var(--edge-bottom)) 0 0 var(--mx-workspace-plate);
   }
-  :root:not([data-mixdog-mobile-tabs]) .main-panel .pane-split-column > .pane-resize-handle {
+  :root:not([data-cactuscode-mobile-tabs]) .main-panel .pane-split-column > .pane-resize-handle {
     box-shadow:
       calc(-1px * var(--frame) * var(--edge-left)) 0 0 0 var(--mx-border),
       calc(-1px * var(--frame) * var(--edge-left)) 0 0 0 var(--mx-workspace-plate),
       calc(1px * var(--frame) * var(--edge-right)) 0 0 0 var(--mx-border),
       calc(1px * var(--frame) * var(--edge-right)) 0 0 0 var(--mx-workspace-plate);
   }
-  :root:not([data-mixdog-mobile-tabs]) .pane-cell > .workspace-tabs-shell {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-cell > .workspace-tabs-shell {
     border-top-left-radius: calc(var(--mx-cell-corner) * var(--no-top) * var(--no-left) * var(--folded));
     border-top-right-radius: calc(var(--mx-cell-corner) * var(--no-top) * var(--open-right));
     overflow: hidden;
   }
-  :root:not([data-mixdog-mobile-tabs]) .pane-surface-handoff-layer,
-  :root:not([data-mixdog-mobile-tabs]) .pane-cell > .pane-footer-slot {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-surface-handoff-layer,
+  :root:not([data-cactuscode-mobile-tabs]) .pane-cell > .pane-footer-slot {
     border-bottom-right-radius: calc(var(--mx-cell-corner) * var(--no-bottom) * var(--open-right));
     border-bottom-left-radius: calc(var(--mx-cell-corner) * var(--no-bottom) * var(--no-left) * var(--folded));
   }
   /* Covers over the rows sit on the handoff layer, which already paints the
      same tone into the corner: a wider curve keeps their edge off the
      sheet's border, so the corner is anti-aliased once, as a clip did. */
-  :root:not([data-mixdog-mobile-tabs]) .pane-surface-cover,
-  :root:not([data-mixdog-mobile-tabs]) .conversation > .transcript-shell::after {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-surface-cover,
+  :root:not([data-cactuscode-mobile-tabs]) .conversation > .transcript-shell::after {
     border-bottom-right-radius: calc(2 * var(--mx-cell-corner) * var(--no-bottom) * var(--open-right));
     border-bottom-left-radius: calc(2 * var(--mx-cell-corner) * var(--no-bottom) * var(--no-left) * var(--folded));
   }
   /* The conversation's own sheet would paint square over the corner; the
      handoff layer beneath it carries the same tone. */
-  :root:not([data-mixdog-mobile-tabs]) .pane-conversation-slot > .conversation-persistent-surface > .workspace {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-conversation-slot > .conversation-persistent-surface > .workspace {
     background: transparent;
   }
   /* The scrollbar thumb stops above the rounded corner instead of being
      clipped by it, and above the dock floating over the scroller's bottom. */
-  :root:not([data-mixdog-mobile-tabs]) .pane-cell .transcript::-webkit-scrollbar-track {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-cell .transcript::-webkit-scrollbar-track {
     margin-bottom: max(
       calc(var(--mx-cell-corner) * var(--no-bottom) * var(--open-right)),
       var(--transcript-dock-inset, 0px)
@@ -1235,7 +1235,7 @@ html[data-window-material="mica"][data-mixdog-theme="light"] {
   }
   /* An overlay dock's shadow reaches the cell edge: cut it on the sheet's
      corner curve, as the panel clip did. */
-  :root:not([data-mixdog-mobile-tabs])
+  :root:not([data-cactuscode-mobile-tabs])
     .pane-cell
     > .pane-side-dock[data-open="true"][data-overlay="true"]:not([data-expanded="true"]) {
     clip-path: inset(
@@ -1246,10 +1246,10 @@ html[data-window-material="mica"][data-mixdog-theme="light"] {
   }
   /* Split cells meet on ONE hairline: the resize handle, whose hover / drag
      accent line stays. */
-  :root:not([data-mixdog-mobile-tabs]) .pane-resize-handle::after {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-resize-handle::after {
     background: var(--mx-border);
   }
-  :root:not([data-mixdog-mobile-tabs]) .pane-resize-handle:is(:hover, .is-dragging)::after {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-resize-handle:is(:hover, .is-dragging)::after {
     background: var(--mx-focus);
   }
   /* While an inline dock is open the workspace is NOT wrapped by .main-panel's
@@ -1264,19 +1264,19 @@ html[data-window-material="mica"][data-mixdog-theme="light"] {
      The repeated attribute keeps the (0,5,0) specificity of the
      `.main-panel:has(.pane-side-dock[data-open="true"]:not(…):not(…))` it
      replaces, so the cascade is unchanged. */
-  :root:not([data-mixdog-mobile-tabs]):not([data-surface-expanded][data-surface-expanded][data-surface-expanded])
+  :root:not([data-cactuscode-mobile-tabs]):not([data-surface-expanded][data-surface-expanded][data-surface-expanded])
     .main-panel[data-inline-dock="true"][data-inline-dock][data-inline-dock][data-inline-dock] {
     --frame: 1;
     border-color: transparent;
     border-radius: 0;
     background: transparent;
   }
-  :root:not([data-mixdog-mobile-tabs]):not([data-surface-expanded][data-surface-expanded][data-surface-expanded])
+  :root:not([data-cactuscode-mobile-tabs]):not([data-surface-expanded][data-surface-expanded][data-surface-expanded])
     .main-panel[data-inline-dock="true"][data-inline-dock][data-inline-dock][data-inline-dock]
     .pane-cell {
     isolation: isolate;
   }
-  :root:not([data-mixdog-mobile-tabs]):not([data-surface-expanded][data-surface-expanded][data-surface-expanded])
+  :root:not([data-cactuscode-mobile-tabs]):not([data-surface-expanded][data-surface-expanded][data-surface-expanded])
     .main-panel[data-inline-dock="true"][data-inline-dock][data-inline-dock][data-inline-dock]
     .pane-cell:has(> .pane-side-dock[data-open="true"]:not([data-overlay="true"]):not([data-expanded="true"])) {
     --open-right: max(var(--edge-right), var(--dock-right, 1));
@@ -1286,10 +1286,10 @@ html[data-window-material="mica"][data-mixdog-theme="light"] {
      column for a dock below the chat, where pane-side-dock-bottom.css sets
      --dock-right: 0 and --dock-below: 1; its other sides keep their ring
      flags.) */
-  :root:not([data-mixdog-mobile-tabs]):not([data-surface-expanded][data-surface-expanded][data-surface-expanded])
+  :root:not([data-cactuscode-mobile-tabs]):not([data-surface-expanded][data-surface-expanded][data-surface-expanded])
     .main-panel[data-inline-dock="true"][data-inline-dock][data-inline-dock][data-inline-dock]
     .pane-cell::before,
-  :root:not([data-mixdog-mobile-tabs]):not([data-surface-expanded][data-surface-expanded][data-surface-expanded])
+  :root:not([data-cactuscode-mobile-tabs]):not([data-surface-expanded][data-surface-expanded][data-surface-expanded])
     .main-panel[data-inline-dock="true"][data-inline-dock][data-inline-dock][data-inline-dock]
     .pane-cell::after {
     content: "";
@@ -1305,14 +1305,14 @@ html[data-window-material="mica"][data-mixdog-theme="light"] {
       calc(var(--mx-sheet-radius) * var(--no-bottom) * var(--open-right))
       calc(var(--mx-sheet-radius) * var(--no-bottom) * var(--no-left) * var(--folded));
   }
-  :root:not([data-mixdog-mobile-tabs]):not([data-surface-expanded][data-surface-expanded][data-surface-expanded])
+  :root:not([data-cactuscode-mobile-tabs]):not([data-surface-expanded][data-surface-expanded][data-surface-expanded])
     .main-panel[data-inline-dock="true"][data-inline-dock][data-inline-dock][data-inline-dock]
     .pane-cell::before {
     z-index: -1;
     /* What the panel painted under the panes (a skin's veil included). */
     background: var(--mx-workspace-plate);
   }
-  :root:not([data-mixdog-mobile-tabs]):not([data-surface-expanded][data-surface-expanded][data-surface-expanded])
+  :root:not([data-cactuscode-mobile-tabs]):not([data-surface-expanded][data-surface-expanded][data-surface-expanded])
     .main-panel[data-inline-dock="true"][data-inline-dock][data-inline-dock][data-inline-dock]
     .pane-cell::after {
     /* Under the column, over the surface (::before, earlier in tree order):
@@ -1332,16 +1332,16 @@ html[data-window-material="mica"][data-mixdog-theme="light"] {
      level with the workspace top. Expanded: flush in .main-panel's content
      box (see expandedSheetBounds): no border, gap or shadow, only the inner
      radius of the panel's outer corners (fixed boxes are not clipped by it). */
-  :root:not([data-mixdog-mobile-tabs]) .pane-side-dock {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-side-dock {
     background: transparent;
   }
-  :root:not([data-mixdog-mobile-tabs]) .pane-side-dock[data-open="true"] {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-side-dock[data-open="true"] {
     margin: 0 var(--mx-sheet-gap) var(--mx-sheet-gap) 0;
     border: 1px solid var(--mx-border);
     border-radius: var(--mx-sheet-radius);
     background: var(--mx-sheet-surface);
   }
-  :root:not([data-mixdog-mobile-tabs])
+  :root:not([data-cactuscode-mobile-tabs])
     .pane-side-dock[data-open="true"]:not([data-overlay="true"]):not([data-expanded="true"]) {
     /* While the cells draw the frame (--frame), the dock reaches into the
        ring with the sheet and keeps 1px more gap for the frame's side. */
@@ -1349,7 +1349,7 @@ html[data-window-material="mica"][data-mixdog-theme="light"] {
       calc(-1px * var(--frame, 0) * var(--edge-bottom, 0)) calc(var(--mx-sheet-gap) + 1px * var(--frame, 0));
     box-shadow: none;
   }
-  :root:not([data-mixdog-mobile-tabs]):not([data-surface-expanded][data-surface-expanded][data-surface-expanded])
+  :root:not([data-cactuscode-mobile-tabs]):not([data-surface-expanded][data-surface-expanded][data-surface-expanded])
     .main-panel[data-inline-dock="true"][data-inline-dock][data-inline-dock][data-inline-dock]
     .pane-split-row
     > .pane-split-cell:first-child
@@ -1357,14 +1357,14 @@ html[data-window-material="mica"][data-mixdog-theme="light"] {
     > .pane-side-dock[data-open="true"]:not([data-overlay="true"]):not([data-expanded="true"]) {
     margin-right: var(--mx-sheet-gap);
   }
-  :root:not([data-mixdog-mobile-tabs]) .pane-side-dock[data-open="true"][data-expanded="true"] {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-side-dock[data-open="true"][data-expanded="true"] {
     margin: 0;
     border: 0;
     border-radius: 0 calc(var(--mx-sheet-radius) - 1px) calc(var(--mx-sheet-radius) - 1px) 0;
     box-shadow: none;
     overflow: hidden;
   }
-  :root:not([data-mixdog-mobile-tabs])[data-sidebar-collapsed][data-sidebar-collapsed]
+  :root:not([data-cactuscode-mobile-tabs])[data-sidebar-collapsed][data-sidebar-collapsed]
     .pane-side-dock[data-open="true"][data-expanded="true"] {
     border-radius: calc(var(--mx-sheet-radius) - 1px);
   }
@@ -1373,37 +1373,37 @@ html[data-window-material="mica"][data-mixdog-theme="light"] {
      the right the ring it reached into on the outer edge, else the gap
      before the neighbour pane — so expanding and collapsing never move the
      conversation. */
-  :root:not([data-mixdog-mobile-tabs]) .pane-side-dock-spacer {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-side-dock-spacer {
     margin: 0 calc(var(--mx-sheet-gap) * (1 - var(--edge-right, 1)) - 1px * var(--edge-right, 1)) 0
       calc(var(--mx-sheet-gap) + 1px);
   }
   /* Every corner of a sheet dock follows the sheet radius without clipping the
      resize edges that sit just outside it. */
-  :root:not([data-mixdog-mobile-tabs]) .pane-side-dock:not([data-expanded="true"]) .pane-side-dock-main,
-  :root:not([data-mixdog-mobile-tabs]) .pane-side-dock:not([data-expanded="true"]) .workbench-side-panel-content,
-  :root:not([data-mixdog-mobile-tabs]) .pane-side-dock:not([data-expanded="true"]) .workbench-side-surface-slot {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-side-dock:not([data-expanded="true"]) .pane-side-dock-main,
+  :root:not([data-cactuscode-mobile-tabs]) .pane-side-dock:not([data-expanded="true"]) .workbench-side-panel-content,
+  :root:not([data-cactuscode-mobile-tabs]) .pane-side-dock:not([data-expanded="true"]) .workbench-side-surface-slot {
     border-radius: calc(var(--mx-sheet-radius) - 1px);
   }
-  :root:not([data-mixdog-mobile-tabs]) .pane-side-dock .workbench-side-surface-slot {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-side-dock .workbench-side-surface-slot {
     overflow: hidden;
   }
-  :root:not([data-mixdog-mobile-tabs]) .pane-side-dock:not([data-expanded="true"]) .pane-side-dock-chrome {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-side-dock:not([data-expanded="true"]) .pane-side-dock-chrome {
     border-radius: calc(var(--mx-sheet-radius) - 1px) calc(var(--mx-sheet-radius) - 1px) 0 0;
   }
-  :root:not([data-mixdog-mobile-tabs]) .pane-side-dock-header[data-surface-expanded="true"] {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-side-dock-header[data-surface-expanded="true"] {
     border-radius: 0 calc(var(--mx-sheet-radius) - 1px) 0 0;
   }
-  :root:not([data-mixdog-mobile-tabs])[data-sidebar-collapsed][data-sidebar-collapsed]
+  :root:not([data-cactuscode-mobile-tabs])[data-sidebar-collapsed][data-sidebar-collapsed]
     .pane-side-dock-header[data-surface-expanded="true"] {
     border-radius: calc(var(--mx-sheet-radius) - 1px) calc(var(--mx-sheet-radius) - 1px) 0 0;
   }
   /* Under Mica the left sheet keeps the panel plate it had before the sheet
      framing (03-titlebar.css), so only a faint trace of the material shows. */
-  html:is([data-window-material="mica"], [data-mixdog-skin]):not([data-mixdog-mobile-tabs])
+  html:is([data-window-material="mica"], [data-cactuscode-skin]):not([data-cactuscode-mobile-tabs])
     .workbench-side-panel[data-side="left"] {
     background: var(--mx-mica-panel-solid);
   }
-  html[data-window-material="mica"][data-mixdog-theme="light"]:not([data-mixdog-mobile-tabs], [data-mixdog-skin])
+  html[data-window-material="mica"][data-cactuscode-theme="light"]:not([data-cactuscode-mobile-tabs], [data-cactuscode-skin])
     .workbench-side-panel[data-side="left"] {
     background: color-mix(in srgb, var(--mx-sheet-ink) 94%, transparent);
   }
@@ -1411,37 +1411,37 @@ html[data-window-material="mica"][data-mixdog-theme="light"] {
      slot, so no ancestor clip reaches them: round them to the dock sheet.
      Expanded, they fill .main-panel's content box flush: no border or shadow,
      only the inner corners of the panel's frame. */
-  :root:not([data-mixdog-mobile-tabs]) .session-terminal-surface-container,
-  :root:not([data-mixdog-mobile-tabs]) .session-browser-surface-container {
+  :root:not([data-cactuscode-mobile-tabs]) .session-terminal-surface-container,
+  :root:not([data-cactuscode-mobile-tabs]) .session-browser-surface-container {
     border-radius: calc(var(--mx-sheet-radius) - 1px);
     overflow: hidden;
   }
-  :root:not([data-mixdog-mobile-tabs]) .session-terminal-surface-container[data-expanded="true"],
-  :root:not([data-mixdog-mobile-tabs]) .session-browser-surface-container[data-expanded="true"] {
+  :root:not([data-cactuscode-mobile-tabs]) .session-terminal-surface-container[data-expanded="true"],
+  :root:not([data-cactuscode-mobile-tabs]) .session-browser-surface-container[data-expanded="true"] {
     border: 0;
     border-radius: 0 calc(var(--mx-sheet-radius) - 1px) calc(var(--mx-sheet-radius) - 1px) 0;
     box-shadow: none;
   }
-  :root:not([data-mixdog-mobile-tabs])[data-sidebar-collapsed][data-sidebar-collapsed]
+  :root:not([data-cactuscode-mobile-tabs])[data-sidebar-collapsed][data-sidebar-collapsed]
     .session-terminal-surface-container[data-expanded="true"],
-  :root:not([data-mixdog-mobile-tabs])[data-sidebar-collapsed][data-sidebar-collapsed]
+  :root:not([data-cactuscode-mobile-tabs])[data-sidebar-collapsed][data-sidebar-collapsed]
     .session-browser-surface-container[data-expanded="true"] {
     border-radius: calc(var(--mx-sheet-radius) - 1px);
   }
-  :root:not([data-mixdog-mobile-tabs]) .pane-side-dock .workbench-side-panel[data-embedded="true"] {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-side-dock .workbench-side-panel[data-embedded="true"] {
     border-left: 0;
     background: transparent;
   }
-  :root:not([data-mixdog-mobile-tabs]) .pane-dock-diff-column {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-dock-diff-column {
     border-left: 0;
     border-right: 1px solid var(--mx-border);
     background: var(--mx-sheet-surface);
   }
-  :root:not([data-mixdog-mobile-tabs]) .pane-side-dock:not([data-expanded="true"]) .pane-dock-diff-column,
-  :root:not([data-mixdog-mobile-tabs]) .pane-side-dock:not([data-expanded="true"]) .pane-dock-diff-body {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-side-dock:not([data-expanded="true"]) .pane-dock-diff-column,
+  :root:not([data-cactuscode-mobile-tabs]) .pane-side-dock:not([data-expanded="true"]) .pane-dock-diff-body {
     border-bottom-left-radius: calc(var(--mx-sheet-radius) - 1px);
   }
-  :root:not([data-mixdog-mobile-tabs]) .pane-side-dock-chrome {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-side-dock-chrome {
     flex: 0 0 var(--mx-dock-header-height);
   }
   /* Vertical resize handles. Left panel and the diff-pair divider: a 13px hit
@@ -1450,20 +1450,20 @@ html[data-window-material="mica"][data-mixdog-theme="light"] {
      the workspace sheet and the dock sheet (it overlaps both borders), accent
      2px centred in that gap. Past the divider the hit area may sit under a native browser /
      terminal view, which paints above the DOM; the part before it stays usable. */
-  :root:not([data-mixdog-mobile-tabs]) .workbench-side-panel[data-side="left"] > .workbench-side-panel-resize {
+  :root:not([data-cactuscode-mobile-tabs]) .workbench-side-panel[data-side="left"] > .workbench-side-panel-resize {
     right: -7px;
     width: 13px;
   }
-  :root:not([data-mixdog-mobile-tabs])
+  :root:not([data-cactuscode-mobile-tabs])
     .pane-side-dock
     .workbench-side-panel[data-side="right"]
     > .workbench-side-panel-resize,
-  :root:not([data-mixdog-mobile-tabs]) .pane-dock-diff-resize {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-dock-diff-resize {
     /* Gap [D-2, D), padding edge D+1: D-7 .. D+5, centre D-1. */
     left: -8px;
     width: 12px;
   }
-  :root:not([data-mixdog-mobile-tabs])
+  :root:not([data-cactuscode-mobile-tabs])
     .pane-side-dock
     .pane-dock-diff-column:not([hidden])
     ~ .workbench-side-panel[data-side="right"]
@@ -1471,12 +1471,12 @@ html[data-window-material="mica"][data-mixdog-theme="light"] {
     left: -7px;
     width: 13px;
   }
-  :root:not([data-mixdog-mobile-tabs]) .workbench-side-panel[data-side="left"] > .workbench-side-panel-resize::after,
-  :root:not([data-mixdog-mobile-tabs])
+  :root:not([data-cactuscode-mobile-tabs]) .workbench-side-panel[data-side="left"] > .workbench-side-panel-resize::after,
+  :root:not([data-cactuscode-mobile-tabs])
     .pane-side-dock
     .workbench-side-panel[data-side="right"]
     > .workbench-side-panel-resize::after,
-  :root:not([data-mixdog-mobile-tabs]) .pane-dock-diff-resize::after {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-dock-diff-resize::after {
     content: "";
     position: absolute;
     top: 0;
@@ -1488,8 +1488,8 @@ html[data-window-material="mica"][data-mixdog-theme="light"] {
     pointer-events: none;
     transition: background var(--mx-motion-chrome);
   }
-  :root:not([data-mixdog-mobile-tabs]) .workbench-side-panel[data-side="left"] > .workbench-side-panel-resize::after,
-  :root:not([data-mixdog-mobile-tabs])
+  :root:not([data-cactuscode-mobile-tabs]) .workbench-side-panel[data-side="left"] > .workbench-side-panel-resize::after,
+  :root:not([data-cactuscode-mobile-tabs])
     .pane-side-dock
     .pane-dock-diff-column:not([hidden])
     ~ .workbench-side-panel[data-side="right"]
@@ -1497,10 +1497,10 @@ html[data-window-material="mica"][data-mixdog-theme="light"] {
     left: calc(50% - 0.5px);
     width: 1px;
   }
-  :root:not([data-mixdog-mobile-tabs])
+  :root:not([data-cactuscode-mobile-tabs])
     .workbench-side-panel[data-side="left"]
     > .workbench-side-panel-resize:is(:hover, :active, :focus-visible)::after,
-  :root:not([data-mixdog-mobile-tabs])
+  :root:not([data-cactuscode-mobile-tabs])
     .pane-side-dock
     .pane-dock-diff-column:not([hidden])
     ~ .workbench-side-panel[data-side="right"]
@@ -1508,30 +1508,30 @@ html[data-window-material="mica"][data-mixdog-theme="light"] {
     left: calc(50% - 1.5px);
     width: 3px;
   }
-  :root:not([data-mixdog-mobile-tabs])
+  :root:not([data-cactuscode-mobile-tabs])
     .pane-side-dock
     .workbench-side-panel[data-side="right"]
     > .workbench-side-panel-resize:is(:hover, :active, :focus-visible)::after,
-  :root:not([data-mixdog-mobile-tabs]) .pane-dock-diff-resize:is(:hover, :active)::after {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-dock-diff-resize:is(:hover, :active)::after {
     background: var(--mx-focus);
   }
-  :root:not([data-mixdog-mobile-tabs])
+  :root:not([data-cactuscode-mobile-tabs])
     .workbench-side-panel[data-side="left"]
     > .workbench-side-panel-resize:is(:hover, :active, :focus-visible)::after,
-  :root:not([data-mixdog-mobile-tabs])
+  :root:not([data-cactuscode-mobile-tabs])
     .pane-side-dock
     .pane-dock-diff-column:not([hidden])
     ~ .workbench-side-panel[data-side="right"]
     > .workbench-side-panel-resize:is(:hover, :active, :focus-visible)::after {
     background: var(--mx-focus);
   }
-  :root:not([data-mixdog-mobile-tabs]) .pane-split-row > .pane-resize-handle::before {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-split-row > .pane-resize-handle::before {
     left: -6px;
     right: -6px;
   }
   /* The accent: 3px, one pixel either side of the divider's. */
-  :root:not([data-mixdog-mobile-tabs]) .pane-split-row > .pane-resize-handle:is(:hover, .is-dragging)::after,
-  :root:not([data-mixdog-mobile-tabs]) .pane-split-column > .pane-resize-handle:is(:hover, .is-dragging)::after {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-split-row > .pane-resize-handle:is(:hover, .is-dragging)::after,
+  :root:not([data-cactuscode-mobile-tabs]) .pane-split-column > .pane-resize-handle:is(:hover, .is-dragging)::after {
     --pane-handle-line: 3px;
   }
 }
@@ -1589,7 +1589,7 @@ html[data-window-material="mica"][data-mixdog-theme="light"] {
   width: 8px;
   cursor: col-resize;
 }
-html[data-mixdog-mobile-tabs] .sidebar-diff-column {
+html[data-cactuscode-mobile-tabs] .sidebar-diff-column {
   display: none;
 }
 @media (max-width: 760px) {
@@ -1869,7 +1869,7 @@ html[data-mixdog-mobile-tabs] .sidebar-diff-column {
    footer, divided by one hairline; flat like every other row of the joined
    surface. Above 940px only; below it the panel is a fixed overlay sheet. */
 @media (min-width: 941px) {
-  :root:not([data-mixdog-mobile-tabs]) .pane-cell > .bottom-panel:not([data-state="closed"]) {
+  :root:not([data-cactuscode-mobile-tabs]) .pane-cell > .bottom-panel:not([data-state="closed"]) {
     margin: 0;
     border: 0;
     border-top: 1px solid var(--mx-border);
@@ -1878,7 +1878,7 @@ html[data-mixdog-mobile-tabs] .sidebar-diff-column {
     background: var(--mx-sheet-surface);
   }
   /* The open panel owns the cell's bottom corners, not the stack above it. */
-  :root:not([data-mixdog-mobile-tabs])
+  :root:not([data-cactuscode-mobile-tabs])
     .pane-cell[data-bottom-panel-open][data-bottom-panel-open]
     > .pane-surface-stack {
     --no-bottom: 0;

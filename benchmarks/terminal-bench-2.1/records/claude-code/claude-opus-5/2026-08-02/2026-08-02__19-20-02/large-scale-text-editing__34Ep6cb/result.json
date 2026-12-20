@@ -2,7 +2,7 @@
     "id": "e697a82e-4495-40b9-a7f8-f89aceb31ce8",
     "task_name": "terminal-bench/large-scale-text-editing",
     "trial_name": "large-scale-text-editing__34Ep6cb",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/large-scale-text-editing__34Ep6cb",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/large-scale-text-editing__34Ep6cb",
     "task_id": {
         "org": "terminal-bench",
         "name": "large-scale-text-editing",

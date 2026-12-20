@@ -10,7 +10,7 @@ const GUARD_LIFETIME_MS = 5000;
 
 export const BROWSER_HIT_GUARD = `function(token, stop) {
   const view = this.ownerDocument.defaultView;
-  const guards = view.__mixdogHitGuards ||= new Map();
+  const guards = view.__cactuscodeHitGuards ||= new Map();
   if (stop) {
     const guard = guards.get(token);
     if (!guard) return { expired: true };

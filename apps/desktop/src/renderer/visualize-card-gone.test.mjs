@@ -60,7 +60,7 @@ async function mountCards(t, sessions) {
     expose: ['HTMLElement', 'Node', 'Event', 'MouseEvent', 'CustomEvent'],
     rootId: 'root',
   });
-  dom.window.mixdogDesktop = { visualizeCommand: async () => {} };
+  dom.window.cactuscodeDesktop = { visualizeCommand: async () => {} };
   t.after(() => {
     resyncVisualizeStates([]);
     resetVisualizePanelMemory();
@@ -234,7 +234,7 @@ test('a card a later open of its tab in the same turn takes eases out of its row
     expose: ['HTMLElement', 'Node', 'Event', 'MouseEvent', 'CustomEvent'],
     rootId: 'root',
   });
-  dom.window.mixdogDesktop = { visualizeCommand: async () => {} };
+  dom.window.cactuscodeDesktop = { visualizeCommand: async () => {} };
   // The card is 100px; the seat holding it is as tall as what it shows.
   const motion = installHeightMotion(dom.window, (element) =>
     element.classList.contains('transcript-visualize-turn') ? 100 : undefined
@@ -289,7 +289,7 @@ test('ToolVisualizeCards holds agent opens while its turn is still running even 
     expose: ['HTMLElement', 'Node', 'Event', 'MouseEvent', 'CustomEvent'],
     rootId: 'root',
   });
-  dom.window.mixdogDesktop = { visualizeCommand: async () => {} };
+  dom.window.cactuscodeDesktop = { visualizeCommand: async () => {} };
   t.after(() => {
     act(() => root.unmount());
     resetVisualizeCardMemory();
@@ -376,7 +376,7 @@ test('isTrailingTurnTools stops at completed turn boundaries and TrailingTurnKey
     expose: ['HTMLElement', 'Node', 'Event', 'MouseEvent', 'CustomEvent'],
     rootId: 'root',
   });
-  dom.window.mixdogDesktop = { visualizeCommand: async () => {} };
+  dom.window.cactuscodeDesktop = { visualizeCommand: async () => {} };
   t.after(() => {
     act(() => root.unmount());
     resetVisualizeCardMemory();
@@ -472,7 +472,7 @@ test('returning to an evicted session with goneOpens draws the same tiles while 
     rootId: 'root',
   });
   let resolveSnapshot;
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     visualizeCommand: async () => {},
     visualizeState: () =>
       new Promise((resolve) => {
@@ -540,7 +540,7 @@ test('clicking a tile while an evicted session rehydrates waits for state and ac
   });
   let resolveSnapshot;
   const commands = [];
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     visualizeCommand: async (command) => {
       commands.push(command);
     },
@@ -619,7 +619,7 @@ test('failed rehydration mounts transcript tiles without resetting retries or lo
   ]);
   let calls = 0;
   let shouldFail = true;
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     visualizeCommand: async () => {},
     visualizeState: () => {
       calls += 1;
@@ -712,7 +712,7 @@ test('a failed panel-state reload never draws an existing tab tile as closed and
   const commands = [];
   let failReload = true;
   let reloadCalls = 0;
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     visualizeCommand: async (cmd) => {
       commands.push(cmd);
     },
@@ -782,7 +782,7 @@ test('cold start: before any subscriber starts hydration, an existing tab commit
   let resolveInitial;
   let hydrateCalls = 0;
   const commands = [];
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     onVisualizeChanged: () => () => {},
     visualizeCommand: async (cmd) => {
       commands.push(cmd);
@@ -869,7 +869,7 @@ test('cold start: a tab that actually is closed transitions to closed only after
   const sessionId = 'cold-start-closed';
   const goneOpen = openItem('o-cold-closed', 'v9', TARGET, 200, 'Gone Tab');
   let resolveInitial;
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     onVisualizeChanged: () => () => {},
     visualizeCommand: async () => {},
     visualizeState: () =>

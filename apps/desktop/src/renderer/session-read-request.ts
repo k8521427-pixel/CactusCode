@@ -14,7 +14,7 @@ const MAX_SESSION_READ_ATTEMPTS = 3;
 
 /** The core-direct desktop activates committed views through setVisibleSessions. The relay shim retains its view-sync path. */
 export function usesVisibleSessionActivation(): boolean {
-  return !isRemoteHostRenderer() && typeof window.mixdogDesktop?.previewSession === 'function';
+  return !isRemoteHostRenderer() && typeof window.cactuscodeDesktop?.previewSession === 'function';
 }
 
 const previewsInFlight = new Map<string, Promise<boolean>>();
@@ -26,7 +26,7 @@ export function previewSessionTranscript(sessionId: string): Promise<boolean> {
   if (defaultSessionLaneStore.get(sessionId)) return Promise.resolve(true);
   const pending = previewsInFlight.get(sessionId);
   if (pending) return pending;
-  const read = window.mixdogDesktop?.previewSession;
+  const read = window.cactuscodeDesktop?.previewSession;
   if (!read) return Promise.resolve(false);
   let timer = 0;
   let cancelled = false;
@@ -83,7 +83,7 @@ function laneHasTranscript(sessionId: string): boolean {
  *  cached from before the session was shown is not current until a frame says so: the delivered frame is asked for too. */
 export function recoverCachedSessionFrame(sessionId: string): void {
   if (!defaultSessionLaneStore.liveSessionIds().has(sessionId)) {
-    window.mixdogDesktop?.resyncSessionState?.(sessionId, { cachedOnly: true });
+    window.cactuscodeDesktop?.resyncSessionState?.(sessionId, { cachedOnly: true });
   }
 }
 
@@ -150,7 +150,7 @@ function holdRead(state: ReadState, signal: AbortSignal | undefined): void {
   );
 }
 
-type SessionReader = NonNullable<NonNullable<typeof window.mixdogDesktop>['prefetchSession']>;
+type SessionReader = NonNullable<NonNullable<typeof window.cactuscodeDesktop>['prefetchSession']>;
 
 async function fetchSessionWithRetries(
   sessionId: string,
@@ -197,7 +197,7 @@ async function fetchSessionWithRetries(
     if (accepted) {
       if (!authoritativeLane(sessionId)) {
         try {
-          window.mixdogDesktop?.resyncSessionState?.(sessionId);
+          window.cactuscodeDesktop?.resyncSessionState?.(sessionId);
         } catch {
           // A closed bridge remains recoverable through the pane's Retry UI.
         }
@@ -246,7 +246,7 @@ export function requestSessionRead(
       ? inFlight
       : inFlight.then((accepted) => accepted || requestSessionRead(sessionId, { refresh, signal }));
   }
-  const readSession = window.mixdogDesktop?.prefetchSession;
+  const readSession = window.cactuscodeDesktop?.prefetchSession;
   if (typeof readSession !== 'function') return Promise.resolve(false);
   defaultSessionLaneStore.start();
   const traceId = beginSessionReadTrace(sessionId);

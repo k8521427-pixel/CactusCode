@@ -121,7 +121,7 @@ test('terminal command requests are delivered to the active tab', () => {
 test('shell profiles distinguish failed, empty-ready and ready, and a failure retries', async () => {
   const previous = globalThis.window;
   let answer;
-  globalThis.window = { mixdogDesktop: { termProfiles: () => answer() } };
+  globalThis.window = { cactuscodeDesktop: { termProfiles: () => answer() } };
   try {
     answer = () => Promise.reject(new Error('ipc'));
     assert.deepEqual(await loadShellProfiles(), { status: 'failed' });

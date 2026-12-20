@@ -2,7 +2,7 @@
 // row menu of an agent's model), taken once by the built-in list, which also hears of a request made while it is up.
 import type { BuiltInFeatureId } from './built-in-feature-registry';
 
-const REQUESTED_EVENT = 'mixdog:open-built-in-feature';
+const REQUESTED_EVENT = 'cactuscode:open-built-in-feature';
 let requested: BuiltInFeatureId | null = null;
 
 export function requestBuiltInFeature(id: BuiltInFeatureId): void {

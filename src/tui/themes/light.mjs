@@ -23,9 +23,9 @@ export const lightPalette = {
   claude: 'rgb(9,105,218)', // lightBlue #0969da (signature accent)
   logo: 'rgb(9,105,218)', // welcome banner — high-contrast on white
   claudeShimmer: 'rgb(84,153,237)',
-  mixdogOrange: 'rgb(9,105,218)',
-  mixdogAmber: 'rgb(84,153,237)',
-  mixdogIvory: 'rgb(32,32,32)',
+  cactuscodeOrange: 'rgb(9,105,218)',
+  cactuscodeAmber: 'rgb(84,153,237)',
+  cactuscodeIvory: 'rgb(32,32,32)',
   spinnerGlyph: 'rgb(9,105,218)',
   spinnerText: 'rgb(9,105,218)',
   spinnerShimmer: 'rgb(84,153,237)',

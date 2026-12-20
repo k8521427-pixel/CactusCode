@@ -229,8 +229,8 @@ const scriptHash = sha256(await readFile(fileURLToPath(import.meta.url)));
 const desktopDir = fileURLToPath(new URL('../', import.meta.url));
 const buildDir = fileURLToPath(new URL('../build/', import.meta.url));
 const winCachePath = `${desktopDir}.cache/brand-icons-win.json`;
-const winIcoPath = `${buildDir}mixdog.ico`;
-const winPngPath = `${buildDir}mixdog.png`;
+const winIcoPath = `${buildDir}cactuscode.ico`;
+const winPngPath = `${buildDir}cactuscode.png`;
 
 async function canSkipWindowsGeneration() {
   if (!winOnly || force) return false;
@@ -239,14 +239,14 @@ async function canSkipWindowsGeneration() {
     const cached = JSON.parse(await readFile(winCachePath, 'utf8'));
     if (cached.schemaVersion !== 1 || cached.scriptHash !== scriptHash) return false;
     const [icoBytes, pngBytes] = await Promise.all([readFile(winIcoPath), readFile(winPngPath)]);
-    return cached.outputs?.['mixdog.ico'] === sha256(icoBytes) && cached.outputs?.['mixdog.png'] === sha256(pngBytes);
+    return cached.outputs?.['cactuscode.ico'] === sha256(icoBytes) && cached.outputs?.['cactuscode.png'] === sha256(pngBytes);
   } catch {
     return false;
   }
 }
 
 if (await canSkipWindowsGeneration()) {
-  console.log('BRAND_ICONS=Mixdog; WIN_ONLY=1; CACHED=1');
+  console.log('BRAND_ICONS=CactusCode; WIN_ONLY=1; CACHED=1');
   process.exit(0);
 }
 
@@ -283,8 +283,8 @@ try {
         schemaVersion: 1,
         scriptHash,
         outputs: {
-          'mixdog.ico': sha256(icoBuffer),
-          'mixdog.png': sha256(png256Buffer),
+          'cactuscode.ico': sha256(icoBuffer),
+          'cactuscode.png': sha256(png256Buffer),
         },
       },
       null,
@@ -294,7 +294,7 @@ try {
 } catch {}
 
 if (winOnly) {
-  console.log(`BRAND_ICONS=Mixdog; ICO_BYTES=${offset}; WIN_ONLY=1`);
+  console.log(`BRAND_ICONS=CactusCode; ICO_BYTES=${offset}; WIN_ONLY=1`);
   process.exit(0);
 }
 
@@ -370,6 +370,6 @@ if (hasMobile) {
     encodePng(1024, renderIcon(1024, { shape: 'full' }), true)
   );
 }
-await writeFile(`${publicDir}mixdog-192.png`, encodePng(192, renderIcon(192, { shape: 'full' }), true));
-await writeFile(`${publicDir}mixdog-512.png`, encodePng(512, renderIcon(512, { shape: 'full' }), true));
-console.log(`BRAND_ICONS=Mixdog; ICO_BYTES=${offset}; ICNS_BYTES=${icnsBody.length + 8}`);
+await writeFile(`${publicDir}cactuscode-192.png`, encodePng(192, renderIcon(192, { shape: 'full' }), true));
+await writeFile(`${publicDir}cactuscode-512.png`, encodePng(512, renderIcon(512, { shape: 'full' }), true));
+console.log(`BRAND_ICONS=CactusCode; ICO_BYTES=${offset}; ICNS_BYTES=${icnsBody.length + 8}`);

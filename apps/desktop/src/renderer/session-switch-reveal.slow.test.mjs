@@ -414,7 +414,7 @@ test('a saved tool summary split across history pages opens at full width withou
     const { core, ws, settle } = window.rig;
     core.seed('A', 6);
     core.prompt('B');
-    core.tool('B', 'skill', { name: 'Skill', input: { name: 'mixdog-tests' } });
+    core.tool('B', 'skill', { name: 'Skill', input: { name: 'cactuscode-tests' } });
     for (let i = 0; i < 40; i++) core.tool('B', `read-${i}`);
     core.reply('B');
     core.end('B');
@@ -435,7 +435,7 @@ test('a saved tool summary split across history pages opens at full width withou
     };
   });
   assert.ok(result.visible);
-  assert.match(result.label, /mixdog-tests.*40/);
+  assert.match(result.label, /cactuscode-tests.*40/);
   assert.deepEqual(result.animations, [], 'restored tools must not push the summary to the right');
 });
 

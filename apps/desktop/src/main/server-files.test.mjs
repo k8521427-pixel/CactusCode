@@ -112,7 +112,7 @@ test('a preview refuses a server file size that is not a non-negative integer', 
     const server = hostile({ statProjectFileIn: { size, mtimeMs: 1 }, serverFileReadRange: () => assert.fail('read') });
     const previews = createServerFilePreviews({ session, invoke: server.invoke });
     const { url } = previews.register('/srv', 'a.png', 'v1');
-    const response = await handlers.get('mixdog-media')(new Request(url));
+    const response = await handlers.get('cactuscode-media')(new Request(url));
     assert.equal(response.status, 502, String(size));
     assert.match(await response.text(), /invalid response: the file size/);
     previews.dispose();
@@ -249,7 +249,7 @@ test('a converted server preview whose file the cache evicted is converted again
   };
   const previews = createServerFilePreviews({ session, invoke });
   const { url } = previews.register('/cache', 'a.pdf', '1:5', { regenerate });
-  const head = (headers) => handlers.get('mixdog-media')(new Request(url, { method: 'HEAD', headers }));
+  const head = (headers) => handlers.get('cactuscode-media')(new Request(url, { method: 'HEAD', headers }));
   const before = await head();
   assert.equal(before.status, 200);
   present.delete('/cache/a.pdf');
@@ -268,7 +268,7 @@ test('a converted server preview whose file the cache evicted is converted again
   assert.equal((await head({ 'if-none-match': before.headers.get('etag') })).status, 200);
   assert.equal((await head({ 'if-none-match': etag })).status, 304);
   const plain = previews.register('/cache', 'gone.pdf', 'v1');
-  assert.equal((await handlers.get('mixdog-media')(new Request(plain.url, { method: 'HEAD' }))).status, 404);
+  assert.equal((await handlers.get('cactuscode-media')(new Request(plain.url, { method: 'HEAD' }))).status, 404);
   previews.dispose();
 });
 
@@ -299,7 +299,7 @@ test('reads whose misses arrive one after another convert once, and a source sav
       return { path: '/cache/a.pdf', ...converted };
     },
   });
-  const head = () => handlers.get('mixdog-media')(new Request(url, { method: 'HEAD' }));
+  const head = () => handlers.get('cactuscode-media')(new Request(url, { method: 'HEAD' }));
   const first = head();
   const second = head();
   await new Promise((done) => setTimeout(done, 5));
@@ -346,7 +346,7 @@ test('a delayed successful stat of the replaced file is not served as the size o
   const { url } = previews.register('/cache', 'a.pdf', '1:5', {
     regenerate: async () => ({ path: '/cache/b.pdf', mtimeMs: 1, size: 5 }),
   });
-  const head = () => handlers.get('mixdog-media')(new Request(url, { method: 'HEAD' }));
+  const head = () => handlers.get('cactuscode-media')(new Request(url, { method: 'HEAD' }));
   const delayed = head();
   await new Promise((done) => setTimeout(done, 5));
   const regenerated = await head();
@@ -388,7 +388,7 @@ test('a slow reader follows any number of regenerations by others and is never a
       return { path: `/cache/g${conversions}.pdf`, mtimeMs: 1, size: 5 };
     },
   });
-  const head = () => handlers.get('mixdog-media')(new Request(url, { method: 'HEAD' }));
+  const head = () => handlers.get('cactuscode-media')(new Request(url, { method: 'HEAD' }));
   holdNext = true;
   const slow = head();
   await new Promise((done) => setTimeout(done, 5));

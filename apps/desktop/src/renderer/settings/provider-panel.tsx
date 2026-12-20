@@ -330,7 +330,7 @@ function useKeychainRefresh(run: PanelContext['run']) {
     const onFocus = refresh(true);
     // The core publishes the `providerSetup` section whenever the setup (keyring state included) changes
     // (desktop-services.md §15 P8); a change reads it into the panel. No timer.
-    const sections = sectionStoreFor(window.mixdogDesktop);
+    const sections = sectionStoreFor(window.cactuscodeDesktop);
     const stopCadence = sections?.subscribe('providerSetup', poll) ?? (() => undefined);
     // Ask the owning daemon for a passive keyring check when returning to the window.
     window.addEventListener('focus', onFocus);

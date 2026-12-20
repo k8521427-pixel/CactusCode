@@ -1,15 +1,15 @@
 // A crate's own test features, for a crate whose tests take them from the invocation instead of a dev-dependency on
-// itself: `test-features = [...]` under [package.metadata.mixdog] of native/core/crates/<crate>/Cargo.toml
+// itself: `test-features = [...]` under [package.metadata.cactuscode] of native/core/crates/<crate>/Cargo.toml
 // (scripts/rust-core/unify-test-features.py writes it; cargo-gate.ps1 reads the same line).
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-/** The features listed by `test-features` in the [package.metadata.mixdog] table of a manifest's text. */
+/** The features listed by `test-features` in the [package.metadata.cactuscode] table of a manifest's text. */
 export function ownTestFeaturesOf(manifestText) {
   let inTable = false;
   for (const line of manifestText.split(/\r?\n/)) {
     if (/^\s*\[/.test(line)) {
-      inTable = line.trim() === '[package.metadata.mixdog]';
+      inTable = line.trim() === '[package.metadata.cactuscode]';
       continue;
     }
     const match = inTable && /^test-features\s*=\s*\[([^\]]*)\]/.exec(line);

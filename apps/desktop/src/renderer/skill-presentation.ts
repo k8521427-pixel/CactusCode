@@ -15,7 +15,7 @@ const DESCRIPTIONS: Record<string, () => string> = {
   'memory-management': () => t('Manage saved user preferences and constraints.'),
   'local-provider': () => t('Download and run AI models on this device.'),
   setup: () => t('Configure models, tools, and application settings.'),
-  'setup-guide': () => t('Guide first setup and explain Mixdog concepts.'),
+  'setup-guide': () => t('Guide first setup and explain CactusCode concepts.'),
   'skill-creator': () => t('Create, review, and improve reusable skills.'),
   'code-tidy': () => t('Format, lint, and tidy code across languages.'),
   'test-suite': () => t('Write, run, and maintain tests without overloading your machine.'),

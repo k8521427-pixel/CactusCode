@@ -22,7 +22,7 @@ const port = await new Promise((resolve) => {
 const failures = [];
 for (const ending of ['login-clean', 'login-crash']) {
   await withTempWorkspace(
-    `mixdog-login-persistence-${ending}-`,
+    `cactuscode-login-persistence-${ending}-`,
     async (staging) => {
       const entry = join(staging, 'login-persistence.mjs');
       await bundleElectronEntry({
@@ -31,9 +31,9 @@ for (const ending of ['login-clean', 'login-crash']) {
       });
       for (const phase of ['warm', ending, 'check', 'signed-out']) {
         const env = electronProcessEnv({
-          MIXDOG_LOGIN_PERSISTENCE_ROOT: join(staging, 'profile'),
-          MIXDOG_LOGIN_PERSISTENCE_PHASE: phase,
-          MIXDOG_LOGIN_PERSISTENCE_PORT: String(port),
+          CACTUSCODE_LOGIN_PERSISTENCE_ROOT: join(staging, 'profile'),
+          CACTUSCODE_LOGIN_PERSISTENCE_PHASE: phase,
+          CACTUSCODE_LOGIN_PERSISTENCE_PORT: String(port),
         });
         const child = spawnElectron(entry, { env });
         const code = await waitForChildExit(child, {

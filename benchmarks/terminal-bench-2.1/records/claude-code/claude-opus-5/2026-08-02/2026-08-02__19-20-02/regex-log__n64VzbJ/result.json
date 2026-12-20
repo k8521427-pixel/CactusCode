@@ -2,7 +2,7 @@
     "id": "56210ddb-9f0d-4c9d-b21d-5dfd3fd3c636",
     "task_name": "terminal-bench/regex-log",
     "trial_name": "regex-log__n64VzbJ",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/regex-log__n64VzbJ",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/regex-log__n64VzbJ",
     "task_id": {
         "org": "terminal-bench",
         "name": "regex-log",

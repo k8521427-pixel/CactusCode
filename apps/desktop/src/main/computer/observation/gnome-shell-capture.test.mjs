@@ -78,7 +78,7 @@ test('no display id is the whole stage; an unknown one and an empty frame are ca
   );
   await assert.rejects(
     captureGnomeShellSource({ kind: 'window', handle: 5n }, { width: 1, height: 1 }, async () => Buffer.from('0x0')),
-    /capture_source_unavailable: the Mixdog GNOME helper returned an empty image/
+    /capture_source_unavailable: the CactusCode GNOME helper returned an empty image/
   );
 });
 
@@ -88,7 +88,7 @@ test('a window is its shell id; a helper failure names the cause and a sign-out 
   assert.deepEqual(window.targets, [{ kind: 'window', id: 3752752537n }]);
   await assert.rejects(
     captureGnomeShellSource({ kind: 'window', handle: 1n }, { width: 1, height: 1 }, async () => {
-      throw new Error('GDBus.Error:io.mixdog.Windows.Error: no window with id 1');
+      throw new Error('GDBus.Error:io.cactuscode.Windows.Error: no window with id 1');
     }),
     /^Error: capture_source_unavailable: .*no window with id 1.*sign out and in once/
   );

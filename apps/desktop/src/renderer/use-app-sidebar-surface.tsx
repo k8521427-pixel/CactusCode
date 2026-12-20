@@ -143,7 +143,7 @@ function useSidebarProjectActions({
   const [revealedProject, setRevealedProject] = useState({ path: '', nonce: 0 });
   const onProjectAddedRef = useRef<((path: string) => void) | null>(null);
   const projectsCreate = useStableEvent(async (path: string, name?: string) => {
-    const host = window.mixdogDesktop;
+    const host = window.cactuscodeDesktop;
     if (!host) throw new Error('Desktop bridge is unavailable.');
     await host.addProject(path);
     if (name) await host.renameProject(path, name);
@@ -161,7 +161,7 @@ function useSidebarProjectActions({
   const projectsRemove = useStableEvent((path: string) => void removeProject(path));
   const projectsChooseFolder = useCallback(
     // Remote surfaces browse the host in-app (ProjectListSection), never the OS chooser.
-    async () => (isRemoteHostRenderer() ? null : ((await window.mixdogDesktop?.chooseProject()) ?? null)),
+    async () => (isRemoteHostRenderer() ? null : ((await window.cactuscodeDesktop?.chooseProject()) ?? null)),
     []
   );
   const projectsMemoryControl = useCallback<
@@ -169,7 +169,7 @@ function useSidebarProjectActions({
   >(
     async (input) =>
       (
-        await window.mixdogDesktop.invokeCapability({
+        await window.cactuscodeDesktop.invokeCapability({
           capability: 'memoryControl',
           args: [input],
         })

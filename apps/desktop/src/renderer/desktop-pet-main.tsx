@@ -1,6 +1,6 @@
 // The desktop pet window's renderer (desktop-pet.html). It draws the shared
 // pet (skin-companion-pet.tsx) from the view main relays, and hands every
-// action back to main through the pet window's own preload (`mixdogPet`).
+// action back to main through the pet window's own preload (`cactuscodePet`).
 import './process-shim';
 import './desktop/01-tokens.css';
 import './desktop/16-overlays.css';
@@ -22,7 +22,7 @@ import { initUiLanguage, t } from './i18n';
 import { CompanionPet, focusPet, setPetKeyboardUse, trackPetKeyboardUse } from './skin-companion-pet';
 import type { CompanionBubble } from './skin-companion-model';
 
-const pet = (window as unknown as { mixdogPet: DesktopPetBridge }).mixdogPet;
+const pet = (window as unknown as { cactuscodePet: DesktopPetBridge }).cactuscodePet;
 
 /** A face as a mascot: a picture that cannot be read shows the agent's own
  *  mascot look in its place (usePetPicture). */

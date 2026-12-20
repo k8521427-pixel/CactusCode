@@ -146,11 +146,11 @@ test('a gradient-marked shape is saved as a native gradFill without an outline, 
   );
   const shape = (name, fill) =>
     `<p:sp><p:nvSpPr><p:cNvPr id="2" name="${name}"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="100" cy="100"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom>${fill}<a:ln w="12700"><a:solidFill><a:srgbClr val="0B1B2B"/></a:solidFill></a:ln></p:spPr><p:txBody><a:bodyPr/><a:p/></p:txBody></p:sp>`;
-  const xml = `<p:spTree>${shape(`mixdog-gradient:${spec}`, '<a:solidFill><a:srgbClr val="0B1B2B"/></a:solidFill>')}${shape('Plain', '<a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill>')}</p:spTree>`;
+  const xml = `<p:spTree>${shape(`cactuscode-gradient:${spec}`, '<a:solidFill><a:srgbClr val="0B1B2B"/></a:solidFill>')}${shape('Plain', '<a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill>')}</p:spTree>`;
   const { xml: out, changed } = nativeGradients(xml);
   assert.equal(changed, 1);
   assert.match(out, /name="Gradient"/);
-  assert.doesNotMatch(out, /mixdog-gradient:/);
+  assert.doesNotMatch(out, /cactuscode-gradient:/);
   assert.match(
     out,
     /<\/a:prstGeom><a:gradFill rotWithShape="1"><a:gsLst><a:gs pos="0"><a:srgbClr val="0B1B2B"\/><\/a:gs><a:gs pos="100000"><a:srgbClr val="1F3A5F"><a:alpha val="40000"\/><\/a:srgbClr><\/a:gs><\/a:gsLst><a:lin ang="5400000" scaled="0"\/><\/a:gradFill><a:ln><a:noFill\/><\/a:ln><\/p:spPr>/

@@ -54,7 +54,7 @@ type PetApi = Pick<
 >;
 
 function petApi(): PetApi | null {
-  const api = (window as unknown as { mixdogDesktop?: PetApi }).mixdogDesktop;
+  const api = (window as unknown as { cactuscodeDesktop?: PetApi }).cactuscodeDesktop;
   if (!api?.getDesktopPetConfig || !api.publishDesktopPet) return null;
   // Desktop only: this PC's app window, never a server window, the phone or the web app.
   if (isRemoteHostRenderer() || isSshConnectionWindow() || isMobileRemoteSurface()) return null;
@@ -72,7 +72,7 @@ function setConfig(next: DesktopPetConfig) {
 
 /** The skin's old corner-mascot flag, read once: the overlay is off by default
  *  (main), so only an explicit 'on' carries over, as a stored on. */
-const LEGACY_BUDDY_KEY = 'mixdog.desktop.skin-buddy.v1';
+const LEGACY_BUDDY_KEY = 'cactuscode.desktop.skin-buddy.v1';
 
 async function migrateLegacyPetSetting(api: PetApi): Promise<void> {
   let stored: string | null = null;
@@ -348,8 +348,8 @@ function composerTheme(element: Element): DesktopPetTheme {
     const value = style.getPropertyValue(name).trim();
     if (value) vars[name] = value;
   }
-  // Light themes mark <html data-mixdog-theme="light"> (01-tokens.css); every other is dark.
-  const scheme = document.documentElement.dataset.mixdogTheme === 'light' ? 'light' : 'dark';
+  // Light themes mark <html data-cactuscode-theme="light"> (01-tokens.css); every other is dark.
+  const scheme = document.documentElement.dataset.cactuscodeTheme === 'light' ? 'light' : 'dark';
   return { scheme, vars };
 }
 
@@ -731,7 +731,7 @@ export function DesktopPetPublisher({
  *  uses (mixy-first.tsx): the overlay appears only with it. Unknown (not read
  *  yet) sends nothing; main starts from "no". */
 function PetAvailability() {
-  const created = useMixyCreated(window.mixdogDesktop);
+  const created = useMixyCreated(window.cactuscodeDesktop);
   useEffect(() => {
     if (created !== null) petApi()?.publishDesktopPetAvailable?.(created);
   }, [created]);

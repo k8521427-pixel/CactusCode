@@ -35,7 +35,7 @@ function page(t, body, url = undefined) {
   assert.equal(window.eval(visualizeFeedbackScriptFor('window.__panel')), true);
   // A second injection (a re-attach on the same page) is a no-op.
   assert.equal(window.eval(visualizeFeedbackScriptFor('window.__panel')), true);
-  const api = window.__mixdogVisualizeFeedback;
+  const api = window.__cactuscodeVisualizeFeedback;
   const click = (node) => node.dispatchEvent(new window.MouseEvent('click', { bubbles: true, cancelable: true }));
   const frames = () => new Promise((resolve) => setTimeout(resolve, 80));
   /** The element the page reports under a point. */
@@ -73,7 +73,7 @@ test('the page script announces itself and stays out of a top-level window', asy
   ]);
   // The default selected style is the first (lowest-priority) sheet, zero specificity.
   const style = document.head.firstElementChild;
-  assert.equal(style.getAttribute('data-mixdog-visualize'), '');
+  assert.equal(style.getAttribute('data-cactuscode-visualize'), '');
   assert.match(style.textContent, /:where\(\[data-choice\]\[data-choice-selected\]\)/);
 
   const top = new JSDOM('<p>x</p>', { runScripts: 'outside-only' });
@@ -933,8 +933,8 @@ test('the page scrolls over nested boxes: their overscroll containment is releas
     '<div class="dialog-body" style="overflow:auto;overscroll-behavior:contain">x</div>'
   );
   await frames();
-  const css = [...document.querySelectorAll('style[data-mixdog-visualize]')].map((node) => node.textContent).join('\n');
-  assert.match(css, /@layer mixdog-visualize-scroll\{body \*\{overscroll-behavior:auto!important\}\}/);
+  const css = [...document.querySelectorAll('style[data-cactuscode-visualize]')].map((node) => node.textContent).join('\n');
+  assert.match(css, /@layer cactuscode-visualize-scroll\{body \*\{overscroll-behavior:auto!important\}\}/);
 });
 
 test('a remote pane page carries the script first in its head', () => {

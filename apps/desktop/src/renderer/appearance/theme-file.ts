@@ -1,4 +1,4 @@
-// Theme files (Settings → Theme): the mixdog-theme/v1 format, read and
+// Theme files (Settings → Theme): the cactuscode-theme/v1 format, read and
 // checked without touching the DOM. The ROLES are the public contract; how a
 // role lands on the app's --mx-* tokens is private to theme-tokens.ts.
 import { contrastRatio, fitInk, TEXT_CONTRAST } from '../skin-color';
@@ -15,7 +15,7 @@ import {
   type Wash,
   WASHES,
 } from './reading-surfaces';
-import schema from './schema/mixdog-theme/v1.json';
+import schema from './schema/cactuscode-theme/v1.json';
 import { paintedTokens } from './theme-tokens';
 
 export type Appearance = 'dark' | 'light';
@@ -187,7 +187,7 @@ export function parseThemeFile(text: string): ThemeParseResult {
   const unknown = Object.keys(data).filter((key) => !TOP_KEYS.has(key));
 
   if (data.$schema !== undefined) {
-    const match = typeof data.$schema === 'string' ? /mixdog-theme\/v(\d+)(?:\.json)?$/.exec(data.$schema) : null;
+    const match = typeof data.$schema === 'string' ? /cactuscode-theme\/v(\d+)(?:\.json)?$/.exec(data.$schema) : null;
     if (match?.[1] !== '1') return fail('version', String(data.$schema));
   }
   const name = typeof data.name === 'string' ? data.name.trim() : '';
@@ -474,7 +474,7 @@ export function resolveTheme(theme: ParsedTheme, appMode: Appearance): ResolvedT
 }
 
 /** A starter file: the built-in theme as {dark, light} pairs, pointing at the schema. */
-export function builtinThemeFile(name = 'Mixdog'): string {
+export function builtinThemeFile(name = 'CactusCode'): string {
   const roles = Object.fromEntries(
     THEME_ROLES.map((role) => [role, { dark: BUILTIN_ROLES.dark[role], light: BUILTIN_ROLES.light[role] }])
   );
@@ -487,5 +487,5 @@ export function themeFileName(name: string): string {
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, '-')
     .replace(/^-+|-+$/g, '');
-  return `${slug || 'theme'}.mixdog-theme.json`;
+  return `${slug || 'theme'}.cactuscode-theme.json`;
 }

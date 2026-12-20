@@ -348,7 +348,7 @@ async function run() {
   }
 
   const message = 'CDP lifecycle integration passed (12 navigation/detach/tab-close cycles + WebAuthn suppression)\n';
-  if (process.env.MIXDOG_BROWSER_INTEGRATION_LOG) appendFileSync(process.env.MIXDOG_BROWSER_INTEGRATION_LOG, message);
+  if (process.env.CACTUSCODE_BROWSER_INTEGRATION_LOG) appendFileSync(process.env.CACTUSCODE_BROWSER_INTEGRATION_LOG, message);
   console.log(message);
 }
 app.on('window-all-closed', () => {

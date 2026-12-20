@@ -1,7 +1,7 @@
 import type { BrowserWindow, NativeImage } from 'electron';
 
 export const schemaVersion = 1;
-export const captureTitle = `Mixdog Capture ${process.pid}`;
+export const captureTitle = `CactusCode Capture ${process.pid}`;
 export const targetSize = { width: 1_113, height: 687 };
 const captureStepTimeoutMs = 5_000;
 /** The left rail's Sessions view button while the session sidebar is
@@ -295,12 +295,12 @@ export async function readDesktopAssertions(window: BrowserWindow): Promise<Live
 
 export async function readSettingsPlacement(window: BrowserWindow): Promise<SettingsPlacementAssertions> {
   return window.webContents.executeJavaScript(`(() => {
-    const layer = document.querySelector('.mixdog-settings-layer');
-    const dialog = layer?.querySelector('.mixdog-settings');
-    const rail = dialog?.querySelector('.mixdog-settings__rail');
-    const pane = dialog?.querySelector('.mixdog-settings__panel');
-    const header = dialog?.querySelector('.mixdog-settings__header');
-    const close = dialog?.querySelector('.mixdog-settings__close');
+    const layer = document.querySelector('.cactuscode-settings-layer');
+    const dialog = layer?.querySelector('.cactuscode-settings');
+    const rail = dialog?.querySelector('.cactuscode-settings__rail');
+    const pane = dialog?.querySelector('.cactuscode-settings__panel');
+    const header = dialog?.querySelector('.cactuscode-settings__header');
+    const close = dialog?.querySelector('.cactuscode-settings__close');
     const firstRailButton = rail?.querySelector('button');
     if (!(layer instanceof HTMLElement) || !(dialog instanceof HTMLElement)
       || !(rail instanceof HTMLElement) || !(pane instanceof HTMLElement)
@@ -335,7 +335,7 @@ export async function readSettingsPlacement(window: BrowserWindow): Promise<Sett
     const tolerance = 1;
     const backdropColor = layerStyle.backgroundColor;
     const populatedRowCount = dialog.querySelectorAll(
-      '.mixdog-settings__row, .settings-form-row, .settings-resource',
+      '.cactuscode-settings__row, .settings-form-row, .settings-resource',
     ).length;
     return {
       viewport: { width: innerWidth, height: innerHeight },
@@ -375,12 +375,12 @@ export async function readSettingsPlacement(window: BrowserWindow): Promise<Sett
 
 export async function readPhoneSettingsAssertions(window: BrowserWindow): Promise<SettingsPhoneAssertions> {
   return window.webContents.executeJavaScript(`(async () => {
-    const layer = document.querySelector('.mixdog-settings-layer');
-    const dialog = layer?.querySelector('.mixdog-settings');
-    const rail = dialog?.querySelector('.mixdog-settings__rail');
-    const pane = dialog?.querySelector('.mixdog-settings__panel');
-    const body = dialog?.querySelector('.mixdog-settings__body');
-    const close = dialog?.querySelector('.mixdog-settings__close');
+    const layer = document.querySelector('.cactuscode-settings-layer');
+    const dialog = layer?.querySelector('.cactuscode-settings');
+    const rail = dialog?.querySelector('.cactuscode-settings__rail');
+    const pane = dialog?.querySelector('.cactuscode-settings__panel');
+    const body = dialog?.querySelector('.cactuscode-settings__body');
+    const close = dialog?.querySelector('.cactuscode-settings__close');
     if (!(layer instanceof HTMLElement) || !(dialog instanceof HTMLElement)
       || !(rail instanceof HTMLElement) || !(pane instanceof HTMLElement)
       || !(body instanceof HTMLElement) || !(close instanceof HTMLElement)) {
@@ -403,7 +403,7 @@ export async function readPhoneSettingsAssertions(window: BrowserWindow): Promis
       button.click();
       await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       const rows = Array.from(body.querySelectorAll(
-        '.mixdog-settings__row, .settings-form-row, .settings-resource',
+        '.cactuscode-settings__row, .settings-form-row, .settings-resource',
       )).filter((element) => element instanceof HTMLElement && visible(element));
       let categoryControlsContained = true;
       let categoryControlsRightAligned = true;
@@ -502,7 +502,7 @@ export async function readLightThemeAssertions(window: BrowserWindow): Promise<L
     const activeTab = document.querySelector('.workspace-tab.active');
     if (!(icon instanceof HTMLElement) || !(activeTab instanceof HTMLElement)) {
       return {
-        theme: root.dataset.mixdogTheme || '',
+        theme: root.dataset.cactuscodeTheme || '',
         colorScheme: getComputedStyle(root).colorScheme,
         railIconColor: '', iconTokenColor: '', activeTabColor: '', textTokenColor: '',
         railIconMatchesToken: false, activeTabMatchesToken: false,
@@ -522,7 +522,7 @@ export async function readLightThemeAssertions(window: BrowserWindow): Promise<L
     const iconTokenColor = resolveColor('--mx-text');
     const textTokenColor = resolveColor('--mx-text');
     return {
-      theme: root.dataset.mixdogTheme || '',
+      theme: root.dataset.cactuscodeTheme || '',
       colorScheme: getComputedStyle(root).colorScheme,
       railIconColor,
       iconTokenColor,
@@ -537,7 +537,7 @@ export async function readLightThemeAssertions(window: BrowserWindow): Promise<L
 export async function readModalStackAssertions(window: BrowserWindow): Promise<ModalStackAssertions> {
   return window.webContents.executeJavaScript(`(() => {
     const toast = document.querySelector('.mx-toast-region');
-    const modal = document.querySelector('.mixdog-settings-layer');
+    const modal = document.querySelector('.cactuscode-settings-layer');
     if (!(toast instanceof HTMLElement) || !(modal instanceof HTMLElement)) {
       return {
         toastParentIsBody: false, toastVisible: false, toastOutsideInertTree: false,

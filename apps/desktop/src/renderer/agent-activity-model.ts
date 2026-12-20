@@ -260,7 +260,7 @@ export function startAgentPool(store: AgentPoolStore): void {
   void sections.ready().then(publish);
 }
 
-export function preloadAgentPool(host: DesktopApi | undefined = window.mixdogDesktop): void {
+export function preloadAgentPool(host: DesktopApi | undefined = window.cactuscodeDesktop): void {
   startAgentPool(agentPoolStore(host));
 }
 
@@ -704,7 +704,7 @@ const FALLBACK_KIND_PLACES = new Map<string, number>();
 let nextAgentPlaceSeq = 0;
 
 function hostPlaces<T>(byHost: WeakMap<object, Map<string, T>>, fallback: Map<string, T>): Map<string, T> {
-  const host = globalThis.window?.mixdogDesktop;
+  const host = globalThis.window?.cactuscodeDesktop;
   if (!host || typeof host !== 'object') return fallback;
   let places = byHost.get(host);
   if (!places) {

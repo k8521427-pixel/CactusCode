@@ -12,8 +12,8 @@ import { CredentialVault } from './credential-vault';
 import { createPartitionSignIns } from './host-foundation';
 import { BrowserProfileImportService } from './profile-import';
 
-const directory = process.env.MIXDOG_LOGIN_PERSISTENCE_ROOT;
-const phase = process.env.MIXDOG_LOGIN_PERSISTENCE_PHASE;
+const directory = process.env.CACTUSCODE_LOGIN_PERSISTENCE_ROOT;
+const phase = process.env.CACTUSCODE_LOGIN_PERSISTENCE_PHASE;
 if (!directory || !['warm', 'login-clean', 'login-crash', 'check', 'signed-out'].includes(phase || '')) {
   throw new Error('The login persistence fixture requires an isolated directory and an explicit phase.');
 }
@@ -33,18 +33,18 @@ function startSite(): Promise<{ origin: string; close(): void }> {
     response.end(`<title>${request.url}</title><pre id="who">${request.headers.cookie || ''}</pre>`);
   });
   return new Promise((resolve) => {
-    server.listen(Number(process.env.MIXDOG_LOGIN_PERSISTENCE_PORT || 0), '127.0.0.1', () => {
+    server.listen(Number(process.env.CACTUSCODE_LOGIN_PERSISTENCE_PORT || 0), '127.0.0.1', () => {
       const address = server.address() as { port: number };
       resolve({ origin: `http://localhost:${address.port}`, close: () => server.close() });
     });
   });
 }
 
-// This check covers Mixdog's persistence and sign-out logic, not the OS keychain.
+// This check covers CactusCode's persistence and sign-out logic, not the OS keychain.
 // A Linux runner without a usable keychain opts in (scripts/suite-health.mjs) to
 // Electron's in-memory-password fallback, here in the harness only: the app
 // never enables it. It is a no-op on Windows and macOS.
-if (process.platform === 'linux' && process.env.MIXDOG_TEST_PLAINTEXT_SAFE_STORAGE === '1') {
+if (process.platform === 'linux' && process.env.CACTUSCODE_TEST_PLAINTEXT_SAFE_STORAGE === '1') {
   safeStorage.setUsePlainTextEncryption(true);
 }
 
@@ -56,7 +56,7 @@ async function run() {
     const backend = process.platform === 'linux' ? safeStorage.getSelectedStorageBackend() : process.platform;
     throw new Error(
       `safeStorage encryption is unavailable (backend: ${backend}); the login persistence check needs an OS keychain ` +
-        '(on Linux, an unlocked gnome-keyring in a D-Bus session) or MIXDOG_TEST_PLAINTEXT_SAFE_STORAGE=1.'
+        '(on Linux, an unlocked gnome-keyring in a D-Bus session) or CACTUSCODE_TEST_PLAINTEXT_SAFE_STORAGE=1.'
     );
   }
   const partition = session.fromPartition(BROWSER_PARTITION);

@@ -99,8 +99,8 @@ export function prefetchSurfaceForSelection(selection: WorkspaceSelection, hover
 type EditorIntentHost = typeof window & {
   requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
   cancelIdleCallback?: (handle: number) => void;
-  __mixdogWindowShown?: boolean;
-  __mixdogDesktopRevealed?: boolean;
+  __cactuscodeWindowShown?: boolean;
+  __cactuscodeDesktopRevealed?: boolean;
 };
 let editorIntentFetched = false;
 let cancelEditorIntent: (() => void) | null = null;
@@ -119,9 +119,9 @@ export function setEditorChunkFetch(fetch: () => Promise<void>): void {
 export function scheduleEditorPanePrefetch(): void {
   if (editorIntentFetched || cancelEditorIntent || editorPaneModule.peek() || typeof window === 'undefined') return;
   const host = window as EditorIntentHost;
-  if (host.__mixdogDesktopRevealed !== true) return;
+  if (host.__cactuscodeDesktopRevealed !== true) return;
   const nativeWindow = isNativeDesktopWindow();
-  if (nativeWindow && host.__mixdogWindowShown !== true) return;
+  if (nativeWindow && host.__cactuscodeWindowShown !== true) return;
   const start = () => {
     cancelEditorIntent = null;
     editorIntentFetched = true;

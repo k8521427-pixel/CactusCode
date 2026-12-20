@@ -12,7 +12,7 @@
 }
 
 /* Phone: clear the home indicator and the composer docked above it. */
-html[data-mixdog-mobile-tabs] .server-transfers {
+html[data-cactuscode-mobile-tabs] .server-transfers {
   right: max(16px, env(safe-area-inset-right, 0px));
   bottom: calc(max(16px, env(safe-area-inset-bottom, 0px)) + 72px);
 }

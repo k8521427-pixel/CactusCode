@@ -102,7 +102,7 @@ async function openMarkdownPage(t) {
   const styles = [css, ...bundle.outputFiles.filter((file) => file.path.endsWith('.css')).map((file) => file.text)];
   const render = async (width, markdown, { phone = false, surface = 'reply' } = {}) => {
     await page.setViewport({ width, height: 800, hasTouch: phone });
-    await page.setContent(`<!doctype html><html${phone ? ' data-mixdog-mobile-tabs' : ''}><body>
+    await page.setContent(`<!doctype html><html${phone ? ' data-cactuscode-mobile-tabs' : ''}><body>
       <main class="workspace" style="width:${width}px;height:800px">
         <section class="conversation" style="height:800px">
           <div id="viewport" style="height:600px;overflow-y:auto;scrollbar-width:none">
@@ -171,7 +171,7 @@ const tableGeometry = (page) =>
 
 test('a few-column table with a long token scrolls sideways inside its frame on a phone', async (t) => {
   const { page, render } = await openMarkdownPage(t);
-  const token = 'MIXDOG_DESKTOP_RENDERER_MARKDOWN_TABLE_OVERFLOW_GUARD';
+  const token = 'CACTUSCODE_DESKTOP_RENDERER_MARKDOWN_TABLE_OVERFLOW_GUARD';
   const markdown = `| Setting | Value | Note |\n| --- | --- | --- |\n| key | ${token} | 긴 식별자 |\n| mode | on | 기본값 |`;
   for (const width of [360, 412]) {
     await render(width, markdown, { phone: true });
@@ -247,7 +247,7 @@ test('a few-column table with a long token scrolls sideways inside its frame on 
 });
 
 const WIDE_TABLE =
-  '| Setting | Value | Note |\n| --- | --- | --- |\n| key | MIXDOG_DESKTOP_RENDERER_MARKDOWN_TABLE_HORIZONTAL_OVERFLOW_REGRESSION_GUARD_VALUE | identifier |\n| mode | on | default |';
+  '| Setting | Value | Note |\n| --- | --- | --- |\n| key | CACTUSCODE_DESKTOP_RENDERER_MARKDOWN_TABLE_HORIZONTAL_OVERFLOW_REGRESSION_GUARD_VALUE | identifier |\n| mode | on | default |';
 
 /** How far the last row's cell content reaches below what the table shows
  *  (positive: hidden under the bar or the scroller's edge). */
@@ -321,7 +321,7 @@ test('a mouse reaches the hidden columns of a desktop table through its bar, and
 
 test('a streamed table that starts to overflow keeps its height', async (t) => {
   const { page, render, update } = await openMarkdownPage(t);
-  const token = 'MIXDOG_DESKTOP_RENDERER_MARKDOWN_TABLE_HORIZONTAL_OVERFLOW_REGRESSION_GUARD_VALUE';
+  const token = 'CACTUSCODE_DESKTOP_RENDERER_MARKDOWN_TABLE_HORIZONTAL_OVERFLOW_REGRESSION_GUARD_VALUE';
   const reply = (length) =>
     `| Setting | Value | Note |\n| --- | --- | --- |\n| key | ${token.slice(0, length)} | identifier |\n\nAfter the table.`;
   // Desktop at a width whose cells' bottom padding holds the whole bar; the phone shows no bar.
@@ -358,7 +358,7 @@ test('an agent task answer wraps a long heading inside its card', async (t) => {
   const { page, render } = await openMarkdownPage(t);
   await render(
     360,
-    '## See https://github.com/mixdog-app/mixdog/blob/main/apps/desktop/src/renderer/desktop/22-markdown.css#L449-L465\n\nThe answer.',
+    '## See https://github.com/cactuscode-app/cactuscode/blob/main/apps/desktop/src/renderer/desktop/22-markdown.css#L449-L465\n\nThe answer.',
     { surface: 'taskAnswer' }
   );
   const geometry = await page.evaluate(() => {
@@ -515,7 +515,7 @@ test('a heading with a long URL wraps inside the column', async (t) => {
   const { page, render } = await openMarkdownPage(t);
   await render(
     360,
-    '## See https://github.com/mixdog-app/mixdog/blob/main/apps/desktop/src/renderer/desktop/22-markdown.css#L449-L465'
+    '## See https://github.com/cactuscode-app/cactuscode/blob/main/apps/desktop/src/renderer/desktop/22-markdown.css#L449-L465'
   );
   const geometry = await page.evaluate(() => {
     const heading = document.querySelector('h2');

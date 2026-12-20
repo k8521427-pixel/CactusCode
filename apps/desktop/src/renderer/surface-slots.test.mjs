@@ -5,7 +5,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement'],
 });
 const { placeFixedSurface, renderSurfaceRoot, unmountSurfaceRoot } = await import('./surface-slots.ts');
@@ -19,7 +19,7 @@ test('a fixed surface lands on its slot when the phone body is offset by a panne
   document.body.getBoundingClientRect = () => ({ left: 12, top: 30, right: 424, bottom: 900, width: 412, height: 870 });
   const slot = { left: 12, top: 74, width: 412, height: 826 };
 
-  document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+  document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
   placeFixedSurface(container, slot);
   assert.deepEqual(
     [container.style.left, container.style.top, container.style.width, container.style.height],
@@ -27,7 +27,7 @@ test('a fixed surface lands on its slot when the phone body is offset by a panne
   );
 
   // Desktop: the viewport is the containing block, coordinates apply as-is.
-  document.documentElement.removeAttribute('data-mixdog-mobile-tabs');
+  document.documentElement.removeAttribute('data-cactuscode-mobile-tabs');
   placeFixedSurface(container, slot);
   assert.deepEqual([container.style.left, container.style.top], ['12px', '74px']);
 });
@@ -35,7 +35,7 @@ test('a fixed surface lands on its slot when the phone body is offset by a panne
 test('mid-slide, a phone surface sits on its settled slot and runs the sheet slide with it', () => {
   const view = dom.window;
   const document = view.document;
-  document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+  document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
   document.body.getBoundingClientRect = () => ({ left: 0, top: 0, right: 375, bottom: 812, width: 375, height: 812 });
   const sheet = document.createElement('div');
   sheet.className = 'pane-side-dock';
@@ -96,7 +96,7 @@ test('mid-slide, a phone surface sits on its settled slot and runs the sheet sli
   sheet.style.transform = 'none';
   placeFixedSurface(container, { left: 0, top: 0, width: 375, height: 812 }, slot);
   assert.equal(container.style.left, '0px');
-  document.documentElement.removeAttribute('data-mixdog-mobile-tabs');
+  document.documentElement.removeAttribute('data-cactuscode-mobile-tabs');
   sheet.remove();
   container.remove();
 });
@@ -130,7 +130,7 @@ test('a phone surface root renders from the next frame (newest element only); de
   renderSurfaceRoot(root, 'desktop');
   assert.deepEqual(root.renders, ['desktop']);
 
-  view.document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+  view.document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
   renderSurfaceRoot(root, 'stale');
   renderSurfaceRoot(root, 'newest');
   assert.deepEqual(root.renders, ['desktop']);
@@ -143,5 +143,5 @@ test('a phone surface root renders from the next frame (newest element only); de
   runFrames();
   assert.deepEqual(root.renders, ['desktop', 'newest']);
   assert.equal(root.unmounted, true);
-  view.document.documentElement.removeAttribute('data-mixdog-mobile-tabs');
+  view.document.documentElement.removeAttribute('data-cactuscode-mobile-tabs');
 });

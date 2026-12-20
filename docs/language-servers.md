@@ -1,8 +1,8 @@
 # Dynamic language servers
 
-Mixdog starts language servers only when a matching file is opened. Resolution order is:
+CactusCode starts language servers only when a matching file is opened. Resolution order is:
 
-1. Project registry: `.mixdog/lsp.json`
+1. Project registry: `.cactuscode/lsp.json`
 2. Project-local executable: `node_modules/.bin`, `.venv`, or `venv`
 3. System `PATH`
 4. Monaco and `code_graph` fallback when no server is available
@@ -28,4 +28,4 @@ Project configuration is trusted executable configuration, like a project-local 
 }
 ```
 
-`candidates` must be project-relative. A configured server overrides the built-in mapping for its language IDs. Mixdog does not download servers automatically.
+`candidates` must be project-relative. A configured server overrides the built-in mapping for its language IDs. CactusCode does not download servers automatically.

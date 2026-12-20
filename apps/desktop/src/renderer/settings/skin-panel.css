@@ -35,17 +35,17 @@
 }
 /* The phone reads the miniature at the 12px floor: its sidebar takes the room
    for the New task button on one line. */
-html[data-mixdog-mobile-tabs] .skin-preview {
+html[data-cactuscode-mobile-tabs] .skin-preview {
   font-size: var(--mx-font-micro);
   line-height: var(--mx-line-micro);
 }
-html[data-mixdog-mobile-tabs] .skin-preview-side {
+html[data-cactuscode-mobile-tabs] .skin-preview-side {
   width: max(24%, 7.5em);
 }
-html[data-mixdog-mobile-tabs] .skin-preview-main {
+html[data-cactuscode-mobile-tabs] .skin-preview-main {
   left: max(24%, 7.5em);
 }
-html[data-mixdog-mobile-tabs] .skin-preview-new {
+html[data-cactuscode-mobile-tabs] .skin-preview-new {
   white-space: nowrap;
 }
 .skin-preview-tag {
@@ -194,7 +194,7 @@ html[data-mixdog-mobile-tabs] .skin-preview-new {
   text-align: left;
   cursor: pointer;
 }
-html[data-mixdog-mobile-tabs] .skin-card {
+html[data-cactuscode-mobile-tabs] .skin-card {
   font-size: var(--mx-font-meta);
   line-height: var(--mx-line-meta);
 }
@@ -266,17 +266,17 @@ html[data-mixdog-mobile-tabs] .skin-card {
 /* A segmented group is wider than the shared 140-220px control column, so its
    row sizes the control to the buttons and wraps: the description shrinks
    first, and a row too narrow for both puts the group below it, left-aligned. */
-.mixdog-settings-v2 .mixdog-settings__row:has(> .settings-row-control > .skin-seg) {
+.cactuscode-settings-v2 .cactuscode-settings__row:has(> .settings-row-control > .skin-seg) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 16px;
 }
-.mixdog-settings-v2 .mixdog-settings__row:has(> .settings-row-control > .skin-seg) > .mixdog-settings__copy {
+.cactuscode-settings-v2 .cactuscode-settings__row:has(> .settings-row-control > .skin-seg) > .cactuscode-settings__copy {
   flex: 1 1 240px;
   min-width: 0;
 }
-.mixdog-settings-v2 .mixdog-settings__row:has(> .settings-row-control > .skin-seg) > .settings-row-control {
+.cactuscode-settings-v2 .cactuscode-settings__row:has(> .settings-row-control > .skin-seg) > .settings-row-control {
   flex: none;
   width: auto;
   max-width: 100%;

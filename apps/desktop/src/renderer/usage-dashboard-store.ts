@@ -27,7 +27,7 @@ export type UsageDashboardSnapshot = {
   status: UsageDashboardStatus;
 };
 
-export const USAGE_DASHBOARD_CACHE_KEY = 'mixdog.desktop.sidebar-usage.v1';
+export const USAGE_DASHBOARD_CACHE_KEY = 'cactuscode.desktop.sidebar-usage.v1';
 /** A snapshot younger than this satisfies an open/prewarm without a request. */
 const USAGE_DASHBOARD_TTL_MS = 5 * 60_000;
 export const USAGE_DASHBOARD_RETRY_DELAY_MS = 15_000;
@@ -509,7 +509,7 @@ export function getUsageDashboardSnapshot(): UsageDashboardSnapshot {
 
 /** The window's host API as a usage reader, for readers that name none. */
 function windowUsageApi(): UsageApi | undefined {
-  return typeof window === 'undefined' ? undefined : (window.mixdogDesktop as UsageApi | undefined);
+  return typeof window === 'undefined' ? undefined : (window.cactuscodeDesktop as UsageApi | undefined);
 }
 
 /** A reader's demand: once the restored conversation is shown, the dashboard is revalidated and follows its pushed

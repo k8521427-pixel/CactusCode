@@ -24,8 +24,8 @@ const BROWSER_PROMPT_PERMISSIONS = [
   'window-management',
 ] as const;
 
-const PERMISSION_STATE_HOST = 'mixdog-permission-state.invalid';
-const PERMISSION_STATE_PATH = '/.well-known/mixdog-permission-state';
+const PERMISSION_STATE_HOST = 'cactuscode-permission-state.invalid';
+const PERMISSION_STATE_PATH = '/.well-known/cactuscode-permission-state';
 export const PERMISSION_STATE_PATTERN = `*://*${PERMISSION_STATE_PATH}*`;
 
 /** The permission name a page's state question asks about, or null for any

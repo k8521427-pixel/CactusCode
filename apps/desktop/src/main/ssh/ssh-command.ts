@@ -1,7 +1,7 @@
 /**
  * The ssh destination the Add server dialog checks as the user types: what
  * counts as a target, and the name a saved server gets by default. The
- * connection itself (arguments, tunnel, failures) is the core's (mixdog-ssh).
+ * connection itself (arguments, tunnel, failures) is the core's (cactuscode-ssh).
  */
 
 export interface SshTarget {
@@ -27,7 +27,7 @@ export class SshTargetError extends Error {
 function parsePort(text: string, raw: string): number {
   const port = Number(text);
   if (!/^\d{1,5}$/.test(text) || !Number.isInteger(port) || port < 1 || port > 65535) {
-    throw new SshTargetError(`MIXDOG_SSH_TARGET has an invalid port: ${JSON.stringify(raw)}`);
+    throw new SshTargetError(`CACTUSCODE_SSH_TARGET has an invalid port: ${JSON.stringify(raw)}`);
   }
   return port;
 }
@@ -37,20 +37,20 @@ function parsePort(text: string, raw: string): number {
 export function parseSshTarget(raw: string): SshTarget {
   const text = String(raw ?? '');
   if (CONTROL_CHARACTERS.test(text)) {
-    throw new SshTargetError('MIXDOG_SSH_TARGET must not contain control characters.');
+    throw new SshTargetError('CACTUSCODE_SSH_TARGET must not contain control characters.');
   }
   const value = text.trim();
-  if (!value) throw new SshTargetError('MIXDOG_SSH_TARGET is empty.');
+  if (!value) throw new SshTargetError('CACTUSCODE_SSH_TARGET is empty.');
   if (value.startsWith('-')) {
-    throw new SshTargetError(`MIXDOG_SSH_TARGET must not start with "-": ${JSON.stringify(value)}`);
+    throw new SshTargetError(`CACTUSCODE_SSH_TARGET must not start with "-": ${JSON.stringify(value)}`);
   }
   if (!TARGET_CHARACTERS.test(value)) {
-    throw new SshTargetError(`MIXDOG_SSH_TARGET contains unsupported characters: ${JSON.stringify(value)}`);
+    throw new SshTargetError(`CACTUSCODE_SSH_TARGET contains unsupported characters: ${JSON.stringify(value)}`);
   }
   const at = value.lastIndexOf('@');
   const user = at >= 0 ? value.slice(0, at) : '';
   const hostPart = at >= 0 ? value.slice(at + 1) : value;
-  if (at >= 0 && !user) throw new SshTargetError(`MIXDOG_SSH_TARGET has an empty user: ${JSON.stringify(value)}`);
+  if (at >= 0 && !user) throw new SshTargetError(`CACTUSCODE_SSH_TARGET has an empty user: ${JSON.stringify(value)}`);
   let host = hostPart;
   let port: number | null = null;
   const bracketed = /^\[([^\]]+)\](?::(.*))?$/.exec(hostPart);
@@ -58,16 +58,16 @@ export function parseSshTarget(raw: string): SshTarget {
     host = bracketed[1];
     if (bracketed[2] !== undefined) port = parsePort(bracketed[2], value);
   } else if (hostPart.includes('[') || hostPart.includes(']')) {
-    throw new SshTargetError(`MIXDOG_SSH_TARGET has an unbalanced IPv6 literal: ${JSON.stringify(value)}`);
+    throw new SshTargetError(`CACTUSCODE_SSH_TARGET has an unbalanced IPv6 literal: ${JSON.stringify(value)}`);
   } else if (hostPart.split(':').length === 2) {
     const colon = hostPart.indexOf(':');
     host = hostPart.slice(0, colon);
     port = parsePort(hostPart.slice(colon + 1), value);
   }
   // More than one colon without brackets is a bare IPv6 literal: no port.
-  if (!host) throw new SshTargetError(`MIXDOG_SSH_TARGET has an empty host: ${JSON.stringify(value)}`);
+  if (!host) throw new SshTargetError(`CACTUSCODE_SSH_TARGET has an empty host: ${JSON.stringify(value)}`);
   if (host.startsWith('-') || user.startsWith('-')) {
-    throw new SshTargetError(`MIXDOG_SSH_TARGET must not start a user or host with "-": ${JSON.stringify(value)}`);
+    throw new SshTargetError(`CACTUSCODE_SSH_TARGET must not start a user or host with "-": ${JSON.stringify(value)}`);
   }
   return { destination: user ? `${user}@${host}` : host, port, display: value };
 }

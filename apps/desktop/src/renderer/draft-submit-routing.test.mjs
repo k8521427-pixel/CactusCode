@@ -8,7 +8,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
   jsdom: {
-    url: 'https://mixdog.test/',
+    url: 'https://cactuscode.test/',
   },
   expose: ['navigator'],
 });
@@ -20,7 +20,7 @@ const DRAFT = { kind: 'new', draftId: 'd1' };
 const NO_PICK = { modelSelection: null };
 
 function mountRouting(desktop, modelPrefs = NO_PICK, app = {}) {
-  window.mixdogDesktop = desktop;
+  window.cactuscodeDesktop = desktop;
   let routing = null;
   const refs = {};
   function Harness() {

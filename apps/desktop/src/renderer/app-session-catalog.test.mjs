@@ -20,7 +20,7 @@ import { markPartialCatalog } from '../shared/session-catalog.ts';
 
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
 });
 after(() => dom.window.close());
 
@@ -28,7 +28,7 @@ test('rename, its identical server ack, and a rollback each publish the session 
   window.localStorage.clear();
   const base = { id: 's1', title: 'Old', preview: 'p', archived: false };
   writeCachedSessionCatalog([base]);
-  window.mixdogDesktop = {};
+  window.cactuscodeDesktop = {};
   const host = document.createElement('main');
   document.body.append(host);
   const root = createRoot(host);
@@ -43,7 +43,7 @@ test('rename, its identical server ack, and a rollback each publish the session 
   t.after(async () => {
     await act(async () => root.unmount());
     host.remove();
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   });
   const retitle = (title) => (rows) => rows.map((row) => (row.id === 's1' ? { ...row, title } : row));
   assert.equal(glance.title, 'Old');
@@ -61,7 +61,7 @@ test('a remounted catalog owner leaves mounted readers on the live catalog, neve
   writeCachedSessionCatalog([row('Cached')]);
   const listing = Promise.withResolvers();
   let push;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listSessions: () => listing.promise,
     subscribeSessions(listener) {
       push = listener;
@@ -81,7 +81,7 @@ test('a remounted catalog owner leaves mounted readers on the live catalog, neve
   t.after(async () => {
     await act(async () => root.unmount());
     host.remove();
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
     console.error = consoleError;
   });
   let glance;
@@ -135,7 +135,7 @@ test('a first page adds and updates rows but never removes the cached ones; the 
     new Error('connection lost'),
     [row('a', 'fresh'), row('b'), row('z')],
   ];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listSessions: async () => {
       const next = answers.shift();
       if (next instanceof Error) throw next;
@@ -155,7 +155,7 @@ test('a first page adds and updates rows but never removes the cached ones; the 
   t.after(async () => {
     await act(async () => root.unmount());
     host.remove();
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   });
   catalog.subscribeRemoved((ids) => removed.push(...ids));
   // The first page then a failed walk: the refresh fails as incomplete, the page keeps its rows and nothing was reported deleted.
@@ -177,7 +177,7 @@ async function deletionHarness(t, { publishFirst }) {
   const listeners = new Set();
   const deletedListeners = new Set();
   let answer = () => [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     subscribeSessions(listener) {
       listeners.add(listener);
       return () => listeners.delete(listener);
@@ -204,7 +204,7 @@ async function deletionHarness(t, { publishFirst }) {
   t.after(async () => {
     await act(async () => root.unmount());
     host.remove();
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   });
   return {
     refresh: (rows) => {
@@ -258,7 +258,7 @@ test('a catalog push switching approval to running or running to unread commits 
   window.localStorage.clear();
   publishCatalogApprovalSessions([]);
   let push;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     subscribeSessions(listener) {
       push = listener;
       return () => {};
@@ -296,7 +296,7 @@ test('a catalog push switching approval to running or running to unread commits 
     publishCatalogApprovalSessions([]);
     await act(async () => root.unmount());
     host.remove();
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   });
 
   // Initial push: s1 is awaiting approval in 확인 필요 (existing messages already seen).
@@ -369,7 +369,7 @@ test('an urgent refresh superseded by a running-to-unread push commits sessions 
   publishCatalogApprovalSessions([]);
   let push;
   let resolveRefresh;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     subscribeSessions(listener) {
       push = listener;
       return () => {};
@@ -406,7 +406,7 @@ test('an urgent refresh superseded by a running-to-unread push commits sessions 
     publishCatalogApprovalSessions([]);
     await act(async () => root.unmount());
     host.remove();
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   });
 
   // Baseline: s1 is running in 작업 중.

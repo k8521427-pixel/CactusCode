@@ -175,7 +175,7 @@
 :is(.branch-menu, .branch-menu-body):has(> .branch-menu-notice) > .branch-menu-list {
   min-height: 96px;
 }
-html[data-mixdog-mobile-tabs] .branch-menu-item {
+html[data-cactuscode-mobile-tabs] .branch-menu-item {
   min-height: var(--mx-touch, 44px);
 }
 /* A row is one line at the panel's row height: its mark, the name (the only
@@ -286,22 +286,22 @@ html[data-mixdog-mobile-tabs] .branch-menu-item {
   justify-content: center;
   padding: 0;
 }
-html[data-mixdog-mobile-tabs] .composer-island-panel-foot.branch-menu-foot .composer-island-button[data-icon-only] {
+html[data-cactuscode-mobile-tabs] .composer-island-panel-foot.branch-menu-foot .composer-island-button[data-icon-only] {
   width: var(--mx-touch);
 }
 /* A long branch name reads over two lines before it is cut; a two-line row
    keeps 6px above and below them. */
-html[data-mixdog-mobile-tabs] .branch-menu-item {
+html[data-cactuscode-mobile-tabs] .branch-menu-item {
   padding-block: 6px;
 }
-html[data-mixdog-mobile-tabs] .branch-menu-item > span {
+html[data-cactuscode-mobile-tabs] .branch-menu-item > span {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   white-space: normal;
   overflow-wrap: anywhere;
 }
-html[data-mixdog-mobile-tabs] .branch-menu-search-frame {
+html[data-cactuscode-mobile-tabs] .branch-menu-search-frame {
   padding-inline: 7px;
 }
 .composer-island-panel-foot.branch-menu-foot .composer-island-button[data-icon-only] > span {
@@ -369,7 +369,7 @@ html[data-mixdog-mobile-tabs] .branch-menu-search-frame {
   font-weight: var(--mx-weight-regular);
   line-height: var(--mx-line-meta);
 }
-html[data-mixdog-mobile-tabs] .composer-island .composer-island-branch-panel .branch-menu-search-frame {
+html[data-cactuscode-mobile-tabs] .composer-island .composer-island-branch-panel .branch-menu-search-frame {
   min-height: var(--mx-touch, 44px);
 }
 .branch-menu-body > .branch-menu-list {
@@ -392,7 +392,7 @@ html[data-mixdog-mobile-tabs] .composer-island .composer-island-branch-panel .br
   padding-inline: 0;
   scrollbar-gutter: stable;
 }
-html[data-mixdog-mobile-tabs] .composer-island .composer-island-branch-panel .branch-menu-body > .branch-menu-list {
+html[data-cactuscode-mobile-tabs] .composer-island .composer-island-branch-panel .branch-menu-body > .branch-menu-list {
   margin-inline-end: -6px;
   scrollbar-gutter: auto;
 }
@@ -422,7 +422,7 @@ html[data-mixdog-mobile-tabs] .composer-island .composer-island-branch-panel .br
 .composer-island .composer-island-branch-panel .branch-menu-label:has(> .branch-menu-group-toggle):hover {
   background: var(--mx-hover);
 }
-html[data-mixdog-mobile-tabs]
+html[data-cactuscode-mobile-tabs]
   .composer-island
   .composer-island-branch-panel
   .branch-menu-label:has(> .branch-menu-group-toggle) {
@@ -430,7 +430,7 @@ html[data-mixdog-mobile-tabs]
   min-height: 40px;
   align-items: stretch;
 }
-html[data-mixdog-mobile-tabs]
+html[data-cactuscode-mobile-tabs]
   .composer-island
   .composer-island-branch-panel
   .branch-menu-label

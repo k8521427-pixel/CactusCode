@@ -1,0 +1,107 @@
+[
+  {
+    "name": "com.acme.User",
+    "symbolType": "module",
+    "isImport": true,
+    "isExported": false,
+    "cactuscodeKind": "import"
+  },
+  {
+    "name": "com.acme.util",
+    "symbolType": "module",
+    "isImport": true,
+    "isExported": false,
+    "cactuscodeKind": "import"
+  },
+  {
+    "name": "com.acme.legacy",
+    "symbolType": "module",
+    "isImport": true,
+    "isExported": false,
+    "cactuscodeKind": "import"
+  },
+  {
+    "name": "scala.concurrent.Future",
+    "symbolType": "module",
+    "isImport": true,
+    "isExported": false,
+    "cactuscodeKind": "import"
+  },
+  {
+    "name": "Repository",
+    "symbolType": "interface",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "trait"
+  },
+  {
+    "name": "find",
+    "symbolType": "function",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "function"
+  },
+  {
+    "name": "UserService",
+    "symbolType": "class",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "class"
+  },
+  {
+    "name": "find",
+    "symbolType": "function",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "function"
+  },
+  {
+    "name": "save",
+    "symbolType": "function",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "function"
+  },
+  {
+    "name": "UserService",
+    "symbolType": "object",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "object"
+  },
+  {
+    "name": "apply",
+    "symbolType": "function",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "function"
+  },
+  {
+    "name": "Clock",
+    "symbolType": "class",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "class"
+  },
+  {
+    "name": "Id",
+    "symbolType": "object",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "object"
+  },
+  {
+    "name": "next",
+    "symbolType": "function",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "function"
+  },
+  {
+    "name": "topLevelHelper",
+    "symbolType": "function",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "function"
+  }
+]

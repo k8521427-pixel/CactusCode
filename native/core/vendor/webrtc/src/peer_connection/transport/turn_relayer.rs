@@ -35,22 +35,22 @@ const MAX_PENDING_PACKETS_PER_PEER: usize = 64;
 #[derive(Debug)]
 pub(crate) enum RTCTurnRelayEventIn {
     SocketWriteFailure(FourTuple),
-    /// mixdog: the driver's UDP socket at this address is gone.
+    /// cactuscode: the driver's UDP socket at this address is gone.
     SocketLost(SocketAddr),
-    /// mixdog: what a TCP or TLS connection to a TURN server reports.
+    /// cactuscode: what a TCP or TLS connection to a TURN server reports.
     Stream(TurnStreamEvent),
 }
 
 #[derive(Debug)]
 pub(crate) enum RTCTurnRelayEventOut {
-    /// mixdog: with the transport the allocation behind the candidate was made over, and its
+    /// cactuscode: with the transport the allocation behind the candidate was made over, and its
     /// relayed address.
     LocalIceCandidate(RTCIceCandidateInit, RTCIceServerTransportProtocol, SocketAddr),
-    /// mixdog: the relay candidate at this relayed address has lost the client it was routed
+    /// cactuscode: the relay candidate at this relayed address has lost the client it was routed
     /// through, and with it its allocation.
     LocalIceCandidateGone(SocketAddr),
     TurnGatheringComplete,
-    /// mixdog: a single TURN gatherer reached a terminal Allocate outcome; emitted after
+    /// cactuscode: a single TURN gatherer reached a terminal Allocate outcome; emitted after
     /// `TurnGatheringComplete` when that outcome completed gathering.
     TurnGathererFinished(RTCIceServerTransportProtocol),
 }
@@ -61,7 +61,7 @@ struct PendingPermission {
     peer_addr: SocketAddr,
 }
 
-/// mixdog: what a TURN client is owned by. A UDP client shares a socket of the driver and is
+/// cactuscode: what a TURN client is owned by. A UDP client shares a socket of the driver and is
 /// named by its four-tuple; a stream client owns its connection and is named by it, since a TCP
 /// four-tuple may equal a UDP one and is gone with the connection.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -70,7 +70,7 @@ enum ClientKey {
     Stream(TurnStreamId),
 }
 
-/// mixdog: how a client's messages leave.
+/// cactuscode: how a client's messages leave.
 enum Link {
     /// Through the driver's UDP socket.
     Udp,
@@ -81,7 +81,7 @@ enum Link {
     },
 }
 
-/// mixdog: a TCP or TLS connection that is not up yet, and what its client will be made from.
+/// cactuscode: a TCP or TLS connection that is not up yet, and what its client will be made from.
 struct ConnectingStream {
     stream: TurnStream,
     endpoint: TurnStreamEndpoint,
@@ -90,7 +90,7 @@ struct ConnectingStream {
     password: String,
 }
 
-/// mixdog: whether a frame is relayed data (ChannelData or a Send indication), which a full
+/// cactuscode: whether a frame is relayed data (ChannelData or a Send indication), which a full
 /// connection may lose as a full socket would, rather than a request.
 fn is_relayed_data(frame: &[u8]) -> bool {
     match frame {
@@ -100,7 +100,7 @@ fn is_relayed_data(frame: &[u8]) -> bool {
     }
 }
 
-/// mixdog: a relay candidate's priority (RFC 8445 §5.1.2.1, component 1). Its type preference is
+/// cactuscode: a relay candidate's priority (RFC 8445 §5.1.2.1, component 1). Its type preference is
 /// 0, so relays that differ only in how the server is reached are ordered by local preference:
 /// UDP, then TLS, then TCP. The UDP value is the one the candidate computes on its own.
 fn relay_priority(protocol: RTCIceServerTransportProtocol) -> u32 {
@@ -119,11 +119,11 @@ struct ManagedTurnClient {
     local_addr: SocketAddr,
     relay_addr: Option<SocketAddr>,
     gather_finished: bool,
-    /// mixdog
+    /// cactuscode
     link: Link,
-    /// mixdog
+    /// cactuscode
     protocol: RTCIceServerTransportProtocol,
-    /// mixdog: the endpoint of a stream client, so one gathering opens it once.
+    /// cactuscode: the endpoint of a stream client, so one gathering opens it once.
     endpoint: Option<TurnStreamEndpoint>,
 }
 
@@ -138,19 +138,19 @@ pub(crate) struct RTCTurnRelayer {
     /// provider, and no async-layer code selects crypto on its own.
     crypto_provider: Arc<dyn RTCCryptoProvider>,
     allocation_refresh_interval_cap: Option<Duration>,
-    /// mixdog: initial UDP retransmission interval in ms (0 keeps rtc-turn's 200 ms default).
+    /// cactuscode: initial UDP retransmission interval in ms (0 keeps rtc-turn's 200 ms default).
     rto_in_ms: u64,
-    /// mixdog: reliable (TCP/TLS) transaction timeout (`None` keeps RFC 8489 Ti, 39.5 s).
+    /// cactuscode: reliable (TCP/TLS) transaction timeout (`None` keeps RFC 8489 Ti, 39.5 s).
     reliable_transaction_timeout: Option<Duration>,
-    /// mixdog: optional gate holding one transport kind's transaction timeouts until released.
+    /// cactuscode: optional gate holding one transport kind's transaction timeouts until released.
     timeout_gate: Option<Arc<TurnTimeoutGate>>,
     clients: HashMap<ClientKey, ManagedTurnClient>,
     relay_addrs: HashMap<SocketAddr, ClientKey>,
-    /// mixdog: absent, only `turn:…?transport=udp` urls are gathered.
+    /// cactuscode: absent, only `turn:…?transport=udp` urls are gathered.
     stream_io: Option<TurnStreamIo>,
-    /// mixdog
+    /// cactuscode
     connecting: HashMap<TurnStreamId, ConnectingStream>,
-    /// mixdog: counts the gatherings of this relayer, for the ids of their connections.
+    /// cactuscode: counts the gatherings of this relayer, for the ids of their connections.
     generation: u64,
     pending_permissions: HashMap<rtc::stun::message::TransactionId, PendingPermission>,
     pending_permission_pairs: HashMap<(SocketAddr, SocketAddr), rtc::stun::message::TransactionId>,
@@ -159,7 +159,7 @@ pub(crate) struct RTCTurnRelayer {
     /// configuration reset (which clears `wouts`) and go out on the socket that owns the
     /// allocation, so they are kept apart and sent first.
     retirement_wouts: VecDeque<TaggedBytesMut>,
-    /// mixdog: relayed addresses whose client was retired, for ICE to take their candidates back.
+    /// cactuscode: relayed addresses whose client was retired, for ICE to take their candidates back.
     /// Kept apart for the same reason: a configuration reset clears `events`, not these.
     gone: VecDeque<SocketAddr>,
     wouts: VecDeque<TaggedBytesMut>,
@@ -203,25 +203,25 @@ impl RTCTurnRelayer {
         }
     }
 
-    /// mixdog: lets this relayer gather over TCP and TLS.
+    /// cactuscode: lets this relayer gather over TCP and TLS.
     pub(crate) fn with_stream_io(mut self, stream_io: TurnStreamIo) -> Self {
         self.stream_io = Some(stream_io);
         self
     }
 
-    /// mixdog: overrides the initial UDP TURN retransmission interval (`None` keeps the 200 ms default).
+    /// cactuscode: overrides the initial UDP TURN retransmission interval (`None` keeps the 200 ms default).
     pub(crate) fn with_rto(mut self, rto: Option<Duration>) -> Self {
         self.rto_in_ms = rto.map_or(0, |d| d.as_millis().clamp(1, u64::MAX as u128) as u64);
         self
     }
 
-    /// mixdog: overrides the reliable (TCP/TLS) TURN transaction timeout (`None` keeps Ti, 39.5 s).
+    /// cactuscode: overrides the reliable (TCP/TLS) TURN transaction timeout (`None` keeps Ti, 39.5 s).
     pub(crate) fn with_reliable_transaction_timeout(mut self, timeout: Option<Duration>) -> Self {
         self.reliable_transaction_timeout = timeout;
         self
     }
 
-    /// mixdog: holds the gate's TURN transaction timeouts while it is held.
+    /// cactuscode: holds the gate's TURN transaction timeouts while it is held.
     pub(crate) fn with_timeout_gate(mut self, gate: Option<Arc<TurnTimeoutGate>>) -> Self {
         self.timeout_gate = gate;
         self
@@ -287,7 +287,7 @@ impl RTCTurnRelayer {
         ice_servers: &[RTCIceServer],
         ice_gather_policy: RTCIceTransportPolicy,
     ) -> bool {
-        // mixdog: a connection still coming up has no allocation to keep either.
+        // cactuscode: a connection still coming up has no allocation to keep either.
         if ice_gather_policy != self.ice_gather_policy
             || self.clients.is_empty()
             || !self.connecting.is_empty()
@@ -391,10 +391,10 @@ impl RTCTurnRelayer {
         // Clone the handle up front so the per-server borrows below stay disjoint.
         let runtime = Arc::clone(&self.runtime);
 
-        // mixdog: the stream endpoints first. Opening one only starts its task, so every
+        // cactuscode: the stream endpoints first. Opening one only starts its task, so every
         // transport is under way before the UDP urls below are resolved.
         for ice_server in &self.ice_servers {
-            // mixdog: an entry that does not parse costs only itself. The configuration was
+            // cactuscode: an entry that does not parse costs only itself. The configuration was
             // validated on a sanitized copy, so one can reach here; returning on it would leave
             // this gathering started and never finished.
             let Ok(urls) = ice_server.urls() else {
@@ -444,7 +444,7 @@ impl RTCTurnRelayer {
         }
 
         for ice_server in &self.ice_servers {
-            // mixdog: as above.
+            // cactuscode: as above.
             let urls = match ice_server.urls() {
                 Ok(urls) => urls,
                 Err(err) => {
@@ -458,7 +458,7 @@ impl RTCTurnRelayer {
                     continue;
                 }
 
-                // mixdog: gathered above.
+                // cactuscode: gathered above.
                 if url.proto == ProtoType::Tcp {
                     continue;
                 }
@@ -569,7 +569,7 @@ impl RTCTurnRelayer {
         Ok(())
     }
 
-    /// mixdog: the candidate is the relayed address, so its transport is UDP whatever reaches
+    /// cactuscode: the candidate is the relayed address, so its transport is UDP whatever reaches
     /// the server; `protocol` only orders it among relays.
     fn build_local_candidate(
         relay_addr: SocketAddr,
@@ -661,7 +661,7 @@ impl RTCTurnRelayer {
     /// [`match_same_local_client`](Self::match_same_local_client) exists for. A transaction id
     /// identifies the client outright, so that heuristic is not needed here.
     fn match_by_transaction(&self, transaction_id: &TransactionId) -> Option<ClientKey> {
-        // mixdog: a datagram is never a stream client's, whose messages arrive as stream events.
+        // cactuscode: a datagram is never a stream client's, whose messages arrive as stream events.
         self.clients
             .iter()
             .find(|(key, managed)| {
@@ -721,7 +721,7 @@ impl RTCTurnRelayer {
         }
     }
 
-    /// mixdog: the one way a TURN client leaves, whatever makes it leave: its connection or its
+    /// cactuscode: the one way a TURN client leaves, whatever makes it leave: its connection or its
     /// socket is lost, a request ran out, the configuration changed, the peer connection closes
     /// or is dropped. It always does the same things:
     ///
@@ -791,19 +791,19 @@ impl RTCTurnRelayer {
         self.maybe_emit_gathering_complete();
     }
 
-    /// mixdog: the next relayed address whose candidate ICE must take back. Also the first thing
+    /// cactuscode: the next relayed address whose candidate ICE must take back. Also the first thing
     /// [`poll_event`](Protocol::poll_event) reports; asked for directly by a driver that is
     /// about to replace this relayer.
     pub(crate) fn poll_gone(&mut self) -> Option<SocketAddr> {
         self.gone.pop_front()
     }
 
-    /// mixdog: whether this relayer has a client or a connection to end.
+    /// cactuscode: whether this relayer has a client or a connection to end.
     pub(crate) fn has_clients(&self) -> bool {
         !self.clients.is_empty() || !self.connecting.is_empty()
     }
 
-    /// mixdog: whether a TCP or TLS connection is up or coming up. Such a connection is a
+    /// cactuscode: whether a TCP or TLS connection is up or coming up. Such a connection is a
     /// transport of the driver's as much as a socket is.
     pub(crate) fn has_streams(&self) -> bool {
         !self.connecting.is_empty()
@@ -824,7 +824,7 @@ impl RTCTurnRelayer {
         }
     }
 
-    /// mixdog: one report of a TCP or TLS connection. An id that names no live connection is one
+    /// cactuscode: one report of a TCP or TLS connection. An id that names no live connection is one
     /// that was retired, and its report changes nothing.
     fn handle_stream_event(&mut self, event: TurnStreamEvent) {
         match event {
@@ -1075,10 +1075,10 @@ impl Protocol<TaggedBytesMut, TaggedBytesMut, RTCTurnRelayEventIn> for RTCTurnRe
         if let Some(msg) = self.retirement_wouts.pop_front() {
             return Some(msg);
         }
-        // mixdog: stream clients whose connection took no request.
+        // cactuscode: stream clients whose connection took no request.
         let mut unable: Vec<ClientKey> = Vec::new();
         for (key, managed_client) in self.clients.iter_mut() {
-            // mixdog: a stream client's messages go to its own connection, never to a socket
+            // cactuscode: a stream client's messages go to its own connection, never to a socket
             // of the driver, and never wait for it: the connection's task does the writing.
             // Nothing is kept here for a connection without room. Relayed data is lost, as on
             // a full socket; a request is sent once over a reliable transport, so a connection
@@ -1114,7 +1114,7 @@ impl Protocol<TaggedBytesMut, TaggedBytesMut, RTCTurnRelayEventIn> for RTCTurnRe
                 self.retire(ClientKey::Udp(four_tuple), false);
             }
             RTCTurnRelayEventIn::SocketLost(local_addr) => {
-                // mixdog: every allocation made from that socket went with it, and no later
+                // cactuscode: every allocation made from that socket went with it, and no later
                 // gathering allocates from it.
                 self.local_addrs.retain(|addr| *addr != local_addr);
                 let lost: Vec<ClientKey> = self
@@ -1135,16 +1135,16 @@ impl Protocol<TaggedBytesMut, TaggedBytesMut, RTCTurnRelayEventIn> for RTCTurnRe
     }
 
     fn poll_event(&mut self) -> Option<Self::Eout> {
-        // mixdog: before anything a later gathering reports.
+        // cactuscode: before anything a later gathering reports.
         if let Some(relay_addr) = self.poll_gone() {
             return Some(RTCTurnRelayEventOut::LocalIceCandidateGone(relay_addr));
         }
         let keys: Vec<ClientKey> = self.clients.keys().copied().collect();
         for four_tuple in keys {
             let mut gathered_complete = false;
-            // mixdog: transport of the gatherer that just finished, if any.
+            // cactuscode: transport of the gatherer that just finished, if any.
             let mut finished_protocol = None;
-            // mixdog: a stream client whose Allocate failed, or whose request ran out.
+            // cactuscode: a stream client whose Allocate failed, or whose request ran out.
             let mut retire = false;
             let mut local_candidate = None;
             let mut pending_flush: Vec<(SocketAddr, SocketAddr)> = vec![];
@@ -1225,7 +1225,7 @@ impl Protocol<TaggedBytesMut, TaggedBytesMut, RTCTurnRelayEventIn> for RTCTurnRe
                                 gathered_complete = true;
                                 finished_protocol = Some(managed_client.protocol);
                             }
-                            // mixdog: over a connection a request is sent once and waited for
+                            // cactuscode: over a connection a request is sent once and waited for
                             // as long as a transaction may take. One that ran out means the
                             // connection carries no more requests, and its frame, if the
                             // connection still holds it, must not go out late: the connection

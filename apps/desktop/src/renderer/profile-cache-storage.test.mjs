@@ -15,7 +15,7 @@ function withWindow(t, { files, local = {} }) {
     },
     ...(kept
       ? {
-          mixdogDesktop: {
+          cactuscodeDesktop: {
             readRendererCache: (name) => kept.get(name) ?? null,
             writeRendererCache: (name, text) => void kept.set(name, text),
           },
@@ -38,9 +38,9 @@ test('a cache is read from and written to its profile file, whatever key it is a
 });
 
 test('a value an earlier version left in Local Storage moves to the file the first time it is read', (t) => {
-  const { stored, kept } = withWindow(t, { files: {}, local: { 'mixdog.cache.v1': 'earlier', other: 'x' } });
+  const { stored, kept } = withWindow(t, { files: {}, local: { 'cactuscode.cache.v1': 'earlier', other: 'x' } });
   const storage = profileCacheStorage('transcript-row-heights-v2');
-  assert.equal(storage.getItem('mixdog.cache.v1'), 'earlier');
+  assert.equal(storage.getItem('cactuscode.cache.v1'), 'earlier');
   assert.deepEqual([...kept], [['transcript-row-heights-v2', 'earlier']]);
   assert.deepEqual([...stored], [['other', 'x']], 'it no longer takes room in Local Storage');
   assert.equal(profileCacheStorage('session-catalog').getItem('absent'), null);

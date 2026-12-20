@@ -49,7 +49,7 @@ export function visualizeInlineDeferred(pane: Pick<VisualizePaneView, 'inline'>)
 export function readVisualizeInlineBody(
   pane: VisualizePaneView,
   at: { sessionId: string; tabId: string; revision: number; index: number },
-  read: ReadInline | undefined = globalThis.window?.mixdogDesktop?.visualizePaneInline
+  read: ReadInline | undefined = globalThis.window?.cactuscodeDesktop?.visualizePaneInline
 ): Promise<VisualizeInlineContent> {
   if (!pane.inline) return Promise.reject(new Error('This visualize pane has no inline content.'));
   if (!visualizeInlineDeferred(pane)) return Promise.resolve(pane.inline);

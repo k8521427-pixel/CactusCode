@@ -336,7 +336,7 @@ async function openAgentContact(contact: AgentContact, onOpenSession: OpenAgentS
     // The host stamps a home thread with its agent; a contact without one
     // yet asks the host, which resolves (and on first open creates) it.
     const sessionId =
-      contact.session?.id ?? (await window.mixdogDesktop?.openAgentHome?.(contact.agentId))?.sessionId ?? '';
+      contact.session?.id ?? (await window.cactuscodeDesktop?.openAgentHome?.(contact.agentId))?.sessionId ?? '';
     if (sessionId) onOpenSession?.(sessionId, contact.name, sessionId);
     return sessionId;
   } catch (error) {
@@ -425,7 +425,7 @@ const CONTACT_REFERENCE_KEYS = ['agents'] as const;
 /** The agent catalog behind the contacts, re-read whenever a turn settles: a
  *  chat (Mixy's setup tool) may just have created or deleted an agent. */
 function useContactAgents(active: boolean, sessions: readonly DesktopSessionSummary[]): unknown {
-  const { values, refresh } = useSidebarReferences(window.mixdogDesktop, CONTACT_REFERENCE_KEYS, active);
+  const { values, refresh } = useSidebarReferences(window.cactuscodeDesktop, CONTACT_REFERENCE_KEYS, active);
   const working = sessions.filter((session) => session.working).length;
   const workingRef = useRef(working);
   useEffect(() => {
@@ -588,7 +588,7 @@ export function AgentActivityPane({
 }): React.ReactElement {
   // Showing this page never opens or switches a tab: only a row click does.
   const mixyFirst = useMixyFirstPane(active);
-  const poolStore = useMemo(() => agentPoolStore(window.mixdogDesktop), []);
+  const poolStore = useMemo(() => agentPoolStore(window.cactuscodeDesktop), []);
   // Rows the user cleared ("Clear finished") stay out of every group. The view
   // keeps its identity through progress the page does not show.
   const agents = useVisibleAgentPool(useSyncExternalStore(poolStore.subscribe, poolStore.getView, poolStore.getView));

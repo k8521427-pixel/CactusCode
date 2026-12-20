@@ -55,7 +55,7 @@ export function useAppProjectCatalog(snapshot: Snapshot) {
     () =>
       createProjectCatalogRequests(
         async () => {
-          const list = window.mixdogDesktop?.listProjects;
+          const list = window.cactuscodeDesktop?.listProjects;
           if (!list) throw new Error('Project catalog is unavailable.');
           return await list();
         },
@@ -105,8 +105,8 @@ export function useAppProjectCatalog(snapshot: Snapshot) {
       projectRequests.invalidate();
       setProjectCatalogValidated(false);
     });
-    window.addEventListener('mixdog:remote-state-gap', retry);
-    window.addEventListener('mixdog:remote-reconnected', revalidate);
+    window.addEventListener('cactuscode:remote-state-gap', retry);
+    window.addEventListener('cactuscode:remote-reconnected', revalidate);
     const unsubscribeSetup = subscribeSetupChanges(revalidate);
     // The core pushes its registry as the `projects` section: a reconnect, a restarted core or another client's change.
     const unsubscribeSection = windowSectionStore()?.subscribe('projects', revalidate);
@@ -114,8 +114,8 @@ export function useAppProjectCatalog(snapshot: Snapshot) {
       unsubscribe();
       unsubscribeSetup();
       unsubscribeSection?.();
-      window.removeEventListener('mixdog:remote-state-gap', retry);
-      window.removeEventListener('mixdog:remote-reconnected', revalidate);
+      window.removeEventListener('cactuscode:remote-state-gap', retry);
+      window.removeEventListener('cactuscode:remote-reconnected', revalidate);
     };
   }, [refreshProjects, projectRequests]);
 

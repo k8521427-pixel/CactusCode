@@ -97,7 +97,7 @@ test('legacy measurements without coverage cannot imply complete reasoning total
 });
 
 test('append reuses archived measurements and leaves the report intact when new input duplicates a run', (t) => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-stabilization-summary-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-stabilization-summary-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const output = join(root, 'summary.json');
   writeFileSync(output, JSON.stringify(summarizeRuns([run('archived-without-raw-files', 'base')])));
@@ -121,7 +121,7 @@ test('append reuses archived measurements and leaves the report intact when new 
     { kind: 'usage_raw', output_tokens: 20, thinking_tokens: 12 },
     { kind: 'sse', stream_total_ms: 12000 },
   ].map((row) => JSON.stringify(row)).join('\n'));
-  writeFileSync(join(agent, 'mixdog.txt'), [
+  writeFileSync(join(agent, 'cactuscode.txt'), [
     { type: 'model.request.started' },
     { type: 'model.request.completed', usage: { output_tokens: 20 } },
     { type: 'model.request.started' },

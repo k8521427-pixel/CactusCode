@@ -160,7 +160,7 @@ test('a bot chat’s Copy response: 28px resting shown on a phone, 24px on hover
     await page.setViewport({ width: screen, height: 900, hasTouch: true });
     for (const scale of ['', '--mx-ui-scale:1.5;--mx-chat-scale:1.3']) {
       await page.setContent(
-        `<!doctype html><html data-mixdog-theme="dark" data-mixdog-mobile-tabs="true" style="${scale}"><body>
+        `<!doctype html><html data-cactuscode-theme="dark" data-cactuscode-mobile-tabs="true" style="${scale}"><body>
           <section class="conversation" data-chat-mode="agent" style="width:${screen}px">${phone}</section>
         </body></html>`
       );
@@ -178,7 +178,7 @@ test('a bot chat’s Copy response: 28px resting shown on a phone, 24px on hover
     return;
   }
   await page.setContent(
-    `<!doctype html><html data-mixdog-theme="dark"><body>
+    `<!doctype html><html data-cactuscode-theme="dark"><body>
       <section class="conversation" data-chat-mode="agent" style="width:800px">${await chatMarkup(false)}</section>
     </body></html>`
   );

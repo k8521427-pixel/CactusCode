@@ -24,7 +24,7 @@ const PAGE = `
   const svg = (width, height, fill) =>
     btoa('<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '"><rect width="100%" height="100%" fill="' + fill + '"/></svg>');
   const pages = { 'report.pdf': [320, 414, '#ef4444'], 'sheet.xlsx': [320, 226, '#22c55e'] };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     browserPageIdentity: async (url) => ({ url, title: 'Example Domain', thumbnail: 'data:image/svg+xml;base64,' + svg(300, 1800, '#3b82f6') }),
     resolveLocalPaths: async ([absolutePath]) => {
       if (/gone/.test(absolutePath)) throw Object.assign(new Error('ENOENT'), { code: 'ENOENT' });

@@ -37,7 +37,7 @@ export function HostFolderBrowser({
 
   useEffect(() => {
     let live = true;
-    const api = window.mixdogDesktop;
+    const api = window.cactuscodeDesktop;
     // The host-wide listing works with no project registered; the per-project
     // listing only serves hosts that predate it.
     let request: Promise<{ path: string; folders: string[] }> | undefined;

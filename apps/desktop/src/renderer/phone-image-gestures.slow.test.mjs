@@ -11,7 +11,7 @@ const HARNESS = `
   import { ImageLightbox } from './image-lightbox';
   import { applyVisualizeEvent } from './visualize-store';
   const url = 'data:image/svg+xml,' + encodeURIComponent(${JSON.stringify(svg)});
-  window.mixdogDesktop = { visualizeCommand: async () => ({}) };
+  window.cactuscodeDesktop = { visualizeCommand: async () => ({}) };
   window.showPanel = () => {
     applyVisualizeEvent({ sessionId: 's1', state: { sessionId: 's1', active: 't1', tabs: [{ id: 't1', label: 'mockup.svg',
       revision: 0, panes: [{ kind: 'image', label: 'mockup.svg', target: 'mockup.svg', url }] }] } });

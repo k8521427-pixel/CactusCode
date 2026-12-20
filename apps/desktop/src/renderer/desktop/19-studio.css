@@ -355,7 +355,7 @@
   font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
-html[data-mixdog-mobile-tabs] .studio-panel .studio-board-count {
+html[data-cactuscode-mobile-tabs] .studio-panel .studio-board-count {
   right: calc(14px + var(--mx-drawer-bleed));
 }
 .studio-panel .studio-board-row .session-row-copy,
@@ -610,19 +610,19 @@ html[data-mixdog-mobile-tabs] .studio-panel .studio-board-count {
     max-width: calc(100% - 48px);
   }
 }
-html[data-mixdog-mobile-tabs] .studio-tile-actions {
+html[data-cactuscode-mobile-tabs] .studio-tile-actions {
   opacity: 1;
 }
-html[data-mixdog-mobile-tabs] .studio-tile-actions button:not(.studio-tile-more) {
+html[data-cactuscode-mobile-tabs] .studio-tile-actions button:not(.studio-tile-more) {
   display: none;
 }
 /* Phone keeps only the 36px overflow trigger at right: 6px (42px from the right edge). */
-html[data-mixdog-mobile-tabs] .studio-tile:has(.studio-tile-actions) .studio-tile-warning {
+html[data-cactuscode-mobile-tabs] .studio-tile:has(.studio-tile-actions) .studio-tile-warning {
   max-width: calc(100% - var(--mx-touch-row-main, 36px) - 20px);
 }
 /* Tiny phone tiles (down to 50px at density 6) have no top clearance beside the 36px trigger or check;
    collapse the warning to a 4px bottom bar strictly below y=42. */
-html[data-mixdog-mobile-tabs] .studio-tile[data-size="tiny"] .studio-tile-warning {
+html[data-cactuscode-mobile-tabs] .studio-tile[data-size="tiny"] .studio-tile-warning {
   top: auto;
   right: 0;
   bottom: 0;
@@ -634,7 +634,7 @@ html[data-mixdog-mobile-tabs] .studio-tile[data-size="tiny"] .studio-tile-warnin
   background: #fde68a;
   box-shadow: inset 0 1px 0 rgba(24, 18, 12, 0.88);
 }
-html[data-mixdog-mobile-tabs] .studio-tile[data-size="tiny"] .studio-tile-warning > svg {
+html[data-cactuscode-mobile-tabs] .studio-tile[data-size="tiny"] .studio-tile-warning > svg {
   display: none;
 }
 /* A work's phone sheet leads its head with the work's picture. */
@@ -1404,7 +1404,7 @@ html[data-mixdog-mobile-tabs] .studio-tile[data-size="tiny"] .studio-tile-warnin
 }
 /* Default light look: dimmed with the ghost, the danger ink falls short on its plate (4.46:1), so the label takes the
    ink and plate the theme guard fits for them. A colour theme is fitted by that guard and a skin brings its own. */
-:root[data-mixdog-theme="light"]:not([data-mixdog-user-theme]):not([data-mixdog-skin]) .studio-drag-say {
+:root[data-cactuscode-theme="light"]:not([data-cactuscode-user-theme]):not([data-cactuscode-skin]) .studio-drag-say {
   --mx-danger: #b61d1c;
   --mx-danger-bg: color-mix(in srgb, #fdeaea 70%, #fcfcfc);
 }
@@ -1601,7 +1601,7 @@ html[data-mixdog-mobile-tabs] .studio-tile[data-size="tiny"] .studio-tile-warnin
   gap: 6px;
 }
 /* Keep the controls line's existing spacing below the card. */
-html:not([data-mixdog-mobile-tabs]) .studio-dock {
+html:not([data-cactuscode-mobile-tabs]) .studio-dock {
   gap: 4px;
 }
 /* Why Generate cannot run, or what went wrong: one line attached to the composer card's top edge (the dock's
@@ -1620,7 +1620,7 @@ html:not([data-mixdog-mobile-tabs]) .studio-dock {
   font-size: var(--mx-font-minor);
   line-height: 18px;
 }
-html[data-mixdog-mobile-tabs] .studio-notice {
+html[data-cactuscode-mobile-tabs] .studio-notice {
   margin-bottom: -6px;
 }
 .studio-notice[data-tone="info"] {
@@ -1704,8 +1704,8 @@ html[data-mixdog-mobile-tabs] .studio-notice {
   font-size: var(--mx-font-minor);
   cursor: pointer;
 }
-html[data-mixdog-mobile-tabs] .studio-popover[data-phone-sheet] .route-sheet-slider,
-html[data-mixdog-mobile-tabs] .studio-popover[data-phone-sheet] .studio-slider-ends {
+html[data-cactuscode-mobile-tabs] .studio-popover[data-phone-sheet] .route-sheet-slider,
+html[data-cactuscode-mobile-tabs] .studio-popover[data-phone-sheet] .studio-slider-ends {
   padding-inline: 16px;
 }
 .studio-model-id,
@@ -1895,7 +1895,7 @@ html[data-mixdog-mobile-tabs] .studio-popover[data-phone-sheet] .studio-slider-e
   flex-wrap: nowrap;
   align-items: stretch;
 }
-html[data-mixdog-mobile-tabs] .studio-composer[data-layout="stacked"] textarea {
+html[data-cactuscode-mobile-tabs] .studio-composer[data-layout="stacked"] textarea {
   flex: none;
   width: 100%;
   min-height: 0;
@@ -2442,9 +2442,9 @@ html[data-mixdog-mobile-tabs] .studio-composer[data-layout="stacked"] textarea {
    (the gate keeps `data-ready` for good) defeats the style engine's ancestor
    filter, so every style update walked each element's ancestors for it (the
    costliest selector in a phone's scroll trace). */
-.desktop-boot-gate.is-booting[data-ready="false"]:not(html[data-mixdog-skin] .desktop-boot-gate[data-leaving="true"])
+.desktop-boot-gate.is-booting[data-ready="false"]:not(html[data-cactuscode-skin] .desktop-boot-gate[data-leaving="true"])
   > .desktop-boot-gate-content,
-.desktop-boot-gate.is-booting[data-ready="false"]:not(html[data-mixdog-skin] .desktop-boot-gate[data-leaving="true"])
+.desktop-boot-gate.is-booting[data-ready="false"]:not(html[data-cactuscode-skin] .desktop-boot-gate[data-leaving="true"])
   > .desktop-boot-gate-content
   * {
   visibility: hidden;
@@ -2464,10 +2464,10 @@ html[data-mixdog-mobile-tabs] .studio-composer[data-layout="stacked"] textarea {
 }
 /* Under a skin the cover is the picture's own plates (frame, then the main
    veil), not the theme's opaque band: the first frame is already skinned. */
-html[data-mixdog-skin] .desktop-boot-cover {
+html[data-cactuscode-skin] .desktop-boot-cover {
   background: linear-gradient(var(--mx-skin-veil), var(--mx-skin-veil)), var(--mx-skin-frame);
 }
-html[data-mixdog-skin] .desktop-boot-cover > .desktop-loading-surface {
+html[data-cactuscode-skin] .desktop-boot-cover > .desktop-loading-surface {
   background: transparent;
 }
 .desktop-boot-cover > .desktop-loading-surface {

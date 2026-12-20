@@ -78,7 +78,7 @@ default-features = false
 version = "0.21.1"
 default-features = false
 
-# mixdog: TLS to a `turns:` server (src/peer_connection/transport/turn_stream.rs); the version rtc asks for.
+# cactuscode: TLS to a `turns:` server (src/peer_connection/transport/turn_stream.rs); the version rtc asks for.
 [dependencies.rustls]
 version = "0.23.27"
 features = ["std"]

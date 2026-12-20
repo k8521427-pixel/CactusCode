@@ -1,4 +1,4 @@
-// MIXDOG_ROWS_SHOTS=<dir> writes screenshots.
+// CACTUSCODE_ROWS_SHOTS=<dir> writes screenshots.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import puppeteer from 'puppeteer-core';
@@ -167,14 +167,14 @@ test('skin transcript rows: one plate family, shared edges, readable', async (t)
                 unplated.push(`${label} ${id} ${box[id].background} ${box[id].filter}`);
             }
             if (
-              process.env.MIXDOG_ROWS_SHOTS &&
+              process.env.CACTUSCODE_ROWS_SHOTS &&
               transparency === DEFAULT_TRANSPARENCY &&
               plate === 'light' &&
               theme === 'dark' &&
               ['tech-studio', 'spring-window'].includes(skin.id)
             ) {
               await page.screenshot({
-                path: `${process.env.MIXDOG_ROWS_SHOTS}/${skin.id}-${phone ? 'phone' : 'wide'}.png`,
+                path: `${process.env.CACTUSCODE_ROWS_SHOTS}/${skin.id}-${phone ? 'phone' : 'wide'}.png`,
               });
             }
           }
@@ -183,7 +183,7 @@ test('skin transcript rows: one plate family, shared edges, readable', async (t)
     }
   }
 
-  if (process.env.MIXDOG_ROWS_SHOTS)
+  if (process.env.CACTUSCODE_ROWS_SHOTS)
     console.log(`LOWEST ${JSON.stringify(lowest)} MISALIGNED ${misaligned.length} UNPLATED ${unplated.length}`);
   await t.test('every plated row and card shares the assistant plate edges and tokens', () => {
     assert.deepEqual(misaligned, []);

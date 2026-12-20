@@ -5,9 +5,9 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const sourceArg = process.argv[2] || process.env.MIXDOG_SETI_THEME_SOURCE || '';
+const sourceArg = process.argv[2] || process.env.CACTUSCODE_SETI_THEME_SOURCE || '';
 if (!sourceArg) {
-  throw new Error('Pass the theme-seti extension directory as argv[2] (or set MIXDOG_SETI_THEME_SOURCE).');
+  throw new Error('Pass the theme-seti extension directory as argv[2] (or set CACTUSCODE_SETI_THEME_SOURCE).');
 }
 const source = resolve(sourceArg);
 const theme = JSON.parse(readFileSync(join(source, 'icons/vs-seti-icon-theme.json'), 'utf8'));

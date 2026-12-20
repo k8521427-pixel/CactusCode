@@ -3,6 +3,6 @@
 // channels, which main/ipc-host-extras.ts registers.
 
 export const HOST_EXTRA_IPC = {
-  corePortOpen: 'mixdog:core-port:open',
-  corePort: 'mixdog:core-port',
+  corePortOpen: 'cactuscode:core-port:open',
+  corePort: 'cactuscode:core-port',
 } as const;

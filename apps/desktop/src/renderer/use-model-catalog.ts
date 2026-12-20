@@ -65,7 +65,7 @@ let catalogStore: CatalogStore | null = null;
 const catalogListeners = new Set<() => void>();
 
 function currentCatalogStore(): CatalogStore {
-  const api = typeof window === 'undefined' ? undefined : window.mixdogDesktop;
+  const api = typeof window === 'undefined' ? undefined : window.cactuscodeDesktop;
   const scope = catalogStorageScope();
   if (catalogStore && catalogStore.api === api && catalogStore.scope === scope) return catalogStore;
   catalogStore = {
@@ -148,7 +148,7 @@ function followSetupRead(target: CatalogStore, read: Promise<unknown>, isCurrent
  *  first open filters with it. A catalog read carries its own setup read. */
 function loadProviderSetup(): void {
   const target = currentCatalogStore();
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   if (target.setupRequested || !api) return;
   target.setupRequested = true;
   void followSetupRead(target, readProviderSetup(api), providerSetupStillCurrent());
@@ -165,7 +165,7 @@ function loadCatalog(force = false): Promise<void> {
       updateCatalog(target, () => ({ models: cached.models, catalogLoaded: true, startupCatalogSettled: true }));
     }
   }
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   if (!api?.listProviderModels) {
     updateCatalog(target, () => ({ catalogLoaded: true, startupCatalogSettled: true, liveCatalogSettled: true }));
     return Promise.resolve();

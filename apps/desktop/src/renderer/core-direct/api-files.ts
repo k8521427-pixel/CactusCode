@@ -12,7 +12,7 @@ import { hostPlatform } from './host-platform.ts';
 export type FilesApi = Pick<DesktopApi, DirectKey<'files'>>;
 
 export interface FilesApiOptions {
-  /** The Electron host's file preview (`previewProjectFile`: a `mixdog-media` URL the main process serves by range); defaults to window.mixdogDesktopHost. */
+  /** The Electron host's file preview (`previewProjectFile`: a `cactuscode-media` URL the main process serves by range); defaults to window.cactuscodeDesktopHost. */
   host?: Pick<DesktopApi, 'previewProjectFile'> & Partial<Pick<DesktopHostExtras, 'previewConvertedDocument'>>;
 }
 
@@ -344,7 +344,7 @@ export function createFilesApi(ctx: DirectContext, options: FilesApiOptions = {}
   };
 
   const hostPreview = (): FilesApiOptions['host'] =>
-    options.host ?? (globalThis as { mixdogDesktopHost?: FilesApiOptions['host'] }).mixdogDesktopHost;
+    options.host ?? (globalThis as { cactuscodeDesktopHost?: FilesApiOptions['host'] }).cactuscodeDesktopHost;
 
   // The language servers publish on the feed `lsp:<project>`; a project's feed is followed from its first document or request.
   const lsp = createLspFeedTracker(ctx, diagnosticListeners, statusListeners);

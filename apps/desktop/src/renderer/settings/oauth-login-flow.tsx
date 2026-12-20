@@ -142,7 +142,7 @@ export function useOAuthLoginFlow(options: OAuthLoginFlowOptions) {
   );
   useEffect(() => {
     if (!flowId || flowState !== 'pending') return undefined;
-    const sections = window.mixdogDesktop?.sections;
+    const sections = window.cactuscodeDesktop?.sections;
     let cancelled = false;
     let settled = false;
     let recovering = false;

@@ -44,9 +44,9 @@ const nativeFetch = createNativeFetch((options) => CapacitorHttp.request(options
 const relayFetch: typeof fetch = (input, init) =>
   Capacitor.isNativePlatform() ? nativeFetch(input, init) : fetch(input, init);
 
-const HOSTS_KEY = 'mixdog.hosts';
+const HOSTS_KEY = 'cactuscode.hosts';
 
-/** The native self-update bridge (MixdogAppUpdater). Android only; the update
+/** The native self-update bridge (CactusCodeAppUpdater). Android only; the update
  *  state lives natively, this screen only mirrors it. */
 interface AppUpdateReply {
   status: string;
@@ -59,7 +59,7 @@ type UpdateCall = (method: string, args?: unknown) => Promise<unknown>;
 /** Statuses the pairing screen offers an update for. */
 const OFFERABLE_STATUSES = new Set(['available', 'downloading', 'ready', 'needs-permission', 'installing', 'failed']);
 /** Fallback when the in-app update cannot run and the native side has no URL. */
-const RELEASES_URL = 'https://github.com/tribgames/mixdog/releases';
+const RELEASES_URL = 'https://github.com/k8521427-pixel/CactusCode/releases';
 
 async function updateBridge(method: string, args?: unknown): Promise<unknown> {
   const info = nativeAppInfo() as unknown as { call?: UpdateCall } | null;
@@ -170,9 +170,9 @@ function cancelOpen(): void {
 }
 
 // Android Back (MainActivity BACK_SCRIPT) pops the current history entry when
-// its state has `mixdogBack` set. This page keeps at most ONE entry of its
+// its state has `cactuscodeBack` set. This page keeps at most ONE entry of its
 // own above the load entry, pushed the first time the screen leaves the plain
-// list, and only ever retargets it with replaceState: `mixdogBack: true`
+// list, and only ever retargets it with replaceState: `cactuscodeBack: true`
 // while Back should cancel (code, scan result, waiting, a saved-PC open),
 // false on the plain list. The page itself never traverses history, so no
 // traversal of its own can arrive late and cancel a newer step.
@@ -181,10 +181,10 @@ let backArmed = false;
 function armBack(on: boolean): void {
   if (!backEntry) {
     if (!on) return;
-    window.history.pushState({ mixdogBack: true }, '');
+    window.history.pushState({ cactuscodeBack: true }, '');
     backEntry = true;
   } else if (on !== backArmed) {
-    window.history.replaceState({ mixdogBack: on }, '');
+    window.history.replaceState({ cactuscodeBack: on }, '');
   }
   backArmed = on;
 }
@@ -192,8 +192,8 @@ function armBack(on: boolean): void {
 // dismisses the update offer or cancels the current flow; the next step that
 // needs Back pushes the one entry again.
 window.addEventListener('popstate', () => {
-  const state = window.history.state as { mixdogBack?: unknown } | null;
-  if (!backEntry || typeof state?.mixdogBack === 'boolean') return;
+  const state = window.history.state as { cactuscodeBack?: unknown } | null;
+  if (!backEntry || typeof state?.cactuscodeBack === 'boolean') return;
   backEntry = false;
   const armed = backArmed;
   backArmed = false;
@@ -507,7 +507,7 @@ const hooks = {
 
 async function boot(): Promise<void> {
   // Screenshot switch: `?mxPairingPreview=<state>` renders one step with no
-  // network, only when localStorage `mixdog.debug.pairingPreview` is "1".
+  // network, only when localStorage `cactuscode.debug.pairingPreview` is "1".
   const preview = previewFromLocation(window.location.search, window.localStorage);
   if (preview) {
     previewing = true;
@@ -528,9 +528,9 @@ async function boot(): Promise<void> {
   // Only Android sideloads: iOS updates arrive through TestFlight. The native
   // side owns the release lookup; the launch only reads its cached state (a
   // notification Allow / Deny lands here too and must not wait on the network)
-  // and a lookup that finishes later arrives as a `mixdognativeupdate` event.
+  // and a lookup that finishes later arrives as a `cactuscodenativeupdate` event.
   if (Capacitor.getPlatform() === 'android') {
-    window.addEventListener('mixdognativeupdate', () => void onUpdateEvent());
+    window.addEventListener('cactuscodenativeupdate', () => void onUpdateEvent());
     const cached = await readUpdate('getAppUpdate');
     lastUpdateStatus = cached?.status ?? '';
     applyUpdate(cached);

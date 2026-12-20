@@ -117,7 +117,7 @@ function queueBehindInFlightRead(
 
 async function requestTurnReview(ctx: ReadContext, refreshWorktree: boolean, background: boolean) {
   const { sessionId, reviewBoundaryKey, capabilityRequestInFlight, sameCommitRequest, pendingCapabilityRefresh } = ctx;
-  const api = window.mixdogDesktop as
+  const api = window.cactuscodeDesktop as
     | {
         invokeCapability?: (request: {
           capability: string;
@@ -274,7 +274,7 @@ function useTurnReviewRefreshSchedule({
 
 // Dispatched once an authenticated remote leg is ready again, on both the
 // legacy and the view-sync path (remote-shim-socket.ts, remote-shim-sync.ts).
-const REMOTE_RECONNECTED_EVENT = 'mixdog:remote-reconnected';
+const REMOTE_RECONNECTED_EVENT = 'cactuscode:remote-reconnected';
 
 /** Every event after which a shown review may read differently; `reread`
  *  runs only while the document is visible. Returns the unsubscribe. */
@@ -283,7 +283,7 @@ export function subscribeTurnReviewRereads(reread: () => void): () => void {
     if (document.visibilityState !== 'hidden') reread();
   };
   // The core publishes the `reviewDiff` section after a run ends and on git/working-tree evidence (DS §5.3).
-  const unsubscribe = sectionStoreFor(window.mixdogDesktop)?.subscribe('reviewDiff', onEvent);
+  const unsubscribe = sectionStoreFor(window.cactuscodeDesktop)?.subscribe('reviewDiff', onEvent);
   window.addEventListener('focus', onEvent);
   window.addEventListener(REMOTE_RECONNECTED_EVENT, onEvent);
   document.addEventListener('visibilitychange', onEvent);

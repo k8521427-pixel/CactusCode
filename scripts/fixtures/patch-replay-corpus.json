@@ -112,7 +112,7 @@
     "expect_error": "compacted-history placeholder",
     "file_snapshots": { "a.txt": "one\ntwo\n" },
     "args": {
-      "patch": "[mixdog compacted patch: 15983 chars, sha256:9ae407d696803e2a; already applied to a.txt - do not copy]"
+      "patch": "[cactuscode compacted patch: 15983 chars, sha256:9ae407d696803e2a; already applied to a.txt - do not copy]"
     }
   },
   {

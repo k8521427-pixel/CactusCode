@@ -33,4 +33,4 @@ const bridge: DesktopPetBridge = {
   avatarImage: (agentId) => ipcRenderer.invoke(DESKTOP_PET_IPC.avatarImage, String(agentId)),
 };
 
-contextBridge.exposeInMainWorld('mixdogPet', Object.freeze(bridge));
+contextBridge.exposeInMainWorld('cactuscodePet', Object.freeze(bridge));

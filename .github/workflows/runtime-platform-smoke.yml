@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   # The Rust core installs the shipped embedding model into an empty cache and embeds the probe string through its
-  # own ONNX Runtime (mixdog-services memory::embed), loading the same onnxruntime library the desktop ships
+  # own ONNX Runtime (cactuscode-services memory::embed), loading the same onnxruntime library the desktop ships
   # (core-layout.mjs `desktopOrtLibraryPath`). macOS x64 has no onnxruntime-node binding, so the core builds no
   # models there and has nothing to verify.
   rust-onnx-runtime:
@@ -39,5 +39,5 @@ jobs:
       - name: Embed the probe string with the shipped model
         working-directory: native/core
         env:
-          MIXDOG_ORT_LIBRARY: ${{ github.workspace }}/node_modules/onnxruntime-node/bin/napi-v6/${{ matrix.platform }}/${{ matrix.arch }}/${{ matrix.library }}
-        run: cargo test --locked -p mixdog-services --features assigned-pg-port,test-support the_shipped_model_installs_and_embeds_a_probe_string -- --ignored
+          CACTUSCODE_ORT_LIBRARY: ${{ github.workspace }}/node_modules/onnxruntime-node/bin/napi-v6/${{ matrix.platform }}/${{ matrix.arch }}/${{ matrix.library }}
+        run: cargo test --locked -p cactuscode-services --features assigned-pg-port,test-support the_shipped_model_installs_and_embeds_a_probe_string -- --ignored

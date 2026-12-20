@@ -41,11 +41,11 @@ function driven(window, node) {
 
 test('a reconnect gives chat audio a new URL only when its session ended, and it plays on where it was', async (t) => {
   const view = installTestDom(t, { rootId: 'root' });
-  view.window.mixdogRemoteServer = 'https://relay.test';
+  view.window.cactuscodeRemoteServer = 'https://relay.test';
   const [first, second] = ['A'.repeat(43), 'B'.repeat(43)];
   let sid = first;
   const made = [];
-  view.window.mixdogDesktop = {
+  view.window.cactuscodeDesktop = {
     mediaUrl: (assetId, variant) => {
       made.push(`${assetId}:${variant}`);
       return remoteMediaLaneUrl({ base: 'https://relay.test', token: null, sid, supported: true, assetId, variant });
@@ -108,10 +108,10 @@ test('a reconnect gives chat audio a new URL only when its session ended, and it
 
 test('a chat video playing in its dialog goes on from its position on the next session', async (t) => {
   const view = installTestDom(t, { rootId: 'root' });
-  view.window.mixdogRemoteServer = 'https://relay.test';
+  view.window.cactuscodeRemoteServer = 'https://relay.test';
   const [first, second] = ['C'.repeat(43), 'D'.repeat(43)];
   let sid = first;
-  view.window.mixdogDesktop = {
+  view.window.cactuscodeDesktop = {
     mediaUrl: (assetId, variant) =>
       remoteMediaLaneUrl({ base: 'https://relay.test', token: null, sid, supported: true, assetId, variant }),
   };

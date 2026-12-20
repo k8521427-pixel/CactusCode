@@ -50,7 +50,7 @@ export async function consumeVisualizeChoiceGesture(target: {
   tabId: string;
   pane: number;
 }): Promise<boolean> {
-  const consume = globalThis.window?.mixdogDesktop?.visualizeConsumeGesture;
+  const consume = globalThis.window?.cactuscodeDesktop?.visualizeConsumeGesture;
   if (!consume) return false;
   try {
     return (await consume(target)) === true;

@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [switch]$SkipBuild,
-    [string]$InstallDir = (Join-Path $env:LOCALAPPDATA 'Programs\MixdogAcceptance'),
+    [string]$InstallDir = (Join-Path $env:LOCALAPPDATA 'Programs\CactusCodeAcceptance'),
     [string]$ProjectPath
 )
 
@@ -12,18 +12,18 @@ if ([string]::IsNullOrWhiteSpace($ProjectPath)) {
 Set-Location (Resolve-Path (Join-Path $PSScriptRoot '..'))
 $desktopDir = (Get-Location).Path
 $distDir = Join-Path $desktopDir 'dist'
-$artifact = Join-Path $distDir 'mixdog-desktop-win-x64.exe'
+$artifact = Join-Path $distDir 'cactuscode-desktop-win-x64.exe'
 $temporaryLog = Join-Path $distDir "acceptance-running-$([DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ')).log"
 $steps = [Collections.Generic.List[object]]::new()
 $acceptanceStarted = [DateTime]::UtcNow
-$userDataPath = Join-Path $env:USERPROFILE '.mixdog'
+$userDataPath = Join-Path $env:USERPROFILE '.cactuscode'
 $userDataExistedBefore = Test-Path -LiteralPath $userDataPath
 $legacyKey = 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\5343bdcc-87a7-52f8-80e7-87b62e476a38'
 $legacyPaths = @(
-    'C:\Program Files\Mixdog',
+    'C:\Program Files\CactusCode',
     $legacyKey,
-    'C:\Users\Public\Desktop\Mixdog.lnk',
-    'C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Mixdog.lnk'
+    'C:\Users\Public\Desktop\CactusCode.lnk',
+    'C:\ProgramData\Microsoft\Windows\Start Menu\Programs\CactusCode.lnk'
 )
 $legacyBefore = @($legacyPaths | ForEach-Object { [bool](Test-Path -LiteralPath $_) })
 
@@ -138,7 +138,7 @@ try {
         } | Out-Null
         Invoke-AcceptanceStep 'branding-assets' 'npm run brand:win' {
             Invoke-CheckedNative -File 'npm.cmd' -Arguments @('run', 'brand:win')
-            return 'Mixdog PNG and ICO assets generated and validated'
+            return 'CactusCode PNG and ICO assets generated and validated'
         } | Out-Null
         Invoke-AcceptanceStep 'installer-build' 'npx electron-builder --win --x64' {
             Invoke-CheckedNative -File 'npx.cmd' -Arguments @('electron-builder', '--win', '--x64') `
@@ -186,8 +186,8 @@ try {
         throw "$userDataPath was removed during migration."
     }
 
-    $installedExe = Join-Path $InstallDir 'Mixdog.exe'
-    Invoke-AcceptanceStep 'native-resolution' 'ELECTRON_RUN_AS_NODE=1 Mixdog.exe --input-type=module -e <sharp PNG probe>' {
+    $installedExe = Join-Path $InstallDir 'CactusCode.exe'
+    Invoke-AcceptanceStep 'native-resolution' 'ELECTRON_RUN_AS_NODE=1 CactusCode.exe --input-type=module -e <sharp PNG probe>' {
         $modules = (Join-Path $InstallDir 'resources\runtime.asar.unpacked\node_modules').Replace('\', '/')
         $probeScript = "const sharp=(await import('file:///$modules/sharp/lib/index.js')).default; const r=await sharp({create:{width:1,height:1,channels:4,background:'#fff'}}).png().toBuffer({resolveWithObject:true}); console.log(JSON.stringify(r.info));"
         $probeOutput = Join-Path $distDir 'acceptance-native-probe.stdout'
@@ -217,7 +217,7 @@ try {
     $debugUserDataDir = Join-Path $distDir 'acceptance-cdp-user-data'
     # A previous failed run can leave the packaged app alive holding the CDP
     # port and the debug user-data single-instance lock; clear it first.
-    Get-Process Mixdog -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+    Get-Process CactusCode -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
     Start-Sleep -Seconds 1
     Remove-Item -LiteralPath $debugUserDataDir -Recurse -Force -ErrorAction SilentlyContinue
     $launchWatch = [Diagnostics.Stopwatch]::StartNew()
@@ -298,8 +298,8 @@ try {
         return [ordered]@{ exitCode = $appProcess.ExitCode }
     }
 
-    Invoke-AcceptanceStep 'uninstall' "`"$InstallDir\Uninstall Mixdog.exe`" /S" {
-        $uninstaller = Join-Path $InstallDir 'Uninstall Mixdog.exe'
+    Invoke-AcceptanceStep 'uninstall' "`"$InstallDir\Uninstall CactusCode.exe`" /S" {
+        $uninstaller = Join-Path $InstallDir 'Uninstall CactusCode.exe'
         $process = Start-Process -FilePath $uninstaller -ArgumentList '/S' -Wait -PassThru
         if ($process.ExitCode -ne 0) { throw "Uninstaller exited with $($process.ExitCode)" }
         $deadline = [DateTime]::UtcNow.AddSeconds(15)
@@ -371,7 +371,7 @@ finally {
         Remove-Item -LiteralPath $debugUserDataDir -Recurse -Force -ErrorAction SilentlyContinue
     }
     if (Test-Path -LiteralPath $InstallDir) {
-        $cleanupUninstaller = Join-Path $InstallDir 'Uninstall Mixdog.exe'
+        $cleanupUninstaller = Join-Path $InstallDir 'Uninstall CactusCode.exe'
         if (Test-Path -LiteralPath $cleanupUninstaller) {
             try {
                 $cleanup = Start-Process -FilePath $cleanupUninstaller -ArgumentList '/S' -Wait -PassThru

@@ -43,10 +43,10 @@ const isInside = (parent, path) => {
   const rel = relative(parent, path);
   return rel === '' || (rel.split(sep)[0] !== '..' && !isAbsolute(rel));
 };
-const fixtureBase = isInside(join(homedir(), '.mixdog'), tmpdir()) ? homedir() : tmpdir();
+const fixtureBase = isInside(join(homedir(), '.cactuscode'), tmpdir()) ? homedir() : tmpdir();
 
 async function tempRoot(t) {
-  const root = await mkdtemp(join(fixtureBase, 'mixdog-iso-life-'));
+  const root = await mkdtemp(join(fixtureBase, 'cactuscode-iso-life-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   return root;
 }
@@ -79,7 +79,7 @@ test('process matching normalizes Windows slashes and enforces minCreatedAt; nev
       pid: 204,
       ppid: 1,
       created: 10_700,
-      cmd: 'C:\\Users\\dev\\AppData\\Local\\Programs\\mixdog-desktop\\mixdogd.exe serve',
+      cmd: 'C:\\Users\\dev\\AppData\\Local\\Programs\\cactuscode-desktop\\cactusd.exe serve',
     },
     { pid: 301, ppid: 1, created: 10_800, cmd: 'C:/iso/instances/other-999999/profile/data/runtime/bin/postgres.exe' },
   ];
@@ -101,12 +101,12 @@ test('killInstanceProcesses never kills a recorded daemon.json or postmaster.pid
   await writeFile(join(profile, 'data', 'pgdata', 'postmaster.pid'), `${installedPgPid}\n`);
   const lease = { name: 'safe', instanceDir, profile, startedAt: new Date(10_000).toISOString() };
   const fakeProcesses = [
-    { pid: installedCorePid, ppid: 1, created: 11_000, cmd: 'C:\\Programs\\mixdog-desktop\\mixdogd.exe serve' },
+    { pid: installedCorePid, ppid: 1, created: 11_000, cmd: 'C:\\Programs\\cactuscode-desktop\\cactusd.exe serve' },
     {
       pid: installedPgPid,
       ppid: 1,
       created: 11_000,
-      cmd: 'C:\\Programs\\mixdog-desktop\\postgres.exe -D C:\\Users\\dev\\.mixdog\\data\\pgdata',
+      cmd: 'C:\\Programs\\cactuscode-desktop\\postgres.exe -D C:\\Users\\dev\\.cactuscode\\data\\pgdata',
     },
   ];
   const result = await killInstanceProcesses(lease, { list: () => fakeProcesses });
@@ -120,7 +120,7 @@ test('DEFAULT_IDLE_MS matches runtime IDLE_RELEASE_MS (10 min) and readRuntimeId
 
   const fakeRepo = await tempRoot(t);
   const fakeFile = join(fakeRepo, RUNTIME_IDLE_RELEASE_SOURCE);
-  await mkdir(join(fakeRepo, 'native', 'core', 'crates', 'mixdog-agent', 'src', 'agent_tool'), { recursive: true });
+  await mkdir(join(fakeRepo, 'native', 'core', 'crates', 'cactuscode-agent', 'src', 'agent_tool'), { recursive: true });
   await writeFile(fakeFile, 'pub const RENAMED_IDLE_MS: f64 = 420_000.0;\n');
   assert.throws(
     () => readRuntimeIdleReleaseMs(fakeRepo),
@@ -160,16 +160,16 @@ test('rewriteCdpJsonBody rewrites only webSocketDebuggerUrl and devtoolsFrontend
 
 test('recordNativeBuildInputs captures Cargo dep-info sources and compiled outputs', async (t) => {
   const root = await tempRoot(t);
-  const crateDir = join(root, 'native', 'mixdog-main-native');
+  const crateDir = join(root, 'native', 'cactuscode-main-native');
   const releaseDir = join(crateDir, 'target', 'release');
   const srcFile = join(crateDir, 'src', 'lib.rs');
-  const outLib = join(releaseDir, 'mixdog_main_native.dll');
+  const outLib = join(releaseDir, 'cactuscode_main_native.dll');
   await mkdir(join(crateDir, 'src'), { recursive: true });
   await mkdir(releaseDir, { recursive: true });
-  await writeFile(join(crateDir, 'Cargo.toml'), '[package]\nname="mixdog-main-native"\n');
+  await writeFile(join(crateDir, 'Cargo.toml'), '[package]\nname="cactuscode-main-native"\n');
   await writeFile(srcFile, 'pub fn a() {}\n');
   await writeFile(outLib, 'dll-bytes');
-  await writeFile(join(releaseDir, 'mixdog_main_native.d'), `${outLib}: ${srcFile}\n`);
+  await writeFile(join(releaseDir, 'cactuscode_main_native.d'), `${outLib}: ${srcFile}\n`);
 
   const manifestPath = join(root, 'build-inputs.json');
   await recordNativeBuildInputs(manifestPath, { repo: root, platform: 'win32' });
@@ -408,22 +408,22 @@ test('withEnsureLock unlinks lockfile before /wait wakes and flushes reply clean
 
 test('findPersistentOwnerPid, detectSessionScratchDir, and session isolation', () => {
   const processes = [
-    { pid: 100, ppid: 1, cmd: 'C:\\Program Files\\Mixdog\\Mixdog.exe serve' },
+    { pid: 100, ppid: 1, cmd: 'C:\\Program Files\\CactusCode\\CactusCode.exe serve' },
     { pid: 200, ppid: 100, cmd: '"pwsh.exe" -NoProfile -NonInteractive -Command "npm run dev:isolated"' },
     { pid: 300, ppid: 200, cmd: 'node.exe npm-cli.js run dev:isolated' },
     { pid: 400, ppid: 300, cmd: 'node.exe scripts/dev-isolated.mjs start' },
   ];
   assert.equal(findPersistentOwnerPid(processes, 400), 100);
-  const scratch = detectSessionScratchDir({ TEMP: 'C:\\Users\\dev\\.mixdog\\data\\scratch\\s.b8af3d48f2ae1ace' });
+  const scratch = detectSessionScratchDir({ TEMP: 'C:\\Users\\dev\\.cactuscode\\data\\scratch\\s.b8af3d48f2ae1ace' });
   assert.equal(scratch?.sessionId, 's.b8af3d48f2ae1ace');
   assert.equal(detectSessionScratchDir({ TEMP: 'C:\\Windows\\Temp' }), null);
 
   const sessA = resolveCallerSession(
-    { TEMP: 'C:\\Users\\dev\\.mixdog\\data\\scratch\\s.aaaa1111' },
+    { TEMP: 'C:\\Users\\dev\\.cactuscode\\data\\scratch\\s.aaaa1111' },
     { processes, selfPid: 400 }
   );
   const sessB = resolveCallerSession(
-    { TEMP: 'C:\\Users\\dev\\.mixdog\\data\\scratch\\s.bbbb2222' },
+    { TEMP: 'C:\\Users\\dev\\.cactuscode\\data\\scratch\\s.bbbb2222' },
     { processes, selfPid: 400 }
   );
   assert.equal(sessA.defaultName, 'cap-s-aaaa1111');
@@ -492,10 +492,10 @@ test('findCargoGateScript reads cargo config, resolveDevCoreBinary checks stalen
   const cargoHome = join(root, 'cargo-home');
   const repo = join(root, 'repo');
   const targetDir = join(root, 'pool-target');
-  const exe = process.platform === 'win32' ? 'mixdogd.exe' : 'mixdogd';
+  const exe = process.platform === 'win32' ? 'cactusd.exe' : 'cactusd';
   await mkdir(toolsDir, { recursive: true });
   await mkdir(cargoHome, { recursive: true });
-  await mkdir(join(repo, 'native', 'core', 'crates', 'mixdog-cli', 'src'), { recursive: true });
+  await mkdir(join(repo, 'native', 'core', 'crates', 'cactuscode-cli', 'src'), { recursive: true });
   await mkdir(join(targetDir, 'debug'), { recursive: true });
 
   const gateFile = join(toolsDir, 'cargo-gate.ps1');
@@ -503,30 +503,30 @@ test('findCargoGateScript reads cargo config, resolveDevCoreBinary checks stalen
   await writeFile(join(cargoHome, 'config.toml'), `[build]\nrustc-wrapper = '${join(toolsDir, 'rustc-slot.exe')}'\n`);
   assert.equal(findCargoGateScript({}, { platform: 'win32', cargoHome }), gateFile);
 
-  const srcFile = join(repo, 'native', 'core', 'crates', 'mixdog-cli', 'src', 'main.rs');
-  const cliManifest = join(repo, 'native', 'core', 'crates', 'mixdog-cli', 'Cargo.toml');
-  const mirrorManifest = join(repo, 'native', 'core', 'crates', 'mixdog-spawn', 'Cargo.toml');
-  const mirrorSrc = join(repo, 'native', 'mixdog-spawn', 'src', 'lib.rs');
-  const mirrorDepInfoPath = `${join(repo, 'native', 'core', 'crates', 'mixdog-spawn')}${process.platform === 'win32' ? '\\..\\..\\..\\mixdog-spawn\\src\\lib.rs' : '/../../../mixdog-spawn/src/lib.rs'}`;
-  const unrelatedManifest = join(repo, 'native', 'core', 'crates', 'mixdog-unrelated', 'Cargo.toml');
-  const testOnlyFile = join(repo, 'native', 'core', 'crates', 'mixdog-cli', 'tests', 'only_test.rs');
+  const srcFile = join(repo, 'native', 'core', 'crates', 'cactuscode-cli', 'src', 'main.rs');
+  const cliManifest = join(repo, 'native', 'core', 'crates', 'cactuscode-cli', 'Cargo.toml');
+  const mirrorManifest = join(repo, 'native', 'core', 'crates', 'cactuscode-spawn', 'Cargo.toml');
+  const mirrorSrc = join(repo, 'native', 'cactuscode-spawn', 'src', 'lib.rs');
+  const mirrorDepInfoPath = `${join(repo, 'native', 'core', 'crates', 'cactuscode-spawn')}${process.platform === 'win32' ? '\\..\\..\\..\\cactuscode-spawn\\src\\lib.rs' : '/../../../cactuscode-spawn/src/lib.rs'}`;
+  const unrelatedManifest = join(repo, 'native', 'core', 'crates', 'cactuscode-unrelated', 'Cargo.toml');
+  const testOnlyFile = join(repo, 'native', 'core', 'crates', 'cactuscode-cli', 'tests', 'only_test.rs');
   const workspaceManifest = join(repo, 'native', 'core', 'Cargo.toml');
   const workspaceLock = join(repo, 'native', 'core', 'Cargo.lock');
-  await mkdir(join(repo, 'native', 'core', 'crates', 'mixdog-cli', 'tests'), { recursive: true });
-  await mkdir(join(repo, 'native', 'core', 'crates', 'mixdog-spawn'), { recursive: true });
-  await mkdir(join(repo, 'native', 'mixdog-spawn', 'src'), { recursive: true });
-  await mkdir(join(repo, 'native', 'core', 'crates', 'mixdog-unrelated'), { recursive: true });
+  await mkdir(join(repo, 'native', 'core', 'crates', 'cactuscode-cli', 'tests'), { recursive: true });
+  await mkdir(join(repo, 'native', 'core', 'crates', 'cactuscode-spawn'), { recursive: true });
+  await mkdir(join(repo, 'native', 'cactuscode-spawn', 'src'), { recursive: true });
+  await mkdir(join(repo, 'native', 'core', 'crates', 'cactuscode-unrelated'), { recursive: true });
   await writeFile(srcFile, 'fn main() {}\n');
-  await writeFile(cliManifest, '[package]\nname = "mixdog-cli"\n');
-  await writeFile(mirrorManifest, '[package]\nname = "mixdog-spawn"\n');
+  await writeFile(cliManifest, '[package]\nname = "cactuscode-cli"\n');
+  await writeFile(mirrorManifest, '[package]\nname = "cactuscode-spawn"\n');
   await writeFile(mirrorSrc, 'pub fn spawn() {}\n');
-  await writeFile(unrelatedManifest, '[package]\nname = "mixdog-unrelated"\n');
+  await writeFile(unrelatedManifest, '[package]\nname = "cactuscode-unrelated"\n');
   await writeFile(testOnlyFile, '#[test] fn smoke() {}\n');
   await writeFile(workspaceManifest, '[workspace]\n');
   await writeFile(workspaceLock, '# lock\n');
   const debugBin = join(targetDir, 'debug', exe);
-  const depInfo = join(targetDir, 'debug', 'mixdogd.d');
-  const checkedStamp = join(targetDir, 'debug', 'mixdogd.checked');
+  const depInfo = join(targetDir, 'debug', 'cactusd.d');
+  const checkedStamp = join(targetDir, 'debug', 'cactusd.checked');
   await writeFile(debugBin, 'fake-binary', { mode: 0o755 });
   await writeFile(
     depInfo,
@@ -557,8 +557,8 @@ test('findCargoGateScript reads cargo config, resolveDevCoreBinary checks stalen
   assert.match(
     warned.staleWarning.buildCommand,
     process.platform === 'win32'
-      ? /^cd native\/core && pwsh -NoProfile -File .*cargo-gate\.ps1 build -p mixdog-cli --bin mixdogd$/i
-      : /^cd native\/core && cargo build -p mixdog-cli --bin mixdogd$/i
+      ? /^cd native\/core && pwsh -NoProfile -File .*cargo-gate\.ps1 build -p cactuscode-cli --bin cactusd$/i
+      : /^cd native\/core && cargo build -p cactuscode-cli --bin cactusd$/i
   );
   assert.doesNotMatch(warned.staleWarning.buildCommand, /--manifest-path/i);
   assert.match(warned.staleWarning.message, /older than 1.*Rebuild with:/i);
@@ -571,7 +571,7 @@ test('findCargoGateScript reads cargo config, resolveDevCoreBinary checks stalen
   );
   assert.throws(
     () => assertFreshCoreBinary(debugBin, { repo, gatePath: gateFile, platform: 'win32' }),
-    /cd native\/core && pwsh -NoProfile -File .*cargo-gate\.ps1 build -p mixdog-cli --bin mixdogd/i
+    /cd native\/core && pwsh -NoProfile -File .*cargo-gate\.ps1 build -p cactuscode-cli --bin cactusd/i
   );
 
   // A successful rebuild stamp clears the warning even when cargo leaves `<bin>` and `<bin>.d` untouched
@@ -591,10 +591,10 @@ test('findCargoGateScript reads cargo config, resolveDevCoreBinary checks stalen
   await utimes(cliManifest, evenLater, evenLater);
   const cliManifestStale = resolveDevCore({}, { repo, gatePath: gateFile, targetDir });
   assert.ok(cliManifestStale.staleWarning, 'newer member crate Cargo.toml produces a stale warning');
-  assert.match(cliManifestStale.staleWarning.sample[0], /crates[\\/]mixdog-cli[\\/]Cargo\.toml$/i);
+  assert.match(cliManifestStale.staleWarning.sample[0], /crates[\\/]cactuscode-cli[\\/]Cargo\.toml$/i);
   assert.throws(
     () => resolveDevCoreBinary({}, { repo, gatePath: gateFile, targetDir, requireFreshCore: true }),
-    /mixdog-cli[\\/]Cargo\.toml/i
+    /cactuscode-cli[\\/]Cargo\.toml/i
   );
   const clearedMemberAt = new Date(Date.now() + 30_000);
   await utimes(checkedStamp, clearedMemberAt, clearedMemberAt);
@@ -605,7 +605,7 @@ test('findCargoGateScript reads cargo config, resolveDevCoreBinary checks stalen
   await utimes(mirrorManifest, mirrorTouchedAt, mirrorTouchedAt);
   const mirrorStale = resolveDevCore({}, { repo, gatePath: gateFile, targetDir });
   assert.ok(mirrorStale.staleWarning, 'newer mirror crate Cargo.toml produces a stale warning');
-  assert.match(mirrorStale.staleWarning.sample[0], /crates[\\/]mixdog-spawn[\\/]Cargo\.toml$/i);
+  assert.match(mirrorStale.staleWarning.sample[0], /crates[\\/]cactuscode-spawn[\\/]Cargo\.toml$/i);
   const clearedMirrorAt = new Date(Date.now() + 50_000);
   await utimes(checkedStamp, clearedMirrorAt, clearedMirrorAt);
   assert.equal(resolveDevCore({}, { repo, gatePath: gateFile, targetDir }).staleWarning, null);
@@ -706,7 +706,7 @@ test('ensureInstance enforces session isolation, checks build-input freshness, a
     selfPid: process.pid,
     defaultName: 'cap-s-bbbb2222',
   };
-  const coreStamp = { path: 'C:\\fake\\mixdogd.exe', size: 100, mtimeMs: 1000 };
+  const coreStamp = { path: 'C:\\fake\\cactusd.exe', size: 100, mtimeMs: 1000 };
   const ownCreated = getProcessCreationTimeMs(process.pid);
 
   let touches = 0;

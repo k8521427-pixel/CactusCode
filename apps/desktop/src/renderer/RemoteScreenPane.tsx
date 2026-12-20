@@ -87,7 +87,7 @@ function helperLineText(line: ScreenHelperLine): string {
     case 'in-progress':
       return t('Approve it in the confirmation prompt on the PC.');
     case 'declined':
-      return t('Access was declined on the PC. Restart Mixdog on the PC to ask again.');
+      return t('Access was declined on the PC. Restart CactusCode on the PC to ask again.');
     case 'failed':
       return t('Access could not be set up.');
     case 'other-user':
@@ -372,7 +372,7 @@ export function ScreenKeyboardBar({
 }
 
 export default function RemoteScreenPane({ display, onClose, onPickAgain }: RemoteScreenPaneProps) {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   // The host refused a key, combo or text it had accepted off the channel.
   const [notSent, setNotSent] = useState(false);
   // The helper install / update request could not be sent.

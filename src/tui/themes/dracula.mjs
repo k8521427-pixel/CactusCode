@@ -10,9 +10,9 @@ export const draculaPalette = {
   claude: 'rgb(189,147,249)',
   logo: 'rgb(214,180,255)', // welcome banner — brighter than accent
   claudeShimmer: 'rgb(212,182,251)',
-  mixdogOrange: 'rgb(189,147,249)',
-  mixdogAmber: 'rgb(212,182,251)',
-  mixdogIvory: 'rgb(248,248,242)',
+  cactuscodeOrange: 'rgb(189,147,249)',
+  cactuscodeAmber: 'rgb(212,182,251)',
+  cactuscodeIvory: 'rgb(248,248,242)',
   spinnerGlyph: 'rgb(255,121,198)', // most-emphasized: pink
   spinnerText: 'rgb(255,121,198)',
   spinnerShimmer: 'rgb(255,160,215)',

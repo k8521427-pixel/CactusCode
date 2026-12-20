@@ -98,7 +98,7 @@ export function listedAgentDismissKeys(
 
 /** The host pool's current listing, read at call time; never the rows merely shown. */
 export function hostAgentListing(): readonly DesktopAgentPoolRow[] | null {
-  const host = globalThis.window?.mixdogDesktop;
+  const host = globalThis.window?.cactuscodeDesktop;
   return host ? agentPoolStore(host).getListing() : null;
 }
 

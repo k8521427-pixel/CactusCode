@@ -380,7 +380,7 @@ button {
     opacity: 0.82;
   }
 }
-:root[data-mixdog-motion="paused"] .window-loading-mark-arc {
+:root[data-cactuscode-motion="paused"] .window-loading-mark-arc {
   animation-play-state: paused !important;
 }
 

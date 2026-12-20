@@ -161,7 +161,7 @@ test('a send with an IME composition open leaves the field empty in every frame'
       await page.setViewport({ width: 1200, height: 800 });
     }
     await page.setContent(PAGE);
-    if (phone) await page.evaluate(() => document.documentElement.setAttribute('data-mixdog-mobile-tabs', ''));
+    if (phone) await page.evaluate(() => document.documentElement.setAttribute('data-cactuscode-mobile-tabs', ''));
     await page.addScriptTag({ content: bundle.outputFiles[0].text });
     await page.waitForSelector('.send-button');
     if (phone) await page.tap('#field');

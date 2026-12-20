@@ -21,7 +21,7 @@ export type SearchContentResults = Array<{
 
 /** One project's file-name matches, cut to the display cap. */
 async function searchProjectNames(project: string, query: string): Promise<{ paths: string[]; limitHit: boolean }> {
-  const rawPaths = await window.mixdogDesktop.searchProjectFiles(project, query, NAME_SEARCH_FETCH_LIMIT);
+  const rawPaths = await window.cactuscodeDesktop.searchProjectFiles(project, query, NAME_SEARCH_FETCH_LIMIT);
   const limitHit = rawPaths.length > NAME_SEARCH_LIMIT;
   return { paths: limitHit ? rawPaths.slice(0, NAME_SEARCH_LIMIT) : rawPaths, limitHit };
 }
@@ -38,8 +38,8 @@ async function searchContents(
 ): Promise<SearchContentResults> {
   const results = await Promise.allSettled(
     projects.map(async (project) => {
-      if (window.mixdogDesktop.searchWorkspaceText) {
-        return { project, ...(await window.mixdogDesktop.searchWorkspaceText(project, options)) };
+      if (window.cactuscodeDesktop.searchWorkspaceText) {
+        return { project, ...(await window.cactuscodeDesktop.searchWorkspaceText(project, options)) };
       }
       const { paths, limitHit } = await searchProjectNames(project, query);
       return {
@@ -112,8 +112,8 @@ export function useWorkspaceSearch(projectPath: string, active: boolean) {
         }
       });
     };
-    window.addEventListener('mixdog:focus-dock-search', focusSearch);
-    return () => window.removeEventListener('mixdog:focus-dock-search', focusSearch);
+    window.addEventListener('cactuscode:focus-dock-search', focusSearch);
+    return () => window.removeEventListener('cactuscode:focus-dock-search', focusSearch);
   }, []);
   useEffect(() => {
     const current = ++searchGeneration.current;

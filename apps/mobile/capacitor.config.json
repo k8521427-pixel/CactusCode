@@ -1,8 +1,8 @@
 {
-  "appId": "io.mixdog.app",
-  "appName": "Mixdog",
+  "appId": "io.cactuscode.app",
+  "appName": "CactusCode",
   "webDir": "www",
-  "appendUserAgent": "MixdogApp/1",
+  "appendUserAgent": "CactusCodeApp/1",
   "server": {
     "androidScheme": "https"
   }

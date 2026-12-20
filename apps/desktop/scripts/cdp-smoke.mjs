@@ -6,7 +6,7 @@ if (!webSocketUrl || !projectPath) {
 const socket = new WebSocket(webSocketUrl);
 const rendererExpression = `(async () => {
   const timing = {};
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   if (!api) throw new Error('preload bridge missing');
   const methods = ['startProject', 'getSnapshot', 'submitNewTask', 'resolveToolApprovalForSession'];
   if (!methods.every((name) => typeof api[name] === 'function')) {
@@ -57,7 +57,7 @@ const rendererExpression = `(async () => {
     snapshotAvailable: snapshot !== null,
     approvalRoutingResult,
     chrome: {
-      windowTitle: document.title === 'Mixdog',
+      windowTitle: document.title === 'CactusCode',
       titlebar: Boolean(
         titlebarBounds
         && Math.round(titlebarBounds.top) === 0

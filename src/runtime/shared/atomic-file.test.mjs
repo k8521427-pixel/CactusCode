@@ -27,7 +27,7 @@ import {
 } from './atomic-file.mjs';
 
 function fixture(t) {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-atomic-file-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-atomic-file-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   return { dir, path: join(dir, 'state.json'), lock: join(dir, 'state.json.lock') };
 }
@@ -206,7 +206,7 @@ test('file-lock waiters do not consume the I/O slot needed by their current owne
   `;
   const result = spawnSync(process.execPath, ['--input-type=module', '-e', source], {
     cwd: dir,
-    env: { ...process.env, MIXDOG_FILE_IO_MAX_CONCURRENCY: '1', ATOMIC_TEST_PATH: path },
+    env: { ...process.env, CACTUSCODE_FILE_IO_MAX_CONCURRENCY: '1', ATOMIC_TEST_PATH: path },
     encoding: 'utf8',
     timeout: 10_000,
   });
@@ -636,7 +636,7 @@ test('a rename over a read-only file fails at once with its own error instead of
   assert.equal(calls(), 1);
   assert.equal(readFileSync(path, 'utf8'), '{"keep":true}\n');
   assert.deepEqual(
-    readdirSync(join(path, '..')).filter((name) => name.includes('mixdog-tmp')),
+    readdirSync(join(path, '..')).filter((name) => name.includes('cactuscode-tmp')),
     [],
     'the temp file is removed'
   );
@@ -652,7 +652,7 @@ test('with no backoffs a sharing violation fails at once: one attempt, no wait, 
   assert.equal(wait.mock.callCount(), 0);
   assert.equal(readFileSync(path, 'utf8'), '{"keep":true}\n');
   assert.deepEqual(
-    readdirSync(join(path, '..')).filter((name) => name.includes('mixdog-tmp')),
+    readdirSync(join(path, '..')).filter((name) => name.includes('cactuscode-tmp')),
     []
   );
 });

@@ -11,8 +11,8 @@ import { useSideViewSelection } from './app-shell-side-views.ts';
 import { sideFileKey, sideFileTabDirtyKey } from './side-file-tabs.ts';
 import { paneDockEntryForSession } from './session-side-surface-policy.ts';
 
-const dom = new JSDOM('<!doctype html><div id="root"></div>', { url: 'https://mixdog.test/' });
-dom.window.document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+const dom = new JSDOM('<!doctype html><div id="root"></div>', { url: 'https://cactuscode.test/' });
+dom.window.document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
 for (const [key, value] of Object.entries({
   window: dom.window,
   document: dom.window.document,
@@ -211,7 +211,7 @@ test('back folds the dock of the focused pane, not the first one', async () => {
   }
 });
 
-const DOCK_KEY = 'mixdog.desktop.pane-side-dock.v1';
+const DOCK_KEY = 'cactuscode.desktop.pane-side-dock.v1';
 
 test('reload: a terminal comes back by the session that opened it, never by the pane', async () => {
   dom.window.localStorage.clear();
@@ -220,7 +220,7 @@ test('reload: a terminal comes back by the session that opened it, never by the 
   // L2) opened it; s2, now shown in L1, never did.
   dom.window.localStorage.setItem(DOCK_KEY, JSON.stringify({ L1: entry(true, 'terminal'), L2: entry(false, '') }));
   dom.window.localStorage.setItem(
-    'mixdog.desktop.session-dock-surfaces.v1',
+    'cactuscode.desktop.session-dock-surfaces.v1',
     JSON.stringify({ s1: { surface: 'terminal' }, s9: { surface: 'browser' } })
   );
   const leaves = [leaf('L1', 's2'), leaf('L2', 's1')];
@@ -234,7 +234,7 @@ test('reload: a terminal comes back by the session that opened it, never by the 
       'no shell for a session that never opened one'
     );
     assert.equal(phone.sessionSurfaces.sessionSideSurfaces.has('s9'), false, 'a browser is not restored');
-    const stored = JSON.parse(dom.window.localStorage.getItem('mixdog.desktop.session-dock-surfaces.v1'));
+    const stored = JSON.parse(dom.window.localStorage.getItem('cactuscode.desktop.session-dock-surfaces.v1'));
     assert.deepEqual(stored, { s1: { surface: 'terminal' } });
   } finally {
     await act(async () => phone.sideDocks.closePaneRightRegion('L2'));
@@ -257,7 +257,7 @@ test('upgrade: with only the old pane-keyed store, open terminals migrate to the
     assert.equal(phone.sideDocks.focusedPaneDockOpen, true, 'the terminal dock is open again');
     assert.equal(phone.sessionSurfaces.sessionSideSurfaces.has('s2'), false, 'a dock closed on purpose stays closed');
     assert.equal(phone.sessionSurfaces.sessionSideSurfaces.has('s3'), false, 'no terminal to migrate');
-    const stored = JSON.parse(dom.window.localStorage.getItem('mixdog.desktop.session-dock-surfaces.v1'));
+    const stored = JSON.parse(dom.window.localStorage.getItem('cactuscode.desktop.session-dock-surfaces.v1'));
     assert.deepEqual(stored, { s1: { surface: 'terminal' } }, 'the session-keyed store takes over');
   } finally {
     await act(async () => phone.sideDocks.closePaneRightRegion('L1'));

@@ -246,8 +246,8 @@ const defaults = createConnectionsCoreApi({
     return () => void clientChangeListeners.delete(listener);
   },
   opening: firstPcCoreOpen,
-  connection: () => window.mixdogDesktop?.connection,
-  openExternal: (url) => window.mixdogDesktop.openExternal(url),
+  connection: () => window.cactuscodeDesktop?.connection,
+  openExternal: (url) => window.cactuscodeDesktop.openExternal(url),
 });
 
 /** The window's one instance: the components call its functions, and install.ts hands the same ones out as DesktopApi members. */

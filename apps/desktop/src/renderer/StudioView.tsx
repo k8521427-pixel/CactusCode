@@ -86,7 +86,7 @@ export function StudioPane(props: ComponentProps<typeof StudioPaneSurface>) {
 }
 
 function StudioPaneSurface({
-  api = window.mixdogDesktop,
+  api = window.cactuscodeDesktop,
   active = true,
   tabKey,
   paneLeafId = '',

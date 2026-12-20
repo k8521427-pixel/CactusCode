@@ -26,7 +26,7 @@ for (const [name, send] of [
     const { headers, body } = capture(send);
     assert.ok(LOGO_SRC.startsWith('data:image/svg+xml,%3Csvg'));
     assert.ok(body.includes(`<img class="mxp-logo" src="${LOGO_SRC}"`));
-    assert.doesNotMatch(body, /src="\/mixdog-logo-titanium\.svg"/);
+    assert.doesNotMatch(body, /src="\/cactuscode-logo-titanium\.svg"/);
     assert.match(headers['Content-Security-Policy'], /img-src data:;/);
     assert.equal(decodeURIComponent(LOGO_SRC.split(',')[1]).includes('<svg'), true);
   });

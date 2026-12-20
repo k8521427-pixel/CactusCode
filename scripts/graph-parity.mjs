@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Equivalence gate for mixdog-graph extraction rewrites.
+// Equivalence gate for cactuscode-graph extraction rewrites.
 // Node built-ins only. Compares two binaries (or captured JSONL) per FileRecord.
 import { spawn } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -13,8 +13,8 @@ const USAGE = `usage: node scripts/graph-parity.mjs --old <binary> --new <binary
        node scripts/graph-parity.mjs --old-jsonl <file> --new-jsonl <file> [thresholds...]`;
 
 const EXAMPLE_CAP = 5;
-const SPAWN_TIMEOUT_MS = Math.max(5_000, Number(process.env.MIXDOG_GRAPH_PARITY_TIMEOUT_MS) || 180_000);
-const FORCE_SETTLE_MS = Math.max(500, Number(process.env.MIXDOG_GRAPH_PARITY_FORCE_SETTLE_MS) || 5_000);
+const SPAWN_TIMEOUT_MS = Math.max(5_000, Number(process.env.CACTUSCODE_GRAPH_PARITY_TIMEOUT_MS) || 180_000);
+const FORCE_SETTLE_MS = Math.max(500, Number(process.env.CACTUSCODE_GRAPH_PARITY_FORCE_SETTLE_MS) || 5_000);
 
 export function normalizeRel(rel) {
   return String(rel || '').replace(/\\/g, '/');
@@ -901,7 +901,7 @@ function formatLanguageLines(report) {
 
 export function formatMarkdown(report) {
   const lines = [
-    '# mixdog-graph extraction parity',
+    '# cactuscode-graph extraction parity',
     '',
     ...formatRunInputLines(report),
     ...formatGateLines(report),

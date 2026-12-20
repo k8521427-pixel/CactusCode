@@ -7,7 +7,7 @@ import { installTestDom } from '../test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body><main></main></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['navigator'],
 });
 
@@ -233,7 +233,7 @@ test('an older section read finishing after a newer full sweep does not overwrit
 test('a successful plugin update shows one named success toast; a failure shows none', async () => {
   const toasts = [];
   const onToast = (event) => toasts.push(event.detail);
-  window.addEventListener('mixdog:desktop-toast', onToast);
+  window.addEventListener('cactuscode:desktop-toast', onToast);
   const state = { skillCount: 1 };
   const api = settingsApi(state);
   await preloadCapabilitySettings(api);
@@ -266,7 +266,7 @@ test('a successful plugin update shows one named success toast; a failure shows 
     });
     assert.equal(toasts.filter((toast) => toast.tone === 'success').length, 0);
   } finally {
-    window.removeEventListener('mixdog:desktop-toast', onToast);
+    window.removeEventListener('cactuscode:desktop-toast', onToast);
     await act(async () => root.unmount());
   }
 });
@@ -274,7 +274,7 @@ test('a successful plugin update shows one named success toast; a failure shows 
 test('installing a plugin shows one success toast on completion and one error toast on failure', async () => {
   const toasts = [];
   const onToast = (event) => toasts.push(event.detail);
-  window.addEventListener('mixdog:desktop-toast', onToast);
+  window.addEventListener('cactuscode:desktop-toast', onToast);
   globalThis.FormData = window.FormData;
   const api = settingsApi({ skillCount: 1 });
   await preloadCapabilitySettings(api);
@@ -307,7 +307,7 @@ test('installing a plugin shows one success toast on completion and one error to
       ['error']
     );
   } finally {
-    window.removeEventListener('mixdog:desktop-toast', onToast);
+    window.removeEventListener('cactuscode:desktop-toast', onToast);
     await act(async () => root.unmount());
   }
 });

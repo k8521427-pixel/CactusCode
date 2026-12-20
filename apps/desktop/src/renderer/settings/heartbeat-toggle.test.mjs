@@ -11,7 +11,7 @@ function mount(t) {
     rootId: 'root',
   });
   const api = new Proxy({}, { get: () => async () => undefined });
-  dom.window.mixdogDesktop = api;
+  dom.window.cactuscodeDesktop = api;
   const render = (data = {}, pending = '') =>
     act(async () => root.render(React.createElement(BotsPanel, { data, pending, run: async () => undefined, api })));
   return { render, document: dom.window.document };

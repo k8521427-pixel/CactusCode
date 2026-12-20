@@ -10,8 +10,8 @@ export interface SessionOrderPrefs {
 /** List key (`favorites`, `recent`, `project:<key>`) -> session ids, top first. */
 export type CustomSessionOrders = Readonly<Record<string, readonly string[]>>;
 
-const SESSION_ORDER_PREFS_KEY = 'mixdog:session-sidebar-session-order-mode';
-const SESSION_CUSTOM_ORDERS_KEY = 'mixdog:session-sidebar-session-custom-order';
+const SESSION_ORDER_PREFS_KEY = 'cactuscode:session-sidebar-session-order-mode';
+const SESSION_CUSTOM_ORDERS_KEY = 'cactuscode:session-sidebar-session-custom-order';
 const DEFAULT_SESSION_ORDER_PREFS: SessionOrderPrefs = { sessions: 'recent', favorites: 'custom' };
 const MAX_STORED_IDS_PER_LIST = 2000;
 const LIST_ID_SEPARATOR = '\n';

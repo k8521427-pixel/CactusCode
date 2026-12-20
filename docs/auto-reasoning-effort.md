@@ -14,8 +14,8 @@ tasks, one pass each (`k=1`), web search on, 2026-10-15, with effort judge v6
 
 | Run                              | Score | Cost (API list rates) | vs fixed `xhigh` | vs Codex CLI | Output tokens | First-request input (median) | Final context (median) |
 | -------------------------------- | ----: | --------------------: | ---------------: | -----------: | ------------: | ---------------------------: | ---------------------: |
-| Mixdog, Auto (judge on)          | 77/89 |             **$9.01** |         **−35%** |     **−55%** |      **266K** |                     **5.0K** |              **10.8K** |
-| Mixdog, fixed `xhigh` (no judge) | 78/89 |                $13.78 |                — |         −31% |             — |                            — |                      — |
+| CactusCode, Auto (judge on)          | 77/89 |             **$9.01** |         **−35%** |     **−55%** |      **266K** |                     **5.0K** |              **10.8K** |
+| CactusCode, fixed `xhigh` (no judge) | 78/89 |                $13.78 |                — |         −31% |             — |                            — |                      — |
 | Codex CLI 0.162.1, `xhigh`       | 78/89 |                $19.83 |                — |            — |          772K |                        14.3K |                  33.6K |
 
 Token and context figures for the fixed-`xhigh` run were not recorded in the
@@ -76,7 +76,7 @@ waits up to about 3 s for the load.
 | Input   | The cleaned request (up to 1,500 characters) and the end of the previous reply (and, in some formats, the previous request), or the step text, all packed into one shared token budget (256 by default, set by the model's calibration; the layout is format-dependent, and the pack format caps the request tokens separately). Anything beyond the budget is cut from the end |
 | Speed   | About 115 ms per judgment (median), under 200 ms at the slowest, on a desktop CPU; the first load takes about 2.5 s                                                                                                                                                                                                                                                             |
 
-The model is downloaded once from the Mixdog GitHub release named in
+The model is downloaded once from the CactusCode GitHub release named in
 [`model-manifest.json`](../src/runtime/effort-judge/model-manifest.json) and
 checked against its sha256 values. A newer manifest replaces the installed
 files in place; a partially updated folder is never loaded. Nothing you type
@@ -160,8 +160,8 @@ since it sizes its own thinking regardless of the effort setting.
 ## Turning it off
 
 Auto reasoning effort is a built-in under **Extensions → Built-in**. For
-diagnostics, `MIXDOG_AUTO_EFFORT=off|observe|on` overrides it (`observe`
-judges and logs without applying), and `MIXDOG_AUTO_EFFORT_STEPS=off` keeps
+diagnostics, `CACTUSCODE_AUTO_EFFORT=off|observe|on` overrides it (`observe`
+judges and logs without applying), and `CACTUSCODE_AUTO_EFFORT_STEPS=off` keeps
 auto to the first request of each turn.
 
 ## Training data
@@ -182,5 +182,5 @@ OpenHands-SFT and TIGER-Lab SWE-Next-SFT (MIT), and AlienKevin SWE-ZERO-12M
 and Lego-X SWE-Lego real and synthetic (Apache 2.0). The release notes of
 each `effort-judge-v*` release list the files, hashes and attributions.
 
-Implementation: [decision rule and turn/step judgment](../native/core/crates/mixdog-core/src/run_host/auto_effort.rs),
-[judge](../native/core/crates/mixdog-services/src/effort_judge/judge.rs).
+Implementation: [decision rule and turn/step judgment](../native/core/crates/cactuscode-core/src/run_host/auto_effort.rs),
+[judge](../native/core/crates/cactuscode-services/src/effort_judge/judge.rs).

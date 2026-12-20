@@ -16,16 +16,16 @@
 # every install. Replacing an installed Developer ID build asks again either way.
 #
 # Options:
-#   --skip-build    install the existing dist/mac-*/Mixdog.app
+#   --skip-build    install the existing dist/mac-*/CactusCode.app
 #   --no-launch     install, but leave the app and daemon stopped
 #   --keep-daemon   leave the running session daemon alone
 #   --dry-run       print the plan and current state; change nothing
-#   --install-dir   bundle to replace (default /Applications/Mixdog.app)
+#   --install-dir   bundle to replace (default /Applications/CactusCode.app)
 set -euo pipefail
 
 desktop_dir="$(cd "$(dirname "$0")/.." && pwd)"
 repo_root="$(cd "$desktop_dir/../.." && pwd)"
-install_app="/Applications/Mixdog.app"
+install_app="/Applications/CactusCode.app"
 skip_build=false no_launch=false keep_daemon=false dry_run=false
 
 while [ $# -gt 0 ]; do
@@ -48,9 +48,9 @@ while [ $# -gt 0 ]; do
 done
 
 arch="$(uname -m)"
-case "$arch" in arm64) dist_app="$desktop_dir/dist/mac-arm64/Mixdog.app" ;; *) dist_app="$desktop_dir/dist/mac/Mixdog.app" ;; esac
-runtime_root="${MIXDOG_RUNTIME_ROOT:-$(node -e 'const os=require("os");console.log(require("path").join(os.tmpdir(), "mixdog-" + process.getuid()))')}"
-[ -f "$runtime_root/daemon.json" ] || runtime_root="$(node -e 'console.log(require("path").join(require("os").tmpdir(), "mixdog"))')"
+case "$arch" in arm64) dist_app="$desktop_dir/dist/mac-arm64/CactusCode.app" ;; *) dist_app="$desktop_dir/dist/mac/CactusCode.app" ;; esac
+runtime_root="${CACTUSCODE_RUNTIME_ROOT:-$(node -e 'const os=require("os");console.log(require("path").join(os.tmpdir(), "cactuscode-" + process.getuid()))')}"
+[ -f "$runtime_root/daemon.json" ] || runtime_root="$(node -e 'console.log(require("path").join(require("os").tmpdir(), "cactuscode"))')"
 daemon_discovery="$runtime_root/daemon.json"
 
 step() { printf '\033[36m==> %s\033[0m\n' "$*"; }
@@ -65,14 +65,14 @@ installed_version() {
 }
 
 # Desktop MAIN processes only (any bundle path, including an App Translocation
-# copy): helpers live under Contents/Frameworks, not Contents/MacOS/Mixdog.
+# copy): helpers live under Contents/Frameworks, not Contents/MacOS/CactusCode.
 app_pids() {
-	ps -axo pid=,command= | awk '$2 ~ /Mixdog\.app\/Contents\/MacOS\/Mixdog$/ { print $1 }'
+	ps -axo pid=,command= | awk '$2 ~ /CactusCode\.app\/Contents\/MacOS\/CactusCode$/ { print $1 }'
 }
 
-# The core of any installed bundle (`mixdogd` under Contents/Resources/core).
+# The core of any installed bundle (`cactusd` under Contents/Resources/core).
 daemon_pids() {
-	ps -axo pid=,command= | awk '$2 ~ /Mixdog\.app\/Contents\/Resources\/core\/mixdogd$/ { print $1 }'
+	ps -axo pid=,command= | awk '$2 ~ /CactusCode\.app\/Contents\/Resources\/core\/cactusd$/ { print $1 }'
 }
 
 # The pid the core published in its discovery file (<runtime root>/daemon.json).
@@ -88,7 +88,7 @@ daemon_field() {
 
 join_pids() { tr '\n' ' ' | sed 's/ *$//'; }
 
-dev_sign_identity="${MIXDOG_DEV_SIGN_IDENTITY:-Mixdog Local Dev}"
+dev_sign_identity="${CACTUSCODE_DEV_SIGN_IDENTITY:-CactusCode Local Dev}"
 dev_identity_ready() {
 	security find-identity -v -p codesigning | grep -qF "\"$dev_sign_identity\""
 }
@@ -100,8 +100,8 @@ stop_app() {
 		echo "    app is not running"
 		return
 	fi
-	echo "    quitting Mixdog pid=$pids"
-	osascript -e 'tell application id "io.mixdog.desktop" to quit' >/dev/null 2>&1 || true
+	echo "    quitting CactusCode pid=$pids"
+	osascript -e 'tell application id "io.cactuscode.desktop" to quit' >/dev/null 2>&1 || true
 	for _ in $(seq 1 75); do
 		[ -z "$(app_pids)" ] && return
 		sleep_s 0.2
@@ -114,32 +114,32 @@ stop_app() {
 		[ -z "$(app_pids)" ] && return
 		sleep_s 0.2
 	done
-	fail "Mixdog is still running: $(app_pids | join_pids)"
+	fail "CactusCode is still running: $(app_pids | join_pids)"
 }
 
 # The core is asked to stop now (`ctl stop --force`, as the Windows script does), which ends the work it runs: that
 # work is listed first and the user resumes it after the deploy. Its process is then waited for; nothing here kills
-# it. The stop is sent by the mixdogd this deploy installs (checked by assert_artifact): it names the build that
-# replaces the core, which the core requires and an installed mixdogd may not know how to.
+# it. The stop is sent by the cactusd this deploy installs (checked by assert_artifact): it names the build that
+# replaces the core, which the core requires and an installed cactusd may not know how to.
 stop_daemon() {
-	local pid installed="$install_app/Contents/Resources/core/mixdogd" core="$dist_app/Contents/Resources/core/mixdogd"
+	local pid installed="$install_app/Contents/Resources/core/cactusd" core="$dist_app/Contents/Resources/core/cactusd"
 	pid="$(daemon_field pid)"
 	[ -n "$pid" ] || {
 		echo "    no core running"
 		return
 	}
-	# An install without mixdogd runs 1.4.5's daemon, which no `ctl` reaches.
+	# An install without cactusd runs 1.4.5's daemon, which no `ctl` reaches.
 	[ -x "$installed" ] || {
-		echo "    the installed build has no mixdogd ($installed); nothing to stop"
+		echo "    the installed build has no cactusd ($installed); nothing to stop"
 		return
 	}
 	local version
 	version="$(node -p 'require(process.argv[1]).version' "$repo_root/apps/desktop/package.json")"
-	# The ctl finds the core through the root this script read (it may be the legacy tmp/mixdog), as the app's does.
+	# The ctl finds the core through the root this script read (it may be the legacy tmp/cactuscode), as the app's does.
 	# A core that ended by itself between the look above and here has nothing to list.
-	MIXDOG_RUNTIME_ROOT="$runtime_root" "$core" ctl status --json 2>/dev/null |
+	CACTUSCODE_RUNTIME_ROOT="$runtime_root" "$core" ctl status --json 2>/dev/null |
 		node -e 'let s="";process.stdin.on("data",(d)=>(s+=d)).on("end",()=>{try{for(const w of JSON.parse(s).running||[])console.log(`    ended by this deploy: ${w.kind}: ${w.title}`)}catch{}})' || true
-	if ! MIXDOG_RUNTIME_ROOT="$runtime_root" "$core" ctl stop --force --reason fastDeploy --revision "$version" --version "$version" --json >/dev/null; then
+	if ! CACTUSCODE_RUNTIME_ROOT="$runtime_root" "$core" ctl stop --force --reason fastDeploy --revision "$version" --version "$version" --json >/dev/null; then
 		# A core that ended by itself (noClients: the app just quit was its last client) between the look above
 		# and the ask is still leaving: give its process the time to finish.
 		for _ in $(seq 1 75); do
@@ -149,7 +149,7 @@ stop_daemon() {
 			}
 			sleep_s 0.2
 		done
-		fail "mixdogd ctl stop failed and core pid=$pid is still running"
+		fail "cactusd ctl stop failed and core pid=$pid is still running"
 	fi
 	echo "    asked core pid=$pid to stop"
 	for _ in $(seq 1 240); do
@@ -177,8 +177,8 @@ build() {
 		npm run build
 		npm run prepare:runtime
 		# The core cargo builds here; prepare:runtime recreated .runtime, so it is staged after it.
-		cargo build --release --locked -p mixdog-cli -p mixdog-askpass --manifest-path "$repo_root/native/core/Cargo.toml"
-		node scripts/stage-core.mjs "--binary=$repo_root/native/core/target/release/mixdogd"
+		cargo build --release --locked -p cactuscode-cli -p cactuscode-askpass --manifest-path "$repo_root/native/core/Cargo.toml"
+		node scripts/stage-core.mjs "--binary=$repo_root/native/core/target/release/cactusd"
 		# Dev builds never see the Developer ID secrets.
 		if dev_identity_ready; then
 			# No secure timestamp: only notarization needs one, and fetching it from
@@ -194,10 +194,10 @@ build() {
 
 assert_artifact() {
 	[ -d "$dist_app" ] || fail "Build artifact missing: $dist_app"
-	[ -f "$dist_app/Contents/Resources/core/mixdogd" ] || fail "Desktop artifact is missing the core: $dist_app"
-	[ -f "$dist_app/Contents/Resources/core/mixdog-askpass" ] || fail "Desktop artifact is missing the askpass helper: $dist_app"
+	[ -f "$dist_app/Contents/Resources/core/cactusd" ] || fail "Desktop artifact is missing the core: $dist_app"
+	[ -f "$dist_app/Contents/Resources/core/cactuscode-askpass" ] || fail "Desktop artifact is missing the askpass helper: $dist_app"
 	[ -f "$dist_app/Contents/Resources/core/js-runtime.json" ] || fail "Desktop artifact is missing js-runtime.json: $dist_app"
-	[ -f "$dist_app/Contents/Resources/runtime.asar.unpacked/node_modules/mixdog/package.json" ] || fail "Desktop artifact is missing the unpacked runtime package: $dist_app"
+	[ -f "$dist_app/Contents/Resources/runtime.asar.unpacked/node_modules/cactuscode/package.json" ] || fail "Desktop artifact is missing the unpacked runtime package: $dist_app"
 }
 
 version_before="$(installed_version)"

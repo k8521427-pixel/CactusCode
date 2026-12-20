@@ -50,7 +50,7 @@ export interface ProviderAccountSource {
 }
 
 export const poolPolicy = (pool: Pool): AccountPolicy => pool.policy ?? (pool.auto === false ? 'manual' : 'limit');
-const USAGE_ROWS_KEY = 'mixdog.providerAccountUsageRows';
+const USAGE_ROWS_KEY = 'cactuscode.providerAccountUsageRows';
 const USAGE_ROWS_FALLBACK = 2;
 const USAGE_ROWS_LIMIT = 64;
 /** Providers (or accounts) each module cache below keeps, least recently stored going first. */

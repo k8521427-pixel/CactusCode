@@ -4,7 +4,7 @@ import { t } from './i18n';
 import { turnPromptText, turnSampledOutput } from './transcript-rows';
 
 export async function resumeFailedTurn(sessionId: string, turnKey: string): Promise<boolean> {
-  const result = await window.mixdogDesktop.invokeCapability({
+  const result = await window.cactuscodeDesktop.invokeCapability({
     capability: 'retryFailedTurn',
     sessionId,
     args: [sessionId, turnKey],

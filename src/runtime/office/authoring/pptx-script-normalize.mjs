@@ -282,7 +282,7 @@ export function normalizeChartFonts(xml) {
 // gradient as a native a:gradFill (editable in PowerPoint, no raster) and the marker name is cleared.
 // stops: [[offset 0-100, hex, alpha 0-1]]; angle in degrees, 0 = left→right, 90 = top→bottom (a:lin);
 // radial: { fx, fy } puts stop 0 at that focus and stop 100 at the shape edge (a:path circle).
-const GRADIENT_PREFIX = 'mixdog-gradient:';
+const GRADIENT_PREFIX = 'cactuscode-gradient:';
 const SHAPE = /<p:sp>[\s\S]*?<\/p:sp>/g;
 const SHAPE_FILL = /<a:solidFill>[\s\S]*?<\/a:solidFill>|<a:noFill\s*\/>/;
 const SHAPE_LINE = /<a:ln\b[^>]*\/>|<a:ln\b[^>]*>[\s\S]*?<\/a:ln>/;
@@ -341,7 +341,7 @@ export function nativeGradients(xml) {
 // 2016 and later read an SVG beside the picture through this extension and draw
 // that instead, falling back to the PNG everywhere else — so the kit ships both
 // and the file stays as sharp as the shapes around it.
-const SVG_PREFIX = 'mixdog-svg:';
+const SVG_PREFIX = 'cactuscode-svg:';
 const SVG_EXTENSION_URI = '{96DAC541-7B7A-43D3-8B79-37D633B846F1}';
 const SVG_NAMESPACE = 'http://schemas.microsoft.com/office/drawing/2016/SVG/main';
 const PICTURE = /<p:pic>[\s\S]*?<\/p:pic>/g;
@@ -377,7 +377,7 @@ async function attachSvgIcons(zip, slidePart, xml) {
     const blip = /<a:blip\b[^>]*(?:\/>|>[\s\S]*?<\/a:blip>)/.exec(picture)?.[0] || '';
     if (!blip || blip.includes(SVG_EXTENSION_URI)) continue;
     attached += 1;
-    const mediaName = `ppt/media/mixdog-icon-${Object.keys(zip.files).filter((entry) => /^ppt\/media\/mixdog-icon-/.test(entry)).length + 1}.svg`;
+    const mediaName = `ppt/media/cactuscode-icon-${Object.keys(zip.files).filter((entry) => /^ppt\/media\/cactuscode-icon-/.test(entry)).length + 1}.svg`;
     zip.file(mediaName, svg);
     const id = nextRelationshipId(relationships);
     relationships = relationships.replace(

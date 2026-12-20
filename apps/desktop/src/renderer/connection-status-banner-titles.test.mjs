@@ -22,7 +22,7 @@ test('the re-attach notice names an attachment-only session by its kind, not [Im
     },
     getConnectionLink: () => Promise.resolve({ state: { status: 'connected' } }),
   };
-  dom.window.mixdogDesktop = api;
+  dom.window.cactuscodeDesktop = api;
   useConnectionsCore(api);
   globalThis.window = dom.window;
   await act(async () => dom.root.render(React.createElement(ConnectionStatusBanner)));

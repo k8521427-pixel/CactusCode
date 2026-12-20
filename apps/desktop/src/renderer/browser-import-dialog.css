@@ -298,13 +298,13 @@
   }
 }
 
-html[data-mixdog-mobile-tabs] :is(.browser-import-secondary, .browser-import-primary) {
+html[data-cactuscode-mobile-tabs] :is(.browser-import-secondary, .browser-import-primary) {
   height: var(--mx-touch, 44px);
 }
-html[data-mixdog-mobile-tabs] .browser-import-source select {
+html[data-cactuscode-mobile-tabs] .browser-import-source select {
   height: var(--mx-touch, 44px);
 }
-html[data-mixdog-mobile-tabs] .browser-import-dialog header .browser-pane-nav-button {
+html[data-cactuscode-mobile-tabs] .browser-import-dialog header .browser-pane-nav-button {
   width: var(--mx-touch, 44px);
   height: var(--mx-touch, 44px);
 }

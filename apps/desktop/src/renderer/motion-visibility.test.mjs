@@ -6,7 +6,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
   jsdom: {
-    url: 'https://mixdog.test/',
+    url: 'https://cactuscode.test/',
   },
   actEnvironment: false,
 });
@@ -23,30 +23,30 @@ const root = dom.window.document.documentElement;
 test('foreground lifecycle signals release a missed mobile animation pause', () => {
   const uninstall = installMotionVisibility();
   try {
-    assert.equal(root.dataset.mixdogMotion, 'running');
+    assert.equal(root.dataset.cactuscodeMotion, 'running');
 
     visibilityState = 'hidden';
     document.dispatchEvent(new dom.window.Event('visibilitychange'));
-    assert.equal(root.dataset.mixdogMotion, 'paused');
+    assert.equal(root.dataset.cactuscodeMotion, 'paused');
 
     visibilityState = 'visible';
     window.dispatchEvent(new dom.window.Event('pageshow'));
-    assert.equal(root.dataset.mixdogMotion, 'running');
+    assert.equal(root.dataset.cactuscodeMotion, 'running');
 
     visibilityState = 'hidden';
     document.dispatchEvent(new dom.window.Event('visibilitychange'));
     visibilityState = 'visible';
     window.dispatchEvent(new dom.window.Event('focus'));
-    assert.equal(root.dataset.mixdogMotion, 'running');
+    assert.equal(root.dataset.cactuscodeMotion, 'running');
   } finally {
     uninstall();
   }
-  assert.equal(root.dataset.mixdogMotion, undefined);
+  assert.equal(root.dataset.cactuscodeMotion, undefined);
 });
 
 test('an uninstalled tracker no longer changes the motion state', () => {
   installMotionVisibility()();
   visibilityState = 'hidden';
   document.dispatchEvent(new dom.window.Event('visibilitychange'));
-  assert.equal(root.dataset.mixdogMotion, undefined);
+  assert.equal(root.dataset.cactuscodeMotion, undefined);
 });

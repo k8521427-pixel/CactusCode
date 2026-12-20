@@ -528,7 +528,7 @@ async function main() {
           : Promise.resolve(),
       ]);
       // Atomically terminate every process in the instance's Windows Job Object
-      // (Electron, Vite/esbuild, mixdogd, ext-worker, postgres, capture browsers).
+      // (Electron, Vite/esbuild, cactusd, ext-worker, postgres, capture browsers).
       job.terminate();
       await persistChain;
       const result = await cleanupStoppedInstance(
@@ -607,9 +607,9 @@ async function main() {
 
     const childEnv = {
       ...baseEnv,
-      MIXDOG_RELAY_URL: activeRelayUrl,
+      CACTUSCODE_RELAY_URL: activeRelayUrl,
       ELECTRON_EXEC_PATH: electronExecPath,
-      ...(buildInputsPath ? { MIXDOG_BUILD_INPUTS_MANIFEST: buildInputsPath } : {}),
+      ...(buildInputsPath ? { CACTUSCODE_BUILD_INPUTS_MANIFEST: buildInputsPath } : {}),
       ...(mode === 'capture' ? { ELECTRON_RENDERER_URL: `http://127.0.0.1:${rendererPort}/` } : {}),
     };
 

@@ -10,7 +10,7 @@ function mount(t, api) {
     expose: ['HTMLElement', 'Element', 'Node', 'MouseEvent', 'Event'],
     rootId: 'root',
   });
-  dom.window.mixdogDesktop = api;
+  dom.window.cactuscodeDesktop = api;
   return { root, document: dom.window.document };
 }
 

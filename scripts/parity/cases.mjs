@@ -1,12 +1,12 @@
-// Loader for the shared TS/Rust parity case files (native/core/crates/mixdog-testkit/parity/<name>.json).
-// The Rust side is mixdog_testkit::parity; both read the same file and report mismatches by case id.
+// Loader for the shared TS/Rust parity case files (native/core/crates/cactuscode-testkit/parity/<name>.json).
+// The Rust side is cactuscode_testkit::parity; both read the same file and report mismatches by case id.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-export const PARITY_DIR = join(REPO_ROOT, 'native', 'core', 'crates', 'mixdog-testkit', 'parity');
+export const PARITY_DIR = join(REPO_ROOT, 'native', 'core', 'crates', 'cactuscode-testkit', 'parity');
 
 /** The cases of `<PARITY_DIR>/<name>.json`, in file order: [{ id, input, expect }]. Throws when the file is malformed. */
 export function loadCases(name) {

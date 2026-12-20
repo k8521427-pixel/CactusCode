@@ -24,7 +24,7 @@ public static class MixNativeInput
     {
         if (marker.ToInt64() <= 0 || marker.ToInt64() > int.MaxValue)
             throw new System.Exception("input_cleanup_unconfirmed: input ownership marker is invalid");
-        return @"Local\MixdogInputOwnership-" + marker.ToInt64();
+        return @"Local\CactusCodeInputOwnership-" + marker.ToInt64();
     }
     // Volatile shared memory only. A resident worker and the existing cursor
     // watchdog retain the receipt across input-worker termination; no key data

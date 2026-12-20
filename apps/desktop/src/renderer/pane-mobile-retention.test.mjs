@@ -10,7 +10,7 @@ const [A, B, C, D] = ['a', 'b', 'c', 'd'].map(session);
 
 async function mountPhoneWorkspace(t, { phone = true } = {}) {
   const { dom, root } = installTestDom(t, {
-    html: `<!doctype html><html${phone ? ' data-mixdog-mobile-tabs' : ''}><body><main id="root"></main></body></html>`,
+    html: `<!doctype html><html${phone ? ' data-cactuscode-mobile-tabs' : ''}><body><main id="root"></main></body></html>`,
     expose: ['navigator', 'Element', 'HTMLElement', 'MutationObserver'],
     rootId: 'root',
   });
@@ -394,7 +394,7 @@ test('text sent to the composer lands only in the focused pane when both panes s
 
 test('a phone keeps the outgoing session painted while the incoming session prepares', async (t) => {
   const { dom, root } = installTestDom(t, {
-    html: '<!doctype html><html data-mixdog-mobile-tabs><body><main id="root"></main></body></html>',
+    html: '<!doctype html><html data-cactuscode-mobile-tabs><body><main id="root"></main></body></html>',
     expose: ['navigator', 'Element', 'HTMLElement', 'MutationObserver'],
     rootId: 'root',
   });
@@ -461,7 +461,7 @@ test('a phone keeps the outgoing session painted while the incoming session prep
   assert.equal(conversationOf('b').dataset.focused, 'true', 'presented incoming session becomes focused');
 });
 
-test('desktop-theme synchronizes explicit and system Mixdog theme backing colors to Android and iOS shells', async (t) => {
+test('desktop-theme synchronizes explicit and system CactusCode theme backing colors to Android and iOS shells', async (t) => {
   const { dom } = installTestDom(t, { actEnvironment: false });
   let osDark = false;
   dom.window.matchMedia = (query) => ({
@@ -471,14 +471,14 @@ test('desktop-theme synchronizes explicit and system Mixdog theme backing colors
   });
   const androidMessages = [];
   const iosMessages = [];
-  dom.window.MixdogNativeTheme = {
+  dom.window.CactusCodeNativeTheme = {
     postMessage(message) {
       androidMessages.push(JSON.parse(message));
     },
   };
   dom.window.webkit = {
     messageHandlers: {
-      mixdogTheme: {
+      cactuscodeTheme: {
         postMessage(payload) {
           iosMessages.push(payload);
         },
@@ -514,14 +514,14 @@ test('desktop-theme synchronizes custom JSON theme surface and band colors acros
   });
   const androidMessages = [];
   const iosMessages = [];
-  dom.window.MixdogNativeTheme = {
+  dom.window.CactusCodeNativeTheme = {
     postMessage(message) {
       androidMessages.push(JSON.parse(message));
     },
   };
   dom.window.webkit = {
     messageHandlers: {
-      mixdogTheme: {
+      cactuscodeTheme: {
         postMessage(payload) {
           iosMessages.push(payload);
         },
@@ -595,7 +595,7 @@ test('a preset colour theme sends its own surface and band to the phone bars in 
     removeEventListener() {},
   });
   const androidMessages = [];
-  dom.window.MixdogNativeTheme = {
+  dom.window.CactusCodeNativeTheme = {
     postMessage(message) {
       androidMessages.push(JSON.parse(message));
     },
@@ -623,14 +623,14 @@ test('translucent sidebar composites over resolved background and skin selection
   });
   const androidMessages = [];
   const iosMessages = [];
-  dom.window.MixdogNativeTheme = {
+  dom.window.CactusCodeNativeTheme = {
     postMessage(message) {
       androidMessages.push(JSON.parse(message));
     },
   };
   dom.window.webkit = {
     messageHandlers: {
-      mixdogTheme: {
+      cactuscodeTheme: {
         postMessage(payload) {
           iosMessages.push(payload);
         },

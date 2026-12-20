@@ -14,7 +14,7 @@ const PAGE = `
   import { createRoot } from 'react-dom/client';
   import { PanelRight } from 'lucide-react';
   import { WorkspaceTabStrip } from './WorkspaceTabStrip.tsx';
-  window.mixdogDesktop = new Proxy({
+  window.cactuscodeDesktop = new Proxy({
     sections: {
       core: async () => false,
       snapshot: async () => ({ status: 'ready', entries: [] }),

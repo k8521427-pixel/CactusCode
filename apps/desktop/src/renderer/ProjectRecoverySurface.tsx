@@ -29,7 +29,7 @@ export function ProjectRecoverySurface({
   const [refreshVersion, setRefreshVersion] = useState(0);
   const refreshDiscovery = useRef<(() => void) | null>(null);
   const generation = useRef(0);
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   // biome-ignore lint/correctness/useExhaustiveDependencies: api is the window bridge read each render, listed so the callback follows a replaced bridge
   const request = useCallback(
     (project: string, input: ProjectRecoveryRequest) => {

@@ -116,7 +116,7 @@ test('failed commands retain timing without changing a frozen error or replaying
   assert.equal(browserFailureTiming(new Error('unrelated')), undefined);
 });
 
-/** fixtures/timing.json: the corpus the Rust crate mixdog-browser-policy replays as well. */
+/** fixtures/timing.json: the corpus the Rust crate cactuscode-browser-policy replays as well. */
 const corpus = JSON.parse(readFileSync(new URL('./fixtures/timing.json', import.meta.url), 'utf8'));
 
 test('every scripted command of the shared corpus records what the Rust engine records', async () => {

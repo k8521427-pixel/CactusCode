@@ -14,7 +14,7 @@ import {
   type NotificationPreferencesState,
   type NotificationTarget,
 } from './contract-notifications';
-import { MIXDOG_APP_CLIENT_BROWSER, MIXDOG_DESKTOP_CLIENT_BROWSER, remoteClientKind } from './remote-trust';
+import { CACTUSCODE_APP_CLIENT_BROWSER, CACTUSCODE_DESKTOP_CLIENT_BROWSER, remoteClientKind } from './remote-trust';
 
 /** What a device without stored preferences is: its kind, and when it was
  *  paired (or first registered for pushes) when that is known. */
@@ -104,13 +104,13 @@ export function activeOverrides(
 }
 
 /** The Connection tab's name for a paired device: its alias, else its own
- *  name without the trailing kind ("Galaxy S24 · Mixdog App" → "Galaxy S24"). */
+ *  name without the trailing kind ("Galaxy S24 · CactusCode App" → "Galaxy S24"). */
 function notificationDeviceName(client: DesktopRemoteClientInfo): string {
   if (client.alias) return client.alias;
   const full = client.name || `${client.platform || 'Device'} · ${client.browser || 'Browser'}`;
   const parts = full.split(' · ');
   const last = parts[parts.length - 1].toLowerCase();
-  const kinds = [client.browser, MIXDOG_APP_CLIENT_BROWSER, MIXDOG_DESKTOP_CLIENT_BROWSER, 'Mixdog PC', 'Browser'];
+  const kinds = [client.browser, CACTUSCODE_APP_CLIENT_BROWSER, CACTUSCODE_DESKTOP_CLIENT_BROWSER, 'CactusCode PC', 'Browser'];
   if (parts.length > 1 && kinds.some((value) => value && value.toLowerCase() === last)) parts.pop();
   return parts.join(' · ');
 }

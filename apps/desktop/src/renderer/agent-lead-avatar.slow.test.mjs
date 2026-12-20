@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { build } from './test-support/cached-build.mjs';
 import { freshPage } from './test-support/shared-chrome.mjs';
 
-// MIXDOG_QA_DIR keeps the screenshots (harmony-*.png).
+// CACTUSCODE_QA_DIR keeps the screenshots (harmony-*.png).
 
 const lazyChunkBoundary = {
   name: 'lazy-chunk-boundary',
@@ -143,8 +143,8 @@ const MEASURE = () => {
 };
 
 const HOST_PAGE =
-  '<!doctype html><html data-mixdog-theme="dark"><head></head><body style="margin:0"><div id="root"></div></body></html>';
-const shots = process.env.MIXDOG_QA_DIR || '';
+  '<!doctype html><html data-cactuscode-theme="dark"><head></head><body style="margin:0"><div id="root"></div></body></html>';
+const shots = process.env.CACTUSCODE_QA_DIR || '';
 if (shots) mkdirSync(shots, { recursive: true });
 
 let assets;
@@ -164,7 +164,7 @@ async function buildPageAssets() {
       loader: { '.jpg': 'dataurl', '.png': 'dataurl', '.svg': 'dataurl', '.woff': 'dataurl', '.woff2': 'dataurl' },
       format: 'iife',
       jsx: 'automatic',
-      define: { 'process.env.NODE_ENV': '"production"', 'import.meta.url': '"http://mixdog.test/assets/index.js"' },
+      define: { 'process.env.NODE_ENV': '"production"', 'import.meta.url': '"http://cactuscode.test/assets/index.js"' },
       plugins: [lazyChunkBoundary],
     }),
     build({
@@ -247,10 +247,10 @@ test('Lead rows match the bot rows: face, badge, text, time, status and row heig
 test('a stored Lead face leaves the Lead row on its provider plate', async (t) => {
   const { page, errors } = await openPage(t, { width: 520, height: 520, deviceScaleFactor: 2 });
   await serveHostPage(page);
-  await page.goto('http://mixdog.test/');
+  await page.goto('http://cactuscode.test/');
   await page.evaluate(() => {
     document.documentElement.style.setProperty('--probe-width', '420px');
-    window.mixdogDesktop = {
+    window.cactuscodeDesktop = {
       invokeCapability: async ({ capability }) => ({
         value:
           capability === 'getLeadAppearance'
@@ -283,7 +283,7 @@ test('a stored Lead face leaves the Lead row on its provider plate', async (t) =
 test('the Lead Appearance dialog shows a room-tile face and the colour swatches', async (t) => {
   const { page, errors } = await openPage(t, { width: 520, height: 680, deviceScaleFactor: 1.5 });
   await serveHostPage(page);
-  await page.goto('http://mixdog.test/?dialog');
+  await page.goto('http://cactuscode.test/?dialog');
   await page.evaluate(() => {
     document.documentElement.style.setProperty('--probe-width', '420px');
   });

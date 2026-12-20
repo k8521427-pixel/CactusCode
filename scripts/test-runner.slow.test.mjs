@@ -25,7 +25,7 @@ const summaryReporterUrl = new URL('./lib/test-summary-reporter.mjs', import.met
 const spawnLedgerUrl = new URL('./lib/test-spawn-ledger.mjs', import.meta.url).href;
 
 async function fixture(t, entries) {
-  const cwd = await mkdtemp(join(tmpdir(), 'mixdog-test-runner-'));
+  const cwd = await mkdtemp(join(tmpdir(), 'cactuscode-test-runner-'));
   t.after(() => rm(cwd, { recursive: true, force: true }));
   for (const [relative, content] of Object.entries(entries)) {
     const path = join(cwd, relative);
@@ -48,11 +48,11 @@ const cjsEntry = `
 function runNode(cwd, args, overrides = {}) {
   const env = { ...process.env, ...overrides };
   delete env.NODE_TEST_CONTEXT;
-  // MIXDOG_TEST_CONCURRENCY makes the runner add a --test-concurrency flag;
+  // CACTUSCODE_TEST_CONCURRENCY makes the runner add a --test-concurrency flag;
   // these tests pin the runner's own argv.
-  delete env.MIXDOG_TEST_CONCURRENCY;
+  delete env.CACTUSCODE_TEST_CONCURRENCY;
   // The local default re-runs failed files; these tests pin the strict policy.
-  env.MIXDOG_TEST_RERUN_FAILED = '0';
+  env.CACTUSCODE_TEST_RERUN_FAILED = '0';
   const result = spawnSync(process.execPath, args, { cwd, env, encoding: 'utf8', timeout: 10_000 });
   assert.ifError(result.error);
   assert.equal(result.signal, null);
@@ -378,7 +378,7 @@ test('discovery covers the package root, src, scripts, lib and deploy, excludes 
     'src/noop.test.ts': '',
     'outside.test.mjs': '',
     'packages/protocol/test/rule.test.ts': '',
-    'apps/mixdogd-npm/test/launcher.test.mjs': '',
+    'apps/cactusd-npm/test/launcher.test.mjs': '',
     'apps/desktop/src/ignored.test.mjs': '',
     'src/node_modules/ignored.test.mjs': '',
     'src/.runtime/ignored.test.mjs': '',
@@ -389,7 +389,7 @@ test('discovery covers the package root, src, scripts, lib and deploy, excludes 
     'scripts/nested/target/ignored-test.mjs': '',
   });
   assert.deepEqual(await discoverTestFiles(cwd), [
-    'apps/mixdogd-npm/test/launcher.test.mjs',
+    'apps/cactusd-npm/test/launcher.test.mjs',
     'deploy/release.test.mjs',
     'lib/leg.test.mjs',
     // The package root is shallow, so a nested workspace package (apps/desktop
@@ -969,11 +969,11 @@ test('CLI spawn preserves exact flags, reporters, selected paths, stdio, and chi
                 stdio: options.stdio,
                 inheritsEnvironment: Object.keys(process.env).every(
                   (key) =>
-                    ${JSON.stringify(['MIXDOG_TEST_FAILURE_RECORDS', 'MIXDOG_TEST_BROWSER_POOL', 'MIXDOG_TEST_DURATIONS', 'MIXDOG_TEST_BUNDLE_CACHE_DIR', ...Object.keys(testIsolationEnv('scratch'))])}.includes(key) ||
+                    ${JSON.stringify(['CACTUSCODE_TEST_FAILURE_RECORDS', 'CACTUSCODE_TEST_BROWSER_POOL', 'CACTUSCODE_TEST_DURATIONS', 'CACTUSCODE_TEST_BUNDLE_CACHE_DIR', ...Object.keys(testIsolationEnv('scratch'))])}.includes(key) ||
                     options.env[key] === process.env[key]
                 ),
-                dataDir: options.env.MIXDOG_DATA_DIR,
-                failureRecords: options.env.MIXDOG_TEST_FAILURE_RECORDS,
+                dataDir: options.env.CACTUSCODE_DATA_DIR,
+                failureRecords: options.env.CACTUSCODE_TEST_FAILURE_RECORDS,
                 scratch: [options.env.TEMP, options.env.TMP, options.env.TMPDIR],
                 event,
               };
@@ -1014,12 +1014,12 @@ test('CLI spawn preserves exact flags, reporters, selected paths, stdio, and chi
       assert.ok(summaryLine.startsWith(`${SUMMARY_TAG} RUN FAILED: exit code `), summaryLine);
     }
     const logPath = /^Full test log: (.+)$/m.exec(result.stderr)?.[1];
-    assert.ok(logPath?.startsWith(join(tmpdir(), 'mixdog-test-output-')));
+    assert.ok(logPath?.startsWith(join(tmpdir(), 'cactuscode-test-output-')));
     assert.ok(logPath.endsWith('full.log'));
     t.after(() => rm(dirname(logPath), { recursive: true, force: true }));
     const { failureRecords, scratch, dataDir, ...invariant } = invocation;
     // Every temp variable names the same private per-run root.
-    assert.ok(scratch[0].startsWith(join(await realpath(tmpdir()), 'mixdog-test-scratch-')), scratch[0]);
+    assert.ok(scratch[0].startsWith(join(await realpath(tmpdir()), 'cactuscode-test-scratch-')), scratch[0]);
     assert.deepEqual(scratch, [scratch[0], scratch[0], scratch[0]]);
     // Tests never write the signed-in app's data: it lives under the scratch root.
     assert.equal(dataDir, join(scratch[0], 'data'));
@@ -1045,9 +1045,9 @@ test('CLI spawn preserves exact flags, reporters, selected paths, stdio, and chi
       event: 'exit',
     });
     // Failure records stay off the command line, which is already budgeted.
-    assert.ok(failureRecords.startsWith(join(tmpdir(), 'mixdog-test-failures-')), failureRecords);
+    assert.ok(failureRecords.startsWith(join(tmpdir(), 'cactuscode-test-failures-')), failureRecords);
     assert.ok(failureRecords.endsWith('batch-1.jsonl'), failureRecords);
-    assert.ok(!invocation.args.some((arg) => arg.includes('mixdog-test-failures-')));
+    assert.ok(!invocation.args.some((arg) => arg.includes('cactuscode-test-failures-')));
     // The run removes its private temp root when it ends.
     assert.equal(existsSync(scratch[0]), false);
   }
@@ -1148,7 +1148,7 @@ test('CLI executes selected tests with forwarded imports and name filters, repor
   assert.match(pass.stdout, /slowest files \(1 files,/);
   assert.match(pass.stdout, /src\/pass\.test\.mjs/);
   const fullLogPath = /^Full test log: (.+)$/m.exec(pass.stderr)?.[1];
-  assert.ok(fullLogPath?.startsWith(join(tmpdir(), 'mixdog-test-output-')));
+  assert.ok(fullLogPath?.startsWith(join(tmpdir(), 'cactuscode-test-output-')));
   t.after(() => rm(dirname(fullLogPath), { recursive: true, force: true }));
   // A green run does not keep its output.
   assert.equal(existsSync(dirname(fullLogPath)), false);
@@ -1319,7 +1319,7 @@ test('the force-exit guard never replaces an exit code a file already set', asyn
   });
   for (const file of ['exit7.mjs', 'exit-code-then-exit.mjs']) {
     const env = { ...process.env, NODE_TEST_CONTEXT: 'child-v8' };
-    delete env.MIXDOG_TEST_CONCURRENCY;
+    delete env.CACTUSCODE_TEST_CONCURRENCY;
     const run = spawnSync(process.execPath, ['--test-force-exit', '--import', spawnLedgerUrl, file], {
       cwd,
       env,
@@ -1369,7 +1369,7 @@ test('a test process never signals the pid of a child whose exit it already saw'
       console.log(JSON.stringify({ refused, invalid, objectPid, signalled: globalThis.signalled, live: live.pid }));
     `,
   });
-  const env = { ...process.env, MIXDOG_TEST_FAILURE_RECORDS: join(cwd, 'records.jsonl') };
+  const env = { ...process.env, CACTUSCODE_TEST_FAILURE_RECORDS: join(cwd, 'records.jsonl') };
   delete env.NODE_TEST_CONTEXT;
   const result = spawnSync(process.execPath, ['--import', './spy.mjs', '--import', spawnLedgerUrl, 'probe.mjs'], {
     cwd,
@@ -1480,7 +1480,7 @@ test('explicit Node runs preserve imports, nested failures, skip/todo reasons an
   assert.match(result.stdout, /skipped 1/);
   assert.match(result.stdout, /todo 1/);
   const logPath = /^Full test log: (.+)$/m.exec(result.stderr)?.[1];
-  assert.ok(logPath?.startsWith(join(tmpdir(), 'mixdog-test-output-')));
+  assert.ok(logPath?.startsWith(join(tmpdir(), 'cactuscode-test-output-')));
   t.after(() => rm(dirname(logPath), { recursive: true, force: true }));
   const log = await readFile(logPath, 'utf8');
   assert.match(log, /ordinary success/);

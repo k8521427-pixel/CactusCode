@@ -46,7 +46,7 @@ test('the open session shows when it comes to rest in a folded folder, past its 
   const list = await renderPlacementSidebar(
     sessions,
     { selection: { kind: 'session', id: 'p-6' }, unreadSessionIds: new Set(['p-6']) },
-    { 'mixdog:session-sidebar-project-open': { 'c:/work/alpha': false } }
+    { 'cactuscode:session-sidebar-project-open': { 'c:/work/alpha': false } }
   );
   try {
     assert.deepEqual(list.sections(), [
@@ -93,14 +93,14 @@ test('with 즐겨찾기 hidden a custom Recent order keeps the starred sessions 
     [placementRow('a', 5), placementRow('star', 4, { favorite: true }), placementRow('b', 3)],
     {},
     {
-      'mixdog:session-sidebar-hidden-sections': ['favorites'],
-      'mixdog:session-sidebar-session-order-mode': { sessions: 'custom', favorites: 'custom' },
-      'mixdog:session-sidebar-session-custom-order': { recent: ['b', 'a'] },
+      'cactuscode:session-sidebar-hidden-sections': ['favorites'],
+      'cactuscode:session-sidebar-session-order-mode': { sessions: 'custom', favorites: 'custom' },
+      'cactuscode:session-sidebar-session-custom-order': { recent: ['b', 'a'] },
     }
   );
   try {
     assert.deepEqual(list.sections()[0], ['Recent sessions', ['star', 'b', 'a']]);
-    const stored = JSON.parse(window.localStorage.getItem('mixdog:session-sidebar-session-custom-order'));
+    const stored = JSON.parse(window.localStorage.getItem('cactuscode:session-sidebar-session-custom-order'));
     assert.deepEqual(stored.recent, ['star', 'b', 'a'], 'the starred session holds its place from now on');
   } finally {
     await list.cleanup();
@@ -114,7 +114,7 @@ test('with 즐겨찾기 hidden a favourite lists where it rests, in its folder o
       placementRow('star-loose', 2, { favorite: true }),
     ],
     {},
-    { 'mixdog:session-sidebar-hidden-sections': ['favorites'] }
+    { 'cactuscode:session-sidebar-hidden-sections': ['favorites'] }
   );
   try {
     assert.deepEqual(list.sections(), [

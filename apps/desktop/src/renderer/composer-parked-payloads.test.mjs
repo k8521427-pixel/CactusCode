@@ -8,7 +8,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['navigator', 'Element', 'HTMLElement', 'Node', 'Event'],
 });
 
@@ -104,7 +104,7 @@ function memoryBackend({ failPut = false, gate } = {}) {
 function sharedLocks() {
   const held = new Set();
   return {
-    close: (owner) => held.delete(`mixdog-composer-payloads:${owner}`),
+    close: (owner) => held.delete(`cactuscode-composer-payloads:${owner}`),
     async request(name, optionsOrGrant, maybeGrant) {
       const options = typeof optionsOrGrant === 'function' ? {} : optionsOrGrant;
       const grant = typeof optionsOrGrant === 'function' ? optionsOrGrant : maybeGrant;

@@ -1,6 +1,6 @@
 # Context efficiency
 
-Mixdog manages context throughout a task: which instructions are loaded, how
+CactusCode manages context throughout a task: which instructions are loaded, how
 evidence is retrieved, how results are returned, and what is carried into the
 next request or session.
 
@@ -21,7 +21,7 @@ Section 7 covers which instructions are loaded and when.
 There is no single fixed prompt size: workflow, profile, tools, and approved
 memory change what a session needs.
 
-Implementation: [prompt composition](../native/core/crates/mixdog-core-domains/src/domains/instructions.rs).
+Implementation: [prompt composition](../native/core/crates/cactuscode-core-domains/src/domains/instructions.rs).
 
 ## 2. Purpose-built, bounded tools
 
@@ -36,8 +36,8 @@ keep cached answers tied to the files they describe.
 Execution caching saves repeated work, but does not necessarily shorten the
 returned text. Tool-result reduction is covered separately in section 9.
 
-Implementation: [read cache](../native/core/crates/mixdog-tools/src/fs/read_state.rs),
-[scoped cache](../native/core/crates/mixdog-agent/src/cache_scope.rs).
+Implementation: [read cache](../native/core/crates/cactuscode-tools/src/fs/read_state.rs),
+[scoped cache](../native/core/crates/cactuscode-agent/src/cache_scope.rs).
 
 Repeated-call references use these same cache checks and must identify a
 result already delivered to the current loop. A matching call signature
@@ -60,7 +60,7 @@ contents should be obtained through the stat-validated read path.
 
 ## 3. Built-in ast-grep and AST-based code graphs
 
-The Rust-based `mixdog-graph` engine embeds tree-sitter and ast-grep. It
+The Rust-based `cactuscode-graph` engine embeds tree-sitter and ast-grep. It
 extracts code structure from parsed syntax, so the model does not need to
 infer that structure from repeated file reads or keyword matches.
 
@@ -81,8 +81,8 @@ Parsed graphs and call-site data are cached separately. Queries return the
 requested outlines or relationships, not the full index, reducing both
 repeated analysis and the amount of code the model needs to read.
 
-Implementation: [native dependencies](../native/mixdog-graph/Cargo.toml),
-[graph tool interface](../native/core/crates/mixdog-tools/src/code_graph/mod.rs).
+Implementation: [native dependencies](../native/cactuscode-graph/Cargo.toml),
+[graph tool interface](../native/core/crates/cactuscode-tools/src/code_graph/mod.rs).
 
 ## 4. Provider-aware prompt caching
 
@@ -100,8 +100,8 @@ Where supported, this can reduce repeated processing and input cost.
 Cached tokens still count toward the model's context limit, and a cache hit
 is not guaranteed on every request.
 
-Implementation: [cache strategy](../native/core/crates/mixdog-core/src/run_host/session_cache_opts.rs),
-[prompt layers](../native/core/crates/mixdog-core-domains/src/domains/instructions.rs).
+Implementation: [cache strategy](../native/core/crates/cactuscode-core/src/run_host/session_cache_opts.rs),
+[prompt layers](../native/core/crates/cactuscode-core-domains/src/domains/instructions.rs).
 
 ## 5. Structured compaction for continuing work
 
@@ -123,8 +123,8 @@ compaction reports an error instead of silently cutting it. Summarization
 still costs time and tokens; it does not preserve every detail of the
 original conversation.
 
-Implementation: [compaction runner](../native/core/crates/mixdog-agent/src/compact/compactor.rs),
-[handoff structure](../native/core/crates/mixdog-agent/src/compact/summary.rs).
+Implementation: [compaction runner](../native/core/crates/cactuscode-agent/src/compact/compactor.rs),
+[handoff structure](../native/core/crates/cactuscode-agent/src/compact/summary.rs).
 
 ## 6. Idle-time reduction of cache-miss cost
 
@@ -142,7 +142,7 @@ Actual cache lifetimes and savings depend on the provider and workload.
 Use `/autoclear` to manage the policy, `/compact` for manual compaction, and
 `/context` to inspect the active context.
 
-Implementation: [compaction settings](../native/core/crates/mixdog-agent/src/compact/settings.rs).
+Implementation: [compaction settings](../native/core/crates/cactuscode-agent/src/compact/settings.rs).
 
 ## 7. On-demand loading and layered prompt management
 
@@ -159,9 +159,9 @@ arranged; section 1 addresses how concisely each instruction is written.
 On-demand loading reduces initial overhead. Once a capability is used, its
 loaded instructions, schemas, and results still occupy context.
 
-Implementation: [deferred-tool catalogs](../native/core/crates/mixdog-core/src/run_host/deferred_manifest.rs),
-[skill loading](../native/core/crates/mixdog-mcp/src/skill_catalog.rs),
-[prompt composition](../native/core/crates/mixdog-core-domains/src/domains/instructions.rs).
+Implementation: [deferred-tool catalogs](../native/core/crates/cactuscode-core/src/run_host/deferred_manifest.rs),
+[skill loading](../native/core/crates/cactuscode-mcp/src/skill_catalog.rs),
+[prompt composition](../native/core/crates/cactuscode-core-domains/src/domains/instructions.rs).
 
 ## 8. Database-backed long-term memory
 
@@ -179,12 +179,12 @@ per-request instruction.
 
 This reduces context overhead rather than eliminating it: core memory and
 retrieved history both consume tokens. See [Memory maintenance](memory-cycles.md)
-for ownership and history-retention details. Headless `mixdogd exec` does not
+for ownership and history-retention details. Headless `cactusd exec` does not
 load personal memory or prior sessions.
 
-Implementation: [database setup](../native/core/crates/mixdog-services/src/memory/pg/db.rs),
-[memory indexes](../native/core/crates/mixdog-services/src/memory/core/index.rs),
-[session memory selection](../native/core/crates/mixdog-services/src/memory/core/context.rs).
+Implementation: [database setup](../native/core/crates/cactuscode-services/src/memory/pg/db.rs),
+[memory indexes](../native/core/crates/cactuscode-services/src/memory/core/index.rs),
+[session memory selection](../native/core/crates/cactuscode-services/src/memory/core/context.rs).
 
 ## 9. Tool-result reduction, deduplication, and offloading
 
@@ -216,8 +216,8 @@ all results undergo lossless encoding or AI summarization. Tool-level output
 limits may already have shortened a result; offloading preserves the text it
 receives, not output omitted before it reaches this layer.
 
-Implementation: [tool execution, reuse and body deduplication](../native/core/crates/mixdog-agent/src/batch.rs),
-[output persistence and budgets](../native/core/crates/mixdog-agent/src/offload.rs).
+Implementation: [tool execution, reuse and body deduplication](../native/core/crates/cactuscode-agent/src/batch.rs),
+[output persistence and budgets](../native/core/crates/cactuscode-agent/src/offload.rs).
 
 ## 10. Auto reasoning effort
 
@@ -240,8 +240,8 @@ This saves output and reasoning tokens, not context-window space. See
 [Auto reasoning effort](auto-reasoning-effort.md) for the decision rule, the
 judge model and its accuracy.
 
-Implementation: [decision rule](../native/core/crates/mixdog-core/src/run_host/auto_effort.rs),
-[effort judge](../native/core/crates/mixdog-services/src/effort_judge/judge.rs).
+Implementation: [decision rule](../native/core/crates/cactuscode-core/src/run_host/auto_effort.rs),
+[effort judge](../native/core/crates/cactuscode-services/src/effort_judge/judge.rs).
 
 ## Reading the results
 

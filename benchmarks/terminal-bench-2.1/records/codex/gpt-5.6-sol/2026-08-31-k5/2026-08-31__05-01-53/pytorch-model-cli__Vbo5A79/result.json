@@ -2,7 +2,7 @@
     "id": "8ea31502-d61c-41d6-a1b1-e3074349ca30",
     "task_name": "terminal-bench/pytorch-model-cli",
     "trial_name": "pytorch-model-cli__Vbo5A79",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/pytorch-model-cli__Vbo5A79",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/pytorch-model-cli__Vbo5A79",
     "task_id": {
         "org": "terminal-bench",
         "name": "pytorch-model-cli",

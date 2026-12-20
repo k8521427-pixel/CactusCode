@@ -22,7 +22,7 @@ export function useCoreLink(grace: number = CORE_LINK_GRACE_MS): { view: CoreLin
   // Whether the connection was ever up: until then the window is starting, not reconnecting.
   const [opened, setOpened] = useState(false);
   useEffect(() => {
-    const sections = window.mixdogDesktop?.sections;
+    const sections = window.cactuscodeDesktop?.sections;
     if (!sections) return undefined;
     let live = true;
     let pushed = false;
@@ -60,5 +60,5 @@ export function useCoreLink(grace: number = CORE_LINK_GRACE_MS): { view: CoreLin
 
 /** Opens the window's core connection anew; the connection's own status reports how it goes. */
 export function reconnectCore(): Promise<void> {
-  return window.mixdogDesktop?.sections?.reconnect?.() ?? Promise.resolve();
+  return window.cactuscodeDesktop?.sections?.reconnect?.() ?? Promise.resolve();
 }

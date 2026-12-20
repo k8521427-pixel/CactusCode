@@ -21,7 +21,7 @@ const HARNESS = `
   const root = createRoot(document.getElementById('root'));
   const pending = new Map();
   // No changed files: the island carries the Goal segment alone.
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async () => ({ value: {
       supported: true, authoritative: true, complete: true, snapshotKind: 'worktree',
       checkpointId: 'prompt', patch: '', files: [], agents: [],
@@ -551,7 +551,7 @@ test('dock changes and delayed rich rows preserve real browser geometry', async 
     await page.setViewport({ width, height });
     await page.evaluate(
       ({ width, height }) => {
-        document.documentElement.toggleAttribute('data-mixdog-mobile-tabs', width < 500);
+        document.documentElement.toggleAttribute('data-cactuscode-mobile-tabs', width < 500);
         window.mountFixture(`dock-${width}-${height}`);
       },
       { width, height }
@@ -724,7 +724,7 @@ test('in a short pane the island scrolls inside and the composer never leaves th
   for (const width of [1280, 390]) {
     await page.setViewport({ width, height: 360 });
     await page.evaluate((width) => {
-      document.documentElement.toggleAttribute('data-mixdog-mobile-tabs', width < 500);
+      document.documentElement.toggleAttribute('data-cactuscode-mobile-tabs', width < 500);
       window.mountFixture(`short-${width}`);
     }, width);
     await page.evaluate(async () => {

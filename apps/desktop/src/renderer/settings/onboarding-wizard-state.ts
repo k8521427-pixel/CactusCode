@@ -172,7 +172,7 @@ function usePendingSetupFollow(api: DesktopApi, pending: boolean, setProviderSet
         if (!done) poll();
       }, PENDING_SETUP_RETRY_MS);
     };
-    const source = sectionSourceOf(window.mixdogDesktop);
+    const source = sectionSourceOf(window.cactuscodeDesktop);
     void source
       .core()
       .catch(() => false)
@@ -214,12 +214,12 @@ function useManagedSetupFollow(api: DesktopApi, managed: boolean, setProviderSet
     const onRefresh = () => void refresh().catch(() => undefined);
     const leave = waitForDesktopProviders(onRefresh);
     window.addEventListener('focus', onRefresh);
-    window.addEventListener('mixdog:remote-reconnected', onRefresh);
+    window.addEventListener('cactuscode:remote-reconnected', onRefresh);
     return () => {
       cancelled = true;
       leave();
       window.removeEventListener('focus', onRefresh);
-      window.removeEventListener('mixdog:remote-reconnected', onRefresh);
+      window.removeEventListener('cactuscode:remote-reconnected', onRefresh);
     };
   }, [api, managed, setProviderSetup]);
 }

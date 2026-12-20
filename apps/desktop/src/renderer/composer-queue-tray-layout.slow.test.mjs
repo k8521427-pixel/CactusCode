@@ -27,7 +27,7 @@ async function trayMarkup(t, count, phone) {
     expose: ['HTMLElement', 'Element', 'Node', 'MouseEvent', 'Event'],
     rootId: 'root',
   });
-  if (phone) document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+  if (phone) document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
   const items = Array.from({ length: count }, (_, index) => held(`h${index + 1}`));
   await act(async () =>
     root.render(
@@ -74,7 +74,7 @@ test('every held message’s text and actions stand whole above the prompt card,
     for (const count of [1, 3]) {
       const tray = await trayMarkup(t, count, phone);
       for (const card of [false, true]) {
-        await page.setContent(`<!doctype html><html${phone ? ' data-mixdog-mobile-tabs=""' : ''}><body style="margin:0">
+        await page.setContent(`<!doctype html><html${phone ? ' data-cactuscode-mobile-tabs=""' : ''}><body style="margin:0">
           <div class="conversation" style="height:100vh;display:flex;flex-direction:column;justify-content:flex-end">
             <div class="composer-region">${tray}${composer(card)}</div>
           </div></body></html>`);

@@ -5,7 +5,7 @@ import { catalogStorageKey, catalogStorageScope } from './catalog-storage-scope'
 import { profileCacheStorage } from './profile-cache-storage';
 import { contentLocalStorage } from './remote-conversation-privacy';
 
-const SESSION_CATALOG_STORAGE_KEY = 'mixdog.desktop-session-catalog.v1';
+const SESSION_CATALOG_STORAGE_KEY = 'cactuscode.desktop-session-catalog.v1';
 const SESSION_CATALOG_LIMIT = 500;
 
 // Version 1 dropped `agentSession`, so its rows painted every agent's worker session in the sidebar until the host

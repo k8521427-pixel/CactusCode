@@ -57,7 +57,7 @@ pub struct Flags {
 }
 
 impl Flags {
-    /// Whether the pattern is in Unicode mode: `u` or `v` (ECMAScript 22.2.2: a UnicodeSets pattern is a Unicode pattern). `mixdog`: case-insensitive
+    /// Whether the pattern is in Unicode mode: `u` or `v` (ECMAScript 22.2.2: a UnicodeSets pattern is a Unicode pattern). `cactuscode`: case-insensitive
     /// matching, whose Canonicalize differs by this, reads it here.
     pub(crate) fn unicode_mode(&self) -> bool {
         self.unicode || self.unicode_sets

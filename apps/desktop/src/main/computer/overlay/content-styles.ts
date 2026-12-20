@@ -1,9 +1,9 @@
 export const overlayStyles = `
-:root { --accent:#58a6ff;color-scheme:dark;font-family:"Mixdog Overlay","Malgun Gothic","Segoe UI",sans-serif; }
+:root { --accent:#58a6ff;color-scheme:dark;font-family:"CactusCode Overlay","Malgun Gothic","Segoe UI",sans-serif; }
 * { box-sizing:border-box; }
 html,body { width:100%;height:100%;margin:0;overflow:hidden;background:transparent; }
 body { display:flex;align-items:flex-start;justify-content:flex-end;padding:10px; }
-/* A black island: the Mixdog mark on the left, the words centred, Stop on the
+/* A black island: the CactusCode mark on the left, the words centred, Stop on the
    right. Stop keeps its own slot at the end of the row, so no state change
    ever moves it or resizes the pill under a press. */
 #pill { display:flex;align-items:center;width:100%;max-width:100%;height:50px;padding:0 7px 0 13px;

@@ -179,7 +179,7 @@ function isLikelyToolCompletionWrapper(text) {
 const INTERNAL_TRANSCRIPT_CONTEXT_RE =
   /^<(?:system-reminder|skill|memory-context|mcp-instructions|available-deferred-tools|event)\b/i;
 const INTERNAL_TRANSCRIPT_SYNTHETIC_RE =
-  /^(?:\[mixdog-runtime\]|A previous model worked on this task and produced the compacted handoff summary below\b|Re-attached after compaction\b|Reference files:\s)/i;
+  /^(?:\[cactuscode-runtime\]|A previous model worked on this task and produced the compacted handoff summary below\b|Re-attached after compaction\b|Reference files:\s)/i;
 // The quota retry's continuation (`RETRY_CONTINUE_INSTRUCTION`), which older stores keep as a plain unflagged row.
 const RETRY_CONTINUE_INSTRUCTION = 'Continue from where you left off.';
 const TRANSCRIPT_HIDDEN_CONTROL_TOOL_NAMES = new Set([

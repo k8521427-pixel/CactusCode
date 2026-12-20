@@ -2,8 +2,8 @@
  * Opt-in streamed-text smoothness metrics, behind the transcript scroll
  * diagnostics flag; one run spans one streamed reply.
  *
- *   window.__mixdogStreamMetrics.summary()   // last (or current) run
- *   window.__mixdogStreamMetrics.reset()
+ *   window.__cactuscodeStreamMetrics.summary()   // last (or current) run
+ *   window.__cactuscodeStreamMetrics.reset()
  */
 import { setTranscriptScrollEventSink, transcriptScrollDiagnosticsEnabled } from './transcript-scroll-diagnostics';
 
@@ -317,7 +317,7 @@ function summarizeStreamRun(target: StreamRun | null = run ?? lastRun) {
 }
 
 if (typeof window !== 'undefined') {
-  (window as typeof window & { __mixdogStreamMetrics?: unknown }).__mixdogStreamMetrics = {
+  (window as typeof window & { __cactuscodeStreamMetrics?: unknown }).__cactuscodeStreamMetrics = {
     summary: () => summarizeStreamRun(),
     raw: () => run ?? lastRun,
     reset: () => {

@@ -1,5 +1,15 @@
 # NOTICE
 
+## CactusCode fork
+
+CactusCode is a modified fork of Mixdog (https://github.com/tribgames/mixdog),
+renamed throughout (product name, appId, protocol, config directories,
+environment variables and the core daemon) so it can be installed alongside
+the original. Modifications made in 2026 for the CactusCode fork, including
+Russian as the default UI language, disabled auto-update and additional
+bundled skills. The original Mixdog copyright and license notices below are
+preserved unchanged, as Apache-2.0 requires.
+
 Mixdog
 Copyright (c) 2026 tribgames
 

@@ -63,18 +63,18 @@ export const IsolatedBrowserView = forwardRef<
         image,
         canvasId,
         texture: (id, canvas) => {
-          const present = window.mixdogDesktop?.browserPresentTexture;
+          const present = window.cactuscodeDesktop?.browserPresentTexture;
           if (!present) throw new Error('Browser GPU display is unavailable.');
           present(sessionId, id, canvas);
         },
-        textureRetired: () => window.mixdogDesktop?.browserDiscardTexture?.(sessionId, canvasId),
+        textureRetired: () => window.cactuscodeDesktop?.browserDiscardTexture?.(sessionId, canvasId),
       }),
     [sessionId, canvasId]
   );
   const client = useMemo(
     () =>
       createBrowserPageClient({
-        api: window.mixdogDesktop!,
+        api: window.cactuscodeDesktop!,
         sessionId,
         canvasId,
         metadataOnly: () => nativeShownRef.current,
@@ -100,7 +100,7 @@ export const IsolatedBrowserView = forwardRef<
     client.activate();
     return () => {
       client.dispose();
-      window.mixdogDesktop?.browserDiscardTexture?.(sessionId, canvasId);
+      window.cactuscodeDesktop?.browserDiscardTexture?.(sessionId, canvasId);
     };
   }, [client, sessionId, canvasId]);
   const input = useBrowserPageInput(client, image, keyboard);
@@ -186,7 +186,7 @@ export const IsolatedBrowserView = forwardRef<
   // A native page always paints above the shell, so any shell overlap parks it and the pixel display takes over.
   // The overlap check runs on change events, not every frame: at 165 Hz that alone kept the shell and GPU busy on a static page.
   useEffect(() => {
-    const present = window.mixdogDesktop?.browserPresentNative;
+    const present = window.cactuscodeDesktop?.browserPresentNative;
     if (!active || !native || !present) return undefined;
     type Rect = { x: number; y: number; width: number; height: number };
     let stopped = false;

@@ -1,5 +1,5 @@
 import type { DesktopApi, DesktopUpdaterState } from '../shared/contract';
-import { type MixdogNativeInfo, nativeAppInfo } from '../shared/native-app';
+import { type CactusCodeNativeInfo, nativeAppInfo } from '../shared/native-app';
 import { saveUrlOnDevice } from './file-download-transfer';
 import { openImageLightbox } from './image-lightbox-host';
 import { normalizeRemoteExternalUrl } from './remote-pairing-recovery';
@@ -21,7 +21,7 @@ export const LEGACY_HOST_FALLBACKS = {
 };
 
 interface NativeExternalOpen {
-  info: MixdogNativeInfo;
+  info: CactusCodeNativeInfo;
   /** `capable` holds the shell's answer once this is true. */
   settled: boolean;
   capable: boolean;
@@ -128,7 +128,7 @@ export const REMOTE_BROWSER_FALLBACKS: RemoteBrowserFallbacks = {
   setZoomFactor: () => {
     document.documentElement.style.removeProperty('zoom');
     try {
-      window.localStorage.removeItem('mixdog.web-zoom');
+      window.localStorage.removeItem('cactuscode.web-zoom');
     } catch {
       /* private storage */
     }

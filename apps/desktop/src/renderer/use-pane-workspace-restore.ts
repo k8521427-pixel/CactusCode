@@ -129,7 +129,7 @@ export function usePaneWorkspaceState(initialSelection: WorkspaceSelection | nul
     // Chromium loses localStorage. The phone never restores tabs: no file.
     if (restorePlan.mobile || fileCopy.current === serialized) return;
     fileCopy.current = serialized;
-    window.mixdogDesktop?.writePaneLayoutFile?.(serialized);
+    window.cactuscodeDesktop?.writePaneLayoutFile?.(serialized);
   }, [restorePlan, state]);
   usePageHideFlush(persistState);
   useEffect(() => {
@@ -163,7 +163,7 @@ function shownLabel(state: PaneWorkspaceState): string {
 /** The core's own record of `sessionId`; `gone` when the core answers that the session does not exist (`threadNotFound`
  *  to that read). Any other failure is no such evidence and gives nothing. */
 async function readRestoredSession(sessionId: string): Promise<DesktopSessionRecord | 'gone' | null> {
-  const read = window.mixdogDesktop?.readSessionRecord;
+  const read = window.cactuscodeDesktop?.readSessionRecord;
   if (typeof read !== 'function') return null;
   try {
     return await read(sessionId);
@@ -202,7 +202,7 @@ function validateRestoredSessions(
       logViewChange('session-not-found', shownLabel(next), shownLabel(prev));
       return next;
     });
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   // Records the core has not given yet, and the reads out now.
   const unread = new Set<string>();
   const reading = new Set<string>();

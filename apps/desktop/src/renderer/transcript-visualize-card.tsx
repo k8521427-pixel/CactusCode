@@ -407,7 +407,7 @@ function VisualizeTurnCard({
  *  `visualizeOwnerSessionId`): the owner the host stamped on `calls`, else
  *  the agent pool, followed as it changes. */
 function useVisualizeOwnerSession(sessionId: string, calls: readonly VisualizeCardCall[]): string {
-  const pool = agentPoolStore(globalThis.window?.mixdogDesktop);
+  const pool = agentPoolStore(globalThis.window?.cactuscodeDesktop);
   const rows = useSyncExternalStore(pool.subscribe, pool.getSnapshot, pool.getSnapshot);
   return useMemo(() => visualizeOwnerSessionId(sessionId, rows ?? [], calls), [sessionId, rows, calls]);
 }

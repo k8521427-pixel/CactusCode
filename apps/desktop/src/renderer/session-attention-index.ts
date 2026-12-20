@@ -188,7 +188,7 @@ function selectSessionAttentionIndex(store: AttentionPoolStore): SessionAttentio
 }
 
 export function useSessionAttentionIndex(): SessionAttentionIndex {
-  const poolStore = useMemo(() => agentPoolStore(window.mixdogDesktop), []);
+  const poolStore = useMemo(() => agentPoolStore(window.cactuscodeDesktop), []);
   useEffect(() => startAgentPool(poolStore), [poolStore]);
   const subscribe = useCallback(
     (listener: () => void) => {

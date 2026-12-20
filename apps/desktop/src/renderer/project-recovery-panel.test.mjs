@@ -241,7 +241,7 @@ test('the Files recovery surface invokes the host API only after inspection and 
     confirmations = [],
     opened = [];
   const ui = await mount(t, { onOpenFile: (...args) => opened.push(args) }, ProjectRecoverySurface, (window) => {
-    window.mixdogDesktop = {
+    window.cactuscodeDesktop = {
       projectRecovery: async (project, input) => {
         requests.push([project, input]);
         return { records: [detail], ...(input.action === 'inspect' ? { detail } : {}) };
@@ -301,7 +301,7 @@ test('a coded mutation failure invalidates approval and gives an actionable reas
 test('closed discovery ignores the old project and old host responses', async (t) => {
   const old = deferred();
   const ui = await mount(t, {}, ProjectRecoverySurface, (window) => {
-    window.mixdogDesktop = {
+    window.cactuscodeDesktop = {
       projectRecovery: (project) => (project === '/project-a' ? old.promise : Promise.resolve({ records: [] })),
     };
   });
@@ -309,9 +309,9 @@ test('closed discovery ignores the old project and old host responses', async (t
   await act(async () => old.resolve({ records: [detail] }));
   assert.equal(ui.document.querySelector('summary').textContent, 'File recovery');
   const oldHost = deferred();
-  window.mixdogDesktop = { projectRecovery: () => oldHost.promise };
+  window.cactuscodeDesktop = { projectRecovery: () => oldHost.promise };
   await ui.render({});
-  window.mixdogDesktop = { projectRecovery: async () => ({ records: [] }) };
+  window.cactuscodeDesktop = { projectRecovery: async () => ({ records: [] }) };
   await ui.render({});
   await act(async () => oldHost.resolve({ records: [detail] }));
   assert.equal(ui.document.querySelector('summary').textContent, 'File recovery');
@@ -319,7 +319,7 @@ test('closed discovery ignores the old project and old host responses', async (t
 
 test('capacity and missing-folder notices distinguish retained and resolved records', async (t) => {
   const ui = await mount(t, {}, ProjectRecoverySurface, (window) => {
-    window.mixdogDesktop = {
+    window.cactuscodeDesktop = {
       projectRecovery: async () => ({
         records: [detail],
         rootAvailable: false,
@@ -355,7 +355,7 @@ test('batch failure affordance opens the exact record only after a user click', 
     { message: `batch failed\n[file-recovery] ${id}`, onOpenFile() {} },
     ProjectRecoveryNotice,
     (window) => {
-      window.mixdogDesktop = {
+      window.cactuscodeDesktop = {
         projectRecovery: async (project, input) => {
           calls.push([project, input]);
           return { records: [detail], ...(input.action === 'inspect' ? { detail } : {}) };
@@ -375,7 +375,7 @@ test('batch failure affordance opens the exact record only after a user click', 
 test('focus refresh failure never reports zero records as a successful inventory', async (t) => {
   let failed = false;
   const ui = await mount(t, {}, ProjectRecoverySurface, (window) => {
-    window.mixdogDesktop = {
+    window.cactuscodeDesktop = {
       projectRecovery: async () => {
         if (failed) throw new Error('offline');
         return { records: [detail] };
@@ -396,7 +396,7 @@ for (const source of ['focus', 'folder']) {
     let records = [detail],
       folderChanged;
     const ui = await mount(t, { initiallyOpen: true }, ProjectRecoverySurface, (window) => {
-      window.mixdogDesktop = {
+      window.cactuscodeDesktop = {
         projectRecovery: async (_project, input) => ({ records, ...(input.action === 'inspect' ? { detail } : {}) }),
         folderWatch: async () => {},
         folderUnwatch: async () => {},
@@ -433,7 +433,7 @@ test('open recovery refreshes on a core window when its project watch reports a 
   const watches = [];
   let fsChanged;
   const ui = await mount(t, { initiallyOpen: true }, ProjectRecoverySurface, (window) => {
-    window.mixdogDesktop = {
+    window.cactuscodeDesktop = {
       projectRecovery: async () => ({ records }),
       sections: {
         core: async () => true,
@@ -463,7 +463,7 @@ test('open recovery refreshes on a core window when its project watch reports a 
 test('an unavailable automatic refresh clears open controls and permits an explicit retry', async (t) => {
   let failed = false;
   const ui = await mount(t, { initiallyOpen: true }, ProjectRecoverySurface, (window) => {
-    window.mixdogDesktop = {
+    window.cactuscodeDesktop = {
       projectRecovery: async (_project, input) => {
         if (failed) throw new Error('RECOVERY_MANUAL_INSPECTION: unknown entry');
         return { records: [detail], ...(input.action === 'inspect' ? { detail } : {}) };
@@ -486,7 +486,7 @@ test('an inspect response preceding automatic discovery cannot revive an old app
   const old = deferred();
   let records = [detail];
   const ui = await mount(t, { initiallyOpen: true }, ProjectRecoverySurface, (window) => {
-    window.mixdogDesktop = {
+    window.cactuscodeDesktop = {
       projectRecovery: async (_project, input) => (input.action === 'inspect' ? old.promise : { records }),
     };
   });
@@ -504,7 +504,7 @@ test('automatic refresh does not reopen an initial record after explicit discard
   const requests = [];
   const ui = await mount(t, { initialRecordId: id }, ProjectRecoverySurface, (window) => {
     overrideConfirmAction(() => true);
-    window.mixdogDesktop = {
+    window.cactuscodeDesktop = {
       projectRecovery: async (_project, input) => {
         requests.push(input);
         if (input.action === 'discard') records = [];

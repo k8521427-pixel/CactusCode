@@ -17,7 +17,7 @@ function readHost(): { hostId: string; hostName: string } | null {
 }
 
 const host = readHost();
-if (host) contextBridge.exposeInMainWorld('mixdogRemoteWindow', Object.freeze(host));
+if (host) contextBridge.exposeInMainWorld('cactuscodeRemoteWindow', Object.freeze(host));
 
 // The top-bar PC switcher: saved PC names and online state, opening a saved
 // one, and a way to reach this machine's connection settings. No route,
@@ -27,4 +27,4 @@ const switcher: RemoteWindowSwitcherBridge = {
   openHost: (id) => ipcRenderer.invoke(REMOTE_WINDOW_IPC.open, String(id).slice(0, 64)),
   manageConnections: () => ipcRenderer.invoke(REMOTE_WINDOW_IPC.manage),
 };
-if (host) contextBridge.exposeInMainWorld('mixdogRemoteWindowSwitcher', Object.freeze(switcher));
+if (host) contextBridge.exposeInMainWorld('cactuscodeRemoteWindowSwitcher', Object.freeze(switcher));

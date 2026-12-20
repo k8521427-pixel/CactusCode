@@ -4,11 +4,11 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/mixdogWebViewBand"
+    android:background="@color/cactuscodeWebViewBand"
     tools:context=".MainActivity">
 
     <WebView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/mixdogWebViewSurface" />
+        android:background="@color/cactuscodeWebViewSurface" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

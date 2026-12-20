@@ -49,7 +49,7 @@ if (!values['renderer-dir'] && !values['skip-build']) {
     {
       cwd: desktopDir,
       stdio: ['ignore', 'ignore', 'inherit'],
-      env: { ...process.env, MIXDOG_ELECTRON_BUILD_TARGETS: 'renderer', MIXDOG_DEV_UNMINIFIED: '1' },
+      env: { ...process.env, CACTUSCODE_ELECTRON_BUILD_TARGETS: 'renderer', CACTUSCODE_DEV_UNMINIFIED: '1' },
     }
   );
   if (build.status !== 0) throw new Error(`renderer build failed (${build.status}).`);

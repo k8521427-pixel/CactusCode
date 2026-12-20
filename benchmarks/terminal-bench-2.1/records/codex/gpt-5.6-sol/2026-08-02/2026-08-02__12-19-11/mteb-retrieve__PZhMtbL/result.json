@@ -2,7 +2,7 @@
     "id": "b3453ca2-88a0-4c53-ae73-c45e4d231c40",
     "task_name": "terminal-bench/mteb-retrieve",
     "trial_name": "mteb-retrieve__PZhMtbL",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex/2026-08-02__12-19-11/mteb-retrieve__PZhMtbL",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex/2026-08-02__12-19-11/mteb-retrieve__PZhMtbL",
     "task_id": {
         "org": "terminal-bench",
         "name": "mteb-retrieve",

@@ -44,7 +44,7 @@ test('choosing a skin paints its manifest focal point, accent and its own defaul
   assert.equal(skin.getSkinId(), 'none');
   for (const entry of SKIN_MANIFEST) {
     skin.setSkin(entry.id);
-    assert.equal(root.dataset.mixdogSkin, entry.id);
+    assert.equal(root.dataset.cactuscodeSkin, entry.id);
     assert.equal(root.style.getPropertyValue('--mx-skin-pos'), entry.focal);
     assert.equal(skin.getSkinPlate(), entry.plate);
   }
@@ -59,11 +59,11 @@ test('a device that stored a removed skin id falls back to no skin', async (t) =
   const { root, window } = skinDom(t);
   const skin = await import('./desktop-skin');
   for (const id of ['sunset-meadow', 'city-afternoon', 'nonsense']) {
-    window.localStorage.setItem('mixdog.desktop.skin.v1', JSON.stringify({ id, accent: '#e07938' }));
+    window.localStorage.setItem('cactuscode.desktop.skin.v1', JSON.stringify({ id, accent: '#e07938' }));
     skin.applyStoredSkin();
     assert.equal(skin.getSkinId(), 'none', id);
     assert.equal(skin.skinActive(), false, id);
-    assert.equal(root.dataset.mixdogSkin, undefined, id);
+    assert.equal(root.dataset.cactuscodeSkin, undefined, id);
     assert.equal(root.style.getPropertyValue('--mx-skin-image'), '', id);
     assert.equal(skin.getSkinPlate(), 'light', id);
   }
@@ -150,9 +150,9 @@ test('the custom picture keeps its subject point and accent across reload and sk
   assert.equal(root.style.getPropertyValue('--mx-skin-pos'), '25% 80%');
   // A reload re-reads everything from localStorage.
   root.removeAttribute('style');
-  delete root.dataset.mixdogSkin;
+  delete root.dataset.cactuscodeSkin;
   skin.applyStoredSkin();
-  assert.equal(root.dataset.mixdogSkin, 'custom');
+  assert.equal(root.dataset.cactuscodeSkin, 'custom');
   assert.equal(root.style.getPropertyValue('--mx-skin-pos'), '25% 80%');
   assert.equal(root.style.getPropertyValue('--mx-skin-image'), `url("${prepared.dataUrl}")`);
   // Out-of-range points are clamped.
@@ -168,14 +168,14 @@ test('reset returns to no skin, default transparency and clears accent, plate an
   skin.setSkinPlate('dark');
   skin.setSkinAccent('#6fcf8e');
   skin.setSkinPhoto(false);
-  assert.equal(root.dataset.mixdogSkinPhoto, 'off');
+  assert.equal(root.dataset.cactuscodeSkinPhoto, 'off');
   skin.resetSkin();
   assert.equal(skin.getSkinId(), 'none');
   assert.equal(skin.getSkinOuterTransparency(), 50);
   assert.equal(skin.getSkinMainTransparency(), 50);
   assert.equal(skin.getSkinAccent(), null);
   assert.equal(skin.getSkinPhoto(), true);
-  assert.equal(root.dataset.mixdogSkin, undefined);
+  assert.equal(root.dataset.cactuscodeSkin, undefined);
 });
 
 /** A desktop (Electron) window with media playback, matchMedia and visibility under the test's control. */
@@ -306,9 +306,9 @@ test('a theme file never carries the skin: export under a moving skin is colours
 
 test('a custom picture saved before the custom-meta record keeps its colours across a skin switch', async (t) => {
   const { root, window } = skinDom(t);
-  window.localStorage.setItem('mixdog.desktop.skin-custom-image.v1', 'data:image/jpeg;base64,/9j/');
+  window.localStorage.setItem('cactuscode.desktop.skin-custom-image.v1', 'data:image/jpeg;base64,/9j/');
   window.localStorage.setItem(
-    'mixdog.desktop.skin.v1',
+    'cactuscode.desktop.skin.v1',
     JSON.stringify({ id: 'custom', accent: '#336699', cast: { hue: 210, sat: 50 } })
   );
   const skin = await import('./desktop-skin');
@@ -335,9 +335,9 @@ test('a custom picture saved before the custom-meta record keeps its colours acr
   skin.setSkin('custom');
   assert.deepEqual(painted(), before);
   // Re-selecting the custom skin straight from the legacy record is lossless too.
-  window.localStorage.removeItem('mixdog.desktop.skin-custom-meta.v1');
+  window.localStorage.removeItem('cactuscode.desktop.skin-custom-meta.v1');
   window.localStorage.setItem(
-    'mixdog.desktop.skin.v1',
+    'cactuscode.desktop.skin.v1',
     JSON.stringify({ id: 'custom', accent: '#336699', cast: { hue: 210, sat: 50 } })
   );
   skin.setSkin('custom');

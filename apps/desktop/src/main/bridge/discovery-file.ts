@@ -15,13 +15,13 @@ type DiscoveryOwnership = 'owned' | 'occupied' | 'inconclusive' | 'lost' | 'supe
 
 /** Where every bridge publishes its discovery file. Mirrors the runtime
  *  clients' resolution: an isolated desktop profile sets
- *  MIXDOG_BRIDGE_DISCOVERY_DIR so it never claims the shared data dir's tool
- *  surface, otherwise the shared `~/.mixdog/data`. */
+ *  CACTUSCODE_BRIDGE_DISCOVERY_DIR so it never claims the shared data dir's tool
+ *  surface, otherwise the shared `~/.cactuscode/data`. */
 export function bridgeDiscoveryDirectory(): string {
   return (
-    process.env.MIXDOG_BRIDGE_DISCOVERY_DIR ||
-    process.env.MIXDOG_DATA_DIR ||
-    join(process.env.MIXDOG_HOME || join(homedir(), '.mixdog'), 'data')
+    process.env.CACTUSCODE_BRIDGE_DISCOVERY_DIR ||
+    process.env.CACTUSCODE_DATA_DIR ||
+    join(process.env.CACTUSCODE_HOME || join(homedir(), '.cactuscode'), 'data')
   );
 }
 

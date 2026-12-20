@@ -10,7 +10,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'KeyboardEvent', 'CustomEvent', 'Event', 'navigator', 'location', 'localStorage'],
 });
 window.requestAnimationFrame = (callback) => window.setTimeout(callback, 0);
@@ -42,7 +42,7 @@ const flush = () => act(async () => wait(10));
 const peers = [];
 class FakeChannel {
   constructor() {
-    this.label = 'mixdog-input';
+    this.label = 'cactuscode-input';
     this.readyState = 'open';
     this.sent = [];
   }
@@ -92,7 +92,7 @@ globalThis.RTCRtpReceiver = { getCapabilities: () => ({ codecs: [{ mimeType: 'vi
 
 function shimApi() {
   const host = { signals: [], listener: null };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     remoteBrowserWebrtc: REMOTE_WEBRTC_VERSION,
     remoteBrowserWebrtcSignal: async (signal) => {
       host.signals.push(signal);

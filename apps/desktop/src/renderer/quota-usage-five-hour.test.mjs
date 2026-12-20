@@ -100,7 +100,7 @@ test('the last-24-hours period reads the day the window rose in', async (context
 
 test('subscription values distinguish recorded money, inferred outside use and their total', async (context) => {
   const render = harness(context);
-  // Sixty priced requests ($30 of list-price value) moved the meter from 0 to 30 %; 30 % more came from outside Mixdog.
+  // Sixty priced requests ($30 of list-price value) moved the meter from 0 to 30 %; 30 % more came from outside CactusCode.
   const model = {
     model: 'model-priced',
     consumed: 30,
@@ -160,7 +160,7 @@ test('subscription values distinguish recorded money, inferred outside use and t
   assert.equal(cards[2].querySelector('em'), null, 'no forecast sentence or breakdown under the amount');
   assert.ok(cards[2].querySelector('b').title.includes(`${t('Recorded value')}: ${usageMoney(30)}`));
   const outside = [...document.querySelectorAll('.quota-table .stats-model-row')].find(
-    (row) => row.firstElementChild.textContent === t('Outside Mixdog')
+    (row) => row.firstElementChild.textContent === t('Outside CactusCode')
   );
   assert.match(outside.lastElementChild.textContent, /^\$/);
   const total = Number(
@@ -186,7 +186,7 @@ test('points the readings cannot assign show as an unpriced Unattributed share',
   assert.equal(
     row.firstElementChild.title,
     t(
-      "Meter moved across an unmeasured gap or within this meter's observed jitter range, so it cannot be assigned to Mixdog or outside use."
+      "Meter moved across an unmeasured gap or within this meter's observed jitter range, so it cannot be assigned to CactusCode or outside use."
     )
   );
   assert.ok(document.querySelector('.quota-mix .stats-mix-bar [data-series="unattributed"]'));
@@ -205,7 +205,7 @@ test("a slot's hover card lists the share its readings cannot assign beside its 
   assert.equal(
     unattributed.title,
     t(
-      "Meter moved across an unmeasured gap or within this meter's observed jitter range, so it cannot be assigned to Mixdog or outside use."
+      "Meter moved across an unmeasured gap or within this meter's observed jitter range, so it cannot be assigned to CactusCode or outside use."
     )
   );
 });
@@ -271,7 +271,7 @@ test('subscription usage lists Fast calls as a second model row marked Fast', as
   focusQuotaUsage('anthropic-oauth');
   await render({ surface: 'stats', open: true, onClose() {}, api });
   const rows = [...document.querySelectorAll('.quota-table .stats-model-row')].filter(
-    (row) => row.firstElementChild.textContent !== t('Outside Mixdog')
+    (row) => row.firstElementChild.textContent !== t('Outside CactusCode')
   );
   assert.equal(rows.length, 3);
   const names = rows.map((row) => row.cells[0].textContent);

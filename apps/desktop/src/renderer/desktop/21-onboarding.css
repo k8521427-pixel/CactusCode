@@ -1,7 +1,7 @@
 /* Desktop layer 21 — Guided setup wizard.
    Loaded in fixed order from ../desktop.css; the cascade depends on that
    order, so rules must never move between layers or be re-sorted. */
-/* Guided setup — full-window welcome flow (mixdog primitives):
+/* Guided setup — full-window welcome flow (cactuscode primitives):
    hero card, clickable progress bars, per-step titles, step transitions. */
 /* The layer (scrim, centring, caption reserve) and the card skin (plate,
    hairline, elevation, entry motion, fixed 720 height) are the dialog
@@ -63,7 +63,7 @@
   inset: -8px -4px;
 }
 /* Phone: the bar's tap row reaches the touch minimum. */
-html[data-mixdog-mobile-tabs] .onboarding-progress-bar::before {
+html[data-cactuscode-mobile-tabs] .onboarding-progress-bar::before {
   inset: calc((100% - var(--mx-touch-min)) / 2) -4px;
 }
 .onboarding-progress-bar:hover:not(:disabled):not(.active) {
@@ -877,7 +877,7 @@ html[data-mixdog-mobile-tabs] .onboarding-progress-bar::before {
     gap: 6px;
   }
   .onboarding-dialog > footer.onboarding-footer-final button,
-  html[data-mixdog-mobile-tabs] .onboarding-dialog > footer.onboarding-footer-final button {
+  html[data-cactuscode-mobile-tabs] .onboarding-dialog > footer.onboarding-footer-final button {
     padding-inline: 10px;
   }
 }
@@ -895,7 +895,7 @@ html[data-mixdog-mobile-tabs] .onboarding-progress-bar::before {
     padding-top: 10px;
   }
   .onboarding-dialog > footer.onboarding-footer-final button,
-  html[data-mixdog-mobile-tabs] .onboarding-dialog > footer.onboarding-footer-final button {
+  html[data-cactuscode-mobile-tabs] .onboarding-dialog > footer.onboarding-footer-final button {
     padding-inline: 8px;
     gap: 4px;
   }

@@ -35,7 +35,7 @@ const relayPayloadTooLargeError = (rejection: RelayPayloadRejection): Error & { 
 export const showRemoteToast = (text: string): void => {
   try {
     window.dispatchEvent(
-      new CustomEvent('mixdog:desktop-toast', {
+      new CustomEvent('cactuscode:desktop-toast', {
         detail: { id: `relay-payload:${Date.now()}`, text, tone: 'error' },
       })
     );

@@ -4,7 +4,7 @@ export const INLINE_PAGE_FILE = 'index.html';
 export const INLINE_ECHARTS_FILE = 'echarts.js';
 /** Set on a chart page's root once ECharts finished drawing (animations
  *  included) or the chart failed. */
-export const INLINE_CHART_RENDERED = 'data-mixdog-rendered';
+export const INLINE_CHART_RENDERED = 'data-cactuscode-rendered';
 
 /** True for the kinds shown as scripted pages. */
 export function inlineContentIsPage(content: Pick<VisualizeInlineContent, 'kind'>): boolean {
@@ -80,7 +80,7 @@ export function chartPageDocument(source: string, echarts: EchartsSource): strin
  *  author writes wins. Light by default, dark with the system scheme the panel
  *  follows (the same switch the chart page uses). */
 export const HTML_THEME_PRELUDE =
-  `<style data-mixdog-theme>` +
+  `<style data-cactuscode-theme>` +
   `:where(:root){color-scheme:light dark;--mx-bg-base:#fff;--mx-text:#1f1f1f;--mx-text-muted:#666;` +
   `--mx-border:#d4d4d4;--mx-accent:#0b63ce;--mx-surface:#f3f3f3}` +
   `@media (prefers-color-scheme:dark){:where(:root){--mx-bg-base:#1e1e1e;--mx-text:#e6e6e6;` +

@@ -70,7 +70,7 @@ function Rows({ rows, historyStart, agentMode }) {
 
 /** A pane's rows; what each message shows is read from what it paints. */
 async function mountRows(t) {
-  window.mixdogDesktop = {};
+  window.cactuscodeDesktop = {};
   const host = document.createElement('main');
   document.body.append(host);
   const root = createRoot(host);

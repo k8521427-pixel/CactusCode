@@ -58,7 +58,7 @@ jobs:
               for path in archive.namelist():
                   if path.startswith("renderer/") and not path.endswith(".br"):
                       archive.extract(path, "source/apps/desktop/out")
-                  elif path == "mixdog-relay" or path.startswith("deploy/"):
+                  elif path == "cactuscode-relay" or path.startswith("deploy/"):
                       archive.extract(path, "apps/relay")
           PY
           node source/apps/relay/scripts/stage-web.mjs

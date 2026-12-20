@@ -133,7 +133,7 @@ function storedItem(id, content) {
  *  content), null for none. */
 async function swap(t, draft, attachments, cards) {
   // The host answers only later, as a real read does: nothing it returns can stand in for the swap.
-  window.mixdogDesktop = { readAttachmentThumbnail: () => new Promise(() => {}) };
+  window.cactuscodeDesktop = { readAttachmentThumbnail: () => new Promise(() => {}) };
   const { pending, content, options } = await sendThroughComposer(draft, attachments);
   const stored = rowOf(storedItem(options.id, content));
   assert.equal(stored.id, pending.id, 'the stored row stands under the submission id');

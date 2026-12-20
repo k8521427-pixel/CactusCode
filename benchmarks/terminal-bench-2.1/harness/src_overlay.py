@@ -16,16 +16,16 @@ import tomllib
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
-SNAPSHOT_ENV = "MIXDOG_TB_SRC_SNAPSHOT"
+SNAPSHOT_ENV = "CACTUSCODE_TB_SRC_SNAPSHOT"
 ARCHIVE_ROOT = "src"
 NATIVE_ROOT = "native-tools"
-SPAWN_MEMBER = f"{NATIVE_ROOT}/mixdog-spawn"
-GRAPH_BINARY_ENV = "MIXDOG_TB_GRAPH_BIN"
+SPAWN_MEMBER = f"{NATIVE_ROOT}/cactuscode-spawn"
+GRAPH_BINARY_ENV = "CACTUSCODE_TB_GRAPH_BIN"
 GRAPH_MEMBER = f"{ARCHIVE_ROOT}/.bench-graph"
 REQUIRED_SPAWN_CAPS = ("trackedForeground", "promoteTask", "cancelOwner", "fileCapture")
 SPAWN_BUILD_IMAGE = "rust:1.90-alpine3.22"
 SPAWN_PROBE_IMAGE = "alpine:3.20"
-# native/mixdog-graph's lock resolves tree-sitter 0.27 (rustc ≥ 1.90).
+# native/cactuscode-graph's lock resolves tree-sitter 0.27 (rustc ≥ 1.90).
 GRAPH_BUILD_IMAGE = "rust:1.90-alpine3.22"
 GRAPH_PROBE_IMAGE = "alpine:3.20"
 
@@ -159,9 +159,9 @@ def _run_docker(
 def _spawn_capability_probe(binary_path: Path) -> None:
     command = (
         "set -eu; "
-        "cp /runtime/mixdog-spawn-linux-x64 /tmp/mixdog-spawn; "
-        "chmod 0755 /tmp/mixdog-spawn; "
-        f"{spawn_capability_shell('/tmp/mixdog-spawn')}"
+        "cp /runtime/cactuscode-spawn-linux-x64 /tmp/cactuscode-spawn; "
+        "chmod 0755 /tmp/cactuscode-spawn; "
+        f"{spawn_capability_shell('/tmp/cactuscode-spawn')}"
     )
     _run_docker(
         [
@@ -235,7 +235,7 @@ def spawn_build_inputs(repo_root: Path) -> Path:
     the spawn manifest reaches (transitively) must exist inside it, or the
     container's `cargo build --locked` cannot resolve the manifest."""
     mount = (repo_root / "native").resolve()
-    pending = [mount / "mixdog-spawn"]
+    pending = [mount / "cactuscode-spawn"]
     seen: set[Path] = set()
     while pending:
         crate = pending.pop()
@@ -268,11 +268,11 @@ def spawn_build_inputs(repo_root: Path) -> Path:
 
 def build_local_spawn(repo_root: Path, build_dir: Path) -> Path:
     """Build or reuse the current Linux spawn binary outside the prebake cache."""
-    spawn_source = repo_root / "native" / "mixdog-spawn"
+    spawn_source = repo_root / "native" / "cactuscode-spawn"
     native_mount = spawn_build_inputs(repo_root)
     source_digest = _native_source_digest(spawn_source)
     build_dir.mkdir(parents=True, exist_ok=True)
-    binary_path = build_dir / "mixdog-spawn-linux-x64"
+    binary_path = build_dir / "cactuscode-spawn-linux-x64"
     manifest_path = build_dir / "manifest.json"
     try:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -296,11 +296,11 @@ def build_local_spawn(repo_root: Path, build_dir: Path) -> Path:
             "set -eu; "
             "apk add --no-cache musl-dev >/dev/null; "
             "CARGO_TARGET_DIR=/tmp/target cargo build --locked --release "
-            "--manifest-path /native/mixdog-spawn/Cargo.toml; "
-            "BINARY=/tmp/target/release/mixdog-spawn; "
+            "--manifest-path /native/cactuscode-spawn/Cargo.toml; "
+            "BINARY=/tmp/target/release/cactuscode-spawn; "
             + spawn_capability_shell('"$BINARY"')
             + "; "
-            + 'install -m 0755 "$BINARY" /out/mixdog-spawn-linux-x64'
+            + 'install -m 0755 "$BINARY" /out/cactuscode-spawn-linux-x64'
         )
         _run_docker(
             [
@@ -350,7 +350,7 @@ def _graph_capability_probe(binary_path: Path) -> None:
         raise SrcOverlayError(
             f"selected graph binary is not a regular file: {binary_path}"
         )
-    with tempfile.TemporaryDirectory(prefix="mixdog-graph-probe-") as raw:
+    with tempfile.TemporaryDirectory(prefix="cactuscode-graph-probe-") as raw:
         fixture = Path(raw)
         (fixture / "input.bin").write_bytes(b"\0needle\n")
         requests = [
@@ -386,9 +386,9 @@ def _graph_capability_probe(binary_path: Path) -> None:
                 "sh",
                 "-c",
                 (
-                    "set -eu; cp /runtime/graph /tmp/mixdog-graph; "
-                    "chmod 0755 /tmp/mixdog-graph; "
-                    "exec /tmp/mixdog-graph /fixture --serve-search"
+                    "set -eu; cp /runtime/graph /tmp/cactuscode-graph; "
+                    "chmod 0755 /tmp/cactuscode-graph; "
+                    "exec /tmp/cactuscode-graph /fixture --serve-search"
                 ),
             ],
             "native graph capability preflight",
@@ -422,10 +422,10 @@ def _graph_capability_probe(binary_path: Path) -> None:
 
 def build_local_graph(repo_root: Path, build_dir: Path) -> Path:
     """Build once per source/image identity; never substitute a packaged binary."""
-    graph_source = repo_root / "native" / "mixdog-graph"
+    graph_source = repo_root / "native" / "cactuscode-graph"
     source_digest = _native_source_digest(graph_source)
     build_dir.mkdir(parents=True, exist_ok=True)
-    binary_path = build_dir / "mixdog-graph-linux-x64"
+    binary_path = build_dir / "cactuscode-graph-linux-x64"
     manifest_path = build_dir / "manifest.json"
     try:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -460,8 +460,8 @@ def build_local_graph(repo_root: Path, build_dir: Path) -> Path:
                     "set -eu; apk add --no-cache build-base >/dev/null; "
                     "PCRE2_SYS_STATIC=1 CARGO_TARGET_DIR=/tmp/target "
                     "cargo build --locked --release --manifest-path /src/Cargo.toml; "
-                    "install -m 0755 /tmp/target/release/mixdog-graph "
-                    "/out/mixdog-graph-linux-x64"
+                    "install -m 0755 /tmp/target/release/cactuscode-graph "
+                    "/out/cactuscode-graph-linux-x64"
                 ),
             ],
             "local native graph build",

@@ -25,7 +25,7 @@ export function sheetHoldsBrowserSurface(sheet: Element, element: Element): bool
  *  as a transition (the newest element of a frame wins), so the sheet and the
  *  placed container paint before the tree. */
 export function renderSurfaceRoot(root: Root, element: ReactNode): void {
-  if (!document.documentElement.hasAttribute('data-mixdog-mobile-tabs')) {
+  if (!document.documentElement.hasAttribute('data-cactuscode-mobile-tabs')) {
     root.render(element);
     return;
   }
@@ -84,7 +84,7 @@ type SurfaceRect = { left: number; top: number; width: number; height: number };
  *  taken out of the coordinates. */
 export function placeFixedSurface(container: HTMLElement, rect: SurfaceRect, slot?: HTMLElement): void {
   const doc = container.ownerDocument;
-  const phone = doc.documentElement.hasAttribute('data-mixdog-mobile-tabs');
+  const phone = doc.documentElement.hasAttribute('data-cactuscode-mobile-tabs');
   const origin = phone ? doc.body.getBoundingClientRect() : { left: 0, top: 0 };
   const slideOffset = phone && slot ? followSheetSlide(container, slot) : 0;
   // Mid-slide, the offset taken out leaves float noise that would re-lay the
@@ -139,7 +139,7 @@ export function expandedSheetBounds(panelNode: Element): { left: number; top: nu
   const bounds = panelNode.getBoundingClientRect();
   const view = panelNode.ownerDocument.defaultView;
   const framed =
-    !panelNode.ownerDocument.documentElement.hasAttribute('data-mixdog-mobile-tabs') &&
+    !panelNode.ownerDocument.documentElement.hasAttribute('data-cactuscode-mobile-tabs') &&
     view?.matchMedia?.('(min-width: 761px)').matches === true;
   if (!framed) return { left: bounds.left, top: bounds.top, width: bounds.width, bottom: bounds.bottom };
   const left = panelNode.closest('.app-shell')?.classList.contains('sidebar-collapsed') ? EXPANDED_FRAME_WIDTH : 0;

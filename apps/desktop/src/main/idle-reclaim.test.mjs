@@ -182,7 +182,7 @@ test('purge drops renderer caches', async () => {
     },
   });
   assert.equal(scripts.length, 1);
-  assert.ok(scripts[0].includes('mixdog:idle-reclaim'));
+  assert.ok(scripts[0].includes('cactuscode:idle-reclaim'));
 });
 
 test('purge never touches the debugger', async () => {

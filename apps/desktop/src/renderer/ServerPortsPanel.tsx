@@ -56,14 +56,14 @@ function useServerPorts(active: boolean, down: boolean) {
   // The core samples the server's listening ports only while a window views them and pushes the differences
   // (the `ports` section, 5 s sampler in the core); nothing here asks again.
   useEffect(() => {
-    const sections = window.mixdogDesktop?.sections;
+    const sections = window.cactuscodeDesktop?.sections;
     if (!active || down || !sections) return undefined;
     void sections.call('system/ports/subscribe', {}).catch(() => undefined);
     return () => void sections.call('system/ports/unsubscribe', {}).catch(() => undefined);
   }, [active, down]);
   // "Check ports again": a fresh subscription makes the core sample once now.
   const scan = useCallback(async () => {
-    const sections = window.mixdogDesktop?.sections;
+    const sections = window.cactuscodeDesktop?.sections;
     if (!sections) return;
     setScanning(true);
     try {

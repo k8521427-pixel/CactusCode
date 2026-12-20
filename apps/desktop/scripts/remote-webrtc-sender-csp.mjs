@@ -2,7 +2,7 @@
 export const REMOTE_WEBRTC_SENDER_CSP =
   "default-src 'none'; script-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'";
 
-export const REMOTE_WEBRTC_SENDER_CSP_PLACEHOLDER = '<!--mixdog-sender-csp-->';
+export const REMOTE_WEBRTC_SENDER_CSP_PLACEHOLDER = '<!--cactuscode-sender-csp-->';
 
 /** The document with the policy as a meta tag (a build) or without (the dev server). */
 export function stampRemoteWebrtcSenderCsp(html, built) {
@@ -16,7 +16,7 @@ export function stampRemoteWebrtcSenderCsp(html, built) {
 export function remoteWebrtcSenderCspPlugin() {
   let built = false;
   return {
-    name: 'mixdog-remote-webrtc-sender-csp',
+    name: 'cactuscode-remote-webrtc-sender-csp',
     configResolved(config) {
       built = config.command === 'build';
     },

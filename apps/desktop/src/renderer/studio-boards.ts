@@ -23,7 +23,7 @@ interface StudioBoardsState {
   openId: string;
 }
 
-const OPEN_BOARD_KEY = 'mixdog.studio.openBoard';
+const OPEN_BOARD_KEY = 'cactuscode.studio.openBoard';
 
 function storedOpenId(): string {
   try {
@@ -166,7 +166,7 @@ export function useStudioBoardsWatch(api: StudioApi | undefined, active: boolean
 
 /** A Studio tab's title: the open board's name, "전체" when none is open. A
  *  remembered board reads the list once so the restored tab names it. */
-export function useStudioBoardTitle(api: StudioApi | undefined = window.mixdogDesktop): string {
+export function useStudioBoardTitle(api: StudioApi | undefined = window.cactuscodeDesktop): string {
   const current = useSyncExternalStore(subscribe, snapshot);
   const pending = Boolean(current.openId) && !current.loaded;
   useEffect(() => {

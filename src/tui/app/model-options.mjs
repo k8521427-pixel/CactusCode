@@ -261,7 +261,7 @@ const PROVIDER_DISPLAY_RANKS = {
   deepseek: 90,
   'deepseek-api': 90,
   stepfun: 95,
-  'mixdog-local': 100,
+  'cactuscode-local': 100,
   // OpenRouter lists hundreds of models, so keep it behind every other provider.
   openrouter: 950,
 };

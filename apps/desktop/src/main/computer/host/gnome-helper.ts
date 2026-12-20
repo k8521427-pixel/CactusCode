@@ -1,5 +1,5 @@
 /**
- * Client of Mixdog's GNOME Shell extension (io.mixdog.Windows on org.gnome.Shell):
+ * Client of CactusCode's GNOME Shell extension (io.cactuscode.Windows on org.gnome.Shell):
  * pixels for GNOME Wayland, where Electron's desktopCapturer can only go through
  * the ScreenCast portal and would show its "Share Screen" prompt on every
  * capture, and the Ctrl+Alt+Esc emergency Stop, which Electron cannot register
@@ -13,8 +13,8 @@ import { join } from 'node:path/posix';
 import { detectDesktop, detectSession } from '../../../shared/core-src/runtime/computer-bridge/linux-readiness.mjs';
 
 const DESTINATION = 'org.gnome.Shell';
-const OBJECT_PATH = '/io/mixdog/Windows';
-const INTERFACE = 'io.mixdog.Windows';
+const OBJECT_PATH = '/io/cactuscode/Windows';
+const INTERFACE = 'io.cactuscode.Windows';
 const STOP_SIGNAL = `${INTERFACE}.StopRequested`;
 /** gdbus `--timeout` for one call to the Shell extension; the process gets 5 s more. */
 const CALL_TIMEOUT_SECONDS = 10;
@@ -131,7 +131,7 @@ export async function gnomeShellScreenshot(
   deps: GnomeShotDeps = realShotDeps
 ): Promise<Buffer> {
   if (!deps.runtimeDir) throw new Error('XDG_RUNTIME_DIR is not set');
-  const path = join(deps.runtimeDir, `mixdog-shot-${deps.newId()}.png`);
+  const path = join(deps.runtimeDir, `cactuscode-shot-${deps.newId()}.png`);
   try {
     await deps.run(screenshotArgs(target, path));
     return deps.read(path);

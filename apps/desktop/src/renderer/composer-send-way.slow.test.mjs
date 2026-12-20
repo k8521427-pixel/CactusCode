@@ -92,7 +92,7 @@ test('on a touch screen the queued-message tray rides on the prompt card by its 
   // The tray's own sheet comes with its component (composer-queue-tray.tsx).
   const traySheet = await readFile(new URL('./desktop/composer-queue.css', import.meta.url), 'utf8');
   await page.setContent(
-    `<!doctype html><html data-mixdog-mobile-tabs><head><style>${await appStyles()}${traySheet}</style></head>` +
+    `<!doctype html><html data-cactuscode-mobile-tabs><head><style>${await appStyles()}${traySheet}</style></head>` +
       `<body><div class="conversation" style="width:390px;height:700px;display:flex;flex-direction:column;justify-content:flex-end">${region}</div></body></html>`
   );
   const layout = await page.evaluate((trayMarkup) => {

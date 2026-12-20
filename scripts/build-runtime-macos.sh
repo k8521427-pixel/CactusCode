@@ -3,7 +3,7 @@
 # Uses dylibbundler — the canonical macOS dependency-bundling tool — for @rpath
 # / install_name / transitive dyld closure (auriamg/macdylibbundler). Replaces
 # 200 lines of hand-rolled otool + install_name_tool walking.
-# Produces: dist/mixdog-runtime-darwin-{arch}-pg{pgver}-pgvector{vecver}.tar.gz
+# Produces: dist/cactuscode-runtime-darwin-{arch}-pg{pgver}-pgvector{vecver}.tar.gz
 
 set -euo pipefail
 
@@ -23,7 +23,7 @@ STAGE_DIR="$BUILD_DIR/stage"
 DIST_DIR="$ROOT_DIR/dist"
 RUNTIME_DIR="$BUILD_DIR/runtime"
 
-OUTPUT_NAME="mixdog-runtime-${TARGET_OS}-${TARGET_ARCH}-pg${PG_VERSION}-pgvector${PGVECTOR_VERSION}.tar.gz"
+OUTPUT_NAME="cactuscode-runtime-${TARGET_OS}-${TARGET_ARCH}-pg${PG_VERSION}-pgvector${PGVECTOR_VERSION}.tar.gz"
 
 mkdir -p "$BUILD_DIR" "$STAGE_DIR" "$DIST_DIR" "$RUNTIME_DIR"/{bin,lib,share}
 
@@ -184,7 +184,7 @@ echo "  distance query result:    $DIST"
 	exit 1
 }
 "$RUNTIME_DIR/bin/psql" -h 127.0.0.1 -p "$SMOKE_PORT" -U postgres -d postgres -c "CREATE EXTENSION pg_trgm;" >/dev/null
-SIM="$("$RUNTIME_DIR/bin/psql" -h 127.0.0.1 -p "$SMOKE_PORT" -U postgres -d postgres -tAc "SELECT similarity('mixdog','mixdig') > 0;")"
+SIM="$("$RUNTIME_DIR/bin/psql" -h 127.0.0.1 -p "$SMOKE_PORT" -U postgres -d postgres -tAc "SELECT similarity('cactuscode','mixdig') > 0;")"
 echo "  pg_trgm similarity probe: $SIM"
 [[ "$SIM" == "t" ]] || {
 	echo "FAIL: pg_trgm similarity=$SIM"

@@ -84,7 +84,7 @@ async function withPeekDom(body) {
   globalThis.requestAnimationFrame = () => 0;
   globalThis.cancelAnimationFrame = () => {};
   dom.window.document.getAnimations = () => [];
-  dom.window.mixdogDesktop = {};
+  dom.window.cactuscodeDesktop = {};
   const sid = 'sess-1';
   const root = createRoot(dom.window.document.getElementById('root'));
   try {
@@ -301,7 +301,7 @@ test("a deleted session's transcript shown again records its runs again, and the
     ];
     const deletedListeners = new Set();
     let listed = [];
-    dom.window.mixdogDesktop = {
+    dom.window.cactuscodeDesktop = {
       subscribeSessionDeleted(listener) {
         deletedListeners.add(listener);
         return () => deletedListeners.delete(listener);

@@ -174,7 +174,7 @@ workflow` before changing the corresponding domain.
   `status agents` gives the same for bot chats and sub-agents. A recovered
   primary can return automatically; `reset_route_fallback` restarts the
   chain from the session's primary on its next turn.
-- Session actions on another session need the Mixdog app or daemon to host
+- Session actions on another session need the CactusCode app or daemon to host
   it; a bot's thread reaches only its own bot's sessions. `continue_in_model`
   does not resend the stopped turn: the user resumes it there.
 - A workflow switch reaches a running conversation as a reminder on its next
@@ -198,7 +198,7 @@ key's source.
   subscription login opens in this PC's browser; an API key is stored on the
   server, in an owner-only private file where it has no keychain, as on
   Linux). No setup action exists for this. Changing the model login restarts
-  the server's Mixdog and stops its running sessions, so say so before the
+  the server's CactusCode and stops its running sessions, so say so before the
   user confirms. The login key file (Advanced options of the connect dialog,
   or the server's settings) is also UI-only; it applies to every connection
   to that server. The connect dialog refuses a different key or folder for a
@@ -211,7 +211,7 @@ key's source.
   Their model list (Nano-GPT included) loads there with up to a 60 s wait; the
   user can skip it and type model ids by hand.
 - Local Provider is installed and enabled as a Built-in. Its endpoint is
-  Mixdog-managed and is never configured by the user.
+  CactusCode-managed and is never configured by the user.
   Use the `local-provider` skill for hardware checks, model selection, downloads,
   and recovery. Its narrow status domain exposes installed models and progress;
   the detail dialog lists installed models rather than the download catalog.
@@ -327,7 +327,7 @@ markers are read with `status desktop`.
 - Visualize (on by default) and Media generation are toggle-only through
   `set_builtin_enabled`; `install_builtin` does not accept them.
 - Terminal follows the live Desktop terminal bridge and has no toggle.
-- Environment feature overrides (`MIXDOG_FEATURE_*`) win over these toggles;
+- Environment feature overrides (`CACTUSCODE_FEATURE_*`) win over these toggles;
   they are diagnostics for headless or benchmark environments, not user
   settings.
 - Browser Use and Computer Use installation/toggles use the same
@@ -383,7 +383,7 @@ markers are read with `status desktop`.
   overrides a SKILL.md `disable-model-invocation: true`; `null` follows the
   file. A status row's `userOnly` is the effective value.
 - User skills are machine-global. Enabled plugin skills and built-in skills are
-  also discoverable; project-local `.mixdog/skills` directories are ignored.
+  also discoverable; project-local `.cactuscode/skills` directories are ignored.
 - MCP servers and plugins are machine-global integrations whose visibility may
   be scoped to selected Projects: `set_extension_scope` limits a global item to
   selected Project roots.
@@ -540,12 +540,12 @@ markers are read with `status desktop`.
   cleanup criterion; setting a positive value where it was `0`, or lowering a
   positive one, makes cleanup remove more, and `deleteBranch:true` also lets
   cleanup delete a removed worktree's branch (default `false`: the branch
-  stays): confirm with the user first. Even then only a branch Mixdog created
+  stays): confirm with the user first. Even then only a branch CactusCode created
   goes, once git considers it merged (into the merge target or the branch's
   upstream); its commits stay reachable, and any other branch stays.
-  Commits a removal would drop are kept under `refs/mixdog/recovered/`
-  (earlier builds used `refs/mixdog/removed/`; neither is cleaned up): list
-  them with `git for-each-ref refs/mixdog/recovered/ refs/mixdog/removed/`. The
+  Commits a removal would drop are kept under `refs/cactuscode/recovered/`
+  (earlier builds used `refs/cactuscode/removed/`; neither is cleaned up): list
+  them with `git for-each-ref refs/cactuscode/recovered/ refs/cactuscode/removed/`. The
   size warning is bytes in the tool (the page shows GB); `0` never asks.
 - `set_cache_warming_enabled` covers Anthropic models only (their cache
   expires): it warms a conversation's cache only once its own return times show

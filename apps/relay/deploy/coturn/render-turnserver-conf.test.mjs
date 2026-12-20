@@ -91,7 +91,7 @@ test('a missing template stops provisioning when rendered inside a command subst
 });
 
 test('a template marker the renderer does not know fails the render, without the secret in the error', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-coturn-template-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-coturn-template-'));
   try {
     const template = join(directory, 'turnserver.conf.template');
     await writeFile(template, 'static-auth-secret=@TURN_AUTH_SECRET@\nunknown=@TURN_UNKNOWN@\n');

@@ -15,9 +15,9 @@ CONNTRACK_MAX=131072
 CONNTRACK_BUCKETS=131072
 NETFILTER=/proc/sys/net/netfilter
 STAT_FILE=/proc/net/stat/nf_conntrack
-MODULES_LOAD_FILE=/etc/modules-load.d/mixdog-conntrack.conf
-SYSCTL_FILE=/etc/sysctl.d/99-mixdog-conntrack.conf
-HEADER='# mixdog relay deploy (deploy/conntrack.sh); deploy README, "Connection tracking".'
+MODULES_LOAD_FILE=/etc/modules-load.d/cactuscode-conntrack.conf
+SYSCTL_FILE=/etc/sysctl.d/99-cactuscode-conntrack.conf
+HEADER='# cactuscode relay deploy (deploy/conntrack.sh); deploy README, "Connection tracking".'
 
 note() { echo "[conntrack] $*"; }
 warn() { echo "[conntrack] warning: $*" >&2; }

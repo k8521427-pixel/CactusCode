@@ -111,7 +111,7 @@ export { ensureMonacoLanguage, stopMonacoLanguageWorkers, wakeMonacoLanguageWork
 
 // Monaco's stock vs/vs-dark canvases are cool white/near-black. Match the
 // renderer's workspace sheet while inheriting the familiar syntax rules.
-monaco.editor.defineTheme('mixdog-dark', {
+monaco.editor.defineTheme('cactuscode-dark', {
   base: 'vs-dark',
   inherit: true,
   rules: [],
@@ -150,7 +150,7 @@ monaco.editor.defineTheme('mixdog-dark', {
   },
 });
 
-monaco.editor.defineTheme('mixdog-light', {
+monaco.editor.defineTheme('cactuscode-light', {
   base: 'vs',
   inherit: true,
   rules: [],
@@ -290,8 +290,8 @@ function currentMonacoColors(light: boolean): Record<string, string> {
 /** Re-derive the active Monaco theme from the CURRENT --mx-* tokens. */
 function syncMonacoThemes(): void {
   if (typeof document === 'undefined') return;
-  const light = document.documentElement.dataset.mixdogTheme === 'light';
-  const name = light ? 'mixdog-light' : 'mixdog-dark';
+  const light = document.documentElement.dataset.cactuscodeTheme === 'light';
+  const name = light ? 'cactuscode-light' : 'cactuscode-dark';
   monaco.editor.defineTheme(name, {
     base: light ? 'vs' : 'vs-dark',
     inherit: true,
@@ -304,7 +304,7 @@ function syncMonacoThemes(): void {
 if (typeof document !== 'undefined' && typeof MutationObserver !== 'undefined') {
   new MutationObserver(() => syncMonacoThemes()).observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ['data-mixdog-theme'],
+    attributeFilter: ['data-cactuscode-theme'],
   });
   // Align with whatever theme was applied before this lazy module loaded.
   syncMonacoThemes();

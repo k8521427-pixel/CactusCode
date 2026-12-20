@@ -20,7 +20,7 @@ import { SESSION_DOCK_SURFACES_KEY } from './session-side-surface-policy.ts';
 import { installTestDom } from './test-support/test-dom.mjs';
 import { useVisibleSessions } from './use-visible-sessions.ts';
 
-const PANE_LAYOUT_KEY = 'mixdog.desktop.pane-layout.v1';
+const PANE_LAYOUT_KEY = 'cactuscode.desktop.pane-layout.v1';
 
 function storedLayout(selection) {
   const leaf = createPaneLeaf(selection, 'leaf_a');
@@ -50,8 +50,8 @@ function fixture(
       innerWidth,
       innerHeight,
       localStorage: { getItem: (key) => values.get(key) ?? null },
-      ...(remote ? { mixdogRemoteServer: 'https://relay.example' } : {}),
-      mixdogDesktop: { prefetchSession, previewSession, readPaneLayoutFile: () => file },
+      ...(remote ? { cactuscodeRemoteServer: 'https://relay.example' } : {}),
+      cactuscodeDesktop: { prefetchSession, previewSession, readPaneLayoutFile: () => file },
     },
   });
   defaultSessionLaneStore.clear();
@@ -168,7 +168,7 @@ test('host not ready at boot: the pane that joined the failed boot read still lo
     // attempts all hit a host that is not ready.
     prefetchSession: async (id) => {
       calls.push(id);
-      if (calls.length <= 3) throw new Error('Mixdog service startup timed out.');
+      if (calls.length <= 3) throw new Error('CactusCode service startup timed out.');
       return true;
     },
   });
@@ -239,7 +239,7 @@ test('a delayed restored preview after shown then closed is discarded and leaves
   t.after(() => defaultSessionLaneStore.clear());
   const pending = Promise.withResolvers();
   let calls = 0;
-  win.mixdogDesktop = {
+  win.cactuscodeDesktop = {
     previewSession: () => {
       calls += 1;
       return pending.promise;
@@ -277,7 +277,7 @@ test('a boot preview that resolves after registration while still shown seeds no
   t.after(() => defaultSessionLaneStore.clear());
   const pending = Promise.withResolvers();
   let calls = 0;
-  win.mixdogDesktop = {
+  win.cactuscodeDesktop = {
     previewSession: () => {
       calls += 1;
       return pending.promise;
@@ -324,7 +324,7 @@ test('restoredUncoveredRailSessionIds skips narrow panes and panes covered by an
 
   fixture(t, {
     layout: storedLayout({ kind: 'session', id: 'sess_home_lead' }),
-    storage: { 'mixdog.desktop.routines-tile-open.v1': 'open' },
+    storage: { 'cactuscode.desktop.routines-tile-open.v1': 'open' },
   });
   assert.deepEqual(restoredUncoveredRailSessionIds(), [], 'a restored Routines panel covers the home rail');
 
@@ -375,7 +375,7 @@ test('restoredUncoveredRailSessionIds skips narrow panes and panes covered by an
     innerHeight: 864,
     storage: {
       [PANE_SIDE_DOCK_KEY]: JSON.stringify({ leaf_a: { open: true, view: 'pull-requests', surface: '' } }),
-      'mixdog.desktop.side-panel-position.v1': 'bottom',
+      'cactuscode.desktop.side-panel-position.v1': 'bottom',
     },
   });
   assert.deepEqual(restoredUncoveredRailSessionIds(), ['wide-open'], 'bottom dock leaves session rail uncovered');
@@ -386,7 +386,7 @@ test('restoredUncoveredRailSessionIds skips narrow panes and panes covered by an
     layout: single,
     innerWidth: 1460,
     innerHeight: 864,
-    storage: { 'mixdog.desktop.side-panel-mode.v1': 'keep-open' },
+    storage: { 'cactuscode.desktop.side-panel-mode.v1': 'keep-open' },
   });
   assert.deepEqual(
     restoredUncoveredRailSessionIds(),

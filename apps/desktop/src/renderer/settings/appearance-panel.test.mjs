@@ -5,7 +5,7 @@ import { installTestDom } from '../test-support/test-dom.mjs';
 
 const THEME = JSON.stringify({
   $schema:
-    'https://raw.githubusercontent.com/tribgames/mixdog/main/apps/desktop/src/renderer/appearance/schema/mixdog-theme/v1.json',
+    'https://raw.githubusercontent.com/k8521427-pixel/CactusCode/main/apps/desktop/src/renderer/appearance/schema/cactuscode-theme/v1.json',
   name: 'Harbor',
   roles: { background: { dark: '#0f1720', light: '#f6f3ea' }, text: { dark: '#e6edf3', light: '#1d232b' } },
 });
@@ -16,7 +16,7 @@ async function mountPanel(t, { native = true, fonts = ['Arial', 'Fira Code', 'In
     expose: ['MouseEvent', 'Event', 'HTMLElement', 'MutationObserver', 'KeyboardEvent', 'FocusEvent'],
   });
   const saved = [];
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     ...(native ? { bootContext: { bootId: 'boot-1' } } : {}),
     listSystemFonts: async () => fonts,
     saveFileAs: async (source, name) => {
@@ -56,8 +56,8 @@ test('importing a theme file applies it live and lists it in the picker; Built-i
   assert.ok(button('Import theme file'));
   assert.equal(document.querySelector('input[type="file"][accept*="json"]').accept, '.json,application/json');
   await pickFile(THEME);
-  assert.ok(html.dataset.mixdogUserTheme);
-  assert.match(document.getElementById('mixdog-user-theme').textContent, /--mx-bg-deep: #0f1720;/);
+  assert.ok(html.dataset.cactuscodeUserTheme);
+  assert.match(document.getElementById('cactuscode-user-theme').textContent, /--mx-bg-deep: #0f1720;/);
   assert.ok(button('Remove theme'));
   assert.ok(document.querySelector('.appearance-swatches [data-role="background"]'));
   await act(async () => document.querySelector('[aria-label="Color theme"]').click());
@@ -66,7 +66,7 @@ test('importing a theme file applies it live and lists it in the picker; Built-i
   assert.equal(options.at(-1), 'Harbor', 'the import is listed after the presets');
   const builtin = [...document.querySelectorAll('[role="option"]')].find((o) => o.textContent.trim() === 'Built-in');
   await act(async () => builtin.click());
-  assert.equal(html.dataset.mixdogUserTheme, undefined);
+  assert.equal(html.dataset.cactuscodeUserTheme, undefined);
   assert.equal(theme.getActiveUserThemeId(), null);
   assert.equal(theme.listUserThemes().length, 1, 'the import stays available');
   await act(async () => root.render(null));
@@ -79,8 +79,8 @@ test('a preset applies on select, shows its swatches and exports, but offers no 
   const lupine = [...document.querySelectorAll('[role="option"]')].find((o) => o.textContent.trim() === 'Lupine');
   await act(async () => lupine.click());
   assert.equal(theme.getActiveUserThemeId(), 'preset:lupine');
-  assert.equal(html.dataset.mixdogUserTheme, 'preset:lupine');
-  assert.match(document.getElementById('mixdog-user-theme').textContent, /--mx-bg-deep: #15121f;/);
+  assert.equal(html.dataset.cactuscodeUserTheme, 'preset:lupine');
+  assert.match(document.getElementById('cactuscode-user-theme').textContent, /--mx-bg-deep: #15121f;/);
   assert.equal(document.querySelector('[aria-label="Color theme"]').textContent.trim(), 'Lupine');
   assert.equal(button('Remove theme'), undefined, 'presets are read-only');
   assert.equal(
@@ -93,7 +93,7 @@ test('a preset applies on select, shows its swatches and exports, but offers no 
   assert.equal(Boolean(note), adjustments.length > 0);
   for (const entry of adjustments) assert.ok(note.textContent.includes(`${entry.role} ${entry.from} → ${entry.to}`));
   await act(async () => button('Export theme file').click());
-  assert.equal(saved[0].name, 'lupine.mixdog-theme.json');
+  assert.equal(saved[0].name, 'lupine.cactuscode-theme.json');
   assert.equal(JSON.parse(decodeURIComponent(saved[0].source.slice(saved[0].source.indexOf(',') + 1))).name, 'Lupine');
   assert.deepEqual(theme.listUserThemes(), []);
   await act(async () => root.render(null));
@@ -122,7 +122,7 @@ test('an invalid file shows a visible error and leaves the built-in theme', asyn
   const alert = document.querySelector('.appearance-message[role="alert"]');
   assert.ok(alert);
   assert.match(alert.textContent, /roles\.accent is not a color/);
-  assert.equal(document.documentElement.dataset.mixdogUserTheme, undefined);
+  assert.equal(document.documentElement.dataset.cactuscodeUserTheme, undefined);
   await pickFile('not json');
   assert.match(document.querySelector('.appearance-message[role="alert"]').textContent, /not valid JSON/);
   await act(async () => root.render(null));
@@ -146,13 +146,13 @@ test('readability adjustments and ignored keys are reported under the picker', a
 test('export saves the current theme (or the built-in starter) through the save dialog', async (t) => {
   const { root, saved, button, pickFile } = await mountPanel(t);
   await act(async () => button('Export theme file').click());
-  assert.equal(saved[0].name, 'mixdog.mixdog-theme.json');
+  assert.equal(saved[0].name, 'cactuscode.cactuscode-theme.json');
   assert.match(saved[0].source, /^data:application\/json;charset=utf-8,/);
   const starter = JSON.parse(decodeURIComponent(saved[0].source.slice(saved[0].source.indexOf(',') + 1)));
-  assert.match(starter.$schema, /mixdog-theme\/v1\.json$/);
+  assert.match(starter.$schema, /cactuscode-theme\/v1\.json$/);
   await pickFile(THEME);
   await act(async () => button('Export theme file').click());
-  assert.equal(saved[1].name, 'harbor.mixdog-theme.json');
+  assert.equal(saved[1].name, 'harbor.cactuscode-theme.json');
   assert.equal(decodeURIComponent(saved[1].source.slice(saved[1].source.indexOf(',') + 1)), THEME);
   await act(async () => root.render(null));
 });
@@ -234,13 +234,13 @@ test('size sliders and the ligature switch apply live; reset restores fonts and 
   assert.equal(fontSettings.getFontSettings().codeSize, 16);
   assert.equal(codeSize.getAttribute('aria-valuetext'), '16px');
   await act(async () => document.querySelector('input[aria-label="Code ligatures"]').click());
-  assert.equal(html.dataset.mixdogMonoLigatures, 'off');
+  assert.equal(html.dataset.cactuscodeMonoLigatures, 'off');
   await pickFile(THEME);
-  assert.ok(html.dataset.mixdogUserTheme);
+  assert.ok(html.dataset.cactuscodeUserTheme);
   await act(async () => button('Reset to defaults').click());
   assert.equal(html.style.getPropertyValue('--mx-ui-scale'), '');
-  assert.equal(html.dataset.mixdogMonoLigatures, undefined);
-  assert.ok(html.dataset.mixdogUserTheme, 'the theme file stays on');
+  assert.equal(html.dataset.cactuscodeMonoLigatures, undefined);
+  assert.ok(html.dataset.cactuscodeUserTheme, 'the theme file stays on');
   assert.equal(uiSize.value, '100');
   await act(async () => root.render(null));
 });

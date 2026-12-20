@@ -18,7 +18,7 @@ export function useEditorPaneStatus(
     // Side dock: the host opens Problems in its own split under this editor
     // instead of toggling the main pane's bottom panel.
     if (onShowProblemsRef.current) onShowProblemsRef.current();
-    else window.dispatchEvent(new CustomEvent('mixdog:show-problems'));
+    else window.dispatchEvent(new CustomEvent('cactuscode:show-problems'));
   }, []);
   const [editorFormat, setEditorFormat] = useState({
     tabSize: 4,

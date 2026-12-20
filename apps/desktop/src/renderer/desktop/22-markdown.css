@@ -153,7 +153,7 @@
     translate 150ms ease;
   transform: translateX(-50%);
 }
-html:is([data-window-material="mica"], [data-mixdog-skin]) .jump-to-latest {
+html:is([data-window-material="mica"], [data-cactuscode-skin]) .jump-to-latest {
   color: var(--mx-mica-layer);
 }
 .jump-to-latest[aria-hidden="true"] {
@@ -377,8 +377,8 @@ html:is([data-window-material="mica"], [data-mixdog-skin]) .jump-to-latest {
 }
 
 /* Final surface pass: list, markdown, control, and
-   settings-dialog idioms applied to Mixdog-only capability surfaces. */
-.command-surface .mixdog-settings__body {
+   settings-dialog idioms applied to CactusCode-only capability surfaces. */
+.command-surface .cactuscode-settings__body {
   gap: 36px;
 }
 .command-surface .settings-group-body {
@@ -765,7 +765,7 @@ html:is([data-window-material="mica"], [data-mixdog-skin]) .jump-to-latest {
    longer fits scrolls. The floor sits on the link's own box so a cell's
    other text does not count as path. */
 @supports (min-width: calc-size(max-content, min(size, 16ch))) {
-  html[data-mixdog-mobile-tabs] .markdown :is(th, td) .markdown-path-link {
+  html[data-cactuscode-mobile-tabs] .markdown :is(th, td) .markdown-path-link {
     display: inline-block;
     min-width: calc-size(max-content, min(size, 16ch));
   }
@@ -907,7 +907,7 @@ html:is([data-window-material="mica"], [data-mixdog-skin]) .jump-to-latest {
 /* Default light look: linked inline code in a table heading sits on two washes and falls short (4.29:1), so the
    heading's links take the value the theme guard fits for them. A colour theme is fitted by that guard and a skin
    brings its own inks. */
-:root[data-mixdog-theme="light"]:not([data-mixdog-user-theme]):not([data-mixdog-skin]) .markdown th {
+:root[data-cactuscode-theme="light"]:not([data-cactuscode-user-theme]):not([data-cactuscode-skin]) .markdown th {
   --mx-md-code: #0a5bc7;
 }
 /* A file mention that was not found (or not yet) is a span, so it stays
@@ -1063,7 +1063,7 @@ html:is([data-window-material="mica"], [data-mixdog-skin]) .jump-to-latest {
    it; a bar taller than that padding adds only the difference, and no cell
    content goes under it. An overlay bar reserves nothing, so nothing is
    given back for it. */
-html:not([data-mixdog-mobile-tabs]) .markdown-table[data-overflowing] > table {
+html:not([data-cactuscode-mobile-tabs]) .markdown-table[data-overflowing] > table {
   margin-bottom: calc(-1 * min(var(--mx-scrollbar-gutter), var(--markdown-cell-pad-block, 0px)));
 }
 /* The scroller clips an outset ring at its edges. */
@@ -1073,17 +1073,17 @@ html:not([data-mixdog-mobile-tabs]) .markdown-table[data-overflowing] > table {
 /* The phone hides the bar (07-mobile-chrome.css) and pans; an edge with
    columns past it fades instead (data-fade-start/-end). Desktop has no fade:
    a masked scroller paints no bar. */
-html[data-mixdog-mobile-tabs] .markdown-table[data-overflowing] {
+html[data-cactuscode-mobile-tabs] .markdown-table[data-overflowing] {
   --markdown-table-fade-start: 0px;
   --markdown-table-fade-end: 0px;
 }
-html[data-mixdog-mobile-tabs] .markdown-table[data-overflowing][data-fade-start] {
+html[data-cactuscode-mobile-tabs] .markdown-table[data-overflowing][data-fade-start] {
   --markdown-table-fade-start: 32px;
 }
-html[data-mixdog-mobile-tabs] .markdown-table[data-overflowing][data-fade-end] {
+html[data-cactuscode-mobile-tabs] .markdown-table[data-overflowing][data-fade-end] {
   --markdown-table-fade-end: 32px;
 }
-html[data-mixdog-mobile-tabs] .markdown-table[data-overflowing]:is([data-fade-start], [data-fade-end]) {
+html[data-cactuscode-mobile-tabs] .markdown-table[data-overflowing]:is([data-fade-start], [data-fade-end]) {
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0,
@@ -1367,7 +1367,7 @@ html[data-mixdog-mobile-tabs] .markdown-table[data-overflowing]:is([data-fade-st
    0) toward `calc(100% + rest-run)` (step `frames`, which `end` never shows).
    The `animation` shorthand stays with the name `none`, so the script reads
    the cadence (duration, steps) and the pause rules' play state from here. */
-html[data-mixdog-mobile-tabs] [data-component="text-shimmer"] [data-slot="text-shimmer-glint"] {
+html[data-cactuscode-mobile-tabs] [data-component="text-shimmer"] [data-slot="text-shimmer-glint"] {
   left: 0;
   right: 0;
   overflow: hidden;
@@ -1390,7 +1390,7 @@ html[data-mixdog-mobile-tabs] [data-component="text-shimmer"] [data-slot="text-s
   transform: none;
   animation: none var(--text-shimmer-duration) steps(var(--text-shimmer-frames), end) infinite;
 }
-html[data-mixdog-mobile-tabs] [data-component="text-shimmer"] [data-slot="text-shimmer-glint"]::before {
+html[data-cactuscode-mobile-tabs] [data-component="text-shimmer"] [data-slot="text-shimmer-glint"]::before {
   padding: 0;
   overflow: visible;
   text-overflow: clip;
@@ -1504,12 +1504,12 @@ html[data-mixdog-mobile-tabs] [data-component="text-shimmer"] [data-slot="text-s
     animation: none;
   }
 }
-:root[data-mixdog-motion="paused"] .spin,
-:root[data-mixdog-motion="paused"] .session-row-spinner,
-:root[data-mixdog-motion="paused"] .workspace-tab-status,
-:root[data-mixdog-motion="paused"] [data-component="text-shimmer"] [data-slot="text-shimmer-glint"],
-:root[data-mixdog-motion="paused"] [data-component="text-shimmer"] [data-slot="text-shimmer-glint"]::before,
-:root[data-mixdog-motion="paused"] .tool-card:not(.settled) .tool-icon {
+:root[data-cactuscode-motion="paused"] .spin,
+:root[data-cactuscode-motion="paused"] .session-row-spinner,
+:root[data-cactuscode-motion="paused"] .workspace-tab-status,
+:root[data-cactuscode-motion="paused"] [data-component="text-shimmer"] [data-slot="text-shimmer-glint"],
+:root[data-cactuscode-motion="paused"] [data-component="text-shimmer"] [data-slot="text-shimmer-glint"]::before,
+:root[data-cactuscode-motion="paused"] .tool-card:not(.settled) .tool-icon {
   animation-play-state: paused !important;
 }
 /* A sweep nobody can see holds still, on the same signals as the running
@@ -1540,7 +1540,7 @@ html[data-mixdog-mobile-tabs] [data-component="text-shimmer"] [data-slot="text-s
 }
 
 /* Finished composer and command surfaces. These rules intentionally stay
-   scoped to Mixdog-owned controls while keeping the dock/menu rhythm. */
+   scoped to CactusCode-owned controls while keeping the dock/menu rhythm. */
 .composer {
   overflow: visible;
   isolation: isolate;
@@ -2084,51 +2084,51 @@ html[data-mixdog-mobile-tabs] [data-component="text-shimmer"] [data-slot="text-s
   color: var(--mx-text-muted);
 }
 
-html[data-mixdog-mobile-tabs] .session-goal-dismiss {
+html[data-cactuscode-mobile-tabs] .session-goal-dismiss {
   width: 28px;
   height: 28px;
 }
-html[data-mixdog-mobile-tabs] .composer-island .session-goal-control {
+html[data-cactuscode-mobile-tabs] .composer-island .session-goal-control {
   height: auto;
   min-height: var(--mx-touch, 44px);
   padding-inline: 12px;
 }
 /* Phone drawer rows: at a finger's row height and the phone's 14/20 body
    line. */
-html[data-mixdog-mobile-tabs] .session-goal-body {
+html[data-cactuscode-mobile-tabs] .session-goal-body {
   padding: 12px 14px;
 }
-html[data-mixdog-mobile-tabs] .session-goal-fold,
-html[data-mixdog-mobile-tabs] .session-goal-link {
+html[data-cactuscode-mobile-tabs] .session-goal-fold,
+html[data-cactuscode-mobile-tabs] .session-goal-link {
   min-height: var(--mx-touch, 44px);
 }
-html[data-mixdog-mobile-tabs] .session-goal-fold {
+html[data-cactuscode-mobile-tabs] .session-goal-fold {
   width: 100%;
   margin-inline: 0;
 }
 /* The phone's rows have no inline inset: its headings start with them. */
-html[data-mixdog-mobile-tabs] :is(.session-goal-group-label, .session-goal-tasks li.session-goal-phase),
-html[data-mixdog-mobile-tabs] .session-goal-fold {
+html[data-cactuscode-mobile-tabs] :is(.session-goal-group-label, .session-goal-tasks li.session-goal-phase),
+html[data-cactuscode-mobile-tabs] .session-goal-fold {
   padding-inline: 0;
 }
 /* The island's fold is a plate: its label sits 12px inside it. */
-html[data-mixdog-mobile-tabs] .composer-island .session-goal-fold {
+html[data-cactuscode-mobile-tabs] .composer-island .session-goal-fold {
   padding-inline: 12px;
 }
-html[data-mixdog-mobile-tabs] .session-goal-tasks li {
+html[data-cactuscode-mobile-tabs] .session-goal-tasks li {
   grid-template-columns: 16px minmax(0, 1fr);
   column-gap: 6px;
   padding: 8px 0;
 }
-html[data-mixdog-mobile-tabs] .session-goal-tasks li > span {
+html[data-cactuscode-mobile-tabs] .session-goal-tasks li > span {
   width: 16px;
   height: 20px;
 }
-html[data-mixdog-mobile-tabs] .session-goal-tasks li > span > svg {
+html[data-cactuscode-mobile-tabs] .session-goal-tasks li > span > svg {
   width: 14px;
   height: 14px;
 }
-html[data-mixdog-mobile-tabs] .session-goal-tasks li > div > span {
+html[data-cactuscode-mobile-tabs] .session-goal-tasks li > div > span {
   font-size: var(--mx-font-ui);
   line-height: var(--mx-line-ui);
 }

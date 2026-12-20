@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-const base = { newTaskDefault: 'branch', branchPrefix: 'mixdog/', sizeWarnBytes: 1, autoCleanup: false };
+const base = { newTaskDefault: 'branch', branchPrefix: 'cactuscode/', sizeWarnBytes: 1, autoCleanup: false };
 // The host: its stored value, and the saves it has been sent but not yet answered.
 let host = { ...base };
 const calls = [];
@@ -10,7 +10,7 @@ const setupListeners = new Set();
 globalThis.window = {
   addEventListener: (_type, listener) => setupListeners.add(listener),
   removeEventListener: (_type, listener) => setupListeners.delete(listener),
-  mixdogDesktop: {
+  cactuscodeDesktop: {
     invokeCapability: async ({ capability, args }) => {
       calls.push(capability);
       if (capability === 'getWorktreeSettings') return { value: { ...host } };
@@ -54,7 +54,7 @@ test('a save shows at once and keeps the saved value; a rejected one restores', 
   store.saveWorktreeSettings({ branchPrefix: 'bad/' });
   assert.equal(store.peekWorktreeSettings().branchPrefix, 'bad/');
   await reject();
-  assert.equal(store.peekWorktreeSettings().branchPrefix, 'mixdog/');
+  assert.equal(store.peekWorktreeSettings().branchPrefix, 'cactuscode/');
   assert.equal(store.peekWorktreeSettingsProblems().save, 'rejected');
   // Each save shows; only the rejected one changes the page again.
   assert.equal(notified, 3);
@@ -128,8 +128,8 @@ test('a failed save keeps the later one that succeeds', async () => {
 
 test('a read that began before a confirmed save does not overwrite it', async () => {
   const late = Promise.withResolvers();
-  const invoke = window.mixdogDesktop.invokeCapability;
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  const invoke = window.cactuscodeDesktop.invokeCapability;
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     if (request.capability !== 'getWorktreeSettings') return invoke(request);
     const stale = { ...host };
     await late.promise;
@@ -144,6 +144,6 @@ test('a read that began before a confirmed save does not overwrite it', async ()
     await reading;
     assert.equal(store.peekWorktreeSettings().branchPrefix, 'saved/');
   } finally {
-    window.mixdogDesktop.invokeCapability = invoke;
+    window.cactuscodeDesktop.invokeCapability = invoke;
   }
 });

@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process';
 
 import { desktopCapturer, screen } from 'electron';
 
-import { mixdogDataDirectory } from '../data-directory';
+import { cactuscodeDataDirectory } from '../data-directory';
 import type { ScreenDisplay } from './screen-geometry';
 import { showRemoteScreenIndicator, type RemoteScreenIndicatorHandle } from './screen-indicator';
 import { createScreenInputHost, type ScreenInputHost } from './screen-input-host';
@@ -64,10 +64,10 @@ export function createElectronScreenDisplays(): ElectronScreenDisplays {
   };
 }
 
-/** The input host: the packaged mixdog-computer helper (MIXDOG_COMPUTER_BIN) in its screen-input mode.
+/** The input host: the packaged cactuscode-computer helper (CACTUSCODE_COMPUTER_BIN) in its screen-input mode.
  *  The one-time sweep of the old PowerShell host script and DLL cache runs at start. */
 export function createElectronScreenInputHost(): ScreenInputHost {
-  return createScreenInputHost({ spawn, powerShellHostDirectory: mixdogDataDirectory() });
+  return createScreenInputHost({ spawn, powerShellHostDirectory: cactuscodeDataDirectory() });
 }
 
 /** One session's place on the remote-control pill (see the header). */

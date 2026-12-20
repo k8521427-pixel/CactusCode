@@ -20,7 +20,7 @@ function foregroundState(active: boolean): boolean {
 
 /**
  * Media decoders are useful only while their workspace surface and app window
- * are foregrounded. Releasing their source while Mixdog is behind a browser
+ * are foregrounded. Releasing their source while CactusCode is behind a browser
  * prevents Electron from competing with that browser's video decoder/GPU.
  */
 export function useForegroundMedia(active: boolean): boolean {

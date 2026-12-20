@@ -58,7 +58,7 @@ function acpAgentWords(agent: AcpAgentStatus): { status: string; tone: Extension
         description: t('Updating {{name}} to the newest version.', values),
       };
     case 'notInstalled': {
-      // Mixdog installs this one itself: it is missing, never "not found" on this computer.
+      // CactusCode installs this one itself: it is missing, never "not found" on this computer.
       if (agent.canInstall)
         return { status: t('Not installed'), tone: 'warn', description: t('{{name}} is not installed.', values) };
       let description = t('{{name}} was not found. Install it, then check again.', values);
@@ -128,10 +128,10 @@ function acpAgentWords(agent: AcpAgentStatus): { status: string; tone: Extension
         status: t('Not understood'),
         tone: 'warn',
         description: agent.reportedState
-          ? t('This version of Mixdog does not understand the state "{{state}}". Check again, or update Mixdog.', {
+          ? t('This version of CactusCode does not understand the state "{{state}}". Check again, or update CactusCode.', {
               state: agent.reportedState,
             })
-          : t('No state was reported for {{name}}. Check again, or update Mixdog.', values),
+          : t('No state was reported for {{name}}. Check again, or update CactusCode.', values),
       };
   }
 }
@@ -224,7 +224,7 @@ function agentAccountSource(
     read,
     update: async (change) => {
       if (change.refreshUsage === true) {
-        await refreshUsageDashboard(window.mixdogDesktop, { force: true, providers: usageProviders });
+        await refreshUsageDashboard(window.cactuscodeDesktop, { force: true, providers: usageProviders });
         onAfterRefresh?.();
       }
       return read();
@@ -356,7 +356,7 @@ function AcpAgentRow({
     // is read again without holding the dialog for it.
     refresh: async () => {
       void refreshUsageDashboardAfterAuth(
-        window.mixdogDesktop,
+        window.cactuscodeDesktop,
         members.map((member) => member.provider)
       );
       return undefined;
@@ -473,17 +473,17 @@ function AcpAgentRow({
     if (agent.state === 'signedOut' && agent.canSignIn) signIn();
   }, [signInAfterInstall, agent.state, agent.canSignIn]);
   // Each member signs itself out; the row follows the state the core then reports. Only a CLI that shares its sign-in
-  // with its own command outside Mixdog signs that command out too.
+  // with its own command outside CactusCode signs that command out too.
   const disconnect = (leaving: AcpAgentStatus[]) => {
     const external = leaving.find((member) => member.sharesExternalSignIn);
     confirm({
       title: t('Disconnect account?'),
       description: external
         ? t(
-            'Every {{name}} session running in Mixdog ends now. The {{command}} command outside Mixdog uses the same sign-in, so it is signed out too.',
+            'Every {{name}} session running in CactusCode ends now. The {{command}} command outside CactusCode uses the same sign-in, so it is signed out too.',
             { ...name, command: external.command }
           )
-        : t('Every {{name}} session running in Mixdog ends now.', name),
+        : t('Every {{name}} session running in CactusCode ends now.', name),
       confirmLabel: t('Disconnect'),
       danger: true,
       onConfirm: async () => {
@@ -495,7 +495,7 @@ function AcpAgentRow({
   };
   // Only the official server (Gemini) has a platform it does not run on; the CLI's models stay.
   const geminiUnavailable = agent.state !== 'unsupported' && members.some((member) => member.state === 'unsupported');
-  // A step Mixdog holds at one version is never offered the registry's newer one: whatever its state, the row says it
+  // A step CactusCode holds at one version is never offered the registry's newer one: whatever its state, the row says it
   // is held and why, and names a newer install it kept.
   const held = members.find((member) => member.heldAt);
   // What a row in `shown`'s state offers: the progress of its install or update, else its install, update, sign-in
@@ -599,11 +599,11 @@ function AcpAgentRow({
         <ExtensionNote>
           {newerThan(held.version, held.heldAt)
             ? t(
-                'Gemini models are held at version {{held}}; the newer version {{version}} installed here is kept. The public registry now distributes a different program for this agent, so Mixdog installs the last compatible server.',
+                'Gemini models are held at version {{held}}; the newer version {{version}} installed here is kept. The public registry now distributes a different program for this agent, so CactusCode installs the last compatible server.',
                 { held: held.heldAt, version: held.version }
               )
             : t(
-                'Gemini models are held at version {{held}}: the public registry now distributes a different program for this agent, so Mixdog installs the last compatible server.',
+                'Gemini models are held at version {{held}}: the public registry now distributes a different program for this agent, so CactusCode installs the last compatible server.',
                 { held: held.heldAt }
               )}
         </ExtensionNote>
@@ -793,7 +793,7 @@ export function AcpProviders({
           ))
         ) : (
           <div className="settings-group-body">
-            <ListEmpty text={t('No agents were reported. Check again, or update Mixdog if none appear.')} />
+            <ListEmpty text={t('No agents were reported. Check again, or update CactusCode if none appear.')} />
           </div>
         ))}
       {enabled && !said && install.error && (

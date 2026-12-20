@@ -11,7 +11,7 @@ test('pointer modifiers apply to the gesture and all owned keys release after pa
   skip: process.platform !== 'win32' && 'Windows only',
   timeout: 20000,
 }, async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-pointer-modifiers-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-pointer-modifiers-'));
   try {
     await writeFile(join(directory, 'input.ps1'), PS_INPUT);
     await writeFile(

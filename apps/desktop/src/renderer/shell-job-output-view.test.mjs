@@ -19,7 +19,7 @@ i18n.addResourceBundle('ko', 'translation', koCatalog);
 function mountDom(t) {
   const dom = installTestDom(null, {
     html: '<!doctype html><body><div id="root"></div></body>',
-    jsdom: { url: 'https://mixdog.test' },
+    jsdom: { url: 'https://cactuscode.test' },
     expose: [
       'Node',
       'Element',
@@ -109,7 +109,7 @@ test('ShellJobOutputView streams live output, stays pinned to bottom, and expose
   const { root, document, window } = mountDom(t);
   let resolveSecond;
   const calls = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readShellJobOutput: async (sessionId, taskId, offset, waitMs) => {
       calls.push([sessionId, taskId, offset, waitMs]);
       if (calls.length === 1) {
@@ -227,7 +227,7 @@ test('ShellJobOutputView streams live output, stays pinned to bottom, and expose
 test('a failed read keeps a running job open: no re-read until the link recovers, then output resumes and the error clears', async (t) => {
   const { root, document, window } = mountDom(t);
   const calls = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readShellJobOutput: async (_sessionId, _taskId, offset) => {
       calls.push(offset);
       if (calls.length === 1) throw new Error('link down');
@@ -277,7 +277,7 @@ test('a failed read keeps a running job open: no re-read until the link recovers
   assert.deepEqual(calls, [0], 'a failed read is not retried on a timer');
 
   await act(async () => {
-    window.dispatchEvent(new window.Event('mixdog:remote-reconnected'));
+    window.dispatchEvent(new window.Event('cactuscode:remote-reconnected'));
     await flush();
   });
   assert.deepEqual(calls, [0, 0, 17]);
@@ -298,7 +298,7 @@ test('a read that fails with the link up offers Retry, which reads again from th
     nextOffset,
     truncated: false,
   });
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readShellJobOutput: async (_sessionId, _taskId, offset) => {
       calls.push(offset);
       if (calls.length === 1) return running('serving on :5173\n', 0, 17);
@@ -395,7 +395,7 @@ test('ShellJobOutputView rewrites progress lines on incremental lone CR deltas w
   const { root, document, window } = mountDom(t);
   let resolveSecond;
   let calls = 0;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readShellJobOutput: async () => {
       calls += 1;
       if (calls === 1) {
@@ -465,7 +465,7 @@ test('ShellJobOutputView rewrites progress lines on incremental lone CR deltas w
 test('without the Clipboard API, Copy goes through the copy command and says Copied only when it succeeds', async (t) => {
   const { root, document, window } = mountDom(t);
   assert.equal(window.navigator.clipboard, undefined, 'this DOM has no Clipboard API');
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readShellJobOutput: async () => ({
       found: true,
       running: false,

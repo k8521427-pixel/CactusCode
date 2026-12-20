@@ -25,7 +25,7 @@ test('the composer marks a server window running on the server’s own logins', 
       return () => listeners.delete(listener);
     },
   };
-  dom.window.mixdogDesktop = api;
+  dom.window.cactuscodeDesktop = api;
   useConnectionsCore(api);
   const { ServerAccountBadge } = await import('./ComposerFooter.tsx');
   await act(async () => dom.root.render(React.createElement(ServerAccountBadge)));

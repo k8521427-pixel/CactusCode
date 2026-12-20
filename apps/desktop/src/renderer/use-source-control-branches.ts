@@ -15,7 +15,7 @@ export function useSourceControlBranches({
   contextMenu,
   setError,
 }: {
-  api: Window['mixdogDesktop'];
+  api: Window['cactuscodeDesktop'];
   projectPath: string;
   status: DesktopGitStatus | null;
   surfaceActive: boolean;

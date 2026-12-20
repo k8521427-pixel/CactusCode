@@ -644,7 +644,7 @@ export function createServiceLane({
         // A client-library failure's message is a sentence in the UI language: its kind is the field a log is read by.
         const kind = (failure.error as { detail?: { kind?: unknown } } | null)?.detail?.kind;
         report(
-          `[mixdog-lane] follow failing thread=${threadId.slice(-8)} ${wanted ? 'resume' : 'unsubscribe'} failures=${follow.failures} retryMs=${delay}${typeof kind === 'string' ? ` kind=${kind}` : ''} error=${reason.slice(0, 160)}`
+          `[cactuscode-lane] follow failing thread=${threadId.slice(-8)} ${wanted ? 'resume' : 'unsubscribe'} failures=${follow.failures} retryMs=${delay}${typeof kind === 'string' ? ` kind=${kind}` : ''} error=${reason.slice(0, 160)}`
         );
       }
       // Woken while the request was in flight: only a changed need acts now (the generation is the same here); the same

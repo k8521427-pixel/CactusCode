@@ -1,0 +1,55 @@
+[package]
+name = "cactuscode-office"
+version = "0.0.0"
+edition.workspace = true
+publish.workspace = true
+autotests = false
+
+[lints]
+workspace = true
+
+[[test]]
+name = "features"
+path = "tests/features/main.rs"
+
+[dependencies]
+indexmap = { workspace = true, features = ["serde"] }
+cactuscode-core-api = { workspace = true }
+cactuscode-fonts = { workspace = true }
+cactuscode-fsio = { workspace = true }
+cactuscode-js = { workspace = true }
+cactuscode-office-author = { workspace = true }
+cactuscode-office-base = { workspace = true }
+cactuscode-office-com = { workspace = true }
+cactuscode-office-pdf = { workspace = true }
+cactuscode-office-quality = { workspace = true }
+cactuscode-ooxml = { workspace = true }
+cactuscode-pdf = { workspace = true }
+cactuscode-raster = { workspace = true }
+tokio = { workspace = true, features = ["rt", "sync"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+cactuscode-workspace-hack = { version = "0.1", path = "../cactuscode-workspace-hack" }
+cactuscode-office-design = { workspace = true }
+cactuscode-rt = { workspace = true }
+cactuscode-statefile = { workspace = true }
+cactuscode-xlsx-formula = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+cactuscode-rt = { workspace = true, features = ["test-support", "virtual-clock"] }
+tokio = { workspace = true, features = ["rt", "sync"] }
+# Every workspace crate this crate's tests build, with its test-only features, so a test build has one feature set
+# whatever packages are selected (<build-tools>\unify-test-features.py).
+cactuscode-core-api = { workspace = true, features = ["mock"] }
+cactuscode-fsio = { workspace = true, features = ["elide-syncs"] }
+cactuscode-js = { workspace = true, features = ["prefilter-probe"] }
+cactuscode-office-com = { workspace = true, features = ["test-support"] }
+cactuscode-image-egress = { workspace = true, features = ["test-support"] }
+cactuscode-imaging = { workspace = true, features = ["test-support"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = ["Win32_Foundation", "Win32_System_Threading"] }

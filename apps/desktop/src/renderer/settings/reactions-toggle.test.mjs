@@ -11,11 +11,11 @@ function mount(t) {
     expose: ['HTMLElement', 'Element', 'Node', 'MouseEvent', 'PointerEvent', 'Event', 'KeyboardEvent'],
     rootId: 'root',
   });
-  dom.window.mixdogDesktop = new Proxy({}, { get: () => async () => undefined });
+  dom.window.cactuscodeDesktop = new Proxy({}, { get: () => async () => undefined });
   const runs = [];
   const run = async (name, args) => runs.push([name, args]);
   const render = (data, pending = '') =>
-    act(async () => root.render(React.createElement(BotsPanel, { data, pending, run, api: dom.window.mixdogDesktop })));
+    act(async () => root.render(React.createElement(BotsPanel, { data, pending, run, api: dom.window.cactuscodeDesktop })));
   const switchNamed = (name) => dom.window.document.querySelector(`input[aria-label="${translate(name)}"]`);
   return { render, toggle: () => switchNamed('Reactions'), switchNamed, runs, document: dom.window.document };
 }

@@ -6,7 +6,7 @@
 // is exactly a selected test whose #[ignore] kept it from running. Under `--run-ignored only|all` a skipped element would be a test the
 // mode deselected, not an ignore disposition, so a report that holds one fails the invocation.
 //
-//   MIXDOG_RECEIPT=<file> node scripts/ci/run-nextest.mjs --junit <junit.xml> [--list] [--parallel-partitions <N>] -- <scope args> [-- <run-only args>]
+//   CACTUSCODE_RECEIPT=<file> node scripts/ci/run-nextest.mjs --junit <junit.xml> [--list] [--parallel-partitions <N>] -- <scope args> [-- <run-only args>]
 //
 // `--list` (a standalone crate, which has no build-variant listing of its own) also records nextest's own listing of the run's scope in
 // the receipt: which binaries it has and how many tests each holds, so a target that vanished, or one that never ran, is visible.
@@ -19,7 +19,7 @@
 //
 // <scope args> (--manifest-path, --archive-file, --workspace-remap, --config-file, --profile, --features, -E ...) and <run-only args>
 // (--partition, --no-tests, --run-ignored, --status-level ...) both go to the run. Retries are not allowed: a JUnit retry element is a
-// failed record. Without MIXDOG_RECEIPT the run is plain nextest.
+// failed record. Without CACTUSCODE_RECEIPT the run is plain nextest.
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { availableParallelism, tmpdir } from 'node:os';
@@ -127,8 +127,8 @@ export function compactWindowsPath(
 export function applyWindowsPath(env, options = {}) {
   const pathKeys = Object.keys(env).filter((key) => key.toLowerCase() === 'path');
   const raw = pathKeys.map((key) => env[key]).find((value) => typeof value === 'string') ?? '';
-  const isolatedFrom = options.isolatedFrom ?? env.MIXDOG_ISOLATED_FROM_USERPROFILE ?? '';
-  delete env.MIXDOG_ISOLATED_FROM_USERPROFILE;
+  const isolatedFrom = options.isolatedFrom ?? env.CACTUSCODE_ISOLATED_FROM_USERPROFILE ?? '';
+  delete env.CACTUSCODE_ISOLATED_FROM_USERPROFILE;
   if (!raw) return env;
   const compacted = compactWindowsPath(raw, {
     cargoHome: env.CARGO_HOME ?? '',
@@ -707,7 +707,7 @@ export async function runParallelPlan({
     }
   }
 
-  const tempDir = mkdtempSync(join(tmpdir(), 'mixdog-nextest-'));
+  const tempDir = mkdtempSync(join(tmpdir(), 'cactuscode-nextest-'));
   // Each wave's passes share the cores (buildParallelPlan); a deferred `groups` pass starts once a slice that funds it finishes.
   const waves = [
     [...plan.parallelPasses, ...(plan.groupPass?.concurrent ? [plan.groupPass] : [])],
@@ -774,12 +774,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     process.exit(2);
   }
   const env = { ...process.env };
-  // The tests' physical flushes are skipped, as in the local merge check (mixdog-fsio elide.rs): no test observes a power
+  // The tests' physical flushes are skipped, as in the local merge check (cactuscode-fsio elide.rs): no test observes a power
   // loss, and a test of the flush itself keeps its own.
-  env.MIXDOG_TEST_ELIDE_SYNCS ??= '1';
+  env.CACTUSCODE_TEST_ELIDE_SYNCS ??= '1';
   const receipt = receiptPath(env);
-  delete env.MIXDOG_RECEIPT;
-  delete env.MIXDOG_CHILD_RECEIPTS;
+  delete env.CACTUSCODE_RECEIPT;
+  delete env.CACTUSCODE_CHILD_RECEIPTS;
   if (receipt) beginReceipt(receipt, 'nextest');
 
   if (process.platform === 'win32') {
@@ -791,7 +791,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       process.exit(1);
     }
   } else {
-    delete env.MIXDOG_ISOLATED_FROM_USERPROFILE;
+    delete env.CACTUSCODE_ISOLATED_FROM_USERPROFILE;
   }
 
   const read = (path) => readFileSync(join(ROOT, path), 'utf8');

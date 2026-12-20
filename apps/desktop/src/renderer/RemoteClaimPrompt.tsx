@@ -12,9 +12,9 @@ import { startSettingsReadRecovery } from './settings/read-recovery';
 export function RemoteClaimPrompt() {
   const queue = useClaimQueue();
   const [dialogOpen, setDialogOpen] = useState(isRemoteClaimPromptActive);
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: api is window.mixdogDesktop; keeping it as a dependency re-subscribes if the bridge object is replaced.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: api is window.cactuscodeDesktop; keeping it as a dependency re-subscribes if the bridge object is replaced.
   useEffect(() => {
     if (typeof api?.subscribeRemoteClientClaim !== 'function') return undefined;
     return api.subscribeRemoteClientClaim((claim) => {
@@ -27,7 +27,7 @@ export function RemoteClaimPrompt() {
 
   useEffect(() => subscribeRemoteClaimPromptActive(setDialogOpen), []);
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: api is window.mixdogDesktop; keeping it as a dependency reloads the claims if the bridge object is replaced.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: api is window.cactuscodeDesktop; keeping it as a dependency reloads the claims if the bridge object is replaced.
   useEffect(() => {
     if (!api?.listRemoteClientClaims) return undefined;
     let live = true;

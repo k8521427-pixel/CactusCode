@@ -8,7 +8,7 @@ const CONNECT_PAGE_CSP =
   "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'";
 
 // The relay root serves no renderer assets of its own (with per-device releases
-// `/mixdog-logo-titanium.svg` only exists under `/d/<id>/`), so the public
+// `/cactuscode-logo-titanium.svg` only exists under `/d/<id>/`), so the public
 // pages carry the logo inline instead of linking to it.
 const LOGO_SVG =
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><defs>' +
@@ -35,7 +35,7 @@ const PAGE = `<!doctype html>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<title>Mixdog</title>
+<title>CactusCode</title>
 <style>
 ${PAGE_BASE_CSS}
 ${PAIRING_CSS}
@@ -60,8 +60,8 @@ ${PAIRING_CSS}
 (function () {
   var ko = (navigator.language || '').toLowerCase().indexOf('ko') === 0;
   var T = ko
-    ? { heading: 'PC에 연결', note: 'PC의 Mixdog에서 설정 > 연결 > 웹으로 이동해 코드를 확인하세요.', go: '연결', busy: '연결 중…', fine: 'iPhone에서는 아직 알림을 받을 수 없습니다.', bad: '코드가 올바르지 않거나 만료되었습니다.', wait: function (s) { return '시도가 너무 많습니다. ' + s + '초 뒤에 다시 시도하세요.'; }, net: '연결하지 못했습니다. 인터넷 연결을 확인하세요.' }
-    : { heading: 'Connect to PC', note: 'On your PC, go to Mixdog Settings > Connection > Web to get the code.', go: 'Connect', busy: 'Connecting…', fine: 'Notifications aren’t available on iPhone yet.', bad: 'The code is wrong or has expired.', wait: function (s) { return 'Too many attempts. Try again in ' + s + ' seconds.'; }, net: 'Could not connect. Check your internet connection.' };
+    ? { heading: 'PC에 연결', note: 'PC의 CactusCode에서 설정 > 연결 > 웹으로 이동해 코드를 확인하세요.', go: '연결', busy: '연결 중…', fine: 'iPhone에서는 아직 알림을 받을 수 없습니다.', bad: '코드가 올바르지 않거나 만료되었습니다.', wait: function (s) { return '시도가 너무 많습니다. ' + s + '초 뒤에 다시 시도하세요.'; }, net: '연결하지 못했습니다. 인터넷 연결을 확인하세요.' }
+    : { heading: 'Connect to PC', note: 'On your PC, go to CactusCode Settings > Connection > Web to get the code.', go: 'Connect', busy: 'Connecting…', fine: 'Notifications aren’t available on iPhone yet.', bad: 'The code is wrong or has expired.', wait: function (s) { return 'Too many attempts. Try again in ' + s + ' seconds.'; }, net: 'Could not connect. Check your internet connection.' };
   document.documentElement.lang = ko ? 'ko' : 'en';
   var $ = function (id) { return document.getElementById(id); };
   $('heading').textContent = T.heading;
@@ -94,10 +94,10 @@ ${PAIRING_CSS}
   input.addEventListener('blur', paint);
   var say = function (text) { $('status').textContent = text; };
   // Screenshot switch: ?mxPairingPreview=<state> renders a state with no
-  // network, only when localStorage mixdog.debug.pairingPreview is "1".
+  // network, only when localStorage cactuscode.debug.pairingPreview is "1".
   var preview = null;
   try {
-    if (localStorage.getItem('mixdog.debug.pairingPreview') === '1') {
+    if (localStorage.getItem('cactuscode.debug.pairingPreview') === '1') {
       preview = new URLSearchParams(location.search).get('mxPairingPreview');
     }
   } catch (e) { /* storage unavailable */ }

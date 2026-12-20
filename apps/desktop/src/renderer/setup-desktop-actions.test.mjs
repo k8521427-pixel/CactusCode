@@ -70,7 +70,7 @@ test('every persisted Desktop setting is classified', () => {
 test('every action the coverage tables name is a setup action', () => {
   const fields = JSON.parse(
     readFileSync(
-      new URL('../../../../native/core/crates/mixdog-tools/src/orch/defs/setup_fields.json', import.meta.url),
+      new URL('../../../../native/core/crates/cactuscode-tools/src/orch/defs/setup_fields.json', import.meta.url),
       'utf8'
     )
   );
@@ -359,8 +359,8 @@ test('appearance composerStyle and questionAnswerConfirm write, read back and re
   assert.deepEqual([start.composerStyle, start.questionAnswerConfirm], ['detail', false]);
   const result = await prefs.write({ composerStyle: 'simple', questionAnswerConfirm: true });
   assert.equal(result.saved, true);
-  assert.equal(window.localStorage.getItem('mixdog.desktop.composer-style.v1'), 'simple');
-  assert.equal(window.localStorage.getItem('mixdog.desktop.question-confirm.v1'), 'on');
+  assert.equal(window.localStorage.getItem('cactuscode.desktop.composer-style.v1'), 'simple');
+  assert.equal(window.localStorage.getItem('cactuscode.desktop.question-confirm.v1'), 'on');
   const status = await prefs.read();
   assert.deepEqual([status.composerStyle, status.questionAnswerConfirm], ['simple', true]);
   await assert.rejects(prefs.write({ composerStyle: 'normal' }), /simple, basic, detail/);
@@ -368,7 +368,7 @@ test('appearance composerStyle and questionAnswerConfirm write, read back and re
   const after = await prefs.read();
   assert.deepEqual([after.composerStyle, after.questionAnswerConfirm], ['simple', true]);
   await prefs.write({ composerStyle: 'detail', questionAnswerConfirm: false });
-  assert.equal(window.localStorage.getItem('mixdog.desktop.question-confirm.v1'), 'off');
+  assert.equal(window.localStorage.getItem('cactuscode.desktop.question-confirm.v1'), 'off');
 });
 
 async function appearancePreferences(t) {
@@ -395,11 +395,11 @@ test('appearance timeFormat, sidePanelPosition, font sizes, ligatures and chatTe
   });
   assert.equal(result.saved, true);
   const stored = (key) => JSON.parse(window.localStorage.getItem(key));
-  assert.equal(window.localStorage.getItem('mixdog.desktop.time-format.v1'), '24h');
-  assert.equal(window.localStorage.getItem('mixdog.desktop.side-panel-position.v1'), 'bottom');
-  assert.equal(window.localStorage.getItem('mixdog.desktop.chat-text-size.v1'), 'extra-large');
+  assert.equal(window.localStorage.getItem('cactuscode.desktop.time-format.v1'), '24h');
+  assert.equal(window.localStorage.getItem('cactuscode.desktop.side-panel-position.v1'), 'bottom');
+  assert.equal(window.localStorage.getItem('cactuscode.desktop.chat-text-size.v1'), 'extra-large');
   assert.deepEqual(
-    { ...stored('mixdog.desktop.fonts.v1') },
+    { ...stored('cactuscode.desktop.fonts.v1') },
     { ui: '', mono: '', uiScale: 1.15, codeSize: 16, ligatures: false }
   );
   const status = await prefs.read();
@@ -839,8 +839,8 @@ test('a scrollback or start screen change made in another window reaches this wi
     for (const stop of stops) stop();
   });
   const stored = (key) => window.dispatchEvent(Object.assign(new window.Event('storage'), { key }));
-  stored('mixdog.desktop.terminal-scrollback.v1');
-  stored('mixdog.desktop.startup-view.v1');
-  stored('mixdog.desktop.unrelated');
+  stored('cactuscode.desktop.terminal-scrollback.v1');
+  stored('cactuscode.desktop.startup-view.v1');
+  stored('cactuscode.desktop.unrelated');
   assert.deepEqual(told, ['terminalScrollback', 'startScreen']);
 });

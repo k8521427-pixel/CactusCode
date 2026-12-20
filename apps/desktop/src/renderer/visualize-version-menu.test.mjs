@@ -21,7 +21,7 @@ async function mount(tab, { confirm = () => true, setNotice = () => {}, answer =
   });
   const sent = [];
   overrideConfirmAction(confirm);
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     visualizeCommand: async (command) => {
       sent.push(command);
       return answer(command);

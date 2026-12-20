@@ -4,7 +4,7 @@ import { pinchGeometry } from './touch-zoom';
 import { framePointInWindow } from './visualize-zoom';
 import { dispatchZoomAt, dispatchZoomKey, type ZoomKey } from './zoom-target';
 
-export const FRAME_ZOOM_REQUEST = 'mixdog-page-zoom';
+export const FRAME_ZOOM_REQUEST = 'cactuscode-page-zoom';
 
 /** The in-page half (plain ES5, no `</script`). */
 export function frameZoomBridgeScript(): string {

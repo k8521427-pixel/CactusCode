@@ -22,7 +22,7 @@ import { emptyStateHost } from './empty-state-host';
 /** The pull request's detail, its per-file diffs and the checked-out branch,
  *  reloaded when eload is called or an action run through un succeeds. */
 export function usePullRequestDetail(projectPath: string, number: number, active: boolean) {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   const [detail, setDetail] = useState<DesktopPullRequestDetail | null>(null);
   const [detailError, setDetailError] = useState('');
   const [diffs, setDiffs] = useState<Map<string, string> | null>(null);

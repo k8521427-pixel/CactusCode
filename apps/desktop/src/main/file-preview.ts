@@ -4,7 +4,7 @@ import { basename, isAbsolute, relative, resolve, sep } from 'node:path';
 
 import { filePreviewTypeForPath, type DesktopFilePreviewKind } from '../shared/file-preview';
 
-export const FILE_PREVIEW_SCHEME = 'mixdog-media';
+export const FILE_PREVIEW_SCHEME = 'cactuscode-media';
 const MAX_REGISTERED_FILE_PREVIEWS = 256;
 
 interface FilePreviewRecord {

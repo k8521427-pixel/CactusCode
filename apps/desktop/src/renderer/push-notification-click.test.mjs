@@ -342,7 +342,7 @@ function pairedStorage(origin, pcs) {
 
 test('only the PC this page drives opens a tap here; another paired PC is switched to', async () => {
   const identity = await generateRelayE2EEServerIdentity();
-  const origin = 'https://relay.mixdog.test';
+  const origin = 'https://relay.cactuscode.test';
   const environment = {
     origin,
     currentHostId: PC_A,
@@ -407,7 +407,7 @@ async function migrationWorld() {
   const pcKey = Buffer.concat([Buffer.of(4), Buffer.alloc(64, 2)]).toString('base64url');
   const identityA = await generateRelayE2EEServerIdentity();
   const identityB = await generateRelayE2EEServerIdentity();
-  const origin = 'https://relay.mixdog.test';
+  const origin = 'https://relay.cactuscode.test';
   const storage = pairedStorage(origin, [
     { deviceId: PC_A, token: 'a'.repeat(64), pairing: relayE2EEPairingMaterial(identityA) },
     { deviceId: PC_B, token: 'b'.repeat(64), pairing: relayE2EEPairingMaterial(identityB) },
@@ -486,7 +486,7 @@ test('a subscription already on the relay key is restated with the very same box
 async function mixedPcs(supported) {
   const relayKey = Buffer.concat([Buffer.of(4), Buffer.alloc(64, 1)]).toString('base64url');
   const pcKey = Buffer.concat([Buffer.of(4), Buffer.alloc(64, 2)]).toString('base64url');
-  const origin = 'https://relay.mixdog.test';
+  const origin = 'https://relay.cactuscode.test';
   const storage = pairedStorage(origin, [
     {
       deviceId: PC_A,
@@ -647,7 +647,7 @@ test('turning notifications on while a paired PC cannot be asked subscribes on t
 
 async function enableFailure(api, pushManager, fetch) {
   const error = await withPushGlobals(pushManager, () =>
-    statePushSubscription(api, pushManager, true, { fetch, origin: 'https://relay.mixdog.test' }).then(
+    statePushSubscription(api, pushManager, true, { fetch, origin: 'https://relay.cactuscode.test' }).then(
       () => assert.fail('expected a failure'),
       (failure) => failure
     )
@@ -698,7 +698,7 @@ test('a failed enable names its cause: push service, PC version, PC connection, 
 
 async function oneRelayPc(status) {
   const relayKey = Buffer.concat([Buffer.of(4), Buffer.alloc(64, 1)]).toString('base64url');
-  const origin = 'https://relay.mixdog.test';
+  const origin = 'https://relay.cactuscode.test';
   const storage = pairedStorage(origin, [
     {
       deviceId: PC_A,
@@ -884,7 +884,7 @@ test('the app restates its subscription at once when the worker publishes a rene
   await withPushGlobals(
     { getSubscription: async () => fakeSubscription('https://push.example.com/new', null) },
     async () => {
-      messages.send({ type: 'mixdog:other' });
+      messages.send({ type: 'cactuscode:other' });
       await new Promise((resolve) => setTimeout(resolve, 10));
       assert.equal(calls, 0);
       messages.send({ type: PUSH_SUBSCRIPTION_CHANGED_MESSAGE });
@@ -901,7 +901,7 @@ test('the app restates its subscription at once when the worker publishes a rene
 });
 
 test('a stated subscription is restated for a re-paired PC and after the PC had time to restart', async () => {
-  const origin = 'https://relay.mixdog.test';
+  const origin = 'https://relay.cactuscode.test';
   const pairing = relayE2EEPairingMaterial(await generateRelayE2EEServerIdentity());
   const storage = pairedStorage(origin, [{ deviceId: PC_A, token: 'a'.repeat(64), pairing }]);
   let calls = 0;

@@ -20,22 +20,22 @@ import { installRemotePairing } from './remote-shim-pairing';
 import { REMOTE_CONNECTION_READY_EVENT, createRemoteShimContext, type RemoteShimContext } from './remote-shim-state';
 
 export function installPhoneShim(adapters: readonly PhoneProtocolAdapter[]): void {
-  const w = window as Window & { mixdogDesktop?: DesktopApi; mixdogDesktopHost?: unknown };
-  // Inside the desktop app the preload exposes the host half (window.mixdogDesktopHost) and the window composes
-  // window.mixdogDesktop from it later (core-direct/install): the phone's API must not take its place meanwhile.
-  if (w.mixdogDesktop || w.mixdogDesktopHost || typeof WebSocket === 'undefined') return;
+  const w = window as Window & { cactuscodeDesktop?: DesktopApi; cactuscodeDesktopHost?: unknown };
+  // Inside the desktop app the preload exposes the host half (window.cactuscodeDesktopHost) and the window composes
+  // window.cactuscodeDesktop from it later (core-direct/install): the phone's API must not take its place meanwhile.
+  if (w.cactuscodeDesktop || w.cactuscodeDesktopHost || typeof WebSocket === 'undefined') return;
 
   const ctx = createRemoteShimContext();
   installRemotePairing(ctx);
-  w.mixdogDesktop = Object.freeze(createPhoneApi(ctx, adapters, phoneEnv(ctx)));
+  w.cactuscodeDesktop = Object.freeze(createPhoneApi(ctx, adapters, phoneEnv(ctx)));
   // A renewed subscription reaches the desktop without a trip through Settings.
-  installPushSubscriptionSync(w.mixdogDesktop, REMOTE_CONNECTION_READY_EVENT);
+  installPushSubscriptionSync(w.cactuscodeDesktop, REMOTE_CONNECTION_READY_EVENT);
   // The phone app's APNs/FCM token reaches the host over this same channel.
   (w as unknown as Record<string, unknown>)[REMOTE_NATIVE_PUSH_GLOBAL] = Object.freeze(createNativePushHost(ctx));
   installNativePushBridge();
   // Settings → Connection on a remote surface: expose where this session is
   // connected so the panel shows live status instead of desktop-only pairing.
-  (w as unknown as { mixdogRemoteServer?: string }).mixdogRemoteServer = ctx.serverBase || location.origin;
+  (w as unknown as { cactuscodeRemoteServer?: string }).cactuscodeRemoteServer = ctx.serverBase || location.origin;
   void begin(ctx);
 }
 
@@ -142,8 +142,8 @@ function phoneEnv(ctx: RemoteShimContext): PhoneEnv {
       }
       ctx.showPairingScreen(
         reason === 'clientOutdated'
-          ? earlyUiT('Your PC has a newer version of Mixdog. Reload this page to get its matching web client.')
-          : earlyUiT('Your PC has an older version of Mixdog. Reload this page or update Mixdog on your PC.'),
+          ? earlyUiT('Your PC has a newer version of CactusCode. Reload this page to get its matching web client.')
+          : earlyUiT('Your PC has an older version of CactusCode. Reload this page or update CactusCode on your PC.'),
         false,
         earlyUiT('Version mismatch'),
         'reload'

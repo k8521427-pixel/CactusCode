@@ -1,33 +1,33 @@
 // The language helpers and the small recovery catalog are prepended by i18n:sync.
 // Resolve outside the installed-app branch: browser tabs and Electron need the
 // same preference when the main application bundle cannot boot.
-var mixdogStoredLanguage;
+var cactuscodeStoredLanguage;
 try {
-  mixdogStoredLanguage = localStorage.getItem(UI_LANGUAGE_STORAGE_KEY);
+  cactuscodeStoredLanguage = localStorage.getItem(UI_LANGUAGE_STORAGE_KEY);
 } catch (error) {}
-var mixdogUiLanguage = selectUiLanguage(
-  mixdogStoredLanguage,
+var cactuscodeUiLanguage = selectUiLanguage(
+  cactuscodeStoredLanguage,
   navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]
 );
-document.documentElement.lang = mixdogUiLanguage;
+document.documentElement.lang = cactuscodeUiLanguage;
 function bootT(key) {
-  return (BOOT_UI_CATALOGS[mixdogUiLanguage] || {})[key] || key;
+  return (BOOT_UI_CATALOGS[cactuscodeUiLanguage] || {})[key] || key;
 }
 
-var mixdogSurface = null;
+var cactuscodeSurface = null;
 if (!/Electron/i.test(navigator.userAgent)) {
-  mixdogSurface = readSurfaceProbe(navigator, window);
-  const mixdogViewport = document.querySelector('meta[name="viewport"]');
-  if (mixdogViewport) {
-    mixdogViewport.setAttribute(
+  cactuscodeSurface = readSurfaceProbe(navigator, window);
+  const cactuscodeViewport = document.querySelector('meta[name="viewport"]');
+  if (cactuscodeViewport) {
+    cactuscodeViewport.setAttribute(
       'content',
       'width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content'
     );
   }
-  const mixdogLayoutWidth = Number(window.innerWidth) || Number(document.documentElement.clientWidth) || 0;
-  if (usesPhoneLayout(mixdogSurface, mixdogLayoutWidth)) {
-    document.documentElement.dataset.mixdogMobileTabs = '';
-    if (isIosDevice(mixdogSurface)) document.documentElement.dataset.mixdogIosWeb = '';
+  const cactuscodeLayoutWidth = Number(window.innerWidth) || Number(document.documentElement.clientWidth) || 0;
+  if (usesPhoneLayout(cactuscodeSurface, cactuscodeLayoutWidth)) {
+    document.documentElement.dataset.cactuscodeMobileTabs = '';
+    if (isIosDevice(cactuscodeSurface)) document.documentElement.dataset.cactuscodeIosWeb = '';
   }
 }
 
@@ -35,145 +35,145 @@ if (!/Electron/i.test(navigator.userAgent)) {
 // Pin the dark default before reading storage: the document also accepts light,
 // so Android can otherwise show light system chrome until the app mounts.
 document.documentElement.style.colorScheme = 'dark';
-var mixdogLight = false;
+var cactuscodeLight = false;
 try {
-  const mixdogThemePref = localStorage.getItem('mixdog.desktop-theme-preference');
-  mixdogLight =
-    mixdogThemePref === 'white' ||
-    (mixdogThemePref === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+  const cactuscodeThemePref = localStorage.getItem('cactuscode.desktop-theme-preference');
+  cactuscodeLight =
+    cactuscodeThemePref === 'white' ||
+    (cactuscodeThemePref === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
   // Match App's default: only an explicit System choice follows the OS.
   // Fresh profiles and the retired Gray preference both start dark.
-  if (mixdogLight) {
-    document.documentElement.dataset.mixdogTheme = 'light';
+  if (cactuscodeLight) {
+    document.documentElement.dataset.cactuscodeTheme = 'light';
     document.documentElement.style.colorScheme = 'light';
   }
 } catch (error) {
   /* default dark */
 }
 
-var mixdogBootSig = '';
+var cactuscodeBootSig = '';
 try {
-  const mixdogSigHost = document.getElementById('mixdog-first-screen');
-  const mixdogSigLinks =
-    mixdogSigHost && mixdogSigHost.content ? mixdogSigHost.content.querySelectorAll('link[rel="modulepreload"]') : [];
-  let mixdogSigHash = 0;
-  for (let mixdogSigIndex = 0; mixdogSigIndex < mixdogSigLinks.length; mixdogSigIndex += 1) {
-    const mixdogSigHref = mixdogSigLinks[mixdogSigIndex].getAttribute('href') || '';
-    for (let mixdogSigChar = 0; mixdogSigChar < mixdogSigHref.length; mixdogSigChar += 1) {
-      mixdogSigHash = (mixdogSigHash * 31 + mixdogSigHref.charCodeAt(mixdogSigChar)) | 0;
+  const cactuscodeSigHost = document.getElementById('cactuscode-first-screen');
+  const cactuscodeSigLinks =
+    cactuscodeSigHost && cactuscodeSigHost.content ? cactuscodeSigHost.content.querySelectorAll('link[rel="modulepreload"]') : [];
+  let cactuscodeSigHash = 0;
+  for (let cactuscodeSigIndex = 0; cactuscodeSigIndex < cactuscodeSigLinks.length; cactuscodeSigIndex += 1) {
+    const cactuscodeSigHref = cactuscodeSigLinks[cactuscodeSigIndex].getAttribute('href') || '';
+    for (let cactuscodeSigChar = 0; cactuscodeSigChar < cactuscodeSigHref.length; cactuscodeSigChar += 1) {
+      cactuscodeSigHash = (cactuscodeSigHash * 31 + cactuscodeSigHref.charCodeAt(cactuscodeSigChar)) | 0;
     }
   }
-  if (mixdogSigLinks.length) mixdogBootSig = String(mixdogSigHash);
+  if (cactuscodeSigLinks.length) cactuscodeBootSig = String(cactuscodeSigHash);
 } catch (error) {
   /* an unreadable hint list is a build nothing is recorded for */
 }
-window.mixdogBootSig = mixdogBootSig;
-window.mixdogThemeInputs = () => {
+window.cactuscodeBootSig = cactuscodeBootSig;
+window.cactuscodeThemeInputs = () => {
   var preference = '';
   var userTheme = '';
   var systemLight = false;
   try {
-    preference = localStorage.getItem('mixdog.desktop-theme-preference') || '';
-    userTheme = localStorage.getItem('mixdog.desktop.user-theme.v1') || '';
+    preference = localStorage.getItem('cactuscode.desktop-theme-preference') || '';
+    userTheme = localStorage.getItem('cactuscode.desktop.user-theme.v1') || '';
     systemLight = Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
   } catch (error) {
     /* unreadable storage resolves like a fresh profile */
   }
   return preference + '|' + (systemLight ? '1' : '0') + '|' + userTheme;
 };
-var mixdogSkinned = false;
-var mixdogUserThemed = false;
+var cactuscodeSkinned = false;
+var cactuscodeUserThemed = false;
 try {
-  const mixdogBootRaw = localStorage.getItem('mixdog.desktop.skin-boot.v1');
-  const mixdogBoot = mixdogBootRaw ? JSON.parse(mixdogBootRaw) : null;
-  const mixdogBootSkin = mixdogBoot && mixdogBoot.skin;
-  const mixdogBootTheme = mixdogBoot && mixdogBoot.userTheme;
-  let mixdogBootPicture = '';
-  let mixdogBootAttributes = null;
-  let mixdogBootVars = null;
-  let mixdogBootImage = null;
-  let mixdogBootValid =
-    Boolean(mixdogBoot) &&
-    mixdogBoot.v === 1 &&
-    mixdogBoot.sig === mixdogBootSig &&
-    mixdogBoot.inputs === window.mixdogThemeInputs() &&
-    Boolean(mixdogBootSkin || mixdogBootTheme);
-  if (mixdogBootValid && mixdogBootSkin) {
-    mixdogBootAttributes = mixdogBootSkin.attributes;
-    mixdogBootVars = mixdogBootSkin.vars;
-    mixdogBootImage = mixdogBootSkin.image;
-    mixdogBootValid =
-      Boolean(mixdogBootAttributes) &&
-      typeof mixdogBootAttributes['data-mixdog-skin'] === 'string' &&
-      Boolean(mixdogBootVars) &&
-      Object.keys(mixdogBootAttributes).every(
-        (name) => /^data-mixdog-skin(-plate|-photo)?$/.test(name) && typeof mixdogBootAttributes[name] === 'string'
+  const cactuscodeBootRaw = localStorage.getItem('cactuscode.desktop.skin-boot.v1');
+  const cactuscodeBoot = cactuscodeBootRaw ? JSON.parse(cactuscodeBootRaw) : null;
+  const cactuscodeBootSkin = cactuscodeBoot && cactuscodeBoot.skin;
+  const cactuscodeBootTheme = cactuscodeBoot && cactuscodeBoot.userTheme;
+  let cactuscodeBootPicture = '';
+  let cactuscodeBootAttributes = null;
+  let cactuscodeBootVars = null;
+  let cactuscodeBootImage = null;
+  let cactuscodeBootValid =
+    Boolean(cactuscodeBoot) &&
+    cactuscodeBoot.v === 1 &&
+    cactuscodeBoot.sig === cactuscodeBootSig &&
+    cactuscodeBoot.inputs === window.cactuscodeThemeInputs() &&
+    Boolean(cactuscodeBootSkin || cactuscodeBootTheme);
+  if (cactuscodeBootValid && cactuscodeBootSkin) {
+    cactuscodeBootAttributes = cactuscodeBootSkin.attributes;
+    cactuscodeBootVars = cactuscodeBootSkin.vars;
+    cactuscodeBootImage = cactuscodeBootSkin.image;
+    cactuscodeBootValid =
+      Boolean(cactuscodeBootAttributes) &&
+      typeof cactuscodeBootAttributes['data-cactuscode-skin'] === 'string' &&
+      Boolean(cactuscodeBootVars) &&
+      Object.keys(cactuscodeBootAttributes).every(
+        (name) => /^data-cactuscode-skin(-plate|-photo)?$/.test(name) && typeof cactuscodeBootAttributes[name] === 'string'
       ) &&
-      Object.keys(mixdogBootVars).every(
-        (name) => /^--mx-skin-[a-z0-9-]+$/.test(name) && typeof mixdogBootVars[name] === 'string'
+      Object.keys(cactuscodeBootVars).every(
+        (name) => /^--mx-skin-[a-z0-9-]+$/.test(name) && typeof cactuscodeBootVars[name] === 'string'
       );
-    if (mixdogBootValid && mixdogBootImage) {
-      if (typeof mixdogBootImage.url === 'string') {
-        mixdogBootValid = /^url\("[^"\\]*"\)$/.test(mixdogBootImage.url);
-        mixdogBootPicture = mixdogBootImage.url;
+    if (cactuscodeBootValid && cactuscodeBootImage) {
+      if (typeof cactuscodeBootImage.url === 'string') {
+        cactuscodeBootValid = /^url\("[^"\\]*"\)$/.test(cactuscodeBootImage.url);
+        cactuscodeBootPicture = cactuscodeBootImage.url;
       } else {
         // A custom picture stays under its own key (a data URL too large to copy).
-        const mixdogBootCustom =
-          mixdogBootImage.custom === 'mixdog.desktop.skin-custom-image.v1'
-            ? localStorage.getItem(mixdogBootImage.custom)
+        const cactuscodeBootCustom =
+          cactuscodeBootImage.custom === 'cactuscode.desktop.skin-custom-image.v1'
+            ? localStorage.getItem(cactuscodeBootImage.custom)
             : null;
-        mixdogBootValid = Boolean(mixdogBootCustom);
-        mixdogBootPicture = 'url("' + mixdogBootCustom + '")';
+        cactuscodeBootValid = Boolean(cactuscodeBootCustom);
+        cactuscodeBootPicture = 'url("' + cactuscodeBootCustom + '")';
       }
     }
   }
-  if (mixdogBootValid && mixdogBootTheme) {
-    mixdogBootValid =
-      typeof mixdogBootTheme.id === 'string' && typeof mixdogBootTheme.css === 'string' && mixdogBootTheme.id !== '';
+  if (cactuscodeBootValid && cactuscodeBootTheme) {
+    cactuscodeBootValid =
+      typeof cactuscodeBootTheme.id === 'string' && typeof cactuscodeBootTheme.css === 'string' && cactuscodeBootTheme.id !== '';
   }
-  if (mixdogBootValid) {
-    const mixdogBootRoot = document.documentElement;
+  if (cactuscodeBootValid) {
+    const cactuscodeBootRoot = document.documentElement;
     // The appearance the recorded values were computed for (a single-appearance
     // user theme can differ from the stored preference).
-    if (mixdogBoot.themeId === 'basic' || mixdogBoot.themeId === 'light') {
-      mixdogLight = mixdogBoot.themeId === 'light';
-      mixdogBootRoot.dataset.mixdogTheme = mixdogBoot.themeId;
-      mixdogBootRoot.style.colorScheme = mixdogLight ? 'light' : 'dark';
+    if (cactuscodeBoot.themeId === 'basic' || cactuscodeBoot.themeId === 'light') {
+      cactuscodeLight = cactuscodeBoot.themeId === 'light';
+      cactuscodeBootRoot.dataset.cactuscodeTheme = cactuscodeBoot.themeId;
+      cactuscodeBootRoot.style.colorScheme = cactuscodeLight ? 'light' : 'dark';
     }
-    if (mixdogBootSkin) {
-      for (var mixdogBootName in mixdogBootAttributes) {
-        mixdogBootRoot.setAttribute(mixdogBootName, mixdogBootAttributes[mixdogBootName]);
+    if (cactuscodeBootSkin) {
+      for (var cactuscodeBootName in cactuscodeBootAttributes) {
+        cactuscodeBootRoot.setAttribute(cactuscodeBootName, cactuscodeBootAttributes[cactuscodeBootName]);
       }
-      for (var mixdogBootVar in mixdogBootVars) {
-        mixdogBootRoot.style.setProperty(mixdogBootVar, mixdogBootVars[mixdogBootVar]);
+      for (var cactuscodeBootVar in cactuscodeBootVars) {
+        cactuscodeBootRoot.style.setProperty(cactuscodeBootVar, cactuscodeBootVars[cactuscodeBootVar]);
       }
-      if (mixdogBootPicture) {
-        mixdogBootRoot.style.setProperty('--mx-skin-image', mixdogBootPicture);
+      if (cactuscodeBootPicture) {
+        cactuscodeBootRoot.style.setProperty('--mx-skin-image', cactuscodeBootPicture);
         // Fetch and decode the picture now, not when the bundle's CSS first asks for it.
-        const mixdogPictureImage = new Image();
-        mixdogPictureImage.src = mixdogBootPicture.slice(5, -2);
-        if (mixdogPictureImage.decode) mixdogPictureImage.decode().catch(() => {});
-        window.mixdogBootPictureImage = mixdogPictureImage;
+        const cactuscodePictureImage = new Image();
+        cactuscodePictureImage.src = cactuscodeBootPicture.slice(5, -2);
+        if (cactuscodePictureImage.decode) cactuscodePictureImage.decode().catch(() => {});
+        window.cactuscodeBootPictureImage = cactuscodePictureImage;
       }
       // The picture needs its plates in the SAME frame: until the app mounts
       // (#root is empty) the frame and veil plates are drawn over it here. The
       // boot cover (19-studio.css) wears the identical wash once it exists.
-      const mixdogWashSheet = document.createElement('style');
-      mixdogWashSheet.id = 'mixdog-boot-skin';
-      mixdogWashSheet.textContent =
-        'html[data-mixdog-skin] body::after{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;opacity:0;' +
+      const cactuscodeWashSheet = document.createElement('style');
+      cactuscodeWashSheet.id = 'cactuscode-boot-skin';
+      cactuscodeWashSheet.textContent =
+        'html[data-cactuscode-skin] body::after{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;opacity:0;' +
         'background:linear-gradient(var(--mx-skin-veil),var(--mx-skin-veil)),var(--mx-skin-frame)}' +
-        'html[data-mixdog-skin] body:has(> #root:empty)::after{opacity:1}';
-      document.head.appendChild(mixdogWashSheet);
-      mixdogSkinned = true;
+        'html[data-cactuscode-skin] body:has(> #root:empty)::after{opacity:1}';
+      document.head.appendChild(cactuscodeWashSheet);
+      cactuscodeSkinned = true;
     }
-    if (mixdogBootTheme) {
-      mixdogBootRoot.dataset.mixdogUserTheme = mixdogBootTheme.id;
-      const mixdogThemeSheet = document.createElement('style');
-      mixdogThemeSheet.id = 'mixdog-user-theme';
-      mixdogThemeSheet.textContent = mixdogBootTheme.css;
-      document.head.appendChild(mixdogThemeSheet);
-      mixdogUserThemed = true;
+    if (cactuscodeBootTheme) {
+      cactuscodeBootRoot.dataset.cactuscodeUserTheme = cactuscodeBootTheme.id;
+      const cactuscodeThemeSheet = document.createElement('style');
+      cactuscodeThemeSheet.id = 'cactuscode-user-theme';
+      cactuscodeThemeSheet.textContent = cactuscodeBootTheme.css;
+      document.head.appendChild(cactuscodeThemeSheet);
+      cactuscodeUserThemed = true;
     }
   }
 } catch (error) {
@@ -185,36 +185,36 @@ try {
 // phone never fetches them ahead of its relay transport; Electron promotes
 // them here, overlapping their reads with the entry script and i18n setup.
 if (/Electron/i.test(navigator.userAgent)) {
-  let mixdogCustomUiFont = false;
+  let cactuscodeCustomUiFont = false;
   try {
-    const mixdogFontsRaw = localStorage.getItem('mixdog.desktop.fonts.v1');
-    const mixdogFonts = mixdogFontsRaw ? JSON.parse(mixdogFontsRaw) : null;
-    mixdogCustomUiFont = Boolean(mixdogFonts && typeof mixdogFonts.ui === 'string' && mixdogFonts.ui.trim());
+    const cactuscodeFontsRaw = localStorage.getItem('cactuscode.desktop.fonts.v1');
+    const cactuscodeFonts = cactuscodeFontsRaw ? JSON.parse(cactuscodeFontsRaw) : null;
+    cactuscodeCustomUiFont = Boolean(cactuscodeFonts && typeof cactuscodeFonts.ui === 'string' && cactuscodeFonts.ui.trim());
   } catch (error) {
     /* unreadable font settings resolve like the built-in stack */
   }
-  const mixdogDesktopHintHost = document.getElementById('mixdog-first-screen');
-  const mixdogDesktopHints =
-    mixdogDesktopHintHost && mixdogDesktopHintHost.content
-      ? mixdogDesktopHintHost.content.querySelectorAll('link[data-mixdog-surface="desktop"]')
+  const cactuscodeDesktopHintHost = document.getElementById('cactuscode-first-screen');
+  const cactuscodeDesktopHints =
+    cactuscodeDesktopHintHost && cactuscodeDesktopHintHost.content
+      ? cactuscodeDesktopHintHost.content.querySelectorAll('link[data-cactuscode-surface="desktop"]')
       : [];
-  for (let mixdogDesktopIndex = 0; mixdogDesktopIndex < mixdogDesktopHints.length; mixdogDesktopIndex += 1) {
-    const mixdogDesktopHint = mixdogDesktopHints[mixdogDesktopIndex];
-    const mixdogDesktopLocale = mixdogDesktopHint.getAttribute('data-mixdog-locale');
-    if (mixdogDesktopLocale && mixdogDesktopLocale !== mixdogUiLanguage) continue;
-    if (mixdogCustomUiFont && mixdogDesktopHint.getAttribute('data-mixdog-font-role') === 'ui') continue;
-    const mixdogDesktopLink = document.importNode(mixdogDesktopHint, true);
-    const mixdogDesktopHref = mixdogDesktopHint.getAttribute('href');
-    if (mixdogDesktopHref) mixdogDesktopLink.href = new URL(mixdogDesktopHref, document.baseURI).href;
-    document.head.appendChild(mixdogDesktopLink);
+  for (let cactuscodeDesktopIndex = 0; cactuscodeDesktopIndex < cactuscodeDesktopHints.length; cactuscodeDesktopIndex += 1) {
+    const cactuscodeDesktopHint = cactuscodeDesktopHints[cactuscodeDesktopIndex];
+    const cactuscodeDesktopLocale = cactuscodeDesktopHint.getAttribute('data-cactuscode-locale');
+    if (cactuscodeDesktopLocale && cactuscodeDesktopLocale !== cactuscodeUiLanguage) continue;
+    if (cactuscodeCustomUiFont && cactuscodeDesktopHint.getAttribute('data-cactuscode-font-role') === 'ui') continue;
+    const cactuscodeDesktopLink = document.importNode(cactuscodeDesktopHint, true);
+    const cactuscodeDesktopHref = cactuscodeDesktopHint.getAttribute('href');
+    if (cactuscodeDesktopHref) cactuscodeDesktopLink.href = new URL(cactuscodeDesktopHref, document.baseURI).href;
+    document.head.appendChild(cactuscodeDesktopLink);
   }
 }
 
-var mixdogInstalledApp = false;
+var cactuscodeInstalledApp = false;
 try {
-  mixdogInstalledApp =
-    mixdogSurface !== null &&
-    isTouchDevice(mixdogSurface) &&
+  cactuscodeInstalledApp =
+    cactuscodeSurface !== null &&
+    isTouchDevice(cactuscodeSurface) &&
     Boolean(
       (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true
     );
@@ -222,69 +222,69 @@ try {
   /* an unreadable display mode is treated as a browser tab */
 }
 try {
-  if (!mixdogInstalledApp) mixdogInstalledApp = localStorage.getItem('mixdog.directBrowser') === '1';
+  if (!cactuscodeInstalledApp) cactuscodeInstalledApp = localStorage.getItem('cactuscode.directBrowser') === '1';
 } catch (error) {
   /* storage this origin cannot read holds no direct-connect mark */
 }
-if (mixdogInstalledApp) {
-  const mixdogHintHost = document.getElementById('mixdog-first-screen');
-  const mixdogHints = mixdogHintHost && mixdogHintHost.content ? mixdogHintHost.content.querySelectorAll('link') : [];
+if (cactuscodeInstalledApp) {
+  const cactuscodeHintHost = document.getElementById('cactuscode-first-screen');
+  const cactuscodeHints = cactuscodeHintHost && cactuscodeHintHost.content ? cactuscodeHintHost.content.querySelectorAll('link') : [];
   // Locale chunks stay inert in the template; only this device's catalog
   // joins the first network fan-out.
-  for (let mixdogHintIndex = 0; mixdogHintIndex < mixdogHints.length; mixdogHintIndex += 1) {
-    const mixdogHint = mixdogHints[mixdogHintIndex];
-    const mixdogHintLocale = mixdogHint.getAttribute('data-mixdog-locale');
-    if (mixdogHintLocale && mixdogHintLocale !== mixdogUiLanguage) continue;
-    if (mixdogHint.hasAttribute('data-mixdog-surface')) continue;
-    const mixdogLink = document.createElement('link');
-    mixdogLink.rel = mixdogHint.getAttribute('rel');
-    if (mixdogHint.hasAttribute('crossorigin')) mixdogLink.crossOrigin = 'anonymous';
-    if (mixdogHint.hasAttribute('fetchpriority')) {
-      mixdogLink.setAttribute('fetchpriority', mixdogHint.getAttribute('fetchpriority'));
+  for (let cactuscodeHintIndex = 0; cactuscodeHintIndex < cactuscodeHints.length; cactuscodeHintIndex += 1) {
+    const cactuscodeHint = cactuscodeHints[cactuscodeHintIndex];
+    const cactuscodeHintLocale = cactuscodeHint.getAttribute('data-cactuscode-locale');
+    if (cactuscodeHintLocale && cactuscodeHintLocale !== cactuscodeUiLanguage) continue;
+    if (cactuscodeHint.hasAttribute('data-cactuscode-surface')) continue;
+    const cactuscodeLink = document.createElement('link');
+    cactuscodeLink.rel = cactuscodeHint.getAttribute('rel');
+    if (cactuscodeHint.hasAttribute('crossorigin')) cactuscodeLink.crossOrigin = 'anonymous';
+    if (cactuscodeHint.hasAttribute('fetchpriority')) {
+      cactuscodeLink.setAttribute('fetchpriority', cactuscodeHint.getAttribute('fetchpriority'));
     }
     // The bundle's module-preload helper skips a dependency only when a link's href attribute equals the absolute URL.
-    mixdogLink.href = new URL(mixdogHint.getAttribute('href'), document.baseURI).href;
-    document.head.appendChild(mixdogLink);
+    cactuscodeLink.href = new URL(cactuscodeHint.getAttribute('href'), document.baseURI).href;
+    document.head.appendChild(cactuscodeLink);
   }
-  const mixdogGate = document.createElement('style');
-  mixdogGate.id = 'mixdog-boot-gate';
+  const cactuscodeGate = document.createElement('style');
+  cactuscodeGate.id = 'cactuscode-boot-gate';
   // Colours: --mx-window-band of each theme in desktop/01-tokens.css.
-  const mixdogGateBand = mixdogLight ? '#f7f7f7' : '#181818';
-  mixdogGate.textContent =
-    'html[data-mixdog-booting]{background:' +
-    (mixdogSkinned
-      ? 'var(--mx-skin-tint,' + mixdogGateBand + ')'
-      : mixdogUserThemed
-        ? 'var(--mx-window-band,' + mixdogGateBand + ')'
-        : mixdogGateBand) +
+  const cactuscodeGateBand = cactuscodeLight ? '#f7f7f7' : '#181818';
+  cactuscodeGate.textContent =
+    'html[data-cactuscode-booting]{background:' +
+    (cactuscodeSkinned
+      ? 'var(--mx-skin-tint,' + cactuscodeGateBand + ')'
+      : cactuscodeUserThemed
+        ? 'var(--mx-window-band,' + cactuscodeGateBand + ')'
+        : cactuscodeGateBand) +
     '}' +
-    (mixdogSkinned
+    (cactuscodeSkinned
       ? // The boot wash (above) stays through the gate and fades out with the
         // reveal, in step with #root fading in.
-        'html[data-mixdog-skin] body::after{transition:opacity 160ms ease-out}' +
-        'html[data-mixdog-booting][data-mixdog-skin] body::after{opacity:1}'
+        'html[data-cactuscode-skin] body::after{transition:opacity 160ms ease-out}' +
+        'html[data-cactuscode-booting][data-cactuscode-skin] body::after{opacity:1}'
       : '') +
-    'html[data-mixdog-booting] #root{opacity:0}' +
+    'html[data-cactuscode-booting] #root{opacity:0}' +
     '#root{transition:opacity 160ms ease-out}';
-  document.documentElement.dataset.mixdogBooting = '';
-  document.head.appendChild(mixdogGate);
-  let mixdogGateTimer = 0;
-  window.mixdogRevealApp = () => {
-    if (mixdogGateTimer) {
-      clearTimeout(mixdogGateTimer);
-      mixdogGateTimer = 0;
+  document.documentElement.dataset.cactuscodeBooting = '';
+  document.head.appendChild(cactuscodeGate);
+  let cactuscodeGateTimer = 0;
+  window.cactuscodeRevealApp = () => {
+    if (cactuscodeGateTimer) {
+      clearTimeout(cactuscodeGateTimer);
+      cactuscodeGateTimer = 0;
     }
-    if (!document.documentElement.hasAttribute('data-mixdog-booting')) return;
-    document.documentElement.removeAttribute('data-mixdog-booting');
+    if (!document.documentElement.hasAttribute('data-cactuscode-booting')) return;
+    document.documentElement.removeAttribute('data-cactuscode-booting');
     // Drop the gate once the fade has run: nothing below it needs a permanent
     // transition on #root.
     setTimeout(() => {
-      if (mixdogGate.parentNode) mixdogGate.parentNode.removeChild(mixdogGate);
+      if (cactuscodeGate.parentNode) cactuscodeGate.parentNode.removeChild(cactuscodeGate);
     }, 400);
   };
   // A bundle that never boots must not leave a blank band on screen.
-  mixdogGateTimer = setTimeout(() => {
-    window.mixdogRevealApp();
+  cactuscodeGateTimer = setTimeout(() => {
+    window.cactuscodeRevealApp();
   }, 30000);
 }
 
@@ -295,7 +295,7 @@ if (mixdogInstalledApp) {
   var deadlineReached = false;
   var previousFocus = null;
   function clearOverlay() {
-    var layer = document.getElementById('mixdog-boot-error');
+    var layer = document.getElementById('cactuscode-boot-error');
     if (layer) {
       const restoreFocus = layer.contains(document.activeElement);
       layer.remove();
@@ -317,24 +317,24 @@ if (mixdogInstalledApp) {
       settled = true;
       clearOverlay();
       observer.disconnect();
-    } else if (document.getElementById('mixdog-remote-pairing')) {
+    } else if (document.getElementById('cactuscode-remote-pairing')) {
       clearOverlay();
     }
   });
   observer.observe(document.documentElement, { childList: true, subtree: true });
   function overlay() {
     if (!deadlineReached || !document.body || settled || hasStarted()) return;
-    if (document.getElementById('mixdog-remote-pairing')) {
+    if (document.getElementById('cactuscode-remote-pairing')) {
       clearOverlay();
       return;
     }
     // The boot gate hides #root, so a failure message must not sit behind a
     // reveal that will never arrive.
-    if (window.mixdogRevealApp) window.mixdogRevealApp();
-    var div = document.getElementById('mixdog-boot-error');
+    if (window.cactuscodeRevealApp) window.cactuscodeRevealApp();
+    var div = document.getElementById('cactuscode-boot-error');
     if (!div) {
       div = document.createElement('div');
-      div.id = 'mixdog-boot-error';
+      div.id = 'cactuscode-boot-error';
       div.style.cssText =
         'position:fixed;inset:0;z-index:99999;padding:24px;overflow:auto;' +
         'display:grid;place-items:center;background:rgba(0,0,0,.45);' +
@@ -342,17 +342,17 @@ if (mixdogInstalledApp) {
       const card = document.createElement('div');
       card.setAttribute('role', 'alertdialog');
       card.setAttribute('aria-modal', 'true');
-      card.setAttribute('aria-labelledby', 'mixdog-boot-title');
-      card.setAttribute('aria-describedby', 'mixdog-boot-description');
+      card.setAttribute('aria-labelledby', 'cactuscode-boot-title');
+      card.setAttribute('aria-describedby', 'cactuscode-boot-description');
       card.style.cssText =
         'box-sizing:border-box;width:100%;max-width:400px;' +
         'padding:24px;border:1px solid #444;border-radius:16px;background:#202024;';
       const title = document.createElement('h2');
-      title.id = 'mixdog-boot-title';
+      title.id = 'cactuscode-boot-title';
       title.style.cssText = 'margin:0 0 12px;font-size:18px;';
       title.textContent = bootT('Connection is taking longer than expected');
       const description = document.createElement('p');
-      description.id = 'mixdog-boot-description';
+      description.id = 'cactuscode-boot-description';
       description.textContent = bootT('The app could not start within 30 seconds. You can keep waiting or try again.');
       const details = document.createElement('details');
       details.hidden = true;
@@ -408,9 +408,9 @@ if (mixdogInstalledApp) {
         // Safari keeps sessionStorage for weeks, so the recovery record is keyed by the failed URL, not the tab.
         try {
           const failedUrl = String(target.src || target.href);
-          if (sessionStorage.getItem('mixdog.shell-recovered') !== failedUrl && window.caches) {
-            sessionStorage.setItem('mixdog.shell-recovered', failedUrl);
-            caches.delete('mixdog-shell-v1').then(() => {
+          if (sessionStorage.getItem('cactuscode.shell-recovered') !== failedUrl && window.caches) {
+            sessionStorage.setItem('cactuscode.shell-recovered', failedUrl);
+            caches.delete('cactuscode-shell-v1').then(() => {
               location.reload();
             });
             return;

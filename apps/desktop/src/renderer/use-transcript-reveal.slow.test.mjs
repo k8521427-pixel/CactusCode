@@ -89,8 +89,8 @@ const HARNESS = `
     monoFont: (value) => setFontSettings({ mono: value }),
     // A skin plates replies and tool rows (desktop/33-skin.css).
     skin: (on) => {
-      if (on) document.documentElement.dataset.mixdogSkin = 'test';
-      else delete document.documentElement.dataset.mixdogSkin;
+      if (on) document.documentElement.dataset.cactuscodeSkin = 'test';
+      else delete document.documentElement.dataset.cactuscodeSkin;
     },
     // The effective tool-activity expansion decides which bodies mount.
     toolsOpen: (open) => { window.toolsOpen = open; },
@@ -185,7 +185,7 @@ test('a revisit paints only rows at their final boxes, from its first frame when
       body: '<!doctype html><html><head></head><body><div id="root"></div></body></html>',
     })
   );
-  await page.goto('http://mixdog.test/');
+  await page.goto('http://cactuscode.test/');
   await page.addStyleTag({ content: styles.outputFiles[0].text });
   await page.addScriptTag({ content: bundle.outputFiles.find((file) => file.path.endsWith('.js')).text });
   const visit = (key) =>

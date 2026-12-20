@@ -165,33 +165,33 @@ test('an approval is stored only with its durable copy, and boot restores from t
   // A refused credential is wiped from both copies.
   ctx.resetApprovalAndAsk('gone');
   await until(() => !factory.data.has(ctx.pairingKeys.token));
-  document.getElementById('mixdog-remote-pairing')?.remove();
+  document.getElementById('cactuscode-remote-pairing')?.remove();
 });
 
 test('unpairing a PC retires its secure-desktop controller key and keeps the others', async (t) => {
   const pairingDb = fakeIndexedDB();
   const keysDb = namedIndexedDB();
-  const factory = { open: (name) => (name === 'mixdog-remote-screen-controller' ? keysDb : pairingDb).open(name) };
+  const factory = { open: (name) => (name === 'cactuscode-remote-screen-controller' ? keysDb : pairingDb).open(name) };
   const { ctx } = await installPairing(t, { indexedDB: factory });
   const { ensureControllerKey, loadControllerKey } = await import('./remote-screen-controller-key.ts');
   const { remotePairingKeys } = await import('./remote-pairing-recovery.ts');
   const otherPc = remotePairingKeys('https://relay.example', 'def').token;
   const kept = await ensureControllerKey(otherPc, factory);
   await ensureControllerKey(ctx.pairingKeys.token, factory);
-  const stored = () => keysDb.databases.get('mixdog-remote-screen-controller').get('keys');
+  const stored = () => keysDb.databases.get('cactuscode-remote-screen-controller').get('keys');
   assert.equal(stored().has(ctx.pairingKeys.token), true);
 
   ctx.resetApprovalAndAsk('gone');
   await until(() => !stored().has(ctx.pairingKeys.token));
   assert.equal(await loadControllerKey(ctx.pairingKeys.token, factory), null);
   assert.equal((await loadControllerKey(otherPc, factory)).publicKey, kept.publicKey);
-  document.getElementById('mixdog-remote-pairing')?.remove();
+  document.getElementById('cactuscode-remote-pairing')?.remove();
 });
 
 test('once an approved connection is secure, the phone hands this pairing’s controller key to the PC over the E2EE RPC', async (t) => {
   const pairingDb = fakeIndexedDB();
   const keysDb = namedIndexedDB();
-  const factory = { open: (name) => (name === 'mixdog-remote-screen-controller' ? keysDb : pairingDb).open(name) };
+  const factory = { open: (name) => (name === 'cactuscode-remote-screen-controller' ? keysDb : pairingDb).open(name) };
   const { ctx, window } = await installPairing(t, { indexedDB: factory });
   const { loadControllerKey } = await import('./remote-screen-controller-key.ts');
   const { REMOTE_CONTROLLER_KEY_METHOD } = await import('../shared/remote-controller-key.ts');
@@ -204,7 +204,7 @@ test('once an approved connection is secure, the phone hands this pairing’s co
   await new Promise((done) => setTimeout(done, 20));
   assert.deepEqual(calls, [], 'nothing is sent before the channel is secure');
   ctx.connectionReady = true;
-  window.dispatchEvent(new window.Event('mixdog:remote-secure-channel-ready'));
+  window.dispatchEvent(new window.Event('cactuscode:remote-secure-channel-ready'));
   await verified;
   await until(() => calls.length === 1);
   const key = await loadControllerKey(ctx.pairingKeys.token, factory);
@@ -243,7 +243,7 @@ test('a revoked credential whose durable delete failed is never adopted again', 
   assert.equal(await ctx.adoptApproval(TOKEN, MATERIAL), true);
   factory.faults.delete = true;
   ctx.resetApprovalAndAsk('gone');
-  document.getElementById('mixdog-remote-pairing')?.remove();
+  document.getElementById('cactuscode-remote-pairing')?.remove();
   await new Promise((done) => setTimeout(done, 20));
   assert.equal(factory.data.get(ctx.pairingKeys.token)?.token, TOKEN, 'the delete did fail');
 
@@ -291,8 +291,8 @@ test('the device key lives in the pairing’s durable record: losing one store n
   assert.equal(ctx.e2eePairing, null);
   assert.equal(localStorage.getItem(ctx.pairingKeys.token), null, 'the pairing is dropped with its key');
   assert.equal(localStorage.getItem(ctx.pairingKeys.deviceKey), null);
-  assert.ok(document.getElementById('mixdog-remote-pairing'), 'the phone asks to be paired again');
-  document.getElementById('mixdog-remote-pairing')?.remove();
+  assert.ok(document.getElementById('cactuscode-remote-pairing'), 'the phone asks to be paired again');
+  document.getElementById('cactuscode-remote-pairing')?.remove();
 });
 
 test('a pairing whose record cannot hold the key presents none; one only localStorage holds gets a record with its key', async (t) => {
@@ -346,7 +346,7 @@ test('a pairing reset removes the pairing and its device key together, and a new
   ctx.resetApprovalAndAsk('gone');
   await until(() => !factory.data.has(ctx.pairingKeys.token));
   assert.equal(localStorage.getItem(ctx.pairingKeys.deviceKey), null);
-  document.getElementById('mixdog-remote-pairing')?.remove();
+  document.getElementById('cactuscode-remote-pairing')?.remove();
 
   assert.equal(await ctx.adoptApproval(TOKEN, MATERIAL), true);
   assert.equal(stored(factory, ctx), undefined, 'the new pairing holds no key yet');
@@ -441,9 +441,9 @@ test('a claim never writes over a pairing its durable record still holds; the pa
 
   // The next boot, run as the page runs it (`installPhoneShim`: a shim context read from storage, then `begin` and the phone's
   // start): it dials the PC with the pairing it took back instead of showing the pairing screen again.
-  document.getElementById('mixdog-remote-pairing')?.remove();
+  document.getElementById('cactuscode-remote-pairing')?.remove();
   const sockets = await nextBoot(t);
-  assert.equal(document.getElementById('mixdog-remote-pairing'), null, 'no pairing screen');
+  assert.equal(document.getElementById('cactuscode-remote-pairing'), null, 'no pairing screen');
   assert.ok(
     sockets.some((url) => url.startsWith('wss://relay.example/ws?') && url.includes(`token=${TOKEN}`)),
     `dialed with the pairing: ${sockets}`
@@ -464,7 +464,7 @@ test('a browser tab whose storage cannot take the direct-browser mark again stay
   const storage = Object.getPrototypeOf(localStorage);
   const setItem = storage.setItem;
   storage.setItem = function (key, value) {
-    if (key === 'mixdog.directBrowser') throw new DOMException('The quota has been exceeded.', 'QuotaExceededError');
+    if (key === 'cactuscode.directBrowser') throw new DOMException('The quota has been exceeded.', 'QuotaExceededError');
     return setItem.call(this, key, value);
   };
   t.after(() => {
@@ -472,7 +472,7 @@ test('a browser tab whose storage cannot take the direct-browser mark again stay
   });
   ctx.showPairingScreen('', true);
   await until(() =>
-    /Could not verify the connection/u.test(document.getElementById('mixdog-remote-pairing')?.textContent ?? '')
+    /Could not verify the connection/u.test(document.getElementById('cactuscode-remote-pairing')?.textContent ?? '')
   );
   assert.deepEqual(
     navigations.filter((message) => /navigation/iu.test(message)),
@@ -481,7 +481,7 @@ test('a browser tab whose storage cannot take the direct-browser mark again stay
   );
   assert.deepEqual(relay.claims, [], 'no claim is filed');
   assert.equal(localStorage.getItem(ctx.pairingKeys.token), TOKEN, 'the pairing is back in storage all the same');
-  document.getElementById('mixdog-remote-pairing')?.remove();
+  document.getElementById('cactuscode-remote-pairing')?.remove();
 });
 
 /** The next page load's boot, run for real on this page's storage (`installPhoneShim`), the page visible: the URLs of the
@@ -506,11 +506,11 @@ async function nextBoot(t) {
   t.after(() => {
     Object.assign(globalThis, saved);
     delete page.document.visibilityState;
-    delete page.window.mixdogDesktop;
+    delete page.window.cactuscodeDesktop;
   });
   const { installPhoneShim } = await import('./remote-shim-boot.ts');
   installPhoneShim([]);
-  await until(() => sockets.length > 0 || document.getElementById('mixdog-remote-pairing'));
+  await until(() => sockets.length > 0 || document.getElementById('cactuscode-remote-pairing'));
   return sockets;
 }
 
@@ -547,7 +547,7 @@ test('a pairing a 1.5.5 page made again while its PC was rolled back is kept on 
   assert.equal(ctx.token, again.token, 'the pairing is kept');
   assert.equal(factory.data.get(keys.token).token, again.token, 'and so is its record');
   assert.equal(factory.data.get(keys.token).deviceKey.publicKey, own.publicKey, 'which holds the new key');
-  assert.equal(document.getElementById('mixdog-remote-pairing'), null, 'the phone is not asked to pair again');
+  assert.equal(document.getElementById('cactuscode-remote-pairing'), null, 'the phone is not asked to pair again');
 });
 
 /** A pairing record a dev build with device keys on left: the pairing, its device key and the mark that its PC offered them. */
@@ -586,7 +586,7 @@ test('with device keys off a page claims under its own id as 1.5.5 did, and its 
   assert.equal(await ctx.deviceKey(), null, 'no key is made for it');
   assert.equal(await ctx.deviceKeysOffered(), false);
   assert.equal(factory.data.get(ctx.pairingKeys.token).deviceKey, undefined, 'nor written after');
-  document.getElementById('mixdog-remote-pairing')?.remove();
+  document.getElementById('cactuscode-remote-pairing')?.remove();
 });
 
 // The durable record's key is still parsed with the pairing (`remote-pairing-durable.ts` `readPairing`); with device keys off nothing
@@ -612,7 +612,7 @@ test('with device keys off what a dev build left (a key in the pairing record, i
   factory.data.clear();
   assert.equal(await ctx.deviceKey(), null);
   assert.equal(ctx.token, TOKEN, 'the pairing is kept');
-  assert.equal(document.getElementById('mixdog-remote-pairing'), null, 'and not asked to pair again');
+  assert.equal(document.getElementById('cactuscode-remote-pairing'), null, 'and not asked to pair again');
 });
 
 test('a fresh approval is verified by the secure channel and redials until it comes up', async (t) => {
@@ -651,7 +651,7 @@ test('a fresh approval is verified by the secure channel and redials until it co
   }
   // The secure channel — not the view sync — completes the approval.
   await until(() => deadlines.length === 3);
-  window.dispatchEvent(new window.Event('mixdog:remote-secure-channel-ready'));
+  window.dispatchEvent(new window.Event('cactuscode:remote-secure-channel-ready'));
   await verified;
   assert.equal(settled, 'ok');
   assert.equal(ctx.approvalVerificationInFlight, false);
@@ -711,7 +711,7 @@ async function runApproval(t, poll, { support, deviceId = 'abc', installed = fal
     expose: ['localStorage', 'location', 'navigator'],
     globals: { fetch: fakeFetch },
   });
-  if (installed) window.localStorage.setItem('mixdog.directBrowser', '1');
+  if (installed) window.localStorage.setItem('cactuscode.directBrowser', '1');
   if (quickPoll) {
     // The screen's two-second poll interval is not what the test checks (the answers, the re-claim, the deadline are): it ticks at once.
     const realSetTimeout = window.setTimeout;
@@ -733,7 +733,7 @@ async function runApproval(t, poll, { support, deviceId = 'abc', installed = fal
     },
     verifyConnection: () => Promise.resolve(),
   })('', true);
-  t.after(() => document.getElementById('mixdog-remote-pairing')?.remove());
+  t.after(() => document.getElementById('cactuscode-remote-pairing')?.remove());
   return { claims, accepted: () => accepted, document, supportCalls, fetchCalls, navigations };
 }
 
@@ -762,7 +762,7 @@ for (const [name, answer] of [
 test('a browser tab with no deviceId goes to the code entry page and paints nothing', async (t) => {
   const run = await runApproval(t, pending, { deviceId: '' });
   await until(() => run.navigations.some((message) => /navigation/iu.test(message)));
-  assert.equal(run.document.getElementById('mixdog-remote-pairing'), null);
+  assert.equal(run.document.getElementById('cactuscode-remote-pairing'), null);
   assert.deepEqual(run.fetchCalls, [], 'nothing is asked of the relay');
 });
 

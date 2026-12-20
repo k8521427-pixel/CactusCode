@@ -148,7 +148,7 @@ An attached Desktop may navigate and return `opened:true`. There is no dedicated
   accounts, connected server) logs a provider in or out on the server; an API
   key saved there is kept in a private file (owner-only) when the server has
   no keychain, as on Linux. Changing the model login restarts the server's
-  Mixdog after one confirmation and stops its running sessions.
+  CactusCode after one confirmation and stops its running sessions.
 - Settings → System: update and auto-update, keep-awake, run in background after the window
   closes, and Doctor.
 - Settings → Developer options: data-driven sections (approvals, risk-gated
@@ -217,8 +217,8 @@ The setup tool does not mutate:
   the bot profile editor; only the Workflows agent editor has none);
 - approval grants ("항상 허용" is per feature and per bot, never for payment,
   permanent delete, Lead, workflow, Mixy link, group rooms or schedules) and
-  browser action confirmations (`MIXDOG_BROWSER_CONFIRM_ACTIONS`,
-  `MIXDOG_BROWSER_CONFIRM_SUBMIT`; see the browser-use skill);
+  browser action confirmations (`CACTUSCODE_BROWSER_CONFIRM_ACTIONS`,
+  `CACTUSCODE_BROWSER_CONFIRM_SUBMIT`; see the browser-use skill);
 - widening an agent's authority: action permission `allow`, a connector
   switched back on for an agent or Project (setup only narrows them; a
   single connector tool's widening asks the user on an approval card);

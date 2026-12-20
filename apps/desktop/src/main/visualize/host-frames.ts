@@ -15,7 +15,7 @@ export function windowAccess(source: () => BrowserWindow | null) {
   };
   const requireLive = (): BrowserWindow => {
     const window = live();
-    if (!window) throw new Error('the Mixdog desktop window is not open');
+    if (!window) throw new Error('the CactusCode desktop window is not open');
     return window;
   };
   return { live, require: requireLive };
@@ -128,7 +128,7 @@ export function paneFrames(
  *  minimized, panel open, session and tab displayed. Throws otherwise. */
 export async function shownBody(window: BrowserWindow, sessionId: string, tab: VisualizeTabView): Promise<BodyRect> {
   if (window.isMinimized() || !window.isVisible()) {
-    throw new Error('the Mixdog window is minimized or hidden; restore it, then retry');
+    throw new Error('the CactusCode window is minimized or hidden; restore it, then retry');
   }
   return retry(() => bodyRectNow(window, sessionId, tab.id));
 }
@@ -168,6 +168,6 @@ export function captureWindowRect(window: BrowserWindow, rect: BodyRect): Promis
 
 /** PNG bytes of a capture; throws when the capture came back empty. */
 export function capturedPng(image: NativeImage): Buffer {
-  if (image.isEmpty()) throw new Error('the capture came back empty; make sure the Mixdog window is visible');
+  if (image.isEmpty()) throw new Error('the capture came back empty; make sure the CactusCode window is visible');
   return image.toPNG();
 }

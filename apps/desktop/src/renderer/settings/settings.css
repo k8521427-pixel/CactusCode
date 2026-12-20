@@ -1,42 +1,42 @@
 /* Lazy settings structure only. The unlayered desktop visual layer owns all
    color, typography, density, radii, states, and elevation. */
 @layer settings-base {
-  .mixdog-settings {
+  .cactuscode-settings {
     display: grid;
     overflow: hidden;
   }
-  .mixdog-settings button {
+  .cactuscode-settings button {
     color: inherit;
     font: inherit;
   }
-  .mixdog-settings__panel {
+  .cactuscode-settings__panel {
     min-width: 0;
     min-height: 0;
     display: flex;
     flex-direction: column;
     overflow: hidden;
   }
-  .mixdog-settings__header {
+  .cactuscode-settings__header {
     display: flex;
     align-items: center;
     justify-content: space-between;
   }
-  .mixdog-settings__header-title {
+  .cactuscode-settings__header-title {
     min-width: 0;
     display: flex;
     align-items: center;
   }
-  .mixdog-settings__close {
+  .cactuscode-settings__close {
     display: grid;
     place-items: center;
     padding: 0;
     border: 0;
     background: transparent;
   }
-  .mixdog-settings__header h1 {
+  .cactuscode-settings__header h1 {
     margin: 0;
   }
-  .mixdog-settings__body {
+  .cactuscode-settings__body {
     display: flex;
     flex-direction: column;
     overflow-y: auto;
@@ -44,14 +44,14 @@
   .settings-group-body {
     overflow: hidden;
   }
-  .mixdog-settings__row,
+  .cactuscode-settings__row,
   .settings-form-row,
   .settings-resource {
     width: 100%;
     display: flex;
     align-items: center;
   }
-  .mixdog-settings__copy,
+  .cactuscode-settings__copy,
   .settings-form-row > div:first-child {
     min-width: 0;
     flex: 1;
@@ -321,27 +321,27 @@
    corrections must live outside settings-base. Inside the layer the gate
    content stayed a flex row and .capability-settings-content shrank to
    fit-content (~512px), leaving a dead right margin. */
-.mixdog-settings__category-stage .pane-surface-gate,
-.command-surface .mixdog-settings__body > .pane-surface-gate {
+.cactuscode-settings__category-stage .pane-surface-gate,
+.command-surface .cactuscode-settings__body > .pane-surface-gate {
   min-height: 100%;
   overflow: visible;
   background: transparent;
 }
-.mixdog-settings__category-stage .pane-surface-gate > .pane-surface-gate-content,
-.command-surface .mixdog-settings__body > .pane-surface-gate > .pane-surface-gate-content {
+.cactuscode-settings__category-stage .pane-surface-gate > .pane-surface-gate-content,
+.command-surface .cactuscode-settings__body > .pane-surface-gate > .pane-surface-gate-content {
   height: auto;
   min-height: 100%;
   display: block;
 }
-/* Two classes, so the frame outranks the desktop layer's `.mixdog-settings`
+/* Two classes, so the frame outranks the desktop layer's `.cactuscode-settings`
    whichever order this lazy sheet and desktop.css end up in. */
-.mixdog-settings.mixdog-settings-v2 {
+.cactuscode-settings.cactuscode-settings-v2 {
   width: min(980px, calc(100vw - 32px));
   /* Grows with the window, but stops at 760. */
   height: min(760px, var(--settings-panel-height));
   grid-template-columns: 240px minmax(0, 1fr);
 }
-.mixdog-settings__rail {
+.cactuscode-settings__rail {
   min-width: 0;
   min-height: 0;
   display: flex;
@@ -357,23 +357,23 @@
 }
 /* The settings nav sits one band step under the page and keeps one hairline
    against it. */
-:root .mixdog-settings__rail {
+:root .cactuscode-settings__rail {
   border-right: var(--mx-hairline) solid var(--mx-border-muted);
   background: var(--mx-window-band);
 }
-.mixdog-settings__rail nav {
+.cactuscode-settings__rail nav {
   min-height: 0;
   flex: 1;
   overflow-y: auto;
 }
-.mixdog-settings__rail-group {
+.cactuscode-settings__rail-group {
   display: grid;
   gap: 4px;
   /* Single evenly spaced run: no headings, no block gaps — every row sits on
      the same 4px rhythm. */
   margin-bottom: 0;
 }
-.mixdog-settings__rail-group button {
+.cactuscode-settings__rail-group button {
   width: 100%;
   /* A long translated name wraps inside its own highlight instead of running
      onto the next category. */
@@ -397,21 +397,21 @@
     background-color var(--mx-motion-ink),
     box-shadow var(--mx-motion-ink);
 }
-.mixdog-settings__rail-group button:hover {
+.cactuscode-settings__rail-group button:hover {
   color: var(--mx-text);
   background: var(--mx-hover);
 }
-.mixdog-settings__rail-group button.active {
+.cactuscode-settings__rail-group button.active {
   color: var(--mx-text);
   background: var(--mx-pressed);
   box-shadow: none;
   font-weight: var(--mx-weight-medium);
 }
 /* Remote settings: "This device" and "● PC name" groups, each with a header. */
-.mixdog-settings__rail-group + .mixdog-settings__rail-group {
+.cactuscode-settings__rail-group + .cactuscode-settings__rail-group {
   margin-top: 14px;
 }
-.mixdog-settings__rail-group-label {
+.cactuscode-settings__rail-group-label {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -423,21 +423,21 @@
 }
 /* Section heading inside the PC's run of pages (Basics, AI behavior, …): the
    app's rail group label (--mx-rail-label-*, 01-tokens.css). */
-.mixdog-settings__rail-section {
+.cactuscode-settings__rail-section {
   padding: 10px 10px 2px;
   color: var(--mx-rail-label-ink);
   font-size: var(--mx-rail-label-size);
   font-weight: var(--mx-rail-label-weight);
   line-height: var(--mx-line-ui);
 }
-.mixdog-settings__rail-section:first-child {
+.cactuscode-settings__rail-section:first-child {
   padding-top: 0;
 }
-.mixdog-settings__rail-group-label .remote-pc-label-name {
+.cactuscode-settings__rail-group-label .remote-pc-label-name {
   color: var(--mx-text);
 }
 /* Page title badge: where this page's values apply. */
-.mixdog-settings__where {
+.cactuscode-settings__where {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -449,13 +449,13 @@
   font-size: var(--mx-font-meta);
   font-weight: var(--mx-weight-regular);
 }
-.mixdog-settings__rail-group button svg {
+.cactuscode-settings__rail-group button svg {
   color: inherit;
 }
-.mixdog-settings__rail-group button.active svg {
+.cactuscode-settings__rail-group button.active svg {
   color: var(--mx-icon);
 }
-.mixdog-settings__rail footer {
+.cactuscode-settings__rail footer {
   display: grid;
   gap: 4px;
   padding: 12px 10px 0;
@@ -464,11 +464,11 @@
   font-size: var(--mx-font-meta);
   line-height: var(--mx-line-meta);
 }
-.mixdog-settings__rail footer strong {
+.cactuscode-settings__rail footer strong {
   color: var(--mx-text-muted);
   font-weight: var(--mx-weight-semibold);
 }
-.mixdog-settings-v2 .mixdog-settings__header {
+.cactuscode-settings-v2 .cactuscode-settings__header {
   height: 64px;
   min-height: 64px;
   flex-basis: 64px;
@@ -476,7 +476,7 @@
      one line; the body starts right under the header instead of a 28px gap. */
   padding-inline: 40px 20px;
 }
-.mixdog-settings-v2 .mixdog-settings__body {
+.cactuscode-settings-v2 .cactuscode-settings__body {
   gap: 28px;
   padding: 8px 40px 40px;
   overflow-x: hidden;
@@ -487,53 +487,53 @@
    column — without it every group heading glues onto the previous card. */
 /* The stage must also stay a NON-shrinking, unclipped flow child, or the
    body viewport swallows the overflow and kills body scrolling. */
-.mixdog-settings__category-stage {
+.cactuscode-settings__category-stage {
   flex: 0 0 auto;
   min-height: min-content;
   overflow: visible;
 }
-.mixdog-settings__category-stage .capability-settings-content,
-.command-surface .mixdog-settings__body .capability-settings-content {
+.cactuscode-settings__category-stage .capability-settings-content,
+.command-surface .cactuscode-settings__body .capability-settings-content {
   min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 28px;
 }
 /* Command-surface capability panes keep their wider 36px rhythm
-   (desktop.css: .command-surface .mixdog-settings__body { gap: 36px }). */
-.command-surface .mixdog-settings__body .capability-settings-content {
+   (desktop.css: .command-surface .cactuscode-settings__body { gap: 36px }). */
+.command-surface .cactuscode-settings__body .capability-settings-content {
   gap: 36px;
 }
-.mixdog-settings-v2 .settings-group {
+.cactuscode-settings-v2 .settings-group {
   min-width: 0;
   min-height: min-content;
   flex: 0 0 auto;
   margin: 0;
   overflow: visible;
 }
-.mixdog-settings-v2 .settings-group + .settings-group {
+.cactuscode-settings-v2 .settings-group + .settings-group {
   margin-top: 0;
 }
-.mixdog-settings-v2 .settings-group-body {
+.cactuscode-settings-v2 .settings-group-body {
   min-width: 0;
   overflow: visible;
 }
 /* Resource tags (Output style, Providers, Skills, MCP…) sit to the RIGHT of
    the name, matching the provider account
    rows. The name yields with an ellipsis; the badge never wraps under it. */
-.mixdog-settings-v2 .settings-resource-title {
+.cactuscode-settings-v2 .settings-resource-title {
   flex-wrap: nowrap;
   align-items: center;
   column-gap: 8px;
 }
-.mixdog-settings-v2 .settings-resource-title b {
+.cactuscode-settings-v2 .settings-resource-title b {
   min-width: 0;
   flex: 0 1 auto;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.mixdog-settings-v2 .settings-resource-title > .settings-status {
+.cactuscode-settings-v2 .settings-resource-title > .settings-status {
   flex: none;
 }
 .settings-empty-list {
@@ -543,14 +543,14 @@
 /* Compact settings replaces the window — a SCREEN, not a popup — so the
    in-app X swaps to a back arrow in that state only. Same button, same close-and-return semantics; the
    floating popup card and the mobile sheet keep the X. */
-.mixdog-settings__close .mixdog-settings__close-back {
+.cactuscode-settings__close .cactuscode-settings__close-back {
   display: none;
 }
 @media (max-width: 760px), (max-height: 680px) {
-  .mixdog-settings__close .mixdog-settings__close-x {
+  .cactuscode-settings__close .cactuscode-settings__close-x {
     display: none;
   }
-  .mixdog-settings__close .mixdog-settings__close-back {
+  .cactuscode-settings__close .cactuscode-settings__close-back {
     display: block;
   }
 }
@@ -562,13 +562,13 @@
    Only the settings sheet does this: the other panels are rounded cards that
    keep their margins, or a short window cut them off at its bottom edge. */
 @media (max-width: 760px), (max-height: 680px) {
-  .mixdog-settings-layer:has(> .mixdog-settings-v2) {
+  .cactuscode-settings-layer:has(> .cactuscode-settings-v2) {
     --settings-layer-safe-top: env(titlebar-area-height, 0px);
     --settings-layer-safe-bottom: 0px;
     place-items: stretch;
     padding: 0;
   }
-  .mixdog-settings.mixdog-settings-v2 {
+  .cactuscode-settings.cactuscode-settings-v2 {
     width: 100vw;
     height: var(--vvh, 100vh);
     max-width: none;
@@ -576,35 +576,35 @@
     border-radius: 0;
     box-shadow: none;
   }
-  .mixdog-settings__rail {
+  .cactuscode-settings__rail {
     padding-top: calc(var(--settings-layer-safe-top, 0px) + 12px);
   }
-  .mixdog-settings-v2 .mixdog-settings__header {
+  .cactuscode-settings-v2 .cactuscode-settings__header {
     height: 52px;
     min-height: 52px;
     flex-basis: 52px;
     box-sizing: content-box;
     padding: var(--settings-layer-safe-top, 0px) 20px 0 32px;
   }
-  .mixdog-settings-v2 .mixdog-settings__body {
+  .cactuscode-settings-v2 .cactuscode-settings__body {
     padding: 8px 32px calc(32px + env(safe-area-inset-bottom, 0px));
   }
 }
 
 @media (max-width: 760px) {
-  .mixdog-settings.mixdog-settings-v2 {
+  .cactuscode-settings.cactuscode-settings-v2 {
     grid-template-columns: 200px minmax(0, 1fr);
   }
-  .mixdog-settings__rail {
+  .cactuscode-settings__rail {
     padding-right: 10px;
     padding-bottom: 12px;
     padding-left: 10px;
   }
-  .mixdog-settings-v2 .mixdog-settings__header {
+  .cactuscode-settings-v2 .cactuscode-settings__header {
     padding-right: 12px;
     padding-left: 20px;
   }
-  .mixdog-settings-v2 .mixdog-settings__body {
+  .cactuscode-settings-v2 .cactuscode-settings__body {
     padding: 8px 20px calc(32px + env(safe-area-inset-bottom, 0px));
   }
 }
@@ -612,11 +612,11 @@
 /* Very narrow DESKTOP window: use the main 48px Activity Bar grammar rather
    than spending 200px on labels. */
 @media (max-width: 640px) {
-  .mixdog-settings.mixdog-settings-v2 {
+  .cactuscode-settings.cactuscode-settings-v2 {
     --settings-narrow-value-column: minmax(0, 45%);
     grid-template-columns: 48px minmax(0, 1fr);
   }
-  .mixdog-settings__rail {
+  .cactuscode-settings__rail {
     align-items: stretch;
     padding-right: 0;
     padding-bottom: 8px;
@@ -625,23 +625,23 @@
     color: var(--mx-text-faint);
     background: var(--mx-window-band);
   }
-  .mixdog-settings__rail nav {
+  .cactuscode-settings__rail nav {
     overflow-x: hidden;
     scrollbar-width: none;
   }
-  .mixdog-settings__rail nav::-webkit-scrollbar {
+  .cactuscode-settings__rail nav::-webkit-scrollbar {
     display: none;
   }
-  .mixdog-settings__rail-group {
+  .cactuscode-settings__rail-group {
     display: grid;
     justify-items: start;
     gap: 0;
   }
-  .mixdog-settings__rail-group-label,
-  .mixdog-settings__rail-section {
+  .cactuscode-settings__rail-group-label,
+  .cactuscode-settings__rail-section {
     display: none;
   }
-  .mixdog-settings__rail-group button {
+  .cactuscode-settings__rail-group button {
     position: relative;
     width: 47px;
     min-width: 47px;
@@ -655,18 +655,18 @@
     background: transparent;
     box-shadow: none;
   }
-  .mixdog-settings__rail-group button:hover,
-  .mixdog-settings__rail-group button:focus-visible {
+  .cactuscode-settings__rail-group button:hover,
+  .cactuscode-settings__rail-group button:focus-visible {
     color: var(--mx-text);
     background: var(--mx-hover);
     outline: 0;
   }
-  .mixdog-settings__rail-group button.active {
+  .cactuscode-settings__rail-group button.active {
     color: var(--mx-text);
     background: transparent;
     box-shadow: none;
   }
-  .mixdog-settings__rail-group button::before {
+  .cactuscode-settings__rail-group button::before {
     content: "";
     position: absolute;
     inset: 0 auto 0 0;
@@ -678,44 +678,44 @@
       opacity var(--mx-motion-ink),
       transform var(--mx-motion-base) var(--mx-ease-emphasized);
   }
-  .mixdog-settings__rail-group button.active::before {
+  .cactuscode-settings__rail-group button.active::before {
     opacity: 1;
     transform: scaleY(1);
   }
-  .mixdog-settings__rail-group button span {
+  .cactuscode-settings__rail-group button span {
     display: none;
   }
-  .mixdog-settings__rail-group button svg {
+  .cactuscode-settings__rail-group button svg {
     width: 24px;
     height: 24px;
   }
-  .mixdog-settings-v2 .mixdog-settings__close {
+  .cactuscode-settings-v2 .cactuscode-settings__close {
     width: 40px;
     height: 40px;
     flex-basis: 40px;
   }
-  .mixdog-settings-v2 .mixdog-settings__body {
+  .cactuscode-settings-v2 .cactuscode-settings__body {
     padding: 20px 16px calc(32px + env(safe-area-inset-bottom, 0px));
   }
-  .mixdog-settings-v2 .settings-group-body {
+  .cactuscode-settings-v2 .settings-group-body {
     padding-inline: 14px;
   }
-  .mixdog-settings-v2 .mixdog-settings__row,
-  .mixdog-settings-v2 .settings-form-row,
-  .mixdog-settings-v2 .settings-resource {
+  .cactuscode-settings-v2 .cactuscode-settings__row,
+  .cactuscode-settings-v2 .settings-form-row,
+  .cactuscode-settings-v2 .settings-resource {
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--settings-narrow-value-column);
     align-items: center;
     column-gap: 12px;
   }
-  .mixdog-settings__row-title {
+  .cactuscode-settings__row-title {
     display: block;
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .mixdog-settings__copy,
+  .cactuscode-settings__copy,
   .settings-form-row > div:first-child,
   .settings-resource > div:first-child {
     width: 100%;
@@ -795,35 +795,35 @@
   }
   /* A narrow phone gives a picker row and the proxy rows their own lines: the
      label and its description over the full width, the control under them. */
-  html[data-mixdog-mobile-tabs]
-    .mixdog-settings-v2
-    .mixdog-settings__row:is(:has(> .settings-row-control :is(.mx-select-root, select)), .network-proxy-row) {
+  html[data-cactuscode-mobile-tabs]
+    .cactuscode-settings-v2
+    .cactuscode-settings__row:is(:has(> .settings-row-control :is(.mx-select-root, select)), .network-proxy-row) {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 8px;
   }
-  html[data-mixdog-mobile-tabs]
-    .mixdog-settings-v2
-    .mixdog-settings__row:is(:has(> .settings-row-control :is(.mx-select-root, select)), .network-proxy-row)
+  html[data-cactuscode-mobile-tabs]
+    .cactuscode-settings-v2
+    .cactuscode-settings__row:is(:has(> .settings-row-control :is(.mx-select-root, select)), .network-proxy-row)
     > .settings-row-control {
     justify-content: flex-start;
   }
-  html[data-mixdog-mobile-tabs]
-    .mixdog-settings-v2
-    .mixdog-settings__row:has(> .settings-row-control :is(.mx-select-root, select))
+  html[data-cactuscode-mobile-tabs]
+    .cactuscode-settings-v2
+    .cactuscode-settings__row:has(> .settings-row-control :is(.mx-select-root, select))
     :is(.mx-select-root, .network-proxy-select) {
     width: 100%;
   }
   /* So does an entry with buttons of its own: the field and its buttons share
      the line under the label instead of stacking beside it, at the field's
      height. */
-  html[data-mixdog-mobile-tabs]
-    .mixdog-settings-v2
+  html[data-cactuscode-mobile-tabs]
+    .cactuscode-settings-v2
     .settings-form-row:has(> .settings-form-controls > .settings-action) {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 8px;
   }
-  html[data-mixdog-mobile-tabs]
-    .mixdog-settings-v2
+  html[data-cactuscode-mobile-tabs]
+    .cactuscode-settings-v2
     .settings-form-row:has(> .settings-form-controls > .settings-action)
     > .settings-form-controls {
     grid-auto-columns: max-content;
@@ -831,55 +831,55 @@
     align-items: stretch;
   }
 }
-html[data-mixdog-mobile-tabs] :is(.network-proxy-select, .network-proxy-button) {
+html[data-cactuscode-mobile-tabs] :is(.network-proxy-select, .network-proxy-button) {
   height: var(--mx-touch);
 }
 /* Phone Settings sheet: the page clears the notch on both sides in landscape.
    One screen at a time (SettingsView: data-settings-view): the header over the
    named category list, or over the page a row opened. */
-html[data-mixdog-mobile-tabs] .mixdog-settings.mixdog-settings-v2 {
+html[data-cactuscode-mobile-tabs] .cactuscode-settings.cactuscode-settings-v2 {
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
   padding-right: env(safe-area-inset-right, 0px);
   padding-left: env(safe-area-inset-left, 0px);
 }
-html[data-mixdog-mobile-tabs] .mixdog-settings-v2[data-settings-view="list"] .mixdog-settings__panel {
+html[data-cactuscode-mobile-tabs] .cactuscode-settings-v2[data-settings-view="list"] .cactuscode-settings__panel {
   grid-row: 1;
 }
-html[data-mixdog-mobile-tabs] .mixdog-settings-v2[data-settings-view="list"] .mixdog-settings__rail {
+html[data-cactuscode-mobile-tabs] .cactuscode-settings-v2[data-settings-view="list"] .cactuscode-settings__rail {
   grid-row: 2;
 }
-html[data-mixdog-mobile-tabs] .mixdog-settings-v2[data-settings-view="page"] .mixdog-settings__panel {
+html[data-cactuscode-mobile-tabs] .cactuscode-settings-v2[data-settings-view="page"] .cactuscode-settings__panel {
   grid-row: 1 / -1;
 }
-html[data-mixdog-mobile-tabs] .mixdog-settings-v2[data-settings-view="list"] .mixdog-settings__body,
-html[data-mixdog-mobile-tabs] .mixdog-settings-v2[data-settings-view="page"] .mixdog-settings__rail {
+html[data-cactuscode-mobile-tabs] .cactuscode-settings-v2[data-settings-view="list"] .cactuscode-settings__body,
+html[data-cactuscode-mobile-tabs] .cactuscode-settings-v2[data-settings-view="page"] .cactuscode-settings__rail {
   display: none;
 }
 /* The list: each section is a rounded plate of named rows, drawn like the
    page's own cards, and its last row stops above the home indicator. */
-html[data-mixdog-mobile-tabs] .mixdog-settings-v2 .mixdog-settings__rail {
+html[data-cactuscode-mobile-tabs] .cactuscode-settings-v2 .cactuscode-settings__rail {
   padding: 0 16px calc(env(safe-area-inset-bottom, 0px) + 16px);
   border-right: 0;
   color: var(--mx-text);
   background: transparent;
 }
-html[data-mixdog-mobile-tabs] .mixdog-settings-v2 .mixdog-settings__rail-group {
+html[data-cactuscode-mobile-tabs] .cactuscode-settings-v2 .cactuscode-settings__rail-group {
   justify-items: stretch;
 }
-html[data-mixdog-mobile-tabs]
-  .mixdog-settings-v2
-  :is(.mixdog-settings__rail-group-label, .mixdog-settings__rail-section) {
+html[data-cactuscode-mobile-tabs]
+  .cactuscode-settings-v2
+  :is(.cactuscode-settings__rail-group-label, .cactuscode-settings__rail-section) {
   display: flex;
   align-items: center;
   gap: 7px;
   padding: 20px 4px 8px;
 }
-html[data-mixdog-mobile-tabs] .mixdog-settings-v2 .mixdog-settings__rail-group-label + .mixdog-settings__rail-section,
-html[data-mixdog-mobile-tabs] .mixdog-settings-v2 .mixdog-settings__rail-group:first-child > :first-child {
+html[data-cactuscode-mobile-tabs] .cactuscode-settings-v2 .cactuscode-settings__rail-group-label + .cactuscode-settings__rail-section,
+html[data-cactuscode-mobile-tabs] .cactuscode-settings-v2 .cactuscode-settings__rail-group:first-child > :first-child {
   padding-top: 8px;
 }
-html[data-mixdog-mobile-tabs] .mixdog-settings-v2 .mixdog-settings__rail-group button {
+html[data-cactuscode-mobile-tabs] .cactuscode-settings-v2 .cactuscode-settings__rail-group button {
   position: relative;
   width: 100%;
   min-width: 0;
@@ -896,47 +896,47 @@ html[data-mixdog-mobile-tabs] .mixdog-settings-v2 .mixdog-settings__rail-group b
   font-weight: var(--mx-weight-regular);
 }
 /* Rows of one section share their seam. */
-html[data-mixdog-mobile-tabs] .mixdog-settings-v2 .mixdog-settings__rail-group button + button {
+html[data-cactuscode-mobile-tabs] .cactuscode-settings-v2 .cactuscode-settings__rail-group button + button {
   margin-top: calc(-1 * var(--mx-hairline));
 }
-html[data-mixdog-mobile-tabs]
-  .mixdog-settings-v2
-  :is(.mixdog-settings__rail-group-label, .mixdog-settings__rail-section)
+html[data-cactuscode-mobile-tabs]
+  .cactuscode-settings-v2
+  :is(.cactuscode-settings__rail-group-label, .cactuscode-settings__rail-section)
   + button {
   border-top-left-radius: var(--mx-radius-lg);
   border-top-right-radius: var(--mx-radius-lg);
 }
-html[data-mixdog-mobile-tabs]
-  .mixdog-settings-v2
-  .mixdog-settings__rail-group
-  button:is(:last-child, :has(+ :is(.mixdog-settings__rail-group-label, .mixdog-settings__rail-section))) {
+html[data-cactuscode-mobile-tabs]
+  .cactuscode-settings-v2
+  .cactuscode-settings__rail-group
+  button:is(:last-child, :has(+ :is(.cactuscode-settings__rail-group-label, .cactuscode-settings__rail-section))) {
   border-bottom-left-radius: var(--mx-radius-lg);
   border-bottom-right-radius: var(--mx-radius-lg);
 }
-html[data-mixdog-mobile-tabs] .mixdog-settings-v2 .mixdog-settings__rail-group button:active {
+html[data-cactuscode-mobile-tabs] .cactuscode-settings-v2 .cactuscode-settings__rail-group button:active {
   background: var(--mx-pressed);
 }
-html[data-mixdog-mobile-tabs] .mixdog-settings-v2 .mixdog-settings__rail-group button:focus-visible {
+html[data-cactuscode-mobile-tabs] .cactuscode-settings-v2 .cactuscode-settings__rail-group button:focus-visible {
   outline: 2px solid var(--mx-focus);
   outline-offset: -2px;
 }
-html[data-mixdog-mobile-tabs] .mixdog-settings-v2 .mixdog-settings__rail-group button span {
+html[data-cactuscode-mobile-tabs] .cactuscode-settings-v2 .cactuscode-settings__rail-group button span {
   min-width: 0;
   flex: 1 1 auto;
   display: block;
   overflow-wrap: anywhere;
 }
-html[data-mixdog-mobile-tabs] .mixdog-settings-v2 .mixdog-settings__rail-group button svg {
+html[data-cactuscode-mobile-tabs] .cactuscode-settings-v2 .cactuscode-settings__rail-group button svg {
   flex: none;
   width: 20px;
   height: 20px;
   color: var(--mx-icon-muted);
 }
 /* A row opens its page: the chevron says so. */
-html[data-mixdog-mobile-tabs] .mixdog-settings-v2 .mixdog-settings__rail-group button::before {
+html[data-cactuscode-mobile-tabs] .cactuscode-settings-v2 .cactuscode-settings__rail-group button::before {
   content: none;
 }
-html[data-mixdog-mobile-tabs] .mixdog-settings-v2 .mixdog-settings__rail-group button::after {
+html[data-cactuscode-mobile-tabs] .cactuscode-settings-v2 .cactuscode-settings__rail-group button::after {
   content: "";
   flex: none;
   width: 7px;
@@ -950,27 +950,27 @@ html[data-mixdog-mobile-tabs] .mixdog-settings-v2 .mixdog-settings__rail-group b
 /* The back arrow leads the header, where a phone puts back. A page title
    wraps instead of cutting, and the device badge takes the next line when the
    two do not fit one. */
-html[data-mixdog-mobile-tabs] .mixdog-settings-v2 .mixdog-settings__header {
+html[data-cactuscode-mobile-tabs] .cactuscode-settings-v2 .cactuscode-settings__header {
   height: auto;
   flex-basis: auto;
   justify-content: flex-start;
   gap: 4px;
   padding-inline: 4px 16px;
 }
-html[data-mixdog-mobile-tabs] .mixdog-settings-v2 .mixdog-settings__close {
+html[data-cactuscode-mobile-tabs] .cactuscode-settings-v2 .cactuscode-settings__close {
   order: -1;
 }
-html[data-mixdog-mobile-tabs] .mixdog-settings-v2 .mixdog-settings__header-title {
+html[data-cactuscode-mobile-tabs] .cactuscode-settings-v2 .cactuscode-settings__header-title {
   flex-wrap: wrap;
   row-gap: 6px;
   padding-block: 6px;
 }
-html[data-mixdog-mobile-tabs] .mixdog-settings-v2 .mixdog-settings__header h1 {
+html[data-cactuscode-mobile-tabs] .cactuscode-settings-v2 .cactuscode-settings__header h1 {
   white-space: normal;
   overflow-wrap: anywhere;
 }
 /* A resource's description reads over two lines before it is cut. */
-html[data-mixdog-mobile-tabs] .mixdog-settings-v2 .settings-resource-meta {
+html[data-cactuscode-mobile-tabs] .cactuscode-settings-v2 .settings-resource-meta {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -1680,22 +1680,22 @@ html[data-mixdog-mobile-tabs] .mixdog-settings-v2 .settings-resource-meta {
 }
 
 /* Phone: touch-size connection controls, 16px dialog inset, stacked QR. */
-html[data-mixdog-mobile-tabs] .conn-btn {
+html[data-cactuscode-mobile-tabs] .conn-btn {
   height: auto;
   min-height: var(--mx-touch);
 }
-html[data-mixdog-mobile-tabs] .conn-btn--icon {
+html[data-cactuscode-mobile-tabs] .conn-btn--icon {
   width: var(--mx-touch);
   min-width: var(--mx-touch);
   height: var(--mx-touch);
 }
-html[data-mixdog-mobile-tabs] .conn-dialog {
+html[data-cactuscode-mobile-tabs] .conn-dialog {
   padding: var(--mx-dialog-inset);
 }
-html[data-mixdog-mobile-tabs] .conn-body {
+html[data-cactuscode-mobile-tabs] .conn-body {
   height: auto;
 }
-html[data-mixdog-mobile-tabs] .conn-qr-row {
+html[data-cactuscode-mobile-tabs] .conn-qr-row {
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: 16px;
@@ -1781,10 +1781,10 @@ html[data-mixdog-mobile-tabs] .conn-qr-row {
   justify-self: stretch;
   justify-content: flex-start;
 }
-html[data-mixdog-mobile-tabs] .settings-vertex-key {
+html[data-cactuscode-mobile-tabs] .settings-vertex-key {
   justify-items: stretch;
 }
-html[data-mixdog-mobile-tabs] .settings-vertex-key > .settings-select.mx-select-root {
+html[data-cactuscode-mobile-tabs] .settings-vertex-key > .settings-select.mx-select-root {
   justify-self: start;
 }
 .ssh-providers-select.settings-select.mx-select-root {
@@ -2019,7 +2019,7 @@ html[data-mixdog-mobile-tabs] .settings-vertex-key > .settings-select.mx-select-
 }
 
 /* Settings › Notifications: device picker and row descriptions. */
-.mixdog-settings__row-desc {
+.cactuscode-settings__row-desc {
   display: block;
   margin-top: 2px;
   color: var(--mx-text-muted);
@@ -2028,17 +2028,17 @@ html[data-mixdog-mobile-tabs] .settings-vertex-key > .settings-select.mx-select-
 }
 /* Korean wraps between words, not inside one. `break-word` on the sheet:
    `anywhere` would shrink every box's minimum width to one letter. */
-.mixdog-settings:lang(ko) {
+.cactuscode-settings:lang(ko) {
   word-break: keep-all;
   overflow-wrap: break-word;
 }
-.mixdog-settings__row-desc:lang(ko) {
+.cactuscode-settings__row-desc:lang(ko) {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
 /* Settings › General › Sessions: the irreversible-delete line and the
    exemptions note under the group card. */
-.mixdog-settings__row-desc.session-retention-warning {
+.cactuscode-settings__row-desc.session-retention-warning {
   color: var(--mx-warning);
 }
 /* Settings › Browser › Site permissions: the sites with a setting of their
@@ -2049,7 +2049,7 @@ html[data-mixdog-mobile-tabs] .settings-vertex-key > .settings-select.mx-select-
   list-style: none;
   border-top: 1px solid var(--mx-border-muted);
 }
-.browser-permission-sites > li .mixdog-settings__row-title {
+.browser-permission-sites > li .cactuscode-settings__row-title {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

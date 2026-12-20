@@ -5,11 +5,11 @@ import { JSDOM } from 'jsdom';
 import { easedAt, installHeightMotion, MOTION_MS } from './test-support/height-motion.mjs';
 
 // react-dom decides at import time whether a DOM exists, so the globals come first.
-const dom = new JSDOM('<!doctype html><div id="root"></div>', { url: 'https://mixdog.test/', pretendToBeVisual: true });
+const dom = new JSDOM('<!doctype html><div id="root"></div>', { url: 'https://cactuscode.test/', pretendToBeVisual: true });
 dom.window.Element.prototype.scrollIntoView = () => {};
 dom.window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
 const decisions = [];
-dom.window.mixdogDesktop = {
+dom.window.cactuscodeDesktop = {
   resolveToolApprovalForSession: async (_session, _id, decision) => {
     decisions.push(decision);
     return true;
@@ -565,8 +565,8 @@ async function coreSession(threads) {
 /** This device's answers reach `core` as the desktop sends them (capability-route `resolveToolApproval`): to the request whose
  *  card the pane shows, through `thread/approval/answer`. Returns the restore. */
 function answerThrough(core) {
-  const original = dom.window.mixdogDesktop.resolveToolApprovalForSession;
-  dom.window.mixdogDesktop.resolveToolApprovalForSession = async (_sessionId, id, decision) => {
+  const original = dom.window.cactuscodeDesktop.resolveToolApprovalForSession;
+  dom.window.cactuscodeDesktop.resolveToolApprovalForSession = async (_sessionId, id, decision) => {
     decisions.push(decision);
     const asked = core.client.pendingServerRequests().find((request) => request.params.card?.id === id);
     if (!asked) return false;
@@ -578,7 +578,7 @@ function answerThrough(core) {
     return answered?.accepted === true;
   };
   return () => {
-    dom.window.mixdogDesktop.resolveToolApprovalForSession = original;
+    dom.window.cactuscodeDesktop.resolveToolApprovalForSession = original;
   };
 }
 
@@ -799,7 +799,7 @@ test('with a core whose result carries no answer, a reply-only answer shows its 
 
 test('on a narrow layout, an answer from a device with a long name has the header and rows of its record', async () => {
   const root = dom.window.document.documentElement;
-  root.setAttribute('data-mixdog-mobile-tabs', '');
+  root.setAttribute('data-cactuscode-mobile-tabs', '');
   const core = await coreSession(['lead']);
   await core.snapshot('lead');
   await core.feed('lead', 'item/completed', { turnId: T, item: askCall('c1', twoQuestions) });
@@ -818,7 +818,7 @@ test('on a narrow layout, an answer from a device with a long name has the heade
     await core.feed('lead', 'item/completed', { turnId: T, item: askCall('c1', twoQuestions, PICKED_A) });
     assert.deepEqual(await view(), held);
   } finally {
-    root.removeAttribute('data-mixdog-mobile-tabs');
+    root.removeAttribute('data-cactuscode-mobile-tabs');
     await ui.done();
     await core.close();
   }

@@ -26,7 +26,7 @@
 }
 /* Light band: the theme's dark ink at 65%. The mirrored 50% sat at exactly
    3.0:1 on paper — the floor for icons — while dark's rail reads 5.3:1. */
-:root[data-mixdog-theme="light"] .activity-rail {
+:root[data-cactuscode-theme="light"] .activity-rail {
   color: color-mix(in srgb, var(--mx-text) 65%, transparent);
 }
 /* Glyph and cell measured against VS Code on the same screen: a 44px cell pitch. The glyph steps down from the 24px
@@ -340,7 +340,7 @@
 }
 /* Paper: the navigation panel shares the reading canvas tone; only the
    titlebar and rail keep the darker frame band. */
-:root[data-mixdog-theme="light"] .workbench-side-panel[data-side="left"] {
+:root[data-cactuscode-theme="light"] .workbench-side-panel[data-side="left"] {
   background: var(--mx-workspace-sheet);
 }
 .workbench-side-panel-content {

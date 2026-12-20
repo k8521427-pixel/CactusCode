@@ -7,7 +7,7 @@ import { installTestDom } from '../test-support/test-dom.mjs';
 
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'Event', 'CustomEvent'],
   actEnvironment: false,
 });
@@ -21,7 +21,7 @@ window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventL
 const calls = [];
 const opened = [];
 let handlers = {};
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   setTitleBarDimmed() {},
   rendererDiagnostic() {},
   openExternal: async (url) => {

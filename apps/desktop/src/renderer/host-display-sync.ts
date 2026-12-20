@@ -9,7 +9,7 @@ import { isRemoteBrowserRenderer } from './remote-ui-projection';
 type HostDisplayApi = Pick<Partial<DesktopApi>, 'readHostDisplayPreferences' | 'subscribeSettingsChanged'>;
 
 /** Fired on window after the host's theme replaced this device's. */
-export const HOST_DISPLAY_ADOPTED_EVENT = 'mixdog:host-display-adopted';
+export const HOST_DISPLAY_ADOPTED_EVENT = 'cactuscode:host-display-adopted';
 
 /** Apply the host's choice for every setting this device has no choice of its own for. */
 export function applyHostDisplayPreferences(value: unknown, reload: () => void = () => window.location.reload()): void {
@@ -32,7 +32,7 @@ export async function followHostDisplay(api: HostDisplayApi, reload?: () => void
 }
 
 export function installHostDisplaySync(
-  api: HostDisplayApi | undefined = window.mixdogDesktop,
+  api: HostDisplayApi | undefined = window.cactuscodeDesktop,
   reload?: () => void
 ): () => void {
   // Only the remote shim carries the read; Electron windows keep their own choice.

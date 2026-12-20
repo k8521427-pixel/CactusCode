@@ -3,7 +3,7 @@ import { stripInjectedBlocks } from './core-src/runtime/shared/injected-display-
 const DEFAULT_SESSION_TITLE = 'Untitled session';
 
 const GENERATED_TITLE_NOISE = Object.freeze([
-  /^\[mixdog-runtime\]/i,
+  /^\[cactuscode-runtime\]/i,
   // Same control-row set as session-text: never title from cancel/restart markers.
   /^\[(?:truncated|request interrupted by (?:user(?: for tool use)?|process restart))\]$/i,
   /^a previous model worked on this task and produced the compacted handoff summary below\b/i,

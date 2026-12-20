@@ -10,7 +10,7 @@ export async function probeMouseFocus(guest: WebContents, progress: (message: st
   await guest.executeJavaScript(`(() => {
     const state = { eventAt: 0, trusted: false };
     state.listener = (event) => { state.eventAt = Date.now(); state.trusted = event.isTrusted; };
-    window.__mixdogMouseProbe = state;
+    window.__cactuscodeMouseProbe = state;
     window.addEventListener('mousemove', state.listener, true);
   })()`);
   try {
@@ -18,7 +18,7 @@ export async function probeMouseFocus(guest: WebContents, progress: (message: st
     for (const focus of [false, true, false, true]) {
       await guest.debugger.sendCommand('Emulation.setFocusEmulationEnabled', { enabled: focus });
       for (let index = 0; index < 2; index++) {
-        await guest.executeJavaScript('window.__mixdogMouseProbe.eventAt = 0');
+        await guest.executeJavaScript('window.__cactuscodeMouseProbe.eventAt = 0');
         const started = Date.now();
         await guest.debugger.sendCommand('Input.dispatchMouseEvent', {
           type: 'mouseMoved',
@@ -29,7 +29,7 @@ export async function probeMouseFocus(guest: WebContents, progress: (message: st
         });
         const ackMs = Date.now() - started;
         const event = await guest.executeJavaScript(
-          '({ at: window.__mixdogMouseProbe.eventAt, trusted: window.__mixdogMouseProbe.trusted })'
+          '({ at: window.__cactuscodeMouseProbe.eventAt, trusted: window.__cactuscodeMouseProbe.trusted })'
         );
         assert.ok(event.at >= started, 'the trusted movement must arrive before its acknowledgement');
         assert.equal(event.trusted, true);
@@ -42,8 +42,8 @@ export async function probeMouseFocus(guest: WebContents, progress: (message: st
   } finally {
     await guest.debugger.sendCommand('Emulation.setFocusEmulationEnabled', { enabled: false });
     await guest.executeJavaScript(`(() => {
-      window.removeEventListener('mousemove', window.__mixdogMouseProbe.listener, true);
-      delete window.__mixdogMouseProbe;
+      window.removeEventListener('mousemove', window.__cactuscodeMouseProbe.listener, true);
+      delete window.__cactuscodeMouseProbe;
     })()`);
   }
 }

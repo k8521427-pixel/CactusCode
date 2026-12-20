@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import test from 'node:test';
-import { MIXDOG_INPUT_TRANSPORT_CSHARP } from './native-source.ts';
+import { CACTUSCODE_INPUT_TRANSPORT_CSHARP } from './native-source.ts';
 import { ABORT_CLEANUP_PROGRAM } from './program.ts';
 
 const windows = { skip: process.platform !== 'win32' && 'Windows only', timeout: 30000 };
 
 const fixture =
-  MIXDOG_INPUT_TRANSPORT_CSHARP +
+  CACTUSCODE_INPUT_TRANSPORT_CSHARP +
   `
 public static class TransportFixture {
   static int calls, downs, ups;

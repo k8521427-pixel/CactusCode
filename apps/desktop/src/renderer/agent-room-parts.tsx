@@ -28,7 +28,7 @@ export function useRoomContacts(
   memberNames?: Readonly<Record<string, string>>
 ): { contacts: AgentContact[]; label(id: string): RoomMemberLabel; disabled: ReadonlySet<string> } {
   // Outside a room (a composer, a coding transcript) nothing loads.
-  const { values } = useSidebarReferences(window.mixdogDesktop, CONTACT_KEYS, active, false);
+  const { values } = useSidebarReferences(window.cactuscodeDesktop, CONTACT_KEYS, active, false);
   // A deleted bot (its read-only chat) keeps the name and face it left.
   const archived = useArchivedBotIdentities();
   return useMemo(() => {

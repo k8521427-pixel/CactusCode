@@ -1,0 +1,79 @@
+[
+  {
+    "name": "./lib/common.sh",
+    "symbolType": "module",
+    "isImport": true,
+    "isExported": false,
+    "cactuscodeKind": "import"
+  },
+  {
+    "name": "lib/quoted.sh",
+    "symbolType": "module",
+    "isImport": true,
+    "isExported": false,
+    "cactuscodeKind": "import"
+  },
+  {
+    "name": "./lib/posix.sh",
+    "symbolType": "module",
+    "isImport": true,
+    "isExported": false,
+    "cactuscodeKind": "import"
+  },
+  {
+    "name": "lib/single.sh",
+    "symbolType": "module",
+    "isImport": true,
+    "isExported": false,
+    "cactuscodeKind": "import"
+  },
+  {
+    "name": "usage",
+    "symbolType": "function",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "function"
+  },
+  {
+    "name": "greet",
+    "symbolType": "function",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "function"
+  },
+  {
+    "name": "log_info",
+    "symbolType": "function",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "function"
+  },
+  {
+    "name": "run_pipeline",
+    "symbolType": "function",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "function"
+  },
+  {
+    "name": "main",
+    "symbolType": "function",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "function"
+  },
+  {
+    "name": "nested_wrapper",
+    "symbolType": "function",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "function"
+  },
+  {
+    "name": "inner",
+    "symbolType": "function",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "function"
+  }
+]

@@ -311,9 +311,9 @@ const PREPARERS: Readonly<Record<string, Prepare>> = {
 const RETIRED_OPERATIONS: Readonly<Record<string, string>> = {
   remoteAccessStart:
     'the relay starts at core boot from config (DS 7.2); the explicit activation is remoteAccess/activate',
-  remoteTransportPeerAttach: 'the carrier peer connection runs in mixdog-remote (SPEC R36); there is no peer window',
-  remoteTransportPeerDetach: 'the carrier peer connection runs in mixdog-remote (SPEC R36); there is no peer window',
-  remoteTransportPeerReport: 'the carrier peer connection runs in mixdog-remote (SPEC R36); there is no peer window',
+  remoteTransportPeerAttach: 'the carrier peer connection runs in cactuscode-remote (SPEC R36); there is no peer window',
+  remoteTransportPeerDetach: 'the carrier peer connection runs in cactuscode-remote (SPEC R36); there is no peer window',
+  remoteTransportPeerReport: 'the carrier peer connection runs in cactuscode-remote (SPEC R36); there is no peer window',
   systemProxyAttach: 'the host claim with capabilities.host.systemProxy attaches the resolver (host/claim)',
   systemProxyResolved: 'the host answers the server request host/systemProxy/resolve (host/system-proxy.ts)',
   termDisposeUnder: 'the shared FolderRelease hook disposes the terminals under a removed folder (DS 4.1)',
@@ -501,7 +501,7 @@ export const DELETED_DESKTOP_OPERATIONS: Readonly<Record<string, string>> = {
   browserRemoteFrame:
     'the host role sends it: host/browser/frame, then the picture as an X17 media frame on the host connection (host/browser-view.ts)',
   browserRemoteResolve: "the host role answers the core's host/* requests itself (host/connection.ts)",
-  browserRemoteWebrtcSignal: 'WebRTC runs in mixdog-remote (SPEC R36)',
+  browserRemoteWebrtcSignal: 'WebRTC runs in cactuscode-remote (SPEC R36)',
   gitPathspecChanges: 'no caller (DS 17.2)',
   lspDisposeUnder: 'project/delete and worktree removal dispose the servers inside the core (DS 4.1)',
   modelProxyClaim: 'replaced by server request model/proxy/execute (protocol/model-proxy-relay.ts)',

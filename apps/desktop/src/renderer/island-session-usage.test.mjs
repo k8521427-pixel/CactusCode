@@ -12,7 +12,7 @@ const LEAD = 'lead-session';
 
 function mountProbe(context) {
   context.mock.timers.enable({ apis: ['setTimeout', 'setInterval', 'Date'], now: 1_000_000 });
-  const dom = new JSDOM('<!doctype html><html><body><main></main></body></html>', { url: 'https://mixdog.test/' });
+  const dom = new JSDOM('<!doctype html><html><body><main></main></body></html>', { url: 'https://cactuscode.test/' });
   const original = { window: globalThis.window, document: globalThis.document };
   globalThis.window = dom.window;
   globalThis.document = dom.window.document;
@@ -40,7 +40,7 @@ const snapshot = (turns) => ({ sessionId: LEAD, turns });
 /** A host whose getSessionUsage answers when the test says so. */
 function slowHost(window) {
   const reads = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability(request) {
       if (request.capability !== 'getSessionUsage') return Promise.resolve({ value: [] });
       reads.push(request);
@@ -112,8 +112,8 @@ test('a burst of cues during a read costs one follow-up read, never two reads at
   const reads = slowHost(window);
   let inFlight = 0;
   let most = 0;
-  const invoke = window.mixdogDesktop.invokeCapability;
-  window.mixdogDesktop.invokeCapability = (request) => {
+  const invoke = window.cactuscodeDesktop.invokeCapability;
+  window.cactuscodeDesktop.invokeCapability = (request) => {
     inFlight += 1;
     most = Math.max(most, inFlight);
     const pending = invoke(request);

@@ -12,7 +12,7 @@ const { overrideConfirmAction } = await import('./app-confirm.tsx');
 const { restore } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
   jsdom: {
-    url: 'https://mixdog.test/',
+    url: 'https://cactuscode.test/',
     pretendToBeVisual: true,
   },
   expose: ['Node', 'HTMLElement', 'HTMLInputElement', 'Event', 'KeyboardEvent'],
@@ -44,7 +44,7 @@ function fixture(t, { listings, failing = new Set(), api = {}, strict = false })
   const calls = [];
   const opened = [];
   const readiness = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listProjectDir: async (_project, rel) => {
       calls.push(rel);
       if (failing.has(rel)) throw new Error(`EACCES: ${rel} is not readable`);
@@ -295,14 +295,14 @@ test('menu shortcut hints show on desktop and are hidden on the phone surface', 
     act(async () => element.dispatchEvent(new window.MouseEvent('contextmenu', { bubbles: true, cancelable: true })));
   const hints = () => [...document.querySelectorAll('.dock-file-menu-key')].map((node) => node.textContent);
   const root = document.documentElement;
-  t.after(() => root.removeAttribute('data-mixdog-mobile-tabs'));
+  t.after(() => root.removeAttribute('data-cactuscode-mobile-tabs'));
 
   await contextMenu(rowFor('a.txt'));
   assert.ok(hints().includes('F2'), 'desktop keeps the F2 hint');
   const itemCount = document.querySelectorAll('.dock-file-menu button').length;
   await act(async () => document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })));
 
-  root.setAttribute('data-mixdog-mobile-tabs', '');
+  root.setAttribute('data-cactuscode-mobile-tabs', '');
   await contextMenu(rowFor('a.txt'));
   assert.deepEqual(hints(), [], 'phone surface shows no shortcut hints');
   assert.equal(document.querySelectorAll('.dock-file-menu button').length, itemCount, 'no menu item is removed');
@@ -394,8 +394,8 @@ const settle = () => act(async () => new Promise((resolve) => setTimeout(resolve
 test('the tree shows an error when the host refuses to open the file', async (t) => {
   const toasts = [];
   const listener = (event) => toasts.push(event.detail);
-  window.addEventListener('mixdog:desktop-toast', listener);
-  t.after(() => window.removeEventListener('mixdog:desktop-toast', listener));
+  window.addEventListener('cactuscode:desktop-toast', listener);
+  t.after(() => window.removeEventListener('cactuscode:desktop-toast', listener));
   const view = fixture(t, {
     listings: { '': [{ name: 'run.sh', dir: false }] },
     api: {

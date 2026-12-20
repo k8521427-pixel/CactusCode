@@ -27,14 +27,14 @@ function surfaceViewportWidth(): number {
 /** True when the pre-paint phone marker is on the root. Desktop keyboard hints
  *  (also hidden by one CSS rule for static markup) key on this. */
 export function isPhoneSurfaceMarked(): boolean {
-  return document.documentElement.hasAttribute('data-mixdog-mobile-tabs');
+  return document.documentElement.hasAttribute('data-cactuscode-mobile-tabs');
 }
 
 function subscribePhoneMarker(listener: () => void): () => void {
   // The document's own realm: the observer must come from the window that owns the root.
   const Observer = (document.defaultView as Window & typeof globalThis).MutationObserver;
   const observer = new Observer(listener);
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-mixdog-mobile-tabs'] });
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-cactuscode-mobile-tabs'] });
   return () => observer.disconnect();
 }
 
@@ -86,7 +86,7 @@ export function isInstalledWebAppSurface(): boolean {
 }
 
 /** The relay UI is a phone/tablet installed app or a second PC's dedicated
- * Mixdog remote window (its own persistent container, opened on purpose) —
+ * CactusCode remote window (its own persistent container, opened on purpose) —
  * never a browser tab or a desktop-installed PWA. Every entry gate shares this
  * single predicate. */
 export function isInstalledMobileWebAppSurface(): boolean {
@@ -99,7 +99,7 @@ export function isInstalledMobileWebAppSurface(): boolean {
 // app itself, with no install, once its host said it supports that. The mark
 // lives in this origin's storage next to the credential it enables, so an old
 // host (which never gets the mark) keeps the install-gated behaviour.
-const DIRECT_BROWSER_KEY = 'mixdog.directBrowser';
+const DIRECT_BROWSER_KEY = 'cactuscode.directBrowser';
 
 /** Whether the mark is in storage now. */
 export function markDirectBrowserSurface(): boolean {
@@ -128,15 +128,15 @@ export function installMobileSurfaceMarker(): () => void {
       if (appliedMobile === false) return;
       appliedMobile = false;
       appliedIOS = null;
-      root.removeAttribute('data-mixdog-mobile-tabs');
-      root.removeAttribute('data-mixdog-ios-web');
+      root.removeAttribute('data-cactuscode-mobile-tabs');
+      root.removeAttribute('data-cactuscode-ios-web');
       return;
     }
     const ios = isIOSWebSurface();
-    if (appliedMobile !== true) root.setAttribute('data-mixdog-mobile-tabs', '');
+    if (appliedMobile !== true) root.setAttribute('data-cactuscode-mobile-tabs', '');
     if (appliedIOS !== ios) {
-      if (ios) root.setAttribute('data-mixdog-ios-web', '');
-      else root.removeAttribute('data-mixdog-ios-web');
+      if (ios) root.setAttribute('data-cactuscode-ios-web', '');
+      else root.removeAttribute('data-cactuscode-ios-web');
     }
     appliedMobile = true;
     appliedIOS = ios;

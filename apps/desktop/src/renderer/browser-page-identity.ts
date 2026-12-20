@@ -25,7 +25,7 @@ function originOf(url: string): string | null {
 }
 
 function request(url: string, entry: Entry): void {
-  const read = typeof window === 'undefined' ? undefined : window.mixdogDesktop?.browserPageIdentity;
+  const read = typeof window === 'undefined' ? undefined : window.cactuscodeDesktop?.browserPageIdentity;
   if (!read) return;
   entry.requested = true;
   const generation = ++entry.generation;
@@ -41,7 +41,7 @@ function request(url: string, entry: Entry): void {
 
 function watchChanges(): void {
   if (unsubscribeChanges || typeof window === 'undefined') return;
-  const subscribe = window.mixdogDesktop?.onBrowserPageIdentityChanged;
+  const subscribe = window.cactuscodeDesktop?.onBrowserPageIdentityChanged;
   if (!subscribe) return;
   unsubscribeChanges = subscribe((origin) => {
     for (const [url, entry] of entries) {

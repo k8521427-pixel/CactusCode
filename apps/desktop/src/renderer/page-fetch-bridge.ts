@@ -3,8 +3,8 @@ import type { VisualizeResourceFailure } from '../shared/visualize';
 import { t } from './i18n';
 import { RemoteFileChangedError, RemoteFileTooLargeError } from './remote-file-range';
 
-export const PAGE_FETCH_REQUEST = 'mixdog-page-fetch';
-export const PAGE_FETCH_RESPONSE = 'mixdog-page-fetch-result';
+export const PAGE_FETCH_REQUEST = 'cactuscode-page-fetch';
+export const PAGE_FETCH_RESPONSE = 'cactuscode-page-fetch-result';
 /** Requests one page may have outstanding; more wait for a slot. */
 export const PAGE_FETCH_MAX_INFLIGHT = 16;
 /** Blob addresses one page keeps for the media files it has read. */
@@ -12,7 +12,7 @@ export const PAGE_OBJECT_URL_LIMIT = 128;
 const MAX_REFERENCE_LENGTH = 4096;
 const EXTERNAL_REFERENCE = /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i;
 
-const FAKE_ORIGIN = 'https://mixdog-page.invalid';
+const FAKE_ORIGIN = 'https://cactuscode-page.invalid';
 
 /** Project-relative path of a page reference, or '' when it is external or
  *  would climb out of the project root. */
@@ -175,17 +175,17 @@ export function pageFetchBridgeScript(page: string): string {
       try { target.dispatchEvent(new ProgressEvent(type)); } catch (error) {}
     };
     var abort = XHR.prototype.abort;
-    var generation = function (xhr) { return xhr.__mixdogGeneration || 0; };
+    var generation = function (xhr) { return xhr.__cactuscodeGeneration || 0; };
     // Drops the request in flight, if any, and makes any reply to it stale.
     var retire = function (xhr) {
-      var job = xhr.__mixdogJob;
-      xhr.__mixdogGeneration = generation(xhr) + 1;
+      var job = xhr.__cactuscodeJob;
+      xhr.__cactuscodeGeneration = generation(xhr) + 1;
       if (job) cancel(job.handle);
     };
     XHR.prototype.open = function (method, url) {
       var ref = reference(url);
       retire(this);
-      this.__mixdogJob = ref === null ? null : { ref: ref, method: String(method || 'GET').toUpperCase(), handle: {}, sent: false, done: false };
+      this.__cactuscodeJob = ref === null ? null : { ref: ref, method: String(method || 'GET').toUpperCase(), handle: {}, sent: false, done: false };
       if (ref === null) return open.apply(this, arguments);
       define(this, { readyState: 1, status: 0, statusText: '', response: '', responseText: '', responseURL: '' });
       delete this.getResponseHeader;
@@ -193,7 +193,7 @@ export function pageFetchBridgeScript(page: string): string {
       fire(this, 'readystatechange');
     };
     XHR.prototype.abort = function () {
-      var job = this.__mixdogJob;
+      var job = this.__cactuscodeJob;
       if (!job) return abort.apply(this, arguments);
       var active = job.sent && !job.done;
       retire(this);
@@ -209,11 +209,11 @@ export function pageFetchBridgeScript(page: string): string {
       delete this.getAllResponseHeaders;
     };
     XHR.prototype.setRequestHeader = function () {
-      if (!this.__mixdogJob) return setHeader.apply(this, arguments);
+      if (!this.__cactuscodeJob) return setHeader.apply(this, arguments);
     };
     XHR.prototype.send = function () {
       var xhr = this;
-      var job = xhr.__mixdogJob;
+      var job = xhr.__cactuscodeJob;
       if (!job) return send.apply(this, arguments);
       job.sent = true;
       var current = generation(xhr);
@@ -336,14 +336,14 @@ export function pageFetchBridgeScript(page: string): string {
         var ref = reference(value);
         if (ref === null) return property.set.call(this, value);
         var element = this;
-        element.__mixdogSrc = value;
-        element.__mixdogRefused = undefined;
+        element.__cactuscodeSrc = value;
+        element.__cactuscodeRefused = undefined;
         var entry = objectUrl(ref);
         entry.claims += 1;
         entry.result.then(function (result) {
           entry.claims -= 1;
-          if (element.__mixdogSrc !== value) return;
-          if (result.refused) element.__mixdogRefused = value;
+          if (element.__cactuscodeSrc !== value) return;
+          if (result.refused) element.__cactuscodeRefused = value;
           property.set.call(element, result.url || value);
           // A source already in a player is not read again on its own.
           var player = element.parentNode;
@@ -358,7 +358,7 @@ export function pageFetchBridgeScript(page: string): string {
   var MEDIA = 'img[src],audio[src],video[src],source[src]';
   function adopt(element) {
     var raw = element.getAttribute('src');
-    if (!raw || element.__mixdogRefused === raw || reference(raw) === null) return;
+    if (!raw || element.__cactuscodeRefused === raw || reference(raw) === null) return;
     element.src = raw;
   }
   if (window.MutationObserver) {

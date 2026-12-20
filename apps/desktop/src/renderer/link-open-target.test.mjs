@@ -29,11 +29,11 @@ test('a clicked remote http(s) page goes to the system browser; local and previe
     'http://127.0.0.1:4000/page.html',
     'http://[::1]:8080/',
     'file:///C:/work/index.html',
-    'mixdog-media://asset/abc?variant=thumb',
+    'cactuscode-media://asset/abc?variant=thumb',
   ]) {
     assert.equal(route(url), 'pane', url);
   }
-  // Shift-click / "Mixdog Browser" menu entry keep a remote page in the pane.
+  // Shift-click / "CactusCode Browser" menu entry keep a remote page in the pane.
   assert.equal(route('https://docs.google.com/', false), 'pane');
   assert.equal(route('http://localhost:5173/', true), 'external');
   // No pane to reveal: still the system browser, local or not.

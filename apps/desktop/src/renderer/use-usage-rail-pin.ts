@@ -18,8 +18,8 @@ import {
 import { readGlobalCapabilities } from './global-capability-reads';
 import { subscribeSetupChanges } from './setup-change-refresh';
 
-const USAGE_RAIL_PIN_KEY = 'mixdog.desktop.usage-rail-pin.v1';
-const USAGE_RAIL_PREFS_KEY = 'mixdog.desktop.usage-rail-prefs.v2';
+const USAGE_RAIL_PIN_KEY = 'cactuscode.desktop.usage-rail-pin.v1';
+const USAGE_RAIL_PREFS_KEY = 'cactuscode.desktop.usage-rail-prefs.v2';
 
 // A stable empty list, so memoized rows do not change identity while unpinned.
 const NO_ENTRIES: ReturnType<typeof usagePinEntries> = [];
@@ -52,7 +52,7 @@ export function readRailPrefs(): RailPrefs {
   }
 }
 
-const USAGE_RAIL_ROSTER_KEY = 'mixdog.desktop.usage-rail-roster.v1';
+const USAGE_RAIL_ROSTER_KEY = 'cactuscode.desktop.usage-rail-roster.v1';
 
 /** The providers the rail last drew; null before the first live quota result. */
 function readRailRoster(): UsagePinRosterEntry[] | null {
@@ -73,7 +73,7 @@ function railSlotsOf(settings: { usageRailSlotsAll?: unknown; usageRailSlotsThre
 }
 
 function saveSetting(key: DesktopSettingKey, value: boolean): void {
-  void window.mixdogDesktop?.updateSetting?.(key, value)?.catch(() => {
+  void window.cactuscodeDesktop?.updateSetting?.(key, value)?.catch(() => {
     /* local state still applies */
   });
 }
@@ -154,7 +154,7 @@ function useRailPrefs(enabled: boolean) {
     const read = () => {
       const token = revision.current;
       void Promise.resolve()
-        .then(() => window.mixdogDesktop?.readSettings?.())
+        .then(() => window.cactuscodeDesktop?.readSettings?.())
         .then((settings) => {
           if (!live || token !== revision.current) return;
           if (typeof settings?.usageRailShortLong === 'boolean') {
@@ -290,7 +290,7 @@ export function useUsageRailPin(
   useEffect(() => {
     if (!rosterWanted) return;
     let live = true;
-    void readGlobalCapabilities(window.mixdogDesktop, [{ capability: 'getProviderSetup', args: [] }]).then(
+    void readGlobalCapabilities(window.cactuscodeDesktop, [{ capability: 'getProviderSetup', args: [] }]).then(
       ([setup]) => {
         if (live) setSetupRoster(usagePinRosterFromSetup(setup));
       },

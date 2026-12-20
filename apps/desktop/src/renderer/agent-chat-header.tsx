@@ -19,7 +19,7 @@ const AGENT_KEYS = ['agents'] as const;
 export function AgentChatIntro({ sessionId }: { sessionId: string }) {
   const room = useAgentRoom(sessionId);
   const { label } = useRoomContacts(true, room?.memberNames);
-  const { values } = useSidebarReferences(window.mixdogDesktop, AGENT_KEYS, true);
+  const { values } = useSidebarReferences(window.cactuscodeDesktop, AGENT_KEYS, true);
   const agentId = agentIdOfHomeSession(sessionId) || MIXY_AGENT_ID;
   const member = label(agentId);
   const row = Array.isArray(values.agents)

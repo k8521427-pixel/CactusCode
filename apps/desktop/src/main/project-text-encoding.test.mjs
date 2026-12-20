@@ -13,7 +13,7 @@ import {
 import { hookProjectSwap } from './project-swap-hook.mjs';
 
 async function fixture(t, files) {
-  const root = await fs.mkdtemp(join(tmpdir(), 'mixdog-text-encoding-'));
+  const root = await fs.mkdtemp(join(tmpdir(), 'cactuscode-text-encoding-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   for (const [name, bytes] of Object.entries(files)) await fs.writeFile(join(root, name), bytes);
   return root;

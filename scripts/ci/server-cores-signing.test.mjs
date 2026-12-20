@@ -83,14 +83,14 @@ test('a release packages the macOS server bundles only as signed by the Develope
   });
   assert.deepEqual(
     darwinUploads.flatMap((step) => step.with.path.trim().split(/\r?\n/)).sort(),
-    ['mixdog-server-darwin-arm64.tgz', 'mixdog-server-darwin-x64.tgz', 'servers.json'].map(
+    ['cactuscode-server-darwin-arm64.tgz', 'cactuscode-server-darwin-x64.tgz', 'servers.json'].map(
       (file) => `apps/desktop/.runtime/server-cores/${file}`
     )
   );
   const linuxUpload = build.jobs['server-cores'].steps.find(
     (step) => step.uses?.startsWith('actions/upload-artifact@') && nameOf(step.with?.name, inputs) === linuxArtifact
   );
-  assert.match(linuxUpload.with.path, /mixdog-server-linux-\*\.tgz/);
+  assert.match(linuxUpload.with.path, /cactuscode-server-linux-\*\.tgz/);
   const darwinSignedUpload = signer.steps[signerUploads];
   const finalUpload = assemble.steps[assembleUploads];
   for (const [label, step] of [
@@ -136,15 +136,15 @@ test('a release uploads the signed set’s bundles to its draft after checking t
   assert.equal(takes.with.name, 'server-cores');
   const at = (pattern) => job.steps.findIndex((step) => pattern.test(step.run ?? ''));
   const checks = at(/verify-staged-package\.mjs --server-set=server-cores-in/);
-  const uploads = at(/upload-release-assets\.sh server-cores-in\/mixdog-server-\*\.tgz/);
+  const uploads = at(/upload-release-assets\.sh server-cores-in\/cactuscode-server-\*\.tgz/);
   assert.ok(job.steps.indexOf(takes) < checks && checks >= 0 && checks < uploads, 'the bundles are checked before they are uploaded');
-  // The packages carry the manifest alone, so the bundles are held to the run's own mixdogd builds here, once.
-  const stages = job.steps.findIndex((step) => step.uses === './.github/actions/stage-mixdogd');
+  // The packages carry the manifest alone, so the bundles are held to the run's own cactusd builds here, once.
+  const stages = job.steps.findIndex((step) => step.uses === './.github/actions/stage-cactusd');
   const built = at(/stage-core\.mjs --servers-only --server-cores=server-cores-in/);
-  assert.equal(job.steps[stages].with.pattern, 'mixdogd-*-{linux-gnu,apple-darwin}');
+  assert.equal(job.steps[stages].with.pattern, 'cactusd-*-{linux-gnu,apple-darwin}');
   assert.ok(
     stages >= 0 && stages < built && built < uploads,
-    'each bundle is the mixdogd of this run before it is uploaded'
+    'each bundle is the cactusd of this run before it is uploaded'
   );
   const pack = load('desktop-package.yml').jobs.package.steps;
   const manifest = pack.find(
@@ -182,10 +182,10 @@ test('the Developer ID reaches only our macOS signing runner', () => {
     holders.map(([name]) => name),
     ['sign-darwin']
   );
-  for (const [name, job] of holders) assert.equal(job['runs-on'], 'mixdog-m4-gate', name);
+  for (const [name, job] of holders) assert.equal(job['runs-on'], 'cactuscode-m4-gate', name);
 });
 
-// mixdogd may come from the project's own build machines: a program of the bundles must never run beside the
+// cactusd may come from the project's own build machines: a program of the bundles must never run beside the
 // certificate, its password or the unlocked keychain they go into.
 test('no step that runs a program of the bundles sees the Developer ID certificate or its keychain', () => {
   const job = build.jobs['sign-darwin'];

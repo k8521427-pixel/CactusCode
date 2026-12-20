@@ -52,7 +52,7 @@ export function loginRefusal(rawUrl: string): string {
 
 export type BrowserLoginStatus = DesktopBrowserLoginStatus;
 
-/** About 480×720, centred on the Mixdog window and kept inside the work area. */
+/** About 480×720, centred on the CactusCode window and kept inside the work area. */
 export function loginPopupBounds(
   parent: Electron.Rectangle | null,
   workArea: Electron.Rectangle,

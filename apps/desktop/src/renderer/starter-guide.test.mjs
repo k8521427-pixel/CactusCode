@@ -5,7 +5,7 @@ import { JSDOM } from 'jsdom';
 import { toolModulesSource } from './test-support/test-dom.mjs';
 
 const dom = new JSDOM('<!doctype html><html><body></body></html>', {
-  url: 'https://mixdog.test/',
+  url: 'https://cactuscode.test/',
   pretendToBeVisual: true,
 });
 for (const name of ['window', 'document', 'Element', 'HTMLElement', 'Node', 'MutationObserver', 'CustomEvent']) {
@@ -77,7 +77,7 @@ async function mount(
     resetMixyStatus();
   });
   const saved = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async ({ capability, args }) => {
       if (capability === 'saveStarterGuideState') {
         saved.push(args[0]);
@@ -135,12 +135,12 @@ async function click(element) {
 
 test('a paired device completes remote access once: emptied connection info does not re-announce it', async (t) => {
   const { render } = await mount(t);
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   const toasts = () => document.querySelectorAll('.starter-guide-toast').length;
   await act(async () => setCachedConnectionInfo(api, { clients: [{ id: 'c1' }] }));
   await render();
   await settle();
-  assert.deepEqual(JSON.parse(window.localStorage.getItem('mixdog.desktop.starter-guide.v1')).visited, ['remote']);
+  assert.deepEqual(JSON.parse(window.localStorage.getItem('cactuscode.desktop.starter-guide.v1')).visited, ['remote']);
   // The relay reconnects / access is switched off: the cache empties and refills.
   await act(async () => setCachedConnectionInfo(api, null));
   await render();
@@ -237,7 +237,7 @@ test('대표 봇 만들기 is the last step: it lights the create button, opens 
 test('the step copy names the representative by its current name', async (t) => {
   window.localStorage.clear();
   window.localStorage.setItem(
-    'mixdog.desktop.starter-guide.v1',
+    'cactuscode.desktop.starter-guide.v1',
     JSON.stringify({ closed: false, welcomed: true, visited: ['workflow', 'extensions', 'remote'] })
   );
   await mount(t, { connected: true, projects: [{ path: 'C:/work' }], mixy: false, clearStorage: false });
@@ -264,7 +264,7 @@ test('an existing user (Mixy already decided as created) sees that step done, wi
 test('the welcome chain ends on the Agents page with the create button lit; only its click hands over', async (t) => {
   window.localStorage.clear();
   window.localStorage.setItem(
-    'mixdog.desktop.starter-guide.v1',
+    'cactuscode.desktop.starter-guide.v1',
     JSON.stringify({ closed: false, welcomed: false, visited: ['workflow', 'remote'] })
   );
   const requested = [];
@@ -407,16 +407,16 @@ test('the completion notice takes the pill’s exact box and fills from the old 
 test('the last step fills the meter, and the pill stays until its notice ends, then folds away', async (t) => {
   window.localStorage.clear();
   window.localStorage.setItem(
-    'mixdog.desktop.starter-guide.v1',
+    'cactuscode.desktop.starter-guide.v1',
     JSON.stringify({ closed: false, welcomed: true, visited: ['workflow', 'extensions'] })
   );
   const { render } = await mount(t, { connected: true, projects: [{ path: 'C:/work' }], clearStorage: false });
   assert.match(pill().textContent, /5\/6/);
   const advance = fakeWindowTimers(t);
-  await act(async () => setCachedConnectionInfo(window.mixdogDesktop, { clients: [{ id: 'c1' }] }));
+  await act(async () => setCachedConnectionInfo(window.cactuscodeDesktop, { clients: [{ id: 'c1' }] }));
   await render();
   await settle();
-  assert.equal(JSON.parse(window.localStorage.getItem('mixdog.desktop.starter-guide.v1')).closed, true);
+  assert.equal(JSON.parse(window.localStorage.getItem('cactuscode.desktop.starter-guide.v1')).closed, true);
   assert.ok(document.querySelector('.starter-guide'), 'the pill stays under its notice');
   assert.equal(toast().querySelector('.starter-guide-count').textContent, '5/6');
   assert.equal(toastMeter(), percent(5));
@@ -662,7 +662,7 @@ test('the welcome card waits for onboarding, then starts the tour on the first o
   assert.equal(document.querySelector('.starter-welcome'), null);
   assert.deepEqual(opened.settings, ['providers']);
   assert.equal(tourCount(), '1/2');
-  assert.equal(JSON.parse(window.localStorage.getItem('mixdog.desktop.starter-guide.v1')).welcomed, true);
+  assert.equal(JSON.parse(window.localStorage.getItem('cactuscode.desktop.starter-guide.v1')).welcomed, true);
   // Settings opens in the same commit and inerts the page behind it; the
   // tour that points into Settings must stay clickable.
   const host = document.createElement('div');
@@ -717,7 +717,7 @@ test('X asks once before closing, and closing retires the guide across launches'
 test('finishing every step retires the guide even if a provider is disconnected later', async (t) => {
   window.localStorage.clear();
   window.localStorage.setItem(
-    'mixdog.desktop.starter-guide.v1',
+    'cactuscode.desktop.starter-guide.v1',
     JSON.stringify({ closed: false, visited: ['workflow', 'extensions', 'remote'] })
   );
   await mount(t, { connected: true, projects: [{ path: 'C:/work', name: 'work' }], clearStorage: false });
@@ -731,7 +731,7 @@ test('the guide stays closed when only the config file says closed', async (t) =
   assert.equal(document.querySelector('.starter-guide'), null);
   assert.equal(document.querySelector('.starter-welcome'), null);
   // The merge is mirrored into the fast local copy; the disk already has it.
-  assert.equal(JSON.parse(window.localStorage.getItem('mixdog.desktop.starter-guide.v1')).closed, true);
+  assert.equal(JSON.parse(window.localStorage.getItem('cactuscode.desktop.starter-guide.v1')).closed, true);
   assert.deepEqual(saved, []);
 });
 
@@ -739,7 +739,7 @@ test('nothing shows until the config copy has been read', async (t) => {
   window.localStorage.clear();
   resetSidebarReferenceCache();
   let release;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: ({ capability }) => {
       if (capability === 'getOnboardingStatus') {
         return new Promise((resolve) => {
@@ -777,7 +777,7 @@ test('nothing shows until the config copy has been read', async (t) => {
 test('localStorage-only state is merged with the config copy and written to it once', async (t) => {
   window.localStorage.clear();
   window.localStorage.setItem(
-    'mixdog.desktop.starter-guide.v1',
+    'cactuscode.desktop.starter-guide.v1',
     JSON.stringify({ closed: false, welcomed: true, visited: ['extensions'] })
   );
   const { saved } = await mount(t, {
@@ -792,13 +792,13 @@ test('localStorage-only state is merged with the config copy and written to it o
 
 test('a profile onboarded before the guide was persisted, whose localStorage was lost, keeps it closed', async (t) => {
   // Installed-app evidence: onboarding completed 2026-10-01 with no
-  // starterGuide in mixdog-config.json, and the Local Storage database was
+  // starterGuide in cactuscode-config.json, and the Local Storage database was
   // recreated empty during the 1.1.0 session.
   const { saved } = await mount(t, { disk: null, completed: true });
   assert.equal(document.querySelector('.starter-guide'), null);
   assert.equal(document.querySelector('.starter-welcome'), null);
   assert.deepEqual(saved, [{ closed: true, welcomed: true, visited: [] }], 'the recovery is written to the config');
-  assert.equal(JSON.parse(window.localStorage.getItem('mixdog.desktop.starter-guide.v1')).closed, true);
+  assert.equal(JSON.parse(window.localStorage.getItem('cactuscode.desktop.starter-guide.v1')).closed, true);
 });
 
 test('before onboarding completes, an empty profile is a new user and gets the guide', async (t) => {
@@ -810,7 +810,7 @@ test('before onboarding completes, an empty profile is a new user and gets the g
 test('an older profile with its local copy intact keeps its progress and backfills the config', async (t) => {
   window.localStorage.clear();
   window.localStorage.setItem(
-    'mixdog.desktop.starter-guide.v1',
+    'cactuscode.desktop.starter-guide.v1',
     JSON.stringify({ closed: false, welcomed: true, visited: ['workflow'] })
   );
   const { saved } = await mount(t, { disk: null, completed: true, clearStorage: false });
@@ -824,7 +824,7 @@ test('a rejected status read keeps the guide hidden unless a local copy decides'
   assert.equal(document.querySelector('.starter-welcome'), null);
   assert.deepEqual(saved, []);
   window.localStorage.setItem(
-    'mixdog.desktop.starter-guide.v1',
+    'cactuscode.desktop.starter-guide.v1',
     JSON.stringify({ closed: false, welcomed: true, visited: [] })
   );
   await mount(t, { statusError: true, clearStorage: false });
@@ -836,7 +836,7 @@ test('a rejected save still keeps the change locally', async (t) => {
   await click(button('Maybe later'));
   await settle();
   assert.deepEqual(saved, [{ closed: false, welcomed: true, visited: [] }]);
-  assert.equal(JSON.parse(window.localStorage.getItem('mixdog.desktop.starter-guide.v1')).welcomed, true);
+  assert.equal(JSON.parse(window.localStorage.getItem('cactuscode.desktop.starter-guide.v1')).welcomed, true);
   assert.ok(pill());
 });
 
@@ -845,5 +845,5 @@ test('every persisted change is written to localStorage and the config file', as
   assert.deepEqual(saved, []);
   await click(button('Maybe later'));
   assert.deepEqual(saved, [{ closed: false, welcomed: true, visited: [] }]);
-  assert.equal(JSON.parse(window.localStorage.getItem('mixdog.desktop.starter-guide.v1')).welcomed, true);
+  assert.equal(JSON.parse(window.localStorage.getItem('cactuscode.desktop.starter-guide.v1')).welcomed, true);
 });

@@ -58,7 +58,7 @@ test('the direct half has the nine groups and sections holds only the key sectio
   assert.deepEqual([...DIRECT_KEYS.sections], ['sections']);
 });
 
-// The preload provides the host half only (window.mixdogDesktopHost); the direct half is composed in the renderer
+// The preload provides the host half only (window.cactuscodeDesktopHost); the direct half is composed in the renderer
 // (core-direct/install.ts), some groups from their key lists, so only the host keys are looked for here.
 test('the preload provides every host key outside OPTIONAL_UNPROVIDED', () => {
   const preload = ['index.ts', 'host-api.ts', 'browser-texture.ts']

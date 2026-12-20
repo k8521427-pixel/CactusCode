@@ -7,13 +7,13 @@ const german = (key) =>
   ({
     'Connection to {{name}} lost': 'Verbindung zu {{name}} getrennt',
     'Reconnected to {{name}}': 'Wieder verbunden mit {{name}}',
-    'Mixdog is reconnecting automatically.': 'Mixdog verbindet sich automatisch neu.',
+    'CactusCode is reconnecting automatically.': 'CactusCode verbindet sich automatisch neu.',
   })[key] ?? key;
 
 test('the fixed words of a server notice are shown in this PC’s language, with the server’s name in place', () => {
   assert.deepEqual(
-    localizeServerNotice({ title: 'Connection to My Box lost', body: 'Mixdog is reconnecting automatically.' }, german),
-    { title: 'Verbindung zu My Box getrennt', body: 'Mixdog verbindet sich automatisch neu.' }
+    localizeServerNotice({ title: 'Connection to My Box lost', body: 'CactusCode is reconnecting automatically.' }, german),
+    { title: 'Verbindung zu My Box getrennt', body: 'CactusCode verbindet sich automatisch neu.' }
   );
   assert.equal(
     localizeServerNotice({ title: 'Reconnected to a.b (x)', body: 'x' }, german).title,

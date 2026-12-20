@@ -62,14 +62,14 @@ function mount(t, register = false, observed = []) {
 /** A host whose session read stays pending until the returned function lands the lane. */
 function coldRead(t, sessionId) {
   let resolveRead;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     prefetchSession: () =>
       new Promise((resolve) => {
         resolveRead = resolve;
       }),
   };
   t.after(() => {
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   });
   return () => {
     defaultSessionLaneStore.apply(lane(sessionId));
@@ -116,7 +116,7 @@ test('a cold sidebar click selects at once and drops its requested id after the 
 test('a core-direct cold click selects immediately and asks only the visible subscription for its first state', async (t) => {
   const registrations = [];
   const reads = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     previewSession: async () => null,
     prefetchSession: async (id) => {
       reads.push(id);
@@ -128,7 +128,7 @@ test('a core-direct cold click selects immediately and asks only the visible sub
       return true;
     },
   };
-  t.after(() => delete window.mixdogDesktop);
+  t.after(() => delete window.cactuscodeDesktop);
   const view = mount(t, true);
   await act(async () => view.root.render(React.createElement(view.Harness)));
   registrations.length = 0;
@@ -166,7 +166,7 @@ test('opening an observed session with evicted paint recovers the delivered fram
   const calls = [];
   const id = 'observed-cold';
   const frame = { ...lane(id), frameSource: 'live' };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     previewSession: async () => null,
     prefetchSession: async (id) => calls.push(['read', id]),
     setVisibleSessions: async (ids) => {
@@ -181,7 +181,7 @@ test('opening an observed session with evicted paint recovers the delivered fram
   defaultSessionLaneStore.apply(frame);
   const view = mount(t, true, ['a', id]);
   t.after(() => {
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
     defaultSessionLaneStore.clear();
   });
   await act(async () => view.root.render(React.createElement(view.Harness)));

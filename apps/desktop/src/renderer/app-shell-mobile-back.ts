@@ -71,8 +71,8 @@ export function useAppMobileBack({
   applySidebarOpenRef.current = applySidebarOpen;
   useEffect(() => {
     const onHome = () => applySidebarOpenRef.current(!drawerIntentOpen(sidebarOpen));
-    window.addEventListener('mixdog:mobile-home', onHome);
-    return () => window.removeEventListener('mixdog:mobile-home', onHome);
+    window.addEventListener('cactuscode:mobile-home', onHome);
+    return () => window.removeEventListener('cactuscode:mobile-home', onHome);
   }, [sidebarOpen]);
 
   // Lowest tier: sits below shell drawers/docks and in-pane overlays even if a

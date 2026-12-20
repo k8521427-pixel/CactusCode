@@ -31,7 +31,7 @@ export async function showBrowserPage(page: {
   if (!pageId) {
     return failed(`remote browser tab id is invalid: "${tabId.trim()}".`);
   }
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   try {
     if (api?.browserPageControl) {
       await api.browserPageControl(owner, {

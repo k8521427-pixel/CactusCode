@@ -469,7 +469,7 @@
   white-space: nowrap;
 }
 
-html[data-mixdog-mobile-tabs] .harness-add-btn {
+html[data-cactuscode-mobile-tabs] .harness-add-btn {
   width: 36px;
   height: 36px;
   min-height: 36px;

@@ -85,7 +85,7 @@ export function useAppNavigationShell(shell: AppWorkspaceShell) {
   });
   const [sessionCatalogReady, setSessionCatalogReady] = useState(false);
   const [startupSettled, setStartupSettled] = useState(() =>
-    Boolean((window as typeof window & { __mixdogStartupSettled?: boolean }).__mixdogStartupSettled)
+    Boolean((window as typeof window & { __cactuscodeStartupSettled?: boolean }).__cactuscodeStartupSettled)
   );
   const [composerFocusRequest, setComposerFocusRequest] = useState(0);
   usePaneTypingFocus(paneWorkspace.focusedLeafId, focusedPaneSelection?.kind);

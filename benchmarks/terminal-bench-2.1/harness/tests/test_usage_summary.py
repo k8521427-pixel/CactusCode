@@ -16,7 +16,7 @@ class UsageSummaryTests(unittest.TestCase):
     def test_cost_report_separates_openai_cache_writes_and_uses_iteration_count(
         self,
     ) -> None:
-        with tempfile.TemporaryDirectory(prefix="mixdog-cost-report-") as temp:
+        with tempfile.TemporaryDirectory(prefix="cactuscode-cost-report-") as temp:
             run_dir = Path(temp)
             trial_dir = run_dir / "fixture__trial"
             agent_dir = trial_dir / "agent"
@@ -84,7 +84,7 @@ class UsageSummaryTests(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("node"), "Node.js is not installed")
     def test_cost_report_does_not_invent_prices_for_unknown_models(self) -> None:
-        with tempfile.TemporaryDirectory(prefix="mixdog-cost-unknown-") as temp:
+        with tempfile.TemporaryDirectory(prefix="cactuscode-cost-unknown-") as temp:
             run_dir = Path(temp)
             trial_dir = run_dir / "fixture__trial"
             agent_dir = trial_dir / "agent"

@@ -102,7 +102,7 @@ test('a window parked on a confirmed failure attaches when main observes the cor
       }
     );
     const sink = { frame() {}, closed() {} };
-    const connector = createPortConnector(exposed.mixdogCorePort, host, 1_000);
+    const connector = createPortConnector(exposed.cactuscodeCorePort, host, 1_000);
     let writer = null;
     const opening = connector.open({ id: 'core' }, sink).then((w) => (writer = w));
     await tick();

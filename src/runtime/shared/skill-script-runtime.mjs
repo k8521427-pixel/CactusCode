@@ -1,5 +1,5 @@
 // A packaged desktop keeps the skill scripts' runtime imports only inside runtime.asar, which plain Node cannot
-// open; `mixdog-skill-node` launchers run this process's executable on src/skill-script-entry.mjs, which maps the
+// open; `cactuscode-skill-node` launchers run this process's executable on src/skill-script-entry.mjs, which maps the
 // script back into the archive.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, realpathSync } from 'node:fs';
@@ -82,14 +82,14 @@ function posixQuote(value) {
 }
 
 /**
- * The command `${MIXDOG_SKILL_NODE}` renders to. It is the same word in every
+ * The command `${CACTUSCODE_SKILL_NODE}` renders to. It is the same word in every
  * shell: model shells find it on PATH (withSkillLauncherPath), as the
  * extensionless sh launcher (bash, sh, zsh, Git Bash) or as the .cmd beside
  * it (cmd through PATHEXT on Windows). PowerShell model commands define a
  * function of the same name first (renderPowerShellSkillFunction), which
  * takes precedence over both.
  */
-export const SKILL_LAUNCHER_COMMAND = 'mixdog-skill-node';
+export const SKILL_LAUNCHER_COMMAND = 'cactuscode-skill-node';
 
 /**
  * sh launcher text. Electron node mode is set only inside the launcher, for
@@ -98,7 +98,7 @@ export const SKILL_LAUNCHER_COMMAND = 'mixdog-skill-node';
 export function renderPosixSkillLauncher({ interpreter, entry, electron }) {
   return `${[
     '#!/bin/sh',
-    '# Mixdog skill-script launcher, generated for one installation. Do not edit.',
+    '# CactusCode skill-script launcher, generated for one installation. Do not edit.',
     ...(electron ? ['ELECTRON_RUN_AS_NODE=1', 'export ELECTRON_RUN_AS_NODE'] : []),
     `exec ${posixQuote(interpreter)} ${posixQuote(entry)} "$@"`,
   ].join('\n')}\n`;
@@ -112,22 +112,22 @@ export function renderWindowsSkillLauncher({ interpreter, entry, electron }) {
   const unicode = /\P{ASCII}/u.test(`${interpreter}${entry}`);
   return `${[
     '@echo off',
-    'rem Mixdog skill-script launcher, generated for one installation. Do not edit.',
+    'rem CactusCode skill-script launcher, generated for one installation. Do not edit.',
     'setlocal EnableExtensions DisableDelayedExpansion',
     ...(unicode
-      ? ['for /f "tokens=2 delims=:." %%C in (\'chcp\') do set "MIXDOG_SKILL_CP=%%C"', 'chcp 65001 >nul']
+      ? ['for /f "tokens=2 delims=:." %%C in (\'chcp\') do set "CACTUSCODE_SKILL_CP=%%C"', 'chcp 65001 >nul']
       : []),
     ...(electron ? ['set "ELECTRON_RUN_AS_NODE=1"'] : []),
     `${batchQuote(interpreter)} ${batchQuote(entry)} %*`,
-    'set "MIXDOG_SKILL_EXIT=%ERRORLEVEL%"',
-    ...(unicode ? ['if defined MIXDOG_SKILL_CP chcp %MIXDOG_SKILL_CP% >nul'] : []),
-    'exit /b %MIXDOG_SKILL_EXIT%',
+    'set "CACTUSCODE_SKILL_EXIT=%ERRORLEVEL%"',
+    ...(unicode ? ['if defined CACTUSCODE_SKILL_CP chcp %CACTUSCODE_SKILL_CP% >nul'] : []),
+    'exit /b %CACTUSCODE_SKILL_EXIT%',
   ].join('\r\n')}\r\n`;
 }
 
 /** Environment variable carrying a PowerShell caller's arguments to the entry. */
-export const SKILL_ARGV_ENV = 'MIXDOG_SKILL_ARGV';
-const SKILL_ARGV_TAG = 'mixdog1';
+export const SKILL_ARGV_ENV = 'CACTUSCODE_SKILL_ARGV';
+const SKILL_ARGV_TAG = 'cactuscode1';
 
 function psQuote(value) {
   // PowerShell also treats the typographic single quotes as quote characters.
@@ -135,7 +135,7 @@ function psQuote(value) {
 }
 
 /**
- * One-line PowerShell definition of `mixdog-skill-node`, prepended to every
+ * One-line PowerShell definition of `cactuscode-skill-node`, prepended to every
  * PowerShell model command. Through PATH, PowerShell would reach the .cmd via
  * `cmd.exe /c` with arguments it does not quote, so `'a&b'` ran `b`. The
  * function runs this daemon's executable on the entry as a plain native

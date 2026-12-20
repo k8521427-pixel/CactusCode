@@ -2,13 +2,13 @@
 # Computed on the merged tree (o1 + k1-packaging + k1-tui + k1-desktop-route) with <build-tools>\k1-closure.mjs
 # from the surviving entry points: packages/**, src/ext-host/**, src/skill-script-entry.mjs, src/defaults/** skill
 # scripts, kept scripts/** and apps/**. The Node TUI is not an entry point. Source: delete-list.md set 2 as corrected in
-# <mixdog-home>\data\scratch\rust-core\k1\rehearsal.md. apps/desktop/scripts/verify-staged-package.mjs fails a
+# <cactuscode-home>\data\scratch\rust-core\k1\rehearsal.md. apps/desktop/scripts/verify-staged-package.mjs fails a
 # package that packs any of them.
 
 ## DELETE (4162)
-native/mixdog-supervisor/Cargo.lock
-native/mixdog-supervisor/Cargo.toml
-native/mixdog-supervisor/src/main.rs
+native/cactuscode-supervisor/Cargo.lock
+native/cactuscode-supervisor/Cargo.toml
+native/cactuscode-supervisor/src/main.rs
 scripts/agent-lead-e2e-probe.mjs
 scripts/agent-turn-trace-probe.mjs
 scripts/apply-patch-edit-smoke.mjs
@@ -171,12 +171,12 @@ src/help.mjs
 src/lib.rs
 src/lib/instruction-text.cjs
 src/lib/keychain-cjs-notice.test.mjs
-src/lib/mixdog-debug.cjs
+src/lib/cactuscode-debug.cjs
 src/lib/output-style-meta.cjs
 src/lib/rules-builder-language.test.mjs
 src/lib/rules-builder.cjs
 src/lib/text-utils.cjs
-src/mixdog-session-runtime.mjs
+src/cactuscode-session-runtime.mjs
 src/repl.mjs
 src/repl.test.mjs
 src/repl/runtime-handle.mjs
@@ -574,10 +574,10 @@ src/runtime/agent/orchestrator/providers/mimo-oauth-tokens.mjs
 src/runtime/agent/orchestrator/providers/mimo-oauth-wire.test.mjs
 src/runtime/agent/orchestrator/providers/mimo-oauth.mjs
 src/runtime/agent/orchestrator/providers/mimo-oauth.test.mjs
-src/runtime/agent/orchestrator/providers/mixdog-local-wire.mjs
-src/runtime/agent/orchestrator/providers/mixdog-local-wire.test.mjs
-src/runtime/agent/orchestrator/providers/mixdog-local.mjs
-src/runtime/agent/orchestrator/providers/mixdog-local.test.mjs
+src/runtime/agent/orchestrator/providers/cactuscode-local-wire.mjs
+src/runtime/agent/orchestrator/providers/cactuscode-local-wire.test.mjs
+src/runtime/agent/orchestrator/providers/cactuscode-local.mjs
+src/runtime/agent/orchestrator/providers/cactuscode-local.test.mjs
 src/runtime/agent/orchestrator/providers/model-cache-async.test.mjs
 src/runtime/agent/orchestrator/providers/model-cache-publish.test.mjs
 src/runtime/agent/orchestrator/providers/model-cache.mjs

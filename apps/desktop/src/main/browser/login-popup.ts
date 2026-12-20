@@ -32,9 +32,9 @@ export interface BrowserLoginOffer {
 }
 
 export interface BrowserLoginPopupDeps {
-  /** The Mixdog window it is a child of and centred on. */
+  /** The CactusCode window it is a child of and centred on. */
   parent(): BrowserWindow | null;
-  /** The Browser Use partition's session (persist:mixdog-browser). */
+  /** The Browser Use partition's session (persist:cactuscode-browser). */
   session(): Session;
   /** Settles once that partition's saved cookies are restored; the sign-in page loads only then. */
   partitionReady?(): Promise<unknown>;
@@ -88,7 +88,7 @@ body[data-tone="blocked"] .status{color:var(--warn)}body[data-tone="blocked"] .p
 <div class="page"></div>
 <div class="bar"><div class="status"><span class="pause"></span><span id="status"></span></div><div class="btns"><button id="close" class="mx-button" type="button">${escapeHtml(nativeT('Close'))}</button><button id="done" class="mx-button" type="button" data-primary>${escapeHtml(nativeT('Done'))}</button></div></div>
 <script>
-const api = window.mixdogBrowserLogin;
+const api = window.cactuscodeBrowserLogin;
 const byId = (id) => document.getElementById(id);
 byId('close').onclick = () => void api.close();
 byId('done').onclick = () => {
@@ -103,7 +103,7 @@ api.onState((state) => {
 </script></body></html>`;
 }
 
-/** The sign-in window itself: a native, non-modal child of the Mixdog window
+/** The sign-in window itself: a native, non-modal child of the CactusCode window
  *  (when it is there), centred on it, loading the shell preload. */
 function openLoginWindow(deps: Pick<BrowserLoginPopupDeps, 'parent' | 'preloadPath'>): BrowserWindow {
   const parent = deps.parent();

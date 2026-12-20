@@ -1,0 +1,36 @@
+[package]
+name = "cactuscode-office-base"
+version = "0.0.0"
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+uuid = { workspace = true, features = ["v4"] }
+cactuscode-core-api = { workspace = true }
+cactuscode-fsio = { workspace = true }
+cactuscode-js = { workspace = true }
+cactuscode-rt = { workspace = true }
+cactuscode-statefile = { workspace = true }
+cactuscode-workspace-hack = { version = "0.1", path = "../cactuscode-workspace-hack" }
+
+# `pathconf(_PC_CASE_SENSITIVE)`: whether a folder ignores case (the write ledger's receipt key).
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["rt"] }
+# Every workspace crate this crate's tests build, with its test-only features, so a test build has one feature set
+# whatever packages are selected (see cactuscode-statefile).
+cactuscode-rt = { workspace = true, features = ["test-support", "virtual-clock"] }
+# Every workspace crate this crate's tests build, with its test-only features, so a test build has one feature set
+# whatever packages are selected (<build-tools>\unify-test-features.py).
+cactuscode-fsio = { workspace = true, features = ["elide-syncs"] }
+cactuscode-js = { workspace = true, features = ["prefilter-probe"] }
+cactuscode-core-api = { workspace = true, features = ["mock"] }
+cactuscode-image-egress = { workspace = true, features = ["test-support"] }

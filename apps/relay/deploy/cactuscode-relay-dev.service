@@ -1,0 +1,42 @@
+# systemd unit for the isolated CactusCode development relay (installed once by
+# provision-dev-relay.sh to /etc/systemd/system/cactuscode-relay-dev.service).
+# Shares no writable directory, TLS key, user, or port with production cactuscode-relay.
+[Unit]
+Description=CactusCode remote relay (development)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=cactuscode-relay-dev
+WorkingDirectory=/opt/cactuscode-relay-dev
+Environment=PORT=DEV_RELAY_PORT
+Environment=DATA_DIR=/var/lib/cactuscode-relay-dev
+Environment=RENDERER_DIR=/opt/cactuscode-relay-dev/renderer
+Environment=TLS_CERT=/etc/cactuscode-relay-dev/tls/fullchain.pem
+Environment=TLS_KEY=/etc/cactuscode-relay-dev/tls/privkey.pem
+ExecStart=/opt/cactuscode-relay-dev/cactuscode-relay
+Restart=always
+RestartSec=3
+LimitNOFILE=16384
+IPAccounting=yes
+# Modest ceiling for single-owner dev traffic beside production on a ~1 GB VPS.
+MemoryMax=200M
+NoNewPrivileges=true
+UMask=0077
+ProtectSystem=strict
+ReadWritePaths=/var/lib/cactuscode-relay-dev
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=true
+LockPersonality=true
+RestrictSUIDSGID=true
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

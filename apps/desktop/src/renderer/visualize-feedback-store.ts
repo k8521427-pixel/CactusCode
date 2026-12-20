@@ -248,7 +248,7 @@ export interface VisualizeFeedback {
 
 const EMPTY: VisualizeFeedback = Object.freeze({ pins: [], choices: [], tweaks: [] }) as VisualizeFeedback;
 
-const STORAGE_KEY = 'mixdog:visualize-feedback:v1';
+const STORAGE_KEY = 'cactuscode:visualize-feedback:v1';
 
 function storedFeedback(): Map<string, VisualizeFeedback> {
   if (isRemoteContentSurface()) return new Map();

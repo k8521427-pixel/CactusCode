@@ -2,7 +2,7 @@
     "id": "65d423fb-6d61-4a0f-9679-63d539838bf7",
     "task_name": "terminal-bench/rstan-to-pystan",
     "trial_name": "rstan-to-pystan__TxeXLEP",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex/2026-08-02__12-19-11/rstan-to-pystan__TxeXLEP",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex/2026-08-02__12-19-11/rstan-to-pystan__TxeXLEP",
     "task_id": {
         "org": "terminal-bench",
         "name": "rstan-to-pystan",

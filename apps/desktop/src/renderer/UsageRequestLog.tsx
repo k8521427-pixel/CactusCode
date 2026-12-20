@@ -199,7 +199,7 @@ function RequestRow({ row, today, providerNames }: { row: Row; today: string; pr
 }
 
 export function UsageRequestLog({ api }: { api: QuotaApi }) {
-  const { values: references } = useSidebarReferences(window.mixdogDesktop, REFERENCE_KEYS, true);
+  const { values: references } = useSidebarReferences(window.cactuscodeDesktop, REFERENCE_KEYS, true);
   // On a phone each request reads as two lines instead of a table panned sideways.
   const phone = useMediaBand(PHONE_TABLE_QUERY);
   const providerNames = useMemo(() => customProviderDisplayNames(references.providerSetup), [references.providerSetup]);

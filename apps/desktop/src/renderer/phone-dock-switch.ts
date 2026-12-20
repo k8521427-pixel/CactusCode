@@ -64,7 +64,7 @@ export function usePhoneDockSwitchActions(enabled: boolean): DockAction[] {
     () => items,
     () => items
   );
-  const screenAvailable = enabled && remoteScreenAvailable(window.mixdogDesktop, true);
+  const screenAvailable = enabled && remoteScreenAvailable(window.cactuscodeDesktop, true);
   return useMemo(() => {
     if (!enabled) return [];
     const switches: DockAction[] = current.map((item, index) => ({

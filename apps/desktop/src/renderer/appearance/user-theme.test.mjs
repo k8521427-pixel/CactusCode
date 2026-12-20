@@ -30,7 +30,7 @@ async function themeDom(t) {
   const desktopTheme = await import('../desktop-theme');
   desktopTheme.applyDesktopThemePreference('dark');
   theme.applyStoredUserTheme();
-  const sheet = () => dom.document.getElementById('mixdog-user-theme')?.textContent ?? '';
+  const sheet = () => dom.document.getElementById('cactuscode-user-theme')?.textContent ?? '';
   const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
   return { ...dom, root, theme, desktopTheme, sheet, settle };
 }
@@ -43,10 +43,10 @@ test('importing a theme stores it on this device, turns it on and paints its she
   const result = theme.importUserTheme(PAIR_THEME);
   assert.ok(result.ok);
   assert.equal(events, 1);
-  assert.equal(root.dataset.mixdogUserTheme, result.id);
+  assert.equal(root.dataset.cactuscodeUserTheme, result.id);
   assert.match(sheet(), /--mx-bg-deep: #0f1720;/);
   assert.match(sheet(), /--mx-text: #e6edf3;/);
-  assert.equal(JSON.parse(window.localStorage.getItem('mixdog.desktop.user-themes.v1'))[0].name, 'Harbor');
+  assert.equal(JSON.parse(window.localStorage.getItem('cactuscode.desktop.user-themes.v1'))[0].name, 'Harbor');
   // Re-importing the same name replaces it instead of piling up copies.
   assert.equal(theme.importUserTheme(PAIR_THEME).id, result.id);
   assert.equal(theme.listUserThemes().length, 1);
@@ -67,20 +67,20 @@ test('a {dark, light} theme follows the app setting and repaints when it flips',
 
 test('a single-appearance theme switches the app to its appearance while on, and back when off', async (t) => {
   const { root, theme, sheet } = await themeDom(t);
-  const dark = root.dataset.mixdogTheme;
+  const dark = root.dataset.cactuscodeTheme;
   assert.notEqual(dark, 'light');
   const result = theme.importUserTheme(LIGHT_ONLY);
-  assert.equal(root.dataset.mixdogTheme, 'light');
+  assert.equal(root.dataset.cactuscodeTheme, 'light');
   assert.equal(theme.activeUserThemeAppearance(), 'light');
   assert.match(sheet(), /--mx-bg-deep: #fbf7ee;/);
   theme.setActiveUserTheme(null);
-  assert.equal(root.dataset.mixdogTheme, dark);
-  assert.equal(root.dataset.mixdogUserTheme, undefined);
+  assert.equal(root.dataset.cactuscodeTheme, dark);
+  assert.equal(root.dataset.cactuscodeUserTheme, undefined);
   assert.equal(sheet(), '');
   theme.setActiveUserTheme(result.id);
-  assert.equal(root.dataset.mixdogTheme, 'light');
+  assert.equal(root.dataset.cactuscodeTheme, 'light');
   theme.removeUserTheme(result.id);
-  assert.equal(root.dataset.mixdogTheme, dark);
+  assert.equal(root.dataset.cactuscodeTheme, dark);
   assert.deepEqual(theme.listUserThemes(), []);
 });
 
@@ -92,13 +92,13 @@ test('an invalid file changes nothing; a stored theme that no longer reads shows
   assert.equal(sheet(), '');
   // A stored theme corrupted outside the app (or by an older build).
   window.localStorage.setItem(
-    'mixdog.desktop.user-themes.v1',
+    'cactuscode.desktop.user-themes.v1',
     JSON.stringify([{ id: 'old', name: 'Old', source: '{"name":"Old","defs":{"a":"b","b":"a"}}' }])
   );
-  window.localStorage.setItem('mixdog.desktop.user-theme.v1', 'old');
+  window.localStorage.setItem('cactuscode.desktop.user-theme.v1', 'old');
   theme.applyStoredUserTheme();
   assert.equal(sheet(), '', 'built-in theme');
-  assert.equal(root.dataset.mixdogUserTheme, undefined);
+  assert.equal(root.dataset.cactuscodeUserTheme, undefined);
   assert.deepEqual(theme.userThemeReport().error, { code: 'cycle', detail: 'a → b → a' });
 });
 
@@ -118,10 +118,10 @@ test('adjustments and warnings are reported for the active theme', async (t) => 
 test('export writes the active theme as imported, else the built-in starter', async (t) => {
   const { theme } = await themeDom(t);
   const starter = theme.exportThemeFile();
-  assert.equal(starter.name, 'mixdog.mixdog-theme.json');
+  assert.equal(starter.name, 'cactuscode.cactuscode-theme.json');
   assert.equal(JSON.parse(starter.text).$schema, THEME_SCHEMA_URL);
   theme.importUserTheme(PAIR_THEME);
-  assert.deepEqual(theme.exportThemeFile(), { name: 'harbor.mixdog-theme.json', text: PAIR_THEME });
+  assert.deepEqual(theme.exportThemeFile(), { name: 'harbor.cactuscode-theme.json', text: PAIR_THEME });
 });
 
 test('reply-bold round-trips export → import and paints only while no skin is on', async (t) => {
@@ -147,7 +147,7 @@ test('reply-bold round-trips export → import and paints only while no skin is 
     again.adjustments.map((entry) => entry.role),
     ['skill-mention', 'danger', 'danger-bg']
   );
-  assert.match(sheet(), /:not\(\[data-mixdog-skin\]\) \{[^}]*--mx-reply-bold: #ff9e3d;/);
+  assert.match(sheet(), /:not\(\[data-cactuscode-skin\]\) \{[^}]*--mx-reply-bold: #ff9e3d;/);
   assert.equal(sheet().match(/--mx-reply-bold/g).length, 1);
 });
 
@@ -159,9 +159,9 @@ test('a preset applies at once, follows light/dark, exports, is never stored and
   theme.setActiveUserTheme(almanac.id);
   assert.equal(events, 1);
   assert.equal(theme.getActiveUserThemeId(), almanac.id);
-  assert.equal(window.localStorage.getItem('mixdog.desktop.user-theme.v1'), almanac.id);
-  assert.equal(window.localStorage.getItem('mixdog.desktop.user-themes.v1'), null, 'nothing stored in the import list');
-  assert.equal(root.dataset.mixdogUserTheme, almanac.id);
+  assert.equal(window.localStorage.getItem('cactuscode.desktop.user-theme.v1'), almanac.id);
+  assert.equal(window.localStorage.getItem('cactuscode.desktop.user-themes.v1'), null, 'nothing stored in the import list');
+  assert.equal(root.dataset.cactuscodeUserTheme, almanac.id);
   assert.match(sheet(), /--mx-bg-deep: #1a1612;/);
   assert.match(sheet(), /--mx-reply-bold: #f3c98b;/);
   const report = theme.userThemeReport();
@@ -175,7 +175,7 @@ test('a preset applies at once, follows light/dark, exports, is never stored and
     }
   );
   assert.equal(theme.userThemeAccent('dark'), '#9a5622');
-  assert.deepEqual(theme.exportThemeFile(), { name: 'almanac.mixdog-theme.json', text: almanac.source });
+  assert.deepEqual(theme.exportThemeFile(), { name: 'almanac.cactuscode-theme.json', text: almanac.source });
   desktopTheme.setDesktopThemePreference('white');
   await settle();
   assert.match(sheet(), /--mx-bg-deep: #f6f0e4;/);
@@ -186,7 +186,7 @@ test('a preset applies at once, follows light/dark, exports, is never stored and
     THEME_PRESETS.map((entry) => entry.id)
   );
   theme.setActiveUserTheme(null);
-  assert.equal(root.dataset.mixdogUserTheme, undefined);
+  assert.equal(root.dataset.cactuscodeUserTheme, undefined);
   assert.equal(sheet(), '');
 });
 
@@ -284,10 +284,10 @@ test('skin interplay: the theme accent is the skin default, the override wins, t
   assert.equal(accent(), fitAccent(glass.accent, tint), 'theme off: back to the picture');
   // The skin keeps its picture and plates; the theme yields the tokens a skin owns.
   theme.importUserTheme(PAIR_THEME);
-  assert.equal(root.dataset.mixdogSkin, 'glass-flow');
+  assert.equal(root.dataset.cactuscodeSkin, 'glass-flow');
   assert.ok(root.style.getPropertyValue('--mx-skin-image').startsWith('url('));
-  assert.match(sheet(), /:not\(\[data-mixdog-skin\]\) \{[^}]*--mx-accent-bg: #8a63d2;/);
-  assert.match(sheet(), /:not\(\[data-mixdog-skin\]\) \{[^}]*--mx-text: #e6edf3;/);
+  assert.match(sheet(), /:not\(\[data-cactuscode-skin\]\) \{[^}]*--mx-accent-bg: #8a63d2;/);
+  assert.match(sheet(), /:not\(\[data-cactuscode-skin\]\) \{[^}]*--mx-text: #e6edf3;/);
   // None (no skin): the Settings preview shows the theme's accent fill.
   const none = skin.skinVars(
     'none',

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Live smoke: the real desktop (Electron) against a real mixdogd on an isolated profile.
-//   node scripts/live/smoke.mjs --core=<mixdogd> [--out=<dir>] [--iso-root=<dir>]
+// Live smoke: the real desktop (Electron) against a real cactusd on an isolated profile.
+//   node scripts/live/smoke.mjs --core=<cactusd> [--out=<dir>] [--iso-root=<dir>]
 // Exits 0 when every check passes, 1 otherwise; <out>/summary.json holds {conditions, checks: [{name, ok, ms, detail}]}
 // and the instance's history and logs are copied beside it.
 import { mkdirSync, writeFileSync } from 'node:fs';

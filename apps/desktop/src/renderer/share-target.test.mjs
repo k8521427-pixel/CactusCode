@@ -111,8 +111,8 @@ test('a shared link arrives as composer text with nothing attached', async () =>
   const { receiveSharedPayload } = loadWorker({ caches });
   const redirect = await receiveSharedPayload(
     shareRequest([
-      ['title', 'Mixdog'],
-      ['url', 'https://mixdog.example/docs'],
+      ['title', 'CactusCode'],
+      ['url', 'https://cactuscode.example/docs'],
     ])
   );
 
@@ -122,7 +122,7 @@ test('a shared link arrives as composer text with nothing attached', async () =>
     replaceUrl: () => {},
   });
   assert.equal(intake.files.length, 0);
-  assert.equal(intake.text, 'Mixdog https://mixdog.example/docs');
+  assert.equal(intake.text, 'CactusCode https://cactuscode.example/docs');
 });
 
 test('an empty share reopens the app without a claim token', async () => {

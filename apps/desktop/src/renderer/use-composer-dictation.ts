@@ -167,7 +167,7 @@ function whenTrackLive(stream: MediaStream | null): Promise<void> {
 // daemon or a failed warm-up leaves transcribeAudio to start it as before.
 function warmTranscription(): void {
   void Promise.resolve()
-    .then(() => window.mixdogDesktop.invokeCapability({ capability: 'prepareTranscription', args: [] }))
+    .then(() => window.cactuscodeDesktop.invokeCapability({ capability: 'prepareTranscription', args: [] }))
     .catch(() => {
       // Ignored on purpose; see above.
     });
@@ -259,7 +259,7 @@ function useVoiceStatus(
       const seq = ++latest;
       // A read that failed says nothing about the voice: only an answer changes what the composer shows.
       void Promise.resolve()
-        .then(() => window.mixdogDesktop.invokeCapability<VoiceStatus>({ capability: 'getVoiceStatus', args: [] }))
+        .then(() => window.cactuscodeDesktop.invokeCapability<VoiceStatus>({ capability: 'getVoiceStatus', args: [] }))
         .then(
           (answer) => {
             if (!live || seq < applied) return;
@@ -282,14 +282,14 @@ function useVoiceStatus(
     });
     refresh();
     const stopSetup = subscribeSetupChanges(refresh);
-    window.addEventListener('mixdog:voice-runtime-changed', onRuntimeChanged);
+    window.addEventListener('cactuscode:voice-runtime-changed', onRuntimeChanged);
     window.addEventListener(REMOTE_CONNECTION_READY_EVENT, refresh);
     window.addEventListener(CONNECTION_REATTACHED_EVENT, refresh);
     return () => {
       live = false;
       stopCoreLink();
       stopSetup();
-      window.removeEventListener('mixdog:voice-runtime-changed', onRuntimeChanged);
+      window.removeEventListener('cactuscode:voice-runtime-changed', onRuntimeChanged);
       window.removeEventListener(REMOTE_CONNECTION_READY_EVENT, refresh);
       window.removeEventListener(CONNECTION_REATTACHED_EVENT, refresh);
     };
@@ -564,7 +564,7 @@ export function useComposerDictation({
               takeId: createVoiceTakeId(),
               ...(!session.sessionId && session.projectPath ? { projectPath: session.projectPath } : {}),
             };
-            const result = await window.mixdogDesktop.invokeCapability<string>(
+            const result = await window.cactuscodeDesktop.invokeCapability<string>(
               {
                 capability: 'transcribeAudio',
                 args: [payload],

@@ -1,4 +1,4 @@
-import type { UiScreenSessionsChangedParams } from '@mixdog/protocol';
+import type { UiScreenSessionsChangedParams } from '@cactuscode/protocol';
 import { SCREEN_SESSIONS_CHANGED } from '../../../mobile/src/screen-reporter';
 import type { PhoneProtocolAdapter, PhoneProtocolHost } from './remote-shim-protocol';
 

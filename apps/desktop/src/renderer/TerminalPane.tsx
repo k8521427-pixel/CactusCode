@@ -175,7 +175,7 @@ let unwatchSizeOwner: (() => void) | undefined;
 function watchTerminalSizeOwner(): void {
   if (unwatchSizeOwner) return;
   unwatchSizeOwner =
-    window.mixdogDesktop.subscribeTermSizeOwner?.((event) => {
+    window.cactuscodeDesktop.subscribeTermSizeOwner?.((event) => {
       for (const view of terminalViews.values()) {
         if (view.id === event.id) applySizeOwner(view, event);
       }
@@ -217,7 +217,7 @@ function handOffOrDetachPty(key: string, ptyId: string, excluding?: TerminalView
     current.handedOffPtyIds.add(ptyId);
     return;
   }
-  window.mixdogDesktop.termDetach?.(ptyId);
+  window.cactuscodeDesktop.termDetach?.(ptyId);
 }
 
 /** Releases any handed-off PTYs that `view` did not end up binding once its attach calls settle. */
@@ -238,8 +238,8 @@ type AbortableTerminalDesktop = {
     shell?: string | null,
     size?: { cols: number; rows: number } | null,
     signal?: AbortSignal
-  ) => ReturnType<NonNullable<typeof window.mixdogDesktop.termEnsure>>;
-  termAttach?: (id: string, signal?: AbortSignal) => ReturnType<NonNullable<typeof window.mixdogDesktop.termAttach>>;
+  ) => ReturnType<NonNullable<typeof window.cactuscodeDesktop.termEnsure>>;
+  termAttach?: (id: string, signal?: AbortSignal) => ReturnType<NonNullable<typeof window.cactuscodeDesktop.termAttach>>;
   termAcknowledge?: (id: string, charCount: number, gen?: number) => void;
   subscribeTabTermData?: (
     id: string,
@@ -257,32 +257,32 @@ function callTermEnsure(
   size: { cols: number; rows: number } | null,
   signal: AbortSignal
 ) {
-  return (window.mixdogDesktop as AbortableTerminalDesktop).termEnsure?.(id, cwd, shell, size, signal);
+  return (window.cactuscodeDesktop as AbortableTerminalDesktop).termEnsure?.(id, cwd, shell, size, signal);
 }
 
 function callTermAttach(id: string, signal: AbortSignal) {
-  return (window.mixdogDesktop as AbortableTerminalDesktop).termAttach?.(id, signal);
+  return (window.cactuscodeDesktop as AbortableTerminalDesktop).termAttach?.(id, signal);
 }
 
 function isTerminalFeedAttached(id: string): boolean {
-  const check = (window.mixdogDesktop as AbortableTerminalDesktop).isTerminalAttached;
+  const check = (window.cactuscodeDesktop as AbortableTerminalDesktop).isTerminalAttached;
   return typeof check === 'function' ? check(id) : true;
 }
 
 function getTerminalFeedGeneration(id: string): number | null | undefined {
-  const check = (window.mixdogDesktop as AbortableTerminalDesktop).terminalFeedGeneration;
+  const check = (window.cactuscodeDesktop as AbortableTerminalDesktop).terminalFeedGeneration;
   return typeof check === 'function' ? check(id) : undefined;
 }
 
 function getTerminalSessionGeneration(session: unknown): number | null | undefined {
-  const check = (window.mixdogDesktop as AbortableTerminalDesktop).terminalSessionGeneration;
+  const check = (window.cactuscodeDesktop as AbortableTerminalDesktop).terminalSessionGeneration;
   return typeof check === 'function' ? check(session) : undefined;
 }
 
 function subscribeViewTermData(view: TerminalView) {
-  const desktop = window.mixdogDesktop as AbortableTerminalDesktop;
+  const desktop = window.cactuscodeDesktop as AbortableTerminalDesktop;
   const subscribeTab = desktop.subscribeTabTermData;
-  const subscribe = window.mixdogDesktop.subscribeTermData as
+  const subscribe = window.cactuscodeDesktop.subscribeTermData as
     | ((listener: (event: { id: string; data: string; reset?: true }, gen?: number) => void) => () => void)
     | undefined;
   const tabId = view.id;
@@ -390,7 +390,7 @@ function releaseWebglRenderer(view: TerminalView): void {
 
 /** Main's flow control: output parsed into xterm is acknowledged by its char count and buffer generation. */
 function acknowledgeTerminalOutput(id: string, charCount: number, gen?: number): void {
-  (window.mixdogDesktop as AbortableTerminalDesktop).termAcknowledge?.(id, charCount, gen);
+  (window.cactuscodeDesktop as AbortableTerminalDesktop).termAcknowledge?.(id, charCount, gen);
 }
 
 let scrollbackFollowed = false;
@@ -603,7 +603,7 @@ export async function disposeTerminalPane(id: string): Promise<void> {
   forgetTerminalModifiers(id);
   const ptyId = view?.id || id;
   if (view) releaseTerminalView(id, view, false);
-  await window.mixdogDesktop.termDispose?.(ptyId);
+  await window.cactuscodeDesktop.termDispose?.(ptyId);
 }
 
 /** Terminal ink stays dark in every theme (01-tokens.css), so the match colors
@@ -753,13 +753,13 @@ export default function TerminalPane({
       const view = terminalViews.get(key) ?? viewRef.current;
       if (!view?.id) return;
       const grid = view.fit.proposeDimensions() ?? view.term;
-      sendSizeOwnerHeartbeat(window.mixdogDesktop, view.id, grid.cols, grid.rows);
+      sendSizeOwnerHeartbeat(window.cactuscodeDesktop, view.id, grid.cols, grid.rows);
     }, SIZE_OWNER_HEARTBEAT_MS);
     return () => {
       window.clearInterval(beat);
       fitSchedulerRef.current?.invalidateResize();
       const view = terminalViews.get(key) ?? viewRef.current;
-      if (view?.id && !view.ptyDisposed) sendSizeOwnerRelease(window.mixdogDesktop, view.id);
+      if (view?.id && !view.ptyDisposed) sendSizeOwnerRelease(window.cactuscodeDesktop, view.id);
     };
   }, [active, key, phoneLayout]);
   useEffect(() => {
@@ -822,7 +822,7 @@ export default function TerminalPane({
       emitResize: ({ cols, rows }) => {
         // A followed grid is the phone's: never send it back as our own.
         if (view.id && !view.followSize)
-          window.mixdogDesktop.termResize?.(view.id, cols, rows, isMobileRemoteSurface());
+          window.cactuscodeDesktop.termResize?.(view.id, cols, rows, isMobileRemoteSurface());
       },
       onSettled: () => {
         if (viewStateReady) writeTerminalViewState(key, view);
@@ -889,7 +889,7 @@ export default function TerminalPane({
             /* fresh spawn repaints anyway */
           }
         });
-        await window.mixdogDesktop.termDispose?.(previous);
+        await window.cactuscodeDesktop.termDispose?.(previous);
         if (disposed) return;
       }
       const ensureNow = () =>
@@ -962,7 +962,7 @@ export default function TerminalPane({
         flushUnboundHandedOffPtys(key, view);
       }
       if (disposeAfterMountId) {
-        await window.mixdogDesktop.termDispose?.(disposeAfterMountId);
+        await window.cactuscodeDesktop.termDispose?.(disposeAfterMountId);
         return;
       }
       if (disposed || !ensured) return;
@@ -1014,7 +1014,7 @@ export default function TerminalPane({
         // Armed phone Ctrl/Alt apply to the next input, typed or from the bar.
         const data = applyTerminalModifiers(rawData, modifiers.take());
         view.localEcho?.onInput(data);
-        window.mixdogDesktop.termWrite?.(view.id, data);
+        window.cactuscodeDesktop.termWrite?.(view.id, data);
       };
       view.sendInput = sendToPty;
       // ibus/Linux IME commits reach xterm's onData several times; the guard
@@ -1031,7 +1031,7 @@ export default function TerminalPane({
       // A command a chat code block sent to this terminal is entered once the
       // PTY is attached, including one sent before the pane existed.
       stopCommands ??= onTerminalCommandRequested(key, (input) => {
-        if (view.id) window.mixdogDesktop.termWrite?.(view.id, input);
+        if (view.id) window.cactuscodeDesktop.termWrite?.(view.id, input);
       });
       // Restored split ratios settle in the commit before this frame. Fitting
       // earlier leaves xterm with the startup pane's stale row count and a
@@ -1123,7 +1123,7 @@ export default function TerminalPane({
     openRef.current = () => {
       if (!disposed) connectGate.open();
     };
-    window.addEventListener('mixdog:remote-reconnected', onRemoteReconnected);
+    window.addEventListener('cactuscode:remote-reconnected', onRemoteReconnected);
     window.addEventListener(CONNECTION_REATTACHED_EVENT, onConnectionReattached);
     // A server without terminals: the pane says so instead of retrying.
     if (connectionLinkView()?.terminalsAvailable !== false) attemptEnsure();
@@ -1141,7 +1141,7 @@ export default function TerminalPane({
     return () => {
       disposed = true;
       openRef.current = null;
-      window.removeEventListener('mixdog:remote-reconnected', onRemoteReconnected);
+      window.removeEventListener('cactuscode:remote-reconnected', onRemoteReconnected);
       window.removeEventListener(CONNECTION_REATTACHED_EVENT, onConnectionReattached);
       window.clearTimeout(fitDebounce);
       fitScheduler.dispose();

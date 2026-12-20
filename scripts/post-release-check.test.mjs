@@ -31,12 +31,12 @@ const asset = (name, extra = {}) => ({ name, size: SIZE, state: 'uploaded', ...e
 const assets = ASSET_CONTRACT.map((name) => asset(name));
 const hashAsset = async (a) => sha(a.name);
 
-function macFeed({ version = VERSION, sha512 = sha, size = SIZE, omit = [], top = 'mixdog-desktop-mac-x64.zip' } = {}) {
+function macFeed({ version = VERSION, sha512 = sha, size = SIZE, omit = [], top = 'cactuscode-desktop-mac-x64.zip' } = {}) {
   const names = [
-    'mixdog-desktop-mac-arm64.zip',
-    'mixdog-desktop-mac-arm64.dmg',
-    'mixdog-desktop-mac-x64.zip',
-    'mixdog-desktop-mac-x64.dmg',
+    'cactuscode-desktop-mac-arm64.zip',
+    'cactuscode-desktop-mac-arm64.dmg',
+    'cactuscode-desktop-mac-x64.zip',
+    'cactuscode-desktop-mac-x64.dmg',
   ].filter((name) => !omit.includes(name));
   return [
     `version: ${version}`,
@@ -48,7 +48,7 @@ function macFeed({ version = VERSION, sha512 = sha, size = SIZE, omit = [], top 
     '',
   ].join('\n');
 }
-const MAC_ZIPS = ['mixdog-desktop-mac-arm64.zip', 'mixdog-desktop-mac-x64.zip'];
+const MAC_ZIPS = ['cactuscode-desktop-mac-arm64.zip', 'cactuscode-desktop-mac-x64.zip'];
 const checkMac = (text, overrides = {}) =>
   checkFeed({
     text,
@@ -104,19 +104,19 @@ test('a latest-mac.yml matching the uploaded assets passes', async () => {
 
 test('latest-mac.yml fails on version, missing zip, unknown file, size and sha512 mismatches', async () => {
   assert.match((await checkMac(macFeed({ version: '1.2.2' })))[0], /version 1\.2\.2, expected 1\.2\.3/);
-  const noArm = await checkMac(macFeed({ omit: ['mixdog-desktop-mac-arm64.zip'] }));
-  assert.deepEqual(noArm, ['latest-mac.yml: files[] does not list mixdog-desktop-mac-arm64.zip']);
+  const noArm = await checkMac(macFeed({ omit: ['cactuscode-desktop-mac-arm64.zip'] }));
+  assert.deepEqual(noArm, ['latest-mac.yml: files[] does not list cactuscode-desktop-mac-arm64.zip']);
   const missingAsset = await checkMac(macFeed(), {
-    assets: assets.filter((a) => a.name !== 'mixdog-desktop-mac-x64.dmg'),
+    assets: assets.filter((a) => a.name !== 'cactuscode-desktop-mac-x64.dmg'),
   });
-  assert.deepEqual(missingAsset, ['latest-mac.yml: mixdog-desktop-mac-x64.dmg is not an uploaded asset']);
+  assert.deepEqual(missingAsset, ['latest-mac.yml: cactuscode-desktop-mac-x64.dmg is not an uploaded asset']);
   const badSize = await checkMac(macFeed({ size: 99 }));
   assert.equal(badSize.length, 4);
   assert.match(badSize[0], /size 99 != uploaded 100/);
   const badHash = await checkMac(macFeed({ sha512: (name) => (name.endsWith('arm64.zip') ? 'stale==' : sha(name)) }));
-  assert.deepEqual(badHash, ['latest-mac.yml: mixdog-desktop-mac-arm64.zip sha512 does not match the uploaded asset']);
-  const badTop = await checkMac(macFeed({ top: 'mixdog-desktop-mac-x64.exe' }));
-  assert.deepEqual(badTop, ['latest-mac.yml: path mixdog-desktop-mac-x64.exe is not listed in files[]']);
+  assert.deepEqual(badHash, ['latest-mac.yml: cactuscode-desktop-mac-arm64.zip sha512 does not match the uploaded asset']);
+  const badTop = await checkMac(macFeed({ top: 'cactuscode-desktop-mac-x64.exe' }));
+  assert.deepEqual(badTop, ['latest-mac.yml: path cactuscode-desktop-mac-x64.exe is not listed in files[]']);
 });
 
 test('a Linux feed is held to the AppImage and .deb beside it before they are uploaded', async () => {
@@ -147,7 +147,7 @@ test('a Linux feed is held to the AppImage and .deb beside it before they are up
     };
     assert.deepEqual(await check(linuxFeed()), []);
     assert.deepEqual(await check(linuxFeed({ debSha: sha('older deb') })), [
-      'latest-linux.yml: mixdog-desktop-linux-amd64.deb sha512 does not match the uploaded asset',
+      'latest-linux.yml: cactuscode-desktop-linux-amd64.deb sha512 does not match the uploaded asset',
     ]);
     assert.match((await check(linuxFeed({ version: '1.2.2' })))[0], /version 1\.2\.2, expected 1\.2\.3/);
   } finally {
@@ -156,7 +156,7 @@ test('a Linux feed is held to the AppImage and .deb beside it before they are up
   // the published check reads both Linux feeds, each for its architecture's two files
   assert.deepEqual(
     Object.values(LINUX_FEEDS).flat().sort(),
-    ASSET_CONTRACT.filter((name) => /^mixdog-desktop-linux-/.test(name)).sort()
+    ASSET_CONTRACT.filter((name) => /^cactuscode-desktop-linux-/.test(name)).sort()
   );
 });
 
@@ -227,7 +227,7 @@ test('npm resolution retries with backoff until the package appears', async () =
   const fetchFn = async () =>
     ++calls < 4 ? { ok: false, status: 404 } : { ok: true, status: 200, json: async () => ({ version: VERSION }) };
   assert.deepEqual(
-    await waitForNpm({ name: 'mixdog', version: VERSION, fetchFn, sleep: async (ms) => sleeps.push(ms) }),
+    await waitForNpm({ name: 'cactuscode', version: VERSION, fetchFn, sleep: async (ms) => sleeps.push(ms) }),
     []
   );
   assert.deepEqual(sleeps, [5000, 10_000, 20_000]);
@@ -239,14 +239,14 @@ test('npm resolution bypasses the registry cache that holds the publish prefligh
     requests.push(init?.headers?.['Cache-Control']);
     return { ok: true, status: 200, json: async () => ({ version: VERSION }) };
   };
-  await waitForNpm({ name: 'mixdog', version: VERSION, fetchFn, sleep: async () => {} });
+  await waitForNpm({ name: 'cactuscode', version: VERSION, fetchFn, sleep: async () => {} });
   assert.deepEqual(requests, ['no-cache']);
 });
 
 test('npm resolution gives up once the time budget is spent', async () => {
   const sleeps = [];
   const problems = await waitForNpm({
-    name: 'mixdog',
+    name: 'cactuscode',
     version: VERSION,
     fetchFn: async () => ({ ok: false, status: 404 }),
     sleep: async (ms) => sleeps.push(ms),
@@ -255,7 +255,7 @@ test('npm resolution gives up once the time budget is spent', async () => {
     sleeps.reduce((a, b) => a + b, 0),
     600_000
   );
-  assert.match(problems[0], /mixdog@1\.2\.3 not resolvable on npm after 600s \(HTTP 404\)/);
+  assert.match(problems[0], /cactuscode@1\.2\.3 not resolvable on npm after 600s \(HTTP 404\)/);
 });
 
 const page =
@@ -400,8 +400,8 @@ test('npm checks the one package the release publishes, at the release version',
     return published ? { ok: true, status: 200, json: async () => ({ version: VERSION }) } : { ok: false, status: 404 };
   };
   assert.deepEqual(await waitForNpmPackages({ version: VERSION, budgetMs: 0, fetchFn: answer(true) }), []);
-  assert.deepEqual(requested, ['/mixdog/1.2.3']);
+  assert.deepEqual(requested, ['/cactuscode/1.2.3']);
   const problems = await waitForNpmPackages({ version: VERSION, budgetMs: 0, fetchFn: answer(false) });
   assert.equal(problems.length, 1);
-  assert.match(problems[0], /mixdog@1\.2\.3 not resolvable/);
+  assert.match(problems[0], /cactuscode@1\.2\.3 not resolvable/);
 });

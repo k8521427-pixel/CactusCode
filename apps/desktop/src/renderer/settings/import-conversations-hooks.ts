@@ -284,11 +284,11 @@ function useRereadTrackedJob(
         .catch(() => undefined);
     };
     window.addEventListener('focus', reread);
-    window.addEventListener('mixdog:remote-reconnected', reread);
+    window.addEventListener('cactuscode:remote-reconnected', reread);
     document.addEventListener('visibilitychange', reread);
     return () => {
       window.removeEventListener('focus', reread);
-      window.removeEventListener('mixdog:remote-reconnected', reread);
+      window.removeEventListener('cactuscode:remote-reconnected', reread);
       document.removeEventListener('visibilitychange', reread);
     };
   }, [api, trackedId, mountedRef, setJob]);

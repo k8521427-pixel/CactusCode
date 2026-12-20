@@ -1,4 +1,4 @@
-// The page-world functions of `fill` and `type` (native/core/crates/mixdog-browser-engine/assets/page/fill-ref.js and focus-ref.js)
+// The page-world functions of `fill` and `type` (native/core/crates/cactuscode-browser-engine/assets/page/fill-ref.js and focus-ref.js)
 // run in JSDOM the way the engine runs them: declared with the editability check spliced in, applied to the ref's element. What
 // the engine does around them (typed insertion into an editor, reading it back) is covered by its own Rust tests.
 import assert from 'node:assert/strict';
@@ -11,7 +11,7 @@ const EDITABILITY = asset('editability.js');
 
 /** The function as the engine sends it to the element, applied to `element` with `args`. */
 function apply(element, name, args = []) {
-  const source = asset(name).split('__MIXDOG_EDITABILITY__').join(EDITABILITY);
+  const source = asset(name).split('__CACTUSCODE_EDITABILITY__').join(EDITABILITY);
   return element.ownerDocument.defaultView.eval(`(${source})`).apply(element, args);
 }
 

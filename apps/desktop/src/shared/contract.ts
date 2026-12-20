@@ -321,7 +321,7 @@ export interface DesktopApi {
     relPath: string,
     accessToken?: string
   ): Promise<string | { html: string; resourceFailures?: Array<{ reference: string; reason: string }> }>;
-  /** Settings → About: gh-CLI star state for the mixdog repo. Desktop-only;
+  /** Settings → About: gh-CLI star state for the cactuscode repo. Desktop-only;
    *  the remote shim omits both and the Star button falls back to the repo
    *  link. */
   githubStarStatus?(): Promise<{ available: boolean; starred: boolean }>;
@@ -530,7 +530,7 @@ export interface DesktopApi {
    *  marker whose message count did not advance. */
   markSessionRead?(sessionId: string, messageCount: number, consumedUnread?: boolean): Promise<boolean>;
   /** Push channel: fires with a fresh catalog whenever the on-disk session
-   *  store changes (any mixdog process). Renderers fall back to their
+   *  store changes (any cactuscode process). Renderers fall back to their
    *  safety-net poll when the host does not provide it (remote shim). */
   subscribeSessions?(listener: (sessions: DesktopSessionSummary[]) => void): () => void;
   /** The core's deletion of a session (`thread/deleted`), told once per event: the only sign a session is gone. A row a
@@ -689,7 +689,7 @@ export interface DesktopApi {
   sshCancel?(attemptId: string): Promise<void>;
   /** Answers a question ssh asked (passphrase, password, one-time code); null cancels it. */
   sshAskpassReply?(attemptId: string, requestId: string, secret: string | null): Promise<void>;
-  /** Removes Mixdog from a saved server over ssh (optionally with its work history), then optionally forgets the entry. */
+  /** Removes CactusCode from a saved server over ssh (optionally with its work history), then optionally forgets the entry. */
   sshCleanupHost?(id: string, request: DesktopSshCleanupRequest): Promise<DesktopSshCleanupResult>;
   /** The same for a server that was never saved (its first connection failed), by the address the connect dialog was given;
    *  `request.forget` does not apply. */
@@ -852,7 +852,7 @@ export interface DesktopApi {
   publishDesktopPetLayers?(layers: DesktopPetLayers): void;
   /** Whether the representative bot exists (the overlay needs it). */
   publishDesktopPetAvailable?(available: boolean): void;
-  /** Fire-and-forget renderer perf timing line (MIXDOG_DESKTOP_PERF=1 only). */
+  /** Fire-and-forget renderer perf timing line (CACTUSCODE_DESKTOP_PERF=1 only). */
   perfLog?(line: string): void;
   /** The opt-in renderer performance probe (shared/renderer-probe.ts). */
   readonly rendererProbe?: DesktopRendererProbeApi;
@@ -1128,7 +1128,7 @@ export interface DesktopApi {
   onZoomFactorChanged(listener: (factor: number) => void): () => void;
   /** Desktop host only: the user clicked a "task finished" OS notification. */
   onNotificationOpenSession?(listener: (sessionId: string) => void): () => void;
-  /** Desktop host only: the OS handed this app a `mixdog://session/<id>` link. */
+  /** Desktop host only: the OS handed this app a `cactuscode://session/<id>` link. */
   onSessionLinkOpen?(listener: (sessionId: string) => void): () => void;
   /** Agent browser bridge (desktop host only): retain the owning session's
    *  Browser surface and optionally reveal its dock for a foreground call. */

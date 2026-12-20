@@ -17,7 +17,7 @@ param(
     [string]$LogPath = '',
     [string]$CargoGate = '',
     [string]$CoreProfile = 'release-local',
-    # The installed mixdogd: its artifact is kept when the store is pruned.
+    # The installed cactusd: its artifact is kept when the store is pruned.
     [string]$InstalledCore = ''
 )
 
@@ -48,7 +48,7 @@ function Invoke-Helper {
     return ($text | ConvertFrom-Json)
 }
 
-$mutex = [Threading.Mutex]::new($false, 'Local\mixdog-deploy-core-build')
+$mutex = [Threading.Mutex]::new($false, 'Local\cactuscode-deploy-core-build')
 $owned = $false
 try {
     try { $owned = $mutex.WaitOne() }
@@ -83,7 +83,7 @@ try {
         $messages = [IO.StreamWriter]::new($messagesPath, $false, [Text.UTF8Encoding]::new($false))
         $route = { param($line) if ($line.StartsWith('{"reason":')) { $messages.WriteLine($line) } else { Write-Log $line } }
         # The gate's slot for deploy builds: an agent's test builds holding its four shared slots never queue this one.
-        $env:MIXDOG_GATE_DEPLOY_BUILD = '1'
+        $env:CACTUSCODE_GATE_DEPLOY_BUILD = '1'
         $build = [Diagnostics.Stopwatch]::StartNew()
         $previous = $ErrorActionPreference
         $ErrorActionPreference = 'Continue'
@@ -94,7 +94,7 @@ try {
         }
         finally {
             $ErrorActionPreference = $previous
-            Remove-Item Env:MIXDOG_GATE_DEPLOY_BUILD -ErrorAction SilentlyContinue
+            Remove-Item Env:CACTUSCODE_GATE_DEPLOY_BUILD -ErrorAction SilentlyContinue
             $messages.Dispose()
         }
         $build.Stop()

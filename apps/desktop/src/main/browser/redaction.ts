@@ -15,7 +15,7 @@ export interface BrowserMailLink {
   read_at: number;
 }
 
-/** The functions of native/mixdog-main-native/src/browser_policy.rs. */
+/** The functions of native/cactuscode-main-native/src/browser_policy.rs. */
 export interface BrowserPolicyModule {
   mailLinkWindowMs(): number;
   isLoopbackHostname(hostname: string): boolean;
@@ -31,9 +31,9 @@ export interface BrowserPolicyModule {
 /** These are safety rules: a module that cannot be loaded must not let a URL through unchecked or a secret out
  *  unredacted, so a failure to load it at first use is fatal (native-module.ts names the file). */
 export const browserPolicyModule: NativeModuleSpec<BrowserPolicyModule> = {
-  crate: 'mixdog-main-native',
-  packagedFile: 'mixdog_main_native.node',
-  builtFile: (platform) => cargoLibraryFile('mixdog_main_native', platform),
+  crate: 'cactuscode-main-native',
+  packagedFile: 'cactuscode_main_native.node',
+  builtFile: (platform) => cargoLibraryFile('cactuscode_main_native', platform),
   check(exports) {
     // A stale build without these functions is as unusable as a missing one.
     if (typeof exports.redactBrowserText !== 'function' || typeof exports.normalizePageUrl !== 'function') {

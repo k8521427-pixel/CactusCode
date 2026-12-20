@@ -5,8 +5,8 @@ import vm from 'node:vm';
 import { loadWorker, memoryCacheStorage, WORKER_ORIGIN } from './sw-test-harness.mjs';
 
 const shellMarkup = (label) =>
-  `${label}<meta name="mixdog-shell-version" content="${label}">` +
-  '<meta name="mixdog-shell-assets" content="assets/bootstrap-12345678.js">';
+  `${label}<meta name="cactuscode-shell-version" content="${label}">` +
+  '<meta name="cactuscode-shell-assets" content="assets/bootstrap-12345678.js">';
 
 /** A Cache double that holds nothing; override the members a test observes. */
 const stubCache = (overrides = {}) => ({
@@ -272,9 +272,9 @@ function shellNetwork(body) {
 
 test('a no-store document is never kept as the shell and retires the cached one', async () => {
   const caches = memoryCacheStorage();
-  const documents = await caches.open('mixdog-shell-v1');
+  const documents = await caches.open('cactuscode-shell-v1');
   const update = async () => {
-    const response = basicResponse('<h1>Update Mixdog on your PC</h1>');
+    const response = basicResponse('<h1>Update CactusCode on your PC</h1>');
     response.headers.set('cache-control', 'no-store');
     return response;
   };
@@ -283,19 +283,19 @@ test('a no-store document is never kept as the shell and retires the cached one'
   // First visit: answered from the network, nothing kept.
   const first = await worker.shellFirst({ url: `${WORKER_ORIGIN}/d/a/` });
   await first.maintenance;
-  assert.match(await first.response.text(), /Update Mixdog on your PC/);
+  assert.match(await first.response.text(), /Update CactusCode on your PC/);
   assert.equal(documents.size, 0);
 
   // A shell cached earlier would mask the page: it is dropped behind the first
   // paint, so the next launch shows the page.
   await documents.put(`${WORKER_ORIGIN}/d/a/`, new Response(shellMarkup('old shell')));
-  const assets = await caches.open('mixdog-assets-v2');
+  const assets = await caches.open('cactuscode-assets-v2');
   await assets.put(`${WORKER_ORIGIN}/assets/bootstrap-12345678.js`, new Response('asset'));
   const masked = await worker.shellFirst({ url: `${WORKER_ORIGIN}/d/a/` });
   await masked.maintenance;
   assert.equal(documents.size, 0);
   const next = await worker.shellFirst({ url: `${WORKER_ORIGIN}/d/a/` });
-  assert.match(await next.response.text(), /Update Mixdog on your PC/);
+  assert.match(await next.response.text(), /Update CactusCode on your PC/);
 });
 
 test('a deploy found behind the paint is offered to the running app', async () => {
@@ -352,7 +352,7 @@ test('a first launch has no previous document to compare against', async () => {
 test('an evicted bootstrap uses the fresh document instead of a broken cached release', async () => {
   const caches = memoryCacheStorage();
   const url = `${WORKER_ORIGIN}/d/device/`;
-  await (await caches.open('mixdog-shell-v1')).put(url, new Response(shellMarkup('old')));
+  await (await caches.open('cactuscode-shell-v1')).put(url, new Response(shellMarkup('old')));
   const worker = loadWorker({ caches, fetchAsset: shellNetwork('new') });
   const result = await worker.shellFirst({ url, mode: 'navigate' });
   assert.equal(await result.response.text(), shellMarkup('new'));
@@ -361,12 +361,12 @@ test('an evicted bootstrap uses the fresh document instead of a broken cached re
 test('a late-starting page recovers a missed release notification by querying its version', async () => {
   const caches = memoryCacheStorage();
   const url = `${WORKER_ORIGIN}/d/device/`;
-  await (await caches.open('mixdog-shell-v1')).put(url, new Response(shellMarkup('new')));
+  await (await caches.open('cactuscode-shell-v1')).put(url, new Response(shellMarkup('new')));
   const worker = loadWorker({ caches });
   const messages = [];
   let done;
   worker.listeners.get('message')({
-    data: { type: 'mixdog:shell-check', version: 'old' },
+    data: { type: 'cactuscode:shell-check', version: 'old' },
     source: { url, postMessage: (message) => messages.push(message) },
     waitUntil: (promise) => {
       done = promise;
@@ -377,7 +377,7 @@ test('a late-starting page recovers a missed release notification by querying it
   assert.equal(messages[0]?.version, 'new');
   messages.length = 0;
   worker.listeners.get('message')({
-    data: { type: 'mixdog:shell-check', version: 'new' },
+    data: { type: 'cactuscode:shell-check', version: 'new' },
     source: { url, postMessage: (message) => messages.push(message) },
     waitUntil: (promise) => {
       done = promise;
@@ -390,13 +390,13 @@ test('a late-starting page recovers a missed release notification by querying it
 test('a page kept open learns of a deploy when it returns to the foreground', async () => {
   const caches = memoryCacheStorage();
   const url = `${WORKER_ORIGIN}/d/device/`;
-  await (await caches.open('mixdog-shell-v1')).put(url, new Response(shellMarkup('old')));
+  await (await caches.open('cactuscode-shell-v1')).put(url, new Response(shellMarkup('old')));
   const messages = [];
   const client = { id: 'window-1', url, postMessage: (message) => messages.push(message) };
   const worker = loadWorker({ caches, windows: [client], fetchAsset: shellNetwork('new') });
   let done;
   worker.listeners.get('message')({
-    data: { type: 'mixdog:shell-refresh' },
+    data: { type: 'cactuscode:shell-refresh' },
     source: client,
     waitUntil: (promise) => {
       done = promise;
@@ -406,7 +406,7 @@ test('a page kept open learns of a deploy when it returns to the foreground', as
   assert.equal(messages[0]?.type, worker.SHELL_UPDATE_MESSAGE);
   assert.equal(messages[0]?.version, 'new');
   // The fresh document is retained, so the reload it prompts paints it.
-  const stored = await (await caches.open('mixdog-shell-v1')).match(url);
+  const stored = await (await caches.open('cactuscode-shell-v1')).match(url);
   assert.equal(await stored.text(), shellMarkup('new'));
 });
 
@@ -455,7 +455,7 @@ test("a missing lazy chunk refreshes only its owner's shell and reports a recove
   assert.equal((await answer).status, 404);
   await done;
   assert.equal(messages[0]?.version, 'new');
-  assert.equal(await (await (await caches.open('mixdog-shell-v1')).match(url)).text(), shellMarkup('new'));
+  assert.equal(await (await (await caches.open('cactuscode-shell-v1')).match(url)).text(), shellMarkup('new'));
 });
 
 function dispatchFetch(worker, url) {
@@ -488,7 +488,7 @@ test('hashed assets under a device route are cached once and reused from any rou
   assert.equal(await (await first.answer).text(), 'chunk');
   await first.done;
   assert.deepEqual(
-    (await caches.peek('mixdog-assets-v2').keys()).map((key) => key.url),
+    (await caches.peek('cactuscode-assets-v2').keys()).map((key) => key.url),
     [`${WORKER_ORIGIN}/assets/bootstrap-12345678.js`]
   );
   for (const path of [
@@ -515,13 +515,13 @@ test('device-route live traffic and unhashed files never enter the asset cache',
     await result.answer;
     await result.done;
   }
-  assert.equal(caches.peek('mixdog-assets-v2'), undefined);
+  assert.equal(caches.peek('cactuscode-assets-v2'), undefined);
 });
 
 test('a device-route shell whose assets were cached through that route answers from cache', async () => {
   const caches = memoryCacheStorage();
   const url = `${WORKER_ORIGIN}/d/device/`;
-  await (await caches.open('mixdog-shell-v1')).put(url, new Response(shellMarkup('cached')));
+  await (await caches.open('cactuscode-shell-v1')).put(url, new Response(shellMarkup('cached')));
   const worker = loadWorker({ caches, fetchAsset: shellNetwork('new') });
   // The installed page requests its relative assets under its own route.
   const asset = dispatchFetch(worker, `${url}assets/bootstrap-12345678.js`);
@@ -544,7 +544,7 @@ test('share and notification query variants reuse one document per device', asyn
   }
   const other = await worker.shellFirst({ url: `${WORKER_ORIGIN}/d/b/?sessionId=1` });
   await other.maintenance;
-  const documents = caches.peek('mixdog-shell-v1');
+  const documents = caches.peek('cactuscode-shell-v1');
   assert.deepEqual((await documents.keys()).map((key) => key.url).sort(), [
     `${WORKER_ORIGIN}/d/a/`,
     `${WORKER_ORIGIN}/d/b/`,
@@ -559,7 +559,7 @@ test('document cache bounds both route count and retained bytes', async () => {
       const result = await worker.shellFirst({ url: `${WORKER_ORIGIN}/d/${index}/` });
       await result.maintenance;
     }
-    const documents = caches.peek('mixdog-shell-v1');
+    const documents = caches.peek('cactuscode-shell-v1');
     const keys = await documents.keys();
     let bytes = 0;
     for (const key of keys) bytes += (await (await documents.match(key)).arrayBuffer()).byteLength;
@@ -578,14 +578,14 @@ test('oversized and non-shell responses remain usable without entering document 
     assert.equal(await result.response.text(), body);
     await result.maintenance;
   }
-  assert.equal(caches.peek('mixdog-shell-v1').size, 0);
+  assert.equal(caches.peek('cactuscode-shell-v1').size, 0);
 });
 
 test('the next successful refresh retires legacy query copies without deleting another cache', async () => {
   const caches = memoryCacheStorage();
-  const documents = await caches.open('mixdog-shell-v1');
+  const documents = await caches.open('cactuscode-shell-v1');
   await documents.put(`${WORKER_ORIGIN}/d/a/?shared=legacy`, new Response(shellMarkup('old')));
-  const unrelated = await caches.open('mixdog-share-v1');
+  const unrelated = await caches.open('cactuscode-share-v1');
   await unrelated.put(`${WORKER_ORIGIN}/shared-file`, new Response('user image'));
   const worker = loadWorker({ caches, fetchAsset: shellNetwork('new') });
   const result = await worker.shellFirst({ url: `${WORKER_ORIGIN}/d/a/` });

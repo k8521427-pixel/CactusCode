@@ -124,7 +124,7 @@
     display: none;
   }
 }
-html[data-mixdog-mobile-tabs] .visualize-pane-chip {
+html[data-cactuscode-mobile-tabs] .visualize-pane-chip {
   display: none;
 }
 /* Phone: taps go into the page or video, so each split cell gets an
@@ -133,7 +133,7 @@ html[data-mixdog-mobile-tabs] .visualize-pane-chip {
 .visualize-pane-enlarge {
   display: none;
 }
-html[data-mixdog-mobile-tabs] .visualize-pane-enlarge {
+html[data-cactuscode-mobile-tabs] .visualize-pane-enlarge {
   position: absolute;
   z-index: 4;
   top: 4px;
@@ -147,7 +147,7 @@ html[data-mixdog-mobile-tabs] .visualize-pane-enlarge {
   background: transparent;
   cursor: pointer;
 }
-html[data-mixdog-mobile-tabs] .visualize-pane-enlarge > svg {
+html[data-cactuscode-mobile-tabs] .visualize-pane-enlarge > svg {
   box-sizing: content-box;
   padding: 7px;
   border: 1px solid var(--mx-border-strong);
@@ -218,7 +218,7 @@ html[data-mixdog-mobile-tabs] .visualize-pane-enlarge > svg {
 /* Phone: the zoom pill floats over the bottom of the panel (zoom-pill.css:
    36px tall, 12px above the edge). The panes end above it, so a fitted
    picture's bottom and the end of a zoomed one's scroll are never under it. */
-html[data-mixdog-mobile-tabs] .visualize-pane:has(> .browser-zoom-pill) > .visualize-bodies {
+html[data-cactuscode-mobile-tabs] .visualize-pane:has(> .browser-zoom-pill) > .visualize-bodies {
   margin-bottom: calc(36px + 2 * 12px);
 }
 /* Holds a pane's content; the zoom bar scales it (transform + 1/scale size),

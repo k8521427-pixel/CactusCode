@@ -37,9 +37,9 @@ jobs:
           const manifestPaths = [
             'src/runtime/memory/data/runtime-manifest.json',
             'src/runtime/channels/data/voice-runtime-manifest.json',
-            'native/core/crates/mixdog-services/data/local-provider-manifest.json',
+            'native/core/crates/cactuscode-services/data/local-provider-manifest.json',
             'src/runtime/effort-judge/model-manifest.json',
-            'native/core/crates/mixdog-services/data/tidy-engines-manifest.json',
+            'native/core/crates/cactuscode-services/data/tidy-engines-manifest.json',
             'src/runtime/agent/orchestrator/tools/graph-manifest.json',
           ];
           const failures = [];
@@ -83,7 +83,7 @@ jobs:
             const response = await fetch(asset.url, {
               headers: {
                 Range: 'bytes=0-0',
-                'User-Agent': 'mixdog-runtime-assets-health',
+                'User-Agent': 'cactuscode-runtime-assets-health',
               },
               redirect: 'follow',
               signal: AbortSignal.timeout(30_000),

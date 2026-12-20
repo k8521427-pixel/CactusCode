@@ -120,7 +120,7 @@ const failedSnapshots = new Set<string>();
 export async function fileSnapshot(
   session: string,
   target: { project: string; path: string; accessToken?: string },
-  api: SnapshotApi | undefined = typeof window === 'undefined' ? undefined : window.mixdogDesktop,
+  api: SnapshotApi | undefined = typeof window === 'undefined' ? undefined : window.cactuscodeDesktop,
   store: ImagePreviewStore = persistentImagePreviews
 ): Promise<string | undefined> {
   const { statProjectFile, captureFileSnapshot } = api ?? {};

@@ -16,7 +16,7 @@ const GOLDEN_ARGS = [
   'nextest',
   'run',
   '-p',
-  'mixdog-app-protocol',
+  'cactuscode-app-protocol',
   '--test',
   'it',
   '-E',
@@ -24,8 +24,8 @@ const GOLDEN_ARGS = [
 ];
 
 export const CLIENT_INPUT_SOURCES = [
-  'native/core/crates/mixdog-app-protocol/schema/client_request.json',
-  'native/core/crates/mixdog-app-protocol/schema/client_notification.json',
+  'native/core/crates/cactuscode-app-protocol/schema/client_request.json',
+  'native/core/crates/cactuscode-app-protocol/schema/client_notification.json',
   'packages/protocol-client/src/actions/method-args.generated.mjs',
 ];
 
@@ -40,9 +40,9 @@ export function findCargoGateScript(
   } = {}
 ) {
   if (platform !== 'win32') return null;
-  if (env.MIXDOG_CARGO_GATE && fileExists(env.MIXDOG_CARGO_GATE)) return resolve(env.MIXDOG_CARGO_GATE);
-  if (env.MIXDOG_CARGO) {
-    const match = /([A-Za-z]:[^"'\s]*cargo-gate\.ps1)/i.exec(env.MIXDOG_CARGO);
+  if (env.CACTUSCODE_CARGO_GATE && fileExists(env.CACTUSCODE_CARGO_GATE)) return resolve(env.CACTUSCODE_CARGO_GATE);
+  if (env.CACTUSCODE_CARGO) {
+    const match = /([A-Za-z]:[^"'\s]*cargo-gate\.ps1)/i.exec(env.CACTUSCODE_CARGO);
     if (match && fileExists(match[1])) return resolve(match[1]);
   }
   const cargoConfig = join(cargoHome, 'config.toml');
@@ -67,7 +67,7 @@ export function buildGoldenStep({
   platform = process.platform,
   gatePath = findCargoGateScript(env, { platform }),
 } = {}) {
-  const stepEnv = { ...env, MIXDOG_UPDATE_PROTOCOL_GOLDEN: '1' };
+  const stepEnv = { ...env, CACTUSCODE_UPDATE_PROTOCOL_GOLDEN: '1' };
   const cwd = join(root, 'native', 'core');
   if (gatePath) {
     return {

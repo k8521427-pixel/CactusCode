@@ -1,9 +1,9 @@
 {
-  "name": "@mixdog/mobile",
+  "name": "@cactuscode/mobile",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Mixdog phone app: a thin Capacitor shell (iOS + Android) around the relay web app, with native APNs/FCM push.",
+  "description": "CactusCode phone app: a thin Capacitor shell (iOS + Android) around the relay web app, with native APNs/FCM push.",
   "scripts": {
     "build:web": "node scripts/build-web.mjs",
     "typecheck": "tsc --noEmit",

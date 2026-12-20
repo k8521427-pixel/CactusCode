@@ -53,7 +53,7 @@ export function appUpdateView(
       return {
         kind: 'available',
         role: 'status',
-        title: t('Mixdog app v{{version}} is available', { version }),
+        title: t('CactusCode app v{{version}} is available', { version }),
         sub: t('Currently installed: v{{installed}}', { installed: state.installed }),
         actions: [
           { id: 'start', label: t('Update'), primary: true },

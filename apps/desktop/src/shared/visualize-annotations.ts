@@ -66,10 +66,10 @@ export interface VisualizeOverlayResult {
 }
 
 const OVERLAY_SOURCE = `(function (marks) {
-  var KEY = '__mixdogVisualizeMarks';
+  var KEY = '__cactuscodeVisualizeMarks';
   var state = window[KEY];
   if (!state) {
-    var host = document.createElement('mixdog-visualize-marks');
+    var host = document.createElement('cactuscode-visualize-marks');
     host.setAttribute('aria-hidden', 'true');
     host.style.cssText = 'all:initial;position:fixed;left:0;top:0;width:0;height:0;overflow:visible;pointer-events:none;z-index:2147483647;';
     state = { host: host, root: host.attachShadow({ mode: 'closed' }), marks: [], frame: 0 };

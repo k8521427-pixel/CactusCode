@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 
 import { MAX_NATIVE_BINARY_DOWNLOAD_BYTES, streamResponseToFile } from '../src/runtime/shared/bounded-download.mjs';
 
-const RELEASE_ROOT = 'https://github.com/tribgames/mixdog/releases/download';
+const RELEASE_ROOT = 'https://github.com/k8521427-pixel/CactusCode/releases/download';
 const TOOLS_DIR = new URL('../src/runtime/agent/orchestrator/tools/', import.meta.url);
 
 export const NATIVE_TOOL_KINDS = Object.freeze(['graph', 'patch', 'spawn']);
@@ -40,7 +40,7 @@ export const OPTIONAL_NATIVE_TOOL_PLATFORM_KEYS = Object.freeze(['win32-arm64'])
 /** Released asset name. */
 export function nativeToolAssetName(kind, target) {
   const suffix = target.platform === 'win32' ? '.exe' : '';
-  return `mixdog-${kind}-${target.platform}-${target.arch}${suffix}`;
+  return `cactuscode-${kind}-${target.platform}-${target.arch}${suffix}`;
 }
 
 export function nativeToolAssetUrl(kind, version, target) {
@@ -49,7 +49,7 @@ export function nativeToolAssetUrl(kind, version, target) {
 
 /** Installed name inside the app, named for the TARGET rather than the host. */
 export function nativeToolInstalledName(kind, target) {
-  return target.platform === 'win32' ? `mixdog-${kind}.exe` : `mixdog-${kind}`;
+  return target.platform === 'win32' ? `cactuscode-${kind}.exe` : `cactuscode-${kind}`;
 }
 
 export function nativeToolPlatformAssets(kind) {

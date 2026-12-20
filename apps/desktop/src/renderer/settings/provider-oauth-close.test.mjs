@@ -8,7 +8,7 @@ import { waitFor } from '../test-support/wait-for.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body><main></main></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['navigator', 'HTMLElement', 'MouseEvent', 'KeyboardEvent', 'Event'],
 });
 window.matchMedia ??= () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
@@ -26,7 +26,7 @@ const feed = {
       listener({ flowId });
     }),
 };
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   sections: {
     // The page's capabilities are served by the test's own daemon, not by a core connection.
     core: async () => false,
@@ -171,7 +171,7 @@ test('Close still works while another settings mutation keeps the page busy', as
     { id: 'a0', label: 'First GPT', authenticated: true },
     { id: 'a1', label: 'Second GPT', authenticated: true },
   ];
-  await act(async () => window.dispatchEvent(new window.Event('mixdog:provider-accounts-changed')));
+  await act(async () => window.dispatchEvent(new window.Event('cactuscode:provider-accounts-changed')));
   await waitFor(() => document.querySelector('button[aria-label="Use account Second GPT"]'));
   // Switching account refreshes the provider setup as a held, non-silent mutation.
   await click(document.querySelector('button[aria-label="Use account Second GPT"]'));
@@ -200,7 +200,7 @@ for (const [name, dismiss] of Object.entries(dismissals)) {
     const host = await openCompletedSignIn(t, { accounts: [EXISTING] });
     // The new account lands and the roster/usage refresh broadcasts it.
     host.state.accounts = [EXISTING, ADDED];
-    await act(async () => window.dispatchEvent(new window.Event('mixdog:provider-accounts-changed')));
+    await act(async () => window.dispatchEvent(new window.Event('cactuscode:provider-accounts-changed')));
     await settle(30);
     assert.ok(dialog(), 'the completed step survives the refresh');
     await dismiss();

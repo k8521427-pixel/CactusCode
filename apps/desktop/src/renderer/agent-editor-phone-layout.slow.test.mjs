@@ -116,7 +116,7 @@ const overlaps = (a, b) =>
 
 test('the phone agent editor: one footer ladder at one height, and chain controls as row icon buttons', async (t) => {
   const resolveDir = fileURLToPath(new URL('.', import.meta.url));
-  const shots = process.env.MIXDOG_QA_DIR || '';
+  const shots = process.env.CACTUSCODE_QA_DIR || '';
   if (shots) mkdirSync(shots, { recursive: true });
   const [bundle, styles] = await Promise.all([
     build({
@@ -127,7 +127,7 @@ test('the phone agent editor: one footer ladder at one height, and chain control
       loader: { '.jpg': 'dataurl', '.png': 'dataurl', '.svg': 'dataurl', '.woff': 'dataurl', '.woff2': 'dataurl' },
       format: 'iife',
       jsx: 'automatic',
-      define: { 'process.env.NODE_ENV': '"production"', 'import.meta.url': '"http://mixdog.test/assets/index.js"' },
+      define: { 'process.env.NODE_ENV': '"production"', 'import.meta.url': '"http://cactuscode.test/assets/index.js"' },
       plugins: [lazyChunkBoundary],
     }),
     build({
@@ -156,7 +156,7 @@ test('the phone agent editor: one footer ladder at one height, and chain control
     if (phone) await page.setUserAgent(ANDROID_UA);
     await page.setViewport({ width, height, deviceScaleFactor: 2, isMobile: phone, hasTouch: phone });
     await page.setContent(
-      `<!doctype html><html data-mixdog-theme="dark"${phone ? ' data-mixdog-mobile-tabs' : ''}><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body style="margin:0"><div id="root"></div></body></html>`
+      `<!doctype html><html data-cactuscode-theme="dark"${phone ? ' data-cactuscode-mobile-tabs' : ''}><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body style="margin:0"><div id="root"></div></body></html>`
     );
     for (const file of [...styles.outputFiles, ...bundle.outputFiles.filter((f) => f.path.endsWith('.css'))])
       await page.addStyleTag({ content: file.text });

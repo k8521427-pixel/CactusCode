@@ -1,4 +1,4 @@
-// The colour themes that ship with the app, in the same mixdog-theme/v1 form a
+// The colour themes that ship with the app, in the same cactuscode-theme/v1 form a
 // user imports (theme-file.ts reads both), and the one lookup of a colour theme
 // id: the built-in sentinel, a preset or an import. Presets are read-only and
 // live here, never in the imported list, so they neither count against its
@@ -525,7 +525,7 @@ export function isPresetThemeId(id: string | null | undefined): boolean {
   return typeof id === 'string' && id.startsWith(PRESET_PREFIX);
 }
 
-/** One stored import, as kept under mixdog.desktop.user-themes.v1. */
+/** One stored import, as kept under cactuscode.desktop.user-themes.v1. */
 export function isThemeSource(entry: unknown): entry is ThemeSource {
   if (!entry || typeof entry !== 'object') return false;
   const { id, name, source } = entry as Record<string, unknown>;

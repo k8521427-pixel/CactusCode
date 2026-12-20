@@ -19,7 +19,7 @@ const BOT_COMMIT = {
   sha: '382057333e23bb93bc6747289e452ec3cc04cbca',
   authorName: RELEASE_BOT_NAME,
   authorEmail: RELEASE_BOT_EMAIL,
-  subject: 'mixdog v1.5.3',
+  subject: 'cactuscode v1.5.3',
 };
 
 const HUMAN_COMMIT = {
@@ -121,7 +121,7 @@ function git(cwd, ...args) {
 }
 
 test('runReleaseSync real git flow: dry-run, overlap refusal, fast-forward with unrelated edits, and non-bot refusal', async (t) => {
-  const local = await mkdtemp(join(tmpdir(), 'mixdog-release-sync-test-'));
+  const local = await mkdtemp(join(tmpdir(), 'cactuscode-release-sync-test-'));
   t.after(() => rm(local, { recursive: true, force: true }));
 
   git(local, 'init', '--quiet', '--initial-branch=main');
@@ -149,7 +149,7 @@ test('runReleaseSync real git flow: dry-run, overlap refusal, fast-forward with 
     'commit',
     '-q',
     '-m',
-    'mixdog v1.5.3'
+    'cactuscode v1.5.3'
   );
   const botSha = git(local, 'rev-parse', 'HEAD');
 

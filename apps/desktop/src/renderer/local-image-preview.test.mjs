@@ -5,7 +5,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { restore } = installTestDom(null, {
   html: '<!doctype html><html><body><main></main></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'Event', 'Node', 'Element'],
   actEnvironment: false,
 });
@@ -16,15 +16,15 @@ const { notifyMediaSessionChanged } = await import('./remote-file-preview.ts');
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
 test('a mounted remote image preview resolves its URL again when the media session changes', async (t) => {
-  window.mixdogRemoteServer = 'https://host.test';
+  window.cactuscodeRemoteServer = 'https://host.test';
   let session = 1;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     resolveLocalPaths: async () => [{ projectPath: '/p', relPath: 'a.png', accessToken: null }],
     previewProjectFile: async () => ({ url: `https://host.test/media?sid=${session}` }),
   };
   t.after(() => {
-    delete window.mixdogRemoteServer;
-    delete window.mixdogDesktop;
+    delete window.cactuscodeRemoteServer;
+    delete window.cactuscodeDesktop;
   });
   let url = '';
   function Probe() {

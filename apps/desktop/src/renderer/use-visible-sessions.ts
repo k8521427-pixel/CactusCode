@@ -9,7 +9,7 @@ function provisionalBootFrame(sessionIds: readonly string[]): boolean {
   return (
     sessionIds.length === 0 &&
     isRemoteHostRenderer() &&
-    !(window as { __mixdogStartupSettled?: boolean }).__mixdogStartupSettled
+    !(window as { __cactuscodeStartupSettled?: boolean }).__cactuscodeStartupSettled
   );
 }
 
@@ -98,7 +98,7 @@ function registerVisibleSessions(sessionIds: readonly string[]): void {
   cancelVisibleRegistration();
   cancelVisibleRegistration = () => undefined;
   setShownSessionIds(sessionIds);
-  const register = window.mixdogDesktop?.setVisibleSessions;
+  const register = window.cactuscodeDesktop?.setVisibleSessions;
   if (!register) return;
   const ids = [...sessionIds];
   let cancelled = false;
@@ -122,10 +122,10 @@ function registerVisibleSessions(sessionIds: readonly string[]): void {
   if (provisionalBootFrame(ids)) {
     // Still empty once startup settles (a New Task boot): register it then.
     const settled = () => void run();
-    window.addEventListener('mixdog:startup-settled', settled, { once: true });
+    window.addEventListener('cactuscode:startup-settled', settled, { once: true });
     cancelVisibleRegistration = () => {
       cancelled = true;
-      window.removeEventListener('mixdog:startup-settled', settled);
+      window.removeEventListener('cactuscode:startup-settled', settled);
       window.clearTimeout(timer);
     };
     return;
@@ -145,7 +145,7 @@ const screenSessionListeners = new Set<() => void>();
 function publishScreenSessions(sessionIds: readonly string[]): void {
   screenSessionIds = sessionIds;
   for (const listener of screenSessionListeners) listener();
-  window.mixdogDesktop?.reportScreenSessions?.([...sessionIds]);
+  window.cactuscodeDesktop?.reportScreenSessions?.([...sessionIds]);
 }
 
 const screenRegistration = createSharedRegistration((ids) => publishScreenSessions([...ids]));

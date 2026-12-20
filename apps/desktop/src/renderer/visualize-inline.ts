@@ -165,7 +165,7 @@ async function renderMermaid(source: string, theme: InlineTheme): Promise<Inline
       },
     });
     mermaidCount += 1;
-    const id = `mixdog-mermaid-${mermaidCount}`;
+    const id = `cactuscode-mermaid-${mermaidCount}`;
     try {
       await mermaid.parse(source);
       const { svg } = await mermaid.render(id, source);

@@ -142,9 +142,9 @@ export function fontRegistrationCommand(fontDef, targetPath) {
     args: [
       '-NoProfile',
       '-Command',
-      "New-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Fonts' -Name $env:MIXDOG_FONT_NAME -Value $env:MIXDOG_FONT_PATH -PropertyType String -Force",
+      "New-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Fonts' -Name $env:CACTUSCODE_FONT_NAME -Value $env:CACTUSCODE_FONT_PATH -PropertyType String -Force",
     ],
-    env: { ...process.env, MIXDOG_FONT_NAME: fontDef.registryName, MIXDOG_FONT_PATH: targetPath },
+    env: { ...process.env, CACTUSCODE_FONT_NAME: fontDef.registryName, CACTUSCODE_FONT_PATH: targetPath },
   };
 }
 

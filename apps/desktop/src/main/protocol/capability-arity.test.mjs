@@ -31,7 +31,7 @@ test('no capability accepts more arguments than its protocol method declares', (
 // The terminal UI reaches the same table through `store_call("action", json!([args...]))` (session-view `resolve_action`),
 // so a literal argument list there is held to the same limit.
 test('no terminal UI store_call passes more arguments than its protocol method declares', () => {
-  const root = new URL('../../../../../native/core/crates/mixdog-tui/src/', import.meta.url);
+  const root = new URL('../../../../../native/core/crates/cactuscode-tui/src/', import.meta.url);
   const files = readdirSync(root, { recursive: true }).filter((name) => name.endsWith('.rs'));
   const tooMany = [];
   let seen = 0;

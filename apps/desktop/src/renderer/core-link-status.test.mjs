@@ -1,4 +1,4 @@
-// This PC's own core link: a lost connection reads as Mixdog reconnecting (never as a named remote host), and a link that was
+// This PC's own core link: a lost connection reads as CactusCode reconnecting (never as a named remote host), and a link that was
 // never ready raises no reconnect notice (the window is starting, not reconnecting).
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -14,7 +14,7 @@ function mount(t, first) {
     expose: ['navigator', 'Element', 'HTMLElement', 'Node', 'MutationObserver'],
   });
   const listeners = new Set();
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     connection: { kind: 'local', name: 'MY-PC' },
     sections: {
       snapshot: async () => first,
@@ -51,11 +51,11 @@ test('a lost connection to this PC’s own core does not name the PC', async (t)
   await wait(CORE_LINK_GRACE_MS + 200);
   assert.match(host.toast(), /Reconnecting \(attempt 1\)/);
   assert.doesNotMatch(host.toast(), /MY-PC/);
-  assert.doesNotMatch(host.toast(), /Mixdog/);
+  assert.doesNotMatch(host.toast(), /CactusCode/);
   await host.push('closed', { attempt: 1, closed: { cause: 'failed', message: 'x' } });
   assert.match(host.toast(), /Connection lost/);
   assert.doesNotMatch(host.toast(), /MY-PC/);
-  assert.doesNotMatch(host.toast(), /Mixdog/);
+  assert.doesNotMatch(host.toast(), /CactusCode/);
 });
 
 test('a link that was never ready raises no reconnect notice', async (t) => {

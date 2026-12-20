@@ -7,7 +7,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 test('an editor reports readiness once, never again on rerender or after its pane closes', async (t) => {
   const { root, window } = installTestDom(t, { rootId: 'root' });
   const ready = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     perfLog(line) {
       if (line.startsWith('editor-load stage=interactive ')) ready.push(line);
     },
@@ -32,10 +32,10 @@ test('an editor reports readiness once, never again on rerender or after its pan
     });
   const complete = (relPath) => reportEditorLoadStage('/p', relPath, undefined, 'interactive', '', true);
   let reads = 0;
-  window.mixdogDesktop.readProjectFile = async () => ({ content: `read ${++reads}` });
+  window.cactuscodeDesktop.readProjectFile = async () => ({ content: `read ${++reads}` });
   await render('ready.ts', true);
   _runIdleReclaimForTest();
-  const session = await takeEditorFileLoad(window.mixdogDesktop, '/p', 'ready.ts', undefined, true, true);
+  const session = await takeEditorFileLoad(window.cactuscodeDesktop, '/p', 'ready.ts', undefined, true, true);
   assert.equal(session.file.content, 'read 1', 'the mounted cover keeps its read until the editor takes it');
   complete('ready.ts');
   assert.equal(ready.length, 1);

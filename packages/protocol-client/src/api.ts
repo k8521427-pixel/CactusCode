@@ -1,7 +1,7 @@
 // Frozen client-library API (P0-CLIENT). Spec: protocol.md §2.5, §3, §4.4, §6, §7.3, §8, §9; SPEC R1, R2, R6, R7, R12, R14;
-// desktop-services.md §2.3. Mirrors native/core/crates/mixdog-app-server-client/src/api.rs.
+// desktop-services.md §2.3. Mirrors native/core/crates/cactuscode-app-server-client/src/api.rs.
 //
-// Every wire type is `@mixdog/protocol`'s own (generated from mixdog-app-protocol); this module defines only client behaviour.
+// Every wire type is `@cactuscode/protocol`'s own (generated from cactuscode-app-protocol); this module defines only client behaviour.
 // Per-method facts (`class`, mutation, op scope) come from the golden `method_table.json` through `method-table.ts`.
 import type {
   AppSnapshotParams,
@@ -25,7 +25,7 @@ import type {
   ServerRequestMethods,
   ServerRequestResolvedParams,
   ThreadResumeResponse,
-} from '@mixdog/protocol';
+} from '@cactuscode/protocol';
 import type { HealthOptions } from './health.ts';
 
 export type {

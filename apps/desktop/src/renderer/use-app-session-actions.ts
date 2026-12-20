@@ -81,7 +81,7 @@ export function useAppSessionActions({
       setTabs((current) => current.map((tab) => (tab.key === tabKey ? { ...tab, title } : tab)));
       setError('');
       try {
-        await window.mixdogDesktop.renameSession(sessionId, title);
+        await window.cactuscodeDesktop.renameSession(sessionId, title);
       } catch (reason) {
         if (pendingRenames.current.get(sessionId) !== pending) return;
         pendingRenames.current.delete(sessionId);
@@ -218,7 +218,7 @@ export function useAppSessionActions({
       );
       setError('');
       try {
-        await window.mixdogDesktop.setSessionArchived?.(sessionId, archived);
+        await window.cactuscodeDesktop.setSessionArchived?.(sessionId, archived);
       } catch (reason) {
         if (pendingArchives.current.get(sessionId) !== pending) return;
         pendingArchives.current.delete(sessionId);
@@ -251,7 +251,7 @@ export function useAppSessionActions({
       );
       setError('');
       try {
-        await window.mixdogDesktop.setSessionFavorite?.(sessionId, favorite);
+        await window.cactuscodeDesktop.setSessionFavorite?.(sessionId, favorite);
       } catch (reason) {
         invalidateSessionListings();
         setSessions((current) =>
@@ -275,7 +275,7 @@ export function useAppSessionActions({
       if (!sessions.some((session) => session.id === sessionId)) return;
       setError('');
       try {
-        await window.mixdogDesktop.setSessionProject?.(sessionId, projectPath);
+        await window.cactuscodeDesktop.setSessionProject?.(sessionId, projectPath);
       } catch (reason) {
         setError(errorMessage(reason));
         throw reason;
@@ -294,7 +294,7 @@ export function useAppSessionActions({
       setError('');
       let next: SessionSnapshot;
       try {
-        next = await window.mixdogDesktop.deleteSession(sessionId);
+        next = await window.cactuscodeDesktop.deleteSession(sessionId);
       } catch (reason) {
         pendingDeletes.current.delete(sessionId);
         setError(errorMessage(reason));

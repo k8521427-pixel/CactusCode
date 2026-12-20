@@ -116,7 +116,7 @@ export function usePaneTabClose({
         editorSaveHandles.current.delete(tab.key);
       }
       if (tab.selection.kind === 'terminal') void disposeTerminalPane(tab.selection.id);
-      if (tab.selection.kind === 'browser') void window.mixdogDesktop?.browserReleasePage?.(tab.selection.id);
+      if (tab.selection.kind === 'browser') void window.cactuscodeDesktop?.browserReleasePage?.(tab.selection.id);
       setTabs((current) => current.filter((item) => item.key !== tab.key));
     }
     paneWorkspace.closeTab(leafId, tab.key);

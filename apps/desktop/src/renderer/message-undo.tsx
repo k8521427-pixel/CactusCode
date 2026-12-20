@@ -400,7 +400,7 @@ function forcedFileState(
 }
 
 async function probeForcedStatus(sessionId: string, files: readonly ForcedFile[]): Promise<ForcedStatus | undefined> {
-  if (!window.mixdogDesktop?.invokeCapability || files.length === 0) return undefined;
+  if (!window.cactuscodeDesktop?.invokeCapability || files.length === 0) return undefined;
   const checkpoints: string[] = [];
   for (const entry of files) {
     for (const cp of entry.checkpoints ?? []) {
@@ -422,7 +422,7 @@ async function probeForcedStatus(sessionId: string, files: readonly ForcedFile[]
   return states.every((state) => state === 'applied') ? 'reapplied' : 'unavailable';
 }
 
-const UNDO_OPS_KEY = 'mixdog:undo-ops';
+const UNDO_OPS_KEY = 'cactuscode:undo-ops';
 const UNDO_OPS_KEPT = 50;
 
 function undoOps(): Array<[string, UndoOpRecord]> {
@@ -659,7 +659,7 @@ export async function reapplyForcedFiles(sessionId: string, opId: string): Promi
   } finally {
     // The worktree moved: every Git surface re-reads. A released session's reply publishes nothing.
     if (live()) {
-      window.dispatchEvent(new Event('mixdog:git-changed'));
+      window.dispatchEvent(new Event('cactuscode:git-changed'));
       publishReviewInvalidation(sessionId);
     }
   }
@@ -714,7 +714,7 @@ function settleUndo(sessionId: string, opId: string, result: DesktopUndoResult, 
 }
 
 async function runUndo(sessionId: string, opId: string, request: DesktopUndoRequest, handlers: UndoHandlers) {
-  const undo = window.mixdogDesktop?.undoToPoint;
+  const undo = window.cactuscodeDesktop?.undoToPoint;
   if (!undo) return;
   const live = holdSession(sessionId);
   markUndoOp(opId, { mine: true });
@@ -741,7 +741,7 @@ async function runUndo(sessionId: string, opId: string, request: DesktopUndoRequ
 }
 
 async function abandonUndo(sessionId: string, opId: string, handlers: UndoHandlers) {
-  const abandon = window.mixdogDesktop?.abandonUndo;
+  const abandon = window.cactuscodeDesktop?.abandonUndo;
   if (!abandon) return;
   const live = holdSession(sessionId);
   updateSessionUndo(sessionId, { abandoning: true, abandonError: undefined });
@@ -827,13 +827,13 @@ export function MessageUndoProvider({
   const local = useSessionUndo(sessionId);
   const pending = pendingUndo ?? null;
   const locked = useUndoLocked(sessionId, pending);
-  const host = window.mixdogDesktop;
+  const host = window.cactuscodeDesktop;
   const available = enabled && Boolean(sessionId && host?.previewUndo && host.undoToPoint) && !locked;
 
   /** A fresh preview for the open dialog; it replaces what the dialog shows only when no later one was asked. */
   const askPreview = useCallback((session: string, target: UndoTarget) => {
     const ask = ++asked.current;
-    const preview = window.mixdogDesktop?.previewUndo;
+    const preview = window.cactuscodeDesktop?.previewUndo;
     void (preview ? preview(session, target.position) : Promise.reject(new Error('previewUndo')))
       .then(
         (result) => ({ preview: result, error: undefined }),

@@ -4,7 +4,7 @@
   "ladder": { "baseMs": 250, "capMs": 5000 },
   "jitterUnit": 0.5,
   "initializeResult": {
-    "userAgent": "mixdog-core/1.4.6",
+    "userAgent": "cactuscode-core/1.4.6",
     "platformFamily": "windows",
     "platformOs": "windows",
     "serverVersion": "1.4.6",

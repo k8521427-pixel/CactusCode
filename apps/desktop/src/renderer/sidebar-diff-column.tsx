@@ -18,7 +18,7 @@ import { NARROW_SHELL_QUERY } from './use-responsive-shell-bands';
 
 /** The LEFT sidebar's diff column keeps its own width preference; the right
  *  dock's pair column has a separate one. */
-const SIDEBAR_DIFF_WIDTH_KEY = 'mixdog.desktop.sidebar-diff-width.v1';
+const SIDEBAR_DIFF_WIDTH_KEY = 'cactuscode.desktop.sidebar-diff-width.v1';
 
 /** Narrow bands render the left sidebar as a drawer sheet; the column has no
  *  place there and Source Control falls back to the diff tab. */

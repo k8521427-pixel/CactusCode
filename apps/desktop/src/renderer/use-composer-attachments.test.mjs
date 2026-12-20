@@ -9,7 +9,7 @@ import { useComposerAttachments } from './use-composer-attachments.ts';
 import { useComposerSubmission } from './use-composer-submission.ts';
 import { attachmentContextNotice } from './composer-attachments.ts';
 import { stashComposerAttachments, takeStashedComposerAttachments } from './composer-draft.ts';
-import { localFilesFromPaths, MIXDOG_ABSOLUTE_PATHS_MIME, MIXDOG_PROJECT_PATHS_MIME } from './file-drag.ts';
+import { localFilesFromPaths, CACTUSCODE_ABSOLUTE_PATHS_MIME, CACTUSCODE_PROJECT_PATHS_MIME } from './file-drag.ts';
 import {
   MAX_COMPOSER_ATTACHMENTS,
   MAX_INLINE_FILE_BASE64_TOTAL,
@@ -20,7 +20,7 @@ import {
   MAX_PDF_FILE_BYTES,
 } from './composer-support.tsx';
 
-const dom = new JSDOM('<!doctype html><html><body></body></html>', { url: 'https://mixdog.test/' });
+const dom = new JSDOM('<!doctype html><html><body></body></html>', { url: 'https://cactuscode.test/' });
 const previous = new Map(
   ['window', 'document', 'navigator', 'FileReader', 'IS_REACT_ACT_ENVIRONMENT'].map((key) => [
     key,
@@ -140,7 +140,7 @@ function mountHost(t) {
 }
 
 async function mountComposer(t, { api = {}, draft: initialDraft = '', submit, showNotice, executeSlash } = {}) {
-  window.mixdogDesktop = api;
+  window.cactuscodeDesktop = api;
   let current;
   const { host, root } = mountHost(t);
   await act(async () =>
@@ -174,7 +174,7 @@ async function mountComposer(t, { api = {}, draft: initialDraft = '', submit, sh
 }
 
 function pathTransfer(paths, projectPath) {
-  const mime = projectPath ? MIXDOG_PROJECT_PATHS_MIME : MIXDOG_ABSOLUTE_PATHS_MIME;
+  const mime = projectPath ? CACTUSCODE_PROJECT_PATHS_MIME : CACTUSCODE_ABSOLUTE_PATHS_MIME;
   const value = projectPath ? { projectPath, paths } : paths;
   return { types: [mime], getData: (type) => (type === mime ? JSON.stringify(value) : '') };
 }
@@ -713,7 +713,7 @@ const abortedAtFirstChunk = [
 /** Conversations each with its own composer, as the desktop keeps them: `show(mounted, shown)` keeps the `mounted`
  *  ones (the shown one, and those retained hidden until evicted) and unmounts the rest. */
 function mountConversations(t, api) {
-  window.mixdogDesktop = api;
+  window.cactuscodeDesktop = api;
   const composers = {};
   const { root } = mountHost(t);
   const show = (mounted, shown) =>

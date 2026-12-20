@@ -9,7 +9,7 @@ import test from 'node:test';
 
 // Isolated adapters, never the user's desktop or vault: the keychain is a byte
 // reversal over a vault file in a temporary profile.
-const userData = mkdtempSync(join(tmpdir(), 'mixdog-saved-login-'));
+const userData = mkdtempSync(join(tmpdir(), 'cactuscode-saved-login-'));
 globalThis.__savedLoginUserData = userData;
 process.on('exit', () => rmSync(userData, { recursive: true, force: true }));
 registerHooks({

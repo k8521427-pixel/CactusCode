@@ -5,7 +5,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/', pretendToBeVisual: true },
+  jsdom: { url: 'https://cactuscode.test/', pretendToBeVisual: true },
   expose: ['HTMLElement', 'Event'],
 });
 const { createRoot } = await import('react-dom/client');
@@ -65,10 +65,10 @@ test('one avatar moves at a time: the strongest, newest claim', async (t) => {
 });
 
 test('a failed custom avatar read leaves the mascot but does not cache it across remounts', async (t) => {
-  const previous = window.mixdogDesktop;
+  const previous = window.cactuscodeDesktop;
   const url = 'data:image/png;base64,AAAA';
   let reads = 0;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     async invokeCapability() {
       if (++reads === 1) throw new Error('offline');
       return { value: { states: { idle: { file: 'idle.png', url } } } };
@@ -78,7 +78,7 @@ test('a failed custom avatar read leaves the mascot but does not cache it across
   const root = createRoot(host);
   t.after(async () => {
     await act(async () => root.unmount());
-    window.mixdogDesktop = previous;
+    window.cactuscodeDesktop = previous;
   });
   const avatar = { kind: 'custom', states: { idle: 'idle.png' } };
   const show = () => act(async () => root.render(React.createElement(AgentAvatar, { agentId: 'reload', avatar })));

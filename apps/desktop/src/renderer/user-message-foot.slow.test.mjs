@@ -57,9 +57,9 @@ async function rowsMarkup(phone, rows = items, chat = false) {
     addEventListener() {},
     removeEventListener() {},
   });
-  if (phone) document.documentElement.setAttribute('data-mixdog-mobile-tabs', 'true');
-  else document.documentElement.removeAttribute('data-mixdog-mobile-tabs');
-  window.mixdogDesktop = {
+  if (phone) document.documentElement.setAttribute('data-cactuscode-mobile-tabs', 'true');
+  else document.documentElement.removeAttribute('data-cactuscode-mobile-tabs');
+  window.cactuscodeDesktop = {
     previewUndo: async () => ({}),
     undoToPoint: async () => ({}),
     abandonUndo: async () => ({}),
@@ -172,7 +172,7 @@ test('a user message keeps one 24px line and 12px of room under its bubble for i
   for (const phone of [false, true]) {
     const markup = await rowsMarkup(phone);
     await page.setContent(
-      `<!doctype html><html data-mixdog-theme="dark"${phone ? ' data-mixdog-mobile-tabs="true"' : ''}><body>
+      `<!doctype html><html data-cactuscode-theme="dark"${phone ? ' data-cactuscode-mobile-tabs="true"' : ''}><body>
         <section class="conversation" style="width:${phone ? PHONE_WIDTH : 800}px"><button type="button" id="before">before</button>${markup}</section>
       </body></html>`
     );
@@ -300,7 +300,7 @@ test('a bot chat’s sent bubble keeps its time clear of its copy and undo on a 
     await page.setViewport({ width: screen, height: 700, hasTouch: true });
     for (const scale of ['', '--mx-ui-scale:1.5;--mx-chat-scale:1.3']) {
       await page.setContent(
-        `<!doctype html><html data-mixdog-theme="dark" data-mixdog-mobile-tabs="true" style="${scale}"><body>
+        `<!doctype html><html data-cactuscode-theme="dark" data-cactuscode-mobile-tabs="true" style="${scale}"><body>
           <section class="conversation" data-chat-mode="agent" style="width:${screen}px">${markup}</section>
         </body></html>`
       );
@@ -325,7 +325,7 @@ test('a bot chat’s sent bubble keeps its time clear of its copy and undo on a 
   await page.setViewport({ width: 412, height: 700 });
   if (await page.evaluate(() => matchMedia('(hover: hover) and (pointer: fine)').matches)) {
     await page.setContent(
-      `<!doctype html><html data-mixdog-theme="dark" data-mixdog-mobile-tabs="true"><body>
+      `<!doctype html><html data-cactuscode-theme="dark" data-cactuscode-mobile-tabs="true"><body>
         <section class="conversation" data-chat-mode="agent" style="width:412px">${markup}</section>
       </body></html>`
     );
@@ -357,7 +357,7 @@ test('a bot chat’s sent bubble keeps its time clear of its copy and undo on a 
     return;
   }
   await page.setContent(
-    `<!doctype html><html data-mixdog-theme="dark"><body>
+    `<!doctype html><html data-cactuscode-theme="dark"><body>
       <section class="conversation" data-chat-mode="agent" style="width:800px">${await rowsMarkup(false, chatItems, true)}</section>
     </body></html>`
   );
@@ -402,7 +402,7 @@ test('a reply footer at phone width keeps the changes, the time and copy on its 
   await page.setViewport({ width: 900, height: 700 });
   for (const width of [800, PHONE_WIDTH]) {
     await page.setContent(
-      `<!doctype html><html data-mixdog-theme="dark" data-mixdog-mobile-tabs="true"><body>
+      `<!doctype html><html data-cactuscode-theme="dark" data-cactuscode-mobile-tabs="true"><body>
         <section class="conversation" style="width:${width}px">${markup}</section>
       </body></html>`
     );
@@ -503,7 +503,7 @@ test('the reply’s end time takes the sent message’s time style, its complete
   const page = await browser.newPage();
   await page.setViewport({ width: 900, height: 700 });
   await page.setContent(
-    `<!doctype html><html data-mixdog-theme="dark"><body>
+    `<!doctype html><html data-cactuscode-theme="dark"><body>
       <section class="conversation" style="width:800px">${prompt}${reply}${continued}${waiting}</section>
     </body></html>`
   );
@@ -637,7 +637,7 @@ test('a reply footer at the largest UI size and chat text keeps every part insid
   await page.setViewport({ width: 900, height: 700 });
   // Settings → Theme → UI size at its largest (150%) and Extra large chat text (chat-text-size-preference.ts).
   await page.setContent(
-    `<!doctype html><html data-mixdog-theme="dark" style="--mx-ui-scale:1.5;--mx-chat-scale:1.3"><body>
+    `<!doctype html><html data-cactuscode-theme="dark" style="--mx-ui-scale:1.5;--mx-chat-scale:1.3"><body>
       <section class="conversation transcript" style="width:310px">${markup}</section>
     </body></html>`
   );
@@ -647,7 +647,7 @@ test('a reply footer at the largest UI size and chat text keeps every part insid
     () => 310 - document.querySelector('.response-footer').getBoundingClientRect().width
   );
   await page.setContent(
-    `<!doctype html><html data-mixdog-theme="dark" style="--mx-ui-scale:1.5;--mx-chat-scale:1.3"><body>
+    `<!doctype html><html data-cactuscode-theme="dark" style="--mx-ui-scale:1.5;--mx-chat-scale:1.3"><body>
       <section class="conversation transcript" style="width:${310 + inset}px">${markup}</section>
     </body></html>`
   );

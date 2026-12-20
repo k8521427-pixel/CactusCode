@@ -12,14 +12,14 @@ test("the boot cover stays until the window's core link is open, however the boo
   t.mock.method(window, 'setTimeout', (...args) => globalThis.setTimeout(...args));
   t.mock.method(window, 'clearTimeout', (id) => globalThis.clearTimeout(id));
   let report;
-  window.mixdogCorePort = {
+  window.cactuscodeCorePort = {
     open: async () => ({ generation: 1 }),
     onBootReport: (listener) => {
       report = listener;
       return () => {};
     },
   };
-  window.__mixdogWindowShown = true;
+  window.__cactuscodeWindowShown = true;
   const { DesktopBootGate } = await import('./PaneSurfaceGate.tsx');
   const { watchLocalCoreLink } = await import('./local-core-link.ts');
   const wait = (ms) => act(async () => void t.mock.timers.tick(ms));
@@ -49,7 +49,7 @@ test("the boot cover stays until the window's core link is open, however the boo
     report({
       progress: null,
       failure: {
-        message: 'core is not ready: the core ended before serving (exited with code 2): mixdogd: no manifest',
+        message: 'core is not ready: the core ended before serving (exited with code 2): cactusd: no manifest',
         exitCode: 2,
         stderrPath: 'C:\\x\\stderr.log',
       },

@@ -194,7 +194,7 @@ export async function mountTranscriptPane(t, { list = false, agentMode = false }
       },
     };
   };
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     invokeCapability(request) {
       const read = answer(request);
       const tracked = read.then(

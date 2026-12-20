@@ -136,7 +136,7 @@ impl SctpTransport {
         self.association()?.negotiated_max_streams()
     }
 
-    /// mixdog: the association's counters and its sender's congestion state; `None` before the
+    /// cactuscode: the association's counters and its sender's congestion state; `None` before the
     /// association exists.
     pub(crate) fn association_stats(&self) -> Option<(::sctp::AssociationStats, ::sctp::Congestion)> {
         self.association().map(|association| (association.stats(), association.congestion()))

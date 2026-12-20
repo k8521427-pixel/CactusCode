@@ -34,7 +34,7 @@ async function aclSids(path, directory = false) {
 }
 
 async function fixture(t) {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-existing-acl-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-existing-acl-'));
   t.after(async () => {
     t.mock.restoreAll();
     syncBuiltinESMExports();

@@ -20,7 +20,7 @@ window.setTimeout = (callback, delay) => {
   return timers.length;
 };
 window.clearTimeout = () => {};
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   bootContext: { bootId: 'boot-deferred-work' },
   perfLog() {},
   termProfiles: async () => {

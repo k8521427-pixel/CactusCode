@@ -50,10 +50,10 @@ EXPECTED_AUDIT_LINE = (
 
 
 def exec_invocation(command: str) -> tuple[set[str], dict[str, str], list[str]]:
-    """The flags, the option values and the message of the `mixdog exec` a bounded command runs, whatever their order."""
+    """The flags, the option values and the message of the `cactuscode exec` a bounded command runs, whatever their order."""
     payload = shlex.split(command.split("bash -o pipefail -c ", 1)[1])[0]
-    argv = shlex.split(payload[payload.index("mixdog exec ") :].split(" 2> >(", 1)[0])
-    assert argv[:2] == ["mixdog", "exec"], argv
+    argv = shlex.split(payload[payload.index("cactuscode exec ") :].split(" 2> >(", 1)[0])
+    assert argv[:2] == ["cactuscode", "exec"], argv
     boundary = argv.index("--")
     options, message = argv[2:boundary], argv[boundary + 1 :]
     flags, values, index = set(), {}, 0
@@ -230,12 +230,12 @@ class RoutingProfileTests(unittest.TestCase):
         )
 
     def test_real_runtime_helpers_resolve_benchmark_config(self) -> None:
-        # The Rust exec resolves the roles itself (mixdog-cli exec/tests.rs
+        # The Rust exec resolves the roles itself (cactuscode-cli exec/tests.rs
         # a_route_profiles_roles_resolve_as_spawned_agents_and_its_fallback_backs_the_lead);
         # what the harness owns is that the whole profile reaches that exec.
         module = AdapterRunEnvironmentTests.load_adapter_module()
         captured = []
-        agent = module.MixdogAgent.__new__(module.MixdogAgent)
+        agent = module.CactusCodeAgent.__new__(module.CactusCodeAgent)
         agent._route_profile = load_route_profile("fable-xhigh")
 
         async def exec_as_agent(environment, *, command, env=None):
@@ -267,7 +267,7 @@ class RoutingProfileTests(unittest.TestCase):
 class SrcSnapshotTests(unittest.TestCase):
     @staticmethod
     def build(repo_src: Path, output: Path):
-        spawn = output.parent / "mixdog-spawn"
+        spawn = output.parent / "cactuscode-spawn"
         spawn.write_bytes(b"current native spawn")
         spawn.chmod(0o755)
         return build_src_snapshot(repo_src, output, spawn)
@@ -279,7 +279,7 @@ class SrcSnapshotTests(unittest.TestCase):
         return destination / "src"
 
     def test_snapshot_captures_the_complete_local_tree_and_is_immutable(self) -> None:
-        with tempfile.TemporaryDirectory(prefix="mixdog-src-snapshot-") as temp:
+        with tempfile.TemporaryDirectory(prefix="cactuscode-src-snapshot-") as temp:
             root = Path(temp)
             repo_src = root / "repo" / "src"
             (repo_src / "committed").mkdir(parents=True)
@@ -296,7 +296,7 @@ class SrcSnapshotTests(unittest.TestCase):
             loaded = load_src_snapshot(snapshot.archive_path)
             extracted = self.extract(loaded, root / "extracted")
             self.assertEqual(
-                (root / "extracted" / "native-tools" / "mixdog-spawn").read_bytes(),
+                (root / "extracted" / "native-tools" / "cactuscode-spawn").read_bytes(),
                 b"current native spawn",
             )
             self.assertEqual(
@@ -317,7 +317,7 @@ class SrcSnapshotTests(unittest.TestCase):
             self.assertTrue(snapshot.archive_path.is_file())
 
     def test_whole_tree_replacement_removes_stale_installed_files(self) -> None:
-        with tempfile.TemporaryDirectory(prefix="mixdog-src-replace-") as temp:
+        with tempfile.TemporaryDirectory(prefix="cactuscode-src-replace-") as temp:
             root = Path(temp)
             repo_src = root / "repo" / "src"
             repo_src.mkdir(parents=True)
@@ -339,7 +339,7 @@ class SrcSnapshotTests(unittest.TestCase):
             self.assertFalse((package_src / "locally-deleted.mjs").exists())
 
     def test_snapshot_rejects_unsafe_and_non_regular_archive_members(self) -> None:
-        with tempfile.TemporaryDirectory(prefix="mixdog-src-snapshot-") as temp:
+        with tempfile.TemporaryDirectory(prefix="cactuscode-src-snapshot-") as temp:
             root = Path(temp)
             unsafe = root / "unsafe.tar"
             with tarfile.open(unsafe, "w") as archive:
@@ -362,7 +362,7 @@ class SrcSnapshotTests(unittest.TestCase):
                 load_src_snapshot(linked)
 
     def test_snapshot_rejects_local_symlinks(self) -> None:
-        with tempfile.TemporaryDirectory(prefix="mixdog-src-snapshot-") as temp:
+        with tempfile.TemporaryDirectory(prefix="cactuscode-src-snapshot-") as temp:
             root = Path(temp)
             repo_src = root / "src"
             repo_src.mkdir()
@@ -377,7 +377,7 @@ class SrcSnapshotTests(unittest.TestCase):
 
     @unittest.skipIf(os.name == "nt", "Windows does not preserve POSIX execute bits")
     def test_snapshot_preserves_executable_mode(self) -> None:
-        with tempfile.TemporaryDirectory(prefix="mixdog-src-mode-") as temp:
+        with tempfile.TemporaryDirectory(prefix="cactuscode-src-mode-") as temp:
             root = Path(temp)
             repo_src = root / "src"
             repo_src.mkdir()
@@ -389,7 +389,7 @@ class SrcSnapshotTests(unittest.TestCase):
             self.assertEqual(os.lstat(extracted / "tool.mjs").st_mode & 0o777, 0o755)
 
     def test_windows_uses_git_only_for_tracked_modes_not_file_selection(self) -> None:
-        with tempfile.TemporaryDirectory(prefix="mixdog-src-windows-mode-") as temp:
+        with tempfile.TemporaryDirectory(prefix="cactuscode-src-windows-mode-") as temp:
             root = Path(temp)
             repo_src = root / "src"
             repo_src.mkdir()
@@ -461,7 +461,7 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
         stubs["harbor.environments.base"].BaseEnvironment = object
         stubs["harbor.models.agent.context"].AgentContext = object
 
-        module_name = "harness.mixdog_agent"
+        module_name = "harness.cactuscode_agent"
         sys.modules.pop(module_name, None)
         with mock.patch.dict(sys.modules, stubs):
             module = importlib.import_module(module_name)
@@ -470,21 +470,21 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
 
     def test_adapter_fixes_workflow_to_headless(self) -> None:
         module = self.load_adapter_module()
-        agent = module.MixdogAgent(workflow="solo")
+        agent = module.CactusCodeAgent(workflow="solo")
 
         self.assertEqual(agent._workflow, "headless")
         self.assertFalse(hasattr(module, "HEADLESS_BENCH_MANDATE"))
 
     def test_version_probe_asks_the_core_without_starting_it(self) -> None:
         module = self.load_adapter_module()
-        command = module.MixdogAgent().get_version_command()
+        command = module.CactusCodeAgent().get_version_command()
 
-        self.assertIn("mixdog --version", command)
-        self.assertNotIn("mixdog --help", command)
+        self.assertIn("cactuscode --version", command)
+        self.assertNotIn("cactuscode --help", command)
         self.assertNotIn("node", command)
 
     @staticmethod
-    def stock_install(module, agent, loader="MIXDOG_GLIBC_LOADER\n"):
+    def stock_install(module, agent, loader="CACTUSCODE_GLIBC_LOADER\n"):
         """install() without a prebake: the packages, then the staged core bundle."""
         commands, uploads = [], []
 
@@ -498,8 +498,8 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
                 return types.SimpleNamespace(stdout=loader)
 
         agent.exec_as_root = exec_as_root
-        with tempfile.TemporaryDirectory(prefix="mixdog-core-bundle-") as temp:
-            bundle = Path(temp) / "mixdogd-linux-x64.tgz"
+        with tempfile.TemporaryDirectory(prefix="cactuscode-core-bundle-") as temp:
+            bundle = Path(temp) / "cactusd-linux-x64.tgz"
             bundle.write_bytes(b"bundle fixture")
             with (
                 mock.patch.object(
@@ -518,26 +518,26 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
         pinned = json.loads((REPO_ROOT / "package.json").read_text(encoding="utf-8"))[
             "version"
         ]
-        default_agent = module.MixdogAgent()
-        override_agent = module.MixdogAgent(mixdog_version="fixture")
+        default_agent = module.CactusCodeAgent()
+        override_agent = module.CactusCodeAgent(cactuscode_version="fixture")
         default_commands, uploads = self.stock_install(module, default_agent)
         override_commands, _ = self.stock_install(module, override_agent)
 
-        self.assertEqual(default_agent._mixdog_version, pinned)
+        self.assertEqual(default_agent._cactuscode_version, pinned)
         self.assertNotEqual(pinned.lower(), "latest")
-        self.assertEqual(override_agent._mixdog_version, "fixture")
+        self.assertEqual(override_agent._cactuscode_version, "fixture")
         self.assertEqual(uploads, [(True, module.CONTAINER_CORE_BUNDLE)])
-        self.assertIn(f"'mixdogd {pinned}'", default_commands[-1])
-        self.assertIn("'mixdogd fixture'", override_commands[-1])
+        self.assertIn(f"'cactusd {pinned}'", default_commands[-1])
+        self.assertIn("'cactusd fixture'", override_commands[-1])
         self.assertIn(f"tar -xzf {module.CONTAINER_CORE_BUNDLE}", default_commands[-1])
-        self.assertIn("ln -sf /opt/mixdog-core/mixdogd /usr/local/bin/mixdog", default_commands[-1])
+        self.assertIn("ln -sf /opt/cactuscode-core/cactusd /usr/local/bin/cactuscode", default_commands[-1])
         self.assertIn("tool-dep preflight ok", default_commands[-1])
         self.assertFalse(any("npm" in command for command in default_commands))
 
     def test_an_image_without_the_glibc_loader_is_refused_before_anything_is_unpacked(self) -> None:
         module = self.load_adapter_module()
-        agent = module.MixdogAgent.__new__(module.MixdogAgent)
-        agent._mixdog_version = "fixture"
+        agent = module.CactusCodeAgent.__new__(module.CactusCodeAgent)
+        agent._cactuscode_version = "fixture"
         commands, uploads = [], []
 
         class Environment:
@@ -550,7 +550,7 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
 
         agent.exec_as_root = exec_as_root
         with tempfile.TemporaryDirectory() as temp:
-            bundle = Path(temp) / "mixdogd-linux-x64.tgz"
+            bundle = Path(temp) / "cactusd-linux-x64.tgz"
             bundle.write_bytes(b"bundle fixture")
             with (
                 mock.patch.object(module, "DEFAULT_PREBAKE_TAR", Path("__missing_prebake__")),
@@ -567,8 +567,8 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
 
     def test_installer_without_a_core_bundle_names_the_script_that_builds_it(self) -> None:
         module = self.load_adapter_module()
-        agent = module.MixdogAgent.__new__(module.MixdogAgent)
-        agent._mixdog_version = "fixture"
+        agent = module.CactusCodeAgent.__new__(module.CactusCodeAgent)
+        agent._cactuscode_version = "fixture"
         with (
             mock.patch.object(module, "DEFAULT_PREBAKE_TAR", Path("__missing_prebake__")),
             mock.patch.object(module, "DEFAULT_CORE_BUNDLE", Path("__missing_bundle__")),
@@ -589,7 +589,7 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
             async def upload_file(self, source, destination):
                 return None
 
-        agent = module.MixdogAgent(workflow=workflow)
+        agent = module.CactusCodeAgent(workflow=workflow)
         agent._route_profile = profile
         agent._provider = None
         agent._effort = None
@@ -611,7 +611,7 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
         ready = tag + '{"op":"ready"}'
         probs = tag + '{"op":"probs","probs":[0.1,0.6,0.2,0.1]}'
         shell = module.effort_judge_check_shell("steps")
-        self.assertIn("mixdog effort-judge-host", shell)
+        self.assertIn("cactuscode effort-judge-host", shell)
         self.assertIn(f"--dir {module.CONTAINER_EFFORT_JUDGE_DIR}", shell)
         self.assertIn("--explicit", shell)
         fixture = json.loads(module.EFFORT_JUDGE_REQUESTS_PATH.read_text(encoding="utf-8"))
@@ -637,9 +637,9 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
     def test_effort_judge_defaults_to_steps_and_maps_to_auto_effort_env(self) -> None:
         module = self.load_adapter_module()
 
-        self.assertEqual(module.MixdogAgent()._effort_judge, "steps")
+        self.assertEqual(module.CactusCodeAgent()._effort_judge, "steps")
         with self.assertRaises(ValueError):
-            module.MixdogAgent(effort_judge="sometimes")
+            module.CactusCodeAgent(effort_judge="sometimes")
         expected = {
             "off": ("off", None),
             "on": ("on", "off"),
@@ -647,9 +647,9 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
         }
         for mode, (auto_effort, steps) in expected.items():
             with self.subTest(mode=mode):
-                env = module.MixdogAgent(effort_judge=mode)._auto_effort_env()
-                self.assertEqual(env["MIXDOG_AUTO_EFFORT"], auto_effort)
-                self.assertEqual(env.get("MIXDOG_AUTO_EFFORT_STEPS"), steps)
+                env = module.CactusCodeAgent(effort_judge=mode)._auto_effort_env()
+                self.assertEqual(env["CACTUSCODE_AUTO_EFFORT"], auto_effort)
+                self.assertEqual(env.get("CACTUSCODE_AUTO_EFFORT_STEPS"), steps)
 
     def test_headless_exec_uses_product_usage_contract(self) -> None:
         module = self.load_adapter_module()
@@ -659,14 +659,14 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
                 None,
                 {
                     "BASE_SENTINEL": "preserved",
-                    "MIXDOG_USAGE_LOG": "/logs/agent/usage.json",
+                    "CACTUSCODE_USAGE_LOG": "/logs/agent/usage.json",
                 },
             )
         )
 
-        self.assertEqual(child_env["MIXDOG_USAGE_LOG"], "/logs/agent/usage.json")
-        self.assertNotIn("MIXDOG_WORKFLOW", child_env)
-        self.assertNotIn("MIXDOG_PROMPT", child_env)
+        self.assertEqual(child_env["CACTUSCODE_USAGE_LOG"], "/logs/agent/usage.json")
+        self.assertNotIn("CACTUSCODE_WORKFLOW", child_env)
+        self.assertNotIn("CACTUSCODE_PROMPT", child_env)
 
     def test_profile_fallback_is_not_inlined_into_primary_attempt(self) -> None:
         module = self.load_adapter_module()
@@ -691,8 +691,8 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
             )
         )
 
-        self.assertNotIn("MIXDOG_LEAD_FALLBACK", with_fallback)
-        self.assertNotIn("MIXDOG_LEAD_FALLBACK", without_fallback)
+        self.assertNotIn("CACTUSCODE_LEAD_FALLBACK", with_fallback)
+        self.assertNotIn("CACTUSCODE_LEAD_FALLBACK", without_fallback)
 
     def test_retry_attempt_keeps_configured_lead_route(self) -> None:
         module = self.load_adapter_module()
@@ -706,7 +706,7 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
         class Environment:
             session_id = "collision-safe-trial__AbC123"
 
-        agent = module.MixdogAgent.__new__(module.MixdogAgent)
+        agent = module.CactusCodeAgent.__new__(module.CactusCodeAgent)
         agent.model_name = None
         agent._route_profile_name = "fixture"
         agent._effort_judge = "off"
@@ -740,7 +740,7 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
         class Environment:
             session_id = "cancel-during-flush__AbC123"
 
-        agent = module.MixdogAgent.__new__(module.MixdogAgent)
+        agent = module.CactusCodeAgent.__new__(module.CactusCodeAgent)
         agent.model_name = None
         agent._route_profile_name = "fixture"
         agent._effort_judge = "off"
@@ -788,7 +788,7 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
             from harbor.trial.queue import TrialQueue
             from harbor.trial.trial import Trial
         except ImportError as exc:
-            if os.environ.get("MIXDOG_HARBOR_QUEUE_CHILD") == "1":
+            if os.environ.get("CACTUSCODE_HARBOR_QUEUE_CHILD") == "1":
                 self.fail(f"Harbor tool interpreter cannot import its package: {exc}")
             uv_roots = (
                 Path.home() / "AppData" / "Roaming" / "uv" / "tools" / "harbor",
@@ -826,7 +826,7 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
                 env={
                     **os.environ,
                     "PYTHONPATH": str(BENCH_ROOT),
-                    "MIXDOG_HARBOR_QUEUE_CHILD": "1",
+                    "CACTUSCODE_HARBOR_QUEUE_CHILD": "1",
                 },
                 capture_output=True,
                 text=True,
@@ -871,7 +871,7 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
 
                 async def run(self):
                     starting_budgets.append(self.budget)
-                    agent = module.MixdogAgent.__new__(module.MixdogAgent)
+                    agent = module.CactusCodeAgent.__new__(module.CactusCodeAgent)
                     agent.model_name = None
                     agent._route_profile_name = "fixture"
                     agent._effort_judge = "off"
@@ -930,7 +930,7 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
                 result = await queue._execute_trial_with_retries(config)
             return result, routes, trial_objects, starting_budgets
 
-        with tempfile.TemporaryDirectory(prefix="mixdog-real-queue-") as temp:
+        with tempfile.TemporaryDirectory(prefix="cactuscode-real-queue-") as temp:
             root = Path(temp)
             success = asyncio.run(
                 exercise_queue(root / "success", "queue-success", 1, 2)
@@ -959,7 +959,7 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
         class Environment:
             session_id = "refresh-test"
 
-        agent = module.MixdogAgent.__new__(module.MixdogAgent)
+        agent = module.CactusCodeAgent.__new__(module.CactusCodeAgent)
         agent.model_name = None
         agent._route_profile_name = None
         agent._effort_judge = "off"
@@ -980,23 +980,23 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
         with mock.patch.dict(
             os.environ,
             {
-                "MIXDOG_OAI_TRANSPORT": "ws-delta",
-                "MIXDOG_OPENAI_OAUTH_WS_WARMUP": "1",
-                "MIXDOG_OAI_CODEX_WIRE_PARITY": "1",
-                "MIXDOG_OAI_WS_DUMP_DIR": "/tmp/wire-dump",
+                "CACTUSCODE_OAI_TRANSPORT": "ws-delta",
+                "CACTUSCODE_OPENAI_OAUTH_WS_WARMUP": "1",
+                "CACTUSCODE_OAI_CODEX_WIRE_PARITY": "1",
+                "CACTUSCODE_OAI_WS_DUMP_DIR": "/tmp/wire-dump",
             },
             clear=False,
         ):
             asyncio.run(agent.run("task", Environment(), None))
 
-        self.assertEqual(captured[0]["MIXDOG_ANTHROPIC_OAUTH_REFRESH_DISABLED"], "1")
-        self.assertEqual(captured[0]["MIXDOG_USAGE_LOG"], "/logs/agent/usage.json")
+        self.assertEqual(captured[0]["CACTUSCODE_ANTHROPIC_OAUTH_REFRESH_DISABLED"], "1")
+        self.assertEqual(captured[0]["CACTUSCODE_USAGE_LOG"], "/logs/agent/usage.json")
         self.assertEqual(
-            captured[0]["MIXDOG_SESSION_TRANSCRIPT_LOG"],
+            captured[0]["CACTUSCODE_SESSION_TRANSCRIPT_LOG"],
             "/logs/agent/session-transcript.json",
         )
         self.assertEqual(
-            captured[0]["MIXDOG_AGENT_TRACE_PATH"],
+            captured[0]["CACTUSCODE_AGENT_TRACE_PATH"],
             "/logs/agent/agent-trace.jsonl",
         )
         for key in (
@@ -1004,23 +1004,23 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
             "CI",
             "BASH_MAX_TIMEOUT_MS",
             "STALL_TIMEOUT_S",
-            "MIXDOG_DISABLE_PROVIDER_WARMUP",
-            "MIXDOG_DISABLE_MODEL_PREFETCH",
-            "MIXDOG_DISABLE_MODEL_CATALOG_WARMUP",
-            "MIXDOG_NONSTREAM_TOTAL_TIMEOUT_MS",
-            "MIXDOG_PROVIDER_FIRST_BYTE_TIMEOUT_MS",
-            "MIXDOG_STALL_FIRST_BYTE_ABORT_S",
-            "MIXDOG_CACHE_MESSAGES_TTL",
-            "MIXDOG_OAI_TRANSPORT",
-            "MIXDOG_OPENAI_OAUTH_WS_WARMUP",
-            "MIXDOG_OAI_CODEX_WIRE_PARITY",
-            "MIXDOG_OAI_WS_DUMP_DIR",
+            "CACTUSCODE_DISABLE_PROVIDER_WARMUP",
+            "CACTUSCODE_DISABLE_MODEL_PREFETCH",
+            "CACTUSCODE_DISABLE_MODEL_CATALOG_WARMUP",
+            "CACTUSCODE_NONSTREAM_TOTAL_TIMEOUT_MS",
+            "CACTUSCODE_PROVIDER_FIRST_BYTE_TIMEOUT_MS",
+            "CACTUSCODE_STALL_FIRST_BYTE_ABORT_S",
+            "CACTUSCODE_CACHE_MESSAGES_TTL",
+            "CACTUSCODE_OAI_TRANSPORT",
+            "CACTUSCODE_OPENAI_OAUTH_WS_WARMUP",
+            "CACTUSCODE_OAI_CODEX_WIRE_PARITY",
+            "CACTUSCODE_OAI_WS_DUMP_DIR",
         ):
             self.assertNotIn(key, captured[0])
 
     def test_injection_is_allowlisted_and_emits_non_secret_pristine_audit(self) -> None:
         module = self.load_adapter_module()
-        with tempfile.TemporaryDirectory(prefix="mixdog-credential-inject-") as temp:
+        with tempfile.TemporaryDirectory(prefix="cactuscode-credential-inject-") as temp:
             data = Path(temp)
             host_credentials = data / "anthropic-oauth-credentials.json"
             host_bytes = b'{"claudeAiOauth":{"accessToken":"host-fixture"}}'
@@ -1038,7 +1038,7 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
                 '{"models":[]}', encoding="utf-8"
             )
             personal_files = {
-                "mixdog-config.json": '{"hostSecret":"must-not-copy"}',
+                "cactuscode-config.json": '{"hostSecret":"must-not-copy"}',
                 "grok-oauth.json": '{"access_token":"unselected"}',
                 "profile.json": '{"title":"personal"}',
                 "plugins/registry.json": '{"plugins":[]}',
@@ -1059,7 +1059,7 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
                 async def upload_file(self, source, destination):
                     uploads[destination] = Path(source).read_bytes()
 
-            agent = module.MixdogAgent.__new__(module.MixdogAgent)
+            agent = module.CactusCodeAgent.__new__(module.CactusCodeAgent)
             agent._route_profile_name = "fable-xhigh"
             agent._effort_judge = "off"
             agent._route_profile = load_route_profile("fable-xhigh")
@@ -1086,7 +1086,7 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
                 mock.patch.dict(
                     os.environ,
                     {
-                        "MIXDOG_DATA_DIR": str(data),
+                        "CACTUSCODE_DATA_DIR": str(data),
                         "ANTHROPIC_OAUTH_CREDENTIALS_PATH": str(host_credentials),
                     },
                     clear=False,
@@ -1138,7 +1138,7 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
     def test_worker_command_enforces_lease_derived_whole_run_timeout(self) -> None:
         module = self.load_adapter_module()
         captured = []
-        agent = module.MixdogAgent.__new__(module.MixdogAgent)
+        agent = module.CactusCodeAgent.__new__(module.CactusCodeAgent)
 
         async def exec_as_agent(environment, *, command, env=None):
             captured.append((command, env))
@@ -1179,12 +1179,12 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
             {"--provider": "openai-oauth", "--model": "gpt-worker", "--effort": "high"},
         )
         self.assertEqual(message, ["- fixture instruction"])
-        self.assertIn("/logs/agent/mixdog.stderr", command)
+        self.assertIn("/logs/agent/cactuscode.stderr", command)
         self.assertEqual(child_env, base_env)
 
     def test_usage_totals_populate_supported_harbor_context_fields(self) -> None:
         module = self.load_adapter_module()
-        agent = module.MixdogAgent.__new__(module.MixdogAgent)
+        agent = module.CactusCodeAgent.__new__(module.CactusCodeAgent)
 
         class Result:
             return_code = 0
@@ -1221,8 +1221,8 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
         self,
     ) -> None:
         module = self.load_adapter_module()
-        agent = module.MixdogAgent.__new__(module.MixdogAgent)
-        agent._mixdog_version = "fixture"
+        agent = module.CactusCodeAgent.__new__(module.CactusCodeAgent)
+        agent._cactuscode_version = "fixture"
         commands, _ = self.stock_install(module, agent)
 
         dependency_command = commands[1]
@@ -1237,8 +1237,8 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
         self,
     ) -> None:
         module = self.load_adapter_module()
-        agent = module.MixdogAgent.__new__(module.MixdogAgent)
-        agent._mixdog_version = "fixture"
+        agent = module.CactusCodeAgent.__new__(module.CactusCodeAgent)
+        agent._cactuscode_version = "fixture"
         commands, _ = self.stock_install(module, agent)
 
         self.assertEqual(len(commands), 4)
@@ -1248,14 +1248,14 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
     @staticmethod
     def staged_prebake(root: Path, stamped_for: bytes = b"bundle fixture") -> tuple[Path, Path]:
         """The staged bundle and a prebake beside it whose stamp names the bundle built from `stamped_for`."""
-        bundle = root / "mixdogd-linux-x64.tgz"
+        bundle = root / "cactusd-linux-x64.tgz"
         bundle.write_bytes(b"bundle fixture")
-        for name in ("mixdog-core-prebake.tar.gz", "mixdog-core-prebake.tar.zst", "zstd-amd64"):
+        for name in ("cactuscode-core-prebake.tar.gz", "cactuscode-core-prebake.tar.zst", "zstd-amd64"):
             (root / name).touch()
         (root / "prebake.json").write_text(
             json.dumps({"bundleSha256": hashlib.sha256(stamped_for).hexdigest()}), encoding="utf-8"
         )
-        return bundle, root / "mixdog-core-prebake.tar.gz"
+        return bundle, root / "cactuscode-core-prebake.tar.gz"
 
     def prebake_install(self, module, exec_as_root, *, stamped_for: bytes = b"bundle fixture"):
         """install() on an apt image with the prebake staged: the uploads it made."""
@@ -1265,10 +1265,10 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
             async def upload_file(self, source, destination):
                 uploads.append(destination)
 
-        with tempfile.TemporaryDirectory(prefix="mixdog-prebake-") as temp:
+        with tempfile.TemporaryDirectory(prefix="cactuscode-prebake-") as temp:
             bundle, tar_path = self.staged_prebake(Path(temp), stamped_for)
-            agent = module.MixdogAgent.__new__(module.MixdogAgent)
-            agent._mixdog_version = "fixture"
+            agent = module.CactusCodeAgent.__new__(module.CactusCodeAgent)
+            agent._cactuscode_version = "fixture"
             agent.exec_as_root = exec_as_root
             with (
                 mock.patch.object(module, "DEFAULT_PREBAKE_TAR", tar_path),
@@ -1286,7 +1286,7 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
 
         async def exec_as_root(environment, *, command, env=None):
             commands.append(command)
-            return types.SimpleNamespace(stdout="apt\nMIXDOG_PREBAKE_CACHE_READY\n")
+            return types.SimpleNamespace(stdout="apt\nCACTUSCODE_PREBAKE_CACHE_READY\n")
 
         with self.assertRaisesRegex(RuntimeError, r"musl \(Alpine\) images are not supported"):
             self.prebake_install(module, exec_as_root)
@@ -1298,7 +1298,7 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
 
         async def exec_as_root(environment, *, command, env=None):
             commands.append(command)
-            return types.SimpleNamespace(stdout="MIXDOG_GLIBC_LOADER\napt\n")
+            return types.SimpleNamespace(stdout="CACTUSCODE_GLIBC_LOADER\napt\n")
 
         with self.assertRaisesRegex(RuntimeError, "rebuild with harness/prebake.ps1"):
             self.prebake_install(module, exec_as_root, stamped_for=b"another core build")
@@ -1311,12 +1311,12 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
         async def exec_as_root(environment, *, command, env=None):
             commands.append(command)
             if command == module.GLIBC_LOADER_PROBE:
-                return types.SimpleNamespace(stdout="MIXDOG_GLIBC_LOADER\n")
+                return types.SimpleNamespace(stdout="CACTUSCODE_GLIBC_LOADER\n")
             if "command -v apt-get" in command:
                 return types.SimpleNamespace(stdout="apt\n")
-            if "MIXDOG_PREBAKE_UV_READY" in command:
+            if "CACTUSCODE_PREBAKE_UV_READY" in command:
                 return types.SimpleNamespace(
-                    stdout="MIXDOG_PREBAKE_UV_READY\nCURL_READY\n"
+                    stdout="CACTUSCODE_PREBAKE_UV_READY\nCURL_READY\n"
                 )
             return types.SimpleNamespace(stdout="")
 
@@ -1327,10 +1327,10 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
             any(command == module._uv_provision_command() for command in commands)
         )
         self.assertTrue(
-            any("MIXDOG_PREBAKE_UV_READY" in command for command in commands)
+            any("CACTUSCODE_PREBAKE_UV_READY" in command for command in commands)
         )
         self.assertTrue(
-            any("prebake mixdog version" in command for command in commands)
+            any("prebake cactuscode version" in command for command in commands)
         )
 
     def test_prebake_cache_avoids_uploads_and_preserves_apt_refresh(self) -> None:
@@ -1340,16 +1340,16 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
         async def exec_as_root(environment, *, command, env=None):
             commands.append(command)
             if command == module.GLIBC_LOADER_PROBE:
-                return types.SimpleNamespace(stdout="MIXDOG_GLIBC_LOADER\n")
+                return types.SimpleNamespace(stdout="CACTUSCODE_GLIBC_LOADER\n")
             if "command -v apt-get" in command:
-                return types.SimpleNamespace(stdout="apt\nMIXDOG_PREBAKE_CACHE_READY\n")
-            return types.SimpleNamespace(stdout="MIXDOG_PREBAKE_UV_READY\nCURL_READY\n")
+                return types.SimpleNamespace(stdout="apt\nCACTUSCODE_PREBAKE_CACHE_READY\n")
+            return types.SimpleNamespace(stdout="CACTUSCODE_PREBAKE_UV_READY\nCURL_READY\n")
 
         uploads = self.prebake_install(module, exec_as_root)
         self.assertEqual(uploads, [])
         self.assertTrue(
             any(
-                "tar -C / -I /opt/mixdog-prebake-cache/" in command
+                "tar -C / -I /opt/cactuscode-prebake-cache/" in command
                 for command in commands
             )
         )
@@ -1391,7 +1391,7 @@ class AdapterRunEnvironmentTests(unittest.TestCase):
         if shell is None:
             self.skipTest("working POSIX shell unavailable")
         module = self.load_adapter_module()
-        temp = tempfile.TemporaryDirectory(prefix="mixdog-uv-provision-")
+        temp = tempfile.TemporaryDirectory(prefix="cactuscode-uv-provision-")
         root = Path(temp.name)
         home = root / "home"
         uv_bin = home / ".local" / "bin"
@@ -1541,7 +1541,7 @@ INSTALLER
             async def upload_file(self, source, destination):
                 return None
 
-        agent = module.MixdogAgent.__new__(module.MixdogAgent)
+        agent = module.CactusCodeAgent.__new__(module.CactusCodeAgent)
         agent._effort_judge = "off"
         agent._route_profile = None
         agent._provider = None
@@ -1573,15 +1573,15 @@ INSTALLER
             values, {"--provider": "anthropic-oauth", "--model": "claude-sonnet-4-5"}
         )
         self.assertEqual(message, ["- fixture"])
-        self.assertIn("/logs/agent/mixdog.stderr", command)
+        self.assertIn("/logs/agent/cactuscode.stderr", command)
         self.assertNotIn("termination_reason", command)
         self.assertNotIn("exit(86)", command)
-        self.assertNotIn("MIXDOG_PROMPT", run_env)
-        self.assertNotIn("MIXDOG_WORKFLOW", run_env)
+        self.assertNotIn("CACTUSCODE_PROMPT", run_env)
+        self.assertNotIn("CACTUSCODE_WORKFLOW", run_env)
 
     @unittest.skipUnless(
-        os.environ.get("MIXDOG_RUN_CONTAINER_PROBE") == "1",
-        "set MIXDOG_RUN_CONTAINER_PROBE=1 for disposable Linux probe",
+        os.environ.get("CACTUSCODE_RUN_CONTAINER_PROBE") == "1",
+        "set CACTUSCODE_RUN_CONTAINER_PROBE=1 for disposable Linux probe",
     )
     def test_alpine_gnu_timeout_kills_lead_setup_and_worker_process_trees(self) -> None:
         docker = shutil.which("docker")
@@ -1631,12 +1631,12 @@ INSTALLER
 
     def test_src_snapshot_uploads_once_and_replaces_installed_src_whole(self) -> None:
         module = self.load_adapter_module()
-        with tempfile.TemporaryDirectory(prefix="mixdog-src-upload-") as temp:
+        with tempfile.TemporaryDirectory(prefix="cactuscode-src-upload-") as temp:
             root = Path(temp)
             repo_src = root / "src"
             repo_src.mkdir()
             (repo_src / "kept.mjs").write_bytes(b"local")
-            spawn = root / "mixdog-spawn"
+            spawn = root / "cactuscode-spawn"
             spawn.write_bytes(b"current native spawn")
             spawn.chmod(0o755)
             snapshot = build_src_snapshot(repo_src, root / "snapshot.tar", spawn)
@@ -1647,7 +1647,7 @@ INSTALLER
                 async def upload_file(self, source, destination):
                     uploads.append((Path(source), destination))
 
-            agent = module.MixdogAgent.__new__(module.MixdogAgent)
+            agent = module.CactusCodeAgent.__new__(module.CactusCodeAgent)
 
             async def exec_as_root(environment, *, command, env=None):
                 commands.append(command)
@@ -1663,14 +1663,14 @@ INSTALLER
             [(snapshot.archive_path, module.CONTAINER_SRC_SNAPSHOT)],
         )
         self.assertEqual(len(commands), 1)
-        self.assertIn('readlink -f "$(command -v mixdog)"', commands[0])
+        self.assertIn('readlink -f "$(command -v cactuscode)"', commands[0])
         self.assertNotIn("npm root -g", commands[0])
         self.assertIn("trap cleanup_runtime_swap EXIT", commands[0])
         self.assertIn("trap 'exit 1' HUP INT TERM", commands[0])
         self.assertIn('mv "$PACKAGE/src" "$BACKUP"', commands[0])
         self.assertIn('mv "$STAGING/src" "$PACKAGE/src"', commands[0])
         self.assertIn('mv "$BACKUP" "$PACKAGE/src"', commands[0])
-        self.assertIn('"$STAGING/native-tools/mixdog-spawn"', commands[0])
+        self.assertIn('"$STAGING/native-tools/cactuscode-spawn"', commands[0])
         self.assertIn("trackedForeground promoteTask cancelOwner", commands[0])
         self.assertIn('rm -rf "$BACKUP" "$STAGING"', commands[0])
         self.assertIn(
@@ -1682,7 +1682,7 @@ INSTALLER
 
     def test_harness_snapshot_file_is_digest_pinned(self) -> None:
         module = self.load_adapter_module()
-        with tempfile.TemporaryDirectory(prefix="mixdog-harness-snapshot-") as temp:
+        with tempfile.TemporaryDirectory(prefix="cactuscode-harness-snapshot-") as temp:
             root = Path(temp)
             artifact = root / "anthropic_oauth_preflight_rust.mjs"
             artifact.write_bytes(b"const frozen = true;\n")
@@ -1711,7 +1711,7 @@ INSTALLER
             Path(argv[argv.index("--output") + 1]).write_text("{}", encoding="utf-8")
             return types.SimpleNamespace(returncode=0, stderr="")
 
-        with tempfile.TemporaryDirectory(prefix="mixdog-preflight-env-") as temp:
+        with tempfile.TemporaryDirectory(prefix="cactuscode-preflight-env-") as temp:
             credentials = Path(temp) / "anthropic-oauth-credentials.json"
             snapshot = Path(temp) / "snapshot.json"
             with (
@@ -1723,14 +1723,14 @@ INSTALLER
                     os.environ, {"TMP": temp, "TEMP": temp, "TMPDIR": temp}, clear=False
                 ),
             ):
-                os.environ.pop("MIXDOG_RUNTIME_ROOT", None)
+                os.environ.pop("CACTUSCODE_RUNTIME_ROOT", None)
                 module._run_anthropic_preflight(credentials, snapshot)
             root = (
-                Path(temp) / "mixdog"
+                Path(temp) / "cactuscode"
                 if os.name == "nt"
-                else Path(temp) / f"mixdog-{os.getuid()}"
+                else Path(temp) / f"cactuscode-{os.getuid()}"
             )
-            self.assertEqual(seen["env"]["MIXDOG_RUNTIME_ROOT"], str(root))
+            self.assertEqual(seen["env"]["CACTUSCODE_RUNTIME_ROOT"], str(root))
             self.assertEqual(
                 seen["env"]["ANTHROPIC_OAUTH_CREDENTIALS_PATH"], str(credentials)
             )
@@ -1795,7 +1795,7 @@ class LauncherDryRunTests(unittest.TestCase):
         self.assertIn("cannot be combined", conflict.stderr)
 
     def test_launcher_fully_validates_selected_profile_before_preflight(self) -> None:
-        with tempfile.TemporaryDirectory(prefix="mixdog-launcher-validation-") as temp:
+        with tempfile.TemporaryDirectory(prefix="cactuscode-launcher-validation-") as temp:
             harness = Path(temp) / "benchmarks" / "terminal-bench-2.1" / "harness"
             harness.mkdir(parents=True)
             contract = Path(temp) / PRISTINE_CONTRACT_PATH.relative_to(REPO_ROOT)
@@ -1819,7 +1819,7 @@ class LauncherDryRunTests(unittest.TestCase):
         self.assertNotIn("Terminal-Bench src overlay preflight", result.stderr)
 
     def test_launcher_propagates_native_harbor_exit_and_cleans_state(self) -> None:
-        with tempfile.TemporaryDirectory(prefix="mixdog-launcher-native-") as temp:
+        with tempfile.TemporaryDirectory(prefix="cactuscode-launcher-native-") as temp:
             root = Path(temp)
             bin_dir = root / "bin"
             bin_dir.mkdir()
@@ -1827,9 +1827,9 @@ class LauncherDryRunTests(unittest.TestCase):
             if os.name == "nt":
                 (bin_dir / "python.cmd").write_text("@exit /b 0\n", encoding="utf-8")
                 (bin_dir / "harbor.cmd").write_text(
-                    '@mkdir "%MIXDOG_TB_SRC_SNAPSHOT%"\n'
-                    f'@echo %MIXDOG_TB_SRC_SNAPSHOT%>"{capture}"\n'
-                    f'@echo %MIXDOG_TB_HARNESS_SNAPSHOT%>>"{capture}"\n'
+                    '@mkdir "%CACTUSCODE_TB_SRC_SNAPSHOT%"\n'
+                    f'@echo %CACTUSCODE_TB_SRC_SNAPSHOT%>"{capture}"\n'
+                    f'@echo %CACTUSCODE_TB_HARNESS_SNAPSHOT%>>"{capture}"\n'
                     "@exit /b 37\n",
                     encoding="utf-8",
                 )
@@ -1837,10 +1837,10 @@ class LauncherDryRunTests(unittest.TestCase):
                 (bin_dir / "python").write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
                 (bin_dir / "harbor").write_text(
                     "#!/bin/sh\n"
-                    'mkdir -p "$MIXDOG_TB_SRC_SNAPSHOT" '
-                    '"$MIXDOG_TB_HARNESS_SNAPSHOT"\n'
-                    f'printf "%s\\n%s\\n" "$MIXDOG_TB_SRC_SNAPSHOT" '
-                    f'"$MIXDOG_TB_HARNESS_SNAPSHOT" > "{capture}"\n'
+                    'mkdir -p "$CACTUSCODE_TB_SRC_SNAPSHOT" '
+                    '"$CACTUSCODE_TB_HARNESS_SNAPSHOT"\n'
+                    f'printf "%s\\n%s\\n" "$CACTUSCODE_TB_SRC_SNAPSHOT" '
+                    f'"$CACTUSCODE_TB_HARNESS_SNAPSHOT" > "{capture}"\n'
                     "exit 37\n",
                     encoding="utf-8",
                 )

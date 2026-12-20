@@ -22,7 +22,7 @@ const HARNESS = `
   import { useTranscriptFollow } from './use-transcript-follow';
   import { SteerContext } from './steer-actions';
 
-  window.mixdogDesktop = { invokeCapability: async () => ({ value: null }), perfLog() {} };
+  window.cactuscodeDesktop = { invokeCapability: async () => ({ value: null }), perfLog() {} };
   const steer = { actions: { sendNow() {}, cancel() {}, retry() {} }, draft: { current: null }, canSendNow: true };
   const noop = () => {};
   let state = { items: [], busy: false };

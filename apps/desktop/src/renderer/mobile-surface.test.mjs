@@ -38,7 +38,7 @@ const markdownSource = readFileSync(new URL('./desktop/22-markdown.css', import.
 
 test('an open context popover lifts the composer above the island status pill (#309)', () => {
   const composer = readFileSync(new URL('./desktop/15-composer.css', import.meta.url), 'utf8');
-  const dom = new JSDOM(`<!doctype html><html data-mixdog-mobile-tabs><head>
+  const dom = new JSDOM(`<!doctype html><html data-cactuscode-mobile-tabs><head>
     <style>${composer}\n${mobileChromeSource}</style></head><body>
     <div class="composer-region"><div class="composer-island-slot"></div>
     <form class="composer"><div class="session-context-indicator" data-open="false"></div></form></div>
@@ -56,7 +56,7 @@ test('an open context popover lifts the composer above the island status pill (#
 
 test('phone draft context keeps Project and its height while Workflow loads', () => {
   const composer = readFileSync(new URL('./desktop/15-composer.css', import.meta.url), 'utf8');
-  const dom = new JSDOM(`<!doctype html><html data-mixdog-mobile-tabs><head>
+  const dom = new JSDOM(`<!doctype html><html data-cactuscode-mobile-tabs><head>
     <style>${composer}\n${mobileChromeSource}</style></head><body>
     <div class="composer-context-bar"><button>Project</button></div></body></html>`);
   try {
@@ -67,7 +67,7 @@ test('phone draft context keeps Project and its height while Workflow loads', ()
     assert.equal(before.minHeight, 'var(--island-rest-height)', 'the bar takes the island slot’s resting height');
     assert.match(
       composer,
-      /html\[data-mixdog-mobile-tabs\] \.composer-region \{\s*--island-pill-height: 36px;\s*\}/,
+      /html\[data-cactuscode-mobile-tabs\] \.composer-region \{\s*--island-pill-height: 36px;\s*\}/,
       'the phone sets the pill height the slot and bar derive from'
     );
     assert.notEqual(before.opacity, '0');
@@ -95,13 +95,13 @@ test('first-paint theme uses the same dark default and explicit System preferenc
         '<!doctype html><html><head><meta name="color-scheme" content="dark light"></head><body></body></html>',
         {
           runScripts: 'outside-only',
-          url: 'https://mixdog.test/',
+          url: 'https://cactuscode.test/',
         }
       );
       dom.window.matchMedia = (query) => ({
         matches: query === `(prefers-color-scheme: ${osLight ? 'light' : 'dark'})`,
       });
-      if (preference) dom.window.localStorage.setItem('mixdog.desktop-theme-preference', preference);
+      if (preference) dom.window.localStorage.setItem('cactuscode.desktop-theme-preference', preference);
       if (storageBlocked) {
         Object.defineProperty(dom.window, 'localStorage', {
           get() {
@@ -113,7 +113,7 @@ test('first-paint theme uses the same dark default and explicit System preferenc
         evalBoot(dom);
         const root = dom.window.document.documentElement;
         const scenario = JSON.stringify({ preference, osLight, storageBlocked });
-        assert.equal(root.dataset.mixdogTheme === 'light', light, scenario);
+        assert.equal(root.dataset.cactuscodeTheme === 'light', light, scenario);
         assert.equal(root.style.colorScheme, light ? 'light' : 'dark', scenario);
       } finally {
         // Let boot observers finish before destroying their document.
@@ -186,7 +186,7 @@ test('the Goal tab shows its task drawer only while open and keeps task overflow
 test('iOS boot preserves device-width and marks the phone before CSS paint', () => {
   const dom = new JSDOM(
     '<!doctype html><html><head><meta name="viewport" content="width=device-width"></head><body></body></html>',
-    { runScripts: 'outside-only', url: 'https://mixdog.test/' }
+    { runScripts: 'outside-only', url: 'https://cactuscode.test/' }
   );
   Object.defineProperty(dom.window.navigator, 'userAgent', {
     configurable: true,
@@ -210,9 +210,9 @@ function assertPhoneBoot(dom, { ios = false } = {}) {
   assert.match(viewport.getAttribute('content'), /minimum-scale=1\.0/u);
   assert.match(viewport.getAttribute('content'), /maximum-scale=1\.0/u);
   assert.match(viewport.getAttribute('content'), /user-scalable=no/u);
-  assert.equal(dom.window.document.documentElement.hasAttribute('data-mixdog-mobile-tabs'), true);
-  assert.equal(dom.window.document.documentElement.dataset.mixdogProjection, undefined);
-  assert.equal(dom.window.document.documentElement.hasAttribute('data-mixdog-ios-web'), ios);
+  assert.equal(dom.window.document.documentElement.hasAttribute('data-cactuscode-mobile-tabs'), true);
+  assert.equal(dom.window.document.documentElement.dataset.cactuscodeProjection, undefined);
+  assert.equal(dom.window.document.documentElement.hasAttribute('data-cactuscode-ios-web'), ios);
 }
 
 for (const [device, model] of [
@@ -222,7 +222,7 @@ for (const [device, model] of [
   test(`Android ${device} boot preserves device-width like iOS`, () => {
     const dom = new JSDOM(
       '<!doctype html><html><head><meta name="viewport" content="width=device-width"></head><body></body></html>',
-      { runScripts: 'outside-only', url: 'https://mixdog.test/' }
+      { runScripts: 'outside-only', url: 'https://cactuscode.test/' }
     );
     Object.defineProperty(dom.window.navigator, 'userAgent', {
       configurable: true,
@@ -241,14 +241,14 @@ test('installed phone boot promotes only its locale and preserves asset priority
   const dom = new JSDOM(
     `<!doctype html><html><head>
       <meta name="viewport" content="width=device-width">
-      <template id="mixdog-first-screen">
+      <template id="cactuscode-first-screen">
         <link rel="modulepreload" fetchpriority="high" href="./bootstrap.js">
-        <link rel="modulepreload" data-mixdog-locale="ko" href="./ko.js">
-        <link rel="modulepreload" data-mixdog-locale="ja" href="./ja.js">
-        <link rel="preload" href="./seti.woff" as="font" type="font/woff" crossorigin data-mixdog-surface="desktop">
+        <link rel="modulepreload" data-cactuscode-locale="ko" href="./ko.js">
+        <link rel="modulepreload" data-cactuscode-locale="ja" href="./ja.js">
+        <link rel="preload" href="./seti.woff" as="font" type="font/woff" crossorigin data-cactuscode-surface="desktop">
       </template>
     </head><body><div id="root"></div></body></html>`,
-    { runScripts: 'outside-only', url: 'https://mixdog.test/d/device/' }
+    { runScripts: 'outside-only', url: 'https://cactuscode.test/d/device/' }
   );
   Object.defineProperty(dom.window.navigator, 'userAgent', {
     configurable: true,
@@ -278,7 +278,7 @@ test('installed phone boot promotes only its locale and preserves asset priority
     );
     assert.equal(promoted[0].getAttribute('fetchpriority'), 'high');
   } finally {
-    dom.window.mixdogRevealApp?.();
+    dom.window.cactuscodeRevealApp?.();
     closeWindow(dom);
   }
 });
@@ -287,18 +287,18 @@ test('a directly connected browser tab gets the installed-app boot gate; a plain
   const gated = (marked) => {
     const dom = new JSDOM('<!doctype html><html><head></head><body><div id="root"></div></body></html>', {
       runScripts: 'outside-only',
-      url: 'https://mixdog.test/d/device/',
+      url: 'https://cactuscode.test/d/device/',
     });
     Object.defineProperty(dom.window.navigator, 'userAgent', {
       configurable: true,
       value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/144',
     });
-    if (marked) dom.window.localStorage.setItem('mixdog.directBrowser', '1');
+    if (marked) dom.window.localStorage.setItem('cactuscode.directBrowser', '1');
     try {
       evalBoot(dom);
-      return dom.window.document.documentElement.hasAttribute('data-mixdog-booting');
+      return dom.window.document.documentElement.hasAttribute('data-cactuscode-booting');
     } finally {
-      dom.window.mixdogRevealApp?.();
+      dom.window.cactuscodeRevealApp?.();
       closeWindow(dom);
     }
   };
@@ -309,9 +309,9 @@ test('a directly connected browser tab gets the installed-app boot gate; a plain
 test('only the Electron desktop promotes desktop-surface hints', () => {
   const markup = `<!doctype html><html><head>
       <meta name="viewport" content="width=device-width">
-      <template id="mixdog-first-screen">
+      <template id="cactuscode-first-screen">
         <link rel="modulepreload" fetchpriority="high" href="./bootstrap.js">
-        <link rel="preload" href="./assets/seti-12345678.woff" as="font" type="font/woff" crossorigin data-mixdog-surface="desktop">
+        <link rel="preload" href="./assets/seti-12345678.woff" as="font" type="font/woff" crossorigin data-cactuscode-surface="desktop">
       </template>
     </head><body><div id="root"></div></body></html>`;
   const headLinks = (userAgent) => {
@@ -335,7 +335,7 @@ test('only the Electron desktop promotes desktop-surface hints', () => {
           href: link.href,
         }));
     } finally {
-      dom.window.mixdogRevealApp?.();
+      dom.window.cactuscodeRevealApp?.();
       closeWindow(dom);
     }
   };
@@ -358,7 +358,7 @@ test('only the Electron desktop promotes desktop-surface hints', () => {
 function bootDesktopLayout({ userAgent, platform, maxTouchPoints = 0, innerWidth, standalone = false }) {
   const dom = new JSDOM(
     '<!doctype html><html><head><meta name="viewport" content="width=device-width"></head><body><div id="root"></div></body></html>',
-    { runScripts: 'outside-only', url: 'https://mixdog.test/d/device/' }
+    { runScripts: 'outside-only', url: 'https://cactuscode.test/d/device/' }
   );
   const define = (target, key, value) => Object.defineProperty(target, key, { configurable: true, value });
   define(dom.window.navigator, 'userAgent', userAgent);
@@ -377,13 +377,13 @@ function bootDesktopLayout({ userAgent, platform, maxTouchPoints = 0, innerWidth
     const root = dom.window.document.documentElement;
     return {
       viewport: dom.window.document.querySelector('meta[name="viewport"]').getAttribute('content'),
-      projection: root.dataset.mixdogProjection,
-      phone: root.hasAttribute('data-mixdog-mobile-tabs'),
-      ios: root.hasAttribute('data-mixdog-ios-web'),
-      gated: root.hasAttribute('data-mixdog-booting'),
+      projection: root.dataset.cactuscodeProjection,
+      phone: root.hasAttribute('data-cactuscode-mobile-tabs'),
+      ios: root.hasAttribute('data-cactuscode-ios-web'),
+      gated: root.hasAttribute('data-cactuscode-booting'),
     };
   } finally {
-    dom.window.mixdogRevealApp?.();
+    dom.window.cactuscodeRevealApp?.();
     closeWindow(dom);
   }
 }
@@ -469,12 +469,12 @@ test('iOS web surfaces keep native scale through landscape rotation', async () =
     assert.equal(isInstalledMobileWebAppSurface(), true);
 
     const remove = installMobileSurfaceMarker();
-    assert.equal(document.documentElement.hasAttribute('data-mixdog-mobile-tabs'), true);
-    assert.equal(document.documentElement.hasAttribute('data-mixdog-ios-web'), true);
+    assert.equal(document.documentElement.hasAttribute('data-cactuscode-mobile-tabs'), true);
+    assert.equal(document.documentElement.hasAttribute('data-cactuscode-ios-web'), true);
 
     window.dispatchEvent(new dom.window.Event('orientationchange'));
-    assert.equal(document.documentElement.hasAttribute('data-mixdog-mobile-tabs'), true);
-    assert.equal(document.documentElement.hasAttribute('data-mixdog-ios-web'), true);
+    assert.equal(document.documentElement.hasAttribute('data-cactuscode-mobile-tabs'), true);
+    assert.equal(document.documentElement.hasAttribute('data-cactuscode-ios-web'), true);
     remove();
   } finally {
     restore();
@@ -605,12 +605,12 @@ test('remote web surfaces clear and block renderer and browser zoom', async () =
     configurable: true,
     value: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15',
   });
-  dom.window.localStorage.setItem('mixdog.web-zoom', '1.8');
+  dom.window.localStorage.setItem('cactuscode.web-zoom', '1.8');
   dom.window.document.documentElement.style.zoom = '1.8';
 
   try {
     await import(`./webview-zoom.ts?remote-zoom=${Date.now()}`);
-    assert.equal(dom.window.localStorage.getItem('mixdog.web-zoom'), null);
+    assert.equal(dom.window.localStorage.getItem('cactuscode.web-zoom'), null);
     assert.equal(dom.window.document.documentElement.style.zoom, '');
 
     const shortcut = new dom.window.KeyboardEvent('keydown', {
@@ -643,15 +643,15 @@ test('desktop shell blocks zoom shortcuts and pinch without blocking normal scro
     actEnvironment: false,
   });
   const zoomCalls = [];
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     bootContext: { bootId: 'boot-test' },
     setZoomFactor: async (factor) => zoomCalls.push(factor),
   };
-  dom.window.localStorage.setItem('mixdog.web-zoom', '1.2');
+  dom.window.localStorage.setItem('cactuscode.web-zoom', '1.2');
   dom.window.document.documentElement.style.zoom = '1.2';
   try {
     await import(`./webview-zoom.ts?desktop-zoom=${Date.now()}`);
-    assert.equal(dom.window.localStorage.getItem('mixdog.web-zoom'), null);
+    assert.equal(dom.window.localStorage.getItem('cactuscode.web-zoom'), null);
     assert.equal(dom.window.document.documentElement.style.zoom, '');
     for (const modifier of ['ctrlKey', 'metaKey']) {
       for (const key of ['=', '+', '-', '0']) {
@@ -749,8 +749,8 @@ test('Android phones keep native scale on Pixel and Samsung screens', async () =
     );
     assert.equal(isMobileRemoteSurface(), true);
     const remove = installMobileSurfaceMarker();
-    assert.equal(document.documentElement.hasAttribute('data-mixdog-mobile-tabs'), true);
-    assert.equal(document.documentElement.hasAttribute('data-mixdog-ios-web'), false);
+    assert.equal(document.documentElement.hasAttribute('data-cactuscode-mobile-tabs'), true);
+    assert.equal(document.documentElement.hasAttribute('data-cactuscode-ios-web'), false);
     remove();
   } finally {
     restore();
@@ -767,9 +767,9 @@ test('the entry route names the desktop to ask, by path or by relay cookie', asy
   assert.equal(readRemoteDeviceId('/d/abc123de', ''), 'abc123de');
   assert.equal(readRemoteDeviceId('/d/abc123de/settings', ''), 'abc123de');
   // A navigation that left the route falls back to the cookie the relay set.
-  assert.equal(readRemoteDeviceId('/', 'theme=dark; mixdog_device=abc123de'), 'abc123de');
+  assert.equal(readRemoteDeviceId('/', 'theme=dark; cactuscode_device=abc123de'), 'abc123de');
   // The route is a label, not a credential — but a malformed one is refused.
-  assert.equal(readRemoteDeviceId('/', 'mixdog_device=../secrets'), '');
+  assert.equal(readRemoteDeviceId('/', 'cactuscode_device=../secrets'), '');
   assert.equal(readRemoteDeviceId('/', ''), '');
 
   const cells = new Map([
@@ -795,7 +795,7 @@ test('mobile cold boot hydrates the composer project catalog from local cache', 
     },
   };
   const cached = [
-    { name: 'Mixdog', path: 'C:\\Project\\sample', alias: 'Core' },
+    { name: 'CactusCode', path: 'C:\\Project\\sample', alias: 'Core' },
     { name: 'Duplicate', path: 'c:/project/sample/', alias: null },
   ];
 

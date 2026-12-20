@@ -11,15 +11,15 @@ export function clientFailureText(detail: ClientErrorDetail, t: (key: string) =>
     case 'rpc':
       return undefined;
     case 'requestTimeout':
-      return t('Mixdog did not answer in time. Try again.');
+      return t('CactusCode did not answer in time. Try again.');
     case 'connectionLost':
-      return t('The connection to Mixdog was lost before it answered. Try again.');
+      return t('The connection to CactusCode was lost before it answered. Try again.');
     case 'clientClosed':
-      return t('The connection to Mixdog was closed.');
+      return t('The connection to CactusCode was closed.');
     case 'versionRefused':
-      return t('This app and Mixdog on the computer are different versions. Update both to the same version.');
+      return t('This app and CactusCode on the computer are different versions. Update both to the same version.');
     case 'unknownMethod':
-      return t('This version of Mixdog does not support this action.');
+      return t('This version of CactusCode does not support this action.');
     case 'opNotApplied':
       return t('The connection was interrupted before this action ran, so nothing changed. Try it again.');
     case 'opOutcomeUnknown':
@@ -31,7 +31,7 @@ export function clientFailureText(detail: ClientErrorDetail, t: (key: string) =>
     case 'blobCorrupt':
       return t('This content is damaged and could not be read.');
     case 'protocolViolation':
-      return t('Mixdog sent an answer this app could not read. Try again.');
+      return t('CactusCode sent an answer this app could not read. Try again.');
     default: {
       const unhandled: never = detail;
       return unhandled;

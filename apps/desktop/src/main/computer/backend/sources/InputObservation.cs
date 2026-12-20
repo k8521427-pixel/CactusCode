@@ -203,7 +203,7 @@ public static class MixInputObservation
     static extern System.IntPtr GetModuleHandle(string name);
     static readonly object sync = new object();
     static readonly object reads = new object();
-    static string MonitorName(string id) { return @"Local\MixdogInputObservation-" + id; }
+    static string MonitorName(string id) { return @"Local\CactusCodeInputObservation-" + id; }
     // Receipt reason codes; only these names ever leave the observer.
     const int ReasonNone = 0, ReasonHooks = 1, ReasonGap = 2, ReasonUnresponsive = 3;
     static string ReasonName(int code)
@@ -272,7 +272,7 @@ public static class MixInputObservation
     static System.IntPtr CreateMarker()
     {
         uint value;
-        if (!uint.TryParse(System.Environment.GetEnvironmentVariable("MIXDOG_COMPUTER_INPUT_MARKER"), out value) || value == 0)
+        if (!uint.TryParse(System.Environment.GetEnvironmentVariable("CACTUSCODE_COMPUTER_INPUT_MARKER"), out value) || value == 0)
         {
             byte[] bytes = new byte[4];
             using (var random = System.Security.Cryptography.RandomNumberGenerator.Create()) random.GetBytes(bytes);
@@ -638,7 +638,7 @@ public static class MixInputObservation
                     run = new ObserverRun();
                     run.Thread = new System.Threading.Thread(Run);
                     run.Thread.IsBackground = true;
-                    run.Thread.Name = "Mixdog input observation";
+                    run.Thread.Name = "CactusCode input observation";
                     current = run;
                     run.Thread.Start(run);
                 }

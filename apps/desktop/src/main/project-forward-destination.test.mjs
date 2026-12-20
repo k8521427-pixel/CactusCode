@@ -24,7 +24,7 @@ function hook(t, name, run) {
 const caseInsensitive = 'fixture filesystem does not support distinct case-variant directories';
 
 async function fixture(t, outside = false, distinctCase = false) {
-  const base = await fs.realpath(await fs.mkdtemp(join(tmpdir(), 'mixdog-forward-destination-')));
+  const base = await fs.realpath(await fs.mkdtemp(join(tmpdir(), 'cactuscode-forward-destination-')));
   t.after(() => fs.rm(base, { recursive: true, force: true }));
   const root = join(base, 'project');
   const original = join(root, distinctCase ? 'A' : 'original');
@@ -61,7 +61,7 @@ async function fixture(t, outside = false, distinctCase = false) {
       assert.equal(await fs.readFile(join(root, 'a.txt'), 'utf8'), 'A0');
       for (const dir of [root, original, other]) {
         assert.deepEqual(
-          (await fs.readdir(dir)).filter((name) => name.includes('.mixdog-save-')),
+          (await fs.readdir(dir)).filter((name) => name.includes('.cactuscode-save-')),
           []
         );
       }

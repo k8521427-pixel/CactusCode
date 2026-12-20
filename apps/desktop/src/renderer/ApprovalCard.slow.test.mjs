@@ -37,7 +37,7 @@ test('an outbound post: the question, the plate (service, target, editable text)
       ['approval-title-row', 'approval-preview', 'approval-actions']
     );
     assert.equal(ui.doc.querySelector('.approval-plate-title').textContent, 'github');
-    assert.equal(ui.doc.querySelector('.approval-preview-main').textContent, '22nsuk/mixdog#120');
+    assert.equal(ui.doc.querySelector('.approval-preview-main').textContent, '22nsuk/cactuscode#120');
     assert.deepEqual(ui.rows(), ['Deny', 'Always allow', 'Allow just once']);
     assert.equal(ui.row(2).dataset.tone, 'primary');
     assert.equal(ui.doc.activeElement, ui.row(2), 'the allow takes focus when nothing holds it');
@@ -118,7 +118,7 @@ test("a held request row offers the scopes the gate gave it: a room seat's row c
     kind: 'outbound',
     tool: 'github',
     action: 'comment',
-    target: '22nsuk/mixdog#120',
+    target: '22nsuk/cactuscode#120',
     payload: 'LGTM',
     editable: ['body'],
     remember: ['once', 'agent'],
@@ -127,7 +127,7 @@ test("a held request row offers the scopes the gate gave it: a room seat's row c
   const answers = [];
   const rowOf = (row) => React.createElement(HeldRequestCard, { held: row, sessionId: 'sess_home_github-watcher' });
   let ui = await mount(rowOf(held));
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     resolveToolApprovalForSession: async (sessionId, id, decision) => {
       answers.push([sessionId, id, decision]);
       return true;
@@ -138,7 +138,7 @@ test("a held request row offers the scopes the gate gave it: a room seat's row c
     await ui.click(ui.button('Always allow'));
     assert.deepEqual(answers, [['sess_home_github-watcher', 'held_1', { approved: true, remember: 'agent' }]]);
   } finally {
-    delete dom.window.mixdogDesktop;
+    delete dom.window.cactuscodeDesktop;
     await ui.done();
   }
   // An unattended schedule's row (or an older one with no scopes) asks once only.
@@ -159,7 +159,7 @@ test("a held request row offers the scopes the gate gave it: a room seat's row c
 test('항상 허용 resolves with the agent scope and shows no toast', async () => {
   const toasts = [];
   const onToast = (event) => toasts.push(event.detail);
-  dom.window.addEventListener('mixdog:desktop-toast', onToast);
+  dom.window.addEventListener('cactuscode:desktop-toast', onToast);
   const c = card({ ...comment, id: 'a2' });
   const ui = await mount(c.element);
   try {
@@ -167,7 +167,7 @@ test('항상 허용 resolves with the agent scope and shows no toast', async () 
     assert.deepEqual(c.decisions, [{ approved: true, remember: 'agent' }]);
     assert.deepEqual(toasts, []);
   } finally {
-    dom.window.removeEventListener('mixdog:desktop-toast', onToast);
+    dom.window.removeEventListener('cactuscode:desktop-toast', onToast);
     await ui.done();
   }
 });
@@ -288,7 +288,7 @@ test('a delete card shows the count and size and denies with one click', async (
 });
 
 // A `gh` write a bot or run issues through the shell: the card carries the command as its only, read-only detail.
-const ghCommand = `gh pr comment 120 --repo 22nsuk/mixdog --body "$(cat <<'EOF'\nLooks good.\n${'x'.repeat(3000)}\nEND-OF-BODY\nEOF\n)"`;
+const ghCommand = `gh pr comment 120 --repo 22nsuk/cactuscode --body "$(cat <<'EOF'\nLooks good.\n${'x'.repeat(3000)}\nEND-OF-BODY\nEOF\n)"`;
 const shellAsk = (category, extra = {}) => ({
   id: `sh-${category}`,
   name: 'shell',
@@ -333,7 +333,7 @@ test('a shell gh write shows its whole command read-only, with no editor; Allow 
   try {
     assert.equal(ui.doc.querySelector('.approval-detail'), null);
     assert.equal(ui.doc.querySelector('.approval-edit textarea').value, 'LGTM');
-    assert.equal(ui.doc.querySelector('.approval-preview-main').textContent, '22nsuk/mixdog#120');
+    assert.equal(ui.doc.querySelector('.approval-preview-main').textContent, '22nsuk/cactuscode#120');
   } finally {
     await ui.done();
   }
@@ -354,7 +354,7 @@ test("a room run's held shell gh write shows its command read-only and answers t
     run: { kind: 'room', name: 'Standup', sessionId: 'sess_rmem_abc123_github-watcher' },
   };
   const answers = [];
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     resolveToolApprovalForSession: async (sessionId, id, decision) => {
       answers.push([sessionId, id, decision]);
       return true;
@@ -367,7 +367,7 @@ test("a room run's held shell gh write shows its command read-only and answers t
     await ui.click(ui.button('Allow just once'));
     assert.deepEqual(answers, [['sess_home_github-watcher', 'held_sh', { approved: true }]]);
   } finally {
-    delete dom.window.mixdogDesktop;
+    delete dom.window.cactuscodeDesktop;
     await ui.done();
   }
 });
@@ -382,9 +382,9 @@ test("a paired phone shows a shell gh write's command read-only from the core's 
   };
   const fold = { sessionId: 'sess-phone', items: [], fields: {}, live: null, structureRevision: 0 };
   const projected = desktopSessionState(fold, [request]).toolApproval;
-  const previous = dom.window.mixdogDesktop;
-  dom.window.mixdogDesktop = {};
-  dom.window.document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+  const previous = dom.window.cactuscodeDesktop;
+  dom.window.cactuscodeDesktop = {};
+  dom.window.document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
   const c = card(projected);
   const ui = await mount(c.element);
   try {
@@ -394,8 +394,8 @@ test("a paired phone shows a shell gh write's command read-only from the core's 
     assert.deepEqual(c.decisions, [{ approved: false }]);
   } finally {
     await ui.done();
-    dom.window.document.documentElement.removeAttribute('data-mixdog-mobile-tabs');
-    dom.window.mixdogDesktop = previous;
+    dom.window.document.documentElement.removeAttribute('data-cactuscode-mobile-tabs');
+    dom.window.cactuscodeDesktop = previous;
   }
 });
 
@@ -699,10 +699,10 @@ test('a permission request: the narrowest once option wins, ties go to the first
   }
 });
 test('a takeover shows Done from the start, choosable once this PC reports the agent stopped; no deadline', async () => {
-  const previous = dom.window.mixdogDesktop;
+  const previous = dom.window.cactuscodeDesktop;
   let markReady;
   const asked = [];
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     takeoverReady: (sessionId, id) => {
       asked.push([sessionId, id]);
       return new Promise((resolve) => {
@@ -735,7 +735,7 @@ test('a takeover shows Done from the start, choosable once this PC reports the a
     await ui.click(ui.row(1));
     assert.deepEqual(c.decisions, [{ approved: true, response: 'done' }]);
   } finally {
-    dom.window.mixdogDesktop = previous;
+    dom.window.cactuscodeDesktop = previous;
     await ui.done();
   }
 });
@@ -779,7 +779,7 @@ test("the plate's header names the connector, not the raw tool id (kept as the t
 });
 
 test("an external agent's untitled call is named by the agent on the plate and can be allowed for the conversation", async () => {
-  // mixdog-acp turn.rs: no title, so no reason; the agent and `untitled` are the card's to word.
+  // cactuscode-acp turn.rs: no title, so no reason; the agent and `untitled` are the card's to word.
   const request = {
     id: 'acp1',
     kind: 'approval',
@@ -955,7 +955,7 @@ test('a request of a session this chat handed work to: the amber target chip bes
   const docked = [];
   const opened = [];
   const onOpen = (event) => opened.push(event.detail.sessionId);
-  dom.window.addEventListener('mixdog:open-task-session', onOpen);
+  dom.window.addEventListener('cactuscode:open-task-session', onOpen);
   // The app's opener dispatches this window's event.
   const nodeCustomEvent = globalThis.CustomEvent;
   globalThis.CustomEvent = dom.window.CustomEvent;
@@ -979,7 +979,7 @@ test('a request of a session this chat handed work to: the amber target chip bes
     assert.deepEqual(docked, [], 'never as a sub-agent of this chat');
   } finally {
     await ui.done();
-    dom.window.removeEventListener('mixdog:open-task-session', onOpen);
+    dom.window.removeEventListener('cactuscode:open-task-session', onOpen);
     globalThis.CustomEvent = nodeCustomEvent;
   }
 });
@@ -1084,9 +1084,9 @@ test('agent mode marks the question card and the approval card the same way', as
 });
 
 test("a decided takeover's card forgets the agent stopped, and a login window ending after unmount writes nothing", async () => {
-  const previous = dom.window.mixdogDesktop;
+  const previous = dom.window.cactuscodeDesktop;
   let asks = 0;
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     takeoverReady: () => {
       asks += 1;
       return asks === 1 ? Promise.resolve(true) : new Promise(() => {});
@@ -1110,7 +1110,7 @@ test("a decided takeover's card forgets the agent stopped, and a login window en
     await again.done();
 
     const desktop = loginDesktop();
-    dom.window.mixdogDesktop = desktop.api;
+    dom.window.cactuscodeDesktop = desktop.api;
     const login = await mount(card(loginTakeover('l-end')).element);
     await login.click(login.button('Sign in…'));
     await login.done();
@@ -1120,19 +1120,19 @@ test("a decided takeover's card forgets the agent stopped, and a login window en
     assert.deepEqual(back.rows(), ['Cancel', 'Sign in…'], 'nothing was written after the card unmounted');
     await back.done();
   } finally {
-    dom.window.mixdogDesktop = previous;
+    dom.window.cactuscodeDesktop = previous;
   }
 });
 
 test('unmounted ApprovalCard state (laterIds, controlReadyIds, loginStatuses) and heldSettled do not outlive their session', async () => {
-  const previous = dom.window.mixdogDesktop;
+  const previous = dom.window.cactuscodeDesktop;
   let readyCalls = 0;
   const desktop = loginDesktop();
   desktop.api.takeoverReady = () => {
     readyCalls += 1;
     return readyCalls === 1 ? Promise.resolve(true) : new Promise(() => {});
   };
-  dom.window.mixdogDesktop = desktop.api;
+  dom.window.cactuscodeDesktop = desktop.api;
   const approval = { ...loginTakeover('l-session-gone'), sessionId: 'sess-approval-gone' };
   try {
     // 1. Populate controlReadyIds, loginStatuses, and laterIds while mounted, then unmount BEFORE deciding.
@@ -1217,13 +1217,13 @@ test('unmounted ApprovalCard state (laterIds, controlReadyIds, loginStatuses) an
     assert.ok(afterDelete.doc.querySelector('.approval-prompt'), 'heldSettled released on session delete');
     await afterDelete.done();
   } finally {
-    dom.window.mixdogDesktop = previous;
+    dom.window.cactuscodeDesktop = previous;
   }
 });
 
 test('sign-in (secret & login takeover) and browser hand-off cards render page title, favicon, and target-boxed snapshot on both desktop and phone paths', async () => {
   const { desktopSessionState } = await import('../../../../packages/protocol-client/src/session-state.ts');
-  const previous = dom.window.mixdogDesktop;
+  const previous = dom.window.cactuscodeDesktop;
   const favicon = 'data:image/png;base64,iVBORw0KGgo=';
   const snapshot = {
     dataUrl: 'data:image/jpeg;base64,/9j/4AAQ',
@@ -1260,7 +1260,7 @@ test('sign-in (secret & login takeover) and browser hand-off cards render page t
       })
     );
     for (const isPhone of [false, true]) {
-      dom.window.mixdogDesktop = isPhone ? {} : { secretInput: async () => ({ ok: true }) };
+      dom.window.cactuscodeDesktop = isPhone ? {} : { secretInput: async () => ({ ok: true }) };
       const ui = await mount(card(secretCard).element);
       try {
         assert.equal(ui.doc.querySelector('.approval-plate-title')?.textContent, 'Sign in — Example');
@@ -1289,7 +1289,7 @@ test('sign-in (secret & login takeover) and browser hand-off cards render page t
       },
     });
     for (const isPhone of [false, true]) {
-      dom.window.mixdogDesktop = isPhone
+      dom.window.cactuscodeDesktop = isPhone
         ? {}
         : {
             browserLoginOpen: async () => ({ state: 'open' }),
@@ -1325,7 +1325,7 @@ test('sign-in (secret & login takeover) and browser hand-off cards render page t
       },
     });
     for (const isPhone of [false, true]) {
-      dom.window.mixdogDesktop = isPhone ? {} : { takeoverReady: async () => true };
+      dom.window.cactuscodeDesktop = isPhone ? {} : { takeoverReady: async () => true };
       const ui = await mount(card(takeoverCard).element);
       try {
         assert.equal(ui.doc.querySelector('.approval-plate-title')?.textContent, 'Verify Human');
@@ -1339,7 +1339,7 @@ test('sign-in (secret & login takeover) and browser hand-off cards render page t
     }
 
     // Missing media leaves slots in their existing no-data form.
-    dom.window.mixdogDesktop = {};
+    dom.window.cactuscodeDesktop = {};
     const bareTakeover = projectCard({
       id: 't-bare',
       name: 'handoff_user',
@@ -1356,7 +1356,7 @@ test('sign-in (secret & login takeover) and browser hand-off cards render page t
       await bareUi.done();
     }
   } finally {
-    dom.window.mixdogDesktop = previous;
+    dom.window.cactuscodeDesktop = previous;
   }
 });
 

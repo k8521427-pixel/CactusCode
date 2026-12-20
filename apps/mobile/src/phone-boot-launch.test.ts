@@ -38,7 +38,7 @@ test('a PC the app opened at launch that the relay says is not connected brings 
   try {
     await settleTurns();
     assert.equal(app.pickerAsks(), 1, 'the app is asked for its PC list');
-    assert.equal(doc.documentElement.dataset.mixdogRemoteDesktop, 'offline');
+    assert.equal(doc.documentElement.dataset.cactuscodeRemoteDesktop, 'offline');
     dials[0].onmessage?.({ data: '{"resync":"desktop-gone"}' });
     await settleTurns();
     assert.equal(app.pickerAsks(), 1, 'asked once');
@@ -67,7 +67,7 @@ test('without the launch mark (one saved PC, or a PC picked from the list) a PC 
   const starting = boot.start().catch(() => undefined);
   try {
     await settleTurns();
-    assert.equal(doc.documentElement.dataset.mixdogRemoteDesktop, 'offline', 'the PC shows offline as before');
+    assert.equal(doc.documentElement.dataset.cactuscodeRemoteDesktop, 'offline', 'the PC shows offline as before');
     assert.equal(app.pickerAsks(), 0);
     assert.deepEqual(app.replaced, []);
   } finally {
@@ -96,7 +96,7 @@ test('a PC the app opened at launch that is there but slow keeps its handshake w
   try {
     await settleTurns();
     assert.equal(app.pickerAsks(), 0);
-    assert.equal(doc.documentElement.dataset.mixdogRemoteDesktop, undefined);
+    assert.equal(doc.documentElement.dataset.cactuscodeRemoteDesktop, undefined);
     assert.equal(dials.length, 1, 'still on its first dial');
   } finally {
     boot.resetPairing();
@@ -128,7 +128,7 @@ test('a PC the app opened at launch that connected and then went away is waited 
     await boot.synced();
     sockets[0].park();
     await settleTurns();
-    assert.equal(doc.documentElement.dataset.mixdogRemoteDesktop, 'offline');
+    assert.equal(doc.documentElement.dataset.cactuscodeRemoteDesktop, 'offline');
     assert.equal(app.pickerAsks(), 0);
     assert.equal(sockets.length, 1, 'the socket waits parked for the PC’s return');
   } finally {

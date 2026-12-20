@@ -8,15 +8,15 @@
 #
 # Does: removes any running stock coturn and masks its unit, installs coturn,
 # generates the shared secret on this host, renders the coturn config and the
-# egress policy from their templates, installs the mixdog-coturn units, copies
+# egress policy from their templates, installs the cactuscode-coturn units, copies
 # the relay's certificate for the TLS listener (+ a renewal hook), opens the
 # firewall when ufw is active, reserves the relay port range from ephemeral
 # allocation, and gives the relay unit a drop-in that reads the secret.
 #
 # Idempotent: a second run keeps the existing secret. To rotate it, run
-# deprovision-coturn.sh first, then this, then restart mixdog-relay.
+# deprovision-coturn.sh first, then this, then restart cactuscode-relay.
 # It never restarts the relay: run it before a relay deploy (which restarts the
-# relay once) or restart mixdog-relay yourself afterwards.
+# relay once) or restart cactuscode-relay yourself afterwards.
 set -Eeuo pipefail
 
 usage() {
@@ -50,7 +50,7 @@ command -v nft >/dev/null || {
 	echo "[coturn] nft is not installed. Install the nftables package (check that nftables.service is not enabled with a config that flushes the ruleset) and rerun." >&2
 	exit 1
 }
-RELAY_BIN=/opt/mixdog-relay/mixdog-relay # the egress service runs its reserved-ports subcommand
+RELAY_BIN=/opt/cactuscode-relay/cactuscode-relay # the egress service runs its reserved-ports subcommand
 [[ -x "$RELAY_BIN" ]] || {
 	echo "[coturn] $RELAY_BIN is not installed (the egress service runs its reserved-ports subcommand). Deploy the relay first and rerun." >&2
 	exit 1
@@ -64,9 +64,9 @@ TURN_MIN_PORT=49152
 TURN_MAX_PORT=65535
 
 SRC_DIR="$(cd "$(dirname "$0")" && pwd)"
-CONF_DIR=/etc/mixdog-coturn
+CONF_DIR=/etc/cactuscode-coturn
 TLS_DIR="$CONF_DIR/tls"
-ENV_DIR=/etc/mixdog-relay
+ENV_DIR=/etc/cactuscode-relay
 ENV_FILE="$ENV_DIR/turn.env"
 CERT_DIR="/etc/letsencrypt/live/$DOMAIN"
 test -f "$CERT_DIR/fullchain.pem"
@@ -78,7 +78,7 @@ umask 077
 # (including when the package is configured below); then the stock unit is
 # confirmed inactive and the ports are confirmed free of any other listener, so
 # nothing anonymous can be left answering on the TURN ports.
-for unit in mixdog-coturn mixdog-coturn-egress; do
+for unit in cactuscode-coturn cactuscode-coturn-egress; do
 	# A rerun: our own service must not count as "something else" below.
 	if [[ -f "/etc/systemd/system/$unit.service" ]]; then systemctl stop "$unit.service"; fi
 done
@@ -112,10 +112,10 @@ write_private() {
 	mv -f "$tmp" "$path"
 }
 
-# The relay's own credentials (fcm.json, apns.p8; root:mixdog-relay 0640) live
+# The relay's own credentials (fcm.json, apns.p8; root:cactuscode-relay 0640) live
 # here too, so the relay account must keep traversing this directory; turn.env
 # itself stays root 0600 (systemd reads it before dropping privileges).
-install -d -m 0750 -o root -g mixdog-relay "$ENV_DIR"
+install -d -m 0750 -o root -g cactuscode-relay "$ENV_DIR"
 install -d -m 0750 -o root -g turnserver "$CONF_DIR" "$TLS_DIR"
 
 # The secret is generated here and lives only in two root-owned files. systemd
@@ -156,7 +156,7 @@ fi
 # relayed packet reach on this host (ip-sysctl: ip_local_reserved_ports; an
 # explicit bind, which is how coturn picks its relay ports, is unaffected). The
 # egress service merges the range into whatever is already reserved when it
-# starts and takes back only what it added when it stops (`mixdog-relay
+# starts and takes back only what it added when it stops (`cactuscode-relay
 # reserved-ports`), so ports reserved by anyone else are never overwritten or
 # cleared.
 
@@ -169,16 +169,16 @@ install_tls() {
 }
 install_tls
 mkdir -p /etc/letsencrypt/renewal-hooks/deploy
-cat >/etc/letsencrypt/renewal-hooks/deploy/mixdog-coturn <<HOOK
+cat >/etc/letsencrypt/renewal-hooks/deploy/cactuscode-coturn <<HOOK
 #!/bin/sh
 set -e
 install -m 0640 -o root -g turnserver "$CERT_DIR/fullchain.pem" "$TLS_DIR/fullchain.pem"
 install -m 0640 -o root -g turnserver "$CERT_DIR/privkey.pem" "$TLS_DIR/privkey.pem"
 # try-restart: only a service that is running is restarted, so a renewal never
 # starts a coturn that was stopped or rolled back on purpose.
-systemctl try-restart mixdog-coturn.service
+systemctl try-restart cactuscode-coturn.service
 HOOK
-chmod 0755 /etc/letsencrypt/renewal-hooks/deploy/mixdog-coturn
+chmod 0755 /etc/letsencrypt/renewal-hooks/deploy/cactuscode-coturn
 
 render_unit() { # <template>: stdout is the unit with its @NAME@ markers filled in
 	local text
@@ -190,12 +190,12 @@ render_unit() { # <template>: stdout is the unit with its @NAME@ markers filled 
 	text="${text//@TURN_MAX_PORT@/$TURN_MAX_PORT}"
 	printf '%s\n' "$text"
 }
-render_unit "$SRC_DIR/mixdog-coturn.service" | write_private /etc/systemd/system/mixdog-coturn.service root:root 0644
-render_unit "$SRC_DIR/mixdog-coturn-egress.service" | write_private /etc/systemd/system/mixdog-coturn-egress.service root:root 0644
+render_unit "$SRC_DIR/cactuscode-coturn.service" | write_private /etc/systemd/system/cactuscode-coturn.service root:root 0644
+render_unit "$SRC_DIR/cactuscode-coturn-egress.service" | write_private /etc/systemd/system/cactuscode-coturn-egress.service root:root 0644
 # A drop-in, so the relay unit file itself stays what deploy.sh installed.
-install -d -m 0755 /etc/systemd/system/mixdog-relay.service.d
-printf '[Service]\nEnvironmentFile=%s\n' "$ENV_FILE" >/etc/systemd/system/mixdog-relay.service.d/turn.conf
-chmod 0644 /etc/systemd/system/mixdog-relay.service.d/turn.conf
+install -d -m 0755 /etc/systemd/system/cactuscode-relay.service.d
+printf '[Service]\nEnvironmentFile=%s\n' "$ENV_FILE" >/etc/systemd/system/cactuscode-relay.service.d/turn.conf
+chmod 0644 /etc/systemd/system/cactuscode-relay.service.d/turn.conf
 
 # ufw rules. A rule that already exists before this script ran is somebody
 # else's and is left alone for good; the rules THIS script adds are recorded in
@@ -222,8 +222,8 @@ else
 fi
 
 systemctl daemon-reload
-systemctl enable mixdog-coturn-egress mixdog-coturn
-systemctl restart mixdog-coturn
+systemctl enable cactuscode-coturn-egress cactuscode-coturn
+systemctl restart cactuscode-coturn
 # Ready means the three listening sockets exist, not that a delay has passed.
 # The deadline is systemd's own default start timeout (DefaultTimeoutStartSec,
 # 90 s); a service that died stops the wait at once. 0.2 s is only how often the
@@ -233,19 +233,19 @@ until LISTENERS="$(ss -H -lunt)" &&
 	grep -q -e "udp.*:$TURN_PORT " <<<"$LISTENERS" &&
 	grep -q -e "tcp.*:$TURN_PORT " <<<"$LISTENERS" &&
 	grep -q -e "tcp.*:$TURN_TLS_PORT " <<<"$LISTENERS"; do
-	if ! systemctl is-active --quiet mixdog-coturn; then
-		journalctl -u mixdog-coturn -n 20 --no-pager >&2
-		echo "[coturn] mixdog-coturn stopped before it was listening." >&2
+	if ! systemctl is-active --quiet cactuscode-coturn; then
+		journalctl -u cactuscode-coturn -n 20 --no-pager >&2
+		echo "[coturn] cactuscode-coturn stopped before it was listening." >&2
 		exit 1
 	fi
 	if ((SECONDS >= DEADLINE)); then
-		echo "[coturn] mixdog-coturn is not listening on $TURN_PORT/$TURN_TLS_PORT after 90 s." >&2
+		echo "[coturn] cactuscode-coturn is not listening on $TURN_PORT/$TURN_TLS_PORT after 90 s." >&2
 		exit 1
 	fi
 	sleep 0.2
 done
-systemctl is-active --quiet mixdog-coturn-egress
+systemctl is-active --quiet cactuscode-coturn-egress
 # Containment, not equality: other services may reserve more than this range.
 "$RELAY_BIN" reserved-ports covers "$TURN_MIN_PORT" "$TURN_MAX_PORT"
 echo "[coturn] listening on :$TURN_PORT (udp+tcp) and :$TURN_TLS_PORT (tls), relay ports $TURN_MIN_PORT-$TURN_MAX_PORT/udp, public $PUBLIC_IP"
-echo "[coturn] the relay reads $ENV_FILE on its next start: deploy the relay, or run: systemctl restart mixdog-relay"
+echo "[coturn] the relay reads $ENV_FILE on its next start: deploy the relay, or run: systemctl restart cactuscode-relay"

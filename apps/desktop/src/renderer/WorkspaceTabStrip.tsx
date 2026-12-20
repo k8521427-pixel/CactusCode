@@ -11,7 +11,7 @@ import { t } from './i18n';
 import { useMobileRemoteSurface } from './mobile-surface';
 import { usePhoneSheet } from './phone-sheet';
 import { RemotePcBrandDot } from './RemotePcSwitcher';
-import { MixdogMark } from './mixdog-mark';
+import { CactusCodeMark } from './cactuscode-mark';
 import { isAgentChatSession } from './agent-chat-mode';
 import { useTabStripReveal } from './use-tab-strip-reveal';
 import { calculateChromeTabWidths, type TabMenuAnchor, type SetTabMenu, tabMenuAnchorAt } from './workspace-tab-layout';
@@ -88,9 +88,9 @@ function workspaceTabHomeButton() {
       type="button"
       className="workspace-tab-home"
       aria-label={t('Toggle session sidebar')}
-      onClick={() => window.dispatchEvent(new Event('mixdog:mobile-home'))}
+      onClick={() => window.dispatchEvent(new Event('cactuscode:mobile-home'))}
     >
-      <MixdogMark className="workspace-tab-home-mark" />
+      <CactusCodeMark className="workspace-tab-home-mark" />
       <RemotePcBrandDot />
     </button>
   );
@@ -178,10 +178,10 @@ export function WorkspaceTabStrip({
       if (tab.selection.kind === 'terminal') requestTerminalFocus('', tab.selection.id);
       const startedAt = performance.now();
       selectTabEvent(tab);
-      if (!window.mixdogDesktop?.perfLog) return;
+      if (!window.cactuscodeDesktop?.perfLog) return;
       window.requestAnimationFrame(() =>
         window.requestAnimationFrame(() => {
-          window.mixdogDesktop?.perfLog?.(
+          window.cactuscodeDesktop?.perfLog?.(
             `tab-switch kind=${tab.selection.kind} paint=${(performance.now() - startedAt).toFixed(0)}ms`
           );
         })
@@ -232,8 +232,8 @@ export function WorkspaceTabStrip({
       const active = tabs.find((tab) => tab.key === activeKey);
       if (active) onCloseTab(active);
     };
-    window.addEventListener('mixdog:close-active-tab', closeActive);
-    return () => window.removeEventListener('mixdog:close-active-tab', closeActive);
+    window.addEventListener('cactuscode:close-active-tab', closeActive);
+    return () => window.removeEventListener('cactuscode:close-active-tab', closeActive);
   }, [activeKey, focused, onCloseTab, tabs]);
 
   const {

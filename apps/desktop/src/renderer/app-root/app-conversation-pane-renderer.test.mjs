@@ -9,7 +9,7 @@ import { isRemoteHostRenderer } from '../remote-ui-projection.ts';
 
 test('the phone/web (remote) renderer routes file, folder, diff and jobs links into the pane side dock', () => {
   const previousWindow = globalThis.window;
-  globalThis.window = { mixdogRemoteServer: 'wss://relay.example' };
+  globalThis.window = { cactuscodeRemoteServer: 'wss://relay.example' };
   try {
     assert.equal(isRemoteHostRenderer(), true);
     const calls = [];
@@ -113,7 +113,7 @@ function setupPaneRenderer() {
   dom.window.cancelAnimationFrame = globalThis.cancelAnimationFrame;
   // The composer island reads the reduced-motion preference.
   dom.window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
-  globalThis.window.mixdogDesktop = {
+  globalThis.window.cactuscodeDesktop = {
     invokeCapability: async () => ({}),
   };
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;

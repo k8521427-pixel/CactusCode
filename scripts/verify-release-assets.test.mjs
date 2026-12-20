@@ -20,8 +20,8 @@ test('the bundled patch, graph, spawn and runtime manifests are what a release m
     read(`${TOOLS}/graph-manifest.json`),
     read(`${TOOLS}/spawn-manifest.json`),
     read('src/runtime/memory/data/runtime-manifest.json'),
-    read('native/mixdog-patch/Cargo.toml'),
-    read('native/mixdog-spawn/Cargo.toml'),
+    read('native/cactuscode-patch/Cargo.toml'),
+    read('native/cactuscode-spawn/Cargo.toml'),
     read('package.json'),
   ]);
   validatePatchManifest(JSON.parse(patch), patchCargo);
@@ -32,8 +32,8 @@ test('the bundled patch, graph, spawn and runtime manifests are what a release m
 
 test('a manifest that points an asset away from its own release is refused', async () => {
   const manifest = JSON.parse(await read(`${TOOLS}/spawn-manifest.json`));
-  const cargo = await read('native/mixdog-spawn/Cargo.toml');
-  manifest.assets['linux-x64'].url = 'https://example.com/mixdog-spawn-linux-x64';
+  const cargo = await read('native/cactuscode-spawn/Cargo.toml');
+  manifest.assets['linux-x64'].url = 'https://example.com/cactuscode-spawn-linux-x64';
   assert.throws(() => validateSpawnManifest(manifest, cargo), /linux-x64: spawn asset URL must be/);
 });
 

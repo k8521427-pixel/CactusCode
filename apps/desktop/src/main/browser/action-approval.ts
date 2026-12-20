@@ -2,8 +2,8 @@
  * ask by default: a command that submits a form (`submit`, Enter inside a
  * submitting form or search/submit control), clicks a native submit control
  * (language-independent) or non-opener send/post control, or is an `upload`.
- * MIXDOG_BROWSER_CONFIRM_ACTIONS names more actions to confirm;
- * MIXDOG_BROWSER_CONFIRM_SUBMIT=0 turns all of these defaults off (automation
+ * CACTUSCODE_BROWSER_CONFIRM_ACTIONS names more actions to confirm;
+ * CACTUSCODE_BROWSER_CONFIRM_SUBMIT=0 turns all of these defaults off (automation
  * harnesses). Each approval is a human confirmation that no page text or
  * agent-supplied field can mint.
  *
@@ -29,7 +29,7 @@ import { isAbsolute } from 'node:path';
  *  `post` (a click on a send/publish/reply/comment control) and `upload`
  *  (files handed to the page) are granted per action kind across
  *  sites (already-saved per-site grants continue to be honoured for their site);
- *  `confirm` is an action the operator named in MIXDOG_BROWSER_CONFIRM_ACTIONS,
+ *  `confirm` is an action the operator named in CACTUSCODE_BROWSER_CONFIRM_ACTIONS,
  *  which always asks once. */
 export type BrowserApprovalKind = 'submit' | 'post' | 'upload' | 'confirm';
 

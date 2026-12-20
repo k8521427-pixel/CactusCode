@@ -162,7 +162,7 @@ test('the live heading counts arrivals while each row tracks its own input, star
 test('a started call grows its row with each preview, unannounced until its commit, which carries the completed arguments', async (t) => {
   const { call, tell } = await liveCallFold();
   tell('item/started', call('e1', 'edit', {}));
-  // What the session sends once a frame while the model streams the arguments (mixdog-agent tool_args_preview.rs): the
+  // What the session sends once a frame while the model streams the arguments (cactuscode-agent tool_args_preview.rs): the
   // call's subject read so far, never a body.
   tell('item/started', call('e1', 'edit', { file_path: 'docs/pl' }));
   const grown = tell('item/started', call('e1', 'edit', { file_path: 'docs/plan.md' }));

@@ -102,7 +102,7 @@ if (command === 'import-cookies' || command === 'capabilities') {
 `;
 
 const isWindows = process.platform === 'win32';
-const root = mkdtempSync(join(tmpdir(), 'mixdog-saved-key-'));
+const root = mkdtempSync(join(tmpdir(), 'cactuscode-saved-key-'));
 test.after(() => rmSync(root, { recursive: true, force: true }));
 const preload = join(root, 'fake-importer.mjs');
 writeFileSync(preload, FAKE_IMPORTER);
@@ -125,7 +125,7 @@ function fakeEncryption(available = true) {
 }
 
 let sequence = 0;
-/** A fresh Chrome profile fixture, Mixdog data directory and service. */
+/** A fresh Chrome profile fixture, CactusCode data directory and service. */
 function world(_t, { scenario = {}, encryption = fakeEncryption() } = {}) {
   sequence += 1;
   const dir = join(root, `world-${sequence}`);

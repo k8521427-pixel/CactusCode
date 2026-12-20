@@ -7,22 +7,22 @@ const patch = (path, ...lines) =>
   [`diff --git a/${path} b/${path}`, `--- a/${path}`, `+++ b/${path}`, '@@ -1 +1 @@', ...lines].join('\n');
 
 const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
-const pkg = (version) => json({ name: 'mixdog', version, dependencies: { left: '^1.0.0' } });
+const pkg = (version) => json({ name: 'cactuscode', version, dependencies: { left: '^1.0.0' } });
 const lock = (version, left = '1.0.0') =>
   json({
-    name: 'mixdog',
+    name: 'cactuscode',
     version,
     lockfileVersion: 3,
-    packages: { '': { name: 'mixdog', version }, 'node_modules/left': { version: left } },
+    packages: { '': { name: 'cactuscode', version }, 'node_modules/left': { version: left } },
   });
 const lockEntry = (name, version, source) =>
   ['[[package]]', `name = "${name}"`, `version = "${version}"`, ...(source ? [`source = "${source}"`] : []), ''].join('\n');
 const coreLock = ({ app = '1.5.2', graph = '0.1.37', library = '0.0.0', serde = '1.0.0' } = {}) =>
   [
-    lockEntry('mixdog-cli', app),
-    lockEntry('mixdog-core', library),
-    lockEntry('mixdog-entry', app),
-    lockEntry('mixdog-graph', graph),
+    lockEntry('cactuscode-cli', app),
+    lockEntry('cactuscode-core', library),
+    lockEntry('cactuscode-entry', app),
+    lockEntry('cactuscode-graph', graph),
     lockEntry('serde', serde, 'registry+https://github.com/rust-lang/crates.io-index'),
   ].join('\n');
 const changelog = (heading = '') => `# Changelog\n\n## Unreleased\n\n${heading}- Fixed a thing.\n\n## v1.5.2 - 2026-11-30\n\n- Old.\n`;
@@ -35,10 +35,10 @@ const BASE = {
   'apps/relay/package-lock.json': lock('1.5.2'),
   'native/core/Cargo.toml': '[workspace]\nmembers = ["crates/*"]\n\n[workspace.package]\nversion = "1.5.2" # == root package.json version\nedition = "2021"\n',
   'native/core/Cargo.lock': coreLock(),
-  'native/mixdog-spawn/Cargo.lock': lockEntry('mixdog-core', '0.0.0'),
-  'native/mixdog-graph/Cargo.toml': '[package]\nname = "mixdog-graph"\nversion = "0.1.37"\n',
-  'native/core/crates/mixdog-graph/Cargo.toml': '[package]\nname = "mixdog-graph"\nversion = "0.1.37"\n',
-  'native/mixdog-graph/Cargo.lock': lockEntry('mixdog-graph', '0.1.37'),
+  'native/cactuscode-spawn/Cargo.lock': lockEntry('cactuscode-core', '0.0.0'),
+  'native/cactuscode-graph/Cargo.toml': '[package]\nname = "cactuscode-graph"\nversion = "0.1.37"\n',
+  'native/core/crates/cactuscode-graph/Cargo.toml': '[package]\nname = "cactuscode-graph"\nversion = "0.1.37"\n',
+  'native/cactuscode-graph/Cargo.lock': lockEntry('cactuscode-graph', '0.1.37'),
   'CHANGELOG.md': changelog(),
   'changelog/ko.md': changelog(),
 };
@@ -57,9 +57,9 @@ const APP_STAMP = {
 };
 // What deploy.yml native-commit commits for graph 0.1.38.
 const GRAPH_STAMP = {
-  'native/mixdog-graph/Cargo.toml': BASE['native/mixdog-graph/Cargo.toml'].replace('0.1.37', '0.1.38'),
-  'native/core/crates/mixdog-graph/Cargo.toml': BASE['native/core/crates/mixdog-graph/Cargo.toml'].replace('0.1.37', '0.1.38'),
-  'native/mixdog-graph/Cargo.lock': lockEntry('mixdog-graph', '0.1.38'),
+  'native/cactuscode-graph/Cargo.toml': BASE['native/cactuscode-graph/Cargo.toml'].replace('0.1.37', '0.1.38'),
+  'native/core/crates/cactuscode-graph/Cargo.toml': BASE['native/core/crates/cactuscode-graph/Cargo.toml'].replace('0.1.37', '0.1.38'),
+  'native/cactuscode-graph/Cargo.lock': lockEntry('cactuscode-graph', '0.1.38'),
 };
 
 /** `git diff -U0` of one file: the changed runs of lines, each as its own hunk. */
@@ -117,11 +117,11 @@ test('a version-shaped line outside the entries the writers stamp is not a stamp
   assert.match(judge({ ...APP_STAMP, 'native/core/Cargo.lock': coreLock({ app: '1.5.3', serde: '1.0.1' }) }).join('\n'), /Cargo\.lock is not/);
   assert.match(judge({ ...APP_STAMP, 'native/core/Cargo.lock': coreLock({ app: '1.5.3', library: '1.5.3' }) }).join('\n'), /Cargo\.lock is not/);
   // a lock no writer touches
-  assert.match(judge({ ...APP_STAMP, 'native/mixdog-spawn/Cargo.lock': lockEntry('mixdog-core', '0.0.1') }).join('\n'), /not a file the deploy stamps/);
+  assert.match(judge({ ...APP_STAMP, 'native/cactuscode-spawn/Cargo.lock': lockEntry('cactuscode-core', '0.0.1') }).join('\n'), /not a file the deploy stamps/);
   // a package stamped with another version than the release's
   assert.match(judge({ ...APP_STAMP, 'apps/desktop/package.json': pkg('1.5.4') }).join('\n'), /apps\/desktop\/package\.json is not/);
   // the graph tool's lock entry moved without its manifest
-  assert.ok(judge({ ...APP_STAMP, 'native/mixdog-graph/Cargo.lock': lockEntry('mixdog-graph', '0.1.38') }).length > 0);
+  assert.ok(judge({ ...APP_STAMP, 'native/cactuscode-graph/Cargo.lock': lockEntry('cactuscode-graph', '0.1.38') }).length > 0);
 });
 
 test('a changelog edit other than the release heading under Unreleased is not a stamp', () => {
@@ -175,7 +175,7 @@ test('a resumed version folds its Unreleased notes under its heading, and nothin
 
 test('the graph manifest is accepted only as graph-release.yml writes it for the published release of this source', () => {
   const MANIFEST = 'src/runtime/agent/orchestrator/tools/graph-manifest.json';
-  const FILES = { 'darwin-arm64': 'mixdog-graph-darwin-arm64', 'win32-x64': 'mixdog-graph-win32-x64.exe' };
+  const FILES = { 'darwin-arm64': 'cactuscode-graph-darwin-arm64', 'win32-x64': 'cactuscode-graph-win32-x64.exe' };
   const manifest = (version, digests) =>
     json({
       version,
@@ -183,12 +183,12 @@ test('the graph manifest is accepted only as graph-release.yml writes it for the
       assets: Object.fromEntries(
         Object.entries(FILES).map(([platform, file]) => [
           platform,
-          { url: `https://github.com/tribgames/mixdog/releases/download/graph-v${version}/${file}`, sha256: digests[file] },
+          { url: `https://github.com/k8521427-pixel/CactusCode/releases/download/graph-v${version}/${file}`, sha256: digests[file] },
         ])
       ),
     });
-  const old = { 'mixdog-graph-darwin-arm64': '1'.repeat(64), 'mixdog-graph-win32-x64.exe': '2'.repeat(64) };
-  const published = { 'mixdog-graph-darwin-arm64': 'a'.repeat(64), 'mixdog-graph-win32-x64.exe': 'b'.repeat(64) };
+  const old = { 'cactuscode-graph-darwin-arm64': '1'.repeat(64), 'cactuscode-graph-win32-x64.exe': '2'.repeat(64) };
+  const published = { 'cactuscode-graph-darwin-arm64': 'a'.repeat(64), 'cactuscode-graph-win32-x64.exe': 'b'.repeat(64) };
   const base = { ...BASE, [MANIFEST]: manifest('0.1.37', old) };
   const stamp = {
     ...GRAPH_STAMP,
@@ -207,25 +207,25 @@ test('the graph manifest is accepted only as graph-release.yml writes it for the
   assert.deepEqual(judge(stamp, provenance()), []);
 
   // a digest moved without a release: the published release of the unchanged version records the old digests
-  const swapped = { [MANIFEST]: manifest('0.1.37', { ...old, 'mixdog-graph-darwin-arm64': 'c'.repeat(64) }) };
+  const swapped = { [MANIFEST]: manifest('0.1.37', { ...old, 'cactuscode-graph-darwin-arm64': 'c'.repeat(64) }) };
   const unchanged = { tag: 'graph-v0.1.37', commit: 'base', assets: old };
   assert.match(judge(swapped, provenance({ graphRelease: unchanged })).join('\n'), /graph-manifest\.json is not/);
   assert.match(judge(swapped, provenance({ graphRelease: null })).join('\n'), /no published graph-v0\.1\.37 release/);
   // a digest other than the one GitHub records for the release's asset
   assert.match(
-    judge({ ...stamp, [MANIFEST]: manifest('0.1.38', { ...published, 'mixdog-graph-win32-x64.exe': 'd'.repeat(64) }) }, provenance()).join('\n'),
+    judge({ ...stamp, [MANIFEST]: manifest('0.1.38', { ...published, 'cactuscode-graph-win32-x64.exe': 'd'.repeat(64) }) }, provenance()).join('\n'),
     /graph-manifest\.json is not/
   );
   // a release whose tag names a commit outside this release, or built from another graph source
   assert.match(judge(stamp, provenance({ graphRelease: { ...release, commit: 'stranger' } })).join('\n'), /not a commit of this release/);
   assert.match(
     judge(stamp, provenance({ chain: ['app', 'elsewhere', 'base'], graphRelease: { ...release, commit: 'elsewhere' } })).join('\n'),
-    /another native\/mixdog-graph/
+    /another native\/cactuscode-graph/
   );
   // an asset the release does not hold
   assert.match(
-    judge(stamp, provenance({ graphRelease: { ...release, assets: { 'mixdog-graph-darwin-arm64': 'a'.repeat(64) } } })).join('\n'),
-    /records no digest for mixdog-graph-win32-x64\.exe/
+    judge(stamp, provenance({ graphRelease: { ...release, assets: { 'cactuscode-graph-darwin-arm64': 'a'.repeat(64) } } })).join('\n'),
+    /records no digest for cactuscode-graph-win32-x64\.exe/
   );
 });
 

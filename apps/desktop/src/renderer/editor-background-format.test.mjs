@@ -103,7 +103,7 @@ registerHooks({
 
 const { restore } = installTestDom(null, {
   html: '<!doctype html><html><body><main></main></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   actEnvironment: false,
 });
 test.after(() => {
@@ -111,7 +111,7 @@ test.after(() => {
   delete globalThis.__bgFormatFakeMonaco;
 });
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
-window.mixdogCorePort = {};
+window.cactuscodeCorePort = {};
 
 const { graphContextsByModel } = await import('./editor-graph-context.ts');
 const { formatEditorDocumentForSave } = await import('./editor-pane-session-format.ts');
@@ -254,7 +254,7 @@ test('Save All formats a background tab whose LSP document was closed, then clos
     },
   };
 
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readProjectFile: async () => ({ content: 'const x = 1;\n', mtimeMs: 1, binary: false, tooLarge: false }),
     writeProjectFile: async (...args) => {
       writes.push(args);
@@ -370,7 +370,7 @@ test('Save All formats a background tab whose LSP document was closed, then clos
   } finally {
     graphContextsByModel.delete(uri);
     await act(async () => root.unmount());
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
 });
 
@@ -421,7 +421,7 @@ test('local and SSH core-direct reconnect resync active unsaved buffer once befo
   const model = createFakeModel(uri, diskText);
 
   const { connection, status } = await startConnection();
-  window.mixdogDesktop = server;
+  window.cactuscodeDesktop = server;
   const editor = mountEditor(model);
   try {
     const lspApi = await editor.render(true);
@@ -460,7 +460,7 @@ test('local and SSH core-direct reconnect resync active unsaved buffer once befo
   } finally {
     await editor.unmount();
     await connection.close();
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
 });
 
@@ -471,7 +471,7 @@ test('relay reconnect resyncs active unsaved buffer once while same-connection w
   const uri = 'file:///C:/Project/demo/remote-reconnect.ts';
   const model = createFakeModel(uri, diskText);
 
-  window.mixdogDesktop = server;
+  window.cactuscodeDesktop = server;
   const editor = mountEditor(model);
   try {
     setRemoteConnectionState('connected');
@@ -522,7 +522,7 @@ test('relay reconnect resyncs active unsaved buffer once while same-connection w
       setRemoteConnectionState('syncing');
       setRemoteConnectionState('connected');
       window.dispatchEvent(new window.Event(REMOTE_CONNECTION_READY_EVENT));
-      window.dispatchEvent(new window.Event('mixdog:remote-reconnected'));
+      window.dispatchEvent(new window.Event('cactuscode:remote-reconnected'));
     });
     await flush();
 
@@ -536,7 +536,7 @@ test('relay reconnect resyncs active unsaved buffer once while same-connection w
   } finally {
     clearRemoteConnectionState();
     await editor.unmount();
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
 });
 
@@ -550,7 +550,7 @@ test('reconnect never reopens inactive, disposed, or unmounted editors and disca
   const events = [];
   let pendingChange = null;
   let pendingRequest = null;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     lspDocument: async (input) => {
       events.push({
         kind: input.kind,
@@ -613,7 +613,7 @@ test('reconnect never reopens inactive, disposed, or unmounted editors and disca
     await editor.render(false);
     await act(async () => {
       status('ready');
-      window.dispatchEvent(new window.Event('mixdog:remote-reconnected'));
+      window.dispatchEvent(new window.Event('cactuscode:remote-reconnected'));
       window.dispatchEvent(new window.Event(CONNECTION_REATTACHED_EVENT));
     });
     await flush();
@@ -642,7 +642,7 @@ test('reconnect never reopens inactive, disposed, or unmounted editors and disca
     await act(async () => {
       status('reconnecting');
       status('ready');
-      window.dispatchEvent(new window.Event('mixdog:remote-reconnected'));
+      window.dispatchEvent(new window.Event('cactuscode:remote-reconnected'));
     });
     await flush();
     assert.deepEqual(events, [], 'disposed editor is never reopened by late stopped change or reconnect');
@@ -655,14 +655,14 @@ test('reconnect never reopens inactive, disposed, or unmounted editors and disca
     await act(async () => {
       status('reconnecting');
       status('ready');
-      window.dispatchEvent(new window.Event('mixdog:remote-reconnected'));
+      window.dispatchEvent(new window.Event('cactuscode:remote-reconnected'));
     });
     await flush();
     assert.deepEqual(events, [], 'unmounted editor is never reopened on reconnect');
   } finally {
     if (!unmounted) await editor.unmount();
     await connection.close();
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
 });
 
@@ -672,7 +672,7 @@ test('lost explicit attachment on change or save reopens current buffer and pres
   const uri = 'file:///C:/Project/demo/server-restart.ts';
   const model = createFakeModel(uri, diskText);
 
-  window.mixdogDesktop = server;
+  window.cactuscodeDesktop = server;
   const editor = mountEditor(model);
   try {
     const lspApi = await editor.render(true);
@@ -710,7 +710,7 @@ test('lost explicit attachment on change or save reopens current buffer and pres
     assert.equal((await lspApi.requestLsp('textDocument/hover'))?.text, savedText);
   } finally {
     await editor.unmount();
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
 });
 
@@ -721,7 +721,7 @@ test('overlapping stopped change and save share one reopen without marking later
   const releaseOpen = Promise.withResolvers();
   const releaseSave = Promise.withResolvers();
   let restarting = false;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     lspRequest: server.lspRequest,
     async lspDocument(input) {
       const result = await server.lspDocument(input);
@@ -757,14 +757,14 @@ test('overlapping stopped change and save share one reopen without marking later
     assert.equal((await session.requestLsp('textDocument/hover'))?.text, 'not yet saved');
   } finally {
     await editor.unmount();
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
 });
 
 test('a save that reopens a stopped server sends the saved text and leaves the next edit to change', async () => {
   const model = createFakeModel('file:///C:/Project/demo/edit.ts', 'original');
   const server = createStrictLspServer({ diskText: 'original' });
-  window.mixdogDesktop = server;
+  window.cactuscodeDesktop = server;
   const editor = mountEditor(model);
   try {
     const session = await editor.render(true);
@@ -780,6 +780,6 @@ test('a save that reopens a stopped server sends the saved text and leaves the n
     assert.equal((await session.requestLsp('textDocument/hover'))?.text, 'newer edit');
   } finally {
     await editor.unmount();
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
 });

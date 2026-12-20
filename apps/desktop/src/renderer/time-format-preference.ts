@@ -3,8 +3,8 @@
 // clock; '12h' / '24h' force it. Stored locally and announced to open panes.
 export type TimeFormat = 'system' | '12h' | '24h';
 
-const TIME_FORMAT_KEY = 'mixdog.desktop.time-format.v1';
-const CHANGE_EVENT = 'mixdog:time-format-changed';
+const TIME_FORMAT_KEY = 'cactuscode.desktop.time-format.v1';
+const CHANGE_EVENT = 'cactuscode:time-format-changed';
 let fallbackFormat: TimeFormat = 'system';
 
 const isTimeFormat = (value: unknown): value is TimeFormat => value === 'system' || value === '12h' || value === '24h';

@@ -244,7 +244,7 @@ export function useConversationComposerActions({
     }
     setOptimisticPrompts((current) => [...current.filter((item) => item.id !== submissionId), optimistic]);
     armFollowOnSubmitRef.current();
-    window.mixdogDesktop?.perfLog?.(`prompt-submit phase=renderer-queued id=${submissionId}`);
+    window.cactuscodeDesktop?.perfLog?.(`prompt-submit phase=renderer-queued id=${submissionId}`);
     const acceptedStartedAt = performance.now();
     // The bubble owns the failed message (and its retry); the composer treats
     // it as sent.
@@ -289,7 +289,7 @@ export function useConversationComposerActions({
     if (accepted !== true) rollbackPendingFlags();
     const acceptContext = acceptSnapshotContextRef?.current;
     setOptimisticPrompts((current) => settlePrompt(current, optimistic, accepted, acceptContext));
-    window.mixdogDesktop?.perfLog?.(
+    window.cactuscodeDesktop?.perfLog?.(
       `prompt-submit phase=renderer-host-ack id=${submissionId}` +
         ` accepted=${accepted === true ? 1 : 0}` +
         ` wait=${(performance.now() - acceptedStartedAt).toFixed(0)}ms`
@@ -301,7 +301,7 @@ export function useConversationComposerActions({
     () => ({
       composerAbort: (options: DesktopAbortOptions = {}) =>
         composerActions.current.invokeResult(() => {
-          const host = window.mixdogDesktop;
+          const host = window.cactuscodeDesktop;
           const sessionId = routeSessionIdRef.current;
           return sessionId ? host.abortSession(sessionId, options) : { aborted: false };
         }),

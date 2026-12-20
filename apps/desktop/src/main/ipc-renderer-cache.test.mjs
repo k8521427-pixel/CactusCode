@@ -9,7 +9,7 @@ import { DESKTOP_IPC } from '../shared/contract-ipc.ts';
 import { createRendererCache, registerRendererCacheIpc } from './ipc-renderer-cache.ts';
 
 function profile(t) {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-renderer-cache-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-renderer-cache-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   return dir;
 }

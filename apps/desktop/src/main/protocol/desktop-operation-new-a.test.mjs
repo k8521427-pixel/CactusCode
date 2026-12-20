@@ -111,18 +111,18 @@ test('the notification state lists this PC and the paired devices with defaults 
     clients: [
       {
         id: 'p-new',
-        name: 'Pixel · Mixdog App',
+        name: 'Pixel · CactusCode App',
         platform: 'Android',
-        browser: 'Mixdog App',
+        browser: 'CactusCode App',
         createdAt: 200,
         lastSeenAt: 1,
         online: true,
       },
       {
         id: 'p-old',
-        name: 'Old · Mixdog App',
+        name: 'Old · CactusCode App',
         platform: 'Android',
-        browser: 'Mixdog App',
+        browser: 'CactusCode App',
         createdAt: 50,
         lastSeenAt: 1,
         online: false,

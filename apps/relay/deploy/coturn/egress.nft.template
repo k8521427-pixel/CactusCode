@@ -1,5 +1,5 @@
 # Egress policy for the coturn account (rendered by provision-coturn.sh into
-# /etc/mixdog-coturn/egress.nft, loaded by mixdog-coturn-egress.service before
+# /etc/cactuscode-coturn/egress.nft, loaded by cactuscode-coturn-egress.service before
 # coturn starts).
 #
 # Why: TURN relays UDP to any peer a credential holder names. coturn can deny
@@ -25,9 +25,9 @@
 # destinations and pass, and so does everything addressed elsewhere. Per
 # nftables: `fib daddr type local` is valid in the output hook; `meta skuid`
 # matches the sending socket's owner.
-table inet mixdog_coturn
-delete table inet mixdog_coturn
-table inet mixdog_coturn {
+table inet cactuscode_coturn
+delete table inet cactuscode_coturn
+table inet cactuscode_coturn {
 	chain output {
 		type filter hook output priority filter; policy accept;
 		meta skuid != @TURN_UID@ accept

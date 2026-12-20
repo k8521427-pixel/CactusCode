@@ -528,7 +528,7 @@ test('a runner records the commit of the repository it runs in; a variable that 
     const result = spawnSync(process.execPath, [join(dir, 'begin.mjs')], {
       cwd: dir,
       encoding: 'utf8',
-      env: { ...CLEAN_ENV(), MIXDOG_EVIDENCE_SHA: SHA },
+      env: { ...CLEAN_ENV(), CACTUSCODE_EVIDENCE_SHA: SHA },
     });
     assert.equal(result.status, 0, result.stderr);
     assert.equal(JSON.parse(readFileSync(out, 'utf8')).envelope.sha, head);
@@ -1326,11 +1326,11 @@ test('release refs: no force, candidates only before the gate, and every sink ch
     [
       'a gate artifact is unqualified by gate and SHA',
       (w) => {
-        w['release-gate.yml'].jobs['mixdogd-linux'].steps.find(
-          (step) => /upload-artifact/.test(step.uses ?? '') && /mixdogd-dev/.test(step.with?.name ?? '')
-        ).with.name = 'mixdogd-dev';
+        w['release-gate.yml'].jobs['cactusd-linux'].steps.find(
+          (step) => /upload-artifact/.test(step.uses ?? '') && /cactusd-dev/.test(step.with?.name ?? '')
+        ).with.name = 'cactusd-dev';
       },
-      /the artifact "mixdogd-dev" is not named by kind, gate and SHA/,
+      /the artifact "cactusd-dev" is not named by kind, gate and SHA/,
     ],
     [
       'a gate download merges evidence',
@@ -1564,7 +1564,7 @@ test('a rehearsal pushes, tags, publishes, deploys and uploads nothing, queues w
       'the candidate cleanup deletes a tag through the API',
       (w) => {
         const step = stepOf(w['deploy.yml'].jobs['candidate-cleanup'], /--method DELETE/);
-        step.run = step.run.replace('git/refs/mixdog-candidates/${GITHUB_RUN_ID}/${name}', 'git/refs/tags/${name}');
+        step.run = step.run.replace('git/refs/cactuscode-candidates/${GITHUB_RUN_ID}/${name}', 'git/refs/tags/${name}');
       },
       /deploy\.yml#candidate-cleanup step "Delete this run's candidate refs" may create, move or delete a branch or a tag in a rehearsal/,
     ],
@@ -1738,8 +1738,8 @@ test('8. a Python skip whose reason holds both quote styles keeps it as data: un
         cwd: dir,
         env: {
           ...CLEAN_ENV(),
-          MIXDOG_RECEIPT: receipt,
-          MIXDOG_LEG: 'linux/py/1of1',
+          CACTUSCODE_RECEIPT: receipt,
+          CACTUSCODE_LEG: 'linux/py/1of1',
           GITHUB_REPOSITORY: RUN.repository,
           GITHUB_WORKFLOW_REF: RUN.workflow,
           GITHUB_RUN_ID: '7',
@@ -2201,10 +2201,10 @@ test('inventory: a package outside the workspace is unplanned until the plan lis
   );
 });
 test('inventory requires image-egress compile-fail doctests to produce their own evidence', () => {
-  const pkg = 'native/core/crates/mixdog-image-egress';
+  const pkg = 'native/core/crates/cactuscode-image-egress';
   const files = {
-    'native/core/Cargo.toml': '[workspace]\nmembers = ["crates/mixdog-image-egress"]',
-    [`${pkg}/Cargo.toml`]: '[package]\nname = "mixdog-image-egress"',
+    'native/core/Cargo.toml': '[workspace]\nmembers = ["crates/cactuscode-image-egress"]',
+    [`${pkg}/Cargo.toml`]: '[package]\nname = "cactuscode-image-egress"',
     [`${pkg}/src/lib.rs`]: '/// ```compile_fail,E0277\n/// let _: i32 = "text".into();\n/// ```\npub fn example() {}\n',
   };
   const { manifest, errors } = buildInventory({
@@ -2218,7 +2218,7 @@ test('inventory requires image-egress compile-fail doctests to produce their own
     manifest.units.filter((unit) => unit.id[2] === 'doctest'),
     [
       {
-        id: ['rust', `${pkg}/Cargo.toml`, 'doctest', 'mixdog_image_egress'],
+        id: ['rust', `${pkg}/Cargo.toml`, 'doctest', 'cactuscode_image_egress'],
         source: `${pkg}/Cargo.toml`,
         requires: [clause('linux/core-doctests/1of1#doc-image-egress')],
       },
@@ -2520,10 +2520,10 @@ test("what a rehearsal left when its own cleanup never ran goes with the next on
     { id: 4, tag_name: 'v1.2.3', draft: true },
     { id: 5, tag_name: 'rehearsal-45-v1.2.3', draft: true },
   ];
-  const refs = ['41/native', '41/app', '42/app', '43/app', '44/app', '45/app'].map((name) => ({ ref: `refs/mixdog-candidates/${name}` }));
+  const refs = ['41/native', '41/app', '42/app', '43/app', '44/app', '45/app'].map((name) => ({ ref: `refs/cactuscode-candidates/${name}` }));
   assert.deepEqual(rehearsalLeftovers({ releases, refs, run, current: '42' }), {
     drafts: [1],
-    refs: ['refs/mixdog-candidates/41/native', 'refs/mixdog-candidates/41/app'],
+    refs: ['refs/cactuscode-candidates/41/native', 'refs/cactuscode-candidates/41/app'],
   });
   assert.throws(
     () => rehearsalLeftovers({ releases: [{ id: 6, tag_name: 'rehearsal-41-v1.2.3', draft: false }], refs: [], run, current: '42' }),
@@ -2540,10 +2540,10 @@ test('the candidate refs of a Deploy run go seven days after it finished, never 
     53: { ...deploy, status: 'in_progress', updated_at: '2026-11-01T00:00:00Z' },
     54: { status: 'completed', conclusion: 'failure', path: '.github/workflows/other.yml', updated_at: '2026-11-01T00:00:00Z' },
   };
-  const refs = ['51/native', '51/app', '52/app', '53/app', '54/app', '55/app'].map((name) => ({ ref: `refs/mixdog-candidates/${name}` }));
+  const refs = ['51/native', '51/app', '52/app', '53/app', '54/app', '55/app'].map((name) => ({ ref: `refs/cactuscode-candidates/${name}` }));
   assert.deepEqual(staleCandidateRefs({ refs, run: (id) => runs[id] ?? null, now }), [
-    'refs/mixdog-candidates/51/native',
-    'refs/mixdog-candidates/51/app',
+    'refs/cactuscode-candidates/51/native',
+    'refs/cactuscode-candidates/51/app',
   ]);
 });
 
@@ -3267,8 +3267,8 @@ test('the node reporter records suites and cases with full ancestry, drops the s
         encoding: 'utf8',
         env: {
           ...CLEAN_ENV(),
-          MIXDOG_RECEIPT: receipt,
-          MIXDOG_LEG: 'linux/node/1of1',
+          CACTUSCODE_RECEIPT: receipt,
+          CACTUSCODE_LEG: 'linux/node/1of1',
           GITHUB_REPOSITORY: RUN.repository,
           GITHUB_WORKFLOW_REF: RUN.workflow,
           GITHUB_RUN_ID: '7',

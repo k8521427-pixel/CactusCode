@@ -149,14 +149,14 @@ test('run history records verdicts without typed text, keys, or clipboard', () =
 });
 
 test('run history keeps its byte ceiling across process-state resets', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-computer-run-log-'));
-  const previousDataDir = process.env.MIXDOG_DATA_DIR;
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-computer-run-log-'));
+  const previousDataDir = process.env.CACTUSCODE_DATA_DIR;
   const sessionId = `existing-cap-${process.pid}-${Date.now()}`;
   const logDirectory = join(directory, 'computer-runs');
   const logPath = join(logDirectory, `${sessionId}.jsonl`);
   const existing = Buffer.alloc(256 * 1_024, 0x78);
   try {
-    process.env.MIXDOG_DATA_DIR = directory;
+    process.env.CACTUSCODE_DATA_DIR = directory;
     await mkdir(logDirectory, { recursive: true });
     for (let index = 0; index < 20; index += 1) {
       await writeFile(join(logDirectory, `old-${String(index).padStart(2, '0')}.jsonl`), 'old\n');
@@ -168,8 +168,8 @@ test('run history keeps its byte ceiling across process-state resets', async () 
     assert.ok(logs.includes(`${sessionId}.jsonl`), logs.join(','));
     assert.equal((await readFile(logPath)).length, existing.length);
   } finally {
-    if (previousDataDir === undefined) delete process.env.MIXDOG_DATA_DIR;
-    else process.env.MIXDOG_DATA_DIR = previousDataDir;
+    if (previousDataDir === undefined) delete process.env.CACTUSCODE_DATA_DIR;
+    else process.env.CACTUSCODE_DATA_DIR = previousDataDir;
     await rm(directory, { recursive: true, force: true });
   }
 });

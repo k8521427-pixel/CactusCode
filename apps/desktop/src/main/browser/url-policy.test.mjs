@@ -6,12 +6,12 @@ import { existsSync } from 'node:fs';
 import { nativeModulePath } from '../native-module.ts';
 import { browserPolicyModule } from './redaction.ts';
 
-// The rules are Rust, served by mixdog_main_native.node: these tests run against the built module and are skipped, not
-// failed, while it is absent (cargo build --release in native/mixdog-main-native; they never build it).
+// The rules are Rust, served by cactuscode_main_native.node: these tests run against the built module and are skipped, not
+// failed, while it is absent (cargo build --release in native/cactuscode-main-native; they never build it).
 const built = existsSync(nativeModulePath(browserPolicyModule));
 const skip = built
   ? false
-  : 'mixdog_main_native.node is not built (cargo build --release in native/mixdog-main-native)';
+  : 'cactuscode_main_native.node is not built (cargo build --release in native/cactuscode-main-native)';
 
 const { browserUrlPolicyFromEnvironment } = built ? await import('./host-policy.ts') : {};
 const { restorablePages } = built ? await import('./restore-pages.ts') : {};
@@ -22,12 +22,12 @@ const { assertResolvedAddressAllowed, mailLinkWindowMs, normalizeAgentUrl, norma
 test('a local session allows LAN and Tailscale addresses, a remote session blocks them, metadata is always blocked', {
   skip,
 }, (t) => {
-  const saved = process.env.MIXDOG_BROWSER_ALLOW_PRIVATE_NETWORK;
+  const saved = process.env.CACTUSCODE_BROWSER_ALLOW_PRIVATE_NETWORK;
   t.after(() => {
-    if (saved === undefined) delete process.env.MIXDOG_BROWSER_ALLOW_PRIVATE_NETWORK;
-    else process.env.MIXDOG_BROWSER_ALLOW_PRIVATE_NETWORK = saved;
+    if (saved === undefined) delete process.env.CACTUSCODE_BROWSER_ALLOW_PRIVATE_NETWORK;
+    else process.env.CACTUSCODE_BROWSER_ALLOW_PRIVATE_NETWORK = saved;
   });
-  delete process.env.MIXDOG_BROWSER_ALLOW_PRIVATE_NETWORK;
+  delete process.env.CACTUSCODE_BROWSER_ALLOW_PRIVATE_NETWORK;
   const local = browserUrlPolicyFromEnvironment({ remote: false });
   const remote = browserUrlPolicyFromEnvironment({ remote: true });
   for (const address of ['192.168.1.10', '100.101.102.103']) {

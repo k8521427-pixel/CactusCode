@@ -70,7 +70,7 @@ async function legacyOracleKey(identity, challenge, clientPublicKey) {
       name: 'HKDF',
       hash: 'SHA-256',
       salt: fromB64u(identity.pairingSecret),
-      info: enc.encode(`mixdog-relay-e2ee-v1\0key\0${challenge}\0${identity.serverPublicKey}\0${clientPublicKey}`),
+      info: enc.encode(`cactuscode-relay-e2ee-v1\0key\0${challenge}\0${identity.serverPublicKey}\0${clientPublicKey}`),
     },
     material,
     { name: 'AES-GCM', length: 256 },
@@ -109,7 +109,7 @@ test('neither side offering: hello, proof, e2ee-ready and boxes are the legacy o
       'HMAC',
       hmac,
       enc.encode(
-        `mixdog-relay-e2ee-v1\0hello\0${challenge.challenge}\0${identity.serverPublicKey}\0${hello.clientPublicKey}`
+        `cactuscode-relay-e2ee-v1\0hello\0${challenge.challenge}\0${identity.serverPublicKey}\0${hello.clientPublicKey}`
       )
     );
     assert.equal(hello.proof, b64u(new Uint8Array(expected)));
@@ -124,7 +124,7 @@ test('neither side offering: hello, proof, e2ee-ready and boxes are the legacy o
       {
         name: 'AES-GCM',
         iv: box.slice(12, 24),
-        additionalData: enc.encode('mixdog-relay-e2ee-v1\0client-to-server\x001'),
+        additionalData: enc.encode('cactuscode-relay-e2ee-v1\0client-to-server\x001'),
       },
       key,
       box.slice(24)

@@ -25,7 +25,7 @@ const PAGE = `
   let rows = [];
   let revision = 1;
   const listeners = new Set();
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     sections: {
       core: async () => false,
       snapshot: async () => ({ status: 'ready', entries: [{ section: 'agentPool', key: null, revision, value: rows }] }),
@@ -157,7 +157,7 @@ const PANELS_PAGE = `
   let reviewItems = [{ kind: 'turndone', id: 'done' }];
   const workspace = { projectPath: '/repo', repoCommonDir: '/repo/.git', cwd, worktreeId: null, branch: 'feature/panels',
     baseCommit: 'abc', mergeTarget: null, revision: 1, transition: { state: 'idle', txId: null } };
-  window.mixdogDesktop = new Proxy({
+  window.cactuscodeDesktop = new Proxy({
     sections: { core: async () => false, snapshot: async () => ({ status: 'ready', entries: [{ section: 'agentPool', key: null, revision: 1, value: [] }] }), subscribe: () => () => {} },
     // A status read answers what the checkout was when it started, after the time a real git status takes.
     gitStatus: async (path) => { const read = statusOf(path); if (statusLatency) await new Promise((resolve) => setTimeout(resolve, statusLatency)); if (statusFails) throw new Error('fatal: Unable to create index.lock'); return read; },
@@ -221,7 +221,7 @@ const PANELS_PAGE = `
   window.__gitChange = (patch, latency = 120) => {
     statusLatency = latency;
     statuses[cwd] = { ...statusOf(cwd), ...patch };
-    window.dispatchEvent(new Event('mixdog:git-changed'));
+    window.dispatchEvent(new Event('cactuscode:git-changed'));
   };
   // A status read of the checkout already under way (another view's).
   window.__statusReadUnderWay = (latency) => {
@@ -357,7 +357,7 @@ async function islandPage(t, surface, script = 'js') {
   t.after(() => assert.deepEqual(errors, []));
   await page.setViewport(surface.viewport);
   await page.setContent(
-    `<!doctype html><html${surface.phone ? ' data-mixdog-mobile-tabs' : ''}><head><style>${css}
+    `<!doctype html><html${surface.phone ? ' data-cactuscode-mobile-tabs' : ''}><head><style>${css}
       #pane { position: fixed; inset: 0; display: flex; flex-direction: column; }
       #pane > .fill { flex: 1 1 0; min-height: 0; }
       #dock { flex: none; width: 100%; max-width: 760px; margin: 0 auto; padding: 0 12px 12px; }

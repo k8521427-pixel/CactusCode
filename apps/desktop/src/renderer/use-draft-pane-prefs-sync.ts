@@ -67,7 +67,7 @@ export function useHostMainRoute({
   newest.current ??= newestOnly();
   const refreshHostMainRoute = useCallback(() => {
     newest
-      .current?.(readHostMainRoute(window.mixdogDesktop))
+      .current?.(readHostMainRoute(window.cactuscodeDesktop))
       .then(({ current, value: route }) => {
         if (!current || !route || sameSelection(route, hostMainRoute.current)) return;
         hostMainRoute.current = route;
@@ -80,7 +80,7 @@ export function useHostMainRoute({
   useEffect(() => {
     refreshHostMainRoute();
     const unsubscribe = subscribeSetupChanges(refreshHostMainRoute);
-    const unfollow = subscribePresetsPushes(window.mixdogDesktop, refreshHostMainRoute);
+    const unfollow = subscribePresetsPushes(window.cactuscodeDesktop, refreshHostMainRoute);
     window.addEventListener('focus', refreshHostMainRoute);
     return () => {
       unsubscribe();
@@ -114,7 +114,7 @@ export function useHydrateDraftPrefs({
     // a restored layout's drafts reopen with their saved prefs.
     let cancelled = false;
     const runBackfill = () => {
-      const api = window.mixdogDesktop;
+      const api = window.cactuscodeDesktop;
       const tried = lastNewTaskPrefs.current?.modelSelection;
       if (!api?.setModelRoute || !tried) return;
       void backfillLeadRoute({

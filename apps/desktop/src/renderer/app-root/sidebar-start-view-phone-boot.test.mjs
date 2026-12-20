@@ -22,7 +22,7 @@ const { restore } = installTestDom(null, {
     },
   },
 });
-document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
 Object.defineProperty(window.navigator, 'userAgent', {
   configurable: true,
   value: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36',
@@ -34,7 +34,7 @@ window.matchMedia = (query) => ({
   removeEventListener() {},
 });
 
-const PINS_KEY = 'mixdog.desktop.activity-rail-pins.v1';
+const PINS_KEY = 'cactuscode.desktop.activity-rail-pins.v1';
 const DEFAULT_PINS = ['sessions', 'agents', 'schedules', 'workflows', 'projects', 'extensions', 'skills'];
 const LEAVES = [{ type: 'leaf', id: 'L1', tabs: [{ kind: 'session', id: 's1' }], activeKey: 'session:s1' }];
 
@@ -48,7 +48,7 @@ const settle = (ms = 50) => act(async () => new Promise((resolve) => setTimeout(
 
 /** One phone launch: the host answers the pins read once `hostAnswer` settles. */
 async function launchPhone(hostPins, { hostAnswer = Promise.resolve() } = {}) {
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readActivityRailPins: async () => {
       await hostAnswer;
       return { pins: hostPins, revision: 1 };
@@ -141,10 +141,10 @@ async function launchPhone(hostPins, { hostAnswer = Promise.resolve() } = {}) {
     shownView: () => document.querySelector('.workbench-side-panel-body:not([hidden]) [data-view]')?.dataset.view,
     /** The boot idle lane's hidden mount of the Bots page (use-app-boot mountBotsPage). */
     mountBotsPage: () => act(async () => live.shellPanels.mountSidebarPanel('agents')),
-    /** The phone's home button (mixdog:mobile-home). */
+    /** The phone's home button (cactuscode:mobile-home). */
     tapHome: () =>
       act(async () => {
-        window.dispatchEvent(new Event('mixdog:mobile-home'));
+        window.dispatchEvent(new Event('cactuscode:mobile-home'));
         await new Promise((resolve) => setTimeout(resolve, 50));
       }),
     sidebarOpen: () => live.shellPanels.sidebarOpen,

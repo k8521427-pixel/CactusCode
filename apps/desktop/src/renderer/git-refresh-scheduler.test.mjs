@@ -55,7 +55,7 @@ test('git refresh evidence drives the scheduler until its teardown disposes it',
   try {
     const stop = watchGitRefreshEvidence('C:/git-refresh-evidence', scheduler);
     assert.deepEqual(calls, ['resume']);
-    windowTarget.dispatchEvent(new Event('mixdog:git-changed'));
+    windowTarget.dispatchEvent(new Event('cactuscode:git-changed'));
     windowTarget.dispatchEvent(new Event('focus'));
     documentTarget.visibilityState = 'hidden';
     documentTarget.dispatchEvent(new Event('visibilitychange'));
@@ -63,7 +63,7 @@ test('git refresh evidence drives the scheduler until its teardown disposes it',
     documentTarget.dispatchEvent(new Event('visibilitychange'));
     assert.deepEqual(calls, ['resume', 'signal', 'pause', 'resume'], 'focus is no evidence');
     stop();
-    windowTarget.dispatchEvent(new Event('mixdog:git-changed'));
+    windowTarget.dispatchEvent(new Event('cactuscode:git-changed'));
     windowTarget.dispatchEvent(new Event('focus'));
     documentTarget.dispatchEvent(new Event('visibilitychange'));
     assert.deepEqual(calls, ['resume', 'signal', 'pause', 'resume', 'dispose']);
@@ -111,7 +111,7 @@ test('a watcher re-reads only on evidence that names its own project', async () 
   const fsListeners = new Set();
   const watches = [];
   let revision = 0;
-  windowTarget.mixdogDesktop = {
+  windowTarget.cactuscodeDesktop = {
     sections: {
       core: async () => true,
       snapshot: async () => ({ status: 'ready', entries: [] }),
@@ -200,7 +200,7 @@ test('utility dock prewarm fills one reusable fast Git cache entry', async () =>
   const calls = [];
   globalThis.window = {
     ...previousWindow,
-    mixdogDesktop: {
+    cactuscodeDesktop: {
       gitStatus: async (project, options) => {
         calls.push({ project, options });
         await waitForTurn();

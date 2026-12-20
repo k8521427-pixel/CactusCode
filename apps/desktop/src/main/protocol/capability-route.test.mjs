@@ -20,7 +20,7 @@ import {
   routeCapability,
 } from './capability-route.ts';
 
-const schemaDir = new URL('../../../../../native/core/crates/mixdog-app-protocol/schema/', import.meta.url);
+const schemaDir = new URL('../../../../../native/core/crates/cactuscode-app-protocol/schema/', import.meta.url);
 const json = (name) => JSON.parse(readFileSync(new URL(name, schemaDir), 'utf8'));
 const specActions = new Map(
   json('operations_map.json')
@@ -132,7 +132,7 @@ function recordingLane(answer = async () => ({ ok: true })) {
   return { calls, all, states, world, emit, replace, link, lane: createCapabilityLane({ protocol }) };
 }
 // The 14 `mcp/*` actions: `[capability, positional args, params without threadId]`. The names are the fields of the
-// Rust `Mcp*Params` structs in declared order (`mixdog-app-protocol-params` `v2/params.rs`).
+// Rust `Mcp*Params` structs in declared order (`cactuscode-app-protocol-params` `v2/params.rs`).
 const SERVER = { name: 'x', url: 'http://127.0.0.1:9/mcp' };
 const CONFIG = { type: 'http', url: 'http://127.0.0.1:9/mcp' };
 const LOGIN = { openBrowser: false };

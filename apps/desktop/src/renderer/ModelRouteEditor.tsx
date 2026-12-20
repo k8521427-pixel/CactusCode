@@ -161,7 +161,7 @@ export function ModelRouteEditor({
     };
   };
   const pinId = accountPin ? String(value.account || '') : '';
-  const pools = useUsageAccountPools(window.mixdogDesktop, accountPin && provider ? [provider] : [], accountPin);
+  const pools = useUsageAccountPools(window.cactuscodeDesktop, accountPin && provider ? [provider] : [], accountPin);
   const roster = expandableAccounts(pools.get(provider));
   const pinModel = selected ? selected.model : '';
   const pin = pinnedAccount(pools.get(provider), pinId, pinModel);

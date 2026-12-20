@@ -135,13 +135,13 @@
     align-items: stretch;
   }
 }
-html[data-mixdog-mobile-tabs] .message-undo-dialog > footer {
+html[data-cactuscode-mobile-tabs] .message-undo-dialog > footer {
   flex-direction: column-reverse;
   align-items: stretch;
 }
-html[data-mixdog-mobile-tabs] .message-undo-dialog > footer button,
-html[data-mixdog-mobile-tabs] .message-undo-force label,
-html[data-mixdog-mobile-tabs] .message-undo-more summary {
+html[data-cactuscode-mobile-tabs] .message-undo-dialog > footer button,
+html[data-cactuscode-mobile-tabs] .message-undo-force label,
+html[data-cactuscode-mobile-tabs] .message-undo-more summary {
   min-height: var(--mx-touch);
 }
 
@@ -238,10 +238,10 @@ html[data-mixdog-mobile-tabs] .message-undo-more summary {
   color: var(--mx-icon-muted);
   background: transparent;
 }
-html[data-mixdog-mobile-tabs] .message-undo-band button {
+html[data-cactuscode-mobile-tabs] .message-undo-band button {
   min-height: var(--mx-touch);
 }
-html[data-mixdog-mobile-tabs] .message-undo-band button.message-undo-band-close {
+html[data-cactuscode-mobile-tabs] .message-undo-band button.message-undo-band-close {
   width: var(--mx-touch);
 }
 

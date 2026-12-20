@@ -10,26 +10,26 @@ import {
 
 test('URL policy reads the private-network flag and trimmed domain list from the environment', (t) => {
   const saved = {
-    net: process.env.MIXDOG_BROWSER_ALLOW_PRIVATE_NETWORK,
-    domains: process.env.MIXDOG_BROWSER_ALLOWED_DOMAINS,
+    net: process.env.CACTUSCODE_BROWSER_ALLOW_PRIVATE_NETWORK,
+    domains: process.env.CACTUSCODE_BROWSER_ALLOWED_DOMAINS,
   };
   t.after(() => {
     for (const [key, value] of [
-      ['MIXDOG_BROWSER_ALLOW_PRIVATE_NETWORK', saved.net],
-      ['MIXDOG_BROWSER_ALLOWED_DOMAINS', saved.domains],
+      ['CACTUSCODE_BROWSER_ALLOW_PRIVATE_NETWORK', saved.net],
+      ['CACTUSCODE_BROWSER_ALLOWED_DOMAINS', saved.domains],
     ]) {
       if (value === undefined) delete process.env[key];
       else process.env[key] = value;
     }
   });
-  process.env.MIXDOG_BROWSER_ALLOW_PRIVATE_NETWORK = 'Yes';
-  process.env.MIXDOG_BROWSER_ALLOWED_DOMAINS = ' a.test, ,b.test ';
+  process.env.CACTUSCODE_BROWSER_ALLOW_PRIVATE_NETWORK = 'Yes';
+  process.env.CACTUSCODE_BROWSER_ALLOWED_DOMAINS = ' a.test, ,b.test ';
   assert.deepEqual(browserUrlPolicyFromEnvironment({ remote: true }), {
     allowPrivateNetwork: true,
     allowedDomains: ['a.test', 'b.test'],
   });
-  delete process.env.MIXDOG_BROWSER_ALLOW_PRIVATE_NETWORK;
-  delete process.env.MIXDOG_BROWSER_ALLOWED_DOMAINS;
+  delete process.env.CACTUSCODE_BROWSER_ALLOW_PRIVATE_NETWORK;
+  delete process.env.CACTUSCODE_BROWSER_ALLOWED_DOMAINS;
   assert.deepEqual(browserUrlPolicyFromEnvironment({ remote: true }), {
     allowPrivateNetwork: false,
     allowedDomains: [],
@@ -37,15 +37,15 @@ test('URL policy reads the private-network flag and trimmed domain list from the
 });
 
 test('private networks are allowed for a local session and blocked for a remote one unless the env forces them', (t) => {
-  const saved = process.env.MIXDOG_BROWSER_ALLOW_PRIVATE_NETWORK;
+  const saved = process.env.CACTUSCODE_BROWSER_ALLOW_PRIVATE_NETWORK;
   t.after(() => {
-    if (saved === undefined) delete process.env.MIXDOG_BROWSER_ALLOW_PRIVATE_NETWORK;
-    else process.env.MIXDOG_BROWSER_ALLOW_PRIVATE_NETWORK = saved;
+    if (saved === undefined) delete process.env.CACTUSCODE_BROWSER_ALLOW_PRIVATE_NETWORK;
+    else process.env.CACTUSCODE_BROWSER_ALLOW_PRIVATE_NETWORK = saved;
   });
-  delete process.env.MIXDOG_BROWSER_ALLOW_PRIVATE_NETWORK;
+  delete process.env.CACTUSCODE_BROWSER_ALLOW_PRIVATE_NETWORK;
   assert.equal(browserUrlPolicyFromEnvironment({ remote: false }).allowPrivateNetwork, true);
   assert.equal(browserUrlPolicyFromEnvironment({ remote: true }).allowPrivateNetwork, false);
-  process.env.MIXDOG_BROWSER_ALLOW_PRIVATE_NETWORK = '1';
+  process.env.CACTUSCODE_BROWSER_ALLOW_PRIVATE_NETWORK = '1';
   assert.equal(browserUrlPolicyFromEnvironment({ remote: true }).allowPrivateNetwork, true);
 });
 

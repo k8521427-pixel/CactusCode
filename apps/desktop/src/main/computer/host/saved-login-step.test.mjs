@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 
 // Isolated adapters, never the user's desktop: the electron module is a stub.
-const userData = mkdtempSync(join(tmpdir(), 'mixdog-saved-login-step-'));
+const userData = mkdtempSync(join(tmpdir(), 'cactuscode-saved-login-step-'));
 globalThis.__savedLoginUserData = userData;
 process.on('exit', () => rmSync(userData, { recursive: true, force: true }));
 registerHooks({

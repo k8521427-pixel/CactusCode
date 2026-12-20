@@ -12,12 +12,12 @@ public partial class MixWin32
     /// bit is written then (HoldInactive reports the target unprotected).
     public static bool LedgerConfigured
     {
-        get { return !String.IsNullOrEmpty(Environment.GetEnvironmentVariable("MIXDOG_COMPUTER_INACTIVE_LEDGER")); }
+        get { return !String.IsNullOrEmpty(Environment.GetEnvironmentVariable("CACTUSCODE_COMPUTER_INACTIVE_LEDGER")); }
     }
 
     static void LedgerAppend(char kind, IntPtr root)
     {
-        string path = Environment.GetEnvironmentVariable("MIXDOG_COMPUTER_INACTIVE_LEDGER");
+        string path = Environment.GetEnvironmentVariable("CACTUSCODE_COMPUTER_INACTIVE_LEDGER");
         if (String.IsNullOrEmpty(path)) return;
         uint processId;
         LedgerGetWindowProcessId(root, out processId);

@@ -123,7 +123,7 @@ test('theme palettes, panel surfaces and italic labels remain readable in dark a
   for (const theme of ['dark', 'light', 'dark']) {
     samples.push(
       await page.evaluate((theme) => {
-        document.documentElement.dataset.mixdogTheme = theme;
+        document.documentElement.dataset.cactuscodeTheme = theme;
         return {
           theme,
           terminal: window.themeFixture.terminalTheme(),
@@ -170,7 +170,7 @@ test('theme palettes, panel surfaces and italic labels remain readable in dark a
   });
   await t.test('light chrome is neutral and secondary text remains readable on every regular surface', async () => {
     const palette = await page.evaluate(() => {
-      document.documentElement.dataset.mixdogTheme = 'light';
+      document.documentElement.dataset.cactuscodeTheme = 'light';
       const style = getComputedStyle(document.documentElement);
       const value = (name) => style.getPropertyValue(`--mx-${name}`).trim();
       return {
@@ -235,7 +235,7 @@ test('theme palettes, panel surfaces and italic labels remain readable in dark a
       ['dark', 'rgb(24, 24, 27)', 'rgb(17, 17, 19)', [0, 0, 0, 0]],
     ]) {
       const surfaces = await page.evaluate((theme) => {
-        document.documentElement.dataset.mixdogTheme = theme;
+        document.documentElement.dataset.cactuscodeTheme = theme;
         const sidebar = getComputedStyle(document.getElementById('mica-sidebar'));
         // Normalize color-mix and rgba serialization to the same RGBA sample.
         const canvas = document.createElement('canvas');
@@ -298,7 +298,7 @@ test('theme palettes, panel surfaces and italic labels remain readable in dark a
         for (const collapsed of [false, true, false]) {
           const seam = await page.evaluate(
             ({ theme, collapsed }) => {
-              document.documentElement.dataset.mixdogTheme = theme;
+              document.documentElement.dataset.cactuscodeTheme = theme;
               document.querySelector('.app-shell').classList.toggle('sidebar-collapsed', collapsed);
               document.getElementById('mica-sidebar').style.display = collapsed ? 'none' : '';
               const rail = getComputedStyle(document.getElementById('mica-rail'));
@@ -337,7 +337,7 @@ test('theme palettes, panel surfaces and italic labels remain readable in dark a
       ['light', 'rgb(252, 252, 252)', 'rgb(252, 252, 252)'],
     ]) {
       const colors = await page.evaluate((theme) => {
-        document.documentElement.dataset.mixdogTheme = theme;
+        document.documentElement.dataset.cactuscodeTheme = theme;
         return ['mica-sidebar', 'mica-main'].map((id) => getComputedStyle(document.getElementById(id)).backgroundColor);
       }, theme);
       assert.deepEqual(colors, [sidebar, workspace]);
@@ -366,7 +366,7 @@ test('theme palettes, panel surfaces and italic labels remain readable in dark a
     });
     for (const theme of ['light', 'dark']) {
       const colors = await page.evaluate((theme) => {
-        document.documentElement.dataset.mixdogTheme = theme;
+        document.documentElement.dataset.cactuscodeTheme = theme;
         const root = getComputedStyle(document.documentElement);
         const canvas = document.createElement('canvas');
         canvas.width = canvas.height = 1;
@@ -448,7 +448,7 @@ test('theme palettes, panel surfaces and italic labels remain readable in dark a
     });
     for (const theme of ['light', 'dark']) {
       const items = await page.evaluate((theme) => {
-        document.documentElement.dataset.mixdogTheme = theme;
+        document.documentElement.dataset.cactuscodeTheme = theme;
         const root = getComputedStyle(document.documentElement);
         const read = (id, pseudo) => {
           const style = getComputedStyle(document.getElementById(id), pseudo);
@@ -489,7 +489,7 @@ test('theme palettes, panel surfaces and italic labels remain readable in dark a
         `
         <div id="paper-window">
           <i id="paper-tone"></i>
-          <aside class="mixdog-settings__rail" id="paper-rail"></aside>
+          <aside class="cactuscode-settings__rail" id="paper-rail"></aside>
           <div class="settings-group-body" id="paper-group"></div>
           <div class="usage-table-shell" id="paper-table">
             <table class="usage-table"><thead><tr><th id="paper-th">A</th></tr></thead>
@@ -513,7 +513,7 @@ test('theme palettes, panel surfaces and italic labels remain readable in dark a
     });
     const read = (theme) =>
       page.evaluate((theme) => {
-        document.documentElement.dataset.mixdogTheme = theme;
+        document.documentElement.dataset.cactuscodeTheme = theme;
         const probe = document.getElementById('paper-tone');
         const tone = (name) => {
           probe.style.color = `var(--mx-${name})`;
@@ -605,8 +605,8 @@ test('theme palettes, panel surfaces and italic labels remain readable in dark a
           await page.evaluate(
             ({ id, plate, plateTone }) => {
               const root = document.documentElement;
-              root.dataset.mixdogSkin = id;
-              root.dataset.mixdogSkinPlate = plate;
+              root.dataset.cactuscodeSkin = id;
+              root.dataset.cactuscodeSkinPlate = plate;
               root.style.setProperty('--mx-skin-tint', plateTone.tint);
               root.style.setProperty('--mx-skin-ink', plateTone.ink);
               root.style.setProperty('--mx-skin-chrome-ink', plateTone.ink);
@@ -621,8 +621,8 @@ test('theme palettes, panel surfaces and italic labels remain readable in dark a
     }
     await page.evaluate(() => {
       const root = document.documentElement;
-      delete root.dataset.mixdogSkin;
-      delete root.dataset.mixdogSkinPlate;
+      delete root.dataset.cactuscodeSkin;
+      delete root.dataset.cactuscodeSkinPlate;
       for (const name of ['tint', 'ink', 'chrome-ink', 'chrome-muted']) root.style.removeProperty(`--mx-skin-${name}`);
     });
     await page.evaluate(() => document.getElementById('paper-window').remove());
@@ -676,7 +676,7 @@ test('diff line numbers keep 4.5:1 on every row background in both themes', asyn
   const rows = [];
   for (const theme of ['dark', 'light']) {
     const measured = await page.evaluate((theme) => {
-      document.documentElement.dataset.mixdogTheme = theme;
+      document.documentElement.dataset.cactuscodeTheme = theme;
       document.querySelector('.diff-tailwindcss-wrapper').dataset.theme = theme;
       const canvas = document.createElement('canvas');
       canvas.width = canvas.height = 1;

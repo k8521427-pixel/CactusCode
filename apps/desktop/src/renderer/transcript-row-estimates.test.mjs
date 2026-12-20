@@ -94,7 +94,7 @@ test('heights survive a reload through storage; positional keys do not', (t) => 
   const second = createTranscriptRowHeightStore(storage);
   assert.equal(second.estimate(reply(7, report(1)), 411), 264);
   assert.equal(second.estimate(reply(8, report(2)), 411), 264, 'learned shape restored too');
-  const stored = JSON.parse(storage.data.get('mixdog.transcript-row-heights.v2'));
+  const stored = JSON.parse(storage.data.get('cactuscode.transcript-row-heights.v2'));
   assert.equal(
     stored.keys.some(([key]) => key.endsWith('s:assistant-3')),
     false
@@ -124,7 +124,7 @@ test('an agent chat learns its hidden tool rounds as 0px; coding estimates stay 
 test('coding heights stored before surfaces existed still restore', () => {
   const storage = memoryStorage();
   storage.setItem(
-    'mixdog.transcript-row-heights.v2',
+    'cactuscode.transcript-row-heights.v2',
     JSON.stringify({ keys: [['411|s:7', 264]], shapes: [[`416|${transcriptRowShape(reply(7, report(1)))}`, [250]]] })
   );
   const store = createTranscriptRowHeightStore(storage);
@@ -136,7 +136,7 @@ test('coding heights stored before surfaces existed still restore', () => {
 test('heights measured under the previous typography are discarded', () => {
   const storage = memoryStorage();
   storage.setItem(
-    'mixdog.transcript-row-heights.v1',
+    'cactuscode.transcript-row-heights.v1',
     JSON.stringify({ keys: [['411|s:7', 264]], shapes: [[`416|${transcriptRowShape(reply(7, report(1)))}`, [250]]] })
   );
   const store = createTranscriptRowHeightStore(storage);

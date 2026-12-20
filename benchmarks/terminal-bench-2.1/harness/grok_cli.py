@@ -3,7 +3,7 @@
 Purpose: put the reference client and our agent on the SAME task set so cache,
 timing and outcome numbers compare directly instead of across harnesses.
 
-Fairness matches the mixdog bench surface: web search off, cross-session memory
+Fairness matches the cactuscode bench surface: web search off, cross-session memory
 off, no host config read, and the container receives only the credentials file.
 
 install():
@@ -116,7 +116,7 @@ class GrokCli(BaseInstalledAgent):
             "json",
             "--permission-mode",
             "bypassPermissions",
-            # Fairness with the mixdog bench surface, which runs with search
+            # Fairness with the cactuscode bench surface, which runs with search
             # and cross-session memory disabled.
             "--disable-web-search",
             "--no-memory",

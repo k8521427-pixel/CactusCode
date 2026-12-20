@@ -7,7 +7,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { restore } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/', pretendToBeVisual: true },
+  jsdom: { url: 'https://cactuscode.test/', pretendToBeVisual: true },
   expose: ['navigator', 'Node', 'Element', 'HTMLElement', 'MutationObserver'],
   globals: {
     ResizeObserver: class {
@@ -155,12 +155,12 @@ test('a bot chat copies a whole reply and a sent message as the coding transcrip
 test('a greeting copies what its bubbles show: the turn’s replies without the suggestions comment', async (t) => {
   await preloadSyncMarkdownParser();
   const said = 'Hi! What should we **build** today?';
-  const greeting = `${said}\n\n<!-- mixdog:suggestions ["Show open PRs", "Change the interval"] -->`;
+  const greeting = `${said}\n\n<!-- cactuscode:suggestions ["Show open PRs", "Change the interval"] -->`;
   const { chat, chatText } = await replyCopies(t, turn(greeting));
   assert.equal(chatText, `${FIRST}\n\n${said}`);
   assert.doesNotMatch(
     row(chat, 'a2').querySelector('.message-body').textContent,
-    /mixdog:suggestions/,
+    /cactuscode:suggestions/,
     'shown without it'
   );
 

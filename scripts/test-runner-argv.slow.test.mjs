@@ -30,7 +30,7 @@ const WINDOWS_COMMAND_LINE_LIMIT = 32_767;
 const cost = (files) => files.reduce((total, file) => total + file.length + 3, 0);
 
 async function fixture(t, entries) {
-  const cwd = await mkdtemp(join(tmpdir(), 'mixdog-test-runner-argv-'));
+  const cwd = await mkdtemp(join(tmpdir(), 'cactuscode-test-runner-argv-'));
   t.after(() => rm(cwd, { recursive: true, force: true }));
   for (const [relative, content] of Object.entries(entries)) {
     const path = join(cwd, relative);
@@ -51,9 +51,9 @@ function runNode(cwd, args, timeout = 60_000) {
 
 test('test concurrency: explicit choices win, otherwise Node default', () => {
   assert.equal(testConcurrencyArg([], {}), null, 'Node default');
-  assert.equal(testConcurrencyArg([], { MIXDOG_TEST_CONCURRENCY: 'x' }), null);
-  assert.equal(testConcurrencyArg([], { MIXDOG_TEST_CONCURRENCY: '3' }), '--test-concurrency=3');
-  assert.equal(testConcurrencyArg(['--test-concurrency=9'], { MIXDOG_TEST_CONCURRENCY: '6' }), null);
+  assert.equal(testConcurrencyArg([], { CACTUSCODE_TEST_CONCURRENCY: 'x' }), null);
+  assert.equal(testConcurrencyArg([], { CACTUSCODE_TEST_CONCURRENCY: '3' }), '--test-concurrency=3');
+  assert.equal(testConcurrencyArg(['--test-concurrency=9'], { CACTUSCODE_TEST_CONCURRENCY: '6' }), null);
   assert.equal(testConcurrencyArg(['--test-concurrency', '9'], {}), null);
 });
 
@@ -65,16 +65,16 @@ test('explicitly named slow-lane files keep the long per-file bound under test-d
 
 test('per-file timeout: flag wins, env overrides the lane default, 0 disables', () => {
   assert.equal(testTimeoutArg([], {}, 120_000), '--test-timeout=120000');
-  assert.equal(testTimeoutArg([], { MIXDOG_TEST_TIMEOUT_MS: '5000' }, 120_000), '--test-timeout=5000');
-  assert.equal(testTimeoutArg([], { MIXDOG_TEST_TIMEOUT_MS: '0' }, 120_000), null);
-  assert.equal(testTimeoutArg(['--test-timeout=9'], { MIXDOG_TEST_TIMEOUT_MS: '5000' }, 120_000), null);
+  assert.equal(testTimeoutArg([], { CACTUSCODE_TEST_TIMEOUT_MS: '5000' }, 120_000), '--test-timeout=5000');
+  assert.equal(testTimeoutArg([], { CACTUSCODE_TEST_TIMEOUT_MS: '0' }, 120_000), null);
+  assert.equal(testTimeoutArg(['--test-timeout=9'], { CACTUSCODE_TEST_TIMEOUT_MS: '5000' }, 120_000), null);
 });
 
 test('no run re-runs failures unless it opts in', () => {
   assert.equal(defaultRerunFailed({}), 0);
   assert.equal(defaultRerunFailed({ CI: 'true' }), 0);
-  assert.equal(defaultRerunFailed({ MIXDOG_TEST_RERUN_FAILED: '2' }), 2);
-  assert.equal(defaultRerunFailed({ CI: 'true', MIXDOG_TEST_RERUN_FAILED: '2' }), 2);
+  assert.equal(defaultRerunFailed({ CACTUSCODE_TEST_RERUN_FAILED: '2' }), 2);
+  assert.equal(defaultRerunFailed({ CI: 'true', CACTUSCODE_TEST_RERUN_FAILED: '2' }), 2);
 });
 
 test('a full-suite file list is batched under the command-line cap, in order', () => {
@@ -184,17 +184,17 @@ test('separate test batches share tools but retain their own session data', asyn
     import test from 'node:test';
     test('private fixture', () => {
       const data = mkdtempSync(join(tmpdir(), 'session-'));
-      const cache = process.env.MIXDOG_TEST_OOXML_CACHE_DIR;
+      const cache = process.env.CACTUSCODE_TEST_OOXML_CACHE_DIR;
       assert.ok(cache);
-      assert.equal(process.env.MIXDOG_TEST_BUNDLE_CACHE_DIR, join(process.cwd(), 'gate-bundles'));
-      assert.equal(process.env.MIXDOG_GATE_BUNDLE_CACHE_DIR, undefined);
+      assert.equal(process.env.CACTUSCODE_TEST_BUNDLE_CACHE_DIR, join(process.cwd(), 'gate-bundles'));
+      assert.equal(process.env.CACTUSCODE_GATE_BUNDLE_CACHE_DIR, undefined);
       appendFileSync('paths.jsonl', JSON.stringify({ data, cache }) + '\\n');
     });
   `;
   const cwd = await fixture(t, { 'a.test.mjs': child, 'b.test.mjs': child });
   const probe = `
     import { join } from 'node:path';
-    process.env.MIXDOG_GATE_BUNDLE_CACHE_DIR = join(process.cwd(), 'gate-bundles');
+    process.env.CACTUSCODE_GATE_BUNDLE_CACHE_DIR = join(process.cwd(), 'gate-bundles');
     const { runNodeTests } = await import(${JSON.stringify(runNodeTestsUrl)});
     await runNodeTests(['--test'], ['a.test.mjs', 'b.test.mjs'], { argBudget: 1 });
   `;
@@ -218,7 +218,7 @@ test('explicit runs keep exact paths/globs, slow/live files, heap flags and prel
       // The cap that applies, not the flag text: Node 24 rebuilds a test
       // process's execArgv and drops V8 flags, and the runner forwards them.
       assert.ok(v8.getHeapStatistics().heap_size_limit < 512 * 1024 * 1024);
-      assert.ok(process.env.MIXDOG_TEST_OOXML_CACHE_DIR);
+      assert.ok(process.env.CACTUSCODE_TEST_OOXML_CACHE_DIR);
       appendFileSync('selected.jsonl', JSON.stringify(import.meta.url) + '\\n');
     });
     test('filtered case', () => assert.fail('name filter must be preserved'));
@@ -282,7 +282,7 @@ test('a process a test leaves running is killed, while one that only names the s
       import test from 'node:test';
       import { waitForFile } from ${JSON.stringify(waitForFileUrl)};
       test('starts a server and forgets it', async () => {
-        const data = process.env.MIXDOG_DATA_DIR;
+        const data = process.env.CACTUSCODE_DATA_DIR;
         const nested = join(data, 'a', 'b', 'c');
         mkdirSync(nested, { recursive: true });
         const child = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)', data], {
@@ -349,7 +349,7 @@ test('a process outside the run that took the pid of a spawn the run saw exit su
         await waitForFile('bystander.json');
         const { pid, before } = JSON.parse(readFileSync('bystander.json', 'utf8'));
         const spawned = \`\${pid} \${before - 1_005} \${before - 1_000}\`;
-        appendFileSync(\`\${process.env.MIXDOG_TEST_FAILURE_RECORDS}.spawns\`, \`\${spawned}\\n\${spawned} \${before - 700}\\n\`);
+        appendFileSync(\`\${process.env.CACTUSCODE_TEST_FAILURE_RECORDS}.spawns\`, \`\${spawned}\\n\${spawned} \${before - 700}\\n\`);
       });
     `,
   });
@@ -379,7 +379,7 @@ test('a process outside the run that took the pid of a spawn the run saw exit su
 });
 
 test('ownership follows recorded spawns and their descendants, never a reused pid', () => {
-  const scratchDir = join(tmpdir(), 'mixdog-test-scratch-x');
+  const scratchDir = join(tmpdir(), 'cactuscode-test-scratch-x');
   const at = (offset) => 1_000_000 + offset;
   // A recorded spawn: the clock before and after the spawn call, and its exit when seen.
   const spawned = (pid, before, since, exited) => ({
@@ -431,7 +431,7 @@ test('ownership follows recorded spawns and their descendants, never a reused pi
 });
 
 test('the spawn ledger brackets each spawn with the clock and records the exit its spawner saw', async (t) => {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-spawn-ledger-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-spawn-ledger-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const records = join(dir, 'batch-1.jsonl');
   const probe = `
@@ -440,7 +440,7 @@ test('the spawn ledger brackets each spawn with the clock and records the exit i
     await new Promise((resolve) => child.on('exit', resolve));
     console.log(child.pid);
   `;
-  const env = { ...process.env, MIXDOG_TEST_FAILURE_RECORDS: records };
+  const env = { ...process.env, CACTUSCODE_TEST_FAILURE_RECORDS: records };
   delete env.NODE_TEST_CONTEXT;
   const result = spawnSync(process.execPath, ['--import', spawnLedgerUrl, '--input-type=module', '--eval', probe], {
     env,
@@ -466,7 +466,7 @@ test('a batch that never finishes is killed by the watchdog and named, and later
     'after.test.mjs': "import test from 'node:test';\ntest('later batch case', () => {});\n",
   });
   const probe = `
-    process.env.MIXDOG_TEST_BATCH_TIMEOUT_MS = '2000';
+    process.env.CACTUSCODE_TEST_BATCH_TIMEOUT_MS = '2000';
     const { runNodeTests } = await import(${JSON.stringify(runNodeTestsUrl)});
     await runNodeTests(['--test'], ['hang.test.mjs', 'after.test.mjs'], { argBudget: 1 });
   `;
@@ -492,7 +492,7 @@ for (const explicit of [false, true]) {
       test('exclusive fixture', async () => {
         const fd = openSync('active.lock', 'wx');
         try {
-          assert.ok(process.env.MIXDOG_TEST_OOXML_CACHE_DIR);
+          assert.ok(process.env.CACTUSCODE_TEST_OOXML_CACHE_DIR);
           await setTimeout(100);
         } finally { closeSync(fd); unlinkSync('active.lock'); }
       });
@@ -500,7 +500,7 @@ for (const explicit of [false, true]) {
     const cwd = await fixture(t, {
       'a.test.mjs': source,
       'b.test.mjs': source,
-      'budget.mjs': `process.env.MIXDOG_TEST_CONCURRENCY = '${explicit ? 4 : 1}';`,
+      'budget.mjs': `process.env.CACTUSCODE_TEST_CONCURRENCY = '${explicit ? 4 : 1}';`,
     });
     const directPath = fileURLToPath(new URL('./test-direct.mjs', import.meta.url));
     const result = runNode(cwd, [
@@ -519,7 +519,7 @@ for (const explicit of [false, true]) {
 // run's leftovers can be counted without touching the real %TEMP%.
 async function runInTempRoot(t, entries, files) {
   const cwd = await fixture(t, entries);
-  const tempRoot = await mkdtemp(join(tmpdir(), 'mixdog-test-runner-temp-'));
+  const tempRoot = await mkdtemp(join(tmpdir(), 'cactuscode-test-runner-temp-'));
   t.after(() => rm(tempRoot, { recursive: true, force: true }));
   const probe = `
     const { runNodeTests } = await import(${JSON.stringify(runNodeTestsUrl)});
@@ -554,7 +554,7 @@ test('a failed run keeps only its output dir, which holds the full log the summa
   assert.equal(result.status, 1);
   const logPath = /^Full test log: (.+)$/m.exec(result.stderr)[1];
   assert.equal(leftovers.length, 1, leftovers.join(' '));
-  assert.ok(leftovers[0].startsWith('mixdog-test-output-'));
+  assert.ok(leftovers[0].startsWith('cactuscode-test-output-'));
   assert.equal(logPath, join(tempRoot, leftovers[0], 'full.log'));
   assert.match(await readFile(logPath, 'utf8'), /red failure/);
 });
@@ -564,18 +564,18 @@ test('scratch and failure dirs are removed when the runner itself throws, and th
   const corrupt = `
     import { appendFileSync } from 'node:fs';
     import test from 'node:test';
-    test('corrupts the failure records', () => appendFileSync(process.env.MIXDOG_TEST_FAILURE_RECORDS, 'not json\\n'));
+    test('corrupts the failure records', () => appendFileSync(process.env.CACTUSCODE_TEST_FAILURE_RECORDS, 'not json\\n'));
   `;
   const { result, leftovers } = await runInTempRoot(t, { 'corrupt.test.mjs': corrupt }, ['corrupt.test.mjs']);
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /SyntaxError/);
   assert.equal(leftovers.length, 1, leftovers.join(' '));
-  assert.ok(leftovers[0].startsWith('mixdog-test-output-'));
+  assert.ok(leftovers[0].startsWith('cactuscode-test-output-'));
 });
 
 test('the start-of-run prune removes old leftovers of every runner prefix and spares fresh and unrelated dirs', async (t) => {
   const cwd = await fixture(t, { 'green.test.mjs': GREEN });
-  const tempRoot = await mkdtemp(join(tmpdir(), 'mixdog-test-runner-temp-'));
+  const tempRoot = await mkdtemp(join(tmpdir(), 'cactuscode-test-runner-temp-'));
   t.after(() => rm(tempRoot, { recursive: true, force: true }));
   const old = new Date(Date.now() - 4 * 24 * 60 * 60 * 1000);
   const keep = [];
@@ -625,7 +625,7 @@ test('--test-concurrency consumes its value in both forms and still beats the en
   assert.deepEqual(parseArgs(['--test-concurrency', '3', 'src/lib']).filters, ['src/lib']);
   assert.throws(() => parseArgs(['--test-concurrency']), { message: '--test-concurrency requires a value' });
   const { nodeArgs } = parseArgs(['--test-concurrency', '3']);
-  assert.equal(testConcurrencyArg(nodeArgs, { MIXDOG_TEST_CONCURRENCY: '8' }), null);
+  assert.equal(testConcurrencyArg(nodeArgs, { CACTUSCODE_TEST_CONCURRENCY: '8' }), null);
 });
 
 test('a non-zero exit with no failed test is reported as a failed run, not "0 failed"', async () => {

@@ -188,7 +188,7 @@ export function fullPageOutputSize(width: number, height: number): { width: numb
 }
 
 export const FULL_PAGE_LAYOUT_PREPARE = `(() => {
-  if (window.__mixdogFullPageLayout) return 0;
+  if (window.__cactuscodeFullPageLayout) return 0;
   const changed = [];
   const root = document.body || document.documentElement;
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
@@ -204,14 +204,14 @@ export const FULL_PAGE_LAYOUT_PREPARE = `(() => {
     });
     node.style.setProperty('position', position === 'fixed' ? 'absolute' : 'relative', 'important');
   }
-  window.__mixdogFullPageLayout = changed;
+  window.__cactuscodeFullPageLayout = changed;
   return changed.length;
 })()`;
 
 export const FULL_PAGE_LAYOUT_RESTORE = `(() => {
-  const changed = window.__mixdogFullPageLayout;
+  const changed = window.__cactuscodeFullPageLayout;
   if (!changed) return 0;
-  delete window.__mixdogFullPageLayout;
+  delete window.__cactuscodeFullPageLayout;
   for (const entry of changed) {
     if (entry.value) entry.node.style.setProperty('position', entry.value, entry.priority);
     else entry.node.style.removeProperty('position');

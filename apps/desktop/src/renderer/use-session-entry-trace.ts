@@ -23,7 +23,7 @@ export function SessionEntryRegistration({
   visit: number;
 }) {
   useLayoutEffect(() => {
-    if (window.mixdogDesktop?.rendererDiagnostic) return beginSessionEntry(sessionId, pane, visit);
+    if (window.cactuscodeDesktop?.rendererDiagnostic) return beginSessionEntry(sessionId, pane, visit);
   }, [sessionId, pane, visit]);
   return null;
 }
@@ -38,7 +38,7 @@ export function useSessionEntryTrace(
 ): void {
   const pane = useReaderPane();
   const onScreen = useEntryOnScreen();
-  const active = useSurfaceActive() && onScreen && Boolean(sessionId && window.mixdogDesktop?.rendererDiagnostic);
+  const active = useSurfaceActive() && onScreen && Boolean(sessionId && window.cactuscodeDesktop?.rendererDiagnostic);
   useLayoutEffect(() => {
     if (active) return beginSessionEntry(sessionId, pane, visit);
   }, [active, sessionId, pane, visit]);

@@ -25,7 +25,7 @@ const {
 } = await import('./profile-import-history.ts');
 
 function tempDir(t) {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-history-cache-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-history-cache-'));
   t.after(() => {
     clearImportedHistoryCacheForTesting();
     rmSync(dir, { recursive: true, force: true });

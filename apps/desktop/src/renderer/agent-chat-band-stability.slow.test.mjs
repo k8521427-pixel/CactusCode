@@ -83,7 +83,7 @@ async function measured(t, { width, phone }) {
   page.on('pageerror', (error) => errors.push(error.stack.split('\n').slice(0, 4).join(' <- ')));
   await page.setViewport({ width, height: 700 });
   await page.setContent(
-    `<!doctype html><html ${phone ? 'data-mixdog-mobile-tabs' : ''}><head></head><body><div class="app-shell"><div class="desktop-body"><main class="workspace"><div id="root" style="display:contents"></div></main></div></div></body></html>`
+    `<!doctype html><html ${phone ? 'data-cactuscode-mobile-tabs' : ''}><head></head><body><div class="app-shell"><div class="desktop-body"><main class="workspace"><div id="root" style="display:contents"></div></main></div></div></body></html>`
   );
   await page.addStyleTag({ content: styles.outputFiles[0].text });
   const chatCss = bundle.outputFiles.find((file) => file.path.endsWith('.css'));

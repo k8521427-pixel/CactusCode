@@ -109,7 +109,7 @@ test('a wheel releases follow only through the scroll its vertical upward notch 
 test('a release is recorded where the scroll that let go took the view, with the input behind it', async () => {
   const harness = await tailHarness('release-record');
   const lines = [];
-  window.mixdogDesktop = { perfLog: (line) => lines.push(line) };
+  window.cactuscodeDesktop = { perfLog: (line) => lines.push(line) };
   try {
     harness.wheel({ deltaY: -100 });
     await harness.scroll(1900);
@@ -119,7 +119,7 @@ test('a release is recorded where the scroll that let go took the view, with the
       ['transcript-follow-release reason=scroll input=wheel top=1900 delta=-100 distance=100']
     );
   } finally {
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
     await harness.dispose();
   }
 });

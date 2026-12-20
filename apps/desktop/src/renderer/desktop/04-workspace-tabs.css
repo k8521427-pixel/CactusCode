@@ -401,10 +401,10 @@
   color: color-mix(in srgb, var(--mx-text) 83%, transparent);
 }
 /* On paper the same wash needs a little more ink to read. */
-:root[data-mixdog-theme="light"] .pane-cell .workspace-tab.active:not(.drop-target-right)::before {
+:root[data-cactuscode-theme="light"] .pane-cell .workspace-tab.active:not(.drop-target-right)::before {
   background: color-mix(in srgb, var(--mx-text) 10%, transparent);
 }
-:root[data-mixdog-theme="light"]
+:root[data-cactuscode-theme="light"]
   .pane-split
   .workspace-tabs-shell[data-focused="false"]
   .workspace-tab.active:not(.drop-target-right)::before {

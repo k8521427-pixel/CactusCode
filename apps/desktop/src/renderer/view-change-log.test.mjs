@@ -17,13 +17,13 @@ import {
  *  `clickLink` a session link clicked in the page. */
 async function mountNavigation(t, first, open = []) {
   const { dom } = installTestDom(null, {
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
     expose: ['navigator', 'HTMLElement', 'Event', 'CustomEvent'],
   });
   const lines = [];
   let notify;
   let link;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     rendererDiagnostic: (line) => lines.push(line),
     onNotificationOpenSession: (listener) => {
       notify = listener;
@@ -60,7 +60,7 @@ async function mountNavigation(t, first, open = []) {
   await act(async () => root.render(React.createElement(Harness)));
   t.after(async () => {
     await act(async () => root.unmount());
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   });
   return {
     lines,
@@ -69,7 +69,7 @@ async function mountNavigation(t, first, open = []) {
     link: (id) => act(async () => link(id)),
     clickLink: (id) =>
       act(async () =>
-        window.dispatchEvent(new window.CustomEvent('mixdog:open-session-link', { detail: { sessionId: id } }))
+        window.dispatchEvent(new window.CustomEvent('cactuscode:open-session-link', { detail: { sessionId: id } }))
       ),
   };
 }
@@ -101,8 +101,8 @@ test('two file tabs are told apart by a digest, and no path or title text reache
   assert.notEqual(notes, plan);
   for (const label of [notes, plan]) assert.match(label, /^file:[0-9a-f]{8}$/);
   const lines = [];
-  window.mixdogDesktop = { rendererDiagnostic: (line) => lines.push(line) };
-  t.after(() => delete window.mixdogDesktop);
+  window.cactuscodeDesktop = { rendererDiagnostic: (line) => lines.push(line) };
+  t.after(() => delete window.cactuscodeDesktop);
   logViewChange('link-open', plan, notes);
   assert.deepEqual(
     lines,
@@ -133,10 +133,10 @@ test('two file tabs are told apart by a digest, and no path or title text reache
 });
 
 test('every change of the shown tab is observed with the inputs before it and the code that made it', (t) => {
-  const { dom } = installTestDom(null, { jsdom: { url: 'https://mixdog.test/' } });
+  const { dom } = installTestDom(null, { jsdom: { url: 'https://cactuscode.test/' } });
   const lines = [];
-  window.mixdogDesktop = { rendererDiagnostic: (line) => lines.push(line) };
-  t.after(() => delete window.mixdogDesktop);
+  window.cactuscodeDesktop = { rendererDiagnostic: (line) => lines.push(line) };
+  t.after(() => delete window.cactuscodeDesktop);
   logViewObserved('session:lead-dev', 'session:lead-dev');
   assert.deepEqual(lines, [], 'the same tab is no change');
   logViewObserved('session:room-planning', 'session:lead-dev');

@@ -1,5 +1,5 @@
 // The relay as a process for the phone's end-to-end tests: the Node relay (`node apps/relay/server.mjs`) or the Rust relay (the
-// `mixdog-relay` binary built from this tree), each on port 0 with a scratch DATA_DIR, the port read from the listening line.
+// `cactuscode-relay` binary built from this tree), each on port 0 with a scratch DATA_DIR, the port read from the listening line.
 import { execFileSync, spawn, type ChildProcess } from 'node:child_process';
 import {
   copyFileSync,
@@ -43,7 +43,7 @@ const root = resolve(fileURLToPath(new URL('../../../../', import.meta.url)));
 const nodeServer = join(root, 'apps', 'relay', 'server.mjs');
 const START_LIMIT_MS = 30_000;
 const STOP_LIMIT_MS = 10_000;
-const GATE_SCRIPT = 'C:\\mixdog-build\\tools\\cargo-gate.ps1';
+const GATE_SCRIPT = 'C:\\cactuscode-build\\tools\\cargo-gate.ps1';
 
 /** The folder this PC's build gate keeps every checkout's build folder in (the gate says where). */
 function gatePool(repoRoot: string): string | null {
@@ -55,14 +55,14 @@ function gatePool(repoRoot: string): string | null {
   });
   return dirname((JSON.parse(placement) as { Target: string }).Target);
 }
-const RELAY_CRATES = ['mixdog-relay', 'mixdog-js', 'mixdog-fsio', 'mixdog-rt', 'mixdog-workspace-hack'] as const;
+const RELAY_CRATES = ['cactuscode-relay', 'cactuscode-js', 'cactuscode-fsio', 'cactuscode-rt', 'cactuscode-workspace-hack'] as const;
 const IGNORED_DIRS = new Set(['tests', 'target', 'node_modules']);
 
 function cargoFix(platform: NodeJS.Platform): string {
   if (platform === 'win32' && existsSync(GATE_SCRIPT)) {
-    return `${GATE_SCRIPT} build -p mixdog-relay (run in native/core)`;
+    return `${GATE_SCRIPT} build -p cactuscode-relay (run in native/core)`;
   }
-  return 'cargo build -p mixdog-relay (run in native/core)';
+  return 'cargo build -p cactuscode-relay (run in native/core)';
 }
 
 /** Whether the Node relay is in this tree (its deletion task removes it). */
@@ -132,7 +132,7 @@ function foreignCheckoutSource(binary: string, repoRoot: string, platform: NodeJ
 }
 
 /**
- * The up-to-date `mixdog-relay` binary for this checkout (preferring a dev `debug` build over `release`, and checking the Windows
+ * The up-to-date `cactuscode-relay` binary for this checkout (preferring a dev `debug` build over `release`, and checking the Windows
  * cargo-gate target pool alongside `CARGO_TARGET_DIR` and `native/core/target`). Refuses binaries older than the relay sources or
  * built from another checkout so tests never run against a stale binary.
  */
@@ -141,7 +141,7 @@ export function rustRelayBinary(options: RustRelayBinaryOptions = {}): string {
   const env = options.env ?? process.env;
   const platform = options.platform ?? process.platform;
   const gatePoolRoot = options.gatePoolRoot ?? (platform === 'win32' ? gatePool(repoRoot) : null);
-  const exe = platform === 'win32' ? 'mixdog-relay.exe' : 'mixdog-relay';
+  const exe = platform === 'win32' ? 'cactuscode-relay.exe' : 'cactuscode-relay';
   const targets = [
     ...new Set(
       [
@@ -224,7 +224,7 @@ function relayCommand(
 }
 
 export async function startRelay(runtime: RelayRuntime, options: StartRelayOptions = {}): Promise<RelayProcess> {
-  const scratch = mkdtempSync(join(tmpdir(), `mixdog-relay-${runtime}-`));
+  const scratch = mkdtempSync(join(tmpdir(), `cactuscode-relay-${runtime}-`));
   const dataDir = join(scratch, 'data');
   mkdirSync(dataDir);
   const { program, args } = relayCommand(runtime, scratch, options);

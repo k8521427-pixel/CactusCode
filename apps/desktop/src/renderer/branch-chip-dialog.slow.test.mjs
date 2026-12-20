@@ -24,7 +24,7 @@ test('branch name popup keeps keyboard focus and never submits the chat composer
           mergeTarget: 'main', revision: 3, transition: { state: 'idle', txId: null },
         };
         window.prompt = () => { throw new Error('Native prompt must not be used'); };
-        window.mixdogDesktop = {
+        window.cactuscodeDesktop = {
           rendererDiagnostic() {},
           async invokeCapability(request) {
             if (request.capability === 'getBranchMenu') {
@@ -170,7 +170,7 @@ const LIST_HARNESS = `
     occupancy: [{ branch: 'main', kind: 'current' }],
     retainedWorktree: null,
   });
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     rendererDiagnostic() {},
     async gitStatus() { return null; },
     async invokeCapability(request) {
@@ -194,7 +194,7 @@ const LIST_HARNESS = `
   }
   // Mounts one host in \`language\` and opens its list; resolves to the list's root.
   window.openList = async (host, language, top = 20) => {
-    window.process.env.MIXDOG_UI_LANGUAGE = language;
+    window.process.env.CACTUSCODE_UI_LANGUAGE = language;
     await initUiLanguage();
     clearBranchSegmentCache();
     root ??= createRoot(document.getElementById('root'));

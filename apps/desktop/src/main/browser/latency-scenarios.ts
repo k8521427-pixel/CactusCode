@@ -165,12 +165,12 @@ const listen = (server: Server, host: string): Promise<number> =>
  * The latency gate's scenarios, run with Electron as the host role and the core's engine driving the browser. Every call is
  * one `browser` tool call through the engine hook with its own `turn_id`; a row per call goes to `emit` with the client time,
  * the host requests the core made and, for a `type`, the engine events it caused. The core's own `commandMs` comes from its
- * `browser_timing` rows (the core is started with `MIXDOG_AGENT_TRACE_TIMING`), joined by `turnId` by the gate script.
- * `MIXDOG_LATENCY_GATE_REPS` and `MIXDOG_LATENCY_GATE_WARMUP` set the repetitions (default 10 and 1).
+ * `browser_timing` rows (the core is started with `CACTUSCODE_AGENT_TRACE_TIMING`), joined by `turnId` by the gate script.
+ * `CACTUSCODE_LATENCY_GATE_REPS` and `CACTUSCODE_LATENCY_GATE_WARMUP` set the repetitions (default 10 and 1).
  */
 export async function runBrowserEngineLatencyGate(harness: CoreHarness, emit: (line: string) => void): Promise<void> {
-  const reps = Math.max(1, Number(process.env.MIXDOG_LATENCY_GATE_REPS) || 10);
-  const warmups = Math.max(0, Number(process.env.MIXDOG_LATENCY_GATE_WARMUP ?? 1) || 0);
+  const reps = Math.max(1, Number(process.env.CACTUSCODE_LATENCY_GATE_REPS) || 10);
+  const warmups = Math.max(0, Number(process.env.CACTUSCODE_LATENCY_GATE_WARMUP ?? 1) || 0);
 
   // `search` fetches on every key, `spa` rewrites its URL and re-renders, `frames` holds a cross-origin frame (the second
   // server is another origin: 127.0.0.2).

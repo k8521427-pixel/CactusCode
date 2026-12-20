@@ -41,7 +41,7 @@ test("first paint hold: only the page's first peer is held, a reconnect's peer n
   assert.ok(first, 'the first peer is held');
   assert.equal(await settledState(first), 'pending');
   assert.equal(hold(), undefined, 'the second peer (a reconnect) is not held');
-  win.dispatchEvent(new Event('mixdog:shell-painted'));
+  win.dispatchEvent(new Event('cactuscode:shell-painted'));
   await first;
   assert.equal(hold(), undefined, 'nor after the first settled');
 });
@@ -59,7 +59,7 @@ test('first paint hold: releases at once when the page becomes hidden, and drops
 
 test('first paint hold: a page already hidden or already painted is not held', async () => {
   await createFirstPaintHold(target(), target({ visibilityState: 'hidden' }))();
-  await createFirstPaintHold(target({ __mixdogShellPainted: true }), target({ visibilityState: 'visible' }))();
+  await createFirstPaintHold(target({ __cactuscodeShellPainted: true }), target({ visibilityState: 'visible' }))();
 });
 
 test("first paint hold: the startup restore does not hold the offer; the shell's first painted frame releases it", async () => {
@@ -69,10 +69,10 @@ test("first paint hold: the startup restore does not hold the offer; the shell's
   announceShellPainted(win);
   frame();
   assert.equal(await settledState(first), 'pending', 'the frame that paints the committed shell is not past yet');
-  win.dispatchEvent(new Event('mixdog:startup-settled'));
+  win.dispatchEvent(new Event('cactuscode:startup-settled'));
   assert.equal(await settledState(first), 'pending', "the first screen's data is not what the hold waits for");
   frame();
   await first;
-  assert.equal(win.__mixdogShellPainted, true, 'a later first peer finds the shell painted');
+  assert.equal(win.__cactuscodeShellPainted, true, 'a later first peer finds the shell painted');
   assert.equal(win.listeners + doc.listeners, 0, 'nothing stays armed after the release');
 });

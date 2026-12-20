@@ -155,7 +155,7 @@ function ImportItemRow({
 }
 
 export function BrowserImportDialog({ open, onClose, layer = 'pane' }: BrowserImportDialogProps) {
-  const desktopApi = window.mixdogDesktop;
+  const desktopApi = window.cactuscodeDesktop;
   const dialogRef = useRef<HTMLElement | null>(null);
   const busyRef = useRef(false);
   const activeJobRef = useRef('');

@@ -13,7 +13,7 @@ const SESSION = 's1';
 
 /** A session showing a.html (v1, two kept versions) and b.html (v2, the one shown), then a turn that has done `work`. */
 async function during(work) {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-held-commands-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-held-commands-')));
   const cwd = join(root, 'project');
   mkdirSync(join(cwd, 'site'), { recursive: true });
   const page = join(cwd, 'site', 'a.html');

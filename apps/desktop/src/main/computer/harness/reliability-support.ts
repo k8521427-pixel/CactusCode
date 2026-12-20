@@ -5,7 +5,7 @@ import { app, type BrowserWindow } from 'electron';
 import { createPolling } from '../../host-harness-poll';
 import { compileNativeTextFixture } from './reliability-fixtures';
 
-const configuredDirectory = process.env.MIXDOG_RELIABILITY_DIRECTORY;
+const configuredDirectory = process.env.CACTUSCODE_RELIABILITY_DIRECTORY;
 if (!configuredDirectory || !isAbsolute(configuredDirectory))
   throw new Error('an explicit fixture directory is required');
 export const directory = configuredDirectory;

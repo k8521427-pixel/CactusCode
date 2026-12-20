@@ -135,7 +135,7 @@ function Use-DeployClaimMutex {
         $digest = [BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($Path.ToLowerInvariant())))
     }
     finally { $sha.Dispose() }
-    $mutex = [Threading.Mutex]::new($false, 'Local\mixdog-deploy-claim-' + $digest.Replace('-', '').Substring(0, 16))
+    $mutex = [Threading.Mutex]::new($false, 'Local\cactuscode-deploy-claim-' + $digest.Replace('-', '').Substring(0, 16))
     $owned = $false
     try {
         try { $owned = $mutex.WaitOne() } catch [Threading.AbandonedMutexException] { $owned = $true }

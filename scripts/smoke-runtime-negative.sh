@@ -5,7 +5,7 @@
 # stale-cache version-skew detection.
 #
 # Env: TAG=runtime-v0.4.0 OS=linux|darwin ARCH=x64|arm64
-#      RUNTIME_RELEASE_REPOSITORY — override repo (default tribgames/mixdog)
+#      RUNTIME_RELEASE_REPOSITORY — override repo (default k8521427-pixel/CactusCode)
 #      RUNTIME_SMOKE_INPUT — use the staged tarball and sidecar instead of the public URL
 #      RUNTIME_SMOKE_OUTPUT — retain the exact pair that passed, for release recovery
 
@@ -17,9 +17,9 @@ ARCH="${ARCH:-$(uname -m | sed 's/x86_64/x64/')}"
 PG_VER="16.4"
 PGVECTOR_VER="0.8.2"
 
-RELEASE_REPO="${RUNTIME_RELEASE_REPOSITORY:-tribgames/mixdog}"
+RELEASE_REPO="${RUNTIME_RELEASE_REPOSITORY:-k8521427-pixel/CactusCode}"
 PLATFORM="${OS}-${ARCH}"
-ASSET="mixdog-runtime-${OS}-${ARCH}-pg${PG_VER}-pgvector${PGVECTOR_VER}.tar.gz"
+ASSET="cactuscode-runtime-${OS}-${ARCH}-pg${PG_VER}-pgvector${PGVECTOR_VER}.tar.gz"
 URL="https://github.com/${RELEASE_REPO}/releases/download/${TAG}/${ASSET}"
 
 WORK="$(mktemp -d)"

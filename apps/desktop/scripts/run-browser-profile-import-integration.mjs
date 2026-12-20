@@ -8,7 +8,7 @@ import {
   withTempWorkspace,
 } from './electron-harness.mjs';
 
-await withTempWorkspace('mixdog-browser-profile-import-integration-', async (staging) => {
+await withTempWorkspace('cactuscode-browser-profile-import-integration-', async (staging) => {
   const output = join(staging, 'browser-profile-import-integration.mjs');
   await bundleElectronEntry({
     entry: new URL('../src/main/browser/profile-import.integration.ts', import.meta.url),
@@ -17,7 +17,7 @@ await withTempWorkspace('mixdog-browser-profile-import-integration-', async (sta
     sourcemap: 'inline',
   });
   const env = electronProcessEnv({
-    MIXDOG_BROWSER_PROFILE_IMPORT_TEST_ROOT: join(staging, 'profile'),
+    CACTUSCODE_BROWSER_PROFILE_IMPORT_TEST_ROOT: join(staging, 'profile'),
   });
   const child = spawnElectron(output, { env });
   const exitCode = await waitForChildExit(child, {

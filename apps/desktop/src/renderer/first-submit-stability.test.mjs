@@ -130,14 +130,14 @@ test('a populated boot preview parses while hidden and holds reveal until the au
   const pane = await installPhonePaneDom(t, { mobile: false });
   await (await import('./markdown-body-loader.ts')).preloadMarkdownBody();
   const doc = pane.dom.window.document;
-  pane.dom.window.mixdogDesktop = {
+  pane.dom.window.cactuscodeDesktop = {
     prefetchSession: () => new Promise(() => {}),
     invokeCapability: async () => ({
       value: { supported: true, authoritative: true, snapshotKind: 'worktree', patch: '', files: [], agents: [] },
     }),
   };
   t.after(() => {
-    delete pane.dom.window.mixdogDesktop;
+    delete pane.dom.window.cactuscodeDesktop;
   });
   const runFrames = () =>
     act(async () => {
@@ -199,7 +199,7 @@ async function handOverToRowlessLane(t, sid, lane, bridge, { scrolledUp = false 
   const pane = await installPhonePaneDom(t, { mobile: false });
   await (await import('./markdown-body-loader.ts')).preloadMarkdownBody();
   const doc = pane.dom.window.document;
-  pane.dom.window.mixdogDesktop = {
+  pane.dom.window.cactuscodeDesktop = {
     // The lane read names no size and is never answered: only a read of older rows is.
     prefetchSession: (_id, limit) =>
       typeof limit === 'number' && bridge.page ? bridge.page(limit) : new Promise(() => {}),
@@ -209,7 +209,7 @@ async function handOverToRowlessLane(t, sid, lane, bridge, { scrolledUp = false 
     }),
   };
   t.after(() => {
-    delete pane.dom.window.mixdogDesktop;
+    delete pane.dom.window.cactuscodeDesktop;
   });
   const runFrames = () =>
     act(async () => {

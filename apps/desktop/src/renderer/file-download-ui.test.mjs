@@ -41,8 +41,8 @@ function refusingDownloads({ available = true } = {}) {
 
 function setup(t, api = {}) {
   const view = installTestDom(t, { rootId: 'root' });
-  view.window.mixdogRemoteServer = 'https://relay.test';
-  view.window.mixdogDesktop = api;
+  view.window.cactuscodeRemoteServer = 'https://relay.test';
+  view.window.cactuscodeDesktop = api;
   const toasts = [];
   view.window.addEventListener(DESKTOP_TOAST_EVENT, (event) => toasts.push(event.detail.text));
   const doc = view.document;
@@ -136,10 +136,10 @@ test('the link menu offers Download / Share, disabled with the reason on an old 
   const item = f.doc.querySelector('[data-action-id="download"]');
   assert.equal(item.textContent, 'Download / Share');
   assert.equal(item.disabled, true);
-  assert.equal(item.title, 'Update Mixdog on the PC to download its files.');
+  assert.equal(item.title, 'Update CactusCode on the PC to download its files.');
   // A tap reports the same reason instead of a dead end, and asks nothing.
   await f.click(f.doc.querySelector('a'));
-  assert.deepEqual(f.toasts, ['Update Mixdog on the PC to download its files.']);
+  assert.deepEqual(f.toasts, ['Update CactusCode on the PC to download its files.']);
   assert.deepEqual(host.requests, []);
   assert.equal(f.panel(), null);
 });
@@ -193,10 +193,10 @@ test('generated media downloads its asset; an old host disables the action with 
   await f.render(withContexts(React.createElement(TranscriptArtifacts, { items: [mediaItem] })));
   const blocked = f.button('Download / Share');
   assert.equal(blocked.getAttribute('aria-disabled'), 'true');
-  assert.equal(blocked.dataset.tooltip, 'Update Mixdog on the PC to download its files.');
+  assert.equal(blocked.dataset.tooltip, 'Update CactusCode on the PC to download its files.');
   await f.click(blocked);
   assert.equal(host.requests.length, 1, 'nothing was asked of the old host');
-  assert.deepEqual(f.toasts, ['Update Mixdog on the PC to download its files.']);
+  assert.deepEqual(f.toasts, ['Update CactusCode on the PC to download its files.']);
 });
 
 /** A scripted environment for the panel itself. */

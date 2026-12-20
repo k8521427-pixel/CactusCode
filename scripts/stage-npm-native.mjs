@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-// Lays out the npm packages that carry the native programs of mixdog (scripts/npm-platforms.mjs says which and why):
+// Lays out the npm packages that carry the native programs of cactuscode (scripts/npm-platforms.mjs says which and why):
 //   node scripts/stage-npm-native.mjs --from <folder with built programs> [--from <another>] --platform <p> --arch <a> --out <folder>
-//     writes <out>/mixdog-<platform>-<arch>/ : package.json (name, the release version, os, cpu), and in bin/ the programs
-//     mixdog, mixdogd and mixdog-askpass (each found in one of the --from folders) and assets/templates/ with the Office
-//     templates the core reads beside mixdogd. `js-runtime.json` is not staged: it names the package root and the ONNX
+//     writes <out>/cactuscode-<platform>-<arch>/ : package.json (name, the release version, os, cpu), and in bin/ the programs
+//     cactuscode, cactusd and cactuscode-askpass (each found in one of the --from folders) and assets/templates/ with the Office
+//     templates the core reads beside cactusd. `js-runtime.json` is not staged: it names the package root and the ONNX
 //     Runtime library of the install, which only the install knows (bin/native-layout.mjs writes it).
 //   node scripts/stage-npm-native.mjs --artifacts <folder> --out <folder>
-//     the same for every platform, from the artifacts of mixdogd-build.yml downloaded side by side:
-//     <folder>/mixdogd-<target>/{mixdogd,mixdog-askpass} and <folder>/mixdog-entry-<target>/mixdog for each target.
+//     the same for every platform, from the artifacts of cactusd-build.yml downloaded side by side:
+//     <folder>/cactusd-<target>/{cactusd,cactuscode-askpass} and <folder>/cactuscode-entry-<target>/cactuscode for each target.
 //   node scripts/stage-npm-native.mjs --lock-optional-dependencies
 //     rewrites optionalDependencies of the root package.json to every platform package at its own version. The committed
 //     package.json carries none: `npm ci` would look for packages that do not exist until the release publishes them. The
@@ -34,7 +34,7 @@ export function platformManifest({ key, version, root }) {
   return {
     name: platformPackageName(key),
     version,
-    description: `The native programs of mixdog for ${key}. Install mixdog, not this package.`,
+    description: `The native programs of cactuscode for ${key}. Install cactuscode, not this package.`,
     license: root.license,
     repository: root.repository,
     homepage: root.homepage,
@@ -91,7 +91,7 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
       process.exit(2);
     }
     for (const { platform, arch, target } of PLATFORMS) {
-      const from = [join(artifacts, `mixdogd-${target}`), join(artifacts, `mixdog-entry-${target}`)];
+      const from = [join(artifacts, `cactusd-${target}`), join(artifacts, `cactuscode-entry-${target}`)];
       process.stdout.write(
         `${await stageNpmNative({ from, out: resolve(out), platform, arch, version: one('--version') })}\n`
       );

@@ -11,7 +11,7 @@ const validCommit = (value) => typeof value === 'string' && /^[0-9a-f]{40}$/.tes
 export function recordRelayArtifact({ folder, target, sourceCommit }) {
   if (!validCommit(sourceCommit)) throw new Error('A full checked-out Git commit is required.');
   if (!/^(x86_64|aarch64)-unknown-linux-gnu$/.test(target)) throw new Error('Unsupported relay target.');
-  const info = { schema: 1, sourceCommit, target, binarySha256: digest(join(folder, 'mixdog-relay')) };
+  const info = { schema: 1, sourceCommit, target, binarySha256: digest(join(folder, 'cactuscode-relay')) };
   writeFileSync(join(folder, RELAY_BUILD_INFO), `${JSON.stringify(info, null, 2)}\n`);
   return info;
 }
@@ -30,7 +30,7 @@ export function recordLocalRelayArtifact({ folder, target, sourceCommit, sourceF
     sourceCommit,
     sourceFingerprint,
     target,
-    binarySha256: digest(join(folder, 'mixdog-relay')),
+    binarySha256: digest(join(folder, 'cactuscode-relay')),
   };
   writeFileSync(join(folder, RELAY_BUILD_INFO), `${JSON.stringify(info, null, 2)}\n`);
   return info;
@@ -47,7 +47,7 @@ export function verifyLocalRelayArtifact({ folder, target }) {
     !/^[0-9a-f]{64}$/.test(info.sourceFingerprint ?? '')
   )
     throw new Error('Not the provenance of a local relay build for the requested target.');
-  if (typeof info.binarySha256 !== 'string' || info.binarySha256 !== digest(join(folder, 'mixdog-relay')))
+  if (typeof info.binarySha256 !== 'string' || info.binarySha256 !== digest(join(folder, 'cactuscode-relay')))
     throw new Error('Relay binary differs from its build provenance.');
   return info;
 }
@@ -60,7 +60,7 @@ export function verifyRelayArtifact({ folder, target }) {
   if (
     typeof info.binarySha256 !== 'string' ||
     !/^[0-9a-f]{64}$/.test(info.binarySha256) ||
-    info.binarySha256 !== digest(join(folder, 'mixdog-relay'))
+    info.binarySha256 !== digest(join(folder, 'cactuscode-relay'))
   )
     throw new Error('Relay binary differs from its build provenance.');
   return info.sourceCommit;

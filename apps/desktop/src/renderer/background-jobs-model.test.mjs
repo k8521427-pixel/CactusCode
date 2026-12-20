@@ -151,7 +151,7 @@ test('a count-only stub or missing pool is no listing and does not prune; a real
   const { agentPoolStore, startAgentPool } = await import('./agent-activity-model.ts');
   const { dismissFinishedAgentRows } = await import('./agent-dismiss.ts');
   const { sectionStoreFor } = await import('./section-store.ts');
-  const store = new Map([['mixdog.dismissedShellJobs.lead', JSON.stringify(['agent:old@1', 'shell:x'])]]);
+  const store = new Map([['cactuscode.dismissedShellJobs.lead', JSON.stringify(['agent:old@1', 'shell:x'])]]);
   globalThis.localStorage = {
     getItem: (key) => store.get(key) ?? null,
     setItem: (key, value) => store.set(key, value),
@@ -166,7 +166,7 @@ test('a count-only stub or missing pool is no listing and does not prune; a real
   const entry = (value) => ({ section: 'agentPool', key: null, revision: 2, value });
   const load = async (entries) => {
     const host = hostWith(entries);
-    globalThis.window = { mixdogDesktop: host };
+    globalThis.window = { cactuscodeDesktop: host };
     await sectionStoreFor(host).ready();
     startAgentPool(agentPoolStore(host));
     await sectionStoreFor(host).ready();
@@ -273,7 +273,7 @@ const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 function withDismissStore(seed, body) {
   const store = new Map(
-    Object.entries(seed).map(([owner, keys]) => [`mixdog.dismissedShellJobs.${owner}`, JSON.stringify(keys)])
+    Object.entries(seed).map(([owner, keys]) => [`cactuscode.dismissedShellJobs.${owner}`, JSON.stringify(keys)])
   );
   globalThis.localStorage = {
     getItem: (key) => store.get(key) ?? null,
@@ -292,7 +292,7 @@ test('a stub after an inline [] keeps the [] shown, but it is no listing until t
   withDismissStore({ lead: ['agent:old@1'] }, async () => {
     const { dismissFinishedAgentRows } = await import('./agent-dismiss.ts');
     const { host, pool, reads } = await poolHost([poolEntry(2, [])]);
-    globalThis.window = { mixdogDesktop: host };
+    globalThis.window = { cactuscodeDesktop: host };
     assert.deepEqual(pool.getListing(), []);
     pushPool(host, poolEntry(3, null));
     assert.deepEqual(pool.getSnapshot(), []);
@@ -310,7 +310,7 @@ test('a failed stub read leaves the cached rows shown and no listing', () =>
     const { dismissFinishedAgentRows } = await import('./agent-dismiss.ts');
     const cached = [{ sessionId: 'c1', ownerSessionId: 'lead', agent: 'worker', settledAt: 5 }];
     const { host, pool, reads } = await poolHost([poolEntry(2, cached)]);
-    globalThis.window = { mixdogDesktop: host };
+    globalThis.window = { cactuscodeDesktop: host };
     pushPool(host, poolEntry(3, null));
     reads.at(-1).reject(new Error('list failed'));
     await tick();
@@ -352,7 +352,7 @@ test('a cleared child that runs again is shown while it runs and after it settle
     const child = { sessionId: 'c1', ownerSessionId: 'lead', agent: 'worker', status: 'idle', stage: 'idle' };
     const settled = { ...child, settledAt: 4 };
     const { host, pool } = await poolHost([poolEntry(2, [settled])]);
-    globalThis.window = { mixdogDesktop: host };
+    globalThis.window = { cactuscodeDesktop: host };
     const shown = () => withoutDismissedAgentRows(pool.getSnapshot()).map((row) => row.sessionId);
     assert.equal(dismissFinishedAgentRows([settled]), 1);
     assert.deepEqual(shown(), []);
@@ -378,7 +378,7 @@ test('a cleared child the listing leaves out for a while stays cleared when it c
       settledAt: 4,
     };
     const { host, pool } = await poolHost([poolEntry(2, [child])]);
-    globalThis.window = { mixdogDesktop: host };
+    globalThis.window = { cactuscodeDesktop: host };
     assert.equal(dismissFinishedAgentRows([child]), 1);
     pushPool(host, poolEntry(3, []));
     assert.deepEqual(pool.getListing(), []);
@@ -392,7 +392,7 @@ test('a dismissal made while a cleared child runs keeps its cleared outcome; a n
     const { dismissFinishedAgentRows, hostDismissListing } = await import('./agent-dismiss.ts');
     const child = { sessionId: 'c1', ownerSessionId: 'lead', agent: 'worker', status: 'idle', stage: 'idle' };
     const { host } = await poolHost([poolEntry(2, [{ ...child, settledAt: 4 }])]);
-    globalThis.window = { mixdogDesktop: host };
+    globalThis.window = { cactuscodeDesktop: host };
     assert.equal(dismissFinishedAgentRows([{ ...child, settledAt: 4 }]), 1);
     pushPool(host, poolEntry(3, [{ ...child, status: 'running', stage: 'running', settledAt: null }]));
     dismissShellJobs('lead', ['shell:a'], hostDismissListing('lead', new Set(['shell:a'])));

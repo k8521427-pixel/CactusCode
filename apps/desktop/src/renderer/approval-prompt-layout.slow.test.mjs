@@ -23,7 +23,7 @@ const PAGE = `
   import { ApprovalPrompt, ApprovalPreviewRow } from './approval-prompt.tsx';
   import { ApprovalPendingChip } from './ApprovalCard.tsx';
   import { PixelIcon } from './pixel-icon.tsx';
-  window.mixdogDesktop = new Proxy({}, {
+  window.cactuscodeDesktop = new Proxy({}, {
     // No \`sections\`: a window without the section source gets no section store (a function there is read as a source).
     get: (_, name) => (name === 'sections' ? undefined : String(name).startsWith('subscribe') ? () => () => {} : async () => []),
   });
@@ -448,7 +448,7 @@ async function page(_t, { phone = false } = {}) {
   const tab = sharedTab;
   await tab.bringToFront();
   await tab.setViewport({ width: 800, height: 600 });
-  const shell = phone ? '<html data-mixdog-mobile-tabs><head><style>' : '<html><head><style>';
+  const shell = phone ? '<html data-cactuscode-mobile-tabs><head><style>' : '<html><head><style>';
   const root = phone
     ? '<section class="conversation" id="root" style="display:flex;flex-direction:column;height:100vh"></section>'
     : '<div id="root"></div>';
@@ -712,8 +712,8 @@ test('the trimmed card: the neutral island edge, no text lines under it, the sco
   await tab.setViewport({ width: 1400, height: 900 });
   for (const theme of ['dark', 'light']) {
     await tab.evaluate((name) => {
-      if (name === 'light') document.documentElement.setAttribute('data-mixdog-theme', 'light');
-      else document.documentElement.removeAttribute('data-mixdog-theme');
+      if (name === 'light') document.documentElement.setAttribute('data-cactuscode-theme', 'light');
+      else document.documentElement.removeAttribute('data-cactuscode-theme');
     }, theme);
     for (const scenario of ['standard', 'danger', 'risky']) {
       await tab.evaluate((name) => window.__render(name), scenario);
@@ -772,7 +772,7 @@ test('the trimmed card: the neutral island edge, no text lines under it, the sco
     }
   }
   // Off the dock (a floating or held card) the frame is the neutral border.
-  await tab.evaluate(() => document.documentElement.removeAttribute('data-mixdog-theme'));
+  await tab.evaluate(() => document.documentElement.removeAttribute('data-cactuscode-theme'));
   await idle(tab);
   const floating = await tab.evaluate(() => {
     const prompt = document.querySelector('.approval-prompt').cloneNode(true);

@@ -1,4 +1,4 @@
-// The native runtime of the package: the programs (mixdog, mixdogd, mixdog-askpass) and the Office templates beside them,
+// The native runtime of the package: the programs (cactuscode, cactusd, cactuscode-askpass) and the Office templates beside them,
 // which the npm package does not carry (npmjs.org refuses packages of their size). Each platform's runtime is one archive,
 // an asset of the GitHub release of the version. bin/runtime-manifest.json, written by the release from the archives it
 // built (scripts/npm-runtime-assets.mjs), names each: the asset, its length and SHA-256, the version, the build and the
@@ -8,7 +8,7 @@
 // the launcher, the staged swap (bin/staged-swap.mjs) and the core's updater (update_installer.rs) all ask for it.
 //
 // The runtime is provisioned at install (the postinstall, when npm runs scripts), at first use (the launcher, when it did
-// not) or on request (bin/mixdog-runtime.mjs `prefetch` and `import`, for a machine without the network). It is always the
+// not) or on request (bin/cactuscode-runtime.mjs `prefetch` and `import`, for a machine without the network). It is always the
 // one the manifest names: a missing archive is never replaced by another version's. Dependency-free: the launcher ships alone.
 import { createHash, randomBytes } from 'node:crypto';
 import { chmodSync, closeSync, createReadStream, existsSync, mkdirSync, openSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync, writeSync } from 'node:fs';
@@ -22,17 +22,17 @@ import { renameWithRetry } from './rename.mjs';
 
 export const RUNTIME_MANIFEST = 'runtime-manifest.json';
 export const READY_FILE = '.ready.json';
-export const PROGRAMS = Object.freeze(['mixdog', 'mixdogd', 'mixdog-askpass']);
+export const PROGRAMS = Object.freeze(['cactuscode', 'cactusd', 'cactuscode-askpass']);
 const STALE_WORK_MS = 60 * 60 * 1000;
 const NAME = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 const KEY = /^(darwin|linux|win32)-(arm64|x64)$/;
 
 export const programFile = (name, platform) => (platform === 'win32' ? `${name}.exe` : name);
 
-/** `resolvePluginData()`: MIXDOG_DATA_DIR, else `<MIXDOG_HOME or ~/.mixdog>/data`. */
+/** `resolvePluginData()`: CACTUSCODE_DATA_DIR, else `<CACTUSCODE_HOME or ~/.cactuscode>/data`. */
 export function dataDir(env = process.env, home = homedir()) {
-  if (env.MIXDOG_DATA_DIR) return env.MIXDOG_DATA_DIR;
-  return join(env.MIXDOG_HOME || join(home, '.mixdog'), 'data');
+  if (env.CACTUSCODE_DATA_DIR) return env.CACTUSCODE_DATA_DIR;
+  return join(env.CACTUSCODE_HOME || join(home, '.cactuscode'), 'data');
 }
 
 export const runtimeCacheRoot = (data) => join(data, 'runtime');
@@ -77,12 +77,12 @@ export function readRuntimeManifest(packageRoot) {
   } catch (error) {
     throw new Error(
       error.code === 'ENOENT'
-        ? `${packageRoot} has no bin/${RUNTIME_MANIFEST}: it is not a released mixdog package. Reinstall it: npm install -g mixdog`
+        ? `${packageRoot} has no bin/${RUNTIME_MANIFEST}: it is not a released cactuscode package. Reinstall it: npm install -g cactuscode`
         : `${path} cannot be read: ${error.message}`
     );
   }
   const problems = manifestProblems(manifest, version);
-  if (problems.length > 0) throw new Error(`${path} is not the runtime manifest of mixdog ${version}: ${problems.join('; ')}`);
+  if (problems.length > 0) throw new Error(`${path} is not the runtime manifest of cactuscode ${version}: ${problems.join('; ')}`);
   return manifest;
 }
 
@@ -135,7 +135,7 @@ export function resolveRuntime({ packageRoot, platform = process.platform, arch 
   const folder = readyRuntime({ cacheRoot, ...target });
   if (!folder) return { missing: true, manifest, cacheRoot, ...target };
   const [platformOfKey, archOfKey] = target.key.split('-');
-  return { ready: true, manifest, cacheRoot, ...target, folder, platform: platformOfKey, arch: archOfKey, program: join(folder, programFile('mixdog', platformOfKey)) };
+  return { ready: true, manifest, cacheRoot, ...target, folder, platform: platformOfKey, arch: archOfKey, program: join(folder, programFile('cactuscode', platformOfKey)) };
 }
 
 /** The public URL of the release asset `entry` names. */
@@ -150,9 +150,9 @@ async function sha256Of(file) {
 /** Throws unless `file` is the archive `entry` names, byte for byte. */
 export async function verifyArchive(file, entry) {
   const { size } = statSync(file);
-  if (size !== entry.length) throw new Error(`${file} is ${size} bytes, not the ${entry.length} bytes of ${entry.asset} of mixdog ${entry.version}`);
+  if (size !== entry.length) throw new Error(`${file} is ${size} bytes, not the ${entry.length} bytes of ${entry.asset} of cactuscode ${entry.version}`);
   const digest = await sha256Of(file);
-  if (digest !== entry.sha256) throw new Error(`${file} is not ${entry.asset} of mixdog ${entry.version}: its SHA-256 is ${digest}, the release's is ${entry.sha256}`);
+  if (digest !== entry.sha256) throw new Error(`${file} is not ${entry.asset} of cactuscode ${entry.version}: its SHA-256 is ${digest}, the release's is ${entry.sha256}`);
 }
 
 const octal = (header, at, length) => {
@@ -284,7 +284,7 @@ export async function installArchive({ archive, cacheRoot, key, entry, rename = 
       rename(folder, replaced);
     } catch (error) {
       if (ready()) return folder;
-      if (error.code !== 'ENOENT') throw new Error(`cannot replace the incomplete runtime at ${folder}, which a running mixdog may hold: ${error.message}`);
+      if (error.code !== 'ENOENT') throw new Error(`cannot replace the incomplete runtime at ${folder}, which a running cactuscode may hold: ${error.message}`);
     }
     try {
       rename(work, folder);
@@ -309,7 +309,7 @@ export async function fetchRuntime({ manifest, cacheRoot, key, entry, env = proc
   sweepStaleWork(versionDir);
   const file = join(versionDir, workName('download', key));
   try {
-    await fetchArchive({ url, file, length: entry.length, env, userAgent: `mixdog-runtime/${entry.version}`, onProgress });
+    await fetchArchive({ url, file, length: entry.length, env, userAgent: `cactuscode-runtime/${entry.version}`, onProgress });
     return await installArchive({ archive: file, cacheRoot, key, entry });
   } finally {
     rmSync(file, { force: true });
@@ -324,7 +324,7 @@ export function progressReporter(stream, entry) {
     const percent = Math.floor((bytes * 100) / entry.length);
     if (percent === shown) return;
     shown = percent;
-    stream.write(`\rmixdog: ${entry.asset} ${percent}%${bytes === entry.length ? '\n' : ''}`);
+    stream.write(`\rcactuscode: ${entry.asset} ${percent}%${bytes === entry.length ? '\n' : ''}`);
   };
 }
 
@@ -332,27 +332,27 @@ export function progressReporter(stream, entry) {
 export function provision(found, { env = process.env, stderr = process.stderr, fetchArchive = download, url } = {}) {
   const { manifest, cacheRoot, key, entry } = found;
   const source = url ?? assetUrl(manifest, entry);
-  stderr.write(`mixdog: fetching the native runtime of mixdog ${entry.version} for ${key} (${Math.ceil(entry.length / 1e6)} MB) from ${source}\n`);
+  stderr.write(`cactuscode: fetching the native runtime of cactuscode ${entry.version} for ${key} (${Math.ceil(entry.length / 1e6)} MB) from ${source}\n`);
   return fetchRuntime({ manifest, cacheRoot, key, entry, env, url: source, fetchArchive, onProgress: progressReporter(stderr, entry) });
 }
 
 /** Installs a local copy of the archive of this machine's target, recognized by its bytes, never by its name. */
 export async function importRuntime({ file, manifest, cacheRoot, platform = process.platform, arch = process.arch }) {
   const target = selectTarget(manifest, platform, arch);
-  if (!target) throw new Error(`mixdog has no runtime for ${platform}-${arch}`);
+  if (!target) throw new Error(`cactuscode has no runtime for ${platform}-${arch}`);
   return installArchive({ archive: file, cacheRoot, ...target });
 }
 
 /** What to tell a user whose runtime is not installed, with what to download and the command that installs it. */
 export function missingRuntimeMessage({ manifest, key, entry, packageRoot, reason }) {
-  const cli = join(packageRoot, 'bin', 'mixdog-runtime.mjs');
+  const cli = join(packageRoot, 'bin', 'cactuscode-runtime.mjs');
   return [
-    `mixdog: the native runtime of mixdog ${entry.version} for ${key} is not installed${reason ? `, and fetching it failed: ${reason}` : ''}.`,
+    `cactuscode: the native runtime of cactuscode ${entry.version} for ${key} is not installed${reason ? `, and fetching it failed: ${reason}` : ''}.`,
     `It is the release asset ${entry.asset} (${entry.length} bytes, SHA-256 ${entry.sha256}):`,
     `  ${assetUrl(manifest, entry)}`,
-    `Download that file where it can be reached (\`mixdog-runtime prefetch --target ${key} --out <folder>\` downloads and checks it), then run here:`,
-    `  mixdog-runtime import <path to ${entry.asset}>`,
-    `or, where mixdog-runtime is not on PATH:`,
+    `Download that file where it can be reached (\`cactuscode-runtime prefetch --target ${key} --out <folder>\` downloads and checks it), then run here:`,
+    `  cactuscode-runtime import <path to ${entry.asset}>`,
+    `or, where cactuscode-runtime is not on PATH:`,
     `  node "${cli}" import <path to ${entry.asset}>`,
     '',
   ].join('\n');

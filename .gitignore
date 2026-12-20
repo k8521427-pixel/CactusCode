@@ -30,13 +30,13 @@ apps/relay/.web-precompress/
 *.log
 npm-debug.log*
 
-# Local Mixdog runtime state
-.mixdog/
-.mixdog-bench/
+# Local CactusCode runtime state
+.cactuscode/
+.cactuscode-bench/
 .dev-profile/
 .dev-profile-*/
 .dev-logs/
-.mixdog-dev/
+.cactuscode-dev/
 apps/desktop/.dev-detached.pid
 # Kiwi Korean morph model cache (runtime-downloaded, never committed)
 kiwi-model/
@@ -46,7 +46,7 @@ kiwi-model/
 .env
 .env.*
 !.env.example
-# Mixdog's Google OAuth desktop client, written at release packaging by
+# CactusCode's Google OAuth desktop client, written at release packaging by
 # scripts/embed-google-oauth-client.mjs from the repository secrets. It ships
 # in the npm package and runtime.asar (package.json `files` includes src/) but
 # is never committed.
@@ -70,8 +70,8 @@ Thumbs.db
 
 # Scratch
 *.tmp
-# Atomic-writer temp files (`<name>.mixdog-tmp-<hex>`) a crashed write leaves.
-*.mixdog-tmp-*
+# Atomic-writer temp files (`<name>.cactuscode-tmp-<hex>`) a crashed write leaves.
+*.cactuscode-tmp-*
 tmp/
 .tmp-internal-comms-live.*
 # Every local probe/profile scratch dir follows the same .tmp- prefix, so one
@@ -105,7 +105,7 @@ scratch/
 # Tool backups
 .codex-backups/
 
-# Runtime data-dir state. These live in ~/.mixdog/data; they only appear at the
+# Runtime data-dir state. These live in ~/.cactuscode/data; they only appear at the
 # repo root when a run points its data dir here, and they are never inputs to
 # the product.
 /agent-workers.json
@@ -126,7 +126,7 @@ scripts/bench/
 /bench/
 /jobs/
 scripts/recall-bench-*.txt
-.mixdog-bench-*.json
+.cactuscode-bench-*.json
 
 .tmp-ppt/
 
@@ -135,21 +135,21 @@ scripts/recall-bench-*.txt
 bench-tui-stutter.mjs
 bench-tui-stutter-results-*.md
 
-# Vendored native mixdog-patch Rust build artifacts (source is committed,
+# Vendored native cactuscode-patch Rust build artifacts (source is committed,
 # target/ is rebuilt locally and by .github/workflows/patch-release.yml)
-native/mixdog-patch/target/
-native/mixdog-graph/target/
-native/mixdog-graph/target-verify/
-native/mixdog-graph-addon/target/
-native/mixdog-spawn/target/
-native/mixdog-supervisor/target/
-native/mixdog-computer/target/
-native/mixdog-secure-desktop/target/
-native/mixdog-window/target/
-native/mixdog-main-native/target/
-native/mixdog-browser-import/target/
-native/mixdog-window/dist/
-/.mixdog-probe/
+native/cactuscode-patch/target/
+native/cactuscode-graph/target/
+native/cactuscode-graph/target-verify/
+native/cactuscode-graph-addon/target/
+native/cactuscode-spawn/target/
+native/cactuscode-supervisor/target/
+native/cactuscode-computer/target/
+native/cactuscode-secure-desktop/target/
+native/cactuscode-window/target/
+native/cactuscode-main-native/target/
+native/cactuscode-browser-import/target/
+native/cactuscode-window/dist/
+/.cactuscode-probe/
 /native-tools/
 /.native-tools-install-*/
 
@@ -159,13 +159,13 @@ native/mixdog-window/dist/
 .audit-office/
 .pytest_cache/
 bench-results/
-.mixdog-smoke-data-empty/
+.cactuscode-smoke-data-empty/
 .smoke/
 .browser-viewport-smoke/
 .browser-viewport-command-smoke/
 /*.pptx
-/*.mixdog-preview.pdf
-/*.mixdog-preview-page-*.png
+/*.cactuscode-preview.pdf
+/*.cactuscode-preview-page-*.png
 # Office/design outputs, local build output and run-investigation scratch:
 # renders, edits, probe dumps and screenshots are never product inputs and
 # are regenerated on demand.
@@ -199,7 +199,7 @@ apps/desktop/scripts/tool-header-overflow-probe.mjs
 /one
 /two
 
-benchmarks/terminal-bench-2.1/mixdog-prebake/
+benchmarks/terminal-bench-2.1/cactuscode-prebake/
 benchmarks/terminal-bench-2.1/.runtime-build/
 # Task corpora fetched by the harness (upstream content, never committed).
 benchmarks/terminal-bench-2.1/benchmarks/
@@ -208,10 +208,10 @@ benchmarks/terminal-bench-2.1/benchmarks/
 native/core/target/
 # The core's builds of the native tools are built through the workspace and locked by its lockfile; a cargo run inside one
 # of them writes a lockfile nothing keeps current.
-native/core/crates/mixdog-spawn/Cargo.lock
-native/core/crates/mixdog-patch/Cargo.lock
-native/core/crates/mixdog-graph/Cargo.lock
-native/core/crates/mixdog-secure-desktop/Cargo.lock
+native/core/crates/cactuscode-spawn/Cargo.lock
+native/core/crates/cactuscode-patch/Cargo.lock
+native/core/crates/cactuscode-graph/Cargo.lock
+native/core/crates/cactuscode-secure-desktop/Cargo.lock
 scripts/rust-core/tree-helper/target/
 
 # PowerShell's module cache, written beside the working directory by a child started with an isolated profile.

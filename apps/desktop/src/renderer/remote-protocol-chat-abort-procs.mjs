@@ -5,7 +5,7 @@
 // its timeout as the deadline) waits for their exit; a second query proves none is left, or the call fails naming each survivor.
 import { spawnSync } from 'node:child_process';
 
-const MARK = 'mixdog-abort-procs-query';
+const MARK = 'cactuscode-abort-procs-query';
 
 function powershell(script, what) {
   const out = spawnSync('powershell', ['-NoProfile', '-Command', script], {

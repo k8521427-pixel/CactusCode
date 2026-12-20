@@ -86,10 +86,10 @@
   cursor: pointer;
 }
 /* Phone: every target is 44dp. */
-html[data-mixdog-mobile-tabs] .agent-avatar-state-actions > button {
+html[data-cactuscode-mobile-tabs] .agent-avatar-state-actions > button {
   min-height: var(--mx-touch);
 }
-html[data-mixdog-mobile-tabs] .agent-avatar-state-thumb {
+html[data-cactuscode-mobile-tabs] .agent-avatar-state-thumb {
   width: var(--mx-touch);
   height: var(--mx-touch);
 }

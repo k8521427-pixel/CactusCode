@@ -30,7 +30,7 @@ function projectUnavailable(error: unknown): boolean {
 }
 
 async function findInProject(project: string, path: string, search: boolean): Promise<ResolvedLocalLink[]> {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   if (api?.statProjectFile) {
     try {
       await api.statProjectFile(project, path);
@@ -67,7 +67,7 @@ function uniqueTarget(matches: ResolvedLocalLink[], name: string): ResolvedLocal
 }
 
 async function resolveAbsolute(target: string, path: string, sessionId?: string): Promise<ResolvedLocalLink> {
-  const resolvePaths = window.mixdogDesktop?.resolveLocalPaths;
+  const resolvePaths = window.cactuscodeDesktop?.resolveLocalPaths;
   if (!resolvePaths) throw new Error(t('Local file links can only be opened in the desktop app.'));
   // The conversation lets a paired device's host find the reply that links it.
   const [entry] = await resolvePaths([target], sessionId, { chatLink: true }).catch((error: unknown) => {
@@ -137,7 +137,7 @@ async function findInOtherProjects(
   relative: string,
   searchable: boolean
 ): Promise<ResolvedLocalLink[]> {
-  const projects = (await window.mixdogDesktop?.listProjects?.()) || [];
+  const projects = (await window.cactuscodeDesktop?.listProjects?.()) || [];
   const others = [
     ...new Map(
       projects
@@ -190,7 +190,7 @@ const verifications = new WeakMap<object, Map<string, Verification>>();
  *  never queues other calls behind a Project index walk. Resolution results
  *  may be stale, so the resolved file is statted as well. */
 export function verifyLocalLink(project: string, path: string, sessionId?: string): Promise<ResolvedLocalLink> {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   const statProjectFile = api?.statProjectFile;
   // Never trust the resolver's no-stat compatibility fallback.
   if (!api || !statProjectFile) {

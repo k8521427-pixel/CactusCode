@@ -442,7 +442,7 @@ function usePositionedTranscriptWindow<T extends { readonly id?: unknown }>(
   // `TRANSCRIPT_WINDOW_TIMEOUT_MS`).
   const move = useCallback(
     (asked: DesktopTranscriptMove, done?: (served: boolean | null) => void): Promise<void> | undefined => {
-      const ask = window.mixdogDesktop?.moveTranscriptWindow;
+      const ask = window.cactuscodeDesktop?.moveTranscriptWindow;
       if (!sessionId || !ask) return undefined;
       // The window is one for every pane of the session: each move says whose it is.
       const to = { ...asked, reader: pane };
@@ -566,7 +566,7 @@ function usePositionedTranscriptWindow<T extends { readonly id?: unknown }>(
     backfill !== '' &&
     backfillAsked.current !== backfill &&
     (!agentMode || olderAsked.current !== versionKey) &&
-    Boolean(window.mixdogDesktop?.moveTranscriptWindow);
+    Boolean(window.cactuscodeDesktop?.moveTranscriptWindow);
   // biome-ignore lint/correctness/useExhaustiveDependencies: re-trigger when the session goes live or the window advances.
   useEffect(() => {
     // A place opened in this commit's layout (a search hit's jump) is read around instead: a read of the tail sent
@@ -668,7 +668,7 @@ function usePositionedTranscriptWindow<T extends { readonly id?: unknown }>(
       hasOlder !== true ||
       windowVersionPending ||
       pendingReaderPlace(pane, sessionId) ||
-      !window.mixdogDesktop?.moveTranscriptWindow
+      !window.cactuscodeDesktop?.moveTranscriptWindow
     )
       return;
     if (olderInFlight.current.count > 0 || olderAsked.current === versionKey) return;
@@ -818,7 +818,7 @@ function useLegacyTranscriptWindow<T extends { readonly id?: unknown }>(
     pagerRef.current?.dispose();
     pagerRef.current = new TranscriptHistoryPager<T>(
       sessionId,
-      () => window.mixdogDesktop?.readTranscriptHistory,
+      () => window.cactuscodeDesktop?.readTranscriptHistory,
       () => liveRef.current,
       changed
     );
@@ -857,7 +857,7 @@ function useLegacyTranscriptWindow<T extends { readonly id?: unknown }>(
   const emptyOwed =
     emptyWindow !== '' &&
     (emptyAsked.sessionId !== sessionId || emptyAsked.window !== emptyWindow) &&
-    Boolean(window.mixdogDesktop?.prefetchSession);
+    Boolean(window.cactuscodeDesktop?.prefetchSession);
   const storedItems = empty ? (defaultSessionLaneStore.get(sessionId) as { items?: unknown } | null)?.items : undefined;
   const emptyLanding = Array.isArray(storedItems) && storedItems.length > 0;
   const followingRef = useRef(following);
@@ -971,7 +971,7 @@ export function useTranscriptHistory(
   }, [sessionId]);
   return useCallback(
     (heldRows?: unknown) => {
-      const prefetch = window.mixdogDesktop?.prefetchSession;
+      const prefetch = window.cactuscodeDesktop?.prefetchSession;
       const paging = pagingRef.current;
       if (!sessionId || !prefetch) return undefined;
       const held = factsRef.current;

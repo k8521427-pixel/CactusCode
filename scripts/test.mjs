@@ -43,11 +43,11 @@ export const USAGE = `Usage: node scripts/test.mjs [--lane ${LANES.join('|')}] [
   --exclude-path  omit one file or directory relative to the invoking package,
                   repeatable.
   --rerun-failed <n>  re-run the failed files up to n times to classify flaky
-                  tests. Default 0: no re-run; MIXDOG_TEST_RERUN_FAILED
+                  tests. Default 0: no re-run; CACTUSCODE_TEST_RERUN_FAILED
                   overrides the default. A test that passes on a re-run is
                   reported as flaky; every failure still fails the run.
   Per-file timeout: --test-timeout (default 120000 ms for the fast lane, 600000
-                  ms otherwise); MIXDOG_TEST_TIMEOUT_MS overrides, 0 disables.
+                  ms otherwise); CACTUSCODE_TEST_TIMEOUT_MS overrides, 0 disables.
   --import        forwarded to node (desktop passes its test-env and tsx loaders).
   --expose-gc     forwarded to node (the retention suites skip without it).
   --test-*        forwarded to node --test (e.g. --test-name-pattern, --test-only).
@@ -76,7 +76,7 @@ const ROOTS = [
   'deploy',
   'benchmarks/terminal-bench-2.1/analysis',
   'benchmarks/terminal-bench-2.1/harness',
-  'apps/mixdogd-npm',
+  'apps/cactusd-npm',
   'packages',
 ];
 const PATTERNS = ['**/*.test.mjs', '**/*-test.mjs'];
@@ -138,9 +138,9 @@ function rerunCount(value) {
 
 // Every failure fails the run, locally and in CI: a test that passes only on a
 // re-run is a defect to fix, not a pass. Re-runs happen only on an explicit
-// --rerun-failed or MIXDOG_TEST_RERUN_FAILED, to classify a failure as flaky.
+// --rerun-failed or CACTUSCODE_TEST_RERUN_FAILED, to classify a failure as flaky.
 export function defaultRerunFailed(env = process.env) {
-  return /^\d+$/.test(String(env.MIXDOG_TEST_RERUN_FAILED ?? '')) ? Number(env.MIXDOG_TEST_RERUN_FAILED) : 0;
+  return /^\d+$/.test(String(env.CACTUSCODE_TEST_RERUN_FAILED ?? '')) ? Number(env.CACTUSCODE_TEST_RERUN_FAILED) : 0;
 }
 
 function appendChangedPaths(options, value) {
@@ -304,16 +304,16 @@ export function selectTestFiles(files, { lane, filters, excludeLanes = [], exclu
     .filter((file) => filters.length === 0 || filters.some((filter) => file.includes(filter)));
 }
 
-// MIXDOG_RECEIPT=<file> (scripts/ci/receipt.mjs): created here before anything runs, filled by the skip reporter, closed when the last
-// test process ends. The variable is removed from the environment the tests inherit and MIXDOG_CHILD_RECEIPTS is set instead, so a runner
+// CACTUSCODE_RECEIPT=<file> (scripts/ci/receipt.mjs): created here before anything runs, filled by the skip reporter, closed when the last
+// test process ends. The variable is removed from the environment the tests inherit and CACTUSCODE_CHILD_RECEIPTS is set instead, so a runner
 // a test starts writes its own receipt, not the lane's. The reporter is the fourth piped from one stream, so MaxListenersExceededWarning is off.
 const SKIP_REPORTER = new URL('./ci/skip-reporter.mjs', import.meta.url);
 export function skipReportArgs(env = process.env) {
-  const file = env.MIXDOG_RECEIPT;
+  const file = env.CACTUSCODE_RECEIPT;
   if (!file) return [];
-  delete env.MIXDOG_RECEIPT;
+  delete env.CACTUSCODE_RECEIPT;
   beginReceipt(resolve(file), 'node');
-  env.MIXDOG_CHILD_RECEIPTS = childrenOf(resolve(file));
+  env.CACTUSCODE_CHILD_RECEIPTS = childrenOf(resolve(file));
   const reporter = new URL(SKIP_REPORTER);
   reporter.searchParams.set('out', resolve(file));
   return [
@@ -325,14 +325,14 @@ export function skipReportArgs(env = process.env) {
 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
-  const leavesEvidence = Boolean(process.env.MIXDOG_RECEIPT) && !options.help && !options.list;
+  const leavesEvidence = Boolean(process.env.CACTUSCODE_RECEIPT) && !options.help && !options.list;
   // A run that leaves evidence for the release proof is one execution of each test: a re-run that turns a failure green would hide it.
   if (leavesEvidence && (options.rerunFailed ?? defaultRerunFailed()) > 0) {
     throw new Error(
-      '--rerun-failed and MIXDOG_TEST_RERUN_FAILED are not allowed in a run that leaves release evidence (MIXDOG_RECEIPT)'
+      '--rerun-failed and CACTUSCODE_TEST_RERUN_FAILED are not allowed in a run that leaves release evidence (CACTUSCODE_RECEIPT)'
     );
   }
-  const receipt = leavesEvidence ? resolve(process.env.MIXDOG_RECEIPT) : null;
+  const receipt = leavesEvidence ? resolve(process.env.CACTUSCODE_RECEIPT) : null;
   options.nodeArgs.push(...(leavesEvidence ? skipReportArgs() : []));
   let threw = true;
   try {

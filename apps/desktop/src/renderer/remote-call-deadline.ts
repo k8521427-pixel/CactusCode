@@ -7,8 +7,8 @@ const STALLED_DEADLINE_MS = 1_000;
 const STALL_GRACE_MS = 5_000;
 // Longer than the wake probe's 2.5 s pong allowance: a dead leg closes first and fails the call as interrupted.
 const PROBE_SETTLE_MS = 5_000;
-const REMOTE_CALL_TIMEOUT_MESSAGE = 'mixdog remote call timed out.';
-const REMOTE_CALL_TIMEOUT_CODE = 'MIXDOG_REMOTE_CALL_TIMEOUT';
+const REMOTE_CALL_TIMEOUT_MESSAGE = 'cactuscode remote call timed out.';
+const REMOTE_CALL_TIMEOUT_CODE = 'CACTUSCODE_REMOTE_CALL_TIMEOUT';
 
 export function remoteCallTimeoutError(): Error & { code: string } {
   return Object.assign(new Error(REMOTE_CALL_TIMEOUT_MESSAGE), { code: REMOTE_CALL_TIMEOUT_CODE });

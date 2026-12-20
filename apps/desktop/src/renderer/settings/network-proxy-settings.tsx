@@ -1,5 +1,5 @@
 // Settings → System → Network proxy (design/mockups/proxy-settings/clean.html):
-// how Mixdog reaches AI services. The setting is the PC's, read and written
+// how CactusCode reaches AI services. The setting is the PC's, read and written
 // through the runtime (a paired phone edits the same one).
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 
@@ -19,7 +19,7 @@ import type { PanelContext } from './capability-data';
 import './network-proxy-settings.css';
 
 const EXCEPTIONS_PLACEHOLDER = ['localhost', '*.company.local'].join(', ');
-const OPEN_EVENT = 'mixdog:open-network-proxy';
+const OPEN_EVENT = 'cactuscode:open-network-proxy';
 let focusPending = false;
 
 /** Asks Settings to show the System page's Network proxy group (a failed provider check links here). */
@@ -35,7 +35,7 @@ export function onOpenNetworkProxyRequest(listener: () => void): () => void {
 }
 
 const invoke = async <T,>(capability: 'getNetworkProxy' | 'setNetworkProxy' | 'testNetworkProxy', args: unknown[]) =>
-  (await window.mixdogDesktop.invokeCapability<never>({ capability, args })).value as T;
+  (await window.cactuscodeDesktop.invokeCapability<never>({ capability, args })).value as T;
 
 /** `text` with `code` spans where it has backticks. */
 function withCode(text: string): ReactNode {
@@ -127,10 +127,10 @@ function ProxyRow({
   rowRef?: React.Ref<HTMLDivElement>;
 }) {
   return (
-    <div className="mixdog-settings__row network-proxy-row" ref={rowRef}>
-      <div className="mixdog-settings__copy">
-        <span className="mixdog-settings__row-title">{title}</span>
-        <span className={`mixdog-settings__row-desc${error ? ' network-proxy-error' : ''}`}>{description}</span>
+    <div className="cactuscode-settings__row network-proxy-row" ref={rowRef}>
+      <div className="cactuscode-settings__copy">
+        <span className="cactuscode-settings__row-title">{title}</span>
+        <span className={`cactuscode-settings__row-desc${error ? ' network-proxy-error' : ''}`}>{description}</span>
       </div>
       <div className="settings-row-control">{children}</div>
     </div>
@@ -204,7 +204,7 @@ function saveError(reason: unknown, field: 'url' | 'exceptions'): string {
 
 /** The "Network proxy" group: the mode, the manual rows, and the connection check. */
 export function NetworkProxyGroup({ active }: Pick<PanelContext, 'active'>) {
-  const [mainRoute] = useLeadMainRoute(active === true, window.mixdogDesktop);
+  const [mainRoute] = useLeadMainRoute(active === true, window.cactuscodeDesktop);
   const provider = typeof mainRoute.provider === 'string' && mainRoute.provider ? mainRoute.provider : undefined;
   const options = provider ? [{ provider }] : [];
   const [settings, setSettings] = useState<DesktopNetworkProxySettings | null>(null);

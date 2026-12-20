@@ -8,7 +8,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
   jsdom: {
-    url: 'https://mixdog.test/',
+    url: 'https://cactuscode.test/',
   },
   expose: ['HTMLElement', 'Node'],
   actEnvironment: false,
@@ -63,7 +63,7 @@ function option(label) {
 const requests = [];
 let availableModels = [model];
 let providerSetup = { api: [{ id: 'openai', authenticated: true }] };
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   rendererDiagnostic() {},
   listProviderModels: async () => availableModels,
   invokeCapability: async ({ capability }) => {
@@ -210,7 +210,7 @@ async function mountedStreamPicker(id, state, body) {
   });
   const store = defaultSessionLaneStore;
   const stop = store.start((listener) => lane.subscribeSessionStates(listener));
-  const oldPosition = window.mixdogDesktop.sessionStreamPosition;
+  const oldPosition = window.cactuscodeDesktop.sessionStreamPosition;
   /** The position the connection has received (every note counted), as `sessionStreamPosition` answers it. */
   const received = () => ({ epoch: epoch.epoch, seq, order: epoch.order });
   const waitForPosition = (mark) => {
@@ -223,7 +223,7 @@ async function mountedStreamPicker(id, state, body) {
       });
     });
   };
-  window.mixdogDesktop.sessionStreamPosition = async (sessionId) => (sessionId === id ? received() : null);
+  window.cactuscodeDesktop.sessionStreamPosition = async (sessionId) => (sessionId === id ? received() : null);
   const settleFrames = () => new Promise((resolve) => window.requestAnimationFrame(() => setTimeout(resolve, 0)));
   const announce = () => {
     for (const listener of listeners) listener({ type: 'thread', threadId: id });
@@ -290,7 +290,7 @@ async function mountedStreamPicker(id, state, body) {
     lane.dispose();
     store.clear();
     host.remove();
-    window.mixdogDesktop.sessionStreamPosition = oldPosition;
+    window.cactuscodeDesktop.sessionStreamPosition = oldPosition;
   }
 }
 
@@ -314,13 +314,13 @@ test('a saved Antigravity tier selects its base row and changing effort unpins t
   ];
   providerSetup = { oauth: [{ id: provider, authenticated: true, usable: true }] };
   const writes = [];
-  const previous = window.mixdogDesktop.setModelRoute;
-  window.mixdogDesktop.setModelRoute = async (selection, session) => {
+  const previous = window.cactuscodeDesktop.setModelRoute;
+  window.cactuscodeDesktop.setModelRoute = async (selection, session) => {
     writes.push([session, selection.model, selection.effort, selection.contextTokens]);
     return null;
   };
   t.after(() => {
-    window.mixdogDesktop.setModelRoute = previous;
+    window.cactuscodeDesktop.setModelRoute = previous;
   });
   const route = { provider, model: 'gemini-4-neon-high' };
   await mountedStreamPicker(id, { route, context: { contextTokens: 524_288 } }, async ({ host }) => {
@@ -366,18 +366,18 @@ test('after a quota hop the composer keeps the edited conversation’s speed, ef
     modelParameters: {},
   };
   const note = (value) => ({ method: 'thread/route/updated', params: { value } });
-  const oldSetRoute = window.mixdogDesktop.setModelRoute;
-  const oldFast = window.mixdogDesktop.setFast;
-  const oldInvoke = window.mixdogDesktop.invokeCapability;
+  const oldSetRoute = window.cactuscodeDesktop.setModelRoute;
+  const oldFast = window.cactuscodeDesktop.setFast;
+  const oldInvoke = window.cactuscodeDesktop.invokeCapability;
   const writes = [];
   const write = (pick, session) => {
     const answer = deferred();
     writes.push({ session, pick, answer });
     return answer.promise;
   };
-  window.mixdogDesktop.setModelRoute = write;
-  window.mixdogDesktop.setFast = (fast, session) => write({ fast }, session);
-  window.mixdogDesktop.invokeCapability = (input) =>
+  window.cactuscodeDesktop.setModelRoute = write;
+  window.cactuscodeDesktop.setFast = (fast, session) => write({ fast }, session);
+  window.cactuscodeDesktop.invokeCapability = (input) =>
     input.capability === 'setEffort'
       ? write({ effort: input.args[0], effortAuto: false }, input.sessionId)
       : oldInvoke(input);
@@ -431,9 +431,9 @@ test('after a quota hop the composer keeps the edited conversation’s speed, ef
       );
     });
   } finally {
-    window.mixdogDesktop.setModelRoute = oldSetRoute;
-    window.mixdogDesktop.setFast = oldFast;
-    window.mixdogDesktop.invokeCapability = oldInvoke;
+    window.cactuscodeDesktop.setModelRoute = oldSetRoute;
+    window.cactuscodeDesktop.setFast = oldFast;
+    window.cactuscodeDesktop.invokeCapability = oldInvoke;
   }
 });
 
@@ -458,12 +458,12 @@ for (const setting of ['speed', 'model', 'effort', 'context']) {
       params: { value: { contextPercent } },
     });
     const call = deferred();
-    const oldSetRoute = window.mixdogDesktop.setModelRoute;
-    const oldSetFast = window.mixdogDesktop.setFast;
-    const oldInvoke = window.mixdogDesktop.invokeCapability;
-    window.mixdogDesktop.setModelRoute = () => call.promise;
-    window.mixdogDesktop.setFast = () => call.promise;
-    window.mixdogDesktop.invokeCapability = (input) =>
+    const oldSetRoute = window.cactuscodeDesktop.setModelRoute;
+    const oldSetFast = window.cactuscodeDesktop.setFast;
+    const oldInvoke = window.cactuscodeDesktop.invokeCapability;
+    window.cactuscodeDesktop.setModelRoute = () => call.promise;
+    window.cactuscodeDesktop.setFast = () => call.promise;
+    window.cactuscodeDesktop.invokeCapability = (input) =>
       input.capability === 'setEffort' ? call.promise : oldInvoke(input);
     // What each setting's pick is, what this window's own mutation then publishes, what the other device publishes after it,
     // what the late answer would claim, and what the picker shows.
@@ -536,17 +536,17 @@ for (const setting of ['speed', 'model', 'effort', 'context']) {
         assert.ok(step.shows('other', host), 'and it stays');
       });
     } finally {
-      window.mixdogDesktop.setModelRoute = oldSetRoute;
-      window.mixdogDesktop.setFast = oldSetFast;
-      window.mixdogDesktop.invokeCapability = oldInvoke;
+      window.cactuscodeDesktop.setModelRoute = oldSetRoute;
+      window.cactuscodeDesktop.setFast = oldSetFast;
+      window.cactuscodeDesktop.invokeCapability = oldInvoke;
     }
   });
 }
 
 test('an answered pick stays previewed until the stream shows the state its call produced', async () => {
   const call = deferred();
-  const oldFast = window.mixdogDesktop.setFast;
-  window.mixdogDesktop.setFast = () => call.promise;
+  const oldFast = window.cactuscodeDesktop.setFast;
+  window.cactuscodeDesktop.setFast = () => call.promise;
   availableModels = [model];
   const route = {
     provider: model.provider,
@@ -582,15 +582,15 @@ test('an answered pick stays previewed until the stream shows the state its call
       );
     });
   } finally {
-    window.mixdogDesktop.setFast = oldFast;
+    window.cactuscodeDesktop.setFast = oldFast;
   }
 });
 
 // The core frames none of stage, model-request or tool-batch notes (phone_frame.rs): the position the call reads can sit on one.
 test('an answer read at a trailing note that schedules no frame still ends its preview', async () => {
   const call = deferred();
-  const oldFast = window.mixdogDesktop.setFast;
-  window.mixdogDesktop.setFast = () => call.promise;
+  const oldFast = window.cactuscodeDesktop.setFast;
+  window.cactuscodeDesktop.setFast = () => call.promise;
   availableModels = [model];
   const route = {
     provider: model.provider,
@@ -622,14 +622,14 @@ test('an answer read at a trailing note that schedules no frame still ends its p
       );
     });
   } finally {
-    window.mixdogDesktop.setFast = oldFast;
+    window.cactuscodeDesktop.setFast = oldFast;
   }
 });
 
 test('an answer whose position read races a replaced subscription still ends its preview', async () => {
   const call = deferred();
-  const oldFast = window.mixdogDesktop.setFast;
-  window.mixdogDesktop.setFast = () => call.promise;
+  const oldFast = window.cactuscodeDesktop.setFast;
+  window.cactuscodeDesktop.setFast = () => call.promise;
   availableModels = [model];
   const route = {
     provider: model.provider,
@@ -646,7 +646,7 @@ test('an answer whose position read races a replaced subscription still ends its
       // While the answered call reads its position, the subscription is replaced (epoch B, whose snapshot already carries
       // another device turning it off) and the lane publishes B; the read then names B.
       const positionRead = deferred();
-      window.mixdogDesktop.sessionStreamPosition = () => {
+      window.cactuscodeDesktop.sessionStreamPosition = () => {
         const mark = resubscribe({ route: { ...route, fast: false } });
         positionRead.resolve(mark);
         return mark;
@@ -664,7 +664,7 @@ test('an answer whose position read races a replaced subscription still ends its
       assert.equal(option('Standard').getAttribute('aria-checked'), 'true', 'and a later frame of B keeps it');
     });
   } finally {
-    window.mixdogDesktop.setFast = oldFast;
+    window.cactuscodeDesktop.setFast = oldFast;
   }
 });
 
@@ -672,9 +672,9 @@ test('a cold selected route never flashes its raw id or Select model while the f
   const host = document.createElement('main');
   document.body.append(host);
   const root = createRoot(host);
-  const oldList = window.mixdogDesktop.listProviderModels;
+  const oldList = window.cactuscodeDesktop.listProviderModels;
   const full = deferred();
-  window.mixdogDesktop.listProviderModels = () => full.promise;
+  window.cactuscodeDesktop.listProviderModels = () => full.promise;
   try {
     await act(async () =>
       root.render(
@@ -700,7 +700,7 @@ test('a cold selected route never flashes its raw id or Select model while the f
   } finally {
     await act(async () => root.unmount());
     host.remove();
-    window.mixdogDesktop.listProviderModels = oldList;
+    window.cactuscodeDesktop.listProviderModels = oldList;
   }
 });
 
@@ -708,9 +708,9 @@ test('a mounted composer keeps its model list through an empty catalog answer un
   const host = document.createElement('main');
   document.body.append(host);
   const root = createRoot(host);
-  const oldList = window.mixdogDesktop.listProviderModels;
+  const oldList = window.cactuscodeDesktop.listProviderModels;
   let answer = [model];
-  window.mixdogDesktop.listProviderModels = async () => answer;
+  window.cactuscodeDesktop.listProviderModels = async () => answer;
   const trigger = () => host.querySelector('.model-trigger').textContent;
   try {
     await act(async () =>
@@ -746,7 +746,7 @@ test('a mounted composer keeps its model list through an empty catalog answer un
   } finally {
     await act(async () => root.unmount());
     host.remove();
-    window.mixdogDesktop.listProviderModels = oldList;
+    window.cactuscodeDesktop.listProviderModels = oldList;
     invalidateSharedModelCatalogRequest();
   }
 });
@@ -768,8 +768,8 @@ for (const [id, levels] of [
     };
     const quickModel = { ...fullModel, effortOptions: [], contextWindow: 0 };
     const full = deferred();
-    const oldList = window.mixdogDesktop.listProviderModels;
-    window.mixdogDesktop.listProviderModels = ({ quick }) => (quick ? Promise.resolve([quickModel]) : full.promise);
+    const oldList = window.cactuscodeDesktop.listProviderModels;
+    window.cactuscodeDesktop.listProviderModels = ({ quick }) => (quick ? Promise.resolve([quickModel]) : full.promise);
     providerSetup = { api: [{ id: provider, authenticated: true, custom: true }] };
     const host = document.createElement('main');
     document.body.append(host);
@@ -815,7 +815,7 @@ for (const [id, levels] of [
     } finally {
       await act(async () => root.unmount());
       host.remove();
-      window.mixdogDesktop.listProviderModels = oldList;
+      window.cactuscodeDesktop.listProviderModels = oldList;
     }
   });
 }
@@ -911,7 +911,7 @@ for (const recovery of ['local-install', 'desktop-reconnect', 'proxy-poll']) {
     document.body.append(host);
     const root = createRoot(host);
     const localModel = {
-      provider: 'mixdog-local',
+      provider: 'cactuscode-local',
       model: 'qwen3.8-27b-q4-k-m',
       display: 'Qwen3.8 27B Q4_K_M',
       effortOptions: [],
@@ -966,11 +966,11 @@ for (const recovery of ['local-install', 'desktop-reconnect', 'proxy-poll']) {
       providerSetup = {
         managedByClient: recovery !== 'local-install',
         api: [{ id: 'openai', authenticated: true, usable: true }],
-        local: [{ id: 'mixdog-local', detected: true, enabled: true, usable: true }],
+        local: [{ id: 'cactuscode-local', detected: true, enabled: true, usable: true }],
       };
       await act(async () => {
         if (recovery === 'local-install') invalidateSharedModelCatalogRequest();
-        else if (recovery === 'desktop-reconnect') window.dispatchEvent(new window.Event('mixdog:remote-reconnected'));
+        else if (recovery === 'desktop-reconnect') window.dispatchEvent(new window.Event('cactuscode:remote-reconnected'));
         else {
           assert.ok(retry, 'failed proxy setup schedules a retry');
           retry();
@@ -1000,10 +1000,10 @@ for (const outcome of ['success', 'failure']) {
     const second = { ...model, model: 'gpt-second-menu-test', display: 'Second menu test' };
     const third = { ...model, model: 'gpt-third-menu-test', display: 'Third menu test' };
     availableModels = [model, second, third];
-    const oldSetRoute = window.mixdogDesktop.setModelRoute;
+    const oldSetRoute = window.cactuscodeDesktop.setModelRoute;
     const writes = [];
     const remembered = [];
-    window.mixdogDesktop.setModelRoute = (selection) => {
+    window.cactuscodeDesktop.setModelRoute = (selection) => {
       const request = deferred();
       writes.push({ selection, request });
       return request.promise;
@@ -1079,13 +1079,13 @@ for (const outcome of ['success', 'failure']) {
       assert.equal(option('High'), effort, 'late replies must leave the newly opened menu intact');
       assert.ok(document.querySelector('.model-trigger').textContent.includes(third.display));
       assert.deepEqual(remembered, [third.model]);
-      assert.deepEqual(JSON.parse(window.localStorage.getItem('mixdog.desktop-recent-models')), [
+      assert.deepEqual(JSON.parse(window.localStorage.getItem('cactuscode.desktop-recent-models')), [
         `model:${third.provider}:${third.model}`,
       ]);
     } finally {
       await act(async () => root.unmount());
       host.remove();
-      window.mixdogDesktop.setModelRoute = oldSetRoute;
+      window.cactuscodeDesktop.setModelRoute = oldSetRoute;
     }
   });
 }
@@ -1093,8 +1093,8 @@ for (const outcome of ['success', 'failure']) {
 test('a typed catalog filter does not survive the picker closing', async () => {
   const second = { ...model, model: 'gpt-typed-filter-test', display: 'Typed filter test' };
   availableModels = [model, second];
-  const oldSetRoute = window.mixdogDesktop.setModelRoute;
-  window.mixdogDesktop.setModelRoute = async (selection) => ({
+  const oldSetRoute = window.cactuscodeDesktop.setModelRoute;
+  window.cactuscodeDesktop.setModelRoute = async (selection) => ({
     provider: selection.provider,
     model: selection.model,
     ...(selection.effort ? { effort: selection.effort } : {}),
@@ -1178,7 +1178,7 @@ test('a typed catalog filter does not survive the picker closing', async () => {
   } finally {
     await act(async () => root.unmount());
     host.remove();
-    window.mixdogDesktop.setModelRoute = oldSetRoute;
+    window.cactuscodeDesktop.setModelRoute = oldSetRoute;
   }
 });
 
@@ -1189,8 +1189,8 @@ for (const field of ['model', 'effort']) {
     const host = document.createElement('main');
     document.body.append(host);
     const root = createRoot(host);
-    const oldInvoke = window.mixdogDesktop.invokeCapability;
-    const oldSetRoute = window.mixdogDesktop.setModelRoute;
+    const oldInvoke = window.cactuscodeDesktop.invokeCapability;
+    const oldSetRoute = window.cactuscodeDesktop.setModelRoute;
     let request;
     let requestedSelection;
     let paint;
@@ -1202,12 +1202,12 @@ for (const field of ['model', 'effort']) {
       modelParameters: {},
       contextPercent: 100,
     };
-    window.mixdogDesktop.setModelRoute = (selection) => {
+    window.cactuscodeDesktop.setModelRoute = (selection) => {
       requestedSelection = selection;
       request = deferred();
       return request.promise;
     };
-    window.mixdogDesktop.invokeCapability = (input) => {
+    window.cactuscodeDesktop.invokeCapability = (input) => {
       if (input.capability !== 'setEffort') return oldInvoke(input);
       requestedSelection = { effort: input.args[0] };
       request = deferred();
@@ -1299,8 +1299,8 @@ for (const field of ['model', 'effort']) {
     } finally {
       await act(async () => root.unmount());
       host.remove();
-      window.mixdogDesktop.invokeCapability = oldInvoke;
-      window.mixdogDesktop.setModelRoute = oldSetRoute;
+      window.cactuscodeDesktop.invokeCapability = oldInvoke;
+      window.cactuscodeDesktop.setModelRoute = oldSetRoute;
     }
   });
 }
@@ -1315,13 +1315,13 @@ test('an explicit effort pick on an Auto route turns its Auto effort off, in a s
     autoEffortCapable: true,
   };
   availableModels = [autoModel];
-  window.mixdogDesktop.routeAutoEffort = true;
+  window.cactuscodeDesktop.routeAutoEffort = true;
   const master = { installed: true, enabled: true, supported: true };
   publishAutoEffort({ autoEffort: master });
-  const oldInvoke = window.mixdogDesktop.invokeCapability;
+  const oldInvoke = window.cactuscodeDesktop.invokeCapability;
   let request;
   const effortCalls = [];
-  window.mixdogDesktop.invokeCapability = (input) => {
+  window.cactuscodeDesktop.invokeCapability = (input) => {
     if (input.capability === 'getToolModuleSettings') return Promise.resolve({ value: { autoEffort: master } });
     if (input.capability !== 'setEffort') return oldInvoke(input);
     effortCalls.push(input.args);
@@ -1393,8 +1393,8 @@ test('an explicit effort pick on an Auto route turns its Auto effort off, in a s
   } finally {
     await act(async () => root.unmount());
     host.remove();
-    window.mixdogDesktop.invokeCapability = oldInvoke;
-    delete window.mixdogDesktop.routeAutoEffort;
+    window.cactuscodeDesktop.invokeCapability = oldInvoke;
+    delete window.cactuscodeDesktop.routeAutoEffort;
     publishAutoEffort({ autoEffort: { installed: false, enabled: false, supported: true } });
   }
 });
@@ -1450,8 +1450,8 @@ test('a live session whose route records no effort shows the level its requests 
 test('a route picker that opts out of Auto shows only the effort levels', async () => {
   const { ModelRouteEditor } = await import('./ModelRouteEditor.tsx');
   const { publishAutoEffort } = await import('./auto-effort-store.ts');
-  const oldFlag = window.mixdogDesktop.routeAutoEffort;
-  window.mixdogDesktop.routeAutoEffort = true;
+  const oldFlag = window.cactuscodeDesktop.routeAutoEffort;
+  window.cactuscodeDesktop.routeAutoEffort = true;
   publishAutoEffort({ autoEffort: { installed: true, enabled: true, supported: true } });
   const host = document.createElement('main');
   document.body.append(host);
@@ -1476,7 +1476,7 @@ test('a route picker that opts out of Auto shows only the effort levels', async 
   } finally {
     await act(async () => root.unmount());
     host.remove();
-    window.mixdogDesktop.routeAutoEffort = oldFlag;
+    window.cactuscodeDesktop.routeAutoEffort = oldFlag;
     publishAutoEffort({ autoEffort: { installed: false, enabled: false, supported: true } });
   }
 });
@@ -1952,7 +1952,7 @@ test('Context shows the window a session runs at and only a moved Context contro
   availableModels = [model, windowModel];
   const routes = [];
   const drafts = [];
-  window.mixdogDesktop.setModelRoute = async (selection, sessionId) => {
+  window.cactuscodeDesktop.setModelRoute = async (selection, sessionId) => {
     routes.push({ selection, sessionId });
     return { ok: true };
   };
@@ -2063,7 +2063,7 @@ test('Context shows the window a session runs at and only a moved Context contro
   } finally {
     if (root) await act(async () => root.unmount());
     host.remove();
-    delete window.mixdogDesktop.setModelRoute;
+    delete window.cactuscodeDesktop.setModelRoute;
   }
 });
 
@@ -2080,7 +2080,7 @@ test('an exact Context window survives switching a model away and back, remember
   };
   availableModels = [model, tokenModel];
   const routes = [];
-  window.mixdogDesktop.setModelRoute = async (selection, sessionId) => {
+  window.cactuscodeDesktop.setModelRoute = async (selection, sessionId) => {
     routes.push({ selection, sessionId });
     return { ok: true };
   };
@@ -2191,15 +2191,15 @@ test('an exact Context window survives switching a model away and back, remember
   } finally {
     if (root) await act(async () => root.unmount());
     host.remove();
-    delete window.mixdogDesktop.setModelRoute;
+    delete window.cactuscodeDesktop.setModelRoute;
   }
 });
 
 test('modelChoiceSelection preserves all three autoEffort states even while judge is uninstalled', async () => {
   const { modelChoiceSelection } = await import('./model-controls.tsx');
   const { publishAutoEffort } = await import('./auto-effort-store.ts');
-  const oldFlag = window.mixdogDesktop.routeAutoEffort;
-  window.mixdogDesktop.routeAutoEffort = true;
+  const oldFlag = window.cactuscodeDesktop.routeAutoEffort;
+  window.cactuscodeDesktop.routeAutoEffort = true;
   publishAutoEffort({ autoEffort: { installed: false, enabled: true, supported: true } });
   const baseOption = (id, extra = {}) => ({
     ...model,
@@ -2233,7 +2233,7 @@ test('modelChoiceSelection preserves all three autoEffort states even while judg
       false
     );
   } finally {
-    window.mixdogDesktop.routeAutoEffort = oldFlag;
+    window.cactuscodeDesktop.routeAutoEffort = oldFlag;
     publishAutoEffort({ autoEffort: { installed: false, enabled: false, supported: true } });
   }
 });

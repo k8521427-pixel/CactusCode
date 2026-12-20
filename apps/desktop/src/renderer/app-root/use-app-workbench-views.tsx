@@ -239,7 +239,7 @@ function usePrefetchActiveBotProfile(focusedLeaf: PaneLeaf | undefined) {
     if (!botSessionId) return;
     void routinesPaneModule
       .load()
-      .then((module) => module.prefetchAgentProfile(window.mixdogDesktop, botSessionId))
+      .then((module) => module.prefetchAgentProfile(window.cactuscodeDesktop, botSessionId))
       .catch(() => {});
   }, [botSessionId]);
 }
@@ -363,7 +363,7 @@ export function useAppWorkbenchViews({
       selection: sidebarSelection,
       onNewTask: sidebarNewTask,
       onNewStudio: sidebarNewStudio,
-      onPrefetchSession: window.mixdogDesktop?.prefetchSession ? prefetchSession : undefined,
+      onPrefetchSession: window.cactuscodeDesktop?.prefetchSession ? prefetchSession : undefined,
       onResumeSession: sidebarResumeSession,
       onOpenAgent: sidebarOpenAgent,
       onRenameSession: renameSession,

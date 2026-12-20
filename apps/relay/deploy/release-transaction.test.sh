@@ -5,7 +5,7 @@
 #   bash release-transaction.test.sh                      runs every scenario
 #   bash release-transaction.test.sh <folder> <scenario>  the fault-injection harness for one
 #
-# The folder of the harness is caller-created and named mixdog-release-transaction-*.
+# The folder of the harness is caller-created and named cactuscode-release-transaction-*.
 set -Eeuo pipefail
 
 SELF="${BASH_SOURCE[0]}"
@@ -14,13 +14,13 @@ harness() {
 	local root scenario
 	root="$(cd "$1" && pwd)"
 	scenario="$2"
-	[[ "$(basename "$root")" = mixdog-release-transaction-* ]]
-	INSTALL_DIR="$root/mixdog-relay"
-	NEXT_DIR="$root/mixdog-relay.next-v0.0.1"
+	[[ "$(basename "$root")" = cactuscode-release-transaction-* ]]
+	INSTALL_DIR="$root/cactuscode-relay"
+	NEXT_DIR="$root/cactuscode-relay.next-v0.0.1"
 	# shellcheck disable=SC2034  # consumed by the sourced release-transaction.sh
-	BACKUP_DIR="$root/mixdog-relay.backup-v0.0.1"
+	BACKUP_DIR="$root/cactuscode-relay.backup-v0.0.1"
 	# shellcheck disable=SC2034  # consumed by the sourced release-transaction.sh
-	RELAY_BINARY=/opt/mixdog-relay/mixdog-relay
+	RELAY_BINARY=/opt/cactuscode-relay/cactuscode-relay
 	# shellcheck disable=SC2034  # consumed by the sourced release-transaction.sh
 	EXEC_DROPIN="$root/unit.d/exec.conf"
 	# shellcheck source-path=SCRIPTDIR
@@ -45,7 +45,7 @@ harness() {
 			# The unit of the previous release runs node; the scenarios that do not
 			# name the drop-in run a unit that already names the binary.
 			if [[ "$scenario" = dropin-* && "$scenario" != dropin-present ]]; then
-				echo 'ExecStart={ path=/usr/bin/node ; argv[]=/usr/bin/node /opt/mixdog-relay/server.mjs ; }'
+				echo 'ExecStart={ path=/usr/bin/node ; argv[]=/usr/bin/node /opt/cactuscode-relay/server.mjs ; }'
 			else
 				echo "ExecStart={ path=$RELAY_BINARY ; argv[]=$RELAY_BINARY ; }"
 			fi
@@ -89,10 +89,10 @@ operations() { cat "$root/service-operations" 2>/dev/null || true; }
 run_scenario() {
 	local root install next backup status expected_status stderr
 	local swapped=0
-	root="$(mktemp -d "${TMPDIR:-/tmp}/mixdog-release-transaction-XXXXXX")"
-	install="$root/mixdog-relay"
-	next="$root/mixdog-relay.next-v0.0.1"
-	backup="$root/mixdog-relay.backup-v0.0.1"
+	root="$(mktemp -d "${TMPDIR:-/tmp}/cactuscode-release-transaction-XXXXXX")"
+	install="$root/cactuscode-relay"
+	next="$root/cactuscode-relay.next-v0.0.1"
+	backup="$root/cactuscode-relay.backup-v0.0.1"
 	mkdir "$install" "$next"
 	printf old >"$install/release"
 	printf new >"$next/release"
@@ -134,7 +134,7 @@ run_scenario() {
 		check "no service operation ran" $?
 		;;
 	second-move-fails)
-		[[ "$(operations)" = $'stop mixdog-relay\nrestart mixdog-relay\nis-active --quiet mixdog-relay' ]]
+		[[ "$(operations)" = $'stop cactuscode-relay\nrestart cactuscode-relay\nis-active --quiet cactuscode-relay' ]]
 		check "the service was stopped, restarted and checked after the rollback" $?
 		;;
 	stop-fails | rollback-start-fails | dropin-rollback-reload-fails)
@@ -144,19 +144,19 @@ run_scenario() {
 	esac
 	case "$scenario" in
 	dropin-install)
-		same "$root/unit.d/exec.conf" $'[Service]\nExecStart=\nExecStart=/opt/mixdog-relay/mixdog-relay\nUnsetEnvironment=NODE_OPTIONS'
+		same "$root/unit.d/exec.conf" $'[Service]\nExecStart=\nExecStart=/opt/cactuscode-relay/cactuscode-relay\nUnsetEnvironment=NODE_OPTIONS'
 		check "the drop-in points the unit at the binary and unsets NODE_OPTIONS" $?
-		[[ "$(operations)" = $'show -p ExecStart mixdog-relay\ndaemon-reload\nrestart mixdog-relay' ]]
+		[[ "$(operations)" = $'show -p ExecStart cactuscode-relay\ndaemon-reload\nrestart cactuscode-relay' ]]
 		check "the manager is reloaded before the restart" $?
 		;;
 	dropin-present)
-		[[ ! -e "$root/unit.d/exec.conf" && "$(operations)" = $'show -p ExecStart mixdog-relay\nrestart mixdog-relay' ]]
+		[[ ! -e "$root/unit.d/exec.conf" && "$(operations)" = $'show -p ExecStart cactuscode-relay\nrestart cactuscode-relay' ]]
 		check "a unit that names the binary gets no drop-in and no reload" $?
 		;;
 	dropin-rollback)
 		[[ ! -e "$root/unit.d/exec.conf" ]]
 		check "a failed first switch leaves no drop-in" $?
-		[[ "$(operations)" = $'show -p ExecStart mixdog-relay\ndaemon-reload\nrestart mixdog-relay\nstop mixdog-relay\ndaemon-reload\nrestart mixdog-relay\nis-active --quiet mixdog-relay' ]]
+		[[ "$(operations)" = $'show -p ExecStart cactuscode-relay\ndaemon-reload\nrestart cactuscode-relay\nstop cactuscode-relay\ndaemon-reload\nrestart cactuscode-relay\nis-active --quiet cactuscode-relay' ]]
 		check "the manager is reloaded after the drop-in is removed, before the restart" $?
 		;;
 	dropin-existing-rollback)

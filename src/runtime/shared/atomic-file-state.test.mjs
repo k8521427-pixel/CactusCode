@@ -69,7 +69,7 @@ const {
   writeJsonAtomicSync,
 } = await import('./atomic-file.mjs');
 
-const root = fs.mkdtempSync(join(tmpdir(), 'mixdog-atomic-state-'));
+const root = fs.mkdtempSync(join(tmpdir(), 'cactuscode-atomic-state-'));
 after(() => fs.rmSync(root, { recursive: true, force: true }));
 let seq = 0;
 const freshFile = () => {

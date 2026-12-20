@@ -6,7 +6,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 // React DOM detects input-event support at import time; initialize the DOM first.
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/', pretendToBeVisual: true },
+  jsdom: { url: 'https://cactuscode.test/', pretendToBeVisual: true },
   expose: ['HTMLElement'],
 });
 const { createRoot } = await import('react-dom/client');
@@ -575,7 +575,7 @@ test('an off Explore with no model is switched on by picking one, and Save store
         route: {},
         capability: 'setAgentRoute',
         modelKind: 'agent',
-        description: 'Use when Mixdog runs the explore tool.',
+        description: 'Use when CactusCode runs the explore tool.',
         readOnlyDefinition: true,
         disabled: true,
       },

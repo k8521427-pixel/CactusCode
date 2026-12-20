@@ -72,7 +72,7 @@ function mount(t, { sessions = [ROOM, CODING], pool = POOL, stored = [], mixy = 
       for (const listener of host.listeners) listener({ scope: 'desktop' });
     },
   };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listAgentPool: async () => pool,
     subscribeAgentPool: () => () => {},
     invokeCapability: async ({ capability, args }) => {

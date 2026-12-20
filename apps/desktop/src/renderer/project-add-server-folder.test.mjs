@@ -41,7 +41,7 @@ async function addFlow(t, connection) {
   const chosen = [];
   const created = [];
   const listed = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     ...(connection ? { connection } : {}),
     listServerDirectories: async (path) => {
       listed.push(path);
@@ -56,7 +56,7 @@ async function addFlow(t, connection) {
   t.after(async () => {
     await act(async () => root.unmount());
     host.remove();
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   });
   await act(async () =>
     root.render(
@@ -103,8 +103,8 @@ test('Add project in a local window keeps the native chooser', async (t) => {
 });
 
 test('Add project on a remote surface browses the host in-app, not the native chooser', async (t) => {
-  window.mixdogRemoteServer = 'https://host.example';
-  t.after(() => delete window.mixdogRemoteServer);
+  window.cactuscodeRemoteServer = 'https://host.example';
+  t.after(() => delete window.cactuscodeRemoteServer);
   const { chosen } = await addFlow(t, { id: 'local', kind: 'local', name: '' });
   await act(async () => button('Browse…').click());
   await settle();

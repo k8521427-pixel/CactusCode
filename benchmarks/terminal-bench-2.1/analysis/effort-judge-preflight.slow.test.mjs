@@ -14,7 +14,7 @@ const payload = Buffer.from('small deterministic bundle fixture; never loaded as
 const digest = createHash('sha256').update(payload).digest('hex');
 
 async function fixture(t) {
-  const root = await realpath(await mkdtemp(join(tmpdir(), 'mixdog-judge-preflight-')));
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'cactuscode-judge-preflight-')));
   t.after(() => rm(root, { recursive: true, force: true }));
   const bench = join(root, 'benchmarks', 'terminal-bench-2.1');
   const model = join(root, 'src', 'runtime', 'effort-judge');
@@ -33,19 +33,19 @@ process.stdout.write(JSON.stringify({ rulesHash: hash, toolContractHash: hash, p
   await copyFile(new URL('../harness/trial_core.py', import.meta.url), join(bench, 'harness', 'trial_core.py'));
   await mkdir(model, { recursive: true });
   await copyFile(source, join(bench, 'run.ps1'));
-  await writeFile(join(root, 'mixdogd-linux-x64.tgz'), 'bundle fixture');
+  await writeFile(join(root, 'cactusd-linux-x64.tgz'), 'bundle fixture');
   await writeFile(join(root, 'package.json'), JSON.stringify({ version: '1.0.0' }));
   await writeFile(join(model, 'model-manifest.json'), JSON.stringify({ release }));
   const bundle = join(bench, 'bundle.tar');
   const env = {
     ...process.env,
-    MIXDOG_TB_PREBAKE_TAR: join(root, 'absent-prebake.tar.gz'),
-    MIXDOG_TB_CORE_BUNDLE: join(root, 'mixdogd-linux-x64.tgz'),
-    MIXDOG_TB_EFFORT_JUDGE_BUNDLE: bundle,
+    CACTUSCODE_TB_PREBAKE_TAR: join(root, 'absent-prebake.tar.gz'),
+    CACTUSCODE_TB_CORE_BUNDLE: join(root, 'cactusd-linux-x64.tgz'),
+    CACTUSCODE_TB_EFFORT_JUDGE_BUNDLE: bundle,
     TEST_BENCH_ROOT: bench,
     TEST_RUNNER_RECEIPT: join(root, 'runner.json'),
     TEST_DIGEST_RECEIPT: join(root, 'digest.json'),
-    MIXDOG_TB_DOCKER: docker,
+    CACTUSCODE_TB_DOCKER: docker,
   };
   return { root, bench, bundle, env };
 }
@@ -87,8 +87,8 @@ exit 0
     // The dry run takes the contract digest a real run records, on the core bundle the trials install.
     const digestArgs = JSON.parse(await readFile(f.env.TEST_DIGEST_RECEIPT, 'utf8'));
     assert.equal(digestArgs[0], 'run');
-    assert.ok(digestArgs.includes(`${f.env.MIXDOG_TB_CORE_BUNDLE}:/core/bundle.tgz:ro`), digestArgs.join(' '));
-    assert.match(digestArgs[digestArgs.indexOf('-c') + 1], /--mixdogd \/opt\/mixdog-core\/mixdogd/);
+    assert.ok(digestArgs.includes(`${f.env.CACTUSCODE_TB_CORE_BUNDLE}:/core/bundle.tgz:ro`), digestArgs.join(' '));
+    assert.match(digestArgs[digestArgs.indexOf('-c') + 1], /--cactusd \/opt\/cactuscode-core\/cactusd/);
     assert.match(result.stdout, new RegExp(`core bundle ${createHash('sha256').update('bundle fixture').digest('hex').slice(0, 12)}`));
     assert.deepEqual([digestArgs[digestArgs.indexOf('--provider') + 1], digestArgs[digestArgs.indexOf('--model') + 1]], ['fixture', 'not-invoked']);
     assert.match(result.stdout, /contract rules=0{12} tools=0{12}/);
@@ -109,7 +109,7 @@ foreach ($fn in $ast.FindAll({ param($node) $node -is [System.Management.Automat
   Invoke-Expression $fn.Extent.Text
 }
 $release = [string]((Get-Content -Raw -LiteralPath (Join-Path $benchRoot '../../src/runtime/effort-judge/model-manifest.json') | ConvertFrom-Json).release)
-$problem = Get-EffortJudgeBundleProblem 'steps' $env:MIXDOG_TB_EFFORT_JUDGE_BUNDLE $release
+$problem = Get-EffortJudgeBundleProblem 'steps' $env:CACTUSCODE_TB_EFFORT_JUDGE_BUNDLE $release
 if ($null -ne $problem) { throw $problem }
 $release
 `;

@@ -13,10 +13,10 @@ import {
 test('a legacy schedule run session lists in Recent, and saved prefs naming automations still load', async () => {
   const { restore } = installDom();
   window.localStorage.setItem(
-    'mixdog:session-sidebar-section-order',
+    'cactuscode:session-sidebar-section-order',
     JSON.stringify(['automations', 'recent', 'archived'])
   );
-  window.localStorage.setItem('mixdog:session-sidebar-hidden-sections', JSON.stringify(['automations']));
+  window.localStorage.setItem('cactuscode:session-sidebar-hidden-sections', JSON.stringify(['automations']));
   const { SessionSidebar } = await import('./session-sidebar.tsx');
   const root = createRoot(document.getElementById('root'));
   const run = {
@@ -146,7 +146,7 @@ test('with no saved order, Recent (open) comes before Projects', async () => {
   const { restore } = installDom();
   const { SessionSidebar } = await import('./session-sidebar.tsx');
   const root = createRoot(document.getElementById('root'));
-  window.localStorage.removeItem('mixdog:session-sidebar-section-order');
+  window.localStorage.removeItem('cactuscode:session-sidebar-section-order');
   try {
     await act(async () =>
       root.render(
@@ -209,7 +209,7 @@ test('each session lists once: favourites, status groups by recency, then quiet 
   const { restore } = installDom();
   const { SessionSidebar } = await import('./session-sidebar.tsx');
   const root = createRoot(document.getElementById('root'));
-  window.localStorage.removeItem('mixdog:session-sidebar-section-order');
+  window.localStorage.removeItem('cactuscode:session-sidebar-section-order');
   const session = (id, activityAt, fields = {}) => ({
     id,
     title: id,
@@ -313,7 +313,7 @@ test('registered projects list as folders; Recent keeps the sessions outside the
   const started = [];
   // A saved category order puts Recent above Projects; categories it does not
   // name keep their default places after it.
-  window.localStorage.setItem('mixdog:session-sidebar-section-order', JSON.stringify(['recent', 'projects']));
+  window.localStorage.setItem('cactuscode:session-sidebar-section-order', JSON.stringify(['recent', 'projects']));
   try {
     await act(async () =>
       root.render(
@@ -369,7 +369,7 @@ test('registered projects list as folders; Recent keeps the sessions outside the
       groups()[0].querySelector('.project-folder-toggle').click();
     });
     assert.deepEqual(ids(groups()[0]), []);
-    assert.deepEqual(JSON.parse(window.localStorage.getItem('mixdog:session-sidebar-project-open')), {
+    assert.deepEqual(JSON.parse(window.localStorage.getItem('cactuscode:session-sidebar-project-open')), {
       'c:/work/alpha': false,
     });
     await act(async () => {
@@ -400,8 +400,8 @@ test('sections and folders default open, persist choices, and a selected session
     ...fields,
   });
   // The new map wins over a stale legacy key (migration itself is unit-tested).
-  window.localStorage.setItem('mixdog:session-sidebar-expanded-projects', JSON.stringify(['c:/work/beta']));
-  window.localStorage.setItem('mixdog:session-sidebar-project-open', JSON.stringify({ 'c:/work/alpha': false }));
+  window.localStorage.setItem('cactuscode:session-sidebar-expanded-projects', JSON.stringify(['c:/work/beta']));
+  window.localStorage.setItem('cactuscode:session-sidebar-project-open', JSON.stringify({ 'c:/work/alpha': false }));
   const props = (selection) => ({
     open: true,
     sessions: [row('a1'), row('a2'), row('b1', { cwd: 'C:/Work/Beta' }), row('loose', { cwd: 'D:/elsewhere' })],
@@ -420,7 +420,7 @@ test('sections and folders default open, persist choices, and a selected session
   const alphaSection = () => document.querySelector('section[aria-label="Alpha"]');
   const alphaIds = () =>
     [...alphaSection().querySelectorAll('.session-row[data-session-id]')].map((node) => node.dataset.sessionId);
-  const stored = () => JSON.parse(window.localStorage.getItem('mixdog:session-sidebar-project-open'));
+  const stored = () => JSON.parse(window.localStorage.getItem('cactuscode:session-sidebar-project-open'));
   try {
     await act(async () => root.render(React.createElement(SessionSidebar, props({ kind: 'new' }))));
     // The new key already exists, so the legacy key is left alone and alpha stays collapsed.
@@ -439,7 +439,7 @@ test('sections and folders default open, persist choices, and a selected session
     // Section choices persist as a map; Archived is the only default-closed section.
     const recentToggle = document.querySelector('section[aria-label="Recent sessions"] .sidebar-heading-toggle');
     await act(async () => recentToggle.click());
-    assert.deepEqual(JSON.parse(window.localStorage.getItem('mixdog:session-sidebar-section-open')), {
+    assert.deepEqual(JSON.parse(window.localStorage.getItem('cactuscode:session-sidebar-section-open')), {
       recent: false,
     });
   } finally {
@@ -466,7 +466,7 @@ test('a selected session reveals its collapsed branch sub-category', async () =>
     workspace,
   });
   window.localStorage.setItem(
-    'mixdog:session-sidebar-project-open',
+    'cactuscode:session-sidebar-project-open',
     JSON.stringify({ 'c:/work/alpha': true, 'c:/work/alpha\nfeat/x': false })
   );
   const props = (selection) => ({

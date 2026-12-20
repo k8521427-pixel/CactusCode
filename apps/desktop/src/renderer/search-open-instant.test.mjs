@@ -8,7 +8,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { restore } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/', pretendToBeVisual: true },
+  jsdom: { url: 'https://cactuscode.test/', pretendToBeVisual: true },
   expose: ['Node', 'HTMLElement', 'HTMLInputElement', 'Event', 'KeyboardEvent', 'navigator'],
   globals: {
     ResizeObserver: class {
@@ -71,7 +71,7 @@ test('typing a query keeps the tree, then the previous list, up until the next r
   resetExplorerRootCache();
   const pastDebounce = debounceClock(t);
   const searches = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listProjectDir: async () => ROOT_ENTRIES.map((entry) => ({ ...entry })),
     searchProjectFiles: (_project, query) => {
       const read = controlled();
@@ -120,14 +120,14 @@ test('the file tree opens on its prefetched root in the first committed frame an
   resetExplorerRootCache();
   setCurrentExplorerProject('C:/demo');
   const reads = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listProjectDir: (_project, rel) => {
       const read = controlled();
       reads.push({ rel, read });
       return read.promise;
     },
   };
-  const warm = prefetchExplorerRoot(window.mixdogDesktop, 'C:/demo');
+  const warm = prefetchExplorerRoot(window.cactuscodeDesktop, 'C:/demo');
   reads[0].read.resolve(ROOT_ENTRIES);
   await warm;
   const view = mount(t);
@@ -163,15 +163,15 @@ test('open intent and the gated open share one root read; the tree then paints r
   resetExplorerRootCache();
   setCurrentExplorerProject('C:/demo');
   const reads = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listProjectDir: (_project, rel) => {
       const read = controlled();
       reads.push({ rel, read });
       return read.promise;
     },
   };
-  const warm = prefetchExplorerRoot(window.mixdogDesktop, 'C:/demo');
-  const gate = loadExplorerRoot(window.mixdogDesktop, 'C:/demo');
+  const warm = prefetchExplorerRoot(window.cactuscodeDesktop, 'C:/demo');
+  const gate = loadExplorerRoot(window.cactuscodeDesktop, 'C:/demo');
   assert.equal(reads.length, 1, 'one read in flight serves the warm-up and the open');
   assert.equal(peekExplorerRoot('C:/demo'), undefined);
   reads[0].read.resolve(ROOT_ENTRIES);
@@ -204,7 +204,7 @@ test('open intent and the gated open share one root read; the tree then paints r
 });
 test('the dock chunk renders synchronously once it is loaded, with no placeholder frame', async (t) => {
   resetExplorerRootCache();
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listProjectDir: async () => [],
     listProjects: async () => [],
     gitStatus: async () => null,
@@ -250,7 +250,7 @@ test('the Search entry prepares its root listing on open intent, shared with the
   resetExplorerRootCache();
   setCurrentExplorerProject('C:/demo');
   const reads = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listProjectDir: (project, rel) => {
       const read = controlled();
       reads.push({ project, rel, read });
@@ -291,7 +291,7 @@ test('leaving Search drops its results and resets the mode: Contents rows never 
   resetExplorerRootCache();
   const pastDebounce = debounceClock(t);
   const searches = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listProjectDir: async () => ROOT_ENTRIES.map((entry) => ({ ...entry })),
     searchProjectFiles: (_project, query) => {
       const read = controlled();
@@ -342,7 +342,7 @@ test('while a new query is read the previous rows stay put but cannot be opened;
   const pastDebounce = debounceClock(t);
   const searches = [];
   const opened = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listProjectDir: async () => ROOT_ENTRIES.map((entry) => ({ ...entry })),
     searchProjectFiles: (_project, query) => {
       const read = controlled();
@@ -406,7 +406,7 @@ test('a long result list mounts the rows near its viewport, not every result', a
   });
   const searches = [];
   const opened = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listProjectDir: async () => ROOT_ENTRIES.map((entry) => ({ ...entry })),
     searchProjectFiles: (_project, query) => {
       const read = controlled();
@@ -486,14 +486,14 @@ test('a failed root read is kept for the tree that opens next: its first frame s
   resetExplorerRootCache();
   setCurrentExplorerProject('C:/demo');
   const reads = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listProjectDir: () => {
       const read = controlled();
       reads.push(read);
       return read.promise;
     },
   };
-  const warm = prefetchExplorerRoot(window.mixdogDesktop, 'C:/demo');
+  const warm = prefetchExplorerRoot(window.cactuscodeDesktop, 'C:/demo');
   reads[0].reject(new Error('EACCES: boom'));
   await warm.catch(() => {});
   assert.equal(explorerRootSettled('C:/demo'), true, 'a failure settles the open gate');
@@ -535,7 +535,7 @@ test('Names results are dropped on leaving Search and read again, in Names, on r
   resetExplorerRootCache();
   const pastDebounce = debounceClock(t);
   const searches = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listProjectDir: async () => ROOT_ENTRIES.map((entry) => ({ ...entry })),
     searchProjectFiles: (_project, query) => {
       const read = controlled();
@@ -571,7 +571,7 @@ test('switching Contents to Names while Search stays open never shows Contents r
   resetExplorerRootCache();
   const pastDebounce = debounceClock(t);
   const searches = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listProjectDir: async () => ROOT_ENTRIES.map((entry) => ({ ...entry })),
     searchProjectFiles: (_project, query) => {
       const read = controlled();

@@ -41,7 +41,7 @@ function fakeHost() {
 test('a local provider mutation notifies main once with this renderer instance id', () => {
   resetSidebarReferenceCache();
   const host = fakeHost();
-  globalThis.window = { mixdogDesktop: host.api };
+  globalThis.window = { cactuscodeDesktop: host.api };
   try {
     invalidateSidebarReferenceForMutation('forgetProviderAuth');
     assert.deepEqual(host.notified, [PROVIDER_MODELS_INSTANCE_ID]);
@@ -60,7 +60,7 @@ test('a local provider mutation notifies main once with this renderer instance i
 test('a peer notification reloads pickers without echoing; own echo is ignored', async () => {
   resetSidebarReferenceCache();
   const host = fakeHost();
-  globalThis.window = { mixdogDesktop: host.api };
+  globalThis.window = { cactuscodeDesktop: host.api };
   let woke = 0;
   const unwatch = subscribeModelCatalogInvalidation(() => {
     woke += 1;
@@ -135,7 +135,7 @@ test('a local window provider invalidation re-reads references without forcing t
     await loadSidebarReferences(api, ['providerSetup', 'quickProviderModels']);
     assert.equal(readSidebarReference('providerSetup').oauth[0].authenticated, true);
     core.publishSection('providerSetup', { oauth: [{ id: 'openai-oauth', authenticated: false }] });
-    globalThis.window.dispatchEvent(new Event('mixdog:remote-reconnected'));
+    globalThis.window.dispatchEvent(new Event('cactuscode:remote-reconnected'));
     await tick();
     await loadSidebarReferences(api, ['providerSetup', 'quickProviderModels']);
     assert.equal(
@@ -154,11 +154,11 @@ test('a local window provider invalidation re-reads references without forcing t
   }
 });
 
-for (const event of ['mixdog:remote-reconnected', 'mixdog:remote-state-gap']) {
+for (const event of ['cactuscode:remote-reconnected', 'cactuscode:remote-state-gap']) {
   test(`sidebar provider references recover their offline snapshot on ${event}`, async () => {
     resetSidebarReferenceCache();
     const previous = globalThis.window;
-    globalThis.window = Object.assign(new EventTarget(), { mixdogDesktop: { connection: { kind: 'ssh' } } });
+    globalThis.window = Object.assign(new EventTarget(), { cactuscodeDesktop: { connection: { kind: 'ssh' } } });
     let connected = false;
     const calls = [];
     const core = toolModulesSource();

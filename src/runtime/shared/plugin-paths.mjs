@@ -19,26 +19,26 @@ let homePath = null;
 let dataBase = null;
 let dataPath = null;
 
-export function mixdogHome() {
-  const configured = process.env.MIXDOG_HOME;
+export function cactuscodeHome() {
+  const configured = process.env.CACTUSCODE_HOME;
   if (configured) return configured;
   const home = homedir();
   if (home !== homeBase) {
     homeBase = home;
-    homePath = join(home, '.mixdog');
+    homePath = join(home, '.cactuscode');
   }
   return homePath;
 }
 
-export function mixdogRoot() {
-  return process.env.MIXDOG_ROOT || packagedRoot();
+export function cactuscodeRoot() {
+  return process.env.CACTUSCODE_ROOT || packagedRoot();
 }
 
-/** The data dir: MIXDOG_DATA_DIR, else `<MIXDOG_HOME|~/.mixdog>/data`. */
+/** The data dir: CACTUSCODE_DATA_DIR, else `<CACTUSCODE_HOME|~/.cactuscode>/data`. */
 export function resolvePluginData() {
-  const configured = process.env.MIXDOG_DATA_DIR;
+  const configured = process.env.CACTUSCODE_DATA_DIR;
   if (configured) return configured;
-  const home = mixdogHome();
+  const home = cactuscodeHome();
   if (home !== dataBase) {
     dataBase = home;
     dataPath = join(home, 'data');

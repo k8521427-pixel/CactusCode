@@ -2,7 +2,7 @@
 # tarball. Validates: download, sha256, corrupt-tarball, pinned Authenticode
 # signature on lib/vector.dll, fresh-extract boot, double-init refusal, hostile env.
 #
-# Env: TAG / OS / ARCH / RUNTIME_RELEASE_REPOSITORY (default tribgames/mixdog)
+# Env: TAG / OS / ARCH / RUNTIME_RELEASE_REPOSITORY (default k8521427-pixel/CactusCode)
 #      RUNTIME_SMOKE_INPUT (staged pair) / RUNTIME_SMOKE_OUTPUT (retain smoked pair)
 
 $ErrorActionPreference = 'Stop'
@@ -11,11 +11,11 @@ $Tag = if ($env:TAG) { $env:TAG }  else { 'runtime-v0.4.1' }
 # $env:OS is 'Windows_NT' on Windows (not a runtime platform name); map it.
 $Os = if ($env:OS -and $env:OS -ne 'Windows_NT') { $env:OS } else { 'win32' }
 $Arch = if ($env:ARCH) { $env:ARCH } else { 'x64' }
-$ReleaseRepo = if ($env:RUNTIME_RELEASE_REPOSITORY) { $env:RUNTIME_RELEASE_REPOSITORY } else { 'tribgames/mixdog' }
+$ReleaseRepo = if ($env:RUNTIME_RELEASE_REPOSITORY) { $env:RUNTIME_RELEASE_REPOSITORY } else { 'k8521427-pixel/CactusCode' }
 $PgVer = '16.4'
 $PgvectorVer = '0.8.2'
 
-$Asset = "mixdog-runtime-${Os}-${Arch}-pg${PgVer}-pgvector${PgvectorVer}.tar.gz"
+$Asset = "cactuscode-runtime-${Os}-${Arch}-pg${PgVer}-pgvector${PgvectorVer}.tar.gz"
 $Url = "https://github.com/${ReleaseRepo}/releases/download/${Tag}/${Asset}"
 
 $Work = New-Item -ItemType Directory -Force -Path "$env:TEMP\smoke-$([guid]::NewGuid().ToString('N'))" | Select-Object -ExpandProperty FullName
@@ -75,7 +75,7 @@ try {
     & (Join-Path $PSScriptRoot 'sign-runtime-windows.ps1') -Mode Verify -FilePath (Join-Path $FreshDir 'lib\vector.dll')
     if ($null -ne $LASTEXITCODE -and $LASTEXITCODE -ne 0) { throw "FAIL: lib/vector.dll signature verification failed" }
     . (Join-Path $PSScriptRoot 'lib\stage-postgres-runtime-windows.ps1')
-    Assert-MixdogWindowsPgRuntime -RuntimeDir $FreshDir -PgVectorVersion $PgvectorVer
+    Assert-CactusCodeWindowsPgRuntime -RuntimeDir $FreshDir -PgVectorVersion $PgvectorVer
     $PgBin = "$FreshDir\bin"
     $Data = "$FreshDir\pgdata"
     $Log = "$FreshDir\pg.log"

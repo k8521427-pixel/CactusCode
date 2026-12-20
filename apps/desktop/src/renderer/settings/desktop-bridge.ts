@@ -2,7 +2,7 @@ import type { DesktopApi } from '../../shared/contract';
 
 /** The preload bridge, absent in the web shell and in tests; `T` narrows it to the slice a caller uses. */
 export function desktopBridge<T = DesktopApi>(): T | undefined {
-  return (window as unknown as { mixdogDesktop?: T }).mixdogDesktop;
+  return (window as unknown as { cactuscodeDesktop?: T }).cactuscodeDesktop;
 }
 
 /** Opens `url` in the system browser; a host without the call, or a refusal, is ignored. */

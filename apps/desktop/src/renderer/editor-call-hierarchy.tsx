@@ -117,7 +117,7 @@ function useCallHierarchyPreview(
   projectPath: string,
   accessToken?: string
 ) {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   const [preview, setPreview] = useState<CallHierarchyPreview | null>(null);
   const previewGeneration = useRef(0);
   // biome-ignore lint/correctness/useExhaustiveDependencies: selected?.key is the intended trigger (same item = same preview); api is read for its stable methods.

@@ -8,7 +8,7 @@ import { availableParallelism } from 'node:os';
 const DEFAULT_MAX_WORKERS = 8;
 export function gateTestBudget(argv = [], env = process.env, parallelism = availableParallelism()) {
   const index = argv.findIndex((arg) => arg === '--test-concurrency' || arg.startsWith('--test-concurrency='));
-  let explicit = env.MIXDOG_TEST_CONCURRENCY || undefined;
+  let explicit = env.CACTUSCODE_TEST_CONCURRENCY || undefined;
   // A flag without a value is an error, not "unspecified".
   if (index >= 0) explicit = argv[index].includes('=') ? argv[index].split('=')[1] : (argv[index + 1] ?? '');
   if (explicit === undefined) return Math.max(1, Math.min(DEFAULT_MAX_WORKERS, Math.floor(parallelism / 2)));

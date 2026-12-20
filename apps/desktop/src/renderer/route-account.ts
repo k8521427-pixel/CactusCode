@@ -73,6 +73,6 @@ export function accountStatusLine(
 
 /** The pin of a route on `provider` / `model`, read from the shared roster while there is one. */
 export function usePinnedAccount(provider: string, model: string, id: string): PinnedAccount | null {
-  const pools = useUsageAccountPools(window.mixdogDesktop, provider ? [provider] : [], Boolean(provider && id));
+  const pools = useUsageAccountPools(window.cactuscodeDesktop, provider ? [provider] : [], Boolean(provider && id));
   return pinnedAccount(pools.get(provider), id, model);
 }

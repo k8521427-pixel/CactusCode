@@ -1,5 +1,5 @@
-// Runs the TypeScript decider over the case table the Rust decider (mixdog-core-domains notify::decision) also runs:
-// native/core/crates/mixdog-testkit/parity/notification-decision.json. Case input:
+// Runs the TypeScript decider over the case table the Rust decider (cactuscode-core-domains notify::decision) also runs:
+// native/core/crates/cactuscode-testkit/parity/notification-decision.json. Case input:
 //   fn: decide | conversation | quietHours | override | activeOverrides | taskbarFlash | deviceNotice
 //   prefs: { base: 'default' | 'newPhone', ...fields to replace; events and quietHours merge }
 //   clock: { weekday (0 = Sunday), hour, minute } on this PC's local clock; an override's `untilOffsetMs` is relative to it

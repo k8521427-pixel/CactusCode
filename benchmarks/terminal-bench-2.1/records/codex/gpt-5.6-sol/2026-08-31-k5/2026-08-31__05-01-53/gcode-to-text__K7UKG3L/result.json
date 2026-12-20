@@ -2,7 +2,7 @@
     "id": "3fec1303-fa97-4c0a-9a48-8e283345c27b",
     "task_name": "terminal-bench/gcode-to-text",
     "trial_name": "gcode-to-text__K7UKG3L",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/gcode-to-text__K7UKG3L",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/gcode-to-text__K7UKG3L",
     "task_id": {
         "org": "terminal-bench",
         "name": "gcode-to-text",

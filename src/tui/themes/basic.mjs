@@ -9,7 +9,7 @@ export const basicPalette = {
   // Thinking + spinner run a hotter orange than the golden UI accent.
   thinkingText: 'rgb(238,184,122)',
   thinkingGlow: 'rgb(255,214,158)',
-  mixdogIvory: 'rgb(232,234,238)',
+  cactuscodeIvory: 'rgb(232,234,238)',
   inactive: 'rgb(142,144,150)',
   subtle: 'rgb(124,126,132)',
   thinkingAccent: 'rgb(242,136,48)',
@@ -20,11 +20,11 @@ export const basicPalette = {
   // Accent: bright orange across titles, headings, links and code.
   claude: 'rgb(255,150,58)',
   logo: 'rgb(238,150,64)', // welcome banner — slightly deeper than the accent
-  mixdogOrange: 'rgb(255,150,58)',
+  cactuscodeOrange: 'rgb(255,150,58)',
   panelTitle: 'rgb(255,150,58)',
   mdHeading: 'rgb(255,150,58)',
   claudeShimmer: 'rgb(255,210,118)',
-  mixdogAmber: 'rgb(255,210,118)',
+  cactuscodeAmber: 'rgb(255,210,118)',
   suggestion: 'rgb(255,196,92)',
   code: 'rgb(246,184,78)',
   mdLink: 'rgb(255,196,92)',

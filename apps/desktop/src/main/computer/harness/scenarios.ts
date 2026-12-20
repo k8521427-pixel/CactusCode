@@ -105,7 +105,7 @@ async function run(): Promise<void> {
     progress('SETUP core connected, host role claimed');
     // The overlay is drawn from the presence mirror the core's `computer` section feeds, with the pill's own controls (Pause and
     // Stop reach the core), so the pill, the arrow and the user's hold behave as the product's.
-    if (process.env.MIXDOG_COMPUTER_SCENARIO_OVERLAY !== 'off') {
+    if (process.env.CACTUSCODE_COMPUTER_SCENARIO_OVERLAY !== 'off') {
       const connected = core;
       overlay = createComputerUseOverlay(
         createComputerPillControls({
@@ -152,7 +152,7 @@ async function run(): Promise<void> {
       nativeDialogChild: null,
       nativeTextFixturePath,
       externalStatePath,
-      liveAppWindows: { mixdog: setupIds.mixdog, chrome: setupIds.chrome },
+      liveAppWindows: { cactuscode: setupIds.cactuscode, chrome: setupIds.chrome },
       ...createTurnEndHelpers(windows, command),
     };
     for (const id of SCENARIO_RUN_ORDER) {

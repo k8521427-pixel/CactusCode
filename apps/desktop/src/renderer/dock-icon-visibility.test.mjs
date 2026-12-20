@@ -87,7 +87,7 @@ test('dock check menus hide and restore icons, share panes, and survive remounts
   const dock = () => document.querySelector('.pane-dock-toggles');
   try {
     // Corrupt preferences must not hide any shipped icons.
-    window.localStorage.setItem('mixdog.desktop.hidden-dock-icons.v1', '{broken');
+    window.localStorage.setItem('cactuscode.desktop.hidden-dock-icons.v1', '{broken');
     await act(async () => root.render(React.createElement(App)));
     assert.equal(rail().querySelectorAll('button').length, 2);
     await open(rail().querySelector('button'));
@@ -138,9 +138,9 @@ test('dock check menus hide and restore icons, share panes, and survive remounts
     await act(async () => document.body.dispatchEvent(new window.Event('pointerdown', { bubbles: true })));
     assert.equal(document.querySelector('[role="menu"]'), null);
     // Cross-window preference changes also update every mounted consumer.
-    window.localStorage.removeItem('mixdog.desktop.hidden-dock-icons.v1');
+    window.localStorage.removeItem('cactuscode.desktop.hidden-dock-icons.v1');
     await act(async () =>
-      window.dispatchEvent(new window.StorageEvent('storage', { key: 'mixdog.desktop.hidden-dock-icons.v1' }))
+      window.dispatchEvent(new window.StorageEvent('storage', { key: 'cactuscode.desktop.hidden-dock-icons.v1' }))
     );
     assert.equal(rail().querySelectorAll('button').length, 2);
     assert.equal(document.querySelectorAll('.pane-dock-toggle').length, 4);

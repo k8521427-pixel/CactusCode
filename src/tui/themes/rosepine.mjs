@@ -10,9 +10,9 @@ export const rosepinePalette = {
   claude: 'rgb(196,167,231)',
   logo: 'rgb(220,196,245)', // welcome banner — brighter than accent
   claudeShimmer: 'rgb(235,188,186)',
-  mixdogOrange: 'rgb(196,167,231)',
-  mixdogAmber: 'rgb(246,193,119)',
-  mixdogIvory: 'rgb(224,222,244)',
+  cactuscodeOrange: 'rgb(196,167,231)',
+  cactuscodeAmber: 'rgb(246,193,119)',
+  cactuscodeIvory: 'rgb(224,222,244)',
   spinnerGlyph: 'rgb(235,111,146)', // most-emphasized: love
   spinnerText: 'rgb(235,111,146)',
   spinnerShimmer: 'rgb(245,150,175)',

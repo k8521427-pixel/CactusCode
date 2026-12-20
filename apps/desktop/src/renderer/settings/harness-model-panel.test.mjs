@@ -8,7 +8,7 @@ import { installTestDom } from '../test-support/test-dom.mjs';
 
 const { dom, restore } = installTestDom(null, {
   html: '<!doctype html><html><body><main></main></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: [
     'HTMLElement',
     'HTMLInputElement',
@@ -27,7 +27,7 @@ test.after(restore);
 globalThis.React = React;
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 window.matchMedia ??= () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
-window.mixdogDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {} };
+window.cactuscodeDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {} };
 
 const { createRoot } = await import('react-dom/client');
 const { HarnessModelPanel, modelFamilyOf, normalizeModelRuleRoles } = await import('./harness-model-panel.tsx');
@@ -137,7 +137,7 @@ test('the shipped model rules directory holds the opus-5-5-language rule file', 
   assert.deepEqual(markdown, ['opus-5-5-language.md']);
   assert.match(readFileSync(resolve(dir, 'opus-5-5-language.md'), 'utf8'), /\{language\}/);
 
-  const tailRules = readFileSync(resolve(REPO_ROOT, 'native/core/crates/mixdog-agent/src/tail_rules.rs'), 'utf8');
+  const tailRules = readFileSync(resolve(REPO_ROOT, 'native/core/crates/cactuscode-agent/src/tail_rules.rs'), 'utf8');
   assert.equal(tailRules.includes('opus-5-5-language'), false);
 });
 
@@ -445,7 +445,7 @@ test('rows read their reach once per target and warn about stale values and rule
     'twin rules share one read'
   );
   await act(async () => {
-    window.dispatchEvent(new window.Event('mixdog:setup-changed'));
+    window.dispatchEvent(new window.Event('cactuscode:setup-changed'));
   });
   await settle(0);
   assert.equal(previewCalls(calls).length, 6, 'a settings change re-reads every row');

@@ -26,7 +26,7 @@ function normalizeAuthorization(value: unknown): ComputerAuthorization {
 
 /** In-process narrowing of Computer Use for an embedding host or the
  *  reliability harness: it can tighten, never replace, the host launch policy
- *  (`MIXDOG_COMPUTER_POLICY_FILE`). Nothing is persisted — a restriction lives
+ *  (`CACTUSCODE_COMPUTER_POLICY_FILE`). Nothing is persisted — a restriction lives
  *  only for this host's lifetime, so a fresh start is always the launch
  *  policy alone: a saved file could only expire into a lock-out. */
 export function createComputerAuthorizationSettings(options: {

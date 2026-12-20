@@ -4,7 +4,7 @@ import React, { act } from 'react';
 import { JSDOM } from 'jsdom';
 
 const dom = new JSDOM('<!doctype html><html><body><main></main></body></html>', {
-  url: 'https://mixdog.test/',
+  url: 'https://cactuscode.test/',
   pretendToBeVisual: true,
 });
 const domGlobals = { window: dom.window, document: dom.window.document };
@@ -39,7 +39,7 @@ const profile = {
 
 async function mount(t, { step = 0, reads = {}, starred = false, unmountOnDone = false, ...overrides } = {}) {
   window.localStorage.clear();
-  window.localStorage.setItem('mixdog.onboarding.step', String(step));
+  window.localStorage.setItem('cactuscode.onboarding.step', String(step));
   if (starred) rememberGithubStarred(true);
   const calls = [];
   const values = {
@@ -55,7 +55,7 @@ async function mount(t, { step = 0, reads = {}, starred = false, unmountOnDone =
     },
     ...overrides,
   };
-  window.mixdogDesktop = api;
+  window.cactuscodeDesktop = api;
   let completed = 0;
   const root = createRoot(document.querySelector('main'));
   let mounted = true;
@@ -187,7 +187,7 @@ test('the wizard is profile, appearance, providers, Git, and star, and plain Sta
   await click(button('Start'));
   assert.deepEqual(calls.at(-1), { capability: 'skipOnboarding', args: [] });
   assert.equal(completed(), 1);
-  assert.equal(window.localStorage.getItem('mixdog.onboarding.step'), null);
+  assert.equal(window.localStorage.getItem('cactuscode.onboarding.step'), null);
   assert.equal(starCalls, 0);
   assert.deepEqual(opened, []);
   assert.equal(readGithubStarred(), false);
@@ -202,7 +202,7 @@ test('the Theme step follows the profile step and applies the picked tile at onc
   );
   assert.equal(document.querySelector('[role="radio"][aria-checked="true"]').dataset.skin, 'dark');
   await click(document.querySelector('[role="radio"][data-skin="white"]'));
-  assert.equal(window.localStorage.getItem('mixdog.desktop-theme-preference'), 'white');
+  assert.equal(window.localStorage.getItem('cactuscode.desktop-theme-preference'), 'white');
   assert.equal(document.querySelector('[role="radio"][aria-checked="true"]').dataset.skin, 'white');
   assert.equal(document.querySelector('input[aria-label="UI font"]'), null, 'no fonts in onboarding');
 });
@@ -607,7 +607,7 @@ for (const unavailable of [false, true]) {
             { id: 'gemini', name: 'Gemini API', usable: false },
             { id: 'custom-lab', name: 'Lab Gateway', usable: true },
           ],
-          local: [{ id: 'mixdog-local', name: 'Local Provider', usable: true }],
+          local: [{ id: 'cactuscode-local', name: 'Local Provider', usable: true }],
         },
       },
     });
@@ -628,7 +628,7 @@ for (const unavailable of [false, true]) {
   });
 }
 
-for (const event of ['focus', 'mixdog:remote-reconnected', 'poll']) {
+for (const event of ['focus', 'cactuscode:remote-reconnected', 'poll']) {
   test(`SSH onboarding updates desktop availability on ${event}`, async (t) => {
     let connected = false;
     let poll;
@@ -676,7 +676,7 @@ for (const event of ['focus', 'mixdog:remote-reconnected', 'poll']) {
   });
 }
 
-const REPO_URL = 'https://github.com/tribgames/mixdog';
+const REPO_URL = 'https://github.com/k8521427-pixel/CactusCode';
 const footerButtons = () => [...document.querySelectorAll('.onboarding-dialog > footer button')];
 
 test('Star + Start finishes immediately when signed out while opening the repository stays unresolved', async (t) => {
@@ -708,7 +708,7 @@ test('Star + Start finishes immediately when signed out while opening the reposi
   assert.equal(starCalls, 0);
   assert.deepEqual(calls.at(-1), { capability: 'skipOnboarding', args: [] });
   assert.equal(completed(), 1);
-  assert.equal(window.localStorage.getItem('mixdog.onboarding.step'), null);
+  assert.equal(window.localStorage.getItem('cactuscode.onboarding.step'), null);
   assert.equal(readGithubStarred(), false);
 });
 
@@ -794,11 +794,11 @@ for (const [label, openBehavior, expectedOpens] of [
     });
     await click(button('Star + Start'));
     assert.equal(completed(), 0);
-    assert.equal(window.localStorage.getItem('mixdog.onboarding.step'), '4');
+    assert.equal(window.localStorage.getItem('cactuscode.onboarding.step'), '4');
     assert.ok(document.querySelector('.error-notice'));
     await click(button('Star + Start'));
     assert.equal(completed(), 1);
-    assert.equal(window.localStorage.getItem('mixdog.onboarding.step'), null);
+    assert.equal(window.localStorage.getItem('cactuscode.onboarding.step'), null);
     assert.equal(opened.length, expectedOpens);
   });
 }

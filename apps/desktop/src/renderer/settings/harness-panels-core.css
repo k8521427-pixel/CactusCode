@@ -276,11 +276,11 @@
   }
 }
 
-html[data-mixdog-mobile-tabs] .harness-core-tool-row .harness-row-trigger {
+html[data-cactuscode-mobile-tabs] .harness-core-tool-row .harness-row-trigger {
   flex-wrap: wrap;
   row-gap: 1px;
 }
 
-html[data-mixdog-mobile-tabs] .harness-core-tool-row .harness-row-trigger .harness-row-code {
+html[data-cactuscode-mobile-tabs] .harness-core-tool-row .harness-row-trigger .harness-row-code {
   margin-left: 0;
 }

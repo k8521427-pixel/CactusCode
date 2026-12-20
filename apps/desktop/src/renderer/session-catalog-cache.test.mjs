@@ -6,7 +6,7 @@ let stored = null;
 globalThis.window = {
   location: { pathname: '/index.html', protocol: 'file:', hostname: '', origin: 'null' },
   localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
-  mixdogDesktop: {
+  cactuscodeDesktop: {
     bootContext: { bootId: 'test-boot' },
     readRendererCache: () => stored,
     writeRendererCache: (_name, text) => {

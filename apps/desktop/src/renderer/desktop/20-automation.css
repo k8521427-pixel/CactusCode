@@ -12,7 +12,7 @@
   flex-direction: column;
   gap: 16px;
 }
-@container mixdog-pane (max-width: 640px) {
+@container cactuscode-pane (max-width: 640px) {
   .schedules-page {
     padding: 24px 16px 40px;
   }
@@ -96,7 +96,7 @@
 /* The field plate itself (32px, 8px text inset, hairline, focus ring) is
    declared once in the dialog system; only the read-only tone lives here. */
 /* The switch's native checkbox stays out: this unlayered opacity outranked the
-   layered `.mixdog-settings__switch input { opacity: 0 }` and flashed the
+   layered `.cactuscode-settings__switch input { opacity: 0 }` and flashed the
    hidden box while a toggle's write held the dialog busy. */
 .schedules-dialog input:not([type="checkbox"]):disabled {
   color: var(--mx-text-muted);
@@ -674,7 +674,7 @@
 }
 /* The field's grid track otherwise sizes to the chain's longest chip, pushing the chain, its + and its × past the
    screen edge on a 375dp phone. */
-html[data-mixdog-mobile-tabs] .workflows-dialog-route {
+html[data-cactuscode-mobile-tabs] .workflows-dialog-route {
   min-width: 0;
 }
 /* The Projects dialogs ride the Extensions card (extension-dialog.css):
@@ -852,7 +852,7 @@ html[data-mixdog-mobile-tabs] .workflows-dialog-route {
 .host-folder-actions {
   justify-content: flex-end;
 }
-html[data-mixdog-mobile-tabs] .host-folder-actions > button {
+html[data-cactuscode-mobile-tabs] .host-folder-actions > button {
   min-height: var(--mx-touch);
   padding-inline: 16px;
 }
@@ -1089,18 +1089,18 @@ html[data-mixdog-mobile-tabs] .host-folder-actions > button {
   background: transparent;
   cursor: pointer;
 }
-html[data-mixdog-mobile-tabs] .settings-oauth-domain-actions button {
+html[data-cactuscode-mobile-tabs] .settings-oauth-domain-actions button {
   width: var(--mx-touch);
   height: var(--mx-touch);
 }
-html[data-mixdog-mobile-tabs] .settings-oauth-code-row {
+html[data-cactuscode-mobile-tabs] .settings-oauth-code-row {
   flex-wrap: wrap;
 }
-html[data-mixdog-mobile-tabs] .settings-oauth-code input {
+html[data-cactuscode-mobile-tabs] .settings-oauth-code input {
   min-width: 160px;
   height: var(--mx-touch);
 }
-html[data-mixdog-mobile-tabs] .settings-oauth-code button {
+html[data-cactuscode-mobile-tabs] .settings-oauth-code button {
   min-height: var(--mx-touch);
 }
 .settings-oauth-domain-actions button:hover {

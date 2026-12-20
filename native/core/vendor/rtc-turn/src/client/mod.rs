@@ -102,7 +102,7 @@ enum AllocateState {
     Requesting(TextAttribute),
 }
 
-/// mixdog: one Allocate as its caller sees it, across the wire transactions that carry it (the
+/// cactuscode: one Allocate as its caller sees it, across the wire transactions that carry it (the
 /// anonymous request, the authenticated one, a 438 retry).
 #[derive(Clone, Copy)]
 struct AllocateFlow {
@@ -141,7 +141,7 @@ pub struct ClientConfig {
     pub software: String,
     /// The initial retransmission timeout in milliseconds; each retry doubles it.
     pub rto_in_ms: u64,
-    /// mixdog: optional override for the transaction timeout over a reliable transport (`None`
+    /// cactuscode: optional override for the transaction timeout over a reliable transport (`None`
     /// keeps RFC 8489 Ti, 39.5 s).
     pub reliable_transaction_timeout: Option<Duration>,
     /// Optional upper bound for the interval between allocation Refresh requests.
@@ -184,10 +184,10 @@ pub struct Client {
     tr_map: TransactionMap,
     binding_mgr: BindingManager,
     rto_in_ms: u64,
-    /// mixdog
+    /// cactuscode
     reliable_transaction_timeout: Duration,
     allocation_refresh_interval_cap: Option<Duration>,
-    /// mixdog: the Allocate each outstanding Allocate wire transaction belongs to.
+    /// cactuscode: the Allocate each outstanding Allocate wire transaction belongs to.
     allocate_flows: HashMap<TransactionId, AllocateFlow>,
 
     relays: HashMap<RelayedAddr, RelayState>,
@@ -632,7 +632,7 @@ impl Client {
             self.turn_server_addr()?,
             TransactionType::AllocateAttempt,
         );
-        // mixdog: the returned id names the whole Allocate; the flow table carries it from one
+        // cactuscode: the returned id names the whole Allocate; the flow table carries it from one
         // wire transaction to the next.
         let mut completion = wire;
         completion.0[TRANSACTION_ID_SIZE - 1] =
@@ -647,7 +647,7 @@ impl Client {
         Ok(completion)
     }
 
-    /// mixdog: sends the authenticated Allocate of `flow` as wire transaction `wire`.
+    /// cactuscode: sends the authenticated Allocate of `flow` as wire transaction `wire`.
     fn request_allocation(
         &mut self,
         now: Instant,
@@ -690,7 +690,7 @@ impl Client {
         Ok(())
     }
 
-    /// mixdog: a timeout of a wire transaction of an Allocate, reported with the id `allocate`
+    /// cactuscode: a timeout of a wire transaction of an Allocate, reported with the id `allocate`
     /// returned.
     pub(crate) fn complete_allocate_timeout(&mut self, event: Event) -> Event {
         match event {
@@ -708,7 +708,7 @@ impl Client {
         response: Message,
         allocate_state: TransactionType,
     ) -> Result<()> {
-        // mixdog: every outcome below is reported with the flow's completion id.
+        // cactuscode: every outcome below is reported with the flow's completion id.
         let flow = self
             .allocate_flows
             .remove(&response.transaction_id)
@@ -751,7 +751,7 @@ impl Client {
                         && !flow.stale_nonce_retried
                         && let Ok(fresh) = Nonce::get_from_as(&response, ATTR_NONCE)
                     {
-                        // mixdog: 438 (RFC 8489 §9.2.5) asks for the same request under the
+                        // cactuscode: 438 (RFC 8489 §9.2.5) asks for the same request under the
                         // nonce it carries; once per Allocate.
                         let retry = AllocateFlow {
                             stale_nonce_retried: true,
@@ -776,7 +776,7 @@ impl Client {
                 let mut relayed = RelayedAddress::default();
                 // Getting lifetime from response
                 let mut lifetime = Lifetime::default();
-                // mixdog: a success the client cannot read still ends the Allocate.
+                // cactuscode: a success the client cannot read still ends the Allocate.
                 let integrity_key = relayed
                     .get_from(&response)
                     .and_then(|()| lifetime.get_from(&response))

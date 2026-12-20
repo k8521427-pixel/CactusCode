@@ -35,7 +35,7 @@ for (const entry of readdirSync(report.paths.runDir, { withFileTypes: true })) {
   const last = events[lastUsageIndex];
   const stream = events.slice(0, lastUsageIndex).findLast((event) => event.kind === 'sse');
   const batches = events.filter((event) => event.kind === 'batch');
-  const transcript = jsonl(join(trial, 'agent/mixdog.txt'));
+  const transcript = jsonl(join(trial, 'agent/cactuscode.txt'));
   const calls = transcript.flatMap((event, index) => {
     const item = event.item;
     if (event.type !== 'item.completed' || item?.type !== 'tool_call') return [];

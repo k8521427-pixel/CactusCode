@@ -31,7 +31,7 @@ test('the desktop manifest names real files outside the archive; the ONNX librar
   ]) {
     const manifest = desktopJsRuntimeManifest(platform, arch);
     assert.doesNotMatch(manifest.packageRoot, /\.asar(\/|$)/);
-    assert.equal(manifest.packageRoot, '../runtime.asar.unpacked/node_modules/mixdog');
+    assert.equal(manifest.packageRoot, '../runtime.asar.unpacked/node_modules/cactuscode');
     assert.equal(
       manifest.ortLibrary,
       `../runtime.asar.unpacked/node_modules/onnxruntime-node/bin/napi-v6/${platform}/${arch}/${LIBRARY[platform]}`
@@ -87,7 +87,7 @@ test('an incomplete install names what is missing', () => {
     'desktop',
     'linux',
     'x64',
-    ({ modules }) => rmSync(join(modules, 'mixdog/src/rules'), { recursive: true }),
+    ({ modules }) => rmSync(join(modules, 'cactuscode/src/rules'), { recursive: true }),
     /missing or empty src\/rules/
   );
   // Every directory the core reads is required, the workflow packs included (workflow/pack.rs).
@@ -97,7 +97,7 @@ test('an incomplete install names what is missing', () => {
       'remote',
       'linux',
       'x64',
-      ({ modules }) => rmSync(join(modules, 'mixdog', dir), { recursive: true }),
+      ({ modules }) => rmSync(join(modules, 'cactuscode', dir), { recursive: true }),
       new RegExp(`missing or empty ${dir}`)
     );
   }
@@ -105,7 +105,7 @@ test('an incomplete install names what is missing', () => {
     'desktop',
     'linux',
     'x64',
-    ({ modules }) => rmSync(join(modules, 'mixdog/package.json')),
+    ({ modules }) => rmSync(join(modules, 'cactuscode/package.json')),
     /missing file package\.json/
   );
   // The interpreter of the desktop is its app; a staged resources dir has none yet.
@@ -113,7 +113,7 @@ test('an incomplete install names what is missing', () => {
     'desktop',
     'linux',
     'x64',
-    ({ root }) => rmSync(join(root, '..', 'mixdog-desktop')),
+    ({ root }) => rmSync(join(root, '..', 'cactuscode-desktop')),
     /interpreter .* does not exist/
   );
   assert.doesNotThrow(() =>
@@ -195,11 +195,11 @@ test('an incomplete install names what is missing', () => {
   const tree = install('desktop', 'linux', 'x64');
   writeFileSync(
     join(tree.dir, 'js-runtime.json'),
-    JSON.stringify({ ...desktopJsRuntimeManifest('linux', 'x64'), packageRoot: '../runtime.asar/node_modules/mixdog' })
+    JSON.stringify({ ...desktopJsRuntimeManifest('linux', 'x64'), packageRoot: '../runtime.asar/node_modules/cactuscode' })
   );
   assert.throws(
     () => verify('desktop', tree, 'linux', 'x64'),
-    /js-runtime\.json is .*runtime\.asar\/node_modules\/mixdog/
+    /js-runtime\.json is .*runtime\.asar\/node_modules\/cactuscode/
   );
 });
 
@@ -255,7 +255,7 @@ test('mirroring copies the package, the closure and the ONNX directory, and reco
     ortBinarySource: ortSource,
   });
   for (const copied of [
-    'mixdog/package.json',
+    'cactuscode/package.json',
     'alpha/package.json',
     'beta/node_modules/gamma/package.json',
     'onnxruntime-node/bin/napi-v6/linux/x64/libonnxruntime.so.1',
@@ -319,7 +319,7 @@ test('src/defaults/shipped-history.json is a core read, mirrored as a real file,
     arch: 'x64',
     ortBinarySource: join(staging, 'onnxruntime-node', ortBinaryDir('linux', 'x64')),
   });
-  const history = join(destination, 'mixdog/src/defaults/shipped-history.json');
+  const history = join(destination, 'cactuscode/src/defaults/shipped-history.json');
   assert.ok(existsSync(history), 'the mirror holds the file as a real file');
   rmSync(history);
   assert.throws(

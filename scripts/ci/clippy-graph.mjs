@@ -2,7 +2,7 @@
 // Prints the comma-separated workspace dependency packages of `--package <name>` that `cargo clippy -p <name> --all-targets`
 // compiles through `clippy-driver`: normal, build and direct dev dependencies of `<name>`, plus transitive normal and build
 // dependencies of those packages, restricted to workspace members and excluding `<name>` itself (which goes in
-// `MIXDOG_CLIPPY_ALL_TARGETS`).
+// `CACTUSCODE_CLIPPY_ALL_TARGETS`).
 //
 // Usage: node scripts/ci/clippy-graph.mjs --package <name> [--manifest-path <Cargo.toml>] [--metadata <json>]
 import { execFileSync } from 'node:child_process';
@@ -40,7 +40,7 @@ export function clippyDepPackages(meta, rootPackage) {
 }
 
 function parseArgs(argv) {
-  const out = { packageName: 'mixdog-app-server-daemon', manifestPath: 'native/core/Cargo.toml', metadata: null };
+  const out = { packageName: 'cactuscode-app-server-daemon', manifestPath: 'native/core/Cargo.toml', metadata: null };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--package') out.packageName = argv[++i];

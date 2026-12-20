@@ -1,7 +1,7 @@
 import { LOGO_SRC, PAGE_BASE_CSS, PAIRING_CSS } from './connect-page.mjs';
 
 // Keep in sync with NATIVE_APP_USER_AGENT_TOKEN (apps/desktop/src/shared/native-app.ts).
-const NATIVE_APP_USER_AGENT_TOKEN = 'MixdogApp/';
+const NATIVE_APP_USER_AGENT_TOKEN = 'CactusCodeApp/';
 
 const UPDATE_PC_PAGE_CSP =
   "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'";
@@ -19,7 +19,7 @@ export const renderUpdatePcPage = ({ current = '', min = '' } = {}) => `<!doctyp
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<title>Mixdog</title>
+<title>CactusCode</title>
 <style>
 ${PAGE_BASE_CSS}
 ${PAIRING_CSS}
@@ -30,7 +30,7 @@ ${PAIRING_CSS}
 <div class="mxp-col">
 <main class="mxp-main">
 <div class="mxp-block">
-<div class="mxp-vis"><img class="mxp-logo" src="${LOGO_SRC}" alt="" draggable="false" /></div><h1 class="mxp-title" id="heading">Update Mixdog on your PC</h1><p class="mxp-sub" id="note">Mixdog on your PC is out of date. Update it to the latest version on your PC.</p>
+<div class="mxp-vis"><img class="mxp-logo" src="${LOGO_SRC}" alt="" draggable="false" /></div><h1 class="mxp-title" id="heading">Update CactusCode on your PC</h1><p class="mxp-sub" id="note">CactusCode on your PC is out of date. Update it to the latest version on your PC.</p>
 </div>
 </main>
 <footer class="mxp-actions">
@@ -44,8 +44,8 @@ ${PAIRING_CSS}
 (function () {
   var ko = (navigator.language || '').toLowerCase().indexOf('ko') === 0;
   var T = ko
-    ? { title: 'PC 업데이트 필요', note: 'PC의 Mixdog이 오래된 버전입니다. PC에서 최신 버전으로 업데이트하세요.', retry: '다시 시도', pick: '다른 PC 선택', pc: 'PC 버전 ', unknown: 'PC 버전 알 수 없음', min: ' 이상이 필요합니다' }
-    : { title: 'Update Mixdog on your PC', note: 'Mixdog on your PC is out of date. Update it to the latest version on your PC.', retry: 'Try again', pick: 'Choose another PC', pc: 'PC version ', unknown: 'PC version unknown', min: ' or later required' };
+    ? { title: 'PC 업데이트 필요', note: 'PC의 CactusCode이 오래된 버전입니다. PC에서 최신 버전으로 업데이트하세요.', retry: '다시 시도', pick: '다른 PC 선택', pc: 'PC 버전 ', unknown: 'PC 버전 알 수 없음', min: ' 이상이 필요합니다' }
+    : { title: 'Update CactusCode on your PC', note: 'CactusCode on your PC is out of date. Update it to the latest version on your PC.', retry: 'Try again', pick: 'Choose another PC', pc: 'PC version ', unknown: 'PC version unknown', min: ' or later required' };
   document.documentElement.lang = ko ? 'ko' : 'en';
   var $ = function (id) { return document.getElementById(id); };
   $('heading').textContent = T.title;
@@ -57,8 +57,8 @@ ${PAIRING_CSS}
   var min = fine.getAttribute('data-min');
   fine.textContent = (current ? T.pc + current : T.unknown) + (min ? ' · ' + min + T.min : '');
   $('retry').addEventListener('click', function () { location.reload(); });
-  var native = window.mixdogNative;
-  var host = window.MixdogNativeHost;
+  var native = window.cactuscodeNative;
+  var host = window.CactusCodeNativeHost;
   var openPicker = null;
   if (native && typeof native.call === 'function') {
     openPicker = function () { return native.call('openHostPicker'); };

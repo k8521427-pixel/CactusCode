@@ -2,9 +2,9 @@ import { useSyncExternalStore } from 'react';
 
 export type AgentPanelTab = 'profile' | 'routines';
 
-const AGENT_PANEL_TAB_KEY = 'mixdog.desktop.agent-panel-tab.v1';
+const AGENT_PANEL_TAB_KEY = 'cactuscode.desktop.agent-panel-tab.v1';
 /** Window event: open the agent panel of `detail.sessionId` (a home thread). */
-export const OPEN_AGENT_PANEL_EVENT = 'mixdog:open-agent-panel';
+export const OPEN_AGENT_PANEL_EVENT = 'cactuscode:open-agent-panel';
 
 const listeners = new Set<() => void>();
 let current: AgentPanelTab = readStoredTab();

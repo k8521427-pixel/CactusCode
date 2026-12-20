@@ -152,7 +152,7 @@ export function useNextMessageSuggestion({
   const [text, setText] = useState('');
   const controller = useRef<ReturnType<typeof createSuggestionController> | null>(null);
   controller.current ||= createSuggestionController(
-    (request) => window.mixdogDesktop.invokeCapability(request),
+    (request) => window.cactuscodeDesktop.invokeCapability(request),
     setText
   );
   const api = controller.current;

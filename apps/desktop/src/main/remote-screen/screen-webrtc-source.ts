@@ -48,7 +48,7 @@ import type { RemoteWebrtcSourceSink, RemoteWebrtcVideoSource } from '../remote-
 import type { RemoteScreenSource, ScreenCursor, ScreenVideoPath } from './screen-source';
 
 /** The helper's capture cadence: `CAPTURE_INTERVAL` in
- *  native/mixdog-secure-desktop/src/helper.rs (a frame every 66 ms at most,
+ *  native/cactuscode-secure-desktop/src/helper.rs (a frame every 66 ms at most,
  *  and only once its previous one was written out). */
 export const HELPER_FRAME_INTERVAL_MS = 66;
 /** Deliveries the average spans: the last 30 frames, as in webrtc-stats. */

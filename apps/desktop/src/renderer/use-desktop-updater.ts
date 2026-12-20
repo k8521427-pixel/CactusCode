@@ -17,7 +17,7 @@ export function updaterOutcomeToast(
   if (previous.status !== 'downloading') return null;
   if (next.status === 'ready') {
     return {
-      text: t('Mixdog v{{version}} downloaded. Restart to apply the update.', { version: next.version }),
+      text: t('CactusCode v{{version}} downloaded. Restart to apply the update.', { version: next.version }),
       tone: 'success',
     };
   }
@@ -50,7 +50,7 @@ export function useDesktopUpdater(invoke: Invoke) {
         action: {
           label: t('Try again'),
           // The new state arrives through subscribeUpdaterState.
-          run: () => void invokeRef.current(() => window.mixdogDesktop.checkForDesktopUpdate()),
+          run: () => void invokeRef.current(() => window.cactuscodeDesktop.checkForDesktopUpdate()),
         },
       });
     } else if (toast) showDesktopToast(toast.text, toast.tone);
@@ -68,7 +68,7 @@ export function useDesktopUpdater(invoke: Invoke) {
       setReady(true);
       return;
     }
-    const host = window.mixdogDesktop;
+    const host = window.cactuscodeDesktop;
     let live = true;
     const getState = host?.getUpdaterState;
     const read =
@@ -108,7 +108,7 @@ export function useDesktopUpdater(invoke: Invoke) {
   const install = useCallback(
     (confirmed?: boolean) => {
       void invoke(async () => {
-        const next = await window.mixdogDesktop.showDesktopUpdate(confirmed === true);
+        const next = await window.cactuscodeDesktop.showDesktopUpdate(confirmed === true);
         setState(next);
       });
     },

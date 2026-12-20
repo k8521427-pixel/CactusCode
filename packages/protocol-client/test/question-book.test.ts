@@ -16,7 +16,7 @@ import {
 
 const options = JSON.parse(readFileSync(new URL('../conformance/options.json', import.meta.url), 'utf8'));
 
-// The questions and texts of mixdog-tools state/ask_user.rs's own tests.
+// The questions and texts of cactuscode-tools state/ask_user.rs's own tests.
 const questions = [
   {
     question: 'Pick "one"',

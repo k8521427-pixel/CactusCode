@@ -6,7 +6,7 @@ import { cargoCacheKey } from './cargo-cache-key.mjs';
 const manifest = (version, dep = '1.0.0') =>
   `[workspace.package]\nversion = "${version}" # root\nedition = "2024"\n\n[workspace.dependencies]\nserde = { version = "${dep}" }\n`;
 const lock = (version, serde = '1.0.0', checksum = '00') =>
-  `version = 4\n\n[[package]]\nname = "mixdog-a"\nversion = "${version}"\n\n[[package]]\nname = "serde"\nversion = "${serde}"\nsource = "registry+x"\nchecksum = "${checksum}"\n`;
+  `version = 4\n\n[[package]]\nname = "cactuscode-a"\nversion = "${version}"\n\n[[package]]\nname = "serde"\nversion = "${serde}"\nsource = "registry+x"\nchecksum = "${checksum}"\n`;
 const key = (m, l) =>
   cargoCacheKey([
     { name: 'Cargo.toml', text: m },
@@ -19,7 +19,7 @@ test('a release version change keeps the key', () => {
 
 test('a member crate keys on its dependency tables and features alone', () => {
   const crate = ({ version = '0.0.0', target = '', serde = '"1"', tokio = '["rt"]' } = {}) =>
-    `[package]\nname = "mixdog-a"\nversion = "${version}"\n\n# what it needs\n[dependencies]\nserde = ${serde}\n${target}\n[target.'cfg(windows)'.dependencies]\ntokio = { version = "1", features = ${tokio} }\n\n[features]\nextra = []\n`;
+    `[package]\nname = "cactuscode-a"\nversion = "${version}"\n\n# what it needs\n[dependencies]\nserde = ${serde}\n${target}\n[target.'cfg(windows)'.dependencies]\ntokio = { version = "1", features = ${tokio} }\n\n[features]\nextra = []\n`;
   const of = (text) =>
     cargoCacheKey([
       { name: 'Cargo.lock', text: lock('1.4.5') },

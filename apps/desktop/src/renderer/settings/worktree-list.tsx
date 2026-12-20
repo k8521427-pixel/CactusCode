@@ -123,8 +123,8 @@ function useWorktreeRows(active: boolean) {
       policy = next;
       signal();
     });
-    const sessionsChanged = window.mixdogDesktop?.subscribeSessions?.(signal);
-    window.addEventListener('mixdog:git-changed', signal);
+    const sessionsChanged = window.cactuscodeDesktop?.subscribeSessions?.(signal);
+    window.addEventListener('cactuscode:git-changed', signal);
     window.addEventListener('focus', signal);
     setShownEpoch(null);
     scheduler.resume();
@@ -138,7 +138,7 @@ function useWorktreeRows(active: boolean) {
       gitChanged?.();
       configChanged?.();
       sessionsChanged?.();
-      window.removeEventListener('mixdog:git-changed', signal);
+      window.removeEventListener('cactuscode:git-changed', signal);
       window.removeEventListener('focus', signal);
     };
   }, [active]);

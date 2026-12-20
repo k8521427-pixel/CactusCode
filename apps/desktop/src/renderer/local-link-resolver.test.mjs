@@ -29,7 +29,7 @@ function makeApi(entries, gate) {
 function installApi(t, entries, gate) {
   const { api, calls } = makeApi(entries, gate);
   const previous = Object.getOwnPropertyDescriptor(globalThis, 'window');
-  const window = { mixdogDesktop: api };
+  const window = { cactuscodeDesktop: api };
   Object.defineProperty(globalThis, 'window', { configurable: true, value: window });
   t.after(() => {
     if (previous) Object.defineProperty(globalThis, 'window', previous);
@@ -58,7 +58,7 @@ test('verification resolves in the conversation Project first, then in other Pro
 
 test('a click on a verified outside-file link describes it again instead of reusing its old token', async (t) => {
   const calls = installApi(t, { [PROJECT]: ['src/app.ts'] });
-  calls.window.mixdogDesktop.resolveLocalPaths = async (paths) => {
+  calls.window.cactuscodeDesktop.resolveLocalPaths = async (paths) => {
     calls.push(['resolveLocalPaths', ...paths]);
     return [{ absolutePath: paths[0], projectPath: 'C:/Outside', relPath: 'note.txt', accessToken: 'current' }];
   };
@@ -83,7 +83,7 @@ test('a click on a verified outside-file link describes it again instead of reus
 test('an outside path is described as a chat link: its folder is the root, the file carries no token', async (t) => {
   const calls = installApi(t, { [PROJECT]: ['src/app.ts'] });
   const asked = [];
-  calls.window.mixdogDesktop.resolveLocalPaths = async (...args) => {
+  calls.window.cactuscodeDesktop.resolveLocalPaths = async (...args) => {
     asked.push(args);
     const [[path]] = args;
     return path.endsWith('/docs')
@@ -147,7 +147,7 @@ test('verification dedupes concurrent and repeated checks; missing results expir
 test('a conversation folder that is not a registered Project opens its files by absolute path', async (t) => {
   const calls = installApi(t, {});
   const resolved = [];
-  Object.assign(calls.window.mixdogDesktop, {
+  Object.assign(calls.window.cactuscodeDesktop, {
     statProjectFile: async () => {
       throw Object.assign(new Error('Project is not available.'), { code: 'PROJECT_UNAVAILABLE' });
     },
@@ -177,7 +177,7 @@ test('a conversation folder that is not a registered Project opens its files by 
 test('a registered Project whose folder is gone neither hides a match nor replaces a miss', async (t) => {
   const GONE = 'C:/Temp/deleted-project';
   const calls = installApi(t, { [PROJECT]: [], [GONE]: [], [OTHER]: ['docs/found.md'] });
-  calls.window.mixdogDesktop.searchProjectFiles = async (project) => {
+  calls.window.cactuscodeDesktop.searchProjectFiles = async (project) => {
     if (project === GONE) {
       throw Object.assign(new Error(`ENOENT: no such file or directory, realpath '${GONE}'`), { code: 'ENOENT' });
     }
@@ -190,8 +190,8 @@ test('a registered Project whose folder is gone neither hides a match nor replac
 test('an access refusal while searching another Project is reported, not turned into a miss', async (t) => {
   const GUARDED = 'C:/Project/guarded';
   const calls = installApi(t, { [PROJECT]: [], [GUARDED]: ['docs/found.md'], [OTHER]: [] });
-  const statFile = calls.window.mixdogDesktop.statProjectFile;
-  calls.window.mixdogDesktop.statProjectFile = async (project, path) => {
+  const statFile = calls.window.cactuscodeDesktop.statProjectFile;
+  calls.window.cactuscodeDesktop.statProjectFile = async (project, path) => {
     if (project === GUARDED) throw new Error('Path resolves outside the project.');
     return statFile(project, path);
   };
@@ -202,7 +202,7 @@ test('a refusal is told by its code: a file name or message wording never turns 
   const calls = installApi(t, { [PROJECT]: [], [OTHER]: [] });
   // Access was denied in a folder whose name spells ENOENT: still the answer.
   const denied = Object.assign(new Error("EACCES: permission denied, scandir 'C:/ENOENT/docs'"), { code: 'EACCES' });
-  calls.window.mixdogDesktop.searchProjectFiles = async (project) => {
+  calls.window.cactuscodeDesktop.searchProjectFiles = async (project) => {
     if (project === OTHER) throw denied;
     return [];
   };
@@ -210,26 +210,26 @@ test('a refusal is told by its code: a file name or message wording never turns 
 
   // A different refusal that merely says "Project is not available" is not a missing Project.
   const refused = Object.assign(new Error('Project is not available.'), { code: 'EACCES' });
-  calls.window.mixdogDesktop.statProjectFile = async () => {
+  calls.window.cactuscodeDesktop.statProjectFile = async () => {
     throw refused;
   };
   await assert.rejects(resolveLocalLink(PROJECT, 'docs/found.md'), (error) => error === refused);
 
   // The codes are enough, whatever the message says.
-  calls.window.mixdogDesktop.statProjectFile = async () => {
+  calls.window.cactuscodeDesktop.statProjectFile = async () => {
     throw Object.assign(new Error('registry has no such entry'), { code: 'PROJECT_UNAVAILABLE' });
   };
-  calls.window.mixdogDesktop.resolveLocalPaths = async ([absolutePath]) => [
+  calls.window.cactuscodeDesktop.resolveLocalPaths = async ([absolutePath]) => [
     { absolutePath, projectPath: 'C:/Project/sample', relPath: 'docs/found.md' },
   ];
   assert.deepEqual(await resolveLocalLink(PROJECT, 'docs/found.md'), {
     project: 'C:/Project/sample',
     path: 'docs/found.md',
   });
-  calls.window.mixdogDesktop.statProjectFile = async () => {
+  calls.window.cactuscodeDesktop.statProjectFile = async () => {
     throw Object.assign(new Error('gone'), { code: 'ENOENT' });
   };
-  calls.window.mixdogDesktop.searchProjectFiles = async () => [];
+  calls.window.cactuscodeDesktop.searchProjectFiles = async () => [];
   await assert.rejects(resolveLocalLink(PROJECT, 'docs/found.md'), /File not found in the Project/);
 });
 
@@ -237,7 +237,7 @@ test('each desktop API instance keeps its own verification results', async (t) =
   const first = installApi(t, { [PROJECT]: ['src/app.ts'] });
   await verifyLocalLink(PROJECT, 'src/app.ts');
   const second = makeApi({ [PROJECT]: [] });
-  first.window.mixdogDesktop = second.api;
+  first.window.cactuscodeDesktop = second.api;
   await assert.rejects(verifyLocalLink(PROJECT, 'src/app.ts'), /File not found/);
   assert.ok(first.length > 0 && second.calls.length > 0);
 });

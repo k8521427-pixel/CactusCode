@@ -6,7 +6,7 @@ import {
 import { readRemoteDeviceId, remotePairingKeys, REMOTE_PAIRING_STORAGE_KEYS } from './remote-pairing-recovery';
 import { defaultIdbFactory, openSingleStoreDatabase, type IdbFactory } from './remote-idb';
 
-const DATABASE = 'mixdog-remote-screen-controller';
+const DATABASE = 'cactuscode-remote-screen-controller';
 const STORE = 'keys';
 
 /** One transaction, settled when it COMPLETES with the value `work` reported. */

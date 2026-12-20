@@ -4,7 +4,7 @@ import test from 'node:test';
 
 const table = JSON.parse(
   readFileSync(
-    new URL('../../../../native/core/crates/mixdog-app-protocol/src/remote_flags.json', import.meta.url),
+    new URL('../../../../native/core/crates/cactuscode-app-protocol/src/remote_flags.json', import.meta.url),
     'utf8'
   )
 );

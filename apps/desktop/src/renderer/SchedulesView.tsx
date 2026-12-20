@@ -91,7 +91,7 @@ const weekdayLabel = (weekday: string) => weekdayOptions().find((option) => opti
 // jsdom test harness accepts it too; failures stay best-effort.
 function notifySessionsRefresh(): void {
   try {
-    window.dispatchEvent(new window.Event('mixdog:sessions-refresh'));
+    window.dispatchEvent(new window.Event('cactuscode:sessions-refresh'));
   } catch {
     // Sidebar refresh is a convenience; the 15s poll remains authoritative.
   }
@@ -552,7 +552,7 @@ const PROJECT_REFERENCE_KEYS = ['projects'] as const;
 // Scheduled-tasks panel (rail -> Schedules): a compact searchable list in the
 // session-panel area, plus a popup editor.
 export function SchedulesPane({
-  api = window.mixdogDesktop,
+  api = window.cactuscodeDesktop,
   active = true,
   runningNames,
 }: {
@@ -619,7 +619,7 @@ export function SchedulesPane({
   const busy = Boolean(pending) || loading;
 
   const schedules = rows(setup.schedules);
-  const [sort, setSort] = useSortChoice<ScheduleSort>('mixdog.sidebar-sort.schedules.v1', SCHEDULE_SORTS, 'next');
+  const [sort, setSort] = useSortChoice<ScheduleSort>('cactuscode.sidebar-sort.schedules.v1', SCHEDULE_SORTS, 'next');
   const runNow = async (name: string) => {
     if (!api?.invokeCapability || runningName) return;
     setRunningName(name);

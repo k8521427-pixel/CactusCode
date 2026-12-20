@@ -69,24 +69,24 @@ test('desktop still persists conversation content', () => {
 
 test('remote startup clears legacy conversation caches but keeps settings', () => {
   const local = fakeStorage({
-    'mixdog.desktop-session-catalog.v1:scope:remote%3Ax': '{}',
-    'mixdog.remote-app-cache@https%3A%2F%2Frelay.example/pc': '{"rows":[{"title":"private"}]}',
-    'mixdog.desktop.prompt-history.v1:s1': '[]',
-    'mixdog.studio-draft.v1': '{}',
-    'mixdog.remote-token': 'keep',
-    'mixdog.theme': 'dark',
+    'cactuscode.desktop-session-catalog.v1:scope:remote%3Ax': '{}',
+    'cactuscode.remote-app-cache@https%3A%2F%2Frelay.example/pc': '{"rows":[{"title":"private"}]}',
+    'cactuscode.desktop.prompt-history.v1:s1': '[]',
+    'cactuscode.studio-draft.v1': '{}',
+    'cactuscode.remote-token': 'keep',
+    'cactuscode.theme': 'dark',
   });
-  const session = fakeStorage({ 'mixdog:visualize-feedback:v1': '[]', other: '1' });
+  const session = fakeStorage({ 'cactuscode:visualize-feedback:v1': '[]', other: '1' });
   const deleted = [];
   surface('remote', local);
   purgeRemoteConversationCaches(local, session, { deleteDatabase: (name) => deleted.push(name) });
-  assert.deepEqual([...local.values.keys()], ['mixdog.remote-token', 'mixdog.theme']);
+  assert.deepEqual([...local.values.keys()], ['cactuscode.remote-token', 'cactuscode.theme']);
   assert.deepEqual([...session.values.keys()], ['other']);
-  assert.deepEqual(deleted, ['mixdog-image-previews', 'mixdog-studio-cache', 'mixdog-remote-roster']);
+  assert.deepEqual(deleted, ['cactuscode-image-previews', 'cactuscode-studio-cache', 'cactuscode-remote-roster']);
 });
 
 test('desktop startup leaves its caches alone', () => {
-  const local = fakeStorage({ 'mixdog.desktop.prompt-history.v1:s1': '[]' });
+  const local = fakeStorage({ 'cactuscode.desktop.prompt-history.v1:s1': '[]' });
   const deleted = [];
   surface('desktop', local);
   purgeRemoteConversationCaches(local, fakeStorage(), { deleteDatabase: (name) => deleted.push(name) });

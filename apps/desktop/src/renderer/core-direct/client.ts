@@ -11,7 +11,7 @@ import { defaultSessionLaneStore } from '../session-lane-store';
 import { createPortConnector, type CorePortBridge, type PortSlot } from './port-connector.ts';
 
 /** The protocol client's display name (a product name: not a UI sentence, never translated). */
-const CLIENT_TITLE = ['Mixdog', 'Desktop'].join(' ');
+const CLIENT_TITLE = ['CactusCode', 'Desktop'].join(' ');
 
 export interface OpenDirectClientOptions {
   bridge: CorePortBridge;
@@ -37,7 +37,7 @@ let warnedWindowScope = false;
 let serverWindow = false;
 
 /** `connection.window` of an initialize reply, or undefined (said once, at warn level, that the core predates it). */
-// Only the connection is read: the client library's reply type comes from @mixdog/protocol, which may be an older copy
+// Only the connection is read: the client library's reply type comes from @cactuscode/protocol, which may be an older copy
 // of the generated types than packages/protocol (its capabilities lack fields this file does not read).
 export function windowOfReply(reply: Pick<InitializeResponse, 'connection'> | undefined): CoreWindowInfo | undefined {
   const window = (reply?.connection as { window?: CoreWindowInfo } | undefined)?.window;
@@ -49,14 +49,14 @@ export function windowOfReply(reply: Pick<InitializeResponse, 'connection'> | un
   return undefined;
 }
 
-/** Link life-cycle lines go to the main process's diagnostics log (`mixdog:renderer-diagnostic`, kind `core-link`). */
+/** Link life-cycle lines go to the main process's diagnostics log (`cactuscode:renderer-diagnostic`, kind `core-link`). */
 export const reportCoreLink = createLinkLog((event, fields) => {
   // The host half exists before the composed API does (install.ts), and the first link lines come in between.
   const host = window as unknown as Record<
-    'mixdogDesktop' | 'mixdogDesktopHost',
+    'cactuscodeDesktop' | 'cactuscodeDesktopHost',
     { rendererDiagnostic?: (payload: unknown) => void } | undefined
   >;
-  (host.mixdogDesktop ?? host.mixdogDesktopHost)?.rendererDiagnostic?.({ kind: 'core-link', event, ...fields });
+  (host.cactuscodeDesktop ?? host.cactuscodeDesktopHost)?.rendererDiagnostic?.({ kind: 'core-link', event, ...fields });
 });
 
 export async function openDirectClient(o: OpenDirectClientOptions): Promise<ProtocolClient<SessionFold>> {
@@ -71,7 +71,7 @@ export async function openDirectClient(o: OpenDirectClientOptions): Promise<Prot
     target: { id: slot === 'pc' ? 'pc' : 'core' },
     connector,
     clientInfo: {
-      name: 'mixdog-desktop-window',
+      name: 'cactuscode-desktop-window',
       title: CLIENT_TITLE,
       version: o.version,
       kind: 'desktop',

@@ -39,7 +39,7 @@ function RouteSheetSwitch({
       {...itemProps}
     >
       <span className="route-sheet-label">{label}</span>
-      <span className="mixdog-settings__switch compact-switch">
+      <span className="cactuscode-settings__switch compact-switch">
         <input
           type="checkbox"
           aria-label={label}

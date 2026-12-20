@@ -167,7 +167,7 @@ test("a room log's Browser toggle shows the member page routed into it, not an e
 async function mountRoomToggle(t, room) {
   const { dom, restore } = installTestDom(null, {
     html: '<!doctype html><div id="root"></div>',
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
   });
   const { useSessionPaneSurfaces } = await import('./use-session-pane-surfaces.ts');
   const leaves = [{ id: 'leaf-r', tabs: [{ kind: 'session', id: room }], activeKey: `session:${room}` }];
@@ -495,7 +495,7 @@ async function searchTapFixture() {
     setCurrentExplorerProject('C:/demo');
     reads.length = 0;
     const view = await mountPhoneSelection(loaded, () => true, undefined, { explorerProjectPath: 'C:/demo' });
-    window.mixdogDesktop = api;
+    window.cactuscodeDesktop = api;
     return view;
   };
   return { reads, peekExplorerRoot, mountSearch };

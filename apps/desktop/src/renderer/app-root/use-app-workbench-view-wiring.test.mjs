@@ -6,7 +6,7 @@ import { installTestDom } from '../test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/', pretendToBeVisual: true },
+  jsdom: { url: 'https://cactuscode.test/', pretendToBeVisual: true },
   expose: ['Element', 'HTMLElement', 'Node', 'KeyboardEvent', 'MouseEvent', 'Event', 'CustomEvent', 'navigator'],
 });
 window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
@@ -15,7 +15,7 @@ globalThis.ResizeObserver = window.ResizeObserver = class {
   unobserve() {}
   disconnect() {}
 };
-window.mixdogDesktop = {};
+window.cactuscodeDesktop = {};
 
 const { usePaneWorkspace } = await import('../pane-workspace-state.ts');
 const { useSidebarEntryEvents } = await import('./use-app-workbench-view-wiring.ts');

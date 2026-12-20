@@ -7,7 +7,7 @@ import type { RendererCacheName } from '../shared/renderer-cache';
  *  read. `null` where there is no main process (the phone and browser
  *  surfaces): the caller keeps its own storage there. */
 export function profileCacheStorage(name: RendererCacheName): Pick<Storage, 'getItem' | 'setItem'> | null {
-  const api = typeof window === 'undefined' ? undefined : window.mixdogDesktop;
+  const api = typeof window === 'undefined' ? undefined : window.cactuscodeDesktop;
   const read = api?.readRendererCache;
   const write = api?.writeRendererCache;
   if (!read || !write) return null;

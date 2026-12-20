@@ -1,5 +1,5 @@
 import { nativeAppInfo } from '../shared/native-app';
-import { MIXDOG_APP_CLIENT_BROWSER, MIXDOG_DESKTOP_CLIENT_BROWSER } from '../shared/remote-trust';
+import { CACTUSCODE_APP_CLIENT_BROWSER, CACTUSCODE_DESKTOP_CLIENT_BROWSER } from '../shared/remote-trust';
 import { remoteWindowInfo } from '../shared/remote-window';
 
 export const newBrowserId = (): string => {
@@ -56,17 +56,17 @@ export const browserProfile = async (): Promise<{ name: string; platform: string
     if (/iPhone/u.test(userAgent)) model = 'iPhone';
     else if (/iPad|Macintosh.+Mobile/u.test(userAgent)) model = 'iPad';
   }
-  // A second PC's Mixdog window says so: the approval prompt on the host shows
+  // A second PC's CactusCode window says so: the approval prompt on the host shows
   // it prominently. A label only — the host grants trust, never this string.
   if (remoteWindowInfo()) {
-    return { name: `${platform} · ${MIXDOG_DESKTOP_CLIENT_BROWSER}`, platform, browser: MIXDOG_DESKTOP_CLIENT_BROWSER };
+    return { name: `${platform} · ${CACTUSCODE_DESKTOP_CLIENT_BROWSER}`, platform, browser: CACTUSCODE_DESKTOP_CLIENT_BROWSER };
   }
   // The phone app is a native shell around this page: name it as the app.
   if (nativeAppInfo()) {
     return {
-      name: `${model || platform} · ${MIXDOG_APP_CLIENT_BROWSER}`,
+      name: `${model || platform} · ${CACTUSCODE_APP_CLIENT_BROWSER}`,
       platform,
-      browser: MIXDOG_APP_CLIENT_BROWSER,
+      browser: CACTUSCODE_APP_CLIENT_BROWSER,
     };
   }
   // "Pixel 8 · Chrome" when the device is known; "Android · Chrome" otherwise.

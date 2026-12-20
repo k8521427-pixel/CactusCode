@@ -1,4 +1,4 @@
-// The updater's view of the local Mixdog core (LR §5.4): hold new work, read
+// The updater's view of the local CactusCode core (LR §5.4): hold new work, read
 // what runs, wind the core down with `stop{whenIdle, update}` (or
 // `abortConfirmed` after the user confirmed the listing they saw) and wait for
 // the process to exit before the installer replaces its files. Every call goes
@@ -289,7 +289,7 @@ export function createCoreControl(deps: CoreControlDeps = {}): CoreControl {
         await call(discovery, 'POST', '/mgmt/handoff');
         return true;
       });
-      if (!sent) throw new Error(`The Mixdog core ${instanceId} no longer serves.`);
+      if (!sent) throw new Error(`The CactusCode core ${instanceId} no longer serves.`);
     },
     async adopt(instanceId) {
       const adopted = await running(async (discovery) => {
@@ -302,7 +302,7 @@ export function createCoreControl(deps: CoreControlDeps = {}): CoreControl {
           throw error;
         }
       });
-      if (adopted === null) throw new Error(`The Mixdog core ${instanceId} no longer serves.`);
+      if (adopted === null) throw new Error(`The CactusCode core ${instanceId} no longer serves.`);
       return adopted;
     },
   };
@@ -312,7 +312,7 @@ export function createCoreControl(deps: CoreControlDeps = {}): CoreControl {
 export class CoreLaunchRefused extends Error {
   override readonly name = 'CoreLaunchRefused';
   constructor() {
-    super('No Mixdog core is launched while an update replaces it.');
+    super('No CactusCode core is launched while an update replaces it.');
   }
 }
 
@@ -367,17 +367,17 @@ export interface CoreUpdateGateDeps {
   waitExit: (core: { pid: number; processStartTime: string }) => Promise<void>;
 }
 
-/** `mixdogd ctl wait-exit`: the OS reports the exit through a process handle opened on the pid and its start
+/** `cactusd ctl wait-exit`: the OS reports the exit through a process handle opened on the pid and its start
  *  time, so a reused pid is never waited on. */
-export function ctlWaitExit(mixdogd: string): CoreUpdateGateDeps['waitExit'] {
+export function ctlWaitExit(cactusd: string): CoreUpdateGateDeps['waitExit'] {
   return ({ pid, processStartTime }) =>
     new Promise((resolve, reject) => {
       execFile(
-        mixdogd,
+        cactusd,
         ['ctl', 'wait-exit', '--pid', String(pid), '--start-time', processStartTime],
         { windowsHide: true },
         (error, _out, stderr) =>
-          error ? reject(new Error(`mixdogd ctl wait-exit failed: ${stderr.trim() || error.message}`)) : resolve()
+          error ? reject(new Error(`cactusd ctl wait-exit failed: ${stderr.trim() || error.message}`)) : resolve()
       );
     });
 }

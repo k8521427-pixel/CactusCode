@@ -1,6 +1,6 @@
 import type { DesktopApi } from '../../shared/contract';
 
-const STARRED_KEY = 'mixdog.desktop.github-starred.tribgames.mixdog';
+const STARRED_KEY = 'cactuscode.desktop.github-starred.tribgames.cactuscode';
 
 export function readGithubStarred(): boolean {
   try {

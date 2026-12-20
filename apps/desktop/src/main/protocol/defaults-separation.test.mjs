@@ -11,7 +11,7 @@ import { createBootTimeline } from '../boot-timeline.ts';
 import { createDesktopDiagnostics } from '../desktop-diagnostics.ts';
 import { reportDefaultsSeparation } from './defaults-separation.ts';
 
-const MESSAGE = "EACCES: permission denied, open 'mixdog-config.json'";
+const MESSAGE = "EACCES: permission denied, open 'cactuscode-config.json'";
 const failed = { defaultsSeparation: { ok: false, message: MESSAGE } };
 const EARLY = { event: 'login-shell-environment', entry: { durationMs: 12 }, at: '2026-01-02T03:04:04.000Z' };
 const NOW = 1767323041500;

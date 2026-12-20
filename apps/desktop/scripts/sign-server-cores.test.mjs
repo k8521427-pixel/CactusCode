@@ -43,8 +43,8 @@ async function produced({ ortTeam, timestamped = () => true, tampered = () => fa
     const core = target.includes('apple')
       ? program({ code: `core for ${target}`, signature: target.startsWith('aarch64') ? AD_HOC : null })
       : `core for ${target}`;
-    writeFileSync(join(targetDir, target, 'release', `mixdogd${exe}`), core);
-    writeFileSync(join(targetDir, target, 'release', `mixdog-askpass${exe}`), `askpass for ${target}`);
+    writeFileSync(join(targetDir, target, 'release', `cactusd${exe}`), core);
+    writeFileSync(join(targetDir, target, 'release', `cactuscode-askpass${exe}`), `askpass for ${target}`);
   }
   const buildPayload = async ({ key, payloadDir }) => {
     const [platform, arch] = key.split('-');
@@ -54,7 +54,7 @@ async function produced({ ortTeam, timestamped = () => true, tampered = () => fa
     };
     const manifest = remoteJsRuntimeManifest(platform, arch);
     write('js-runtime.json', `${JSON.stringify(manifest)}\n`);
-    write('js/pkg/node_modules/mixdog/package.json', '{}\n');
+    write('js/pkg/node_modules/cactuscode/package.json', '{}\n');
     if (platform !== 'darwin') return write('js/node', `node for ${key}`);
     write('js/node', program({ code: `node for ${key}`, signature: NODE }));
     write('js/pkg/node_modules/@img/sharp/sharp.node', program({ code: `sharp for ${key}`, signature: AD_HOC }));
@@ -160,15 +160,15 @@ test('every Mach-O file of the macOS bundles is notarizable, and each package ta
     assert.deepEqual(run.signatureIn(files.find((file) => file.path === 'payload/js/node').data), NODE);
   }
   assert.deepEqual(run.signed.map(({ path }) => path).sort(), [
-    'darwin-arm64/mixdogd',
+    'darwin-arm64/cactusd',
     'darwin-arm64/payload/js/pkg/node_modules/@img/sharp/sharp.node',
     'darwin-arm64/payload/js/pkg/node_modules/onnxruntime-node/bin/napi-v6/darwin/arm64/libonnxruntime.1.dylib',
-    'darwin-x64/mixdogd',
+    'darwin-x64/cactusd',
     'darwin-x64/payload/js/pkg/node_modules/@img/sharp/sharp.node',
   ]);
   // The core's PCRE2 search JIT-compiles patterns, which the hardened runtime allows only with this entitlement.
   for (const { path, entitlements } of run.signed)
-    if (path.endsWith('/mixdogd')) assert.match(entitlements, /<key>com\.apple\.security\.cs\.allow-jit<\/key>/);
+    if (path.endsWith('/cactusd')) assert.match(entitlements, /<key>com\.apple\.security\.cs\.allow-jit<\/key>/);
     else assert.equal(entitlements, null, path);
   // Apart from the signing, the core of the runner's platform starts as its bundle ships it.
   const started = [];
@@ -180,15 +180,15 @@ test('every Mach-O file of the macOS bundles is notarizable, and each package ta
   assert.deepEqual(started, [OURS.team], 'the program started is the signed core');
   await assert.rejects(
     run.start(() => '1.4.5'),
-    /darwin-arm64: the signed mixdogd reports version 1\.4\.5, the release is 1\.4\.6/
+    /darwin-arm64: the signed cactusd reports version 1\.4\.5, the release is 1\.4\.6/
   );
 
   // A signed core is no proof of another build: the package built other code for the target.
   const otherBuild = run.program({ code: 'another core' });
-  writeFileSync(join(run.targetDir, 'aarch64-apple-darwin', 'release', 'mixdogd'), otherBuild);
+  writeFileSync(join(run.targetDir, 'aarch64-apple-darwin', 'release', 'cactusd'), otherBuild);
   await assert.rejects(
     run.adopt(),
-    /darwin-arm64: the bundled mixdogd is not the mixdogd built for aarch64-apple-darwin/
+    /darwin-arm64: the bundled cactusd is not the cactusd built for aarch64-apple-darwin/
   );
 });
 
@@ -198,11 +198,11 @@ test('a bundle is refused when signing leaves a file unnotarizable, alters the c
     untimed.sign(),
     /darwin-x64: the signed bundle is refused:\n- payload\/js\/pkg\/node_modules\/@img\/sharp\/sharp\.node has no valid Developer ID signature/
   );
-  const tampered = await produced({ tampered: (file) => file.endsWith('mixdogd') });
-  await assert.rejects(tampered.sign(), /codesign changed more of mixdogd than its signature/);
+  const tampered = await produced({ tampered: (file) => file.endsWith('cactusd') });
+  await assert.rejects(tampered.sign(), /codesign changed more of cactusd than its signature/);
   const foreign = await produced({ ortTeam: 'OTHER00001' });
   await assert.rejects(
     foreign.sign(),
-    /darwin-arm64: [\s\S]*libonnxruntime\.1\.dylib, which mixdogd loads, is not signed by its team TEAM000001/
+    /darwin-arm64: [\s\S]*libonnxruntime\.1\.dylib, which cactusd loads, is not signed by its team TEAM000001/
   );
 });

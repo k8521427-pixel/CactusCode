@@ -51,7 +51,7 @@ const idle = () => new Promise((resolve) => setImmediate(resolve));
 const windowShows = () => ({ state: visualizeStateFor(SESSION), heldSince: visualizeHeldSince(SESSION) });
 
 function setup(overrides = {}) {
-  const cwd = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-turn-hold-')));
+  const cwd = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-turn-hold-')));
   mkdirSync(join(cwd, 'site'), { recursive: true });
   writeFileSync(join(cwd, 'site', 'a.html'), '<h1>a</h1>');
   writeFileSync(join(cwd, 'site', 'b.html'), '<h1>b</h1>');
@@ -643,13 +643,13 @@ test('a held open says whether the user can reach the session when the turn ends
     assert.match(shown, /^Prepared chart\.png \(image\) as tab v1; the side panel shows it when this turn ends \(/);
     reach = 'not-open';
     const absent = await open();
-    assert.match(absent, /as tab v1, but this session is not open in the Mixdog window/);
+    assert.match(absent, /as tab v1, but this session is not open in the CactusCode window/);
     assert.match(absent, /tell the user/);
     assert.doesNotMatch(absent, /the side panel shows it when this turn ends/);
     reach = 'background';
-    assert.match(await open(), /when this turn ends, but the Mixdog window is in the background.*tell the user/);
+    assert.match(await open(), /when this turn ends, but the CactusCode window is in the background.*tell the user/);
     reach = 'hidden';
-    assert.match(await open(), /when this turn ends, but the Mixdog window is minimized or hidden; tell the user/);
+    assert.match(await open(), /when this turn ends, but the CactusCode window is minimized or hidden; tell the user/);
     assert.deepEqual(asked, [SESSION, SESSION, SESSION, SESSION]);
   } finally {
     t.cleanup();

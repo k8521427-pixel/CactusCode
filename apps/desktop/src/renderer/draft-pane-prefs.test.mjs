@@ -8,11 +8,11 @@ import { installTestDom } from './test-support/test-dom.mjs';
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
   jsdom: {
-    url: 'https://mixdog.test/',
+    url: 'https://cactuscode.test/',
   },
   expose: ['navigator', 'Event', 'CustomEvent'],
 });
-window.mixdogDesktop = { rendererDiagnostic() {} };
+window.cactuscodeDesktop = { rendererDiagnostic() {} };
 
 const { useDraftPanePreferences } = await import('./use-draft-pane-preferences.ts');
 const { leadRouteFrom, submittedDraftRoute } = await import('./draft-pane-prefs-store.ts');
@@ -141,7 +141,7 @@ test('an explicit project choice survives a reload', async (t) => {
 test('legacy entries release their empty project and keep real ones', async (t) => {
   window.localStorage.clear();
   window.localStorage.setItem(
-    'mixdog.desktop-draft-pane-prefs.v2',
+    'cactuscode.desktop-draft-pane-prefs.v2',
     JSON.stringify([['default', { projectPath: '', modelSelection: null, workflow: null }]])
   );
   const frozen = await mountDrafts(PROJECT);
@@ -150,7 +150,7 @@ test('legacy entries release their empty project and keep real ones', async (t) 
 
   window.localStorage.clear();
   window.localStorage.setItem(
-    'mixdog.desktop-draft-pane-prefs.v2',
+    'cactuscode.desktop-draft-pane-prefs.v2',
     JSON.stringify([
       [
         'default',
@@ -220,13 +220,13 @@ test('tuning the same model as the next-task model still merges', async (t) => {
 // (written before the Lead was edited) replaced the Lead's saved effort.
 // An unpicked draft now paints and runs on the Main route the host holds and
 // sends no route; only a pick made in that draft is sent, for that task alone.
-const LAST_PREFS_KEY = 'mixdog.desktop-last-new-task-prefs.v2';
+const LAST_PREFS_KEY = 'cactuscode.desktop-last-new-task-prefs.v2';
 const CACHED_HIGH = { provider: 'p', model: 'astra', effort: 'high' };
 
 /** A host whose Main route can be rewritten from outside this window. */
 function installHost(effort) {
   const host = { main: { provider: 'p', model: 'astra', effort } };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     rendererDiagnostic() {},
     invokeCapability: async () => ({ value: [], snapshot: host.main }),
   };
@@ -315,7 +315,7 @@ test('an explicit pick in the draft is the one thing sent, and a host change doe
 test('a startup backfill answered late never replaces the Lead published meanwhile', async (t) => {
   const host = installHost('high');
   let answer = null;
-  window.mixdogDesktop.setModelRoute = () =>
+  window.cactuscodeDesktop.setModelRoute = () =>
     new Promise((resolve) => {
       answer = resolve;
     });
@@ -389,7 +389,7 @@ test('a projectless new task is No project for that draft only and leaves the ne
   assert.equal(drafts.api().newTaskProjectPath, '');
   assert.equal(drafts.api().lastNewTaskPrefs.current.projectPath, 'C:/Project/other');
   assert.equal(
-    JSON.parse(window.localStorage.getItem('mixdog.desktop-last-new-task-prefs.v2')).projectPath,
+    JSON.parse(window.localStorage.getItem('cactuscode.desktop-last-new-task-prefs.v2')).projectPath,
     'C:/Project/other'
   );
 });

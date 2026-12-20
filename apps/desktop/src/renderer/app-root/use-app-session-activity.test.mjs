@@ -21,12 +21,12 @@ import { useSessionTitle } from '../session-glance-store.ts';
 
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
 });
 after(() => dom.window.close());
 
 const session = (id) => ({ id, title: id, preview: id, archived: false });
-const seenMarks = () => JSON.parse(window.localStorage.getItem('mixdog.desktop.session-seen-counts') || '{}');
+const seenMarks = () => JSON.parse(window.localStorage.getItem('cactuscode.desktop.session-seen-counts') || '{}');
 const purgedPreviews = [];
 onSessionPreviewsDeleted((id) => purgedPreviews.push(id));
 const tab = (selection) => ({
@@ -51,7 +51,7 @@ async function fixture(t, { cached = [], listed, tabs, leaves = [], focusedLeafI
   let pushListener = null;
   let deletedListener = null;
   const diagnostics = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listSessions: () => listSessions(),
     subscribeSessions: (listener) => {
       pushListener = listener;
@@ -133,7 +133,7 @@ async function fixture(t, { cached = [], listed, tabs, leaves = [], focusedLeafI
   t.after(async () => {
     await act(async () => root.unmount());
     host.remove();
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   });
   return {
     state: () => current,
@@ -171,7 +171,7 @@ test('the core deleting a session still listed takes its row out with the event,
     f.state().catalog.sessions.map(({ id }) => id),
     ['b']
   );
-  window.mixdogDesktop.previewSession = async () => null;
+  window.cactuscodeDesktop.previewSession = async () => null;
   const activated = [];
   const { openSession } = useAppSessionOpen({
     navigationEpoch: { current: 0 },
@@ -267,7 +267,7 @@ test('an unlisted room leaves the sidebar with its event; its tab, draft, previe
     'the row leaves with the event'
   );
   const usable = [];
-  window.mixdogDesktop.previewSession = async () => null;
+  window.cactuscodeDesktop.previewSession = async () => null;
   await useAppSessionOpen({
     navigationEpoch: { current: 0 },
     closeSidebarForNavigation() {},
@@ -526,14 +526,14 @@ test('the catalog first renders as ready with the host list, also when a push al
       root.unmount();
       host.remove();
     }
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
     globalThis.IS_REACT_ACT_ENVIRONMENT = actEnvironment;
   });
   for (const order of ['replayed to the late subscriber', 'pushed while the read is out']) {
     window.localStorage.clear();
     const listed = [session('a')];
     let push = null;
-    window.mixdogDesktop = {
+    window.cactuscodeDesktop = {
       listSessions: async () => {
         if (order === 'pushed while the read is out') push(listed);
         return listed;

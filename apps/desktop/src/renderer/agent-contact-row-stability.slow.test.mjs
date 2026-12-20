@@ -24,7 +24,7 @@ const PAGE = `
   // A profile with Mixy (the host's answer): her contact row is listed.
   resetMixyStatus({ created: true });
   window.matchMedia = window.matchMedia || (() => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listAgentPool: async () => [],
     subscribeAgentPool: () => () => {},
     invokeCapability: async () => ({ value: null }),
@@ -64,7 +64,7 @@ test('a working bot row keeps its height and its face, name and preview stay put
       loader: { '.jpg': 'dataurl', '.png': 'dataurl', '.svg': 'dataurl', '.woff': 'dataurl', '.woff2': 'dataurl' },
       format: 'iife',
       jsx: 'automatic',
-      define: { 'process.env.NODE_ENV': '"production"', 'import.meta.url': '"http://mixdog.test/assets/index.js"' },
+      define: { 'process.env.NODE_ENV': '"production"', 'import.meta.url': '"http://cactuscode.test/assets/index.js"' },
       plugins: [lazyChunkBoundary],
     }),
     build({
@@ -92,7 +92,7 @@ test('a working bot row keeps its height and its face, name and preview stay put
   page.on('request', (request) =>
     request.respond({
       contentType: 'text/html',
-      body: '<!doctype html><html data-mixdog-theme="dark"><head></head><body style="margin:0"><div id="root"></div></body></html>',
+      body: '<!doctype html><html data-cactuscode-theme="dark"><head></head><body style="margin:0"><div id="root"></div></body></html>',
     })
   );
   await page.setViewport({ width: 520, height: 760 });
@@ -101,11 +101,11 @@ test('a working bot row keeps its height and its face, name and preview stay put
     { label: 'narrow', width: 252, phone: false },
     { label: 'phone', width: 390, phone: true },
   ]) {
-    await page.goto('http://mixdog.test/');
+    await page.goto('http://cactuscode.test/');
     await page.evaluate(
       (w, p) => {
         document.documentElement.style.setProperty('--probe-width', `${w}px`);
-        if (p) document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+        if (p) document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
       },
       width,
       phone

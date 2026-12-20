@@ -6,14 +6,14 @@ import { installTestDom, toolModulesSource } from '../test-support/test-dom.mjs'
 
 installTestDom(null, {
   html: '<!doctype html><html><body><main></main></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'CustomEvent', 'navigator'],
 });
 window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
 window.HTMLElement.prototype.attachEvent = () => {};
 window.HTMLElement.prototype.detachEvent = () => {};
 const modules = toolModulesSource();
-window.mixdogDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {}, sections: modules.sections };
+window.cactuscodeDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {}, sections: modules.sections };
 const { CapabilitySettings } = await import('./CapabilitySettings.tsx');
 const { preloadCapabilitySettings } = await import('./capability-data.ts');
 
@@ -23,7 +23,7 @@ const settle = () => new Promise((resolve) => setTimeout(resolve, 30));
 async function installMemory(install) {
   const toasts = [];
   const onToast = (event) => toasts.push(event.detail);
-  window.addEventListener('mixdog:desktop-toast', onToast);
+  window.addEventListener('cactuscode:desktop-toast', onToast);
   const api = {
     readCapabilities: async (requests) =>
       requests.map((request) => ({
@@ -53,7 +53,7 @@ async function installMemory(install) {
       await settle();
     });
   } finally {
-    window.removeEventListener('mixdog:desktop-toast', onToast);
+    window.removeEventListener('cactuscode:desktop-toast', onToast);
     await act(async () => root.unmount());
   }
   return toasts;
@@ -83,7 +83,7 @@ test('a failed built-in install shows exactly one error toast', async () => {
 test('a rejected desktop update install shows exactly one error toast', async () => {
   const toasts = [];
   const onToast = (event) => toasts.push(event.detail);
-  window.addEventListener('mixdog:desktop-toast', onToast);
+  window.addEventListener('cactuscode:desktop-toast', onToast);
   const api = {
     readCapabilities: async (requests) => requests.map(() => ({ ok: true, value: null })),
     invokeCapability: async () => ({ value: null, snapshot: null }),
@@ -108,7 +108,7 @@ test('a rejected desktop update install shows exactly one error toast', async ()
       await settle();
     });
   } finally {
-    window.removeEventListener('mixdog:desktop-toast', onToast);
+    window.removeEventListener('cactuscode:desktop-toast', onToast);
     await act(async () => root.unmount());
   }
   assert.deepEqual(

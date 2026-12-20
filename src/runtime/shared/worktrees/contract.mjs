@@ -15,7 +15,7 @@ import { resolvePluginData } from '../plugin-paths.mjs';
 /** Versioned directory under the data dir that holds every managed worktree. */
 export const WORKTREE_STORE_DIR = 'worktrees-v1';
 /** Default ref prefix for branches created for managed worktrees: none, the
- *  branch is the task's name. Which branches Mixdog owns is the registry's
+ *  branch is the task's name. Which branches CactusCode owns is the registry's
  *  record, never this prefix. */
 export const DEFAULT_WORKTREE_BRANCH_PREFIX = '';
 
@@ -270,7 +270,7 @@ export function nextRevision(workspace) {
  * @property {string} repoCommonDir
  * @property {string} projectPath
  * @property {string} path Absolute worktree folder (see managedWorktreePath).
- * @property {string|null} branch Full branch name, e.g. "mixdog/fix-login"; null only for a snapshot.
+ * @property {string|null} branch Full branch name, e.g. "cactuscode/fix-login"; null only for a snapshot.
  * @property {string|null} baseCommit
  * @property {number} createdAt Epoch milliseconds.
  * @property {string|null} ownerSessionId Lead session that retains it; null once released (and for a snapshot).
@@ -340,7 +340,7 @@ export function normalizeWorktreeOwner(input) {
 /**
  * Who holds a branch. `current`: checked out in the project folder; `session`:
  * a managed worktree retained by `sessionId`; `external`: another worktree not
- * managed by Mixdog; `free`: not checked out anywhere.
+ * managed by CactusCode; `free`: not checked out anywhere.
  * @typedef {'current'|'session'|'external'|'free'} BranchOccupancyKind
  * @typedef {{ branch: string, kind: BranchOccupancyKind, sessionId?: string, path?: string }} BranchOccupancy
  */
@@ -426,7 +426,7 @@ export function managedWorktreePath(repoCommonDir, slug, options) {
 /**
  * @param {string} slug
  * @param {string} [prefix]
- * @returns {string} e.g. "fix-login", or "mixdog/fix-login" with prefix "mixdog/"
+ * @returns {string} e.g. "fix-login", or "cactuscode/fix-login" with prefix "cactuscode/"
  */
 export function worktreeBranchName(slug, prefix = DEFAULT_WORKTREE_BRANCH_PREFIX) {
   const error = worktreeNameError(slug);

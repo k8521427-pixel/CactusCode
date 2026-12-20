@@ -56,7 +56,7 @@ async function downloadPane(
   index: number,
   pane: VisualizePaneView
 ): Promise<void> {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   if (pane.inline) {
     const inline = await readVisualizeInlineBody(pane, { sessionId, tabId, revision, index });
     await downloadBlob(new Blob([inline.source], { type: 'text/plain' }), visualizeSourceFileName(pane));
@@ -299,7 +299,7 @@ export function useVisualizePanelExtras(
         }
       }
     } else {
-      const openFile = window.mixdogDesktop?.visualizeOpenFile;
+      const openFile = window.cactuscodeDesktop?.visualizeOpenFile;
       if (shownPane && !shownPane.inline && openFile && !isSshConnectionWindow()) {
         external = {
           label: t('Open in default app'),

@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { promisify } from 'node:util';
 import test from 'node:test';
-import { MIXDOG_HOST_CSHARP } from './native-source.ts';
+import { CACTUSCODE_HOST_CSHARP } from './native-source.ts';
 import { INACTIVE_LEDGER_RECOVERY_PROGRAM } from './program.ts';
 import { settleElevatedLedger } from './worker-pool.ts';
 import {
@@ -43,7 +43,7 @@ test('an elevated ledger is recovered at once only when its worker is known stop
 test('a held ledger is promoted only after its exact process is verified gone', {
   skip: process.platform !== 'win32',
 }, async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-ledger-registry-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-ledger-registry-'));
   const child = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'], { stdio: 'ignore' });
   // Listen before any await: 'spawn' fires on a later tick and is not replayed.
   const spawned = new Promise((resolve) => child.once('spawn', resolve));
@@ -128,13 +128,13 @@ test('inactive ledger survives a killed worker and recovery clears only matching
   skip: process.platform !== 'win32' && 'Windows only',
   timeout: 240_000,
 }, async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-inactive-ledger-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-inactive-ledger-'));
   const stopPath = join(directory, 'stop');
   const ledger = join(directory, 'worker.ledger');
   let owner;
   let worker;
   try {
-    await writeFile(join(directory, 'native.cs'), MIXDOG_HOST_CSHARP);
+    await writeFile(join(directory, 'native.cs'), CACTUSCODE_HOST_CSHARP);
     // The window's owner is a separate process that keeps pumping messages.
     owner = spawn(
       'powershell.exe',
@@ -172,7 +172,7 @@ Start-Sleep -Seconds 600`,
       ],
       {
         windowsHide: true,
-        env: { ...process.env, AUDIT_DIRECTORY: directory, MIXDOG_COMPUTER_INACTIVE_LEDGER: ledger },
+        env: { ...process.env, AUDIT_DIRECTORY: directory, CACTUSCODE_COMPUTER_INACTIVE_LEDGER: ledger },
       }
     );
     await firstLine(worker, /added/);
@@ -195,12 +195,12 @@ Start-Sleep -Seconds 600`,
     await writeFile(wrongClass, `+\t${hex}\t${pid}\tOtherClass\n`);
     await writeFile(released, `+\t${hex}\t${pid}\t${className}\n-\t${hex}\t${pid}\t${className}\n`);
     await powershell(INACTIVE_LEDGER_RECOVERY_PROGRAM, {
-      MIXDOG_ABORT_LEDGERS: [mismatched, wrongClass, released].join('|'),
+      CACTUSCODE_ABORT_LEDGERS: [mismatched, wrongClass, released].join('|'),
     });
     assert.notEqual((await style(handle)) & NOACTIVATE, 0, 'skipped entries must not touch the window');
     assert.ok(!existsSync(mismatched) && !existsSync(wrongClass) && !existsSync(released));
 
-    await powershell(INACTIVE_LEDGER_RECOVERY_PROGRAM, { MIXDOG_ABORT_LEDGERS: ledger });
+    await powershell(INACTIVE_LEDGER_RECOVERY_PROGRAM, { CACTUSCODE_ABORT_LEDGERS: ledger });
     assert.equal((await style(handle)) & NOACTIVATE, 0);
     assert.ok(!existsSync(ledger));
   } finally {

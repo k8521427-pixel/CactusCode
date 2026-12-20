@@ -5,7 +5,7 @@
    searched. Rows take the 48px list row, a choice's check sits at the row's
    end, and of stacked sheets (a submenu, a row's menu over a picker) only the
    newest shows. Imported by layer 16. */
-html[data-mixdog-mobile-tabs] [data-phone-sheet] {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] {
   --mx-sheet-row: 48px;
   position: fixed;
   z-index: var(--mx-menu-z-index);
@@ -32,37 +32,37 @@ html[data-mixdog-mobile-tabs] [data-phone-sheet] {
   /* A drag let go short of closing springs back to rest. */
   transition: translate var(--mx-motion-slow) var(--mx-ease-emphasized);
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet="tall"] {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet="tall"] {
   height: calc(var(--mx-visible-height) * 0.6);
   max-height: calc(var(--mx-visible-height) * 0.9);
   transition:
     height var(--mx-motion-slow) var(--mx-ease-emphasized),
     translate var(--mx-motion-slow) var(--mx-ease-emphasized);
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet="tall"][data-sheet-expanded] {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet="tall"][data-sheet-expanded] {
   height: calc(var(--mx-visible-height) * 0.9);
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet][data-sheet-dragging] {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet][data-sheet-dragging] {
   transition: none;
 }
 /* Dragged away (phone-sheet.tsx leaveFromDrag), the exit runs on top of the
    drag's translate, so the sheet leaves from where the finger let go; the
    offset cleared under a held exit does not travel back. */
-html[data-mixdog-mobile-tabs] [data-phone-sheet]:is([data-state="closing"], [data-sheet-leaving]) {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet]:is([data-state="closing"], [data-sheet-leaving]) {
   pointer-events: none;
   animation: mx-sheet-out var(--mx-motion-base) var(--mx-ease-exit) both;
   transition: none;
 }
 /* A route flyout names its own opening by its placement; as a sheet it rises like the rest. */
-html[data-mixdog-mobile-tabs] .route-sheet-flyout[data-phone-sheet][data-state="open"]:not([data-sheet-leaving]) {
+html[data-cactuscode-mobile-tabs] .route-sheet-flyout[data-phone-sheet][data-state="open"]:not([data-sheet-leaving]) {
   animation-name: mx-sheet-in;
 }
 /* Over the input a composer palette is shown by the script that places it;
    as a sheet it shows at once (still hidden under a newer sheet). */
-html[data-mixdog-mobile-tabs] .slash-palette[data-phone-sheet] {
+html[data-cactuscode-mobile-tabs] .slash-palette[data-phone-sheet] {
   visibility: visible;
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet]:has(~ [data-phone-sheet]) {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet]:has(~ [data-phone-sheet]) {
   visibility: hidden;
 }
 @keyframes mx-sheet-in {
@@ -99,7 +99,7 @@ html[data-mixdog-mobile-tabs] [data-phone-sheet]:has(~ [data-phone-sheet]) {
 }
 /* A confirmation raised from a sheet (a branch row's Delete) answers over the
    sheet and its scrim, not under them. */
-html[data-mixdog-mobile-tabs] .settings-confirm-layer {
+html[data-cactuscode-mobile-tabs] .settings-confirm-layer {
   z-index: calc(var(--mx-menu-z-index) + 10);
 }
 
@@ -178,9 +178,9 @@ html[data-mixdog-mobile-tabs] .settings-confirm-layer {
 }
 
 /* Rows: full-bleed 48px list rows in the body size, glyphs 20px. */
-html[data-mixdog-mobile-tabs] .mx-menu[data-phone-sheet] > .mx-menu-item:not(.mx-menu-tile),
-html[data-mixdog-mobile-tabs] .row-overflow-menu[data-phone-sheet] > button,
-html[data-mixdog-mobile-tabs] .dock-scm-context-menu[data-phone-sheet] button[data-action-id] {
+html[data-cactuscode-mobile-tabs] .mx-menu[data-phone-sheet] > .mx-menu-item:not(.mx-menu-tile),
+html[data-cactuscode-mobile-tabs] .row-overflow-menu[data-phone-sheet] > button,
+html[data-cactuscode-mobile-tabs] .dock-scm-context-menu[data-phone-sheet] button[data-action-id] {
   min-height: var(--mx-sheet-row);
   gap: 14px;
   padding: 0 20px;
@@ -188,18 +188,18 @@ html[data-mixdog-mobile-tabs] .dock-scm-context-menu[data-phone-sheet] button[da
   font-size: var(--mx-font-body);
   line-height: var(--mx-line-body);
 }
-html[data-mixdog-mobile-tabs] .mx-menu[data-phone-sheet] {
+html[data-cactuscode-mobile-tabs] .mx-menu[data-phone-sheet] {
   display: block;
 }
-html[data-mixdog-mobile-tabs] .mx-menu[data-phone-sheet][data-layout="tiles"] {
+html[data-cactuscode-mobile-tabs] .mx-menu[data-phone-sheet][data-layout="tiles"] {
   display: grid;
   padding-inline: 12px;
 }
 /* A choice is marked by its check alone, at the row's end in the accent. */
-html[data-mixdog-mobile-tabs] .mx-menu[data-phone-sheet] > .mx-menu-item[aria-selected="true"] {
+html[data-cactuscode-mobile-tabs] .mx-menu[data-phone-sheet] > .mx-menu-item[aria-selected="true"] {
   background: transparent;
 }
-html[data-mixdog-mobile-tabs] .mx-menu[data-phone-sheet] > .mx-menu-item[aria-selected="true"] > svg {
+html[data-cactuscode-mobile-tabs] .mx-menu[data-phone-sheet] > .mx-menu-item[aria-selected="true"] > svg {
   width: 20px;
   height: 20px;
   color: var(--mx-text-accent);
@@ -222,13 +222,13 @@ html[data-mixdog-mobile-tabs] .mx-menu[data-phone-sheet] > .mx-menu-item[aria-se
   font-size: var(--mx-font-meta);
   line-height: var(--mx-line-meta);
 }
-html[data-mixdog-mobile-tabs] .mx-menu[data-phone-sheet] > .mx-menu-item:has(> .mx-menu-item-copy),
-html[data-mixdog-mobile-tabs] .row-overflow-menu[data-phone-sheet] > button:has(> .mx-menu-item-copy) {
+html[data-cactuscode-mobile-tabs] .mx-menu[data-phone-sheet] > .mx-menu-item:has(> .mx-menu-item-copy),
+html[data-cactuscode-mobile-tabs] .row-overflow-menu[data-phone-sheet] > button:has(> .mx-menu-item-copy) {
   min-height: 64px;
   padding-block: 10px;
 }
-html[data-mixdog-mobile-tabs] .row-overflow-menu[data-phone-sheet] .row-overflow-check,
-html[data-mixdog-mobile-tabs] .dock-scm-context-menu[data-phone-sheet] .dock-scm-context-check:not(.is-icon) {
+html[data-cactuscode-mobile-tabs] .row-overflow-menu[data-phone-sheet] .row-overflow-check,
+html[data-cactuscode-mobile-tabs] .dock-scm-context-menu[data-phone-sheet] .dock-scm-context-check:not(.is-icon) {
   order: 2;
   width: 20px;
   height: 20px;
@@ -237,7 +237,7 @@ html[data-mixdog-mobile-tabs] .dock-scm-context-menu[data-phone-sheet] .dock-scm
 }
 /* The check alone tells a chosen row: every row keeps the full ink and the
    regular weight the PC menu varies. */
-html[data-mixdog-mobile-tabs]
+html[data-cactuscode-mobile-tabs]
   .row-overflow-menu[data-phone-sheet]
   > button:is([role="menuitemcheckbox"], [role="menuitemradio"]) {
   color: var(--mx-text);
@@ -245,65 +245,65 @@ html[data-mixdog-mobile-tabs]
 }
 /* At the row's end an unchecked slot holds nothing, so a submenu's chevron
    takes the end in its place. */
-html[data-mixdog-mobile-tabs] .row-overflow-menu[data-phone-sheet] > button > .row-overflow-check:empty,
-html[data-mixdog-mobile-tabs] .dock-scm-context-menu[data-phone-sheet] button > .dock-scm-context-check:empty {
+html[data-cactuscode-mobile-tabs] .row-overflow-menu[data-phone-sheet] > button > .row-overflow-check:empty,
+html[data-cactuscode-mobile-tabs] .dock-scm-context-menu[data-phone-sheet] button > .dock-scm-context-check:empty {
   display: none;
 }
-html[data-mixdog-mobile-tabs] .row-overflow-menu[data-phone-sheet] .row-overflow-submenu,
-html[data-mixdog-mobile-tabs] .dock-scm-context-menu[data-phone-sheet] button[aria-haspopup] > svg:last-child {
+html[data-cactuscode-mobile-tabs] .row-overflow-menu[data-phone-sheet] .row-overflow-submenu,
+html[data-cactuscode-mobile-tabs] .dock-scm-context-menu[data-phone-sheet] button[aria-haspopup] > svg:last-child {
   width: 18px;
   height: 18px;
   color: var(--mx-text-muted);
 }
-html[data-mixdog-mobile-tabs] .dock-scm-context-menu[data-phone-sheet] .dock-scm-context-check svg {
+html[data-cactuscode-mobile-tabs] .dock-scm-context-menu[data-phone-sheet] .dock-scm-context-check svg {
   width: 20px;
   height: 20px;
 }
-html[data-mixdog-mobile-tabs] .dock-scm-context-menu[data-phone-sheet] .dock-scm-context-check.is-icon {
+html[data-cactuscode-mobile-tabs] .dock-scm-context-menu[data-phone-sheet] .dock-scm-context-check.is-icon {
   width: 20px;
   height: 20px;
   flex-basis: 20px;
   color: var(--mx-text-muted);
 }
-html[data-mixdog-mobile-tabs] .dock-scm-context-menu[data-phone-sheet] button.dock-scm-context-pin {
+html[data-cactuscode-mobile-tabs] .dock-scm-context-menu[data-phone-sheet] button.dock-scm-context-pin {
   flex: 0 0 var(--mx-sheet-row);
   width: var(--mx-sheet-row);
   min-height: var(--mx-sheet-row);
   border-radius: 0;
 }
-html[data-mixdog-mobile-tabs] .dock-scm-context-menu[data-phone-sheet] button.dock-scm-context-pin svg {
+html[data-cactuscode-mobile-tabs] .dock-scm-context-menu[data-phone-sheet] button.dock-scm-context-pin svg {
   width: 18px;
   height: 18px;
 }
 /* The current view's row is washed across its pin as well. */
-html[data-mixdog-mobile-tabs] .dock-scm-context-menu[data-phone-sheet] .dock-scm-context-menu-row:has(> button.active) {
+html[data-cactuscode-mobile-tabs] .dock-scm-context-menu[data-phone-sheet] .dock-scm-context-menu-row:has(> button.active) {
   background: var(--mx-hover);
 }
-html[data-mixdog-mobile-tabs] .dock-scm-context-menu[data-phone-sheet] .dock-scm-context-menu-row > button.active {
+html[data-cactuscode-mobile-tabs] .dock-scm-context-menu[data-phone-sheet] .dock-scm-context-menu-row > button.active {
   background: transparent;
 }
-html[data-mixdog-mobile-tabs] .row-overflow-menu[data-phone-sheet] > .row-overflow-heading {
+html[data-cactuscode-mobile-tabs] .row-overflow-menu[data-phone-sheet] > .row-overflow-heading {
   padding: 12px 20px 4px;
 }
-html[data-mixdog-mobile-tabs] .row-overflow-menu[data-phone-sheet] > .row-overflow-heading > .row-overflow-check {
+html[data-cactuscode-mobile-tabs] .row-overflow-menu[data-phone-sheet] > .row-overflow-heading > .row-overflow-check {
   display: none;
 }
 /* Separators: a full-bleed rule with 6px of air above and below. */
-html[data-mixdog-mobile-tabs] [data-phone-sheet] .menu-separator {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] .menu-separator {
   margin-top: 13px;
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet] .menu-separator::before {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] .menu-separator::before {
   top: -7px;
   left: 0;
   right: 0;
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet] > .usage-menu-separator {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] > .usage-menu-separator {
   height: 1px;
   margin: 6px 0;
   background: var(--mx-border-muted);
 }
 /* A group's name over its choices (the usage menu's ring and slot groups). */
-html[data-mixdog-mobile-tabs] [data-phone-sheet] > .usage-menu-group {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] > .usage-menu-group {
   padding: 12px 20px 4px;
   font-size: var(--mx-font-meta);
 }
@@ -316,7 +316,7 @@ html[data-mixdog-mobile-tabs] [data-phone-sheet] > .usage-menu-group {
 /* The model sheet (RouteEditor): its rows, each with its value and a chevron
    to the pane it drills into, and the options of its panes and of the
    workflow and delegation sheet (composer-route-choices.tsx). */
-html[data-mixdog-mobile-tabs] [data-phone-sheet] :is(.route-sheet-row, .route-sheet-option) {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] :is(.route-sheet-row, .route-sheet-option) {
   height: auto;
   min-height: var(--mx-sheet-row);
   flex: 0 0 auto;
@@ -325,145 +325,145 @@ html[data-mixdog-mobile-tabs] [data-phone-sheet] :is(.route-sheet-row, .route-sh
   font-size: var(--mx-font-body);
   line-height: var(--mx-line-body);
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet] .route-sheet-row {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] .route-sheet-row {
   grid-template-columns: max-content minmax(0, 1fr) 18px;
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet] .route-sheet-row > svg {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] .route-sheet-row > svg {
   width: 18px;
   height: 18px;
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet] .route-sheet-value {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] .route-sheet-value {
   font-size: var(--mx-font-ui);
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet] .route-sheet-option--rich {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] .route-sheet-option--rich {
   min-height: 64px;
   padding-block: 10px;
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet] .route-sheet-option-copy > small {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] .route-sheet-option-copy > small {
   font-size: var(--mx-font-meta);
   line-height: var(--mx-line-meta);
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet] .route-sheet-separator {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] .route-sheet-separator {
   margin: 6px 0;
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet] .route-sheet-flyout-title {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] .route-sheet-flyout-title {
   padding: 12px 20px 4px;
   font-size: var(--mx-font-meta);
   font-weight: var(--mx-weight-semibold);
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet] .route-selection-check {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] .route-selection-check {
   width: 20px;
   height: 20px;
   flex-basis: 20px;
   color: var(--mx-text-accent);
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet] .route-selection-check svg {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] .route-selection-check svg {
   width: 20px;
   height: 20px;
   stroke-width: 1.75px;
 }
-html[data-mixdog-mobile-tabs] .route-sheet[data-phone-sheet] .mx-sheet-head > .route-context-tune {
+html[data-cactuscode-mobile-tabs] .route-sheet[data-phone-sheet] .mx-sheet-head > .route-context-tune {
   position: static;
   width: var(--mx-touch);
   height: var(--mx-touch);
   transform: none;
   color: var(--mx-icon-muted);
 }
-html[data-mixdog-mobile-tabs] .route-sheet[data-phone-sheet] .mx-sheet-head > .route-context-tune svg {
+html[data-cactuscode-mobile-tabs] .route-sheet[data-phone-sheet] .mx-sheet-head > .route-context-tune svg {
   width: 18px;
   height: 18px;
 }
 /* The context pane: the share in large type over a full-width slider. */
-html[data-mixdog-mobile-tabs] .route-sheet[data-phone-sheet] .route-context-head {
+html[data-cactuscode-mobile-tabs] .route-sheet[data-phone-sheet] .route-context-head {
   min-height: var(--mx-sheet-row);
   align-items: center;
   gap: 10px;
   padding: 4px 20px 0;
 }
-html[data-mixdog-mobile-tabs] .route-sheet[data-phone-sheet] .route-context-head strong {
+html[data-cactuscode-mobile-tabs] .route-sheet[data-phone-sheet] .route-context-head strong {
   font-size: 28px;
   font-weight: var(--mx-weight-strong);
 }
-html[data-mixdog-mobile-tabs] .route-sheet[data-phone-sheet] .route-context-head small {
+html[data-cactuscode-mobile-tabs] .route-sheet[data-phone-sheet] .route-context-head small {
   font-size: var(--mx-font-ui);
 }
-html[data-mixdog-mobile-tabs] .route-sheet[data-phone-sheet] .route-context-reset {
+html[data-cactuscode-mobile-tabs] .route-sheet[data-phone-sheet] .route-context-reset {
   height: 36px;
   padding: 0 14px;
   border: var(--mx-hairline) solid var(--mx-border);
   background: var(--mx-bg-layer-1);
   font-size: var(--mx-font-meta);
 }
-html[data-mixdog-mobile-tabs] .route-sheet[data-phone-sheet] .route-context-slider {
+html[data-cactuscode-mobile-tabs] .route-sheet[data-phone-sheet] .route-context-slider {
   padding: 0 20px 8px;
 }
-html[data-mixdog-mobile-tabs] .route-sheet[data-phone-sheet] .route-context-slider input {
+html[data-cactuscode-mobile-tabs] .route-sheet[data-phone-sheet] .route-context-slider input {
   height: var(--mx-sheet-row);
   accent-color: var(--mx-text-accent);
 }
 /* The model list in its tall sheet: the search field and its two actions,
    then each group's name over full-width rows. */
-html[data-mixdog-mobile-tabs] .route-sheet[data-phone-sheet] .model-catalog-list {
+html[data-cactuscode-mobile-tabs] .route-sheet[data-phone-sheet] .model-catalog-list {
   gap: 0;
   padding: 0;
 }
-html[data-mixdog-mobile-tabs] .route-sheet[data-phone-sheet] .model-search-wrapper {
+html[data-cactuscode-mobile-tabs] .route-sheet[data-phone-sheet] .model-search-wrapper {
   gap: 2px;
   margin: 0;
   padding: 2px 8px 8px 16px;
 }
-html[data-mixdog-mobile-tabs] .route-sheet[data-phone-sheet] .model-search {
+html[data-cactuscode-mobile-tabs] .route-sheet[data-phone-sheet] .model-search {
   height: var(--mx-touch);
   padding: 0 12px;
   border-radius: var(--mx-radius-lg);
 }
-html[data-mixdog-mobile-tabs] .route-sheet[data-phone-sheet] .model-search input {
+html[data-cactuscode-mobile-tabs] .route-sheet[data-phone-sheet] .model-search input {
   font-size: var(--mx-font-body);
 }
-html[data-mixdog-mobile-tabs] .route-sheet[data-phone-sheet] .model-provider-add {
+html[data-cactuscode-mobile-tabs] .route-sheet[data-phone-sheet] .model-provider-add {
   width: var(--mx-touch);
   height: var(--mx-touch);
   flex: 0 0 var(--mx-touch);
 }
-html[data-mixdog-mobile-tabs] .route-sheet[data-phone-sheet] .model-provider-add svg {
+html[data-cactuscode-mobile-tabs] .route-sheet[data-phone-sheet] .model-provider-add svg {
   width: 20px;
   height: 20px;
 }
-html[data-mixdog-mobile-tabs] .route-sheet[data-phone-sheet] :is(.model-list, .model-group, .model-items) {
+html[data-cactuscode-mobile-tabs] .route-sheet[data-phone-sheet] :is(.model-list, .model-group, .model-items) {
   gap: 0;
 }
-html[data-mixdog-mobile-tabs] .route-sheet[data-phone-sheet] .model-list {
+html[data-cactuscode-mobile-tabs] .route-sheet[data-phone-sheet] .model-list {
   padding: 0 0 8px;
 }
-html[data-mixdog-mobile-tabs] .route-sheet[data-phone-sheet] .model-group h3 {
+html[data-cactuscode-mobile-tabs] .route-sheet[data-phone-sheet] .model-group h3 {
   min-height: 0;
   padding: 16px 20px 6px;
   background: var(--mx-popup-bg);
 }
-html[data-mixdog-mobile-tabs] .route-sheet[data-phone-sheet] .model-group h3::after {
+html[data-cactuscode-mobile-tabs] .route-sheet[data-phone-sheet] .model-group h3::after {
   content: none;
 }
-html[data-mixdog-mobile-tabs] .route-sheet[data-phone-sheet] .model-option-row {
+html[data-cactuscode-mobile-tabs] .route-sheet[data-phone-sheet] .model-option-row {
   min-height: var(--mx-sheet-row);
   padding: 0 20px;
   border-radius: 0;
   font-size: var(--mx-font-body);
   line-height: var(--mx-line-body);
 }
-html[data-mixdog-mobile-tabs] .route-sheet[data-phone-sheet] .model-row-copy strong {
+html[data-cactuscode-mobile-tabs] .route-sheet[data-phone-sheet] .model-row-copy strong {
   font-size: var(--mx-font-body);
   line-height: var(--mx-line-body);
 }
-html[data-mixdog-mobile-tabs] .route-sheet[data-phone-sheet] .model-row-source {
+html[data-cactuscode-mobile-tabs] .route-sheet[data-phone-sheet] .model-row-source {
   font-size: var(--mx-font-ui);
 }
-html[data-mixdog-mobile-tabs] .route-sheet[data-phone-sheet] :is(.model-empty, .model-notice) {
+html[data-cactuscode-mobile-tabs] .route-sheet[data-phone-sheet] :is(.model-empty, .model-notice) {
   margin: 8px 16px;
 }
 
 /* The branch sheet (branch-menu.tsx): the search, the grouped list taking
    the room left, and the two ways to start a branch pinned under it. */
-html[data-mixdog-mobile-tabs] .mx-sheet-head > .composer-island-button[data-kind="prune"] {
+html[data-cactuscode-mobile-tabs] .mx-sheet-head > .composer-island-button[data-kind="prune"] {
   height: var(--mx-touch);
   padding: 0 12px;
   border: 0;
@@ -474,21 +474,21 @@ html[data-mixdog-mobile-tabs] .mx-sheet-head > .composer-island-button[data-kind
   font-size: var(--mx-font-body);
   font-weight: var(--mx-weight-regular);
 }
-html[data-mixdog-mobile-tabs] .mx-sheet-head > .composer-island-button[data-kind="prune"] > svg {
+html[data-cactuscode-mobile-tabs] .mx-sheet-head > .composer-island-button[data-kind="prune"] > svg {
   display: none;
 }
-html[data-mixdog-mobile-tabs] .mx-sheet-head > .composer-island-button[data-kind="prune"][aria-disabled="true"] {
+html[data-cactuscode-mobile-tabs] .mx-sheet-head > .composer-island-button[data-kind="prune"][aria-disabled="true"] {
   opacity: var(--mx-op-disabled);
 }
-html[data-mixdog-mobile-tabs] .branch-tab-host[data-phone-sheet] > .composer-island-panel,
-html[data-mixdog-mobile-tabs] .branch-tab-host[data-phone-sheet] .composer-island-pbody.branch-menu-body {
+html[data-cactuscode-mobile-tabs] .branch-tab-host[data-phone-sheet] > .composer-island-panel,
+html[data-cactuscode-mobile-tabs] .branch-tab-host[data-phone-sheet] .composer-island-pbody.branch-menu-body {
   min-height: 0;
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   padding: 0;
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet] .branch-menu-search-frame {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] .branch-menu-search-frame {
   flex: 0 0 auto;
   height: var(--mx-touch);
   gap: 8px;
@@ -497,21 +497,21 @@ html[data-mixdog-mobile-tabs] [data-phone-sheet] .branch-menu-search-frame {
   border-radius: var(--mx-radius-lg);
   background: var(--mx-bg-layer-1);
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet] .branch-menu-search-frame > svg {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] .branch-menu-search-frame > svg {
   width: 18px;
   height: 18px;
   flex-basis: 18px;
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet] .branch-menu-search {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] .branch-menu-search {
   font-size: var(--mx-font-body);
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet] .branch-menu-list {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] .branch-menu-list {
   max-height: none;
   min-height: 0;
   flex: 1 1 auto;
   margin-inline: 0;
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet] .branch-menu-item {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] .branch-menu-item {
   min-height: var(--mx-sheet-row);
   gap: 14px;
   padding: 6px 20px;
@@ -519,41 +519,41 @@ html[data-mixdog-mobile-tabs] [data-phone-sheet] .branch-menu-item {
   font-size: var(--mx-font-body);
   line-height: var(--mx-line-body);
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet] .branch-menu-item > svg {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] .branch-menu-item > svg {
   width: 18px;
   height: 18px;
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet] .branch-menu-item > .branch-menu-check {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] .branch-menu-item > .branch-menu-check {
   width: 20px;
   height: 20px;
   color: var(--mx-text-accent);
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet] .branch-menu-item > small {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] .branch-menu-item > small {
   font-size: var(--mx-font-meta);
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet] .branch-menu-item[data-mark="current"] {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] .branch-menu-item[data-mark="current"] {
   background: transparent;
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet] .branch-menu-label {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] .branch-menu-label {
   height: auto;
   margin: 0;
   padding: 16px 20px 6px;
   font-size: var(--mx-font-meta);
   font-weight: var(--mx-weight-semibold);
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet] .branch-menu-label:has(> .branch-menu-group-toggle) {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] .branch-menu-label:has(> .branch-menu-group-toggle) {
   padding-block: 4px 0;
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet] .branch-menu-group-toggle {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] .branch-menu-group-toggle {
   min-height: var(--mx-touch);
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet] .branch-menu-notice {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] .branch-menu-notice {
   margin: 0 16px 8px;
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet] .branch-menu-empty {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] .branch-menu-empty {
   padding: 12px 20px;
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet] .branch-menu-foot {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] .branch-menu-foot {
   width: auto;
   min-width: 0;
   margin: 0;
@@ -561,7 +561,7 @@ html[data-mixdog-mobile-tabs] [data-phone-sheet] .branch-menu-foot {
   gap: 8px;
   border-top: var(--mx-hairline) solid var(--mx-border-muted);
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet] .branch-menu-foot .composer-island-button {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] .branch-menu-foot .composer-island-button {
   flex: 1 1 0;
   height: var(--mx-touch);
   justify-content: center;
@@ -570,29 +570,29 @@ html[data-mixdog-mobile-tabs] [data-phone-sheet] .branch-menu-foot .composer-isl
   font-size: var(--mx-font-body);
   font-weight: var(--mx-weight-semibold);
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet] .branch-menu-foot .composer-island-button > svg {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] .branch-menu-foot .composer-island-button > svg {
   width: 18px;
   height: 18px;
 }
 /* New worktree, the quieter way, leads; New branch takes the filled end. */
-html[data-mixdog-mobile-tabs] [data-phone-sheet] .branch-menu-foot .composer-island-button[data-kind="worktree"] {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] .branch-menu-foot .composer-island-button[data-kind="worktree"] {
   order: -1;
 }
-html[data-mixdog-mobile-tabs]
+html[data-cactuscode-mobile-tabs]
   [data-phone-sheet]
   .branch-menu-foot
   .composer-island-button[data-kind="worktree"]:not([data-selected]) {
   border: var(--mx-hairline) solid var(--mx-border);
   background: var(--mx-bg-layer-1);
 }
-html[data-mixdog-mobile-tabs] [data-phone-sheet] .branch-menu-foot .composer-island-button[data-kind="create"] {
+html[data-cactuscode-mobile-tabs] [data-phone-sheet] .branch-menu-foot .composer-island-button[data-kind="create"] {
   border: 0;
   background: var(--mx-bg-contrast);
 }
 
 /* Dock menus (pane-dock-chrome DockOverflowMenu, a file tab's menu): the
    glyph column stays only while some row has a glyph. */
-html[data-mixdog-mobile-tabs] .dock-header-menu[data-phone-sheet] > button {
+html[data-cactuscode-mobile-tabs] .dock-header-menu[data-phone-sheet] > button {
   height: auto;
   min-height: var(--mx-sheet-row);
   gap: 14px;
@@ -602,33 +602,33 @@ html[data-mixdog-mobile-tabs] .dock-header-menu[data-phone-sheet] > button {
   line-height: var(--mx-line-body);
   white-space: normal;
 }
-html[data-mixdog-mobile-tabs] .dock-header-menu[data-phone-sheet] .dock-header-menu-glyph {
+html[data-cactuscode-mobile-tabs] .dock-header-menu[data-phone-sheet] .dock-header-menu-glyph {
   width: 20px;
 }
-html[data-mixdog-mobile-tabs] .dock-header-menu[data-phone-sheet] .dock-header-menu-glyph > svg {
+html[data-cactuscode-mobile-tabs] .dock-header-menu[data-phone-sheet] .dock-header-menu-glyph > svg {
   width: 20px;
   height: 20px;
 }
-html[data-mixdog-mobile-tabs]
+html[data-cactuscode-mobile-tabs]
   .dock-header-menu[data-phone-sheet]:not(:has(.dock-header-menu-glyph:not(:empty)))
   .dock-header-menu-glyph {
   display: none;
 }
-html[data-mixdog-mobile-tabs] .dock-header-menu[data-phone-sheet] .dock-header-menu-detail {
+html[data-cactuscode-mobile-tabs] .dock-header-menu[data-phone-sheet] .dock-header-menu-detail {
   font-size: var(--mx-font-ui);
 }
-html[data-mixdog-mobile-tabs] .dock-header-menu[data-phone-sheet] .dock-header-menu-check {
+html[data-cactuscode-mobile-tabs] .dock-header-menu[data-phone-sheet] .dock-header-menu-check {
   flex: none;
   margin-left: auto;
   color: var(--mx-text-accent);
 }
-html[data-mixdog-mobile-tabs] .dock-header-menu[data-phone-sheet] .dock-header-menu-detail + .dock-header-menu-check {
+html[data-cactuscode-mobile-tabs] .dock-header-menu[data-phone-sheet] .dock-header-menu-detail + .dock-header-menu-check {
   margin-left: 0;
 }
-html[data-mixdog-mobile-tabs] .dock-header-menu[data-phone-sheet] > button.has-separator {
+html[data-cactuscode-mobile-tabs] .dock-header-menu[data-phone-sheet] > button.has-separator {
   margin-top: 13px;
 }
-html[data-mixdog-mobile-tabs] .dock-header-menu[data-phone-sheet] > button.has-separator::before {
+html[data-cactuscode-mobile-tabs] .dock-header-menu[data-phone-sheet] > button.has-separator::before {
   top: -7px;
   left: 0;
   right: 0;
@@ -636,7 +636,7 @@ html[data-mixdog-mobile-tabs] .dock-header-menu[data-phone-sheet] > button.has-s
 
 /* Command menus (ExplorerTree, ReviewPane, WorkspaceTabStrip, a table's
    cells in editor-delimited-grid): plain command rows. */
-html[data-mixdog-mobile-tabs]
+html[data-cactuscode-mobile-tabs]
   :is(.dock-file-menu, .review-context-menu, .workspace-tab-context-menu, .editor-table-menu)[data-phone-sheet]
   button {
   height: auto;
@@ -646,17 +646,17 @@ html[data-mixdog-mobile-tabs]
   font-size: var(--mx-font-body);
   line-height: var(--mx-line-body);
 }
-html[data-mixdog-mobile-tabs] .dock-file-menu[data-phone-sheet] .dock-file-menu-sep {
+html[data-cactuscode-mobile-tabs] .dock-file-menu[data-phone-sheet] .dock-file-menu-sep {
   margin: 6px 0;
 }
 
 /* The zoom menu (ZoomPill): its phone rule lifts it over the pill from a
    stylesheet of its own, so the sheet restates its edge. */
-html[data-mixdog-mobile-tabs] .browser-zoom-menu[data-phone-sheet] {
+html[data-cactuscode-mobile-tabs] .browser-zoom-menu[data-phone-sheet] {
   bottom: var(--mx-keyboard-inset, 0px);
   min-width: 0;
 }
-html[data-mixdog-mobile-tabs] .browser-zoom-menu[data-phone-sheet] > .browser-zoom-menu-item {
+html[data-cactuscode-mobile-tabs] .browser-zoom-menu[data-phone-sheet] > .browser-zoom-menu-item {
   min-height: var(--mx-sheet-row);
   gap: 14px;
   padding: 0 20px;
@@ -664,56 +664,56 @@ html[data-mixdog-mobile-tabs] .browser-zoom-menu[data-phone-sheet] > .browser-zo
   font-size: var(--mx-font-body);
   line-height: var(--mx-line-body);
 }
-html[data-mixdog-mobile-tabs] .browser-zoom-menu[data-phone-sheet] .browser-zoom-menu-check {
+html[data-cactuscode-mobile-tabs] .browser-zoom-menu[data-phone-sheet] .browser-zoom-menu-check {
   order: 2;
   width: 20px;
   height: 20px;
   margin-left: auto;
   color: var(--mx-text-accent);
 }
-html[data-mixdog-mobile-tabs] .browser-zoom-menu[data-phone-sheet] .browser-zoom-menu-check svg {
+html[data-cactuscode-mobile-tabs] .browser-zoom-menu[data-phone-sheet] .browser-zoom-menu-check svg {
   width: 20px;
   height: 20px;
 }
 
 /* Account switching (ProviderAccountsList): a policy over its description,
    the check at the row's end. */
-html[data-mixdog-mobile-tabs]
+html[data-cactuscode-mobile-tabs]
   .provider-accounts-policy-menu[data-phone-sheet]
   > button:has(> .provider-accounts-policy-copy) {
   min-height: 64px;
   align-items: center;
   padding-block: 10px;
 }
-html[data-mixdog-mobile-tabs] .provider-accounts-policy-menu[data-phone-sheet] > button[aria-checked="true"] {
+html[data-cactuscode-mobile-tabs] .provider-accounts-policy-menu[data-phone-sheet] > button[aria-checked="true"] {
   background: transparent;
 }
-html[data-mixdog-mobile-tabs] .provider-accounts-policy-menu[data-phone-sheet] .provider-accounts-policy-check {
+html[data-cactuscode-mobile-tabs] .provider-accounts-policy-menu[data-phone-sheet] .provider-accounts-policy-check {
   order: 2;
   width: 20px;
   height: 20px;
   flex-basis: 20px;
   padding-top: 0;
 }
-html[data-mixdog-mobile-tabs] .provider-accounts-policy-menu[data-phone-sheet] .provider-accounts-policy-check svg {
+html[data-cactuscode-mobile-tabs] .provider-accounts-policy-menu[data-phone-sheet] .provider-accounts-policy-check svg {
   width: 20px;
   height: 20px;
 }
-html[data-mixdog-mobile-tabs] .provider-accounts-policy-menu[data-phone-sheet] .provider-accounts-policy-check:empty {
+html[data-cactuscode-mobile-tabs] .provider-accounts-policy-menu[data-phone-sheet] .provider-accounts-policy-check:empty {
   display: none;
 }
-html[data-mixdog-mobile-tabs] .provider-accounts-policy-menu[data-phone-sheet] .provider-accounts-policy-copy > b {
+html[data-cactuscode-mobile-tabs] .provider-accounts-policy-menu[data-phone-sheet] .provider-accounts-policy-copy > b {
   font-size: var(--mx-font-body);
   font-weight: var(--mx-weight-regular);
 }
-html[data-mixdog-mobile-tabs] .provider-accounts-policy-menu[data-phone-sheet] .provider-accounts-policy-copy > small {
+html[data-cactuscode-mobile-tabs] .provider-accounts-policy-menu[data-phone-sheet] .provider-accounts-policy-copy > small {
   font-size: var(--mx-font-meta);
   line-height: var(--mx-line-meta);
 }
 
 /* The PC switcher (RemotePcSwitcher RemotePcCard): two-line PC rows, then the
    connection actions. */
-html[data-mixdog-mobile-tabs] .remote-pc-card-menu[data-phone-sheet] .remote-pc-item {
+html[data-cactuscode-mobile-tabs] .remote-pc-card-menu[data-phone-sheet] .remote-pc-item {
   min-height: 64px;
   gap: 14px;
   padding: 10px 20px;
@@ -721,19 +721,19 @@ html[data-mixdog-mobile-tabs] .remote-pc-card-menu[data-phone-sheet] .remote-pc-
   font-size: var(--mx-font-body);
   line-height: var(--mx-line-body);
 }
-html[data-mixdog-mobile-tabs] .remote-pc-card-menu[data-phone-sheet] .remote-pc-item.on {
+html[data-cactuscode-mobile-tabs] .remote-pc-card-menu[data-phone-sheet] .remote-pc-item.on {
   background: transparent;
 }
-html[data-mixdog-mobile-tabs] .remote-pc-card-menu[data-phone-sheet] .remote-pc-item > svg {
+html[data-cactuscode-mobile-tabs] .remote-pc-card-menu[data-phone-sheet] .remote-pc-item > svg {
   width: 20px;
   height: 20px;
   color: var(--mx-text-accent);
 }
-html[data-mixdog-mobile-tabs] .remote-pc-card-menu[data-phone-sheet] .remote-pc-item small {
+html[data-cactuscode-mobile-tabs] .remote-pc-card-menu[data-phone-sheet] .remote-pc-item small {
   font-size: var(--mx-font-meta);
   line-height: var(--mx-line-meta);
 }
-html[data-mixdog-mobile-tabs] .remote-pc-card-menu[data-phone-sheet] > .mx-menu-item {
+html[data-cactuscode-mobile-tabs] .remote-pc-card-menu[data-phone-sheet] > .mx-menu-item {
   min-height: var(--mx-sheet-row);
   gap: 14px;
   padding: 0 20px;
@@ -741,17 +741,17 @@ html[data-mixdog-mobile-tabs] .remote-pc-card-menu[data-phone-sheet] > .mx-menu-
   font-size: var(--mx-font-body);
   line-height: var(--mx-line-body);
 }
-html[data-mixdog-mobile-tabs] .remote-pc-card-menu[data-phone-sheet] > .mx-menu-item > svg {
+html[data-cactuscode-mobile-tabs] .remote-pc-card-menu[data-phone-sheet] > .mx-menu-item > svg {
   width: 20px;
   height: 20px;
 }
-html[data-mixdog-mobile-tabs] .remote-pc-card-menu[data-phone-sheet] > .remote-pc-sep {
+html[data-cactuscode-mobile-tabs] .remote-pc-card-menu[data-phone-sheet] > .remote-pc-sep {
   margin: 6px 0;
 }
 
 /* The + menu (ComposerAddMenu): rows led by their 20px glyph, a title over
    its description. */
-html[data-mixdog-mobile-tabs] .composer-add-menu[data-phone-sheet] [role="menuitem"] {
+html[data-cactuscode-mobile-tabs] .composer-add-menu[data-phone-sheet] [role="menuitem"] {
   min-height: var(--mx-sheet-row);
   gap: 14px;
   padding: 0 20px;
@@ -759,41 +759,41 @@ html[data-mixdog-mobile-tabs] .composer-add-menu[data-phone-sheet] [role="menuit
   font-size: var(--mx-font-body);
   line-height: var(--mx-line-body);
 }
-html[data-mixdog-mobile-tabs] .composer-add-menu[data-phone-sheet] [role="menuitem"]:has(small) {
+html[data-cactuscode-mobile-tabs] .composer-add-menu[data-phone-sheet] [role="menuitem"]:has(small) {
   min-height: 64px;
   padding-block: 10px;
 }
-html[data-mixdog-mobile-tabs] .composer-add-menu[data-phone-sheet] [role="menuitem"] > svg {
+html[data-cactuscode-mobile-tabs] .composer-add-menu[data-phone-sheet] [role="menuitem"] > svg {
   width: 20px;
   height: 20px;
   flex: 0 0 20px;
 }
-html[data-mixdog-mobile-tabs] .composer-add-menu[data-phone-sheet] [role="menuitem"] > span {
+html[data-cactuscode-mobile-tabs] .composer-add-menu[data-phone-sheet] [role="menuitem"] > span {
   font-size: var(--mx-font-body);
 }
-html[data-mixdog-mobile-tabs] .composer-add-menu[data-phone-sheet] b {
+html[data-cactuscode-mobile-tabs] .composer-add-menu[data-phone-sheet] b {
   font-weight: var(--mx-weight-semibold);
   line-height: var(--mx-line-body);
 }
-html[data-mixdog-mobile-tabs] .composer-add-menu[data-phone-sheet] small {
+html[data-cactuscode-mobile-tabs] .composer-add-menu[data-phone-sheet] small {
   line-height: 18px;
 }
-html[data-mixdog-mobile-tabs] .composer-add-menu[data-phone-sheet] .composer-add-heading {
+html[data-cactuscode-mobile-tabs] .composer-add-menu[data-phone-sheet] .composer-add-heading {
   min-height: 0;
   margin: 0;
   padding: 12px 20px 4px;
   color: var(--mx-text-muted);
 }
-html[data-mixdog-mobile-tabs] .composer-add-menu[data-phone-sheet] .composer-add-divider {
+html[data-cactuscode-mobile-tabs] .composer-add-menu[data-phone-sheet] .composer-add-divider {
   margin: 6px 0;
 }
-html[data-mixdog-mobile-tabs] .composer-add-menu[data-phone-sheet] :is(.mx-empty-state, .composer-add-error) {
+html[data-cactuscode-mobile-tabs] .composer-add-menu[data-phone-sheet] :is(.mx-empty-state, .composer-add-error) {
   padding: 12px 20px;
 }
 
 /* The notification device picker (settings/notification-panel.tsx): a
    device's name over its kind and state, the check at the row's end. */
-html[data-mixdog-mobile-tabs] .notif-device-list[data-phone-sheet] .notif-device-option {
+html[data-cactuscode-mobile-tabs] .notif-device-list[data-phone-sheet] .notif-device-option {
   grid-template-columns: 20px minmax(0, 1fr) auto;
   grid-template-areas:
     "icon name check"
@@ -806,36 +806,36 @@ html[data-mixdog-mobile-tabs] .notif-device-list[data-phone-sheet] .notif-device
   font-size: var(--mx-font-body);
   line-height: var(--mx-line-body);
 }
-html[data-mixdog-mobile-tabs] .notif-device-list[data-phone-sheet] .notif-device-option[aria-selected="true"] {
+html[data-cactuscode-mobile-tabs] .notif-device-list[data-phone-sheet] .notif-device-option[aria-selected="true"] {
   background: transparent;
   font-weight: var(--mx-weight-regular);
 }
-html[data-mixdog-mobile-tabs] .notif-device-list[data-phone-sheet] .notif-device-option > svg:first-child {
+html[data-cactuscode-mobile-tabs] .notif-device-list[data-phone-sheet] .notif-device-option > svg:first-child {
   grid-area: icon;
   width: 20px;
   height: 20px;
 }
-html[data-mixdog-mobile-tabs] .notif-device-list[data-phone-sheet] .notif-device-option > span {
+html[data-cactuscode-mobile-tabs] .notif-device-list[data-phone-sheet] .notif-device-option > span {
   grid-area: name;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-html[data-mixdog-mobile-tabs] .notif-device-list[data-phone-sheet] .notif-device-option > small {
+html[data-cactuscode-mobile-tabs] .notif-device-list[data-phone-sheet] .notif-device-option > small {
   grid-area: meta;
   justify-self: start;
   font-size: var(--mx-font-meta);
   line-height: var(--mx-line-meta);
 }
-html[data-mixdog-mobile-tabs] .notif-device-list[data-phone-sheet] .notif-device-check {
+html[data-cactuscode-mobile-tabs] .notif-device-list[data-phone-sheet] .notif-device-check {
   grid-area: check;
   color: var(--mx-text-accent);
 }
-html[data-mixdog-mobile-tabs] .notif-device-list[data-phone-sheet] :is(.notif-device-head, .notif-device-foot) {
+html[data-cactuscode-mobile-tabs] .notif-device-list[data-phone-sheet] :is(.notif-device-head, .notif-device-foot) {
   margin-top: 6px;
   padding: 12px 20px 4px;
 }
-html[data-mixdog-mobile-tabs] .notif-device-list[data-phone-sheet] .notif-device-foot {
+html[data-cactuscode-mobile-tabs] .notif-device-list[data-phone-sheet] .notif-device-foot {
   padding-bottom: 12px;
 }

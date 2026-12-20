@@ -1,7 +1,7 @@
 import { appendFileSync, mkdirSync, readdirSync, readFileSync, statSync, unlinkSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { elapsedMs, mixdogDataDirectory } from '../shared/common';
+import { elapsedMs, cactuscodeDataDirectory } from '../shared/common';
 import type { ComputerCommand, ComputerCommandResult } from '../shared/types';
 import { computerLogTarget } from './log-privacy';
 import { diagnosticRecord } from './failure-diagnostics';
@@ -43,7 +43,7 @@ export function appendComputerRunRecord(sessionId: string, record: Record<string
   const id = String(sessionId || '').trim();
   if (!id) return;
   try {
-    const directory = join(mixdogDataDirectory(), RUN_LOG_DIRECTORY);
+    const directory = join(cactuscodeDataDirectory(), RUN_LOG_DIRECTORY);
     const path = join(directory, runLogFileName(id));
     mkdirSync(directory, { recursive: true });
     if (prunedRunLogDirectory !== directory) {
@@ -73,7 +73,7 @@ export function readComputerRunRecords(sessionId: string, limit: number): Array<
   const id = String(sessionId || '').trim();
   if (!id) return [];
   try {
-    const path = join(mixdogDataDirectory(), RUN_LOG_DIRECTORY, runLogFileName(id));
+    const path = join(cactuscodeDataDirectory(), RUN_LOG_DIRECTORY, runLogFileName(id));
     const lines = readFileSync(path, 'utf8').split('\n').filter(Boolean);
     const records: Array<Record<string, unknown>> = [];
     for (const line of lines.slice(-Math.max(1, limit))) {

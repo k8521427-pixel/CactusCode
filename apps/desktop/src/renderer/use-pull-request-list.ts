@@ -6,7 +6,7 @@ import type { DesktopPullRequestCategory } from '../shared/contract';
 import { preferredBaseBranch } from './pull-requests-model';
 
 export function usePullRequestList(
-  api: Window['mixdogDesktop'],
+  api: Window['cactuscodeDesktop'],
   projectPath: string,
   currentBranch: string,
   surfaceActive: boolean,

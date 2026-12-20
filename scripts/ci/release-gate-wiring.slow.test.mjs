@@ -7,7 +7,7 @@ import { execFileSync, spawn, spawnSync } from 'node:child_process';
 
 import { parse } from 'yaml'; // throws on duplicate mapping keys
 import { PROTOCOL_CLIENT_TEST_PATH } from './node-shards.mjs';
-import { SHIPPED_MIXDOGD, SHIPPED_RELAY } from './coverage/wiring.mjs';
+import { SHIPPED_CACTUSD, SHIPPED_RELAY } from './coverage/wiring.mjs';
 import { fileURLToPath } from 'node:url';
 import { buildScriptReads, inputProblems, isCoreInput, outsideReads } from './core-inputs.mjs';
 import { readWorkspace, selectCore, STORES, storeInputs } from './core-select.mjs';
@@ -118,10 +118,10 @@ for (const label of ['release-gate.yml', 'rust-core-unix.yml']) {
           assert.ok(name === 'complete', `${name} downloads a pattern`);
           continue;
         }
-        // the release's own builds (mixdogd for core-real, mixdog-relay for relay-rust), waited for on the release's call:
+        // the release's own builds (cactusd for core-real, cactuscode-relay for relay-rust), waited for on the release's call:
         // read through the Actions API the wait polls, because a plain download can lag the listing
         if (
-          (name === 'core-real' && step.with.name === SHIPPED_MIXDOGD) ||
+          (name === 'core-real' && step.with.name === SHIPPED_CACTUSD) ||
           (name === 'relay-rust' && step.with.name === SHIPPED_RELAY)
         ) {
           assert.ok(
@@ -131,18 +131,18 @@ for (const label of ['release-gate.yml', 'rust-core-unix.yml']) {
           continue;
         }
         // Neither smoke waits for the other profile or the other systems.
-        if (name === 'core-real-dev' && stem(step.with.name) === 'mixdogd-dev-') {
-          assert.deepEqual(needsOf(job), ['changes', 'mixdogd-linux']);
+        if (name === 'core-real-dev' && stem(step.with.name) === 'cactusd-dev-') {
+          assert.deepEqual(needsOf(job), ['changes', 'cactusd-linux']);
           assert.ok(
-            !stepsOf(job).some((other) => /wait-for-artifact\.sh mixdogd-dev-/.test(other.run ?? '')),
-            'core-real-dev must not poll for mixdogd-dev on a runner'
+            !stepsOf(job).some((other) => /wait-for-artifact\.sh cactusd-dev-/.test(other.run ?? '')),
+            'core-real-dev must not poll for cactusd-dev on a runner'
           );
           assert.deepEqual(needsOf(workflow.jobs['core-real']), ['changes']);
           assert.ok(
             !stepsOf(workflow.jobs['core-real']).some((other) =>
-              /wait-for-artifact\.sh mixdogd-dev-/.test(other.run ?? '')
+              /wait-for-artifact\.sh cactusd-dev-/.test(other.run ?? '')
             ),
-            'core-real must not poll for mixdogd-dev on a runner'
+            'core-real must not poll for cactusd-dev on a runner'
           );
         }
         const wanted = stem(step.with.name);
@@ -256,11 +256,11 @@ test('release-gate.yml: the Rust core is built once per system and its tests run
   // partitions take no daemon, only the entry scenarios do
   // a job per system: each consumer waits for the daemon of its own system, never for the other's build
   for (const os of ['linux', 'windows']) {
-    assert.deepEqual(needsOf(gate.jobs[`mixdogd-${os}`]), ['changes']);
-    assert.equal(gate.jobs[`mixdogd-${os}`].if, `needs.changes.outputs.mixdogd_${os} == 'true'`);
+    assert.deepEqual(needsOf(gate.jobs[`cactusd-${os}`]), ['changes']);
+    assert.equal(gate.jobs[`cactusd-${os}`].if, `needs.changes.outputs.cactusd_${os} == 'true'`);
     assert.equal(
-      gate.jobs[`mixdogd-${os}`].strategy.matrix,
-      `\${{ fromJSON(needs.changes.outputs.mixdogd_matrix_${os}) }}`
+      gate.jobs[`cactusd-${os}`].strategy.matrix,
+      `\${{ fromJSON(needs.changes.outputs.cactusd_matrix_${os}) }}`
     );
   }
   // fork pull requests never route to the project's own machines
@@ -270,16 +270,16 @@ test('release-gate.yml: the Rust core is built once per system and its tests run
     coreStep.run,
     /\[\[ \( "\$GITHUB_EVENT_NAME" != pull_request \|\| "\$PR_HEAD_REPO" == "\$GITHUB_REPOSITORY" \) && -n "\$RUNNER_STATUS_TOKEN"/
   );
-  assert.deepEqual(needsOf(gate.jobs['core-entry']), ['changes', 'core-build-linux', 'mixdogd-linux']);
-  assert.deepEqual(needsOf(gate.jobs['runtime-slow']), ['changes', 'mixdogd-linux']);
+  assert.deepEqual(needsOf(gate.jobs['core-entry']), ['changes', 'core-build-linux', 'cactusd-linux']);
+  assert.deepEqual(needsOf(gate.jobs['runtime-slow']), ['changes', 'cactusd-linux']);
   assert.deepEqual(
     needsOf(gate.jobs['desktop-slow']),
     ['changes'],
     'no *.slow.test file under apps/desktop reads the daemon'
   );
   for (const [name, job] of Object.entries(gate.jobs))
-    assert.ok(!needsOf(job).includes('mixdogd'), `${name} waits for a daemon matrix`);
-  assert.doesNotMatch(JSON.stringify(tests), /mixdogd-dev|MIXDOGD_BIN/);
+    assert.ok(!needsOf(job).includes('cactusd'), `${name} waits for a daemon matrix`);
+  assert.doesNotMatch(JSON.stringify(tests), /cactusd-dev|CACTUSD_BIN/);
   assert.doesNotMatch(runOf(build), /dev-controls/);
   for (const name of ['runtime-slow', 'desktop-slow', 'desktop-computer'])
     assert.ok(
@@ -386,8 +386,8 @@ test('release-gate.yml: only a push to main writes the Rust dependency cache', (
     'core-build-linux',
     'core-tests-macos',
     'core-tests-windows',
-    'mixdogd-linux',
-    'mixdogd-windows',
+    'cactusd-linux',
+    'cactusd-windows',
     'core-lint',
     'core-real',
   ]) {
@@ -403,26 +403,26 @@ test('release-gate.yml: only a push to main writes the Rust dependency cache', (
     );
   }
 
-  // mixdogd-linux and mixdogd-windows each save their pruned third-party cache on hosted main runs under their own
-  // mixdogd-deps-<os>-* key family, restore that family first and fall back to core-deps-<os>-*
+  // cactusd-linux and cactusd-windows each save their pruned third-party cache on hosted main runs under their own
+  // cactusd-deps-<os>-* key family, restore that family first and fall back to core-deps-<os>-*
   for (const os of ['linux', 'windows']) {
-    const jobName = `mixdogd-${os}`;
-    const mixdogdSteps = stepsOf(gate.jobs[jobName]);
-    const mixdogdDepsRestore = mixdogdSteps.find((step) => step.id === 'deps');
-    const mixdogdPrune = mixdogdSteps.findIndex((step) => /prune-core-target\.mjs/.test(step.run ?? ''));
-    const mixdogdDepsSave = mixdogdSteps.findIndex(
+    const jobName = `cactusd-${os}`;
+    const cactusdSteps = stepsOf(gate.jobs[jobName]);
+    const cactusdDepsRestore = cactusdSteps.find((step) => step.id === 'deps');
+    const cactusdPrune = cactusdSteps.findIndex((step) => /prune-core-target\.mjs/.test(step.run ?? ''));
+    const cactusdDepsSave = cactusdSteps.findIndex(
       (step) =>
         step.uses?.startsWith('actions/cache/save@') && step.with.key === '${{ steps.deps.outputs.cache-primary-key }}'
     );
-    const mixdogdUpload = mixdogdSteps.findIndex((step) => step.name === 'Upload mixdogd');
-    assert.match(mixdogdDepsRestore.if, /runner\.environment == 'github-hosted'/);
-    const savedFamily = mixdogdDepsRestore.with.key.split('${{')[0];
-    assert.equal(savedFamily, `mixdogd-deps-${os}-`);
-    const restoreKeys = mixdogdDepsRestore.with['restore-keys']
+    const cactusdUpload = cactusdSteps.findIndex((step) => step.name === 'Upload cactusd');
+    assert.match(cactusdDepsRestore.if, /runner\.environment == 'github-hosted'/);
+    const savedFamily = cactusdDepsRestore.with.key.split('${{')[0];
+    assert.equal(savedFamily, `cactusd-deps-${os}-`);
+    const restoreKeys = cactusdDepsRestore.with['restore-keys']
       .split(/\r?\n/)
       .map((line) => line.trim())
       .filter(Boolean);
-    assert.ok(restoreKeys[0].startsWith(`mixdogd-deps-${os}-`), `${jobName} restores its own family first`);
+    assert.ok(restoreKeys[0].startsWith(`cactusd-deps-${os}-`), `${jobName} restores its own family first`);
     assert.ok(
       restoreKeys.slice(1).some((line) => line.startsWith(`core-deps-${os}-`)),
       `${jobName} falls back to core-deps-${os}-*`
@@ -455,11 +455,11 @@ test('release-gate.yml: only a push to main writes the Rust dependency cache', (
         }
       }
     }
-    assert.ok(mixdogdUpload >= 0 && mixdogdPrune > mixdogdUpload && mixdogdDepsSave > mixdogdPrune);
-    assert.equal(mixdogdSteps[mixdogdPrune].if, mixdogdSteps[mixdogdDepsSave].if);
-    assert.match(mixdogdSteps[mixdogdDepsSave].if, /runner\.environment == 'github-hosted'/);
-    assert.match(mixdogdSteps[mixdogdDepsSave].if, /steps\.store\.outputs\.cache-hit != 'true'/);
-    assert.match(mixdogdSteps[mixdogdDepsSave].if, /steps\.deps\.outputs\.cache-hit != 'true'/);
+    assert.ok(cactusdUpload >= 0 && cactusdPrune > cactusdUpload && cactusdDepsSave > cactusdPrune);
+    assert.equal(cactusdSteps[cactusdPrune].if, cactusdSteps[cactusdDepsSave].if);
+    assert.match(cactusdSteps[cactusdDepsSave].if, /runner\.environment == 'github-hosted'/);
+    assert.match(cactusdSteps[cactusdDepsSave].if, /steps\.store\.outputs\.cache-hit != 'true'/);
+    assert.match(cactusdSteps[cactusdDepsSave].if, /steps\.deps\.outputs\.cache-hit != 'true'/);
   }
 });
 
@@ -467,11 +467,11 @@ test('release-gate.yml: the desktop replays and fast shards build no Rust and de
   // the pretest of the lanes builds the main native module through the cache steps; no step of these jobs runs cargo itself
   for (const name of ['desktop-slow', 'desktop-tests'])
     assert.ok(!stepsOf(gate.jobs[name]).some((step) => /\bcargo\s/.test(step.run ?? '')), name);
-  assert.doesNotMatch(JSON.stringify(gate.jobs['desktop-slow']), /MIXDOGD_BIN|mixdogd/);
+  assert.doesNotMatch(JSON.stringify(gate.jobs['desktop-slow']), /CACTUSD_BIN|cactusd/);
   assert.deepEqual(gate.jobs['desktop-slow'].needs, 'changes');
   assert.deepEqual(gate.jobs['desktop-slow'].strategy.matrix, { shard: [1, 2, 3, 4, 5] });
   assert.deepEqual(gate.jobs['desktop-tests'].needs, 'changes');
-  assert.doesNotMatch(JSON.stringify(gate.jobs['desktop-tests']), /MIXDOGD_BIN|computer|windows|mixdogd/);
+  assert.doesNotMatch(JSON.stringify(gate.jobs['desktop-tests']), /CACTUSD_BIN|computer|windows|cactusd/);
 
   // Both sharded desktop lanes assign files by measured weights, skip unused Electron installs, and run event-loop-lag once.
   const fastSteps = stepsOf(gate.jobs['desktop-tests']);
@@ -492,7 +492,7 @@ test('release-gate.yml: the desktop replays and fast shards build no Rust and de
   const eventLoopRun = fastSteps.find((step) => step.name === 'Run the main-loop bound by itself');
   const eventLoopCheck = fastSteps.find(
     (step) =>
-      step.env?.MIXDOG_RECEIPT?.endsWith('desktop-fast-event-loop.json') && /check-skips\.mjs/.test(step.run ?? '')
+      step.env?.CACTUSCODE_RECEIPT?.endsWith('desktop-fast-event-loop.json') && /check-skips\.mjs/.test(step.run ?? '')
   );
   assert.equal(eventLoopRun?.if, 'matrix.shard == 1', 'event-loop-lag runs once on shard 1');
   assert.equal(eventLoopCheck?.if, 'matrix.shard == 1', 'event-loop-lag skip check runs on shard 1');
@@ -515,12 +515,12 @@ test('release-gate.yml: desktop-computer builds the Computer Use helper once, be
   assert.equal(desktop['runs-on'], 'windows-latest');
   assert.equal(
     helper.run,
-    'cargo build --locked --manifest-path native/mixdog-computer/Cargo.toml --bin mixdog-computer --target-dir native/mixdog-computer/target'
+    'cargo build --locked --manifest-path native/cactuscode-computer/Cargo.toml --bin cactuscode-computer --target-dir native/cactuscode-computer/target'
   );
   assert.ok(desktop.steps.indexOf(helper) < desktop.steps.indexOf(suite));
   assert.equal(
-    suite.env.MIXDOG_COMPUTER_BIN,
-    '${{ github.workspace }}/native/mixdog-computer/target/debug/mixdog-computer.exe'
+    suite.env.CACTUSCODE_COMPUTER_BIN,
+    '${{ github.workspace }}/native/cactuscode-computer/target/debug/cactuscode-computer.exe'
   );
   assert.ok(
     !desktop.steps.some((step) => step !== helper && /\bcargo\s/.test(step.run ?? '')),
@@ -531,18 +531,18 @@ test('release-gate.yml: desktop-computer builds the Computer Use helper once, be
     desktop.steps.indexOf(restore) < desktop.steps.indexOf(helper),
     'the helper starts from the restored target'
   );
-  assert.doesNotMatch(JSON.stringify(helper), /MIXDOGD_BIN/);
+  assert.doesNotMatch(JSON.stringify(helper), /CACTUSD_BIN/);
 });
 
 test("release-gate.yml: desktop-computer takes this run's Windows daemon and the desktop bundle before its suites", () => {
   const { desktop, suite } = computerSteps();
-  assert.equal(suite.env.MIXDOGD_BIN, '${{ github.workspace }}/mixdogd-dev/mixdogd.exe');
-  assert.deepEqual(desktop.needs, ['changes', 'desktop', 'mixdogd-windows']);
+  assert.equal(suite.env.CACTUSD_BIN, '${{ github.workspace }}/cactusd-dev/cactusd.exe');
+  assert.deepEqual(desktop.needs, ['changes', 'desktop', 'cactusd-windows']);
   const fetched = desktop.steps.filter((step) => step.uses?.startsWith('actions/download-artifact@'));
   assert.deepEqual(
     fetched.map((step) => [step.with.name, step.with.path]),
     [
-      ['mixdogd-dev-${{ env.GATE_KEY }}-windows', 'mixdogd-dev'],
+      ['cactusd-dev-${{ env.GATE_KEY }}-windows', 'cactusd-dev'],
       ['desktop-out-${{ env.GATE_KEY }}', 'apps/desktop/out'],
     ]
   );
@@ -569,7 +569,7 @@ test('release-gate.yml: the desktop job runs for desktop or computer changes and
     "needs.changes.outputs.desktop == 'true' || needs.changes.outputs.desktop_computer == 'true'"
   );
   assert.ok(stepsOf(gate.jobs.desktop).some((step) => step.with?.name === 'desktop-out-${{ env.GATE_KEY }}'));
-  assert.match(gate.jobs['mixdogd-windows'].steps.find((step) => step.name === 'Upload mixdogd').with.name, /-windows/);
+  assert.match(gate.jobs['cactusd-windows'].steps.find((step) => step.name === 'Upload cactusd').with.name, /-windows/);
 });
 
 test('release-gate.yml: the Node lanes install and build nothing a root test does not read', () => {
@@ -670,7 +670,7 @@ test('release-gate.yml: release-profile builds run on a push to main or a manual
   const real = gate.jobs['core-real'];
   assert.match(real.if, /github\.event_name == 'pull_request' && needs\.changes\.outputs\.core_scripts == 'true'/);
   for (const step of stepsOf(real).filter((s) =>
-    /Build mixdogd as it ships|Boot mixdogd|stop past its deadline/.test(s.name ?? '')
+    /Build cactusd as it ships|Boot cactusd|stop past its deadline/.test(s.name ?? '')
   )) {
     assert.match(step.if, /github\.event_name != 'pull_request'/, step.name);
   }
@@ -698,7 +698,7 @@ test('release-gate.yml: core-tests install only the packages the tests read, wit
     .join('\n');
   assert.match(tests, /node scripts\/ci\/lock-subset\.mjs ci-node-subset pptxgenjs jszip @napi-rs\/canvas/);
   assert.match(tests, /npm ci --prefix ci-node-subset --ignore-scripts /);
-  // mixdog-office tests/pptx_script.rs passes by returning early without the package, so the leg proves it is there
+  // cactuscode-office tests/pptx_script.rs passes by returning early without the package, so the leg proves it is there
   assert.match(tests, /test -f node_modules\/pptxgenjs\/package\.json/);
   assert.match(tests, /test -f node_modules\/@napi-rs\/canvas\/package\.json/);
   assert.doesNotMatch(tests, /apps\/relay/);
@@ -715,9 +715,9 @@ test('release-gate.yml: a split cache restore never falls back to an entry built
   const restores = (name) => stepsOf(gate.jobs[name]).filter((step) => step.uses?.startsWith('actions/cache/restore@'));
   // Targets of standalone crates: the lockfile hash is in every restore key, the sources may differ.
   for (const [job, lock] of [
-    ['computer-backend', 'mixdog-computer'],
-    ['patch', 'mixdog-patch'],
-    ['graph', 'mixdog-graph'],
+    ['computer-backend', 'cactuscode-computer'],
+    ['patch', 'cactuscode-patch'],
+    ['graph', 'cactuscode-graph'],
   ]) {
     for (const step of restores(job)) {
       assert.match(
@@ -801,8 +801,8 @@ test('release-gate.yml: release calls take the shipped relay and use version-neu
   assert.equal(downloadRelay.if, "env.SHIPPED_BUILD == 'true'");
   assert.equal(downloadRelay.with.path, 'native/core/target/release');
   assert.equal(chmodRelay.if, "env.SHIPPED_BUILD == 'true'");
-  assert.match(chmodRelay.run, /chmod \+x native\/core\/target\/release\/mixdog-relay/);
-  assert.match(chmodRelay.run, /touch native\/core\/target\/release\/mixdog-relay/);
+  assert.match(chmodRelay.run, /chmod \+x native\/core\/target\/release\/cactuscode-relay/);
+  assert.match(chmodRelay.run, /touch native\/core\/target\/release\/cactuscode-relay/);
   assert.ok(relaySteps.indexOf(downloadRelay) < relaySteps.indexOf(chmodRelay));
   for (const name of [
     'Take the relay of these inputs from the store',
@@ -818,7 +818,7 @@ test('release-gate.yml: release calls take the shipped relay and use version-neu
   // Caches whose files are rewritten by scripts/set-core-version.mjs must key on scripts/cargo-cache-key.mjs
   // rather than raw hashFiles() over those version-bumped files, and must never save on a release call.
   const versionBumped =
-    /hashFiles\([^)]*(?:native\/core\/Cargo\.(?:toml|lock)|native\/mixdog-main-native\/Cargo\.lock)/;
+    /hashFiles\([^)]*(?:native\/core\/Cargo\.(?:toml|lock)|native\/cactuscode-main-native\/Cargo\.lock)/;
   // The dependency set alone: the workspace manifest and lock, the cargo config, and each member crate's dependency tables.
   const CORE_KEY_ARGS =
     'native/core/Cargo.toml native/core/Cargo.lock native/core/.cargo/config.toml native/core/crates';
@@ -826,8 +826,8 @@ test('release-gate.yml: release calls take the shipped relay and use version-neu
     ['core-build-linux', 'core-deps-', 'cargo-key', CORE_KEY_ARGS, true],
     ['core-tests-macos', 'core-deps-', 'cargo-key', CORE_KEY_ARGS, true],
     ['core-tests-windows', 'core-deps-', 'cargo-key', CORE_KEY_ARGS, true],
-    ['mixdogd-linux', 'mixdogd-deps-', 'cargo-key', CORE_KEY_ARGS, true],
-    ['mixdogd-windows', 'mixdogd-deps-', 'cargo-key', CORE_KEY_ARGS, true],
+    ['cactusd-linux', 'cactusd-deps-', 'cargo-key', CORE_KEY_ARGS, true],
+    ['cactusd-windows', 'cactusd-deps-', 'cargo-key', CORE_KEY_ARGS, true],
     ['core-doctests', 'core-deps-', 'cargo-key', CORE_KEY_ARGS, false],
     ['core-lint', 'core-clippy-', 'cargo-key', CORE_KEY_ARGS, true],
     ['core-real', 'core-release-', 'cargo-key', CORE_KEY_ARGS, true],
@@ -837,24 +837,24 @@ test('release-gate.yml: release calls take the shipped relay and use version-neu
       'desktop-tests',
       'main-native-cargo-',
       'main-native-key',
-      'native/core/Cargo.toml native/mixdog-main-native/Cargo.lock',
+      'native/core/Cargo.toml native/cactuscode-main-native/Cargo.lock',
       true,
     ],
     [
       'desktop-computer',
       'main-native-cargo-',
       'main-native-key',
-      'native/core/Cargo.toml native/mixdog-main-native/Cargo.lock',
+      'native/core/Cargo.toml native/cactuscode-main-native/Cargo.lock',
       true,
     ],
     [
       'desktop-slow',
       'main-native-cargo-',
       'main-native-key',
-      'native/core/Cargo.toml native/mixdog-main-native/Cargo.lock',
+      'native/core/Cargo.toml native/cactuscode-main-native/Cargo.lock',
       true,
     ],
-    ['spawn', 'spawn-deps-', 'spawn-cargo-key', 'native/core/Cargo.toml native/mixdog-spawn/Cargo.lock', true],
+    ['spawn', 'spawn-deps-', 'spawn-cargo-key', 'native/core/Cargo.toml native/cactuscode-spawn/Cargo.lock', true],
   ]) {
     const steps = stepsOf(gate.jobs[jobName]);
     const keyStep = steps.find((step) => step.id === keyStepId);
@@ -916,18 +916,18 @@ test('release-gate.yml: release calls take the shipped relay and use version-neu
   assert.equal(spawnKey?.if, "matrix.runner == 'windows-2022'");
   assert.equal(spawnRestore?.if, "matrix.runner == 'windows-2022'");
   assert.ok(spawnPrune >= 0 && spawnSave > spawnPrune, 'spawn prunes workspace crates before saving its cache');
-  assert.match(spawnSteps[spawnPrune].run, /--target native\/mixdog-spawn\/target --profile debug/);
+  assert.match(spawnSteps[spawnPrune].run, /--target native\/cactuscode-spawn\/target --profile debug/);
   assert.match(spawnSteps[spawnPrune].if ?? '', /matrix\.runner == 'windows-2022'/);
   assert.match(spawnSteps[spawnSave].if ?? '', /matrix\.runner == 'windows-2022'/);
   const spawnPruned = new Set(
     (/--packages\s+"([^"]+)"/.exec(spawnSteps[spawnPrune].run)?.[1] ?? '').split(/\s+/).filter(Boolean)
   );
-  const spawnLockLocal = read('native/mixdog-spawn/Cargo.lock')
+  const spawnLockLocal = read('native/cactuscode-spawn/Cargo.lock')
     .split(/\r?\n\r?\n/)
     .filter((block) => block.includes('[[package]]') && !/^source\s*=/m.test(block))
     .map((block) => /^name\s*=\s*"([^"]+)"/m.exec(block)?.[1])
     .filter(Boolean);
-  assert.ok(spawnLockLocal.length > 0, 'native/mixdog-spawn/Cargo.lock lists path/local packages');
+  assert.ok(spawnLockLocal.length > 0, 'native/cactuscode-spawn/Cargo.lock lists path/local packages');
   for (const pkg of spawnLockLocal) {
     assert.ok(spawnPruned.has(pkg), `spawn cache prune must remove path/local crate ${pkg}`);
   }
@@ -1037,7 +1037,7 @@ test('release-gate.yml: core-real runs the harness suites after the helper is bu
 test('release-gate.yml: the standalone window and browser-import test jobs run their own manifests', () => {
   assert.match(
     JSON.stringify(gate.jobs.window),
-    /run-nextest\.mjs .*--manifest-path native\/mixdog-window\/Cargo\.toml/
+    /run-nextest\.mjs .*--manifest-path native\/cactuscode-window\/Cargo\.toml/
   );
   assert.match(
     JSON.stringify(gate.jobs['browser-import']),
@@ -1096,18 +1096,18 @@ test('release-gate.yml: the Postgres-backed tests run from the core-build archiv
   // macOS runs both profiles in core-tests-macos from its in-place build
   const mac = gate.jobs['core-tests-macos'];
   assert.deepEqual(needsOf(mac), ['changes']);
-  assert.equal(mac.env.MIXDOG_LEG, 'macos/core-tests/1of1');
+  assert.equal(mac.env.CACTUSCODE_LEG, 'macos/core-tests/1of1');
   const profiles = stepsOf(mac).filter(
-    (step) => /run-nextest\.mjs[\s\S]*--run-ignored only/.test(step.run ?? '') && step.env.MIXDOG_SLOT !== 'handoff'
+    (step) => /run-nextest\.mjs[\s\S]*--run-ignored only/.test(step.run ?? '') && step.env.CACTUSCODE_SLOT !== 'handoff'
   );
   assert.deepEqual(
-    profiles.map((step) => step.env.MIXDOG_SLOT),
+    profiles.map((step) => step.env.CACTUSCODE_SLOT),
     ['services-pg', 'pg']
   );
   const builtHere =
     /--binaries-metadata "\$target_dir\/nextest\/binaries-metadata\.json" --cargo-metadata "\$target_dir\/nextest\/cargo-metadata\.json"/;
   for (const step of profiles) {
-    assert.match(step.run, new RegExp(`--profile ${step.env.MIXDOG_SLOT} `));
+    assert.match(step.run, new RegExp(`--profile ${step.env.CACTUSCODE_SLOT} `));
     assert.match(step.run, builtHere);
     assert.match(step.run, /--no-tests=fail/);
   }
@@ -1137,12 +1137,12 @@ test('release-gate.yml: the Postgres-backed tests run from the core-build archiv
   assert.match(nextest, /\[profile\.pg\][\s\S]*session_project_flow_tests[\s\S]*\^ssh_origin_tests::/);
   assert.match(
     nextest,
-    /\[\[profile\.default\.overrides\]\]\nfilter = '''package\(mixdog-app-server-daemon\)[\s\S]*\^ssh_origin_tests::[\s\S]*terminate-after = 6/
+    /\[\[profile\.default\.overrides\]\]\nfilter = '''package\(cactuscode-app-server-daemon\)[\s\S]*\^ssh_origin_tests::[\s\S]*terminate-after = 6/
   );
   // priority-50 ordering override starts isolated_workers early without adding it to a serial test-group
   const priority50 = nextest.match(/\[\[profile\.default\.overrides\]\]\nfilter = '''([\s\S]*?)'''\npriority = 50/);
   assert.ok(priority50, 'nextest.toml has the priority = 50 override');
-  assert.match(priority50[1], /package\(mixdog-core-session\) & test\(\/\^session::isolated_workers::tests::\/\)/);
+  assert.match(priority50[1], /package\(cactuscode-core-session\) & test\(\/\^session::isolated_workers::tests::\/\)/);
 });
 
 test('release-gate.yml: complete fails any job its own `if` selected that did not succeed, for every job of the graph', () => {
@@ -1221,8 +1221,8 @@ test('release-gate.yml: the build is a clean checkout and no tracked script read
     'core-build-linux',
     'core-tests-macos',
     'core-tests-windows',
-    'mixdogd-linux',
-    'mixdogd-windows',
+    'cactusd-linux',
+    'cactusd-windows',
     'core-lint',
   ]) {
     const index = runs(name).indexOf('node scripts/ci/check-clean-checkout.mjs --build');
@@ -1231,7 +1231,7 @@ test('release-gate.yml: the build is a clean checkout and no tracked script read
   }
 });
 // A machine that keeps its build folder hands on, from a build whose fingerprint survived, the program another build wrote over it
-// (run 46204864593: mixdog 1.5.1 beside mixdogd 1.5.0; cargo names an MSVC program without its build's hash).
+// (run 46204864593: cactuscode 1.5.1 beside cactusd 1.5.0; cargo names an MSVC program without its build's hash).
 //
 // Scope: every job of every workflow whose build folder outlives the run (its checkout keeps ignored files, `clean` not true, or
 // CARGO_TARGET_DIR names a folder) and whose steps start cargo build, test, run, nextest run, archive or list, on their own line
@@ -1243,13 +1243,13 @@ test('release-gate.yml: the build is a clean checkout and no tracked script read
 // CARGO_BUILD_BUILD_DIR or CARGO_HOME in the build step's own env or written to $GITHUB_ENV after the removal. A build that runs
 // on Linux alone is named below and exempt: cargo names every program there by its build's hash.
 const LINUX_ONLY_BUILDS = {
-  'mixdogd-build.yml#build step "Build the programs (glibc 2.28)"': 'the Linux legs, in their container (matrix.image)',
-  'mixdogd-build.yml#build-macos-arm64 step "Build the programs (glibc 2.28)"':
+  'cactusd-build.yml#build step "Build the programs (glibc 2.28)"': 'the Linux legs, in their container (matrix.image)',
+  'cactusd-build.yml#build-macos-arm64 step "Build the programs (glibc 2.28)"':
     'no container on macOS (matrix.image is empty)',
-  'mixdogd-build.yml#build-unix-extra step "Build the programs (glibc 2.28)"':
+  'cactusd-build.yml#build-unix-extra step "Build the programs (glibc 2.28)"':
     'only the Linux arm64 leg has a container',
   // the step the Windows leg shares with the Unix legs (YAML anchor): its leg has no image, so it never runs there
-  'mixdogd-build.yml#build-windows step "Build the programs (glibc 2.28)"':
+  'cactusd-build.yml#build-windows step "Build the programs (glibc 2.28)"':
     'the Linux legs alone (matrix.image is empty)',
   'linux-arm-push.yml#core': 'the Linux arm64 machine',
 };
@@ -1398,15 +1398,15 @@ test('every workflow: a build in a kept build folder is preceded by the removal 
   }
   assert.deepEqual(kept.sort(), [
     'linux-arm-push.yml#core',
-    'mixdogd-build.yml#build',
-    'mixdogd-build.yml#build-macos-arm64',
-    'mixdogd-build.yml#build-unix-extra',
-    'mixdogd-build.yml#build-windows',
+    'cactusd-build.yml#build',
+    'cactusd-build.yml#build-macos-arm64',
+    'cactusd-build.yml#build-unix-extra',
+    'cactusd-build.yml#build-windows',
     'release-gate.yml#core-build-linux',
     'release-gate.yml#core-tests-macos',
     'release-gate.yml#core-tests-windows',
-    'release-gate.yml#mixdogd-linux',
-    'release-gate.yml#mixdogd-windows',
+    'release-gate.yml#cactusd-linux',
+    'release-gate.yml#cactusd-windows',
   ]);
 });
 
@@ -1528,9 +1528,9 @@ test('release-gate.yml: a change to the toolchain pin, the workflow or the core 
     ['apps/relay/lib/media-http.mjs', ['desktop', 'desktop_tests', 'relay']],
     ['CHANGELOG.md', ['desktop', 'desktop_tests']],
     ['changelog/ja.md', ['desktop', 'desktop_tests']],
-    ['native/mixdog-window/src/lib.rs', ['runtime', 'window']],
-    ['native/mixdog-browser-import/Cargo.toml', ['browser_import', 'runtime']],
-    ['native/mixdog-graph/Cargo.toml', ['graph', 'runtime']],
+    ['native/cactuscode-window/src/lib.rs', ['runtime', 'window']],
+    ['native/cactuscode-browser-import/Cargo.toml', ['browser_import', 'runtime']],
+    ['native/cactuscode-graph/Cargo.toml', ['graph', 'runtime']],
   ];
   assert.deepEqual(selected(['rust-toolchain.toml']), [...TOOLCHAIN_JOBS, 'desktop_computer', 'rustfmt'].sort());
   for (const [path, jobs] of table) {
@@ -1559,7 +1559,7 @@ test('release-gate.yml: nextest inputs and the computer helper select their PR c
   for (const paths of [inputs, ...inputs.map((path) => [path])]) {
     assert.deepEqual(selected(paths), standalone, paths.join(', '));
   }
-  assert.deepEqual(selected(['native/mixdog-computer/Cargo.toml']), [
+  assert.deepEqual(selected(['native/cactuscode-computer/Cargo.toml']), [
     'computer',
     'desktop_computer',
     'runtime',
@@ -1598,9 +1598,9 @@ for (const label of ['release-gate.yml', 'desktop-package.yml']) {
       // a receipt name belongs to one invocation: an inline one to its command line, one in a step's env to that step
       const owner = new Map();
       for (const { step, line } of invocationsOf(job)) {
-        const inline = /MIXDOG_RECEIPT="?\$RECEIPTS\/([\w.-]+)\.json/.exec(line)?.[1];
-        const fromEnv = receiptNames(step.env?.MIXDOG_RECEIPT ?? '')[0];
-        assert.ok(inline || fromEnv, `${name}: "${line}" leaves no receipt (MIXDOG_RECEIPT)`);
+        const inline = /CACTUSCODE_RECEIPT="?\$RECEIPTS\/([\w.-]+)\.json/.exec(line)?.[1];
+        const fromEnv = receiptNames(step.env?.CACTUSCODE_RECEIPT ?? '')[0];
+        assert.ok(inline || fromEnv, `${name}: "${line}" leaves no receipt (CACTUSCODE_RECEIPT)`);
         // a cargo or unittest run is not a Node runner: only the wrapper reads its output into a receipt
         if (/cargo test|unittest/.test(line))
           assert.match(
@@ -1627,7 +1627,7 @@ for (const label of ['release-gate.yml', 'desktop-package.yml']) {
       const checked = new Set(
         checks.flatMap((step) => [
           ...receiptNames(step.run ?? ''),
-          ...(/\$MIXDOG_RECEIPT/.test(step.run ?? '') ? receiptNames(step.env?.MIXDOG_RECEIPT ?? '') : []),
+          ...(/\$CACTUSCODE_RECEIPT/.test(step.run ?? '') ? receiptNames(step.env?.CACTUSCODE_RECEIPT ?? '') : []),
         ])
       );
       for (const { name: receipt } of declared)
@@ -1645,8 +1645,8 @@ for (const label of ['release-gate.yml', 'desktop-package.yml']) {
 test('desktop-package.yml: the Windows runtime step takes a receipt and no skip at all', () => {
   const steps = Object.values(parse(read('.github/workflows/desktop-package.yml')).jobs).flatMap(stepsOf);
   const step = steps.find((entry) => /computer-native-package/.test(entry.run ?? ''));
-  assert.match(step.env.MIXDOG_RECEIPT, /receipts\/windows-runtime\.json$/);
-  assert.match(step.run, /check-skips\.mjs receipts --strict "\$MIXDOG_RECEIPT"/);
+  assert.match(step.env.CACTUSCODE_RECEIPT, /receipts\/windows-runtime\.json$/);
+  assert.match(step.run, /check-skips\.mjs receipts --strict "\$CACTUSCODE_RECEIPT"/);
 });
 
 test('release-gate.yml: every system lists its archive unfiltered for the reconciliation, the reader scan is advisory, and every standalone Rust lane has a check', () => {
@@ -1717,23 +1717,23 @@ test('release-gate.yml: every system lists its archive unfiltered for the reconc
   const fetched = entry.filter((step) => step.uses?.startsWith('actions/download-artifact@'));
   assert.deepEqual(
     fetched.map((step) => step.with.name),
-    ['core-tests-${{ env.GATE_KEY }}-linux.tar.zst', 'mixdogd-dev-${{ env.GATE_KEY }}']
+    ['core-tests-${{ env.GATE_KEY }}-linux.tar.zst', 'cactusd-dev-${{ env.GATE_KEY }}']
   );
   assert.ok(fetched.every((step) => entry.indexOf(step) < entry.indexOf(run)));
-  assert.equal(gate.jobs['core-entry'].env.MIXDOG_LEG, 'linux/core-entry/1of1');
-  assert.equal(run.env.MIXDOG_SLOT, 'entry');
+  assert.equal(gate.jobs['core-entry'].env.CACTUSCODE_LEG, 'linux/core-entry/1of1');
+  assert.equal(run.env.CACTUSCODE_SLOT, 'entry');
   assert.match(
     run.run,
     /mkdir -p core-extract\b[\s\S]*--archive-file core-tests\.tar\.zst --extract-to core-extract --workspace-remap native\/core/
   );
   assert.equal(gate.jobs['core-entry'].if, "needs.changes.outputs.core_entry == 'true'");
   for (const text of [rust.run, run.run])
-    assert.match(text, /package\(mixdog-entry\) & binary\(node_free\) & not test\(\/\^exec_\/\)'/);
-  // the hand-off scenarios (and the execs, which a terminal program hands to its mixdogd) run on every system from its own archive
-  // with a built mixdogd beside mixdog (Linux: the daemon core-entry downloads; macOS and Windows: the full gate's archive holds
-  // mixdog-cli's), each the `handoff` profile of its variant, listed with the run's filter
+    assert.match(text, /package\(cactuscode-entry\) & binary\(node_free\) & not test\(\/\^exec_\/\)'/);
+  // the hand-off scenarios (and the execs, which a terminal program hands to its cactusd) run on every system from its own archive
+  // with a built cactusd beside cactuscode (Linux: the daemon core-entry downloads; macOS and Windows: the full gate's archive holds
+  // cactuscode-cli's), each the `handoff` profile of its variant, listed with the run's filter
   const plan = JSON.parse(read('scripts/ci/coverage/plan.json'));
-  const handoffSet = String.raw`package\(mixdog-entry\) & \(binary\(handoff\) \| \(binary\(node_free\) & test\(\/\^exec_\/\)\)\)`;
+  const handoffSet = String.raw`package\(cactuscode-entry\) & \(binary\(handoff\) \| \(binary\(node_free\) & test\(\/\^exec_\/\)\)\)`;
   const handoffFilter = new RegExp(`-E '${handoffSet}' -- --run-ignored only --no-tests=fail`);
   const extracted =
     /--binaries-metadata core-extract\/target\/nextest\/binaries-metadata\.json --cargo-metadata core-extract\/target\/nextest\/cargo-metadata\.json\s*\\\s*--target-dir-remap core-extract\/target --workspace-remap native\/core/;
@@ -1744,16 +1744,16 @@ test('release-gate.yml: every system lists its archive unfiltered for the reconc
     ['macos', 'core-tests-macos', 'macos/core-tests/1of1', builtHere],
     ['windows', 'core-tests-windows', 'windows/core-tests/1of1', builtHere],
   ]) {
-    const handoff = stepsOf(gate.jobs[job]).find((step) => step.env?.MIXDOG_SLOT === 'handoff');
+    const handoff = stepsOf(gate.jobs[job]).find((step) => step.env?.CACTUSCODE_SLOT === 'handoff');
     assert.match(handoff?.run ?? '', handoffFilter, os);
     assert.match(handoff.run, source, os);
-    assert.equal(gate.jobs[job].env.MIXDOG_LEG, leg, os);
+    assert.equal(gate.jobs[job].env.CACTUSCODE_LEG, leg, os);
     const variant = plan.rust.variants.find((entry) => entry.name === os);
     assert.deepEqual(variant.profileLegs.handoff, [`${leg}#handoff`], os);
   }
   assert.match(
     stepsOf(gate.jobs['core-entry']).find((step) => step.id === 'handoff').run,
-    /MIXDOGD_BIN="\$PWD\/native-dev\/mixdogd"/
+    /CACTUSD_BIN="\$PWD\/native-dev\/cactusd"/
   );
   for (const text of [rust.run, macList.run])
     assert.match(
@@ -1783,7 +1783,7 @@ test('release-gate.yml: every system lists its archive unfiltered for the reconc
         stepsOf(gate.jobs[job]).some((step) => /check-skips\.mjs receipts/.test(step.run ?? '')),
       `${job} has a receipt check`
     );
-    assert.ok(gate.jobs[job].env?.MIXDOG_LEG, `${job} sets MIXDOG_LEG for its receipt envelope`);
+    assert.ok(gate.jobs[job].env?.CACTUSCODE_LEG, `${job} sets CACTUSCODE_LEG for its receipt envelope`);
   }
 });
 
@@ -1840,11 +1840,11 @@ test('the store keys hold every path outside the crates that a compiled source, 
         for (const file of paths.filter((tracked) => tracked === path || tracked.startsWith(`${path}/`)))
           assert.ok(keyed.has(file), `${store}: ${script} reads ${file}, missing from its key`);
     }
-    // the four tools the core builds from outside its workspace (crates/mixdog-<tool>, `cargo metadata` does not list them)
+    // the four tools the core builds from outside its workspace (crates/cactuscode-<tool>, `cargo metadata` does not list them)
     if (store !== 'relay')
       for (const tool of ['spawn', 'patch', 'graph', 'secure-desktop'])
-        for (const path of paths.filter((file) => file.startsWith(`native/mixdog-${tool}/`)))
-          assert.ok(keyed.has(path), `${store}: ${path} is linked into mixdogd and missing from its key`);
+        for (const path of paths.filter((file) => file.startsWith(`native/cactuscode-${tool}/`)))
+          assert.ok(keyed.has(path), `${store}: ${path} is linked into cactusd and missing from its key`);
     assert.ok(
       ['native/core/Cargo.lock', 'rust-toolchain.toml'].every((path) => keyed.has(path)),
       store
@@ -1859,14 +1859,14 @@ test('the store keys hold every path outside the crates that a compiled source, 
 test('the core inputs cover every path outside native/core that a tracked core source reads', () => {
   assert.deepEqual(inputProblems(sourcePaths(), read), []);
   // a crate that starts reading a file outside the declared set fails here, by each way the scan resolves a path
-  const crate = 'native/core/crates/mixdog-new';
+  const crate = 'native/core/crates/cactuscode-new';
   const sources = {
     [`${crate}/Cargo.toml`]: '',
     [`${crate}/src/lib.rs`]: 'const A: &str = include_str!("../../../../../apps/web/a.txt");',
     [`${crate}/tests/b.rs`]:
       'fn b() { std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../../docs/b.md"); }\n' +
       'fn c() { std::path::Path::new(env!("CARGO_MANIFEST_DIR")).ancestors().nth(4).unwrap().join("design"); }\n' +
-      '#[path = "../../../../../vendor/d.rs"] mod d;\nconst E: &[u8] = mixdog_testkit::fixture_bytes!("../../../../LICENSE");\n' +
+      '#[path = "../../../../../vendor/d.rs"] mod d;\nconst E: &[u8] = cactuscode_testkit::fixture_bytes!("../../../../LICENSE");\n' +
       'fn f() { let repo = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).ancestors().nth(4).unwrap(); }',
     // every form an include path takes: concat! of the manifest directory, across lines, cfg_attr(path), a run-time concat!
     [`${crate}/src/catalog.rs`]:
@@ -1956,22 +1956,22 @@ test('release-gate.yml: a program of unchanged inputs is taken from a store keye
   const outputs = gate.jobs.changes.outputs;
   for (const [job, store, keyed, builds] of [
     [
-      'mixdogd-linux',
-      'store_key_mixdogd_dev',
-      /^mixdogd-dev-\$\{\{ matrix\.os \}\}-/,
-      /Build the mixdogd the desktop replays drive/,
+      'cactusd-linux',
+      'store_key_cactusd_dev',
+      /^cactusd-dev-\$\{\{ matrix\.os \}\}-/,
+      /Build the cactusd the desktop replays drive/,
     ],
     [
-      'mixdogd-windows',
-      'store_key_mixdogd_dev',
-      /^mixdogd-dev-\$\{\{ matrix\.os \}\}-/,
-      /Build the mixdogd the desktop replays drive/,
+      'cactusd-windows',
+      'store_key_cactusd_dev',
+      /^cactusd-dev-\$\{\{ matrix\.os \}\}-/,
+      /Build the cactusd the desktop replays drive/,
     ],
     [
       'core-real',
-      'store_key_mixdogd',
-      /^mixdogd-release-\$\{\{ matrix\.os \}\}-\$\{\{ runner\.arch \}\}-shipping-/,
-      /Build mixdogd as it ships/,
+      'store_key_cactusd',
+      /^cactusd-release-\$\{\{ matrix\.os \}\}-\$\{\{ runner\.arch \}\}-shipping-/,
+      /Build cactusd as it ships/,
     ],
     ['relay-rust', 'store_key_relay', /^relay-release-linux-/, /Build the relay/],
   ]) {
@@ -1995,13 +1995,13 @@ test('release-gate.yml: a program of unchanged inputs is taken from a store keye
     assert.match(save.if, /steps\.store\.outputs\.cache-hit != 'true'/, job);
     assert.equal(save.with.path, steps[restore].with.path, job);
   }
-  // The development mixdogd gets its controls as the selected mixdog-cli's own feature: `mixdog-cli/dev-controls` reaches only
-  // mixdog-cli's dev-dependency on itself, and the mixdogd of run 46145354382 was built without them. The store key names them.
-  for (const job of ['mixdogd-linux', 'mixdogd-windows']) {
+  // The development cactusd gets its controls as the selected cactuscode-cli's own feature: `cactuscode-cli/dev-controls` reaches only
+  // cactuscode-cli's dev-dependency on itself, and the cactusd of run 46145354382 was built without them. The store key names them.
+  for (const job of ['cactusd-linux', 'cactusd-windows']) {
     const steps = stepsOf(gate.jobs[job]);
-    const build = steps.find((step) => /Build the mixdogd the desktop replays drive/.test(step.name ?? ''));
-    assert.match(build.run, /-p mixdog-cli --bin mixdogd .*--features dev-controls\s/, job);
-    assert.doesNotMatch(build.run, /mixdog-cli\/dev-controls/, job);
+    const build = steps.find((step) => /Build the cactusd the desktop replays drive/.test(step.name ?? ''));
+    assert.match(build.run, /-p cactuscode-cli --bin cactusd .*--features dev-controls\s/, job);
+    assert.doesNotMatch(build.run, /cactuscode-cli\/dev-controls/, job);
     assert.match(steps.find((step) => step.id === 'store').with.key, /-dev-controls-\$\{\{ needs\.changes/, job);
     const proof = steps.find((step) => step.id === 'dev-inputs');
     const save = steps.find((step) => step.with?.key === '${{ steps.store.outputs.cache-primary-key }}');
@@ -2009,30 +2009,30 @@ test('release-gate.yml: a program of unchanged inputs is taken from a store keye
     assert.match(proof.run, /dev-store\.mjs dev-controls/);
     assert.match(save.if, /steps\.dev-inputs\.outputs\.cacheable == 'true'/);
   }
-  // mixdogd-windows separates its store key by active cache compression flavor (zstd vs gzip), and changes queries
-  // only zstd entries so a gzip entry written by self-hosted mixdog-pc2 never routes mixdogd-windows to a cold hosted miss.
-  const winDaemonSteps = stepsOf(gate.jobs['mixdogd-windows']);
+  // cactusd-windows separates its store key by active cache compression flavor (zstd vs gzip), and changes queries
+  // only zstd entries so a gzip entry written by self-hosted cactuscode-pc2 never routes cactusd-windows to a cold hosted miss.
+  const winDaemonSteps = stepsOf(gate.jobs['cactusd-windows']);
   const winCompressionIdx = winDaemonSteps.findIndex((step) => step.id === 'store-compression');
   const winStoreIdx = winDaemonSteps.findIndex((step) => step.id === 'store');
   assert.ok(
     winCompressionIdx >= 0 && winCompressionIdx < winStoreIdx,
-    'mixdogd-windows detects compression before restore'
+    'cactusd-windows detects compression before restore'
   );
   assert.match(winDaemonSteps[winCompressionIdx].run, /command -v zstd >\/dev\/null 2>&1/);
   assert.match(winDaemonSteps[winCompressionIdx].run, /flavor=zstd/);
   assert.match(winDaemonSteps[winCompressionIdx].run, /flavor=gzip/);
   assert.equal(
     winDaemonSteps[winStoreIdx].with.key,
-    'mixdogd-dev-${{ matrix.os }}-${{ runner.arch }}-${{ steps.store-compression.outputs.flavor }}-dev-controls-${{ needs.changes.outputs.store_key_mixdogd_dev }}'
+    'cactusd-dev-${{ matrix.os }}-${{ runner.arch }}-${{ steps.store-compression.outputs.flavor }}-dev-controls-${{ needs.changes.outputs.store_key_cactusd_dev }}'
   );
   assert.match(
     stepsOf(gate.jobs.changes).find((step) => step.id === 'core').run,
-    /caches\?key=mixdogd-dev-windows-X64-zstd-dev-controls-&/
+    /caches\?key=cactusd-dev-windows-X64-zstd-dev-controls-&/
   );
   assert.equal(
-    stepsOf(gate.jobs['mixdogd-linux']).find((step) => step.id === 'store-compression'),
+    stepsOf(gate.jobs['cactusd-linux']).find((step) => step.id === 'store-compression'),
     undefined,
-    'mixdogd-linux stays clean without compression-flavor routing'
+    'cactusd-linux stays clean without compression-flavor routing'
   );
   // the dependency entry is written by a build of every crate only, never by a push's selection
   for (const step of stepsOf(gate.jobs['core-build-linux']).filter((s) =>
@@ -2049,7 +2049,7 @@ test('release-gate.yml: the core builds compile the workspace crates with the pa
   assert.ok(toolchain < wrapper && wrapper < compile && steps[wrapper].if === undefined);
   // the test archive, development daemons, and core-real's non-shipping dev build alone: no program a release ships goes
   // through it, in this gate or any other workflow
-  for (const name of ['mixdogd-linux', 'mixdogd-windows']) {
+  for (const name of ['cactusd-linux', 'cactusd-windows']) {
     const daemon = stepsOf(gate.jobs[name]);
     const at = daemon.findIndex((step) => step.uses === './.github/actions/rustc-threads');
     assert.ok(
@@ -2061,8 +2061,8 @@ test('release-gate.yml: the core builds compile the workspace crates with the pa
   }
   const coreRealSteps = stepsOf(gate.jobs['core-real']);
   const coreRealWrapper = coreRealSteps.findIndex((step) => step.uses === './.github/actions/rustc-threads');
-  const coreRealShip = coreRealSteps.findIndex((step) => step.name === 'Build mixdogd as it ships');
-  const coreRealDev = coreRealSteps.findIndex((step) => step.name === 'Build mixdogd (dev, non-shipping)');
+  const coreRealShip = coreRealSteps.findIndex((step) => step.name === 'Build cactusd as it ships');
+  const coreRealDev = coreRealSteps.findIndex((step) => step.name === 'Build cactusd (dev, non-shipping)');
   const coreRealDevStore = coreRealSteps.findIndex((step) => step.id === 'dev-store');
   const coreRealDevSave = coreRealSteps.findIndex(
     (step) =>
@@ -2077,12 +2077,12 @@ test('release-gate.yml: the core builds compile the workspace crates with the pa
     'core-real rustc-threads and dev-store only surround the non-shipping dev build, strictly after the shipping build'
   );
   assert.equal(
-    gate.jobs.changes.outputs.store_key_mixdogd_nonshipping,
-    '${{ steps.core.outputs.store_key_mixdogd_nonshipping }}'
+    gate.jobs.changes.outputs.store_key_cactusd_nonshipping,
+    '${{ steps.core.outputs.store_key_cactusd_nonshipping }}'
   );
   assert.match(
     coreRealSteps[coreRealDevStore].with.key,
-    /^mixdogd-dev-\$\{\{ matrix\.os \}\}-\$\{\{ runner\.arch \}\}-nonshipping-\$\{\{ needs\.changes\.outputs\.store_key_mixdogd_nonshipping \}\}$/
+    /^cactusd-dev-\$\{\{ matrix\.os \}\}-\$\{\{ runner\.arch \}\}-nonshipping-\$\{\{ needs\.changes\.outputs\.store_key_cactusd_nonshipping \}\}$/
   );
   const proof = coreRealSteps.findIndex((step) => step.id === 'dev-inputs');
   assert.ok(coreRealDev < proof && proof < coreRealDevSave);
@@ -2095,9 +2095,9 @@ test('release-gate.yml: the core builds compile the workspace crates with the pa
   }
   assert.match(coreRealSteps[coreRealDev].run, /printf 'RUSTC_WORKSPACE_WRAPPER=\\n' >> "\$GITHUB_ENV"/);
   for (const [name, job] of Object.entries(gate.jobs)) {
-    if (!/^(core-build-|core-tests-(macos|windows)$|mixdogd-(linux|windows)|core-real$)/.test(name))
+    if (!/^(core-build-|core-tests-(macos|windows)$|cactusd-(linux|windows)|core-real$)/.test(name))
       assert.doesNotMatch(JSON.stringify(job), /rustc-threads|RUSTC_BOOTSTRAP|-Zthreads/, name);
-    if (!/^(core-build-|core-tests-(macos|windows)$|mixdogd-(linux|windows)|core-lint$|core-real$)/.test(name))
+    if (!/^(core-build-|core-tests-(macos|windows)$|cactusd-(linux|windows)|core-lint$|core-real$)/.test(name))
       assert.doesNotMatch(JSON.stringify(job), /RUSTC_WORKSPACE_WRAPPER/, name);
   }
   for (const file of readdirSync(new URL('.github/workflows/', ROOT)).filter((name) => name !== 'release-gate.yml'))
@@ -2203,7 +2203,7 @@ test('release-gate.yml: the core builds compile the workspace crates with the pa
       `if [ "$1" = metadata ]; then echo '{"packages":[{"name":"crate-a"}]}'; exit 0; fi
 if [ "$1" = clean ]; then echo clean >> "${slash(cleanLog)}"; exit 0; fi
 if [ "$FAKE_CARGO_FAIL" = 1 ]; then exit 1; fi
-if [ "$FAKE_CLIPPY_WARN" = 1 ]; then echo "crate-a (crate_a)" >> "$MIXDOG_CLIPPY_WARNINGS_FILE"; fi
+if [ "$FAKE_CLIPPY_WARN" = 1 ]; then echo "crate-a (crate_a)" >> "$CACTUSCODE_CLIPPY_WARNINGS_FILE"; fi
 echo called >> "${slash(cargoLog)}"
 exit 0`
     );
@@ -2235,9 +2235,9 @@ exit 0`
       assert.equal(res.status, 0, `clean step failed: ${res.stderr}`);
       const envLine = readFileSync(ghEnv, 'utf8')
         .split(/\r?\n/)
-        .find((l) => l.startsWith('MIXDOG_LINT_STAMP='));
-      assert.ok(envLine, 'clean step exports MIXDOG_LINT_STAMP');
-      return { cleaned: existsSync(cleanLog), stamp: envLine.slice('MIXDOG_LINT_STAMP='.length) };
+        .find((l) => l.startsWith('CACTUSCODE_LINT_STAMP='));
+      assert.ok(envLine, 'clean step exports CACTUSCODE_LINT_STAMP');
+      return { cleaned: existsSync(cleanLog), stamp: envLine.slice('CACTUSCODE_LINT_STAMP='.length) };
     };
     const runPlainWithStamp = (stamp, extra = {}) =>
       spawnSync(bashPath(), [slash(scriptPath)], {
@@ -2250,7 +2250,7 @@ exit 0`
           RUNNER_TEMP: slash(lintDir),
           RUNNER_OS: 'Linux',
           CARGO_TARGET_DIR: slash(targetDir),
-          MIXDOG_LINT_STAMP: stamp,
+          CACTUSCODE_LINT_STAMP: stamp,
           ARCHIVE_ARGS: '--workspace',
           FEATURES: '',
           CORE_DAEMON: 'true',
@@ -2321,7 +2321,7 @@ exit 0`
     );
     const compile = (env = {}) => {
       writeFileSync(log, '');
-      const { RUSTC_BOOTSTRAP, CARGO_CFG_TARGET_OS, MIXDOG_RUSTC_THREADS, GITHUB_STEP_SUMMARY, ...base } = process.env;
+      const { RUSTC_BOOTSTRAP, CARGO_CFG_TARGET_OS, CACTUSCODE_RUSTC_THREADS, GITHUB_STEP_SUMMARY, ...base } = process.env;
       const run = spawnSync(wrapper, [process.execPath, compiler, '--crate-name', 'a'], {
         env: { ...base, ...env },
         encoding: 'utf8',
@@ -2417,11 +2417,11 @@ test('.github/actions/rustc-threads shares one wrapper path across self-hosted W
 
     // Two self-hosted Windows runners starting together get the identical wrapper path and publish safely
     const [pc1, pc2] = await Promise.all([
-      runAction({ RUNNER_OS: 'Windows', RUNNER_NAME: 'mixdog-pc', MIXDOG_BUILD_ROOT: slash(buildRoot) }),
-      runAction({ RUNNER_OS: 'Windows', RUNNER_NAME: 'mixdog-pc2', MIXDOG_BUILD_ROOT: slash(buildRoot) }),
+      runAction({ RUNNER_OS: 'Windows', RUNNER_NAME: 'cactuscode-pc', CACTUSCODE_BUILD_ROOT: slash(buildRoot) }),
+      runAction({ RUNNER_OS: 'Windows', RUNNER_NAME: 'cactuscode-pc2', CACTUSCODE_BUILD_ROOT: slash(buildRoot) }),
     ]);
     assert.equal(pc1, pc2, 'both Windows self-hosted runners export the exact same RUSTC_WORKSPACE_WRAPPER path');
-    assert.doesNotMatch(pc1, /mixdog-pc/, 'wrapper path is not keyed by RUNNER_NAME');
+    assert.doesNotMatch(pc1, /cactuscode-pc/, 'wrapper path is not keyed by RUNNER_NAME');
     assert.match(pc1, /\/rustc-threads\/[0-9a-f]{16}\/rustc-threads\.exe$/);
     assert.equal(readFileSync(pc1, 'utf8'), '#!/bin/sh\necho wrapped-rustc 1.99.1 (abc)\n');
     const wrapperDir = dirname(pc1);
@@ -2431,8 +2431,8 @@ test('.github/actions/rustc-threads shares one wrapper path across self-hosted W
     const compilesBeforeReuse = readFileSync(compileLog, 'utf8').trim().split(/\r?\n/).length;
     const pc2Again = await runAction({
       RUNNER_OS: 'Windows',
-      RUNNER_NAME: 'mixdog-pc2',
-      MIXDOG_BUILD_ROOT: slash(buildRoot),
+      RUNNER_NAME: 'cactuscode-pc2',
+      CACTUSCODE_BUILD_ROOT: slash(buildRoot),
     });
     assert.equal(pc2Again, pc1);
     assert.equal(readFileSync(compileLog, 'utf8').trim().split(/\r?\n/).length, compilesBeforeReuse);
@@ -2440,27 +2440,27 @@ test('.github/actions/rustc-threads shares one wrapper path across self-hosted W
     // A toolchain change gets a distinct key directory without touching the previous wrapper
     const nextToolchain = await runAction({
       RUNNER_OS: 'Windows',
-      RUNNER_NAME: 'mixdog-pc',
-      MIXDOG_BUILD_ROOT: slash(buildRoot),
+      RUNNER_NAME: 'cactuscode-pc',
+      CACTUSCODE_BUILD_ROOT: slash(buildRoot),
       FAKE_RUSTC_VERSION: 'rustc 1.99.2 (def)',
     });
     assert.notEqual(nextToolchain, pc1);
     assert.equal(readFileSync(pc1, 'utf8'), '#!/bin/sh\necho wrapped-rustc 1.99.1 (abc)\n');
     assert.equal(readFileSync(nextToolchain, 'utf8'), '#!/bin/sh\necho wrapped-rustc 1.99.2 (def)\n');
 
-    // Hosted Windows (no MIXDOG_BUILD_ROOT) and Linux/macOS keep using RUNNER_TEMP
-    const hostedWin = await runAction({ RUNNER_OS: 'Windows', RUNNER_NAME: 'GitHub Actions 1', MIXDOG_BUILD_ROOT: '' });
+    // Hosted Windows (no CACTUSCODE_BUILD_ROOT) and Linux/macOS keep using RUNNER_TEMP
+    const hostedWin = await runAction({ RUNNER_OS: 'Windows', RUNNER_NAME: 'GitHub Actions 1', CACTUSCODE_BUILD_ROOT: '' });
     assert.equal(hostedWin, `${slash(runnerTemp)}/rustc-threads.exe`);
     const linux = await runAction({
       RUNNER_OS: 'Linux',
-      RUNNER_NAME: 'mixdog-pc-linux',
-      MIXDOG_BUILD_ROOT: slash(buildRoot),
+      RUNNER_NAME: 'cactuscode-pc-linux',
+      CACTUSCODE_BUILD_ROOT: slash(buildRoot),
     });
     assert.equal(linux, `${slash(runnerTemp)}/rustc-threads`);
     const macos = await runAction({
       RUNNER_OS: 'macOS',
-      RUNNER_NAME: 'mixdog-m4-build',
-      MIXDOG_BUILD_ROOT: slash(buildRoot),
+      RUNNER_NAME: 'cactuscode-m4-build',
+      CACTUSCODE_BUILD_ROOT: slash(buildRoot),
     });
     assert.equal(macos, `${slash(runnerTemp)}/rustc-threads`);
   } finally {
@@ -2483,7 +2483,7 @@ test('release-gate.yml: a push of shared inputs is a full run, any other push se
     'scripts/ci/core-select.mjs',
     'native/core/vendor/regress/src/lib.rs',
     'package-lock.json',
-    'native/core/crates/mixdog-workspace-hack/Cargo.toml',
+    'native/core/crates/cactuscode-workspace-hack/Cargo.toml',
     'scripts/cargo-cache-key.mjs',
   ])
     assert.ok(selected([shared], { eventName: 'push' }).includes('full'), shared);
@@ -2517,9 +2517,9 @@ test('release-gate.yml: every file outside the crates that a Rust job runs or re
     .filter(Boolean);
   const known = new Set(tracked);
   const crate = (file) =>
-    file.startsWith('native/core/crates/') && !file.startsWith('native/core/crates/mixdog-workspace-hack/');
+    file.startsWith('native/core/crates/') && !file.startsWith('native/core/crates/cactuscode-workspace-hack/');
   const seen = new Set();
-  for (const job of Object.entries(gate.jobs).flatMap(([name, job]) => (/^(core|mixdogd)-/.test(name) ? [job] : []))) {
+  for (const job of Object.entries(gate.jobs).flatMap(([name, job]) => (/^(core|cactusd)-/.test(name) ? [job] : []))) {
     for (const [, ref] of JSON.stringify(job).matchAll(
       /((?:scripts|\.github|native|benchmarks|apps|packages|src|bin)\/[\w./-]*[\w-])/g
     )) {
@@ -2544,12 +2544,12 @@ test('release-gate.yml: every file outside the crates that a Rust job runs or re
   assert.deepEqual([...seen].filter((file) => !shared.test(file)).sort(), []);
 });
 
-test('release-gate.yml: core-real-dev steps provide every program its smoke resolves (mixdogd and process-tree helper)', () => {
+test('release-gate.yml: core-real-dev steps provide every program its smoke resolves (cactusd and process-tree helper)', () => {
   const job = gate.jobs['core-real-dev'];
   const steps = stepsOf(job);
-  const bootIndex = steps.findIndex((step) => /smoke-mixdogd\.mjs/.test(step.run ?? ''));
+  const bootIndex = steps.findIndex((step) => /smoke-cactusd\.mjs/.test(step.run ?? ''));
   const sessionStep = steps.find((step) => /core-session\.test\.mjs/.test(step.run ?? ''));
-  assert.ok(bootIndex > 0 && sessionStep, 'core-real-dev runs smoke-mixdogd.mjs and core-session.test.mjs');
+  assert.ok(bootIndex > 0 && sessionStep, 'core-real-dev runs smoke-cactusd.mjs and core-session.test.mjs');
   const helper = stepsOf(gate.jobs['core-real']).find((step) => step.name === 'Build the process-tree helper');
   assert.ok(
     steps.slice(0, bootIndex).some((step) => step.run === helper.run),
@@ -2622,14 +2622,14 @@ touch scripts/rust-core/tree-helper/target/release/treerun
         })
     );
 
-    // 1. Both smoke steps resolve a real materialized `mixdogd` binary.
-    const mixdogdArg = /--mixdogd\s+(\S+)/.exec(steps[bootIndex].run)?.[1];
-    assert.ok(mixdogdArg, 'smoke-mixdogd.mjs receives --mixdogd');
-    assert.equal(existsSync(join(dir, mixdogdArg)), true, `smoke --mixdogd path ${mixdogdArg} is materialized`);
+    // 1. Both smoke steps resolve a real materialized `cactusd` binary.
+    const cactusdArg = /--cactusd\s+(\S+)/.exec(steps[bootIndex].run)?.[1];
+    assert.ok(cactusdArg, 'smoke-cactusd.mjs receives --cactusd');
+    assert.equal(existsSync(join(dir, cactusdArg)), true, `smoke --cactusd path ${cactusdArg} is materialized`);
     assert.equal(
-      existsSync(join(dir, sessionStep.env.MIXDOGD_BIN)),
+      existsSync(join(dir, sessionStep.env.CACTUSD_BIN)),
       true,
-      `core-session MIXDOGD_BIN ${sessionStep.env.MIXDOGD_BIN} is materialized`
+      `core-session CACTUSD_BIN ${sessionStep.env.CACTUSD_BIN} is materialized`
     );
 
     // 2. Real `helperPath()` from scripts/rust-core/lib/process-tree.mjs resolves a materialized `treerun` binary
@@ -2642,13 +2642,13 @@ touch scripts/rust-core/tree-helper/target/release/treerun
         {
           cwd: dir,
           encoding: 'utf8',
-          env: { ...process.env, MIXDOG_TREE_HELPER: '', ...extraEnv },
+          env: { ...process.env, CACTUSCODE_TREE_HELPER: '', ...extraEnv },
         }
       );
     const resolved = probe(exportedEnv);
     assert.equal(resolved.status, 0, `helperPath() must succeed with core-real-dev env: ${resolved.stderr}`);
     assert.equal(existsSync(resolved.stdout.trim()), true, 'resolved helperPath() binary exists');
-    const withoutEnv = probe({ MIXDOG_TREE_HELPER: join(dir, 'missing-treerun') });
+    const withoutEnv = probe({ CACTUSCODE_TREE_HELPER: join(dir, 'missing-treerun') });
     assert.notEqual(withoutEnv.status, 0, 'helperPath() throws when treerun is absent');
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -2658,8 +2658,8 @@ touch scripts/rust-core/tree-helper/target/release/treerun
 test('release-gate.yml: the format check runs in changes before downstream fan-out, follows its files on PRs and pushes, and fails on format drift', () => {
   // Selection behaviour on pull_request and push: rustfmt follows its files on both events (unlike `flag` lanes).
   for (const path of [
-    'native/mixdog-browser-import/src/main.rs',
-    'native/mixdog-window/src/lib.rs',
+    'native/cactuscode-browser-import/src/main.rs',
+    'native/cactuscode-window/src/lib.rs',
     'native/rustfmt.toml',
     'scripts/rust-core/tree-helper/src/main.rs',
   ])
@@ -2670,7 +2670,7 @@ test('release-gate.yml: the format check runs in changes before downstream fan-o
     'push on docs does not select rustfmt'
   );
   assert.ok(
-    selected(['native/mixdog-window/src/lib.rs'], { eventName: 'push' }).includes('rustfmt'),
+    selected(['native/cactuscode-window/src/lib.rs'], { eventName: 'push' }).includes('rustfmt'),
     'push on Rust source selects rustfmt'
   );
 
@@ -2698,8 +2698,8 @@ test('release-gate.yml: the format check runs in changes before downstream fan-o
     mkdirSync(bin, { recursive: true });
     for (const file of [
       'native/core/Cargo.lock',
-      'native/mixdog-spawn/Cargo.lock',
-      'native/mixdog-browser-import/src/main.rs',
+      'native/cactuscode-spawn/Cargo.lock',
+      'native/cactuscode-browser-import/src/main.rs',
       'scripts/rust-core/tree-helper/Cargo.toml',
     ]) {
       mkdirSync(dirname(join(dir, file)), { recursive: true });
@@ -2719,8 +2719,8 @@ if [ "$1" = "metadata" ]; then
     native/core/Cargo.toml)
       printf '{"workspace_members":["a#0.1.0","b#0.1.0","c#0.1.0"],"packages":[{"id":"a#0.1.0","name":"crate-a","manifest_path":"${slash(dir)}/native/core/crates/crate-a/Cargo.toml","dependencies":[{"name":"regress","path":"${slash(dir)}/native/core/vendor/regress"}]},{"id":"b#0.1.0","name":"crate-b","manifest_path":"${slash(dir)}/native/core/crates/crate-b/Cargo.toml","dependencies":[]},{"id":"c#0.1.0","name":"crate-c","manifest_path":"${slash(dir)}/native/core/crates/crate-c/Cargo.toml","dependencies":[]}]}\\n'
       ;;
-    native/mixdog-spawn/Cargo.toml)
-      printf '{"workspace_members":["s#0.1.0"],"packages":[{"id":"s#0.1.0","name":"mixdog-spawn"}]}\\n'
+    native/cactuscode-spawn/Cargo.toml)
+      printf '{"workspace_members":["s#0.1.0"],"packages":[{"id":"s#0.1.0","name":"cactuscode-spawn"}]}\\n'
       ;;
     scripts/rust-core/tree-helper/Cargo.toml)
       printf '{"workspace_members":["t#0.1.0"],"packages":[{"id":"t#0.1.0","name":"tree-helper"}]}\\n'
@@ -2780,11 +2780,11 @@ if [ "$FAIL_CARGO" = 1 ]; then exit 1; fi
       ),
       'non-member local path dependencies are also formatted'
     );
-    assert.ok(ok.calls.includes('cargo fmt --manifest-path native/mixdog-spawn/Cargo.toml -p mixdog-spawn -- --check'));
+    assert.ok(ok.calls.includes('cargo fmt --manifest-path native/cactuscode-spawn/Cargo.toml -p cactuscode-spawn -- --check'));
     assert.ok(
       ok.calls.includes('cargo fmt --manifest-path scripts/rust-core/tree-helper/Cargo.toml -p tree-helper -- --check')
     );
-    assert.ok(ok.calls.includes('rustfmt --check --edition 2021 native/mixdog-browser-import/src/main.rs'));
+    assert.ok(ok.calls.includes('rustfmt --check --edition 2021 native/cactuscode-browser-import/src/main.rs'));
 
     assert.notEqual(runFmt({ FAIL_CARGO: '1' }).status, 0, 'cargo fmt mismatch fails changes');
     assert.notEqual(runFmt({ FAIL_RUSTFMT: '1' }).status, 0, 'standalone rustfmt mismatch fails changes');
@@ -2799,8 +2799,8 @@ test('release-gate.yml: release/caller and explicit full_gate dispatches boot th
     gate.jobs['core-real'].env.SHIPPING,
     "${{ inputs.ref != '' || (github.event_name == 'workflow_dispatch' && inputs.full_gate) }}"
   );
-  const devBuild = stepsOf(gate.jobs['core-real']).find((step) => step.name === 'Build mixdogd (dev, non-shipping)');
-  assert.ok(devBuild, 'core-real builds a fast non-shipping dev mixdogd on regular pushes');
+  const devBuild = stepsOf(gate.jobs['core-real']).find((step) => step.name === 'Build cactusd (dev, non-shipping)');
+  assert.ok(devBuild, 'core-real builds a fast non-shipping dev cactusd on regular pushes');
   assert.match(devBuild.if, /env\.SHIPPING != 'true'/);
   assert.match(devBuild.if, /env\.SHIPPED_BUILD != 'true'/);
   assert.doesNotMatch(devBuild.run, /--release/);
@@ -2812,16 +2812,16 @@ test('release-gate.yml: the doctests are a leg of their own beside the build, no
   const doc = gate.jobs['core-doctests'];
   assert.deepEqual(needsOf(doc), ['changes']);
   assert.equal(doc.if, "needs.changes.outputs.core_doctests != '[]'");
-  for (const pkg of ['mixdog-core-api', 'mixdog-image-egress'])
+  for (const pkg of ['cactuscode-core-api', 'cactuscode-image-egress'])
     assert.ok(
       stepsOf(doc).some((step) => step.if === `contains(fromJSON(needs.changes.outputs.core_doctests), '${pkg}')`),
       `${pkg} runs when the selection holds it`
     );
-  assert.equal(doc.env.MIXDOG_LEG, 'linux/core-doctests/1of1');
+  assert.equal(doc.env.CACTUSCODE_LEG, 'linux/core-doctests/1of1');
   const runs = stepsOf(doc)
     .map((step) => step.run ?? '')
     .join('\n');
-  for (const pkg of ['mixdog-core-api', 'mixdog-image-egress'])
+  for (const pkg of ['cactuscode-core-api', 'cactuscode-image-egress'])
     assert.match(runs, new RegExp(`run-doctest\\.mjs -p ${pkg} `));
   assert.doesNotMatch(JSON.stringify(gate.jobs['core-tests-linux']), /run-doctest/);
   assert.match(stepsOf(gate.jobs.complete)[0].run, /gate core-doctests "\$SEL_CORE_DOCTESTS" "\$CORE_DOCTESTS"/);
@@ -2858,23 +2858,23 @@ test('release-gate.yml: `changes` resolves a partial selection against the whole
 });
 
 test('kept build folders survive lockfile changes, libvpx builds in parallel, macOS uploads its archive, core-lint keeps target outside checkout, and PC avoids drive D', () => {
-  const mixdogdBuild = parse(read('.github/workflows/mixdogd-build.yml'));
+  const cactusdBuild = parse(read('.github/workflows/cactusd-build.yml'));
   const linuxBuildScript = read('apps/desktop/scripts/linux-build-core-old-glibc.sh');
 
   // Kept build folder stamps must depend on compiler/image only (not Cargo.lock / cargo-cache-key.mjs)
   for (const [label, step] of [
-    ['mixdogd-build.yml#build', stepsOf(mixdogdBuild.jobs.build).find((s) => /\.build-stamp/.test(s.run ?? ''))],
+    ['cactusd-build.yml#build', stepsOf(cactusdBuild.jobs.build).find((s) => /\.build-stamp/.test(s.run ?? ''))],
     [
       'release-gate.yml#core-build-linux',
       stepsOf(gate.jobs['core-build-linux']).find((s) => /\.build-stamp/.test(s.run ?? '')),
     ],
     [
-      'release-gate.yml#mixdogd-linux',
-      stepsOf(gate.jobs['mixdogd-linux']).find((s) => /\.build-stamp/.test(s.run ?? '')),
+      'release-gate.yml#cactusd-linux',
+      stepsOf(gate.jobs['cactusd-linux']).find((s) => /\.build-stamp/.test(s.run ?? '')),
     ],
     [
-      'release-gate.yml#mixdogd-windows',
-      stepsOf(gate.jobs['mixdogd-windows']).find((s) => /\.build-stamp/.test(s.run ?? '')),
+      'release-gate.yml#cactusd-windows',
+      stepsOf(gate.jobs['cactusd-windows']).find((s) => /\.build-stamp/.test(s.run ?? '')),
     ],
     [
       'release-gate.yml#core-tests-windows',
@@ -2891,8 +2891,8 @@ test('kept build folders survive lockfile changes, libvpx builds in parallel, ma
     assert.match(step.run, /rustc\b.*--version/, `${label} stamp tracks compiler version`);
   }
   // Both Windows self-hosted kept target dirs in release-gate.yml share the shared-wrapper-v1 stamp epoch;
-  // mixdogd-build.yml builds shipped binaries on plain stable without rustc-threads, so it must not use shared-wrapper-v1.
-  for (const jobName of ['mixdogd-windows', 'core-tests-windows']) {
+  // cactusd-build.yml builds shipped binaries on plain stable without rustc-threads, so it must not use shared-wrapper-v1.
+  for (const jobName of ['cactusd-windows', 'core-tests-windows']) {
     const step = stepsOf(gate.jobs[jobName]).find((s) => /\.build-stamp/.test(s.run ?? ''));
     assert.match(
       step.run,
@@ -2900,9 +2900,9 @@ test('kept build folders survive lockfile changes, libvpx builds in parallel, ma
       `${jobName} uses shared-wrapper-v1 stamp`
     );
   }
-  const mixdogdStampStep = stepsOf(mixdogdBuild.jobs.build).find((s) => /\.build-stamp/.test(s.run ?? ''));
-  assert.doesNotMatch(mixdogdStampStep.run, /shared-wrapper-v1/, 'mixdogd-build.yml does not use shared-wrapper-v1');
-  // Evaluate mixdogd-build.yml's real `runners.if`, `build.if`, and `build['runs-on']` expressions under GitHub Actions
+  const cactusdStampStep = stepsOf(cactusdBuild.jobs.build).find((s) => /\.build-stamp/.test(s.run ?? ''));
+  assert.doesNotMatch(cactusdStampStep.run, /shared-wrapper-v1/, 'cactusd-build.yml does not use shared-wrapper-v1');
+  // Evaluate cactusd-build.yml's real `runners.if`, `build.if`, and `build['runs-on']` expressions under GitHub Actions
   // semantics (inside a called workflow `github.event_name` is the caller's trigger event, never `'workflow_call'`, and
   // an omitted input evaluates to `''`).
   const evalGha = (expr, ctx) => {
@@ -2922,7 +2922,7 @@ test('kept build folders survive lockfile changes, libvpx builds in parallel, ma
   const releaseWorkflow = parse(read('.github/workflows/release.yml'));
   const linuxVerifyWorkflow = parse(read('.github/workflows/linux-desktop-verify.yml'));
   assert.equal(releaseWorkflow.jobs.identity.outputs.own_runners, '${{ steps.own-runners.outputs.online }}');
-  for (const call of ['mixdogd-linux-x64', 'mixdogd-macos-arm64', 'mixdogd-unix-extra', 'mixdogd-windows'])
+  for (const call of ['cactusd-linux-x64', 'cactusd-macos-arm64', 'cactusd-unix-extra', 'cactusd-windows'])
     assert.equal(releaseWorkflow.jobs[call].with.online_runners, '${{ needs.identity.outputs.own_runners }}', call);
   const unix = ['aarch64-apple-darwin', 'aarch64-unknown-linux-gnu', 'x86_64-apple-darwin', 'x86_64-unknown-linux-gnu'];
   const all = [...unix, 'x86_64-pc-windows-msvc'].sort();
@@ -2936,102 +2936,102 @@ test('kept build folders survive lockfile changes, libvpx builds in parallel, ma
     ['', all],
   ]) {
     const ctx = { inputs: { platforms }, needs: { runners: { result: 'skipped' } } };
-    const targets = Object.values(mixdogdBuild.jobs)
+    const targets = Object.values(cactusdBuild.jobs)
       .filter((job) => job.strategy && evalGha(job.if, ctx))
       .flatMap((job) => job.strategy.matrix.include.map((leg) => leg.target))
       .sort();
     assert.deepEqual(targets, expected, `build with ${platforms}`);
   }
-  assert.equal(linuxVerifyWorkflow.jobs.mixdogd.with.online_runners, undefined);
+  assert.equal(linuxVerifyWorkflow.jobs.cactusd.with.online_runners, undefined);
   assert.equal(
     releaseWorkflow.jobs['desktop-darwin-arm64-prepare'].with.runner,
-    "${{ contains(needs.identity.outputs.own_runners, ',mixdog-m4-gate,') && 'mixdog-m4-gate' || 'macos-15' }}"
+    "${{ contains(needs.identity.outputs.own_runners, ',cactuscode-m4-gate,') && 'cactuscode-m4-gate' || 'macos-15' }}"
   );
   // Called from release.yml via workflow_dispatch with online runners -> probe skips and build routes directly.
   assert.equal(
-    evalGha(mixdogdBuild.jobs.runners.if, {
+    evalGha(cactusdBuild.jobs.runners.if, {
       github: { event_name: 'workflow_dispatch' },
-      inputs: { online_runners: ',mixdog-pc2,mixdog-m4-build,' },
+      inputs: { online_runners: ',cactuscode-pc2,cactuscode-m4-build,' },
     }),
     false
   );
-  assert.equal(evalGha(mixdogdBuild.jobs.build.if, { needs: { runners: { result: 'skipped' } } }), true);
+  assert.equal(evalGha(cactusdBuild.jobs.build.if, { needs: { runners: { result: 'skipped' } } }), true);
   assert.equal(
-    evalGha(mixdogdBuild.jobs.build['runs-on'], {
-      inputs: { online_runners: ',mixdog-pc2,mixdog-m4-build,' },
+    evalGha(cactusdBuild.jobs.build['runs-on'], {
+      inputs: { online_runners: ',cactuscode-pc2,cactuscode-m4-build,' },
       needs: { runners: { outputs: {} } },
-      matrix: { own: 'mixdog-pc2', runner: 'windows-2022' },
+      matrix: { own: 'cactuscode-pc2', runner: 'windows-2022' },
     }),
-    'mixdog-pc2'
+    'cactuscode-pc2'
   );
   // Called from release.yml when no own runners are online (`,,`) -> probe still skips and build falls back to hosted.
   assert.equal(
-    evalGha(mixdogdBuild.jobs.runners.if, {
+    evalGha(cactusdBuild.jobs.runners.if, {
       github: { event_name: 'workflow_dispatch' },
       inputs: { online_runners: ',,' },
     }),
     false
   );
   assert.equal(
-    evalGha(mixdogdBuild.jobs.build['runs-on'], {
+    evalGha(cactusdBuild.jobs.build['runs-on'], {
       inputs: { online_runners: ',,' },
       needs: { runners: { outputs: {} } },
-      matrix: { own: 'mixdog-pc2', runner: 'windows-2022' },
+      matrix: { own: 'cactuscode-pc2', runner: 'windows-2022' },
     }),
     'windows-2022'
   );
   // Called without online_runners (linux-desktop-verify.yml on push, or manual workflow_dispatch) -> probe runs.
   for (const eventName of ['push', 'workflow_dispatch']) {
     assert.equal(
-      evalGha(mixdogdBuild.jobs.runners.if, { github: { event_name: eventName }, inputs: { online_runners: '' } }),
+      evalGha(cactusdBuild.jobs.runners.if, { github: { event_name: eventName }, inputs: { online_runners: '' } }),
       true,
       eventName
     );
   }
-  assert.equal(evalGha(mixdogdBuild.jobs.build.if, { needs: { runners: { result: 'success' } } }), true);
-  assert.equal(evalGha(mixdogdBuild.jobs.build.if, { needs: { runners: { result: 'failure' } } }), false);
+  assert.equal(evalGha(cactusdBuild.jobs.build.if, { needs: { runners: { result: 'success' } } }), true);
+  assert.equal(evalGha(cactusdBuild.jobs.build.if, { needs: { runners: { result: 'failure' } } }), false);
   assert.equal(
-    evalGha(mixdogdBuild.jobs.build.if, { cancelled: true, needs: { runners: { result: 'skipped' } } }),
+    evalGha(cactusdBuild.jobs.build.if, { cancelled: true, needs: { runners: { result: 'skipped' } } }),
     false
   );
   assert.equal(
-    evalGha(mixdogdBuild.jobs.build['runs-on'], {
+    evalGha(cactusdBuild.jobs.build['runs-on'], {
       inputs: { online_runners: '' },
-      needs: { runners: { outputs: { online: ',mixdog-pc2,' } } },
-      matrix: { own: 'mixdog-pc2', runner: 'windows-2022' },
+      needs: { runners: { outputs: { online: ',cactuscode-pc2,' } } },
+      matrix: { own: 'cactuscode-pc2', runner: 'windows-2022' },
     }),
-    'mixdog-pc2'
+    'cactuscode-pc2'
   );
-  // Shipping builds keep CARGO_BUILD_JOBS caps on self-hosted runners but never use rustc-threads / -Zthreads / MIXDOG_RUSTC_THREADS.
-  const mixdogdCapStep = stepsOf(mixdogdBuild.jobs.build).find(
+  // Shipping builds keep CARGO_BUILD_JOBS caps on self-hosted runners but never use rustc-threads / -Zthreads / CACTUSCODE_RUSTC_THREADS.
+  const cactusdCapStep = stepsOf(cactusdBuild.jobs.build).find(
     (s) => s.name === 'Cap parallel compile jobs on self-hosted runners'
   );
-  assert.ok(mixdogdCapStep, 'mixdogd-build.yml caps self-hosted compile jobs');
-  assert.match(mixdogdCapStep.run, /CARGO_BUILD_JOBS=8/);
-  assert.match(mixdogdCapStep.run, /CARGO_BUILD_JOBS=4/);
-  const mixdogdSteps = stepsOf(mixdogdBuild.jobs.build);
-  const mixdogdLinuxContainerStep = mixdogdSteps.find((s) => /linux-build-core-old-glibc\.sh/.test(s.run ?? ''));
-  assert.match(mixdogdLinuxContainerStep.run, /jobs=\(-e CARGO_BUILD_JOBS=5\)/);
-  assert.match(mixdogdLinuxContainerStep.run, /"\$\{jobs\[@\]\}"/);
+  assert.ok(cactusdCapStep, 'cactusd-build.yml caps self-hosted compile jobs');
+  assert.match(cactusdCapStep.run, /CARGO_BUILD_JOBS=8/);
+  assert.match(cactusdCapStep.run, /CARGO_BUILD_JOBS=4/);
+  const cactusdSteps = stepsOf(cactusdBuild.jobs.build);
+  const cactusdLinuxContainerStep = cactusdSteps.find((s) => /linux-build-core-old-glibc\.sh/.test(s.run ?? ''));
+  assert.match(cactusdLinuxContainerStep.run, /jobs=\(-e CARGO_BUILD_JOBS=5\)/);
+  assert.match(cactusdLinuxContainerStep.run, /"\$\{jobs\[@\]\}"/);
   for (const [label, text] of [
-    ['mixdogd-build.yml', read('.github/workflows/mixdogd-build.yml')],
+    ['cactusd-build.yml', read('.github/workflows/cactusd-build.yml')],
     ['linux-build-core-old-glibc.sh', linuxBuildScript],
   ]) {
     assert.doesNotMatch(
       text,
-      /rustc-threads|RUSTC_BOOTSTRAP|RUSTC_WORKSPACE_WRAPPER|-Zthreads|MIXDOG_RUSTC_THREADS/,
+      /rustc-threads|RUSTC_BOOTSTRAP|RUSTC_WORKSPACE_WRAPPER|-Zthreads|CACTUSCODE_RUSTC_THREADS/,
       label
     );
   }
 
   // graph-release.yml caches compiled third-party dependencies by version-neutral Cargo.lock (without sccache),
-  // cleans only mixdog-graph in primary build, and keeps the comparison rebuild clean
+  // cleans only cactuscode-graph in primary build, and keeps the comparison rebuild clean
   const graphRelease = parse(read('.github/workflows/graph-release.yml'));
   assert.doesNotMatch(JSON.stringify(graphRelease.jobs), /sccache/i);
   const graphBuildSteps = stepsOf(graphRelease.jobs.build);
   const graphDepsRestore = graphBuildSteps.find((s) => s.id === 'deps-cache');
   const graphDepsSave = graphBuildSteps.find((s) => s.uses?.startsWith('actions/cache/save@'));
-  assert.match(graphDepsRestore.with.path, /native\/mixdog-graph\/target/);
+  assert.match(graphDepsRestore.with.path, /native\/cactuscode-graph\/target/);
   assert.match(
     graphDepsRestore.with.key,
     /^graph-deps-v1-\$\{\{ matrix\.pkey \}\}-\$\{\{ env\.RUST_VERSION \}\}-\$\{\{ steps\.cargo-lock\.outputs\.key \}\}$/
@@ -3040,13 +3040,13 @@ test('kept build folders survive lockfile changes, libvpx builds in parallel, ma
   const graphPrimaryBuild = graphBuildSteps.find((s) => s.name === 'Build primary reproducible binary');
   assert.match(
     graphPrimaryBuild.run,
-    /cargo clean --manifest-path native\/mixdog-graph\/Cargo\.toml --target "\$\{\{ matrix\.target \}\}" -p mixdog-graph/
+    /cargo clean --manifest-path native\/cactuscode-graph\/Cargo\.toml --target "\$\{\{ matrix\.target \}\}" -p cactuscode-graph/
   );
   const graphRebuildSteps = stepsOf(graphRelease.jobs.rebuild);
   assert.doesNotMatch(JSON.stringify(graphRebuildSteps), /graph-deps-v1-/);
   assert.match(
     graphRebuildSteps.find((s) => s.name === 'Build comparison reproducible binary').run,
-    /cargo clean --manifest-path native\/mixdog-graph\/Cargo\.toml\n/
+    /cargo clean --manifest-path native\/cactuscode-graph\/Cargo\.toml\n/
   );
   const lintCapStep = stepsOf(gate.jobs['core-lint']).find(
     (s) => s.name === 'Cap parallel compile jobs on self-hosted runners'
@@ -3060,20 +3060,20 @@ test('kept build folders survive lockfile changes, libvpx builds in parallel, ma
   const lintTargetStep = stepsOf(gate.jobs['core-lint']).find((s) => /CARGO_TARGET_DIR=/.test(s.run ?? ''));
   assert.ok(lintTargetStep, 'core-lint keeps its target folder outside the checkout on self-hosted runners');
   assert.equal(lintTargetStep.if, "runner.environment == 'self-hosted'");
-  assert.match(lintTargetStep.run, /\$\{MIXDOG_BUILD_ROOT:-\$HOME\}\/mixdog-lint-build\/target-/);
+  assert.match(lintTargetStep.run, /\$\{CACTUSCODE_BUILD_ROOT:-\$HOME\}\/cactuscode-lint-build\/target-/);
   const winTestTargetStep = stepsOf(gate.jobs['core-tests-windows']).find((s) => /CARGO_TARGET_DIR=/.test(s.run ?? ''));
   assert.ok(
     winTestTargetStep,
-    'core-tests-windows keeps its target folder under MIXDOG_BUILD_ROOT on self-hosted runners'
+    'core-tests-windows keeps its target folder under CACTUSCODE_BUILD_ROOT on self-hosted runners'
   );
   assert.equal(winTestTargetStep.if, "runner.environment == 'self-hosted'");
-  assert.match(winTestTargetStep.run, /\$MIXDOG_BUILD_ROOT\/mixdog-core-tests-build\/target-/);
+  assert.match(winTestTargetStep.run, /\$CACTUSCODE_BUILD_ROOT\/cactuscode-core-tests-build\/target-/);
   const winProfileStep = stepsOf(gate.jobs['core-tests-windows']).find((s) =>
-    /MIXDOG_ISOLATED_FROM_USERPROFILE=/.test(s.run ?? '')
+    /CACTUSCODE_ISOLATED_FROM_USERPROFILE=/.test(s.run ?? '')
   );
   assert.ok(winProfileStep, 'core-tests-windows records the isolated host USERPROFILE for run-nextest PATH compaction');
   assert.equal(winProfileStep.if, "runner.environment == 'self-hosted'");
-  assert.match(winProfileStep.run, /MIXDOG_ISOLATED_FROM_USERPROFILE=%s.*cygpath -w "\$USERPROFILE"/);
+  assert.match(winProfileStep.run, /CACTUSCODE_ISOLATED_FROM_USERPROFILE=%s.*cygpath -w "\$USERPROFILE"/);
   const winRunTestsStep = stepsOf(gate.jobs['core-tests-windows']).find((s) => s.id === 'ci');
   assert.ok(winRunTestsStep, 'core-tests-windows has the ci Run the tests step');
   assert.equal(winRunTestsStep.env?.RUNNER_ENV, '${{ runner.environment }}');
@@ -3099,7 +3099,7 @@ test('kept build folders survive lockfile changes, libvpx builds in parallel, ma
   );
   const winHandoffStep = stepsOf(gate.jobs['core-tests-windows']).find((s) => s.id === 'handoff');
   assert.doesNotMatch(winHandoffStep?.run ?? '', /--parallel-partitions/, 'Windows handoff stays single-process');
-  const linuxContainerStep = stepsOf(mixdogdBuild.jobs.build).find((s) =>
+  const linuxContainerStep = stepsOf(cactusdBuild.jobs.build).find((s) =>
     /linux-build-core-old-glibc\.sh/.test(s.run ?? '')
   );
   assert.doesNotMatch(
@@ -3107,18 +3107,18 @@ test('kept build folders survive lockfile changes, libvpx builds in parallel, ma
     /cargo-lock\.outputs\.key|cargo-cache-key/,
     'Linux container build stamp ignores Cargo.lock'
   );
-  assert.match(linuxContainerStep.run, /MIXDOG_BUILD_STAMP=\$IMAGE/);
-  assert.match(linuxContainerStep.run, /mixdog-build-\$\{\{ matrix\.target \}\}:/);
+  assert.match(linuxContainerStep.run, /CACTUSCODE_BUILD_STAMP=\$IMAGE/);
+  assert.match(linuxContainerStep.run, /cactuscode-build-\$\{\{ matrix\.target \}\}:/);
   assert.match(linuxContainerStep.run, /docker build --no-cache/);
   assert.match(linuxContainerStep.run, /rust-toolchain\.toml/);
-  assert.match(linuxBuildScript, /stamp="\$MIXDOG_BUILD_STAMP \$\(rustc --version\)"/);
-  assert.match(linuxBuildScript, /MIXDOG_PREPARED_TOOLCHAIN/);
+  assert.match(linuxBuildScript, /stamp="\$CACTUSCODE_BUILD_STAMP \$\(rustc --version\)"/);
+  assert.match(linuxBuildScript, /CACTUSCODE_PREPARED_TOOLCHAIN/);
   const crossDockerfile = read('apps/desktop/scripts/linux-cross-arm64.Dockerfile');
   assert.match(crossDockerfile, /ARG RUST_TOOLCHAIN/);
-  assert.match(crossDockerfile, /MIXDOG_PREPARED_TOOLCHAIN="\$\{RUST_TOOLCHAIN\}"/);
+  assert.match(crossDockerfile, /CACTUSCODE_PREPARED_TOOLCHAIN="\$\{RUST_TOOLCHAIN\}"/);
 
   // x86_64 macOS libvpx source build caps make parallelism to avoid oversubscribing the 10-core M4 alongside the arm64 leg
-  const nativeBuildStep = stepsOf(mixdogdBuild.jobs.build).find((s) => s.name === 'Build the programs');
+  const nativeBuildStep = stepsOf(cactusdBuild.jobs.build).find((s) => s.name === 'Build the programs');
   assert.match(nativeBuildStep.run, /export CHOST=x86_64-apple-darwin19\s+export MAKEFLAGS="-j4"/);
 
   // macOS builds and tests in one job (`core-tests-macos`), with no archive build or separate pg job
@@ -3126,7 +3126,7 @@ test('kept build folders survive lockfile changes, libvpx builds in parallel, ma
   assert.equal(gate.jobs['core-pg-macos'], undefined);
 
   // Self-hosted PC never touches drive D
-  for (const jobName of ['core-tests-windows', 'mixdogd-windows', 'core-lint']) {
+  for (const jobName of ['core-tests-windows', 'cactusd-windows', 'core-lint']) {
     const driveDStep = stepsOf(gate.jobs[jobName]).find((s) => s.name === 'Put the Rust homes on drive D (Windows)');
     assert.ok(driveDStep, `${jobName} has drive D step`);
     assert.match(
@@ -3136,9 +3136,9 @@ test('kept build folders survive lockfile changes, libvpx builds in parallel, ma
     );
   }
 
-  // Only core-real (macos) can route to mixdog-m4-gate (via core_real_matrix); no static gate job targets it
+  // Only core-real (macos) can route to cactuscode-m4-gate (via core_real_matrix); no static gate job targets it
   for (const [name, job] of Object.entries(gate.jobs))
-    assert.doesNotMatch(String(job['runs-on'] ?? ''), /mixdog-m4-gate/, `${name} must not target mixdog-m4-gate`);
+    assert.doesNotMatch(String(job['runs-on'] ?? ''), /cactuscode-m4-gate/, `${name} must not target cactuscode-m4-gate`);
 
   // Behavioral check: the kept build folder stamp survives a Cargo.lock change and empties on a compiler change
   const stampStep = stepsOf(gate.jobs['core-build-linux']).find((s) => /\.build-stamp/.test(s.run ?? ''));
@@ -3300,7 +3300,7 @@ test('cache pruning runs only in isolated cache-prune.yml with actions: write, c
   const keepIdx = coreRealSteps.findIndex((s) => /CARGO_TARGET_DIR=/.test(s.run ?? ''));
   const stampIdx = coreRealSteps.findIndex((s) => /\.build-stamp/.test(s.run ?? ''));
   const forgetIdx = coreRealSteps.findIndex((s) => /forget-kept-programs\.mjs/.test(s.run ?? ''));
-  const buildIdx = coreRealSteps.findIndex((s) => s.name === 'Build mixdogd as it ships');
+  const buildIdx = coreRealSteps.findIndex((s) => s.name === 'Build cactusd as it ships');
   const helperIdx = coreRealSteps.findIndex((s) => s.name === 'Build the process-tree helper');
   assert.ok(
     keepIdx >= 0 && stampIdx > keepIdx && forgetIdx > stampIdx && buildIdx > forgetIdx && helperIdx > forgetIdx
@@ -3312,14 +3312,14 @@ test('cache pruning runs only in isolated cache-prune.yml with actions: write, c
   assert.deepEqual([...manifests].sort(), ['native/core/Cargo.toml', 'scripts/rust-core/tree-helper/Cargo.toml']);
 });
 
-test('release-gate.yml: SPAWN_CORE_CRATES matches native/mixdog-spawn core path-dependency closure', () => {
+test('release-gate.yml: SPAWN_CORE_CRATES matches native/cactuscode-spawn core path-dependency closure', () => {
   const rootPath = fileURLToPath(ROOT);
   const pathsRun = stepsOf(gate.jobs.changes).find((step) => step.id === 'paths').run;
-  const match = /SPAWN_CORE_CRATES='mixdog-\(([^)]+)\)'/.exec(pathsRun);
+  const match = /SPAWN_CORE_CRATES='cactuscode-\(([^)]+)\)'/.exec(pathsRun);
   assert.ok(match, 'SPAWN_CORE_CRATES pattern present in changes.paths');
   const listed = match[1]
     .split('|')
-    .map((suffix) => `mixdog-${suffix}`)
+    .map((suffix) => `cactuscode-${suffix}`)
     .sort();
 
   process.env.RUSTUP_TOOLCHAIN ??= 'stable';
@@ -3333,9 +3333,9 @@ test('release-gate.yml: SPAWN_CORE_CRATES matches native/mixdog-spawn core path-
         '--format-version',
         '1',
         '--manifest-path',
-        join(rootPath, 'native/mixdog-spawn/Cargo.toml'),
+        join(rootPath, 'native/cactuscode-spawn/Cargo.toml'),
       ],
-      { cwd: join(rootPath, 'native/mixdog-spawn'), encoding: 'utf8', maxBuffer: 1 << 28 }
+      { cwd: join(rootPath, 'native/cactuscode-spawn'), encoding: 'utf8', maxBuffer: 1 << 28 }
     )
   );
   const coreCratesDir = join(rootPath, 'native/core/crates').replaceAll('\\', '/').toLowerCase();
@@ -3347,5 +3347,5 @@ test('release-gate.yml: SPAWN_CORE_CRATES matches native/mixdog-spawn core path-
     ),
   ].sort();
 
-  assert.deepEqual(listed, actual, 'SPAWN_CORE_CRATES must equal mixdog-spawn core crate closure');
+  assert.deepEqual(listed, actual, 'SPAWN_CORE_CRATES must equal cactuscode-spawn core crate closure');
 });

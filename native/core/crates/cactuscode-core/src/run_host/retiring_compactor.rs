@@ -1,0 +1,95 @@
+//! The compactor of a session, told to the side-question store when it rewrites the transcript (Node
+//! `buildFreshContextResult`: `if (result.freshContext) retireCompactionFork(sessionId)`). A pass
+//! that was skipped for finding no token reduction adopts nothing and retires nothing; a failed or
+//! cancelled one leaves the transcript as it was.
+
+use std::sync::Arc;
+
+use async_trait::async_trait;
+use cactuscode_agent::env::{CompactError, CompactOutput, CompactRequest, CompactTrigger, Compactor};
+use cactuscode_agent::message::AgentMessage;
+use cactuscode_core_api::ids::ThreadId;
+
+use super::compactors::CompactionWorld;
+
+pub struct RetiringCompactor {
+    inner: Arc<dyn Compactor>,
+    world: Arc<dyn CompactionWorld>,
+    thread: ThreadId,
+}
+
+impl RetiringCompactor {
+    pub fn new(inner: Arc<dyn Compactor>, world: Arc<dyn CompactionWorld>, thread: ThreadId) -> Self {
+        Self { inner, world, thread }
+    }
+}
+
+#[async_trait]
+impl Compactor for RetiringCompactor {
+    fn estimate_tokens(&self, messages: &[AgentMessage]) -> u64 {
+        self.inner.estimate_tokens(messages)
+    }
+
+    async fn reduces(&self, request: &CompactRequest<'_>) -> bool {
+        self.inner.reduces(request).await
+    }
+
+    async fn compact(&self, request: CompactRequest<'_>) -> Result<CompactOutput, CompactError> {
+        let copy = matches!(request.trigger, CompactTrigger::Heir(_));
+        let output = self.inner.compact(request).await?;
+        if !copy && !output.skipped {
+            self.world.retire_fork(&self.thread);
+        }
+        Ok(output)
+    }
+
+    async fn compact_prepared(
+        &self,
+        request: CompactRequest<'_>,
+        prepared: &cactuscode_agent::compact::prep::PreparedSummary,
+    ) -> Result<CompactOutput, CompactError> {
+        let output = self.inner.compact_prepared(request, prepared).await?;
+        if !output.skipped {
+            self.world.retire_fork(&self.thread);
+        }
+        Ok(output)
+    }
+
+    fn summary_prep(&self) -> Option<Arc<cactuscode_agent::compact::prep::SummaryPrep>> {
+        self.inner.summary_prep()
+    }
+
+    fn can_prepare_summary(&self) -> Result<(), &'static str> {
+        self.inner.can_prepare_summary()
+    }
+
+    fn pin_summary(&self) -> Option<Arc<dyn Compactor>> {
+        self.inner.pin_summary()
+    }
+
+    async fn prepare_summary(
+        &self,
+        messages: &[AgentMessage],
+        budget_tokens: u64,
+        spent: Option<&cactuscode_agent::env::SummarySpendLog>,
+    ) -> Option<Result<cactuscode_agent::compact::compactor::Handoff, CompactError>> {
+        self.inner.prepare_summary(messages, budget_tokens, spent).await
+    }
+
+    async fn adopted(&self, messages: &[AgentMessage]) {
+        self.inner.adopted(messages).await;
+    }
+
+    async fn preflight_attachments(&self, messages: &[AgentMessage]) -> Option<cactuscode_agent::compact::fresh::Preflight> {
+        self.inner.preflight_attachments(messages).await
+    }
+
+    fn request_media(&self, messages: &[AgentMessage]) -> bool {
+        self.inner.request_media(messages)
+    }
+
+    fn resized(&self, seated: &cactuscode_agent::env::SeatedRoute) -> Option<Arc<dyn Compactor>> {
+        let inner = self.inner.resized(seated)?;
+        Some(Arc::new(Self::new(inner, self.world.clone(), self.thread.clone())))
+    }
+}

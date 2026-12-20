@@ -45,7 +45,7 @@ export class MarkdownWorkerHost {
       if (typeof Worker === 'undefined') throw new Error('Markdown Worker is unavailable');
       return new Worker(new URL('./markdown-parser.worker.ts', import.meta.url), {
         type: 'module',
-        name: 'mixdog-markdown-parser',
+        name: 'cactuscode-markdown-parser',
       });
     },
     private idleTimeoutMs: number = DEFAULT_IDLE_TIMEOUT_MS

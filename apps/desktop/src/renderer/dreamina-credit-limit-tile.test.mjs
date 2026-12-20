@@ -185,7 +185,7 @@ test('failed Studio tile shows localized Dreamina credit-limit copy as an action
     assert.equal(retried, 'job-promote-1');
 
     let connectorsOpened = 0;
-    window.addEventListener('mixdog:open-connectors', () => {
+    window.addEventListener('cactuscode:open-connectors', () => {
       connectorsOpened += 1;
     });
     const changeLimit = [...notice.querySelectorAll('button')].find((button) => button.textContent === 'Change limit');

@@ -48,7 +48,7 @@ async function mountTurnPane(
   const reads = [];
   /** The source's own reads: its file list and each file's patch. */
   const sourceReads = [];
-  view.window.mixdogDesktop = {
+  view.window.cactuscodeDesktop = {
     gitReview: async () => {
       sourceReads.push('list');
       return {

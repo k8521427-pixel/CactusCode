@@ -46,7 +46,7 @@ test('More opens destinations, pins append above it, and unpinning never changes
       more().click();
     });
   try {
-    window.localStorage.setItem('mixdog.desktop.activity-rail-pins.v1', '{broken');
+    window.localStorage.setItem('cactuscode.desktop.activity-rail-pins.v1', '{broken');
     await act(async () => root.render(React.createElement(App)));
     assert.deepEqual(pinned(), ['sessions', 'agents', 'schedules', 'workflows', 'projects']);
     assert.equal(more().getAttribute('aria-expanded'), 'false');
@@ -109,11 +109,11 @@ test('More opens destinations, pins append above it, and unpinning never changes
     await act(async () => document.body.dispatchEvent(new window.Event('pointerdown', { bubbles: true })));
     assert.equal(document.querySelector('[role="menu"]'), null);
 
-    window.localStorage.setItem('mixdog.desktop.activity-rail-pins.v1', '[]');
+    window.localStorage.setItem('cactuscode.desktop.activity-rail-pins.v1', '[]');
     await act(async () =>
       window.dispatchEvent(
         new window.StorageEvent('storage', {
-          key: 'mixdog.desktop.activity-rail-pins.v1',
+          key: 'cactuscode.desktop.activity-rail-pins.v1',
         })
       )
     );
@@ -146,7 +146,7 @@ test('first launch pins the six default destinations without replacing a saved a
     await act(async () => root.render(view()));
     assert.deepEqual(order(), ['sessions', 'agents', 'schedules', 'workflows', 'projects', 'extensions']);
     await act(async () => root.unmount());
-    window.localStorage.setItem('mixdog.desktop.activity-rail-pins.v1', '["projects","sessions"]');
+    window.localStorage.setItem('cactuscode.desktop.activity-rail-pins.v1', '["projects","sessions"]');
     root = createRoot(document.getElementById('root'));
     await act(async () => root.render(view()));
     assert.deepEqual(order(), ['projects', 'sessions']);
@@ -162,7 +162,7 @@ test('pinned icons drag before and after one another, keep More last, and restor
     jsdom: { url: 'http://localhost/' },
     expose: ['navigator', 'Element', 'HTMLElement', 'Node'],
   });
-  const storageKey = 'mixdog.desktop.activity-rail-pins.v1';
+  const storageKey = 'cactuscode.desktop.activity-rail-pins.v1';
   window.localStorage.setItem(storageKey, JSON.stringify(['sessions', 'agents', 'schedules', 'projects', 'workflows']));
   let root = createRoot(document.getElementById('root'));
   const selections = [];

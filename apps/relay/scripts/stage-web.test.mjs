@@ -26,7 +26,7 @@ function writeRendererFixture(root, { webChunks = 1, desktopHints = [], extraWeb
   // 9 base files (index.html + 8 above) + webChunks extra web chunks.
   const webHints = [
     '<link rel="stylesheet" fetchpriority="high" href="./assets/style-12345678.css">',
-    '<link rel="modulepreload" crossorigin data-mixdog-locale="ko" href="./assets/ko-12345678.js">',
+    '<link rel="modulepreload" crossorigin data-cactuscode-locale="ko" href="./assets/ko-12345678.js">',
     ...extraWebHints,
   ];
   for (let i = 0; i < webChunks; i += 1) {
@@ -37,11 +37,11 @@ function writeRendererFixture(root, { webChunks = 1, desktopHints = [], extraWeb
   const indexHtml = [
     '<!doctype html><head>',
     '<link rel="icon" href="./icon.svg">',
-    `<template id="mixdog-first-screen">${[...webHints, ...desktopHints].join('')}</template>`,
+    `<template id="cactuscode-first-screen">${[...webHints, ...desktopHints].join('')}</template>`,
     `<script>${BOOT_JS}</script>`,
     '<script type="module" src="./assets/main-12345678.js"></script>',
-    `<meta name="mixdog-shell-version" content="${VERSION}">`,
-    '<meta name="mixdog-shell-assets" content="assets/main-12345678.js">',
+    `<meta name="cactuscode-shell-version" content="${VERSION}">`,
+    '<meta name="cactuscode-shell-assets" content="assets/main-12345678.js">',
     '</head><body></body>',
   ].join('\n');
   files['index.html'] = indexHtml;
@@ -54,7 +54,7 @@ function writeRendererFixture(root, { webChunks = 1, desktopHints = [], extraWeb
 }
 
 test('#597: stageWeb strips desktop-only template hints, preserves desktop build/web hints, and matches brotli to the web copy', async () => {
-  const workDir = mkdtempSync(join(tmpdir(), 'mixdog-stage-web-'));
+  const workDir = mkdtempSync(join(tmpdir(), 'cactuscode-stage-web-'));
   try {
     const sourceDir = join(workDir, 'desktop-out');
     const outputDir = join(workDir, 'relay-renderer');
@@ -62,12 +62,12 @@ test('#597: stageWeb strips desktop-only template hints, preserves desktop build
 
     // 9 base + 117 web chunks = 126 active web assets (<= 128); desktop hints add query font + 10 desktop-only chunks (> 128 total).
     const desktopHints = [
-      '<link rel="preload" href="./assets/codicon-CMYWzYni.ttf?9aab6318a6710999273bab9c78a9fd71" as="font" type="font/ttf" crossorigin data-mixdog-surface="desktop">',
-      '<link rel="preload" href="./assets/seti-BYvugthT.woff" as="font" type="font/woff" crossorigin data-mixdog-surface="desktop">',
+      '<link rel="preload" href="./assets/codicon-CMYWzYni.ttf?9aab6318a6710999273bab9c78a9fd71" as="font" type="font/ttf" crossorigin data-cactuscode-surface="desktop">',
+      '<link rel="preload" href="./assets/seti-BYvugthT.woff" as="font" type="font/woff" crossorigin data-cactuscode-surface="desktop">',
     ];
     for (let i = 0; i < 10; i += 1) {
       desktopHints.push(
-        `<link rel="modulepreload" crossorigin data-mixdog-surface="desktop" href="./assets/desktop-${String(i).padStart(4, '0')}bbbb.js">`
+        `<link rel="modulepreload" crossorigin data-cactuscode-surface="desktop" href="./assets/desktop-${String(i).padStart(4, '0')}bbbb.js">`
       );
     }
     const { indexHtml, webHints } = writeRendererFixture(sourceDir, { webChunks: 117, desktopHints });
@@ -91,10 +91,10 @@ test('#597: stageWeb strips desktop-only template hints, preserves desktop build
 
     // Relay copy drops desktop-only hints while keeping identity, CSP boot script, active web hints, and head links.
     const stagedHtml = readFileSync(join(outputDir, 'index.html'), 'utf8');
-    assert.doesNotMatch(stagedHtml, /data-mixdog-surface="desktop"/);
+    assert.doesNotMatch(stagedHtml, /data-cactuscode-surface="desktop"/);
     assert.doesNotMatch(stagedHtml, /codicon-CMYWzYni\.ttf/);
-    assert.ok(stagedHtml.includes(`<meta name="mixdog-shell-version" content="${VERSION}">`));
-    assert.ok(stagedHtml.includes('<meta name="mixdog-shell-assets" content="assets/main-12345678.js">'));
+    assert.ok(stagedHtml.includes(`<meta name="cactuscode-shell-version" content="${VERSION}">`));
+    assert.ok(stagedHtml.includes('<meta name="cactuscode-shell-assets" content="assets/main-12345678.js">'));
     assert.ok(stagedHtml.includes(`<script>${BOOT_JS}</script>`));
     assert.ok(stagedHtml.includes('<link rel="icon" href="./icon.svg">'));
     for (const hint of webHints) assert.ok(stagedHtml.includes(hint));
@@ -106,7 +106,7 @@ test('#597: stageWeb strips desktop-only template hints, preserves desktop build
 });
 
 test('#597: incomplete web builds and strict readiness violations fail staging', async () => {
-  const workDir = mkdtempSync(join(tmpdir(), 'mixdog-stage-web-fail-'));
+  const workDir = mkdtempSync(join(tmpdir(), 'cactuscode-stage-web-fail-'));
   const cacheDir = join(workDir, 'cache');
   try {
     const missingSrc = join(workDir, 'missing');

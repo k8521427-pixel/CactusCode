@@ -22,8 +22,8 @@ window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventL
 window.HTMLElement.prototype.scrollIntoView = () => {};
 
 const toasts = [];
-window.addEventListener('mixdog:desktop-toast', (event) => toasts.push(event.detail.text));
-window.mixdogDesktop = {
+window.addEventListener('cactuscode:desktop-toast', (event) => toasts.push(event.detail.text));
+window.cactuscodeDesktop = {
   invokeCapability: async (request) => {
     if (request.capability === 'skillsStatus') return { value: { skills: [] } };
     return request.capability === 'getVoiceStatus' ? { value: { installed: false } } : { value: {} };
@@ -241,13 +241,13 @@ test('a steer message whose resend failed again goes out from the editor under i
 test('Esc Esc asks the stored history even when the rows held show no prompt, and again after an empty answer', async (t) => {
   let stored = [];
   const answers = [];
-  window.mixdogDesktop.listRewindTargets = () => {
+  window.cactuscodeDesktop.listRewindTargets = () => {
     const answer = Promise.resolve({ data: stored });
     answers.push(answer);
     return answer;
   };
   t.after(() => {
-    delete window.mixdogDesktop.listRewindTargets;
+    delete window.cactuscodeDesktop.listRewindTargets;
   });
   const render = mount(t, () =>
     React.createElement(Composer, { ...baseProps, ...scopeProps('rewind-a'), userMessages: [] })
@@ -278,19 +278,19 @@ test('Esc Esc asks the stored history even when the rows held show no prompt, an
 test('Esc Esc over a draft opens the picker and keeps the draft; a pick opens the undo preview', async (t) => {
   const { MessageUndoProvider } = await import('./message-undo.tsx');
   const previews = [];
-  window.mixdogDesktop.listRewindTargets = async () => ({ data: [{ position: 'p1', text: 'an earlier prompt' }] });
-  window.mixdogDesktop.previewUndo = (sessionId, position) => {
+  window.cactuscodeDesktop.listRewindTargets = async () => ({ data: [{ position: 'p1', text: 'an earlier prompt' }] });
+  window.cactuscodeDesktop.previewUndo = (sessionId, position) => {
     previews.push([sessionId, position]);
     return new Promise(() => {});
   };
-  window.mixdogDesktop.undoToPoint = async () => ({});
+  window.cactuscodeDesktop.undoToPoint = async () => ({});
   const now = Date.now;
   Date.now = () => 5_000;
   t.after(() => {
     Date.now = now;
-    delete window.mixdogDesktop.listRewindTargets;
-    delete window.mixdogDesktop.previewUndo;
-    delete window.mixdogDesktop.undoToPoint;
+    delete window.cactuscodeDesktop.listRewindTargets;
+    delete window.cactuscodeDesktop.previewUndo;
+    delete window.cactuscodeDesktop.undoToPoint;
   });
   const render = mount(t, () =>
     React.createElement(
@@ -313,12 +313,12 @@ test('Esc Esc over a draft opens the picker and keeps the draft; a pick opens th
 });
 
 test('Esc Esc clears a draft when the conversation has no earlier prompt, though the host can list them', async (t) => {
-  window.mixdogDesktop.listRewindTargets = async () => ({ data: [] });
+  window.cactuscodeDesktop.listRewindTargets = async () => ({ data: [] });
   const now = Date.now;
   Date.now = () => 5_000;
   t.after(() => {
     Date.now = now;
-    delete window.mixdogDesktop.listRewindTargets;
+    delete window.cactuscodeDesktop.listRewindTargets;
   });
   const render = mount(t, () =>
     React.createElement(Composer, { ...baseProps, ...scopeProps('clear-a'), userMessages: [] })

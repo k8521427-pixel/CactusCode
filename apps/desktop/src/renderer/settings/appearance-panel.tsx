@@ -52,7 +52,7 @@ function themeProblemText(problem: ThemeProblem): string {
     case 'section':
       return t('"{{path}}" must be an object.', { path: detail });
     case 'version':
-      return t('This theme uses an unsupported format ({{schema}}). Supported format: mixdog-theme/v1.', {
+      return t('This theme uses an unsupported format ({{schema}}). Supported format: cactuscode-theme/v1.', {
         schema: detail,
       });
     case 'name':
@@ -101,9 +101,9 @@ export function SkinRow({
   children: ReactNode;
 }) {
   return (
-    <div className="mixdog-settings__row skin-row">
-      <div className="mixdog-settings__copy">
-        <span className="mixdog-settings__row-title">{title}</span>
+    <div className="cactuscode-settings__row skin-row">
+      <div className="cactuscode-settings__copy">
+        <span className="cactuscode-settings__row-title">{title}</span>
         {description && <span className="skin-row-desc">{description}</span>}
       </div>
       <div className="settings-row-control">{children}</div>
@@ -139,7 +139,7 @@ export function ThemeFilesGroup() {
   };
   const exportFile = () => {
     const { name, text } = exportThemeFile();
-    void window.mixdogDesktop?.saveFileAs?.(`data:application/json;charset=utf-8,${encodeURIComponent(text)}`, name);
+    void window.cactuscodeDesktop?.saveFileAs?.(`data:application/json;charset=utf-8,${encodeURIComponent(text)}`, name);
   };
 
   return (
@@ -288,7 +288,7 @@ export function FontsGroup() {
     // (whose fonts differ from the host's) keeps free-text entry.
     if (!isNativeDesktopWindow()) return;
     let live = true;
-    void window.mixdogDesktop
+    void window.cactuscodeDesktop
       ?.listSystemFonts?.()
       .then((names) => {
         if (live) setInstalled(names.filter((name) => sanitizeFontFamily(name) === name));

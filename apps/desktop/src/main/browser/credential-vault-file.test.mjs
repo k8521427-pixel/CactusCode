@@ -16,7 +16,7 @@ const unseal = (sealed) => {
 };
 
 async function vaultDir(t) {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-vault-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-vault-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   return join(dir, 'browser-password-vault.bin');
 }

@@ -65,7 +65,7 @@ export function createRemoteWebrtcSenderWindow(page: RemoteWebrtcSenderPage): Re
       skipTaskbar: true,
       width: 64,
       height: 64,
-      title: 'Mixdog live view sender',
+      title: 'CactusCode live view sender',
       webPreferences: {
         preload: builtPreloadPath('remote-webrtc-sender.js'),
         partition: REMOTE_WEBRTC_SENDER_PARTITION,

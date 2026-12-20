@@ -6,7 +6,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { restore } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['Node', 'HTMLElement', 'Event', 'KeyboardEvent', 'MouseEvent', 'navigator'],
 });
 window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
@@ -176,7 +176,7 @@ test('touch: a tap selects it at once', async (t) => {
 function slashRun({ state, turnBusy = false, draftMode = true }) {
   const out = { errors: [], notices: [], drafts: [], efforts: [] };
   // A started session's change waits for its stream; this one has none to wait for.
-  window.mixdogDesktop = { ...window.mixdogDesktop, sessionStreamPosition: async () => null };
+  window.cactuscodeDesktop = { ...window.cactuscodeDesktop, sessionStreamPosition: async () => null };
   const execute = createSlashExecutor({
     draftMode,
     sessionId: draftMode ? '' : 's1',
@@ -278,7 +278,7 @@ test('/persistent previews the effort alone: speed and context show as the sessi
     return null;
   }
   await act(async () => root.render(React.createElement(Picker)));
-  window.mixdogDesktop = { ...window.mixdogDesktop, sessionStreamPosition: async () => null };
+  window.cactuscodeDesktop = { ...window.cactuscodeDesktop, sessionStreamPosition: async () => null };
   const sent = [];
   let answer;
   const execute = createSlashExecutor({
@@ -335,7 +335,7 @@ test('another device moves the session to another model before /persistent answe
   }
   const stream = (stored) => act(async () => root.render(React.createElement(Picker, { stored })));
   await stream(onX);
-  window.mixdogDesktop = { ...window.mixdogDesktop, sessionStreamPosition: async () => null };
+  window.cactuscodeDesktop = { ...window.cactuscodeDesktop, sessionStreamPosition: async () => null };
   let answer;
   const execute = createSlashExecutor({
     draftMode: false,
@@ -397,7 +397,7 @@ test('a change made on another model replaces one that no longer applies: effort
   }
   const stream = (stored) => act(async () => root.render(React.createElement(Picker, { stored })));
   await stream(onX);
-  window.mixdogDesktop = { ...window.mixdogDesktop, sessionStreamPosition: async () => null };
+  window.cactuscodeDesktop = { ...window.cactuscodeDesktop, sessionStreamPosition: async () => null };
   // An effort picked on X, still unanswered.
   let picked;
   await act(async () => {
@@ -463,15 +463,15 @@ test('the conversation reads the live catalog, so /persistent sees Persistent ev
     throw new Error('QuotaExceededError');
   });
   t.after(() => mock.restoreAll());
-  const previous = window.mixdogDesktop;
-  window.mixdogDesktop = {
+  const previous = window.cactuscodeDesktop;
+  window.cactuscodeDesktop = {
     rendererDiagnostic() {},
     listProviderModels: async () => [row],
     invokeCapability: async () => ({ value: { api: [{ id: 'openai', authenticated: true }] }, snapshot: null }),
     sessionStreamPosition: async () => ({ epoch: 'unfed', seq: 1, order: 1 }),
   };
   t.after(() => {
-    window.mixdogDesktop = previous;
+    window.cactuscodeDesktop = previous;
   });
   const { ConversationRouteEffort } = await import('./route-effort.ts');
   const { readCachedModelCatalog, invalidateSharedModelCatalogRequest } = await import('./model-catalog-cache.ts');
@@ -589,7 +589,7 @@ test('the running mark follows the effort the turn resolved, and Auto replacing 
 test('under every shipped skin, on the desktop and the phone, every Persistent mark is drawn as the chip', async (t) => {
   const { SKIN_MANIFEST } = await import('./skin-manifest.ts');
   // 33-skin.css's chip rule (persistent-ink-contrast.slow.test.mjs reads what it paints in Chrome).
-  const chip = 'html[data-mixdog-skin] :is(.persistent-label, .live-activity-persistent)';
+  const chip = 'html[data-cactuscode-skin] :is(.persistent-label, .live-activity-persistent)';
   const { host } = await mountEditor(t, {
     model: 'gpt-chip',
     effort: 'persistent',
@@ -606,15 +606,15 @@ test('under every shipped skin, on the desktop and the phone, every Persistent m
   for (const [name, mark] of Object.entries(marks)) assert.ok(mark, name);
   const root = document.documentElement;
   t.after(() => {
-    root.removeAttribute('data-mixdog-skin');
-    root.removeAttribute('data-mixdog-mobile-tabs');
+    root.removeAttribute('data-cactuscode-skin');
+    root.removeAttribute('data-cactuscode-mobile-tabs');
   });
   for (const name of Object.keys(marks))
     assert.equal(marks[name].matches(chip), false, `${name}: plain without a skin`);
   for (const skin of SKIN_MANIFEST) {
     for (const phone of [false, true]) {
-      root.setAttribute('data-mixdog-skin', skin.id);
-      root.toggleAttribute('data-mixdog-mobile-tabs', phone);
+      root.setAttribute('data-cactuscode-skin', skin.id);
+      root.toggleAttribute('data-cactuscode-mobile-tabs', phone);
       for (const [name, mark] of Object.entries(marks)) {
         assert.ok(mark.matches(chip), `${skin.id}${phone ? ' phone' : ''}: ${name}`);
       }

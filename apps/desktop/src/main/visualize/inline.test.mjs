@@ -9,7 +9,7 @@ import { requiredVisualizeTabCommand } from '../ipc-validation.ts';
 import { createVisualizeService } from './service.ts';
 import { parseVisualizeRequest } from './targets.ts';
 
-const cwd = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-inline-')));
+const cwd = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-inline-')));
 test.after(() => rmSync(cwd, { recursive: true, force: true }));
 
 function setup(delay = async () => {}) {
@@ -262,7 +262,7 @@ test('a paired device export renders into a fresh temp folder instead of the sav
     pane: 0,
   });
   try {
-    assert.match(basename(dirname(path)), /^mixdog-visualize-export-/);
+    assert.match(basename(dirname(path)), /^cactuscode-visualize-export-/);
     assert.equal(dirname(dirname(path)), tmpdir());
     assert.match(basename(path), /\.png$/);
     assert.equal(readFileSync(path, 'utf8'), 'PNGDATA');

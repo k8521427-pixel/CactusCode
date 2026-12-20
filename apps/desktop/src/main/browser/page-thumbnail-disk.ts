@@ -77,7 +77,7 @@ function mimeForFileName(fileName: string): string | null {
   return MIME_BY_EXT[ext] ?? null;
 }
 
-/** Resolves a `mixdog-media://page-thumb/<file>` request to its encrypted file on disk. */
+/** Resolves a `cactuscode-media://page-thumb/<file>` request to its encrypted file on disk. */
 export function resolveBrowserPageThumbnail(fileName: string): { path: string; mime: string } | null {
   const mime = mimeForFileName(fileName);
   if (!mime) return null;
@@ -89,7 +89,7 @@ export function resolveBrowserPageThumbnail(fileName: string): { path: string; m
   return null;
 }
 
-/** Reads and decrypts a `mixdog-media://page-thumb/<file>` thumbnail from disk,
+/** Reads and decrypts a `cactuscode-media://page-thumb/<file>` thumbnail from disk,
  *  requiring the active runtime capability token issued for that thumbnail storage. */
 export async function readBrowserPageThumbnail(
   fileName: string,
@@ -120,7 +120,7 @@ export async function readBrowserPageThumbnail(
 }
 
 /** Stores browser page thumbnails encrypted with safeStorage on disk and returns compact
- *  `mixdog-media://page-thumb/...` URLs instead of keeping base64 payloads in memory. */
+ *  `cactuscode-media://page-thumb/...` URLs instead of keeping base64 payloads in memory. */
 export function createDiskPageThumbnailStorage(
   directory: string,
   options: DiskPageThumbnailOptions = {}

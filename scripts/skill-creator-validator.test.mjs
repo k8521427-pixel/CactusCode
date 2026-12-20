@@ -12,7 +12,7 @@ const repoRoot = dirname(fileURLToPath(new URL('../package.json', import.meta.ur
 // @test-input ../src/defaults/skills/skill-creator/references/
 const builtinSkillDir = join(repoRoot, 'src', 'defaults', 'skills', 'skill-creator');
 
-// Collecting it as a built-in skill is the core's (mixdog-mcp tests/it/discovery_suite.rs
+// Collecting it as a built-in skill is the core's (cactuscode-mcp tests/it/discovery_suite.rs
 // `skills_are_collected_in_precedence_with_folder_rules_and_gating`).
 test('the bundled skill-creator validates', () => {
   const result = validateSkillDirectory(builtinSkillDir);
@@ -22,7 +22,7 @@ test('the bundled skill-creator validates', () => {
 });
 
 test('the validator accepts standard multiline frontmatter and existing resources', () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-skill-creator-valid-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-skill-creator-valid-'));
   const skillDir = join(root, 'portable-skill');
   try {
     mkdirSync(join(skillDir, 'references'), { recursive: true });
@@ -56,7 +56,7 @@ test('the validator accepts standard multiline frontmatter and existing resource
 });
 
 test('the validator reports folder mismatch, unsupported fields, and missing resources together', () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-skill-creator-invalid-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-skill-creator-invalid-'));
   const skillDir = join(root, 'folder-name');
   try {
     // A bundled references/ folder makes a missing file inside it a broken
@@ -88,8 +88,8 @@ test('the validator reports folder mismatch, unsupported fields, and missing res
   }
 });
 
-test('the validator rejects malformed nested YAML through the Mixdog parser', () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-skill-creator-yaml-'));
+test('the validator rejects malformed nested YAML through the CactusCode parser', () => {
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-skill-creator-yaml-'));
   const skillDir = join(root, 'broken-yaml');
   try {
     mkdirSync(skillDir, { recursive: true });
@@ -117,7 +117,7 @@ test('the validator rejects malformed nested YAML through the Mixdog parser', ()
 });
 
 test('the validator accepts explicit tool dependencies and rejects malformed dependency entries', () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-skill-creator-dependencies-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-skill-creator-dependencies-'));
   const skillDir = join(root, 'linked-skill');
   mkdirSync(skillDir);
   try {

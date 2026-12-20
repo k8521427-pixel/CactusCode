@@ -194,7 +194,7 @@ test('no rows while a read of older rows is out is not entered until the read en
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const entry = mount(t, { items: [], source: { transcriptOlderReading: true } });
   const records = [];
-  entry.window.mixdogDesktop = { rendererDiagnostic: (record) => records.push(record) };
+  entry.window.cactuscodeDesktop = { rendererDiagnostic: (record) => records.push(record) };
   entry.tick(16);
   act(() => t.mock.timers.tick(TRANSCRIPT_ENTRY_REPORT_MS));
   assert.deepEqual(entry.calls.revealed, []);
@@ -208,7 +208,7 @@ test('leaving during the handover cancels the old wait diagnostic even before th
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const entry = mount(t, { items: [], live: ITEMS, source: { transcriptAroundReading: true } });
   const records = [];
-  entry.window.mixdogDesktop = { rendererDiagnostic: (record) => records.push(record) };
+  entry.window.cactuscodeDesktop = { rendererDiagnostic: (record) => records.push(record) };
   act(() => t.mock.timers.tick(TRANSCRIPT_ENTRY_REPORT_MS - 1));
   entry.leave();
   act(() => t.mock.timers.tick(1));
@@ -237,7 +237,7 @@ test('a visit whose place is read around writes what it waits on at its deadline
     source: { transcriptAroundReading: true },
   });
   t.after(() => voidReaderPlace('pane-1', 'session-a'));
-  entry.window.mixdogDesktop = { rendererDiagnostic: (record) => records.push(record) };
+  entry.window.cactuscodeDesktop = { rendererDiagnostic: (record) => records.push(record) };
   act(() => openReaderPlace('pane-1', 'session-a', { position: 'p:r40', top: 0 }));
   act(() => t.mock.timers.tick(TRANSCRIPT_ENTRY_REPORT_MS - 1));
   assert.deepEqual(records, [], 'nothing before the deadline');
@@ -265,7 +265,7 @@ test('a visit whose tail holds only records that draw no row, its page above out
     snapshot: { transcriptHeldRecords: 48 },
     source: { transcriptOlderReading: true },
   });
-  entry.window.mixdogDesktop = { rendererDiagnostic: (record) => records.push(record) };
+  entry.window.cactuscodeDesktop = { rendererDiagnostic: (record) => records.push(record) };
   act(() => t.mock.timers.tick(TRANSCRIPT_ENTRY_REPORT_MS));
   assert.equal(records.length, 1, 'one line at the deadline');
   assert.equal(records[0].itemCount, 48, 'the held records are counted');
@@ -514,7 +514,7 @@ test('a bot room entered mid-turn pages past 32+ hidden tool rows until earlier 
       act(async () => {
         root.render(React.createElement(Harness, { snapshot: currentSnapshot }));
       });
-    window.mixdogDesktop = {
+    window.cactuscodeDesktop = {
       moveTranscriptWindow: (_sessionId, move) => {
         const deferred = Promise.withResolvers();
         pendingMoves.push({ move, resolve: deferred.resolve });
@@ -759,7 +759,7 @@ test('a bot room whose initial tail already exceeds 96 raw tool rows before a tr
   const snapshotOf = () => ({ sessionId: 'bot-tail', ...desktopSessionState(fold, []), busy: false });
   let currentSnapshot = snapshotOf();
   const pendingMoves = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     moveTranscriptWindow: (_sessionId, move) => {
       const deferred = Promise.withResolvers();
       pendingMoves.push({ move, resolve: deferred.resolve });
@@ -951,7 +951,7 @@ test('a coding session whose tool runs fold into rows that do not fill the pane 
   const snapshotOf = () => ({ sessionId: 'tool-tail', ...desktopSessionState(fold, []), busy: false });
   let currentSnapshot = snapshotOf();
   const pendingMoves = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     // As the window's lane takes them (protocol-client `moveTranscriptWindow`): the first is under way, and a move still
     // waiting gives way to a later one of the same reader, which keeps an older page the waiting one asked for by name.
     moveTranscriptWindow: (_sessionId, move) => {
@@ -1226,7 +1226,7 @@ test('a bot room with an all-hidden turn longer than WINDOW_VIEW_MAX_ROWS stays 
   let latestTimeline = null;
   const moves = [];
   const pendingMoves = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     moveTranscriptWindow: (_sessionId, move) => {
       const deferred = Promise.withResolvers();
       pendingMoves.push({ move, resolve: deferred.resolve });
@@ -1411,7 +1411,7 @@ test('reportReader in an unfilled bot pane always reports the real reader positi
   };
   const suppressDraftSubmitPaintHandoff = { current: false };
   const moves = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     moveTranscriptWindow: (_sessionId, move) => {
       moves.push(move);
       return Promise.resolve(true);

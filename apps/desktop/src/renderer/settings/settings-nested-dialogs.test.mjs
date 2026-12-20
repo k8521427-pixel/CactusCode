@@ -51,7 +51,7 @@ test('Escape and Tab stay with a dialog portaled out of Settings and with a Conn
     ],
   });
   window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
-  window.mixdogDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {} };
+  window.cactuscodeDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {} };
   globalThis.React = React;
   // react-dom reads the DOM's input-event support once at load, so it loads after the test DOM exists.
   const { createRoot } = await import('react-dom/client');
@@ -70,7 +70,7 @@ test('Escape and Tab stay with a dialog portaled out of Settings and with a Conn
       })
     )
   );
-  const settings = document.querySelector('.mixdog-settings');
+  const settings = document.querySelector('.cactuscode-settings');
   const slots = [];
   const slot = async (element) => {
     const slotRoot = createRoot(settings.appendChild(document.createElement('div')));

@@ -86,7 +86,7 @@ export function documentRelativePath(directory: string, path: string): string {
   }
   return parts.join('/');
 }
-/** Opens a Project file in Mixdog's editor at a line; the conversation host
+/** Opens a Project file in CactusCode's editor at a line; the conversation host
  *  supplies it. Binary documents/media never come here — they go to the OS. */
 type MarkdownOpenFile = (
   project: string,
@@ -108,7 +108,7 @@ async function isProjectFolder(project: string, rel: string, kind: 'folder' | 'f
   if (kind === 'folder') return true;
   if (kind !== 'unknown') return false;
   try {
-    await window.mixdogDesktop?.listProjectDir?.(project, rel);
+    await window.cactuscodeDesktop?.listProjectDir?.(project, rel);
     return true;
   } catch {
     return false;
@@ -119,7 +119,7 @@ async function isProjectFolder(project: string, rel: string, kind: 'folder' | 'f
  *  its path inside that Project; null when no registered Project owns it (it
  *  then shows as its own tree rooted at the folder). */
 async function owningProjectFolder(folder: string): Promise<{ project: string; rel: string } | null> {
-  const projects = (await window.mixdogDesktop?.listProjects?.()) || [];
+  const projects = (await window.cactuscodeDesktop?.listProjects?.()) || [];
   let owner: { project: string; rel: string } | null = null;
   for (const { path } of projects) {
     const rel = projectRelativeFilePath(path, folder);
@@ -399,7 +399,7 @@ function useLocalLinkTarget(target: string, verify = false): LocalLinkTarget {
         resolveTarget()
           .then(({ project, path: file, accessToken, directory }) => {
             if (directory || !documentPreviewFormatForPath(file)) return;
-            const reader = window.mixdogDesktop?.previewDocumentPages;
+            const reader = window.cactuscodeDesktop?.previewDocumentPages;
             if (!reader || !claimDocumentPrefetch(project, file)) return;
             return reader(project, file, accessToken, { pages: [1] });
           })
@@ -415,7 +415,7 @@ function useLocalLinkTarget(target: string, verify = false): LocalLinkTarget {
     !serverWindow &&
     typeof window !== 'undefined' &&
     !isRemoteHostRenderer() &&
-    Boolean(window.mixdogDesktop?.localPageUrl);
+    Boolean(window.cactuscodeDesktop?.localPageUrl);
   const open = async (external?: boolean) => {
     warmEditor();
     const remote = isRemoteHostRenderer();
@@ -435,7 +435,7 @@ function useLocalLinkTarget(target: string, verify = false): LocalLinkTarget {
         !directory &&
         kind === 'file' &&
         sessionId &&
-        window.mixdogDesktop?.visualizeCommand
+        window.cactuscodeDesktop?.visualizeCommand
           ? file
           : null;
       if (previewFile && visualizeKindForPath(previewFile) && (pageLink || !isLocalWebPage(previewFile))) {
@@ -447,7 +447,7 @@ function useLocalLinkTarget(target: string, verify = false): LocalLinkTarget {
           // Fall back to the regular opening.
         }
       }
-      const pageUrl = serverWindow ? undefined : window.mixdogDesktop?.localPageUrl;
+      const pageUrl = serverWindow ? undefined : window.cactuscodeDesktop?.localPageUrl;
       const pane = !remote || (Boolean(sessionId) && browserPageRequestsAvailable());
       if (!directory && pageLink && pageUrl && pane) {
         try {
@@ -461,7 +461,7 @@ function useLocalLinkTarget(target: string, verify = false): LocalLinkTarget {
       }
       // A paired browser cannot reach the host's loopback server: the page
       // arrives as a self-contained document for a sandboxed frame instead.
-      const pageSource = window.mixdogDesktop?.localPageSource;
+      const pageSource = window.cactuscodeDesktop?.localPageSource;
       if (!directory && pageLink && pageSource) {
         const result = await pageSource(project, file, accessToken);
         if (typeof result === 'string') openSandboxedPagePreview(result, file);
@@ -493,7 +493,7 @@ function useLocalLinkTarget(target: string, verify = false): LocalLinkTarget {
         return;
       }
       if (directory || kind !== 'file' || editorFileOpener(file) === 'os') {
-        const api = window.mixdogDesktop;
+        const api = window.cactuscodeDesktop;
         if (!api?.openLocalFileLink) {
           if (!remote) throw new Error(t('Local file links can only be opened in the desktop app.'));
           if (directory) {
@@ -547,7 +547,7 @@ function useLocalLinkTarget(target: string, verify = false): LocalLinkTarget {
         else await revealFileFromWindow(project, file, accessToken);
         return;
       }
-      const api = window.mixdogDesktop;
+      const api = window.cactuscodeDesktop;
       if (!api?.revealFile) throw new Error(t('Desktop file access is unavailable.'));
       await api.revealFile(project, file, accessToken);
     } catch (error) {

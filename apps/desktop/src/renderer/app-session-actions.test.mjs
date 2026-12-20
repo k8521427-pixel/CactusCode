@@ -7,7 +7,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
   jsdom: {
-    url: 'https://mixdog.test/',
+    url: 'https://cactuscode.test/',
   },
   expose: ['navigator'],
 });
@@ -23,7 +23,7 @@ const { clearSurfaceDataCache, readSurfaceDataCache, writeSurfaceDataCache } = a
 );
 
 async function fixture(t, api) {
-  window.mixdogDesktop = api;
+  window.cactuscodeDesktop = api;
   const host = document.createElement('main');
   document.body.append(host);
   const root = createRoot(host);

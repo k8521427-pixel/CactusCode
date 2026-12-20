@@ -11,7 +11,7 @@ test('a notice from main shows as one toast that says what to do', async () => {
     expose: ['navigator', 'Element', 'HTMLElement', 'Node', 'CustomEvent', 'MutationObserver'],
   });
   let notify = null;
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     subscribeDesktopNotices: (listener) => {
       notify = listener;
       return () => {

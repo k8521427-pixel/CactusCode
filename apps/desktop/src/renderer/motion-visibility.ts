@@ -12,7 +12,7 @@ export function installMotionVisibility(): () => void {
   if (typeof document === 'undefined' || typeof window === 'undefined') return () => {};
 
   const sync = (): void => {
-    document.documentElement.dataset.mixdogMotion = motionStateForVisibility(document.visibilityState);
+    document.documentElement.dataset.cactuscodeMotion = motionStateForVisibility(document.visibilityState);
   };
 
   sync();
@@ -24,6 +24,6 @@ export function installMotionVisibility(): () => void {
     document.removeEventListener('visibilitychange', sync);
     window.removeEventListener('pageshow', sync);
     window.removeEventListener('focus', sync);
-    delete document.documentElement.dataset.mixdogMotion;
+    delete document.documentElement.dataset.cactuscodeMotion;
   };
 }

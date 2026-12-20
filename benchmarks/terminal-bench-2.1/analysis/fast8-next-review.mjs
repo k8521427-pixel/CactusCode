@@ -12,7 +12,7 @@ for (const entry of readdirSync(report.paths.runDir, { withFileTypes: true })) {
   const task = entry.name.split('__')[0];
   if (tasks.length && !tasks.includes(task)) continue;
   console.log(`\n## ${task}`);
-  const events = readFileSync(join(report.paths.runDir, entry.name, 'agent/mixdog.txt'), 'utf8')
+  const events = readFileSync(join(report.paths.runDir, entry.name, 'agent/cactuscode.txt'), 'utf8')
     .split(/\r?\n/).filter(s => s.trim()).map(JSON.parse);
   let request = 0;
   for (const event of events) {

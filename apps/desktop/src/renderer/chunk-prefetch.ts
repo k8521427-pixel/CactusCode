@@ -1,5 +1,5 @@
 // `modulepreload` fetches and compiles a module off the main thread; it runs only on its first import().
-import { chunkFiles } from 'virtual:mixdog-chunk-prefetch';
+import { chunkFiles } from 'virtual:cactuscode-chunk-prefetch';
 
 export type ChunkPrefetchName =
   | 'diff'

@@ -293,19 +293,19 @@
 }
 /* Phone: touch-size rows; the switch and chips keep their faces and grow
    their hit frames. */
-html[data-mixdog-mobile-tabs] .session-sidebar-panels .skills-pane .schedules-row.skills-row {
+html[data-cactuscode-mobile-tabs] .session-sidebar-panels .skills-pane .schedules-row.skills-row {
   min-height: var(--mx-touch, 44px);
 }
-html[data-mixdog-mobile-tabs] .skills-pane .skills-row > .compact-switch::after,
-html[data-mixdog-mobile-tabs] .skills-pane .skills-filter > button::after {
+html[data-cactuscode-mobile-tabs] .skills-pane .skills-row > .compact-switch::after,
+html[data-cactuscode-mobile-tabs] .skills-pane .skills-filter > button::after {
   content: "";
   position: absolute;
   inset: -12px -6px;
 }
-html[data-mixdog-mobile-tabs] .skills-pane .skills-filter > button {
+html[data-cactuscode-mobile-tabs] .skills-pane .skills-filter > button {
   position: relative;
   height: 32px;
 }
-html[data-mixdog-mobile-tabs] .skills-pane .skills-filter > button::after {
+html[data-cactuscode-mobile-tabs] .skills-pane .skills-filter > button::after {
   inset: -6px -3px;
 }

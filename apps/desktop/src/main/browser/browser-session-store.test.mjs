@@ -38,7 +38,7 @@ test('only session cookies are kept and a stored cookie is recreated without an 
 });
 
 test('a save issued before restore finishes waits and never wipes the stored sign-ins', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-session-store-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-session-store-'));
   try {
     const jar = [sessionCookie()];
     const codec = {
@@ -84,7 +84,7 @@ test('a save issued before restore finishes waits and never wipes the stored sig
 });
 
 test('site logout preserves unrelated sessions when the old snapshot cannot be replaced', async (t) => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-session-logout-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-session-logout-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
   const jar = [sessionCookie(), sessionCookie({ domain: '.other.test' })];
   let canEncrypt = true;
@@ -122,7 +122,7 @@ test('site logout preserves unrelated sessions when the old snapshot cannot be r
 });
 
 test('a fresh sign-in saves while the startup snapshot remains unreadable', async (t) => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-session-deferred-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-session-deferred-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
   const jar = [sessionCookie({ path: '/old' }), sessionCookie({ domain: '.other.test' })];
   const restored = [];
@@ -166,7 +166,7 @@ test('a fresh sign-in saves while the startup snapshot remains unreadable', asyn
 });
 
 test('autosave after a partial restore cannot promote an older cookie over a newer unreadable one', async (t) => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-session-order-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-session-order-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
   let jar = [
     sessionCookie({ value: 'old' }),
@@ -220,7 +220,7 @@ test('autosave after a partial restore cannot promote an older cookie over a new
 });
 
 test('the store round-trips session cookies through the sealed file and discards stale files', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-session-store-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-session-store-'));
   try {
     const set = [];
     let now = 1_000_000;
@@ -262,7 +262,7 @@ test('the store round-trips session cookies through the sealed file and discards
 });
 
 test('an autosave of unchanged cookies writes nothing until the snapshot needs its age refreshed', async (t) => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-session-unchanged-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-session-unchanged-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
   let now = 1_000_000;
   let encrypted = 0;
@@ -290,7 +290,7 @@ test('an autosave of unchanged cookies writes nothing until the snapshot needs i
 });
 
 test('a NUL-filled snapshot restores nothing, and the next save replaces it without leaving a temp file', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-session-store-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-session-store-'));
   try {
     const store = createBrowserSessionStore({
       cookies: { get: async () => [sessionCookie()], set: async () => {} },

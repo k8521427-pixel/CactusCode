@@ -117,11 +117,11 @@
   font-weight: 700;
 }
 /* The phone reads the miniature at the 12px floor. */
-html[data-mixdog-mobile-tabs] .csp {
+html[data-cactuscode-mobile-tabs] .csp {
   font-size: var(--mx-font-micro);
   line-height: var(--mx-line-micro);
 }
-html[data-mixdog-mobile-tabs] .csp-send {
+html[data-cactuscode-mobile-tabs] .csp-send {
   font-size: var(--mx-font-micro);
 }
 .csp-gauge {

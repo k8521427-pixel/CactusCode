@@ -95,9 +95,9 @@ export function useEditorCommandWiring({
           void editor.getAction(actionId)?.run();
         }
       };
-      window.addEventListener('mixdog:editor-action', onEditorAction);
+      window.addEventListener('cactuscode:editor-action', onEditorAction);
       languageDisposables.current.push({
-        dispose: () => window.removeEventListener('mixdog:editor-action', onEditorAction),
+        dispose: () => window.removeEventListener('cactuscode:editor-action', onEditorAction),
       });
     },
     [

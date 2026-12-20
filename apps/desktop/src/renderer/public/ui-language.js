@@ -14,7 +14,7 @@ const SUPPORTED_UI_LANGUAGES = [
     { value: 'ru', label: 'Русский' },
     { value: 'vi', label: 'Tiếng Việt' },
 ];
-const UI_LANGUAGE_STORAGE_KEY = 'mixdog.desktop.ui-language.v1';
+const UI_LANGUAGE_STORAGE_KEY = 'cactuscode.desktop.ui-language.v1';
 function uiLanguageForLocale(locale) {
     var _a, _b;
     const lower = String(locale || '')
@@ -39,6 +39,8 @@ function selectUiLanguage(preference, systemLocales) {
     const selected = SUPPORTED_UI_LANGUAGES.find(({ value }) => value === preference);
     if (selected)
         return selected.value;
+    if (preference !== 'system')
+        return 'ru';
     for (const locale of systemLocales) {
         const language = uiLanguageForLocale(locale);
         if (language)

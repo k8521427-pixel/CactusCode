@@ -237,7 +237,7 @@ async function waitFor(check, { timeoutMs = 60_000, intervalMs = 100 } = {}) {
 }
 
 test('a real heap-OOM abort after ready is captured with its exit signal', async (t) => {
-  const fixture = workspace(t, 'mixdog-crash-oom-');
+  const fixture = workspace(t, 'cactuscode-crash-oom-');
   const root = fixture.root;
   const entry = join(root, 'oom-daemon.mjs');
   writeFileSync(entry, OOM_DAEMON);
@@ -300,7 +300,7 @@ async function runDetachedLauncher(fixture, entry, gate) {
 }
 
 test('a heap-OOM abort survives in the file after its detached launcher exited', async (t) => {
-  const fixture = workspace(t, 'mixdog-crash-oom-detached-');
+  const fixture = workspace(t, 'cactuscode-crash-oom-detached-');
   const root = fixture.root;
   const entry = join(root, 'oom-daemon.mjs');
   writeFileSync(entry, OOM_DAEMON);

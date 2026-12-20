@@ -3,7 +3,7 @@ import test from 'node:test';
 import { JSDOM } from 'jsdom';
 
 // ApprovalCard reads the window while it loads.
-const dom = new JSDOM('<!doctype html><div id="host"></div>', { url: 'https://mixdog.test/' });
+const dom = new JSDOM('<!doctype html><div id="host"></div>', { url: 'https://cactuscode.test/' });
 for (const key of ['window', 'document', 'HTMLElement', 'Element', 'Node', 'navigator']) {
   Object.defineProperty(globalThis, key, { configurable: true, value: dom.window[key] });
 }

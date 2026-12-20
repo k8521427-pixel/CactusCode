@@ -25,7 +25,7 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
 function setupDomHarness(context, Component = CommandSurface) {
   const dom = new JSDOM('<!doctype html><html><body><main></main></body></html>', {
-    url: 'https://mixdog.test/',
+    url: 'https://cactuscode.test/',
   });
   const originalWindow = globalThis.window;
   const originalDoc = globalThis.document;
@@ -415,7 +415,7 @@ test('desktop state warms statistics before the dialog mounts without blocking b
       return () => sessionListeners.delete(listener);
     },
   };
-  window.mixdogDesktop = api;
+  window.cactuscodeDesktop = api;
   await render({});
   assert.equal(desktop.hydrated, true, 'boot does not await the statistics read');
   assert.equal(resolvers.length, 1);
@@ -454,7 +454,7 @@ test('a remote client reads statistics only for its open dialog, at a bounded ra
   let surface;
   function Harness({ open }) {
     useDesktopState();
-    surface = useCommandSurfaceLifecycle({ surface: 'stats', open, api: window.mixdogDesktop });
+    surface = useCommandSurfaceLifecycle({ surface: 'stats', open, api: window.cactuscodeDesktop });
     return null;
   }
   const render = setupDomHarness(context, Harness);
@@ -476,8 +476,8 @@ test('a remote client reads statistics only for its open dialog, at a bounded ra
       return () => sessionListeners.delete(listener);
     },
   };
-  window.mixdogRemoteServer = 'https://desktop.test';
-  window.mixdogDesktop = api;
+  window.cactuscodeRemoteServer = 'https://desktop.test';
+  window.cactuscodeDesktop = api;
   let tokens = 0;
   const turn = async (seconds) => {
     await act(async () => {

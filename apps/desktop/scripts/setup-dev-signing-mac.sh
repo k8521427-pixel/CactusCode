@@ -13,7 +13,7 @@
 # Re-running is safe: an existing valid identity is left alone.
 set -euo pipefail
 
-identity="${MIXDOG_DEV_SIGN_IDENTITY:-Mixdog Local Dev}"
+identity="${CACTUSCODE_DEV_SIGN_IDENTITY:-CactusCode Local Dev}"
 keychain="$HOME/Library/Keychains/login.keychain-db"
 
 identity_valid() {

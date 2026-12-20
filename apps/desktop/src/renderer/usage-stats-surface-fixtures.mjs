@@ -18,13 +18,13 @@ import { usageSnapshot } from './test-support/usage-stats-fixture.mjs';
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 const { restore } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   actEnvironment: false,
 });
 function harness(context, Component = UsageStatsBody) {
   const { dom } = installTestDom(null, {
     html: '<!doctype html><html><body><main></main></body></html>',
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
     expose: ['HTMLElement', 'Node', 'history'],
     actEnvironment: false,
   });

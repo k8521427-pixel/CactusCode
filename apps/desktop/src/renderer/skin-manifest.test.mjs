@@ -26,9 +26,9 @@ test('every picture in skins/ has an ATTRIBUTION row', () => {
     }
     assert.match(date, /^\d{4}-\d{2}-\d{2}$/, `${label} date must be YYYY-MM-DD`);
     // Only our own generated art, or CC0 with a source URL, may ship.
-    const generated = /^generated for Mixdog$/i.test(source) && /project/i.test(licence);
+    const generated = /^generated for CactusCode$/i.test(source) && /project/i.test(licence);
     const cc0 = /^https?:\/\/\S+$/.test(source) && /^CC0\b/i.test(licence);
-    assert.ok(generated || cc0, `${label}: provenance must be generated-for-Mixdog or CC0 with a source URL`);
+    assert.ok(generated || cc0, `${label}: provenance must be generated-for-CactusCode or CC0 with a source URL`);
   }
 });
 

@@ -6,8 +6,8 @@ import {
 } from '../shared/remote-transport';
 import { bytesFromBase64 } from './remote-file-range';
 
-const MEDIA_TRANSPORT_MESSAGE = 'mixdog:media-transport';
-const MEDIA_KEY_REQUEST_MESSAGE = 'mixdog:media-key-request';
+const MEDIA_TRANSPORT_MESSAGE = 'cactuscode:media-transport';
+const MEDIA_KEY_REQUEST_MESSAGE = 'cactuscode:media-key-request';
 
 /** The service worker side the transport media client talks to. */
 export interface MediaWorkerContainer {

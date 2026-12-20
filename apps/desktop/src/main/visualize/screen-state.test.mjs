@@ -190,7 +190,7 @@ test('desktopScreenState tells a panel on screen showing another tab from one th
 });
 
 test('a held open asks the window and the sessions its renderer paints whether the user can reach it', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-visualize-screen-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-visualize-screen-'));
   const cwd = join(root, 'project');
   mkdirSync(join(cwd, 'site'), { recursive: true });
   writeFileSync(join(cwd, 'site', 'index.html'), '<h1>hi</h1>');
@@ -209,13 +209,13 @@ test('a held open asks the window and the sessions its renderer paints whether t
   try {
     await service.setTurnActive('s1', true);
     reportScreenSessions(window, ['other']);
-    assert.match(await open(), /but this session is not open in the Mixdog window/);
+    assert.match(await open(), /but this session is not open in the CactusCode window/);
     reportScreenSessions(window, ['other', 's1']);
     assert.match(await open(), /as tab v1; the side panel shows it when this turn ends \(/);
     state.focused = false;
-    assert.match(await open(), /the Mixdog window is in the background/);
+    assert.match(await open(), /the CactusCode window is in the background/);
     state.minimized = true;
-    assert.match(await open(), /the Mixdog window is minimized or hidden/);
+    assert.match(await open(), /the CactusCode window is minimized or hidden/);
     remote = true;
     assert.match(await open(), /the side panel shows it when this turn ends \(/, 'a paired device shows it');
   } finally {
@@ -226,7 +226,7 @@ test('a held open asks the window and the sessions its renderer paints whether t
 });
 
 test('open names what stands between the tab and the user, per screen state', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-visualize-screen-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-visualize-screen-'));
   const cwd = join(root, 'project');
   mkdirSync(join(cwd, 'site'), { recursive: true });
   writeFileSync(join(cwd, 'site', 'index.html'), '<h1>hi</h1>');
@@ -250,14 +250,14 @@ test('open names what stands between the tab and the user, per screen state', as
     const background = await open();
     assert.match(
       background,
-      /^Opened site\/index\.html \(html\) in the side panel as tab v1, but the Mixdog window is in the background/
+      /^Opened site\/index\.html \(html\) in the side panel as tab v1, but the CactusCode window is in the background/
     );
     assert.match(background, /another app has the focus/);
     screen = 'covered';
     const covered = await open();
     assert.match(
       covered,
-      /^Opened site\/index\.html \(html\) in the side panel as tab v1, but something in the Mixdog window covers the panel/
+      /^Opened site\/index\.html \(html\) in the side panel as tab v1, but something in the CactusCode window covers the panel/
     );
     assert.match(covered, /a dialog, Settings or another overlay/);
     screen = 'hidden';
@@ -272,7 +272,7 @@ test('open names what stands between the tab and the user, per screen state', as
 });
 
 test('a paired remote device viewing the session makes every non-visible desktop state visible', async (t) => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-visualize-screen-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-visualize-screen-'));
   const cwd = join(root, 'project');
   mkdirSync(join(cwd, 'site'), { recursive: true });
   writeFileSync(join(cwd, 'site', 'index.html'), '<h1>hi</h1>');

@@ -8,10 +8,10 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const settle = () => act(async () => new Promise((resolve) => setTimeout(resolve, 20)));
 
-/** window.mixdogDesktop with a bot catalog; every capability call recorded. */
+/** window.cactuscodeDesktop with a bot catalog; every capability call recorded. */
 function stubDesktop(view, agents = []) {
   const invoked = [];
-  view.mixdogDesktop = {
+  view.cactuscodeDesktop = {
     invokeCapability: async ({ capability, args }) => {
       invoked.push([capability, args]);
       if (capability === 'listAgents') return { value: agents };
@@ -146,8 +146,8 @@ async function mountWatcherMenu(t) {
   const opened = [];
   const closedTabs = [];
   const onDeleted = (event) => closedTabs.push(event.detail.sessionId);
-  view.addEventListener('mixdog:bot-deleted', onDeleted);
-  t.after(() => view.removeEventListener('mixdog:bot-deleted', onDeleted));
+  view.addEventListener('cactuscode:bot-deleted', onDeleted);
+  t.after(() => view.removeEventListener('cactuscode:bot-deleted', onDeleted));
   const render = () =>
     root.render(
       React.createElement(SessionSidebar, {
@@ -330,7 +330,7 @@ test("another window's change to the hidden list is picked up, and a write keeps
     './sidebar-hidden-bots-store.ts'
   );
   resetSidebarHiddenBotsCache();
-  const KEY = 'mixdog.sidebarHiddenBots';
+  const KEY = 'cactuscode.sidebarHiddenBots';
   function Probe() {
     return React.createElement('p', { id: 'probe' }, [...useSidebarHiddenBots()].sort().join(','));
   }
@@ -360,7 +360,7 @@ test('changes made while nothing was subscribed are picked up when a subscriber 
   const { root, document, window } = installTestDom(t, { rootId: 'root' });
   const { useSidebarHiddenBots, resetSidebarHiddenBotsCache } = await import('./sidebar-hidden-bots-store.ts');
   resetSidebarHiddenBotsCache();
-  const KEY = 'mixdog.sidebarHiddenBots';
+  const KEY = 'cactuscode.sidebarHiddenBots';
   window.localStorage.setItem(KEY, JSON.stringify(['a']));
   function Probe() {
     return React.createElement('p', { id: 'probe' }, [...useSidebarHiddenBots()].sort().join(','));
@@ -382,7 +382,7 @@ test('when storage refuses writes, the cached choices stay the base: A then B ke
     './sidebar-hidden-bots-store.ts'
   );
   resetSidebarHiddenBotsCache();
-  const KEY = 'mixdog.sidebarHiddenBots';
+  const KEY = 'cactuscode.sidebarHiddenBots';
   const proto = window.Storage.prototype;
   const realSet = proto.setItem;
   proto.setItem = () => {

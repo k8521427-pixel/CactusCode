@@ -12,7 +12,7 @@ const launch = (file, version, argv = []) => recordLaunchVersion(file, version, 
 const record = async (file) => JSON.parse(await readFile(file, 'utf8'));
 
 async function withProfile(run) {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-launch-version-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-launch-version-'));
   try {
     await run(join(dir, LAUNCH_VERSION_FILE), dir);
   } finally {
@@ -29,7 +29,7 @@ test('a first launch without the installer flag is not an update, and records th
 
 test('the NSIS relaunch after 1.1.0 -> 1.1.1 is an update even with no earlier record', () =>
   withProfile(async (file) => {
-    assert.equal(await launch(file, '1.1.1', ['Mixdog.exe', '--updated']), true);
+    assert.equal(await launch(file, '1.1.1', ['CactusCode.exe', '--updated']), true);
     assert.deepEqual(await record(file), { lastLaunched: '1.1.1', pendingAnnouncement: '1.1.1' });
   }));
 
@@ -69,13 +69,13 @@ test('only a strictly newer version is an update; a downgrade announces nothing'
 
 test('a downgrade announces nothing in main or the renderer, and keeps the newer seen mark', () =>
   withProfile(async (file) => {
-    const storage = new Map([['mixdog.desktop.whats-new-seen-version', '1.3.0']]);
+    const storage = new Map([['cactuscode.desktop.whats-new-seen-version', '1.3.0']]);
     const local = { getItem: (key) => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) };
     await writeFile(file, JSON.stringify({ lastLaunched: '1.3.0' }));
     const afterUpdate = await launch(file, '1.2.9', ['--updated']);
     assert.equal(afterUpdate, false);
     assert.equal(peekWhatsNew(local, '1.2.9', afterUpdate), 'downgrade');
-    assert.equal(storage.get('mixdog.desktop.whats-new-seen-version'), '1.3.0');
+    assert.equal(storage.get('cactuscode.desktop.whats-new-seen-version'), '1.3.0');
     // Back on 1.3.0: it was already announced, so nothing repeats.
     const reUpgrade = await launch(file, '1.3.0');
     assert.equal(reUpgrade, true, 'main sees an update');
@@ -102,7 +102,7 @@ for (const [label, content] of [
 test('a damaged record still announces an NSIS relaunch, as a missing one does', () =>
   withProfile(async (file) => {
     await writeFile(file, Buffer.alloc(40));
-    assert.equal(await launch(file, '1.2.1', ['Mixdog.exe', '--updated']), true);
+    assert.equal(await launch(file, '1.2.1', ['CactusCode.exe', '--updated']), true);
     assert.deepEqual(await record(file), { lastLaunched: '1.2.1', pendingAnnouncement: '1.2.1' });
   }));
 

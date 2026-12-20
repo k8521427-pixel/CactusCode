@@ -131,7 +131,7 @@ export function useBotReorder() {
  *  not a row of this list. Mixy (pinned first) neither moves nor is passed. */
 export function usePaneBotReorder(contacts: readonly AgentContact[]) {
   const shownIds = contacts.filter((contact) => !contact.mixy).map((contact) => contact.agentId);
-  const order = usePersistedListOrder('mixdog:bots-page-bot-order', shownIds, {
+  const order = usePersistedListOrder('cactuscode:bots-page-bot-order', shownIds, {
     onCommit(next, sourceId) {
       const target = shownIds[next.indexOf(sourceId)];
       if (target) moveBot(shownIds, sourceId, target);

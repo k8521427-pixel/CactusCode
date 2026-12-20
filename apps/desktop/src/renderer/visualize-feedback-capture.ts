@@ -79,7 +79,7 @@ async function captureWindowArea(
   area: VisualizeFeedbackRect,
   masks: VisualizeFeedbackRect[] = []
 ): Promise<VisualizePinImage | null> {
-  const capture = window.mixdogDesktop?.visualizeCaptureRect;
+  const capture = window.cactuscodeDesktop?.visualizeCaptureRect;
   const clipped = intersectRect(area, { x: 0, y: 0, width: window.innerWidth, height: window.innerHeight });
   if (!capture || !clipped) return null;
   const image = await loadImage(`data:image/png;base64,${await capture(clipped)}`, 'the crop could not be decoded');

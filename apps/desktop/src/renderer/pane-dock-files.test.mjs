@@ -48,8 +48,8 @@ test('a folder link opens the Files surface, replaces in place, persists and clo
 test('opening a folder touches only the pane dock, never the left side panel state', async (t) => {
   const { dom, root } = installTestDom(t, { rootId: 'root' });
   // Left sidebar / side-panel preferences live outside the dock store.
-  dom.window.localStorage.setItem('mixdog.desktop.sidebar-view', 'sessions');
-  dom.window.localStorage.setItem('mixdog.desktop.sidebar-open', 'true');
+  dom.window.localStorage.setItem('cactuscode.desktop.sidebar-view', 'sessions');
+  dom.window.localStorage.setItem('cactuscode.desktop.sidebar-open', 'true');
   const before = { ...dom.window.localStorage };
   let docks;
   function Harness() {
@@ -63,8 +63,8 @@ test('opening a folder touches only the pane dock, never the left side panel sta
   assert.equal(docks.docks.p1.folder.rel, 'assets');
   assert.equal(docks.docks.p2, other, 'other panes are untouched');
   const after = { ...dom.window.localStorage };
-  delete after['mixdog.desktop.pane-side-dock.v1'];
-  delete before['mixdog.desktop.pane-side-dock.v1'];
+  delete after['cactuscode.desktop.pane-side-dock.v1'];
+  delete before['cactuscode.desktop.pane-side-dock.v1'];
   assert.deepEqual(after, before);
 });
 
@@ -88,7 +88,7 @@ test('the dock Files view reveals the folder under the single DockHeaderRow', as
       { name: 'logo.png', dir: false },
     ],
   };
-  dom.window.mixdogDesktop = { listProjectDir: async (_project, rel) => tree[rel] ?? [] };
+  dom.window.cactuscodeDesktop = { listProjectDir: async (_project, rel) => tree[rel] ?? [] };
   const opened = [];
   const Icon = () => React.createElement('span');
   const root = createRoot(document.getElementById('root'));
@@ -157,7 +157,7 @@ test('a server window offers no Reveal in Explorer for its project root, which l
     expose: ['navigator', 'Element', 'HTMLElement', 'Node'],
   });
   const revealed = [];
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     connection: { id: 'h1', kind: 'ssh', name: 'srv' },
     listProjectDir: async () => [],
     openProjectInExplorer: async (project) => void revealed.push(project),

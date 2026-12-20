@@ -1,4 +1,4 @@
-// The core page server (native/core/crates/mixdog-workspace/src/pageserver) is the one page server; the visualize
+// The core page server (native/core/crates/cactuscode-workspace/src/pageserver) is the one page server; the visualize
 // tests run without a core, so coreLocalPages() is given these answers instead: a lease URL of the server's shape and
 // the asset mime by extension, hidden segments refused below the page's own folder chain.
 import { randomBytes } from 'node:crypto';

@@ -21,9 +21,9 @@ const HEAP_FLAG = /^--(?:max-old-space-size|max-semi-space-size)=\d+$/;
 // An argument costs its own characters plus the separator and its quotes.
 const argCost = (arg) => arg.length + 3;
 
-const TEST_LOG_PREFIX = 'mixdog-test-output-';
-const TEST_FAILURES_PREFIX = 'mixdog-test-failures-';
-const TEST_SCRATCH_PREFIX = 'mixdog-test-scratch-';
+const TEST_LOG_PREFIX = 'cactuscode-test-output-';
+const TEST_FAILURES_PREFIX = 'cactuscode-test-failures-';
+const TEST_SCRATCH_PREFIX = 'cactuscode-test-scratch-';
 export const RUNNER_TEMP_PREFIXES = [TEST_LOG_PREFIX, TEST_FAILURES_PREFIX, TEST_SCRATCH_PREFIX];
 // Printed first by every run; the local gate finds a dead unit's log by it.
 export const FULL_LOG_LABEL = 'Full test log: ';
@@ -97,7 +97,7 @@ export function durationQueues(fileArgs, durations, slots) {
 }
 
 // Per invoking package, the time of each file's last run (scripts/lib/test-timing-reporter.mjs).
-const DURATIONS_STORE = join('node_modules', '.cache', 'mixdog-test-durations.json');
+const DURATIONS_STORE = join('node_modules', '.cache', 'cactuscode-test-durations.json');
 
 // Only a queue balance hint: a store another run is writing, or one damaged, orders nothing.
 async function readDurations() {
@@ -141,19 +141,19 @@ const positiveInt = (value) => {
 };
 
 // `node --test` defaults to availableParallelism()-1 file processes. Precedence:
-// an explicit --test-concurrency flag, then MIXDOG_TEST_CONCURRENCY; with
+// an explicit --test-concurrency flag, then CACTUSCODE_TEST_CONCURRENCY; with
 // neither, Node's default (cores-1) stands. Returns the flag to add, or null.
 export function testConcurrencyArg(nodeArgs, env = process.env) {
   if (nodeArgs.some(concurrencyFlag)) return null;
-  const explicit = positiveInt(env.MIXDOG_TEST_CONCURRENCY);
+  const explicit = positiveInt(env.CACTUSCODE_TEST_CONCURRENCY);
   return explicit ? `--test-concurrency=${explicit}` : null;
 }
 
-// A --test-timeout flag wins, then MIXDOG_TEST_TIMEOUT_MS (0 turns the bound off), then the
+// A --test-timeout flag wins, then CACTUSCODE_TEST_TIMEOUT_MS (0 turns the bound off), then the
 // caller's default. Returns the flag to add, or null.
 export function testTimeoutArg(nodeArgs, env = process.env, defaultMs = DEFAULT_TEST_TIMEOUT_MS) {
   if (nodeArgs.some((arg) => arg === '--test-timeout' || arg.startsWith('--test-timeout='))) return null;
-  const raw = env.MIXDOG_TEST_TIMEOUT_MS;
+  const raw = env.CACTUSCODE_TEST_TIMEOUT_MS;
   if (raw !== undefined && String(raw).trim() === '0') return null;
   const ms = positiveInt(raw) ?? defaultMs;
   return ms ? `--test-timeout=${ms}` : null;
@@ -186,18 +186,18 @@ export function testIsolationEnv(scratchDir) {
     TEMP: scratchDir,
     TMP: scratchDir,
     TMPDIR: scratchDir,
-    MIXDOG_TEST_FRESH_TMP: '1',
-    // A fixture must never write into the signed-in app's data (~/.mixdog):
+    CACTUSCODE_TEST_FRESH_TMP: '1',
+    // A fixture must never write into the signed-in app's data (~/.cactuscode):
     // schedule/webhook logs, design-library bindings and the like resolve the
     // default data dir. The desktop preload already does this per process.
-    MIXDOG_DATA_DIR: join(scratchDir, 'data'),
-    // Config writes back the data dir up beside the home (~/.mixdog/backups),
+    CACTUSCODE_DATA_DIR: join(scratchDir, 'data'),
+    // Config writes back the data dir up beside the home (~/.cactuscode/backups),
     // not inside it, so the private data dir alone leaves them in the real one.
-    MIXDOG_USER_DATA_BACKUP_ROOT: join(scratchDir, 'backups'),
+    CACTUSCODE_USER_DATA_BACKUP_ROOT: join(scratchDir, 'backups'),
     // Any session a test composes would otherwise read the real home's
     // AGENTS.md / CLAUDE.md whenever the stored setting is on; tests that
     // exercise the feature clear this and pass their own home.
-    MIXDOG_BOOT_INSTRUCTION_FILES: '0',
+    CACTUSCODE_BOOT_INSTRUCTION_FILES: '0',
   };
 }
 
@@ -214,7 +214,7 @@ export function explicitFilesTimeoutMs(fileArgs) {
 }
 
 // A batch that has not exited by then is killed with its process tree and
-// fails the run; MIXDOG_TEST_BATCH_TIMEOUT_MS overrides the default.
+// fails the run; CACTUSCODE_TEST_BATCH_TIMEOUT_MS overrides the default.
 const DEFAULT_BATCH_TIMEOUT_MS = 60 * 60 * 1000;
 const minutes = (ms) => Number((ms / 60_000).toFixed(2));
 
@@ -693,13 +693,13 @@ function batchSpawnSettings(
   // Node 24's test runner drops V8 flags from each test process's execArgv; the environment still reaches it.
   const heapOptions = nodeArgs.filter((arg) => HEAP_FLAG.test(arg));
   const nodeOptions = [process.env.NODE_OPTIONS, ...heapOptions].filter(Boolean).join(' ');
-  const { MIXDOG_GATE_BUNDLE_CACHE_DIR: gateBundles, ...inherited } = process.env;
+  const { CACTUSCODE_GATE_BUNDLE_CACHE_DIR: gateBundles, ...inherited } = process.env;
   const childEnv = (recordsPath) => ({
     ...inherited,
     ...testIsolationEnv(scratchDir),
-    MIXDOG_TEST_OOXML_CACHE_DIR: process.env.MIXDOG_TEST_OOXML_CACHE_DIR || join(scratchDir, 'ooxml-cache'),
+    CACTUSCODE_TEST_OOXML_CACHE_DIR: process.env.CACTUSCODE_TEST_OOXML_CACHE_DIR || join(scratchDir, 'ooxml-cache'),
     // The local gate owns its shards' cache until the last shard exits. Nested runners get their own.
-    MIXDOG_TEST_BUNDLE_CACHE_DIR: gateBundles || join(scratchDir, 'bundle-cache'),
+    CACTUSCODE_TEST_BUNDLE_CACHE_DIR: gateBundles || join(scratchDir, 'bundle-cache'),
     ...poolEnv,
     [FAILURE_RECORDS_ENV]: recordsPath,
     ...(recordDurations ? { [DURATIONS_ENV]: durationsPath(recordsPath) } : {}),
@@ -710,7 +710,7 @@ function batchSpawnSettings(
     files,
     ledger: spawnLedgerPath(recordsPath),
     scratchDir: sweepScratch ? scratchDir : '',
-    timeoutMs: positiveInt(process.env.MIXDOG_TEST_BATCH_TIMEOUT_MS) ?? DEFAULT_BATCH_TIMEOUT_MS,
+    timeoutMs: positiveInt(process.env.CACTUSCODE_TEST_BATCH_TIMEOUT_MS) ?? DEFAULT_BATCH_TIMEOUT_MS,
     activePids,
     isInterrupted,
   });
@@ -741,7 +741,7 @@ async function executeRun(
     { argBudget, testTimeoutMs, durations },
     logPath
   );
-  const coverageDir = coverage ? await mkdtemp(join(tmpdir(), 'mixdog-v8-coverage-')) : '';
+  const coverageDir = coverage ? await mkdtemp(join(tmpdir(), 'cactuscode-v8-coverage-')) : '';
   if (isInterrupted()) {
     if (coverageDir) await rm(coverageDir, { recursive: true, force: true });
     return 1;

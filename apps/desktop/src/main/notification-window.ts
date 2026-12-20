@@ -46,7 +46,7 @@ export function raiseDesktopWindow(window: RaisableWindow | null, platform = pro
   return true;
 }
 
-/** What asked for the session: a notification click, or a `mixdog://session/<id>` link the OS
+/** What asked for the session: a notification click, or a `cactuscode://session/<id>` link the OS
  *  handed over (the renderer tells the user when a link names a session this PC lacks). */
 export type SessionOpenSource = 'notification' | 'link';
 

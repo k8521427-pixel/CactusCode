@@ -1,6 +1,6 @@
 name: Linux arm64 push check
 
-# The whole core workspace's tests on Linux arm64 after every push to main, on the project's own machine (mixdog-a1).
+# The whole core workspace's tests on Linux arm64 after every push to main, on the project's own machine (cactuscode-a1).
 # Its build folder stays between runs, so a push compiles what it changed and nothing else; the Release Gate's Linux
 # jobs start from a restored dependency cache and compile the workspace every time. Not a required check: the Release
 # Gate stays the proof a release takes.
@@ -25,8 +25,8 @@ permissions:
 jobs:
   core:
     # A self-hosted machine runs what the repository's own pushes ask for, never a fork's.
-    if: github.repository == 'tribgames/mixdog'
-    runs-on: [self-hosted, mixdog-a1]
+    if: github.repository == 'k8521427-pixel/CactusCode'
+    runs-on: [self-hosted, cactuscode-a1]
     timeout-minutes: 120
     defaults:
       run:
@@ -37,12 +37,12 @@ jobs:
       # Linux arm64 still links with GNU ld by default, one thread for each of the core's large test binaries (measured on
       # this machine: over four minutes for one of them); mold links them in parallel.
       CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_RUSTFLAGS: -C link-arg=-fuse-ld=mold
-      GIT_AUTHOR_NAME: mixdog-test
-      GIT_AUTHOR_EMAIL: mixdog-test@example.invalid
-      GIT_COMMITTER_NAME: mixdog-test
-      GIT_COMMITTER_EMAIL: mixdog-test@example.invalid
-      MIXDOG_SKIP_USER_DATA_BACKUP: "1"
-      MIXDOG_TEST_ELIDE_SYNCS: "1"
+      GIT_AUTHOR_NAME: cactuscode-test
+      GIT_AUTHOR_EMAIL: cactuscode-test@example.invalid
+      GIT_COMMITTER_NAME: cactuscode-test
+      GIT_COMMITTER_EMAIL: cactuscode-test@example.invalid
+      CACTUSCODE_SKIP_USER_DATA_BACKUP: "1"
+      CACTUSCODE_TEST_ELIDE_SYNCS: "1"
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
@@ -69,7 +69,7 @@ jobs:
           printf '%s  %s\n' 3e35e8f6913af92558ba09d7155f74e35dd1f0024ef3cd891637433ae4eacbdd "$tmp/nextest.tar.gz" | sha256sum -c -
           mkdir -p "$dest"
           tar -xzf "$tmp/nextest.tar.gz" -C "$dest" cargo-nextest
-      # As the gate's test legs: mixdog-office's pptx_script.rs passes by returning early without these packages.
+      # As the gate's test legs: cactuscode-office's pptx_script.rs passes by returning early without these packages.
       - name: Install the packages the tests read (pptxgenjs, jszip and @napi-rs/canvas, without scripts)
         run: |
           node scripts/ci/lock-subset.mjs ci-node-subset pptxgenjs jszip @napi-rs/canvas
@@ -87,7 +87,7 @@ jobs:
       - name: Run the tests
         working-directory: native/core
         env:
-          MIXDOG_TEST_OTHER_VOLUME: ${{ runner.temp }}
+          CACTUSCODE_TEST_OTHER_VOLUME: ${{ runner.temp }}
         run: >-
           cargo nextest run
           --binaries-metadata "$CARGO_TARGET_DIR/nextest/binaries-metadata.json"

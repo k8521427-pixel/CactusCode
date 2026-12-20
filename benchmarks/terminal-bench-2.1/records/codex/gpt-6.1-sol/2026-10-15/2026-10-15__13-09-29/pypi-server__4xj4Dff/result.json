@@ -2,7 +2,7 @@
     "id": "d065cdec-bcc8-4a18-8c6c-97cd68a03607",
     "task_name": "terminal-bench/pypi-server",
     "trial_name": "pypi-server__4xj4Dff",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-codex-sol61-xhigh-full/2026-10-15__13-09-29/pypi-server__4xj4Dff",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-codex-sol61-xhigh-full/2026-10-15__13-09-29/pypi-server__4xj4Dff",
     "task_id": {
         "org": "terminal-bench",
         "name": "pypi-server",

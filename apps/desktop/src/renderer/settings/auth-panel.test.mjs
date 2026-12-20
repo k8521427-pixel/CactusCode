@@ -169,7 +169,7 @@ test('with no logins: primary Import, an import hint, no switch or search, setti
   assert.equal(doc.querySelector('.auth-search'), null);
   assert.equal(doc.querySelector('.auth-clear-all'), null);
   assert.match(doc.querySelector('.settings-empty').textContent, /Chrome/);
-  assert.equal(doc.querySelectorAll('.mixdog-settings__row').length, 3, 'the toggles remain');
+  assert.equal(doc.querySelectorAll('.cactuscode-settings__row').length, 3, 'the toggles remain');
 });
 
 test('a failed first settings read hides the toggles and site permissions until an announcement reads them', async (t) => {
@@ -187,7 +187,7 @@ test('a failed first settings read hides the toggles and site permissions until 
   };
   const dom = await mount(t, api);
   const doc = dom.window.document;
-  assert.equal(doc.querySelectorAll('.mixdog-settings__row').length, 0, 'unknown toggles are not shown off');
+  assert.equal(doc.querySelectorAll('.cactuscode-settings__row').length, 0, 'unknown toggles are not shown off');
   assert.ok(!doc.body.textContent.includes('Site permissions'));
   read = async () => ({ saveChatLogins: false, browserPermissions: { defaults, sites: [] } });
   await act(async () => {
@@ -307,7 +307,7 @@ test('with logins Import is not primary, and the text button opens the clear-all
   const dom = await mount(t, api);
   const doc = dom.window.document;
   assert.ok(!doc.querySelector('.auth-tools button').classList.contains('primary'));
-  assert.equal(doc.querySelectorAll('.mixdog-settings__row').length, 3);
+  assert.equal(doc.querySelectorAll('.cactuscode-settings__row').length, 3);
   await act(async () => doc.querySelector('.auth-clear-all').click());
   await settle();
   assert.ok(doc.body.textContent.includes('Clear all saved logins?'), 'the existing confirm opens');

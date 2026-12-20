@@ -21,7 +21,7 @@ async function serverMediaEntry(api: MediaOpenApi, assetId: string) {
   if (file?.available !== true || typeof file.path !== 'string' || !file.path) {
     throw new Error(t("Couldn't read media file."));
   }
-  const [entry] = (await window.mixdogDesktop?.resolveLocalPaths?.([file.path])) ?? [];
+  const [entry] = (await window.cactuscodeDesktop?.resolveLocalPaths?.([file.path])) ?? [];
   if (!entry?.projectPath || !entry.relPath) throw new Error(t("Couldn't read media file."));
   return { path: file.path, project: entry.projectPath, rel: entry.relPath, accessToken: entry.accessToken };
 }
@@ -97,7 +97,7 @@ export function createStudioMediaActions({
   setError: (notice: ScreenNotice) => void;
   setHoverId: (id: string) => void;
 }) {
-  /** Original bytes: the byte lane (`mixdog-media://` on desktop, encrypted
+  /** Original bytes: the byte lane (`cactuscode-media://` on desktop, encrypted
    *  HTTP on a paired device) whenever it answers; only images may fall back
    *  to inline RPC because whole clips can exceed the core WebSocket cap.
    *  A playback codec error marks `assetUrl` broken, so fall back to the direct

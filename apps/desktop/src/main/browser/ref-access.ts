@@ -17,7 +17,7 @@ export interface BrowserRefAccessHost {
 /** Page-context prelude that binds `element` to one observed ref through the
  *  page-side ref table, and refuses a ref whose element left the document. */
 export function browserRefElementSource(ref: string): string {
-  return `const record = window.__mixdogAgentSnapshot?.refs?.get(${JSON.stringify(ref)});
+  return `const record = window.__cactuscodeAgentSnapshot?.refs?.get(${JSON.stringify(ref)});
       const element = record?.element || record;
       if (!element?.isConnected) throw new Error('stale ref');`;
 }
@@ -79,7 +79,7 @@ export function createBrowserRefAccess(host: BrowserRefAccessHost) {
       const check = await callRef<{ connected: boolean; key: string }>(
         guest,
         ref,
-        "function() { const reg = typeof globalThis !== 'undefined' && globalThis[Symbol.for('mixdog.approval.nodes')]; return { connected: Boolean(this && this.isConnected), key: (this && this.isConnected && reg && reg.ids && reg.ids.get(this)) || '' }; }",
+        "function() { const reg = typeof globalThis !== 'undefined' && globalThis[Symbol.for('cactuscode.approval.nodes')]; return { connected: Boolean(this && this.isConnected), key: (this && this.isConnected && reg && reg.ids && reg.ids.get(this)) || '' }; }",
         [],
         signal
       );

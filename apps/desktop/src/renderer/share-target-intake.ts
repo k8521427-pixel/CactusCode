@@ -8,8 +8,8 @@ import { useEffect, useRef } from 'react';
 
 /** Mirrors public/sw.js. A worker is a standalone script that cannot import
  *  renderer modules, so both carry these names and a test asserts they agree. */
-export const SHARE_CACHE_NAME = 'mixdog-share-v1';
-export const SHARE_ENTRY_PREFIX = '/__mixdog-share__/';
+export const SHARE_CACHE_NAME = 'cactuscode-share-v1';
+export const SHARE_ENTRY_PREFIX = '/__cactuscode-share__/';
 export const SHARE_INDEX_NAME = 'index.json';
 export const SHARE_CLAIM_PARAM = 'shared';
 export const MAX_SHARED_FILES = 8;

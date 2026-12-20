@@ -23,7 +23,7 @@ class WindowFixture extends EventEmitter {
             this.finishScript = resolve;
           });
         if (this.isDestroyed()) throw new Error('fixture renderer is closed');
-        if (script.includes('window.mixdogAgentCursor(')) this.rendered = true;
+        if (script.includes('window.cactuscodeAgentCursor(')) this.rendered = true;
         return { handler: true, ring: true, opacity: 1 };
       },
     });

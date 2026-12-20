@@ -177,7 +177,7 @@ export function StudioSearchSuggestions({ html }: { html: string }) {
         const link = event.nativeEvent.composedPath().find((target) => target instanceof HTMLAnchorElement);
         if (!(link instanceof HTMLAnchorElement)) return;
         event.preventDefault();
-        if (link.protocol === 'https:') void window.mixdogDesktop?.openExternal?.(link.href).catch(() => undefined);
+        if (link.protocol === 'https:') void window.cactuscodeDesktop?.openExternal?.(link.href).catch(() => undefined);
       }}
     />
   );

@@ -219,7 +219,7 @@ test('platform exclusion follows the package own os/cpu/libc, plus exact names, 
 test('the closure of an installed tree is found as Node resolves it, nested copies included', () => {
   const modules = join(makeTempDirSync('closure'), 'node_modules');
   const pkg = (dir, manifest) => write(modules, `${dir}/package.json`, JSON.stringify(manifest));
-  pkg('mixdog', {});
+  pkg('cactuscode', {});
   pkg('a', {
     dependencies: { b: '1' },
     optionalDependencies: { 'a-linux-x64': '1', 'a-win32-x64': '1' },

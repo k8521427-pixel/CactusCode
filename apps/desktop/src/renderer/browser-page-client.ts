@@ -39,7 +39,7 @@ export interface BrowserPageElement extends HTMLDivElement {
 }
 
 export function createBrowserPageClient(options: {
-  api: Pick<NonNullable<Window['mixdogDesktop']>, 'browserPageFrame' | 'browserPageControl' | 'browserPageMetadata'>;
+  api: Pick<NonNullable<Window['cactuscodeDesktop']>, 'browserPageFrame' | 'browserPageControl' | 'browserPageMetadata'>;
   sessionId: string;
   canvasId?: string;
   /** The page draws itself natively: read its facts, never its pixels. */

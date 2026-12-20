@@ -2,7 +2,7 @@
 // nothing to announce, so it only records the current version.
 import { compareSemver } from '../../shared/core-src/runtime/shared/semver.mjs';
 
-export const SEEN_VERSION_KEY = 'mixdog.desktop.whats-new-seen-version';
+export const SEEN_VERSION_KEY = 'cactuscode.desktop.whats-new-seen-version';
 
 type VersionStorage = Pick<Storage, 'getItem' | 'setItem'>;
 
@@ -70,7 +70,7 @@ export function reportWhatsNew(
   try {
     const error = detail?.error;
     const errorName = error instanceof Error ? error.name : 'Error';
-    window.mixdogDesktop?.rendererDiagnostic?.({
+    window.cactuscodeDesktop?.rendererDiagnostic?.({
       kind: 'whats-new',
       event,
       version,

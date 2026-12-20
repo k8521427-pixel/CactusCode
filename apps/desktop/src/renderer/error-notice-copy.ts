@@ -24,10 +24,10 @@ const TOOL_SURFACE_HEADLINES = new Map<string, () => string>([
 
 const TOOL_SURFACE_REMEDIES = new Map<string, () => string>([
   [
-    'Lower the configured headroom (compaction.reservedTokens or MIXDOG_AGENT_COMPACT_RESERVED_TOKENS), or use a model with a larger context window.',
+    'Lower the configured headroom (compaction.reservedTokens or CACTUSCODE_AGENT_COMPACT_RESERVED_TOKENS), or use a model with a larger context window.',
     () =>
       t(
-        'Lower the configured headroom (compaction.reservedTokens or MIXDOG_AGENT_COMPACT_RESERVED_TOKENS), or use a model with a larger context window.'
+        'Lower the configured headroom (compaction.reservedTokens or CACTUSCODE_AGENT_COMPACT_RESERVED_TOKENS), or use a model with a larger context window.'
       ),
   ],
   [

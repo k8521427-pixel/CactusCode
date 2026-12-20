@@ -16,7 +16,7 @@ internal class FixtureApp : Application
     {
         var editor = new TextBox { Text = "fixture", AcceptsReturn = true };
         AutomationProperties.SetName(editor, "Fixture editor");
-        window = new Window { Title = "Mixdog WinUI3 Reliability Fixture", Content = editor };
+        window = new Window { Title = "CactusCode WinUI3 Reliability Fixture", Content = editor };
         var lifetime = window.DispatcherQueue.CreateTimer();
         lifetime.Interval = TimeSpan.FromMinutes(3);
         lifetime.IsRepeating = false;

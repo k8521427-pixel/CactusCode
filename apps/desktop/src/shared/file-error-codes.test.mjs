@@ -26,9 +26,9 @@ test('other errors and ordinary results are not mistaken for envelopes', () => {
     'text',
     {},
     { code: 'ENOENT', message: 'x' },
-    [{ __mixdogIpcError: 1 }],
-    { __mixdogIpcError: null },
-    { __mixdogIpcError: undefined },
+    [{ __cactuscodeIpcError: 1 }],
+    { __cactuscodeIpcError: null },
+    { __cactuscodeIpcError: undefined },
   ]) {
     assert.equal(ipcErrorFromEnvelope(result), null);
   }

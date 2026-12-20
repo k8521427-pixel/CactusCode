@@ -191,7 +191,7 @@ impl IceTransport {
         self.agent.add_local_candidate(c)
     }
 
-    /// mixdog
+    /// cactuscode
     pub(crate) fn remove_local_relay_candidate(
         &mut self,
         now: std::time::Instant,

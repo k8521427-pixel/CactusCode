@@ -16,10 +16,10 @@
 // importer against a fetched upstream checkout), mobile-scripts (Python
 // unittest). Without --changed-since, every check and leg always runs. With
 // --changed-since <ref>, each test lane narrows via scripts/test.mjs (partial
-// preflight; never touches .git/mixdog-gate-passes.json). Run
+// preflight; never touches .git/cactuscode-gate-passes.json). Run
 // `npm ci` (root and apps/desktop) first.
 // Usage: npm run gate:local [-- --test-concurrency=<workers>] [--changed-since <ref>]
-// (MIXDOG_TEST_CONCURRENCY also sets the pool size; default: half the cores, at most 8).
+// (CACTUSCODE_TEST_CONCURRENCY also sets the pool size; default: half the cores, at most 8).
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -96,8 +96,8 @@ for (const check of ['node scripts/check-changelog-locales.mjs', 'node scripts/c
   }
 }
 
-const LOG_PREFIX = 'mixdog-gate-local-';
-const RESOURCE_PREFIX = 'mixdog-gate-resources-';
+const LOG_PREFIX = 'cactuscode-gate-local-';
+const RESOURCE_PREFIX = 'cactuscode-gate-resources-';
 pruneStaleTempDirs([LOG_PREFIX, RESOURCE_PREFIX]);
 const logDir = fs.mkdtempSync(path.join(os.tmpdir(), LOG_PREFIX));
 const resourceDir = fs.mkdtempSync(path.join(os.tmpdir(), RESOURCE_PREFIX));
@@ -107,7 +107,7 @@ const commonDir = spawnSync('git', ['rev-parse', '--path-format=absolute', '--gi
   encoding: 'utf8',
 });
 const gitCommonDir = commonDir.status === 0 ? commonDir.stdout.trim() : null;
-const historyPath = gitCommonDir ? path.join(gitCommonDir, 'mixdog-gate-timings.json') : null;
+const historyPath = gitCommonDir ? path.join(gitCommonDir, 'cactuscode-gate-timings.json') : null;
 if (!historyPath) console.warn(`[gate:local] warning: no git common dir, timings not kept: ${commonDir.stderr}`);
 const history = historyPath ? readTimingHistory(historyPath) : {};
 const measured = {};
@@ -193,7 +193,7 @@ const laneNames = [...laneCounts.keys()];
 const laneLog = (name) => path.join(logDir, `${name}.log`);
 
 // Every unit is one worker: a shard runs its files one at a time.
-const env = { ...process.env, MIXDOG_TEST_CONCURRENCY: '1', MIXDOG_TEST_OOXML_CACHE_DIR: resourceDir };
+const env = { ...process.env, CACTUSCODE_TEST_CONCURRENCY: '1', CACTUSCODE_TEST_OOXML_CACHE_DIR: resourceDir };
 function run(command, args, options, fd) {
   return new Promise((resolve) => {
     const child = spawn(command, args, { env, ...options, windowsHide: true, stdio: ['ignore', fd, fd] });
@@ -271,7 +271,7 @@ async function runShard(unit, fd) {
     [...args, ...unit.files],
     {
       cwd: lane.dir,
-      env: { ...env, MIXDOG_GATE_BUNDLE_CACHE_DIR: path.join(resourceDir, 'bundle-cache') },
+      env: { ...env, CACTUSCODE_GATE_BUNDLE_CACHE_DIR: path.join(resourceDir, 'bundle-cache') },
     },
     fd
   );

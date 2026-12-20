@@ -25,7 +25,7 @@ const EXCLUDED_CREDENTIALS = [
   'exclude-azure-developer-cli-credential',
   'exclude-interactive-browser-credential',
 ];
-const WIN_ASSET = 'mixdog-runtime-win32-x64-pg16.4-pgvector0.8.2.tar.gz';
+const WIN_ASSET = 'cactuscode-runtime-win32-x64-pg16.4-pgvector0.8.2.tar.gz';
 
 const readText = (rel) => readFileSync(new URL(rel, import.meta.url), 'utf8');
 const loadWorkflow = (name) => parse(readText(`../../.github/workflows/${name}`));
@@ -235,11 +235,11 @@ test('Windows runtime scripts pin publisher identity, fail closed, and keep loca
 
   assert.equal(
     extractRequired(signScript, /\[string\]\$ExpectedSubject\s*=\s*'([^']+)'/, 'subject'),
-    desktop.jobs.prepare.env.MIXDOG_SECURE_DESKTOP_SIGNER_SUBJECT
+    desktop.jobs.prepare.env.CACTUSCODE_SECURE_DESKTOP_SIGNER_SUBJECT
   );
   assert.equal(
     extractRequired(signScript, /\[string\]\$ExpectedProfileEku\s*=\s*'([^']+)'/, 'profile EKU'),
-    desktop.jobs.prepare.env.MIXDOG_SECURE_DESKTOP_SIGNER_EKU
+    desktop.jobs.prepare.env.CACTUSCODE_SECURE_DESKTOP_SIGNER_EKU
   );
   for (const pattern of [
     /Get-AuthenticodeSignature\s+-LiteralPath/,
@@ -250,8 +250,8 @@ test('Windows runtime scripts pin publisher identity, fail closed, and keep loca
     /1\.3\.6\.1\.5\.5\.7\.3\.3/,
     /X509EnhancedKeyUsageExtension/,
     /Assert-NoReparsePoint/,
-    /Assert-MixdogWindowsPgRuntime/,
-    /Write-MixdogWindowsRuntimeArchive/,
+    /Assert-CactusCodeWindowsPgRuntime/,
+    /Write-CactusCodeWindowsRuntimeArchive/,
   ]) {
     assert.match(signScript, pattern);
   }
@@ -261,7 +261,7 @@ test('Windows runtime scripts pin publisher identity, fail closed, and keep loca
   );
 
   const verifyPos = smokeScript.search(/sign-runtime-windows\.ps1['"]?\)\s+-Mode\s+Verify\s+-FilePath/);
-  const layoutPos = smokeScript.search(/Assert-MixdogWindowsPgRuntime/);
+  const layoutPos = smokeScript.search(/Assert-CactusCodeWindowsPgRuntime/);
   const postgresPos = smokeScript.search(/postgres\.exe/);
   assert.ok(verifyPos >= 0 && verifyPos < postgresPos);
   assert.ok(layoutPos >= 0 && layoutPos < postgresPos);
@@ -270,6 +270,6 @@ test('Windows runtime scripts pin publisher identity, fail closed, and keep loca
 
   assert.match(buildScript, /\[switch\]\$Fresh/);
   assert.match(buildScript, /if\s*\(-not\s+\$Fresh\s+-and\s+\(Test-Path\s+-LiteralPath\s+\$VectorDllBuilt\)\)/);
-  assert.match(buildScript, /Write-MixdogWindowsRuntimeArchive/);
+  assert.match(buildScript, /Write-CactusCodeWindowsRuntimeArchive/);
   assert.doesNotMatch(buildScript, /AZURE_|Invoke-TrustedSigning|Invoke-ArtifactSigning|sign-runtime-windows\.ps1/);
 });

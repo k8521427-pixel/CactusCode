@@ -5,7 +5,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'Element', 'Node', 'navigator', 'FileReader', 'MutationObserver'],
 });
 window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
@@ -223,7 +223,7 @@ test('an attached picture dragged out of the slots is removed on letting go, and
 });
 
 test('what leaves the app lands as a file: a picture or picked clip by its bytes, a work by its original', () => {
-  const lane = (id) => `mixdog-media://asset/${id}?variant=original`;
+  const lane = (id) => `cactuscode-media://asset/${id}?variant=original`;
   const still = picture('cGljdHVyZQ==');
   still.url = 'data:image/png;base64,cGljdHVyZQ==';
   assert.equal(
@@ -239,12 +239,12 @@ test('what leaves the app lands as a file: a picture or picked clip by its bytes
   const work = { kind: 'video', mime: 'video/mp4', name: 'Harbor', assetId: 'abcdef12' };
   assert.equal(
     studioDragOut({ from: 'slot', target: { kind: 'video', index: 0 }, item: { kind: 'video', item: work } }, lane),
-    'video/mp4:mixdog-abcdef12.mp4:mixdog-media://asset/abcdef12?variant=original'
+    'video/mp4:cactuscode-abcdef12.mp4:cactuscode-media://asset/abcdef12?variant=original'
   );
   const asset = { id: 'fedcba98', kind: 'audio', mime: 'audio/mpeg', prompt: 'theme' };
   assert.equal(
     studioDragOut({ from: 'asset', asset }, lane),
-    'audio/mpeg:mixdog-fedcba98.mp3:mixdog-media://asset/fedcba98?variant=original'
+    'audio/mpeg:cactuscode-fedcba98.mp3:cactuscode-media://asset/fedcba98?variant=original'
   );
   assert.equal(
     studioDragOut({ from: 'asset', asset }, () => ''),
@@ -428,7 +428,7 @@ test('files whose kind shows only once dropped can be aimed at a slot', async (t
   assert.ok(emptySlot(host, 'Last frame').closest('[data-target]'), 'the slot lights as taking it');
   await fire(emptySlot(host, 'Last frame'), 'drop', untyped);
 
-  const projectFiles = transfer({ types: ['application/x-mixdog-project-paths'] });
+  const projectFiles = transfer({ types: ['application/x-cactuscode-project-paths'] });
   await fire(slotOf(host, 'First frame'), 'dragover', projectFiles);
   await fire(slotOf(host, 'First frame'), 'drop', projectFiles);
   assert.deepEqual(calls.files, [
@@ -779,13 +779,13 @@ test('an item dragged out leaves from wherever it sits now, and nothing else doe
 });
 
 test('every attached clip opens a menu: a picked one opens in the app, a work offers its own items', async (t) => {
-  const desktop = window.mixdogDesktop;
-  window.mixdogDesktop = {
+  const desktop = window.cactuscodeDesktop;
+  window.cactuscodeDesktop = {
     ...desktop,
     stageAttachmentFile: async (_url, name) => ({ projectPath: 'C:/staged', relPath: name }),
   };
   t.after(() => {
-    window.mixdogDesktop = desktop;
+    window.cactuscodeDesktop = desktop;
   });
   const opened = [];
   const picked = { kind: 'video', mime: 'video/webm;codecs=vp9', name: '', base64: 'AA==' };

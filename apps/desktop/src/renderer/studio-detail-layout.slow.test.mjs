@@ -240,7 +240,7 @@ test('Studio detail keeps media, rail and actions in frame on every surface size
     await page.setViewport({ width: surface.width, height: surface.height });
     await page.evaluate(({ mobile, top }) => {
       const root = document.documentElement;
-      root.toggleAttribute('data-mixdog-mobile-tabs', Boolean(mobile));
+      root.toggleAttribute('data-cactuscode-mobile-tabs', Boolean(mobile));
       root.style.setProperty('--harness-top', `${top || 0}px`);
     }, surface);
     for (const promptOpen of [false, true]) {

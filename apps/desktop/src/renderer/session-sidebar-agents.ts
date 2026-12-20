@@ -30,8 +30,8 @@ export function useSidebarAgents(
   needsUserSessionIds?: ReadonlySet<string>,
   askingSessionIds?: ReadonlySet<string>
 ) {
-  const { values } = useSidebarReferences(window.mixdogDesktop, AGENT_KEYS, active);
-  const mixyCreated = useMixyCreated(window.mixdogDesktop, active);
+  const { values } = useSidebarReferences(window.cactuscodeDesktop, AGENT_KEYS, active);
+  const mixyCreated = useMixyCreated(window.cactuscodeDesktop, active);
   const hidden = useSidebarHiddenBots();
   const order = useBotOrder(); // the Bots page's order, shared through the host
   const contacts = useMemo(
@@ -63,7 +63,7 @@ export function useSidebarAgents(
   const openAgent = useStableEvent(async (contact: AgentContact): Promise<string> => {
     try {
       const sessionId =
-        contact.session?.id ?? (await window.mixdogDesktop?.openAgentHome?.(contact.agentId))?.sessionId ?? '';
+        contact.session?.id ?? (await window.cactuscodeDesktop?.openAgentHome?.(contact.agentId))?.sessionId ?? '';
       if (sessionId) onOpenAgent?.(sessionId, contact.name);
       return sessionId;
     } catch (error) {

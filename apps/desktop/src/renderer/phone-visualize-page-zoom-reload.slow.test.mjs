@@ -10,7 +10,7 @@ const HARNESS = `
   import { createRoot } from 'react-dom/client';
   import { VisualizePane } from './VisualizePane';
   import { applyVisualizeEvent } from './visualize-store';
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     visualizeCommand: async () => ({}),
     visualizePaneSource: async () => ({ kind: 'html', srcdoc: window.pageHtml, contentId: window.pageId }),
   };
@@ -20,8 +20,8 @@ const HARNESS = `
   const frames = () => [...document.querySelectorAll('.visualize-pane-content iframe')];
   window.addEventListener('message', (event) => {
     const data = event.data;
-    if (data && data.__mixdogVisualize === 1 && data.type === 'scrolled') window.scrolls.push({ y: data.y, height: data.height });
-    if (data && data.type === 'mixdog-preview-painted') {
+    if (data && data.__cactuscodeVisualize === 1 && data.type === 'scrolled') window.scrolls.push({ y: data.y, height: data.height });
+    if (data && data.type === 'cactuscode-preview-painted') {
       const frame = frames().find((candidate) => candidate.contentWindow === event.source);
       if (frame) frame.dataset.painted = '1';
     }
@@ -78,7 +78,7 @@ const scrollPage = (page, y) =>
       window.scrolls = [];
       document
         .querySelector(selector)
-        .contentWindow.postMessage({ __mixdogVisualize: 1, type: 'scroll-to', x: 0, y: top }, '*');
+        .contentWindow.postMessage({ __cactuscodeVisualize: 1, type: 'scroll-to', x: 0, y: top }, '*');
     },
     shownFrame,
     y

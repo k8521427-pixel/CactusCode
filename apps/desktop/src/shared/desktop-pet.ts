@@ -236,30 +236,30 @@ export interface DesktopPetDrag {
  *  kept apart so the two sandboxed preloads share no chunk. */
 export const DESKTOP_PET_IPC = {
   /** app → main: Mixy's chat state. */
-  publish: 'mixdog-pet:publish',
+  publish: 'cactuscode-pet:publish',
   /** app → main: the focused pane's composer card (DesktopPetRect | null). */
-  composer: 'mixdog-pet:composer',
+  composer: 'cactuscode-pet:composer',
   /** app → main: the chat look (DesktopPetTheme). */
-  theme: 'mixdog-pet:theme',
+  theme: 'cactuscode-pet:theme',
   /** app → main: the app's open floating layers (DesktopPetLayers): a
    *  backdrop modal hides the pet, menus, popovers and tooltips cut it. */
-  layers: 'mixdog-pet:layers',
+  layers: 'cactuscode-pet:layers',
   /** app → main: the representative bot exists (boolean). Without it the
    *  overlay does not appear, whatever the setting says. */
-  available: 'mixdog-pet:available',
+  available: 'cactuscode-pet:available',
   /** app → main (invoke): the setting. */
-  getConfig: 'mixdog-pet:get-config',
-  setEnabled: 'mixdog-pet:set-enabled',
-  setOption: 'mixdog-pet:set-option',
-  setScale: 'mixdog-pet:set-scale',
-  resetPosition: 'mixdog-pet:reset-position',
+  getConfig: 'cactuscode-pet:get-config',
+  setEnabled: 'cactuscode-pet:set-enabled',
+  setOption: 'cactuscode-pet:set-option',
+  setScale: 'cactuscode-pet:set-scale',
+  resetPosition: 'cactuscode-pet:reset-position',
   /** main → app: the setting changed (menu, Hide pet). */
-  config: 'mixdog-pet:config',
+  config: 'cactuscode-pet:config',
   /** main → app: the pet menu's Settings item: open Settings → Bots. */
-  openSettings: 'mixdog-pet:open-settings',
+  openSettings: 'cactuscode-pet:open-settings',
   /** main → app: where the composer-pinned bot stands (DesktopPetAppLayout,
    *  sent on change). */
-  appLayout: 'mixdog-pet:app-layout',
+  appLayout: 'cactuscode-pet:app-layout',
 } as const;
 
 /** What the app window lays out around the composer-pinned bot. */

@@ -36,7 +36,7 @@ function trialMetrics(trialDir) {
   const transcript = JSON.parse(readFileSync(join(trialDir, 'agent', 'session-transcript.json'), 'utf8'));
   let jitterSeconds = 0;
   try {
-    const bootLog = readFileSync(join(trialDir, 'agent', 'mixdog.txt'), 'utf8');
+    const bootLog = readFileSync(join(trialDir, 'agent', 'cactuscode.txt'), 'utf8');
     const jitter = bootLog.match(/\[boot-timing\] jitter=(\d+)ms/);
     if (jitter) jitterSeconds = Number(jitter[1]) / 1000;
   } catch { /* older trials have no boot log */ }

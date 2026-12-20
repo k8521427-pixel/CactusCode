@@ -95,8 +95,8 @@ export async function openSwitchPage(browser, { width = 1180, height = 820, phon
   // A real origin: stores that persist (font settings, panel state) refuse an opaque one.
   await page.setRequestInterception(true);
   page.on('request', (request) => request.respond({ contentType: 'text/html', body: PAGE }));
-  await page.goto('http://mixdog.test/');
-  if (phone) await page.evaluate(() => document.documentElement.setAttribute('data-mixdog-mobile-tabs', ''));
+  await page.goto('http://cactuscode.test/');
+  if (phone) await page.evaluate(() => document.documentElement.setAttribute('data-cactuscode-mobile-tabs', ''));
   await installAssets(page);
   await page.waitForSelector('.pane-cell', { timeout: 10_000 }).catch((error) => {
     throw new Error(`the workspace did not mount: ${errors.join('\n') || error.message}`);

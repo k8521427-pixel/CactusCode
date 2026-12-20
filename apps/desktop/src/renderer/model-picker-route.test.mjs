@@ -12,7 +12,7 @@ async function setup(run) {
     html: '<!doctype html><div id="root"></div>',
     jsdom: { url: 'about:blank' },
   });
-  globalThis.window.mixdogDesktop = {};
+  globalThis.window.cactuscodeDesktop = {};
   globalThis.CustomEvent = dom.window.CustomEvent;
   const calls = { settingsOpen: [], sidebar: [], pickerRequests: 0 };
   let router;

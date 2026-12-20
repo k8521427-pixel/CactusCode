@@ -89,10 +89,10 @@ async function mount(t, shared, overrides = {}) {
   if (!(await shared.store.readActivityRailPins())) await shared.store.updateActivityRailPins(['projects', 'sessions']);
   const { restore } = installTestDom(null, {
     html: '<!doctype html><div id="root"></div>',
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
     expose: ['navigator', 'Element', 'HTMLElement', 'Node'],
   });
-  window.localStorage.setItem('mixdog.desktop.activity-rail-pins.v1', '["projects","sessions"]');
+  window.localStorage.setItem('cactuscode.desktop.activity-rail-pins.v1', '["projects","sessions"]');
   const root = createRoot(document.getElementById('root'));
   const values = {};
   const desktop = overrides.desktop ?? shared.api('desktop');
@@ -138,7 +138,7 @@ test('only desktop seeds shared pins; both surfaces synchronize changes and reco
   assert.deepEqual(values.web.pins, []);
   shared.offline.delete('web');
   const writes = shared.calls.length;
-  await act(async () => window.dispatchEvent(new window.Event('mixdog:remote-connection-ready')));
+  await act(async () => window.dispatchEvent(new window.Event('cactuscode:remote-connection-ready')));
   assert.deepEqual(values.web.pins, ['projects', 'schedules']);
   assert.equal(shared.calls.length, writes, 'reconnect reads shared state without re-uploading a stale browser cache');
 });
@@ -196,12 +196,12 @@ test('an interrupted read stays quiet and the next connection reads the shared o
   await act(async () => interrupt());
   assert.deepEqual(toasts, []);
   web.readActivityRailPins = read;
-  await act(async () => window.dispatchEvent(new window.Event('mixdog:remote-connection-ready')));
+  await act(async () => window.dispatchEvent(new window.Event('cactuscode:remote-connection-ready')));
   assert.deepEqual(values.web.pins, ['search', 'workflows']);
 });
 
 // The phone report: a boot-time read that missed its deadline toasted
-// "Sidebar: mixdog remote call timed out." though nothing was the user's to fix.
+// "Sidebar: cactuscode remote call timed out." though nothing was the user's to fix.
 test('a timed-out read stays quiet and a timed-out save asks to check the connection', async (t) => {
   const shared = hub();
   const web = shared.api('web');
@@ -284,7 +284,7 @@ test('after an absent read a lower host revision is accepted', async (t) => {
   const values = await mount(t, shared, { web });
   assert.deepEqual(values.web.pins, ['search']);
   stored = null;
-  await act(async () => window.dispatchEvent(new window.Event('mixdog:remote-connection-ready')));
+  await act(async () => window.dispatchEvent(new window.Event('cactuscode:remote-connection-ready')));
   assert.deepEqual(values.web.pins, DEFAULT_PINS);
   await act(async () => push({ pins: ['workflows'], revision: 1 }));
   assert.deepEqual(values.web.pins, ['workflows']);

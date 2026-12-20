@@ -76,7 +76,7 @@ function quotaAnswer() {
     slots: [],
   };
 }
-// The same subscription with use from outside Mixdog, use nothing could assign,
+// The same subscription with use from outside CactusCode, use nothing could assign,
 // and two history pages: its current week, forecast to max out tomorrow, and a
 // maxed-out week across New Year, then an older maxed-out one, all at large
 // values.
@@ -164,7 +164,7 @@ function buildSurface() {
           };
           // The page has no storage, so the language arrives as the test override.
           window.useLanguage = (language, catalog) => {
-            globalThis.process.env.MIXDOG_UI_LANGUAGE = language;
+            globalThis.process.env.CACTUSCODE_UI_LANGUAGE = language;
             return initUiLanguage(async () => ({ default: catalog }));
           };
           const root = createRoot(document.getElementById("root"));
@@ -227,7 +227,7 @@ function buildSurface() {
       loader: { '.woff2': 'dataurl' },
       define: {
         'process.env.NODE_ENV': '"production"',
-        'import.meta.url': '"http://mixdog.test/assets/index.js"',
+        'import.meta.url': '"http://cactuscode.test/assets/index.js"',
       },
       plugins: [lazyChunkBoundary],
     }),
@@ -321,7 +321,7 @@ test('TOK/S, Share and every kept column fit 375px and 390px in both usage table
     for (const width of [375, 390, 1160]) {
       await page.setViewport({ width, height: 844 });
       await page.evaluate((mobile) => {
-        document.documentElement.toggleAttribute('data-mixdog-mobile-tabs', mobile);
+        document.documentElement.toggleAttribute('data-cactuscode-mobile-tabs', mobile);
       }, width < 681);
       await page.evaluate(render, arg);
       await page
@@ -620,7 +620,7 @@ test('on a phone each subscription row is exactly two lines, every figure named 
   const show = async (width) => {
     await page.setViewport({ width, height: 844 });
     await page.evaluate((mobile) => {
-      document.documentElement.toggleAttribute('data-mixdog-mobile-tabs', mobile);
+      document.documentElement.toggleAttribute('data-cactuscode-mobile-tabs', mobile);
     }, width < 681);
     await page.evaluate((value) => window.renderQuota(value), quota);
     await page.waitForFunction(
@@ -697,7 +697,7 @@ test('the open window in the history reads apart from the others on a phone and 
   for (const width of [412, 1160]) {
     await page.setViewport({ width, height: 844 });
     await page.evaluate((mobile) => {
-      document.documentElement.toggleAttribute('data-mixdog-mobile-tabs', mobile);
+      document.documentElement.toggleAttribute('data-cactuscode-mobile-tabs', mobile);
     }, width < 681);
     await page.evaluate((value) => window.renderQuota(value), quota);
     await page.waitForFunction(() => document.querySelectorAll('.quota-history-table tbody tr').length === 2, {
@@ -729,7 +729,7 @@ test('on a phone each request log row reads as its model and cost over the rest,
     const label = `at ${width}px`;
     await page.setViewport({ width, height: 844 });
     await page.evaluate((mobile) => {
-      document.documentElement.toggleAttribute('data-mixdog-mobile-tabs', mobile);
+      document.documentElement.toggleAttribute('data-cactuscode-mobile-tabs', mobile);
     }, width < 681);
     await page.evaluate(() => window.renderRequests());
     await page.waitForFunction(() => document.querySelectorAll('.request-log-table tbody tr').length >= 4, {
@@ -797,7 +797,7 @@ test('the subscription custom calendar opens inside the dialog body on a wide wi
     const label = `at ${width}px`;
     await page.setViewport({ width, height: 900 });
     await page.evaluate((mobile) => {
-      document.documentElement.toggleAttribute('data-mixdog-mobile-tabs', mobile);
+      document.documentElement.toggleAttribute('data-cactuscode-mobile-tabs', mobile);
     }, width < 681);
     await page.evaluate((value) => window.renderQuota(value), quotaAnswer());
     await page.waitForSelector('.stats-period[data-merged] .stats-period-select .mx-select-trigger:not(:disabled)', {
@@ -823,7 +823,7 @@ test('the subscription custom calendar opens inside the dialog body on a wide wi
     }
     await page.waitForSelector('.stats-custom-range', { timeout: 5000 });
     const layout = await page.evaluate(() => {
-      const body = document.querySelector('.command-surface[data-surface="stats"] .mixdog-settings__body');
+      const body = document.querySelector('.command-surface[data-surface="stats"] .cactuscode-settings__body');
       const range = document.querySelector('.stats-custom-range').getBoundingClientRect();
       const box = body.getBoundingClientRect();
       return {
@@ -845,7 +845,7 @@ test('on a phone the four summary figures stand two by two, however short they a
   const { page, errors } = await openSurface(t);
   for (const width of [320, 412, 680]) {
     await page.setViewport({ width, height: 900 });
-    await page.evaluate(() => document.documentElement.toggleAttribute('data-mixdog-mobile-tabs', true));
+    await page.evaluate(() => document.documentElement.toggleAttribute('data-cactuscode-mobile-tabs', true));
     await page.evaluate(() => window.renderStats());
     await page.waitForFunction(() => document.querySelectorAll('.stats-card > b').length === 4, { timeout: 5000 });
     const cards = await page.evaluate(() =>
@@ -883,7 +883,7 @@ test('every summary figure is a framed card, the cards share one height, and the
   for (const width of [375, 1160]) {
     await page.setViewport({ width, height: 900 });
     await page.evaluate((mobile) => {
-      document.documentElement.toggleAttribute('data-mixdog-mobile-tabs', mobile);
+      document.documentElement.toggleAttribute('data-cactuscode-mobile-tabs', mobile);
     }, width < 681);
     for (const surface of surfaces) {
       await page.evaluate(`(${surface.render})(${JSON.stringify(pacedQuotaAnswer())})`);
@@ -972,7 +972,7 @@ test('the subscription cards hold their height while loading, so the notes arriv
   for (const width of [375, 1160]) {
     await page.setViewport({ width, height: 900 });
     await page.evaluate((mobile) => {
-      document.documentElement.toggleAttribute('data-mixdog-mobile-tabs', mobile);
+      document.documentElement.toggleAttribute('data-cactuscode-mobile-tabs', mobile);
     }, width < 681);
     await page.evaluate((value) => window.renderQuota(value, true), pacedQuotaAnswer());
     await page.waitForFunction(
@@ -994,7 +994,7 @@ test('the subscription cards hold their height while loading, so the notes arriv
 test('each token usage provider keeps its separator; only the table card ends without one', async (t) => {
   const { page, errors } = await openSurface(t);
   await page.setViewport({ width: 1160, height: 900 });
-  await page.evaluate(() => document.documentElement.toggleAttribute('data-mixdog-mobile-tabs', false));
+  await page.evaluate(() => document.documentElement.toggleAttribute('data-cactuscode-mobile-tabs', false));
   await page.evaluate(() => window.renderStats());
   await page.waitForSelector('.stats-table:not(.usage-two-line) > tbody.stats-provider', { timeout: 5000 });
   // A second provider group, as a period with two providers renders it.

@@ -199,7 +199,7 @@ const webPreferences = Object.freeze({
   webviewTag: true,
 });
 
-/** The custom title-bar chrome every Mixdog window shares: the main window and
+/** The custom title-bar chrome every CactusCode window shares: the main window and
  *  the other-PC remote windows draw the same DOM band under the same native
  *  caption controls. */
 export const DESKTOP_TITLEBAR_WINDOW_OPTIONS = Object.freeze({

@@ -10,7 +10,7 @@ type DiffTheme = 'light' | 'dark';
 const readDiffTheme = (): DiffTheme =>
   window.getComputedStyle(document.documentElement).colorScheme === 'light' ? 'light' : 'dark';
 
-// Every diff on screen follows one theme read. The app writes `data-mixdog-theme` with the root's color-scheme
+// Every diff on screen follows one theme read. The app writes `data-cactuscode-theme` with the root's color-scheme
 // (desktop-theme.ts applyDesktopTheme), so only that attribute is observed, not every inline style write.
 let diffTheme: DiffTheme | null = null;
 let diffThemeObserver: MutationObserver | null = null;
@@ -26,7 +26,7 @@ function subscribeDiffTheme(listener: () => void): () => void {
       diffTheme = next;
       for (const notify of diffThemeListeners) notify();
     });
-    diffThemeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-mixdog-theme'] });
+    diffThemeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-cactuscode-theme'] });
   }
   return () => {
     diffThemeListeners.delete(listener);

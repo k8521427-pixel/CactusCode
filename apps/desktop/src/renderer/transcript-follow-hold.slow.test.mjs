@@ -30,7 +30,7 @@ const HARNESS = `
 
   const releases = [];
   const diagnostics = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async () => ({ value: null }),
     perfLog(line) { if (line.startsWith('transcript-follow-release')) releases.push(line); },
     rendererDiagnostic(record) { diagnostics.push(record); },

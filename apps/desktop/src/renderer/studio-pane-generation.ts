@@ -323,7 +323,7 @@ export function createStudioGenerationActions({
     const paths = native.length ? [] : absolutePathsForDragPayload(readFileDragPayload(transfer));
     const sources = native.length
       ? native.map((file) => async () => ({ files: [file], errors: [] as string[] }))
-      : paths.map((path) => () => localFilesFromPaths(window.mixdogDesktop, [path], 1));
+      : paths.map((path) => () => localFilesFromPaths(window.cactuscodeDesktop, [path], 1));
     const shown = studioShownAttachments(live.attachments);
     const shownContents = [...shown.references, ...shown.clips].flatMap((entry) =>
       entry.base64 ? [entry.base64] : []

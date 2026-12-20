@@ -77,7 +77,7 @@ test('Visualize with nothing opened centres its line under the header at every p
     `
       import { createRoot } from 'react-dom/client';
       import { VisualizePane } from './VisualizePane';
-      window.mixdogDesktop = { visualizeCommand: async () => ({}) };
+      window.cactuscodeDesktop = { visualizeCommand: async () => ({}) };
       createRoot(document.querySelector('.workbench-side-section-body')).render(
         <VisualizePane sessionId="s1" active onClose={() => {}} />
       );
@@ -127,7 +127,7 @@ test('an empty usage table centres its line in the visible table body, the heade
       const api = {
         invokeCapability: async () => ({ value: { requests: [], models: [], period: { view: 'hour' }, generatedAt: Date.now() } }),
       };
-      window.mixdogDesktop = api;
+      window.cactuscodeDesktop = api;
       createRoot(document.querySelector('.command-surface-content')).render(<UsageRequestLog api={api} />);
     `,
     // The usage dialog's body column, at the size under test.

@@ -9,10 +9,10 @@ const SEP = '[\\\\/]+';
 // Built from fragments so this file does not match itself.
 export const MACHINE_PATH = new RegExp(
   [
-    `D:${SEP}mixdog-build`,
+    `D:${SEP}cactuscode-build`,
     `D:${SEP}Project`,
     `C:${SEP}Users${SEP}tem` + 'pe',
-    `C:${SEP}Project${SEP}mixdog`,
+    `C:${SEP}Project${SEP}cactuscode`,
     `[\\\\/](?:Users|home)${SEP}tem` + 'pe(?![A-Za-z0-9_])',
   ].join('|'),
   'i'
@@ -37,8 +37,8 @@ export const ALLOW = [
   },
   {
     path: exact(
-      'native/mixdog-browser-import/dist/mixdog-browser-import.exe',
-      'native/mixdog-browser-import/dist/bitwarden_chromium_import_helper.exe'
+      'native/cactuscode-browser-import/dist/cactuscode-browser-import.exe',
+      'native/cactuscode-browser-import/dist/bitwarden_chromium_import_helper.exe'
     ),
     why: "prebuilt helpers embed the build machine's cargo registry path; open: rebuild with a path remap, then remove this entry",
   },
@@ -56,8 +56,8 @@ export const ALLOW = [
       'apps/desktop/src/renderer/transcript-tool-row-pairs.test.mjs',
       'apps/desktop/src/main/desktop-state-project.test.mjs',
       'packages/protocol-client/test/live-turn-items.json',
-      'native/core/crates/mixdog-highlight/tests/corpus/bash.docs.txt',
-      'native/core/crates/mixdog-markdown-ansi/tests/corpus/docs.json'
+      'native/core/crates/cactuscode-highlight/tests/corpus/bash.docs.txt',
+      'native/core/crates/cactuscode-markdown-ansi/tests/corpus/docs.json'
     ),
     why: 'recordings and recording-based tests, named file by file',
   },

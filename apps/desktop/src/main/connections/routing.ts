@@ -12,7 +12,7 @@ export function resolveWindowConnection<T extends PooledConnection>(
 ): T {
   const connectionId = routes.connectionIdFor(webContentsId);
   if (connectionId === undefined) {
-    throw new ConnectionError('connection-route-missing', 'This window is not attached to a Mixdog connection.');
+    throw new ConnectionError('connection-route-missing', 'This window is not attached to a CactusCode connection.');
   }
   const connection = pool.get(connectionId);
   if (!connection) {

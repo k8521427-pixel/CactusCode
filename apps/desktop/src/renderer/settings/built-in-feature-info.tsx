@@ -51,7 +51,7 @@ function localProviderFacts(
 }
 
 /** Each desktop runs its own Computer Use backend: the PowerShell UIA host on
- *  Windows, the native mixdog-computer binary on macOS and Linux. */
+ *  Windows, the native cactuscode-computer binary on macOS and Linux. */
 function computerPlatformFacts(linux?: DesktopLinuxComputerReadiness): Array<readonly [string, string]> {
   if (linux) return linuxPlatformFacts(linux);
   const agent = navigator.userAgent;
@@ -162,8 +162,8 @@ export function BuiltInFeatureInfo({
   if (feature.id === 'localProvider') facts.push(...localProviderFacts(state.localProvider, renderRuntime));
   if (feature.id === 'autoEffort') {
     facts.push(
-      // Mixdog's own judge, fine-tuned from the backbone calibration.json names.
-      ['Model', t('Mixdog Auto reasoning model')],
+      // CactusCode's own judge, fine-tuned from the backbone calibration.json names.
+      ['Model', t('CactusCode Auto reasoning model')],
       ['Base model', info.model ? `${String(info.model)} · ${t('fine-tuned')}` : ''],
       ['Quantization', String(info.quantization || '')],
       ['Engine', String(info.engine || '')],

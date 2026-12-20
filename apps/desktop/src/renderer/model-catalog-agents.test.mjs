@@ -20,7 +20,7 @@ const { normalizedProviderModels } = await import('../shared/desktop-transcript-
 const NOT_APPLICABLE = ['effort', 'autoEffort', 'fast', 'fallbacks'];
 const provider = (id, model, display) => ({ provider: id, id: model, name: display, display });
 // `model/list` as the core answers it with Antigravity ready: providers' models, then the rows of its two presets,
-// both labelled "Antigravity" (mixdog-acp agents.rs `picker_rows`): the official server's Gemini models, then the
+// both labelled "Antigravity" (cactuscode-acp agents.rs `picker_rows`): the official server's Gemini models, then the
 // CLI's every other model, with no entry for the agent's default model. A model the agent runs at
 // several tiers is one row whose tiers are its efforts; the others take no effort.
 const OFFICIAL = { provider: 'acp-antigravity', agent: 'antigravity' };
@@ -105,7 +105,7 @@ test('without Antigravity OAuth the agent group follows the last OAuth group', a
 
 test("an agent's model is marked, recent and searched like a provider's, and choosing it picks the agent's route", async (t) => {
   window.localStorage.setItem(
-    'mixdog.desktop-recent-models',
+    'cactuscode.desktop-recent-models',
     JSON.stringify(['model:acp-antigravity-cli:gpt-oss-120b'])
   );
   t.after(() => window.localStorage.clear());

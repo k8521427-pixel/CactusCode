@@ -21,8 +21,8 @@ import { remoteCertificate } from '../remote-webrtc-certificate';
 
 // Carrier bytes cross the IPC hop as Uint8Array through structured clone: binary, never base64.
 
-/** `app` is `mixdog-transport` (reliable, ordered; kinds 1 and 2), `control`
- *  is `mixdog-transport-control` (reliable, ordered, its own SCTP stream; kind
+/** `app` is `cactuscode-transport` (reliable, ordered; kinds 1 and 2), `control`
+ *  is `cactuscode-transport-control` (reliable, ordered, its own SCTP stream; kind
  *  3). Messages reach main one per event in arrival order, never batched or
  *  reordered: each control lane opens its boxes in seal order. */
 export type RemoteTransportPeerChannel = 'app' | 'control';
@@ -87,7 +87,7 @@ export interface RemoteTransportPeerHostBridge {
 
 declare global {
   interface Window {
-    mixdogTransportPeer?: RemoteTransportPeerHostBridge;
+    cactuscodeTransportPeer?: RemoteTransportPeerHostBridge;
   }
 }
 
@@ -423,6 +423,6 @@ export function startRemoteTransportPeerHost(env: RemoteTransportPeerHostEnv): v
   emit({ type: 'ready' });
 }
 
-if (typeof window !== 'undefined' && window.mixdogTransportPeer) {
-  startRemoteTransportPeerHost({ bridge: window.mixdogTransportPeer, RTCPeerConnection });
+if (typeof window !== 'undefined' && window.cactuscodeTransportPeer) {
+  startRemoteTransportPeerHost({ bridge: window.cactuscodeTransportPeer, RTCPeerConnection });
 }

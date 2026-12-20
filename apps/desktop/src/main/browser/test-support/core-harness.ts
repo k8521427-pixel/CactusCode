@@ -21,11 +21,11 @@ export type CoreHarnessEngine = 'core' | 'host';
 
 /** The environment the runner script hands this process. */
 export const HARNESS_ENV = {
-  runtimeRoot: 'MIXDOG_CORE_HARNESS_RUNTIME_ROOT',
-  engine: 'MIXDOG_CORE_HARNESS_ENGINE',
-  log: 'MIXDOG_BROWSER_INTEGRATION_LOG',
+  runtimeRoot: 'CACTUSCODE_CORE_HARNESS_RUNTIME_ROOT',
+  engine: 'CACTUSCODE_CORE_HARNESS_ENGINE',
+  log: 'CACTUSCODE_BROWSER_INTEGRATION_LOG',
   /** The product version the harness announces: the bare Electron that runs it has its own (`app.getVersion()`), which the core refuses. */
-  version: 'MIXDOG_CORE_HARNESS_VERSION',
+  version: 'CACTUSCODE_CORE_HARNESS_VERSION',
 } as const;
 
 /** The browser session every harness command runs in. */
@@ -60,7 +60,7 @@ export function progress(message: string): void {
 const isMethodNotFound = (error: unknown): boolean =>
   (error as { detail?: { data?: { reason?: unknown } } } | null)?.detail?.data?.reason === 'methodNotFound';
 
-/** Needs Electron `ready`, `MIXDOG_DATA_DIR` and the app paths already pointed at a disposable profile. */
+/** Needs Electron `ready`, `CACTUSCODE_DATA_DIR` and the app paths already pointed at a disposable profile. */
 export async function startCoreHarness({ engine }: { engine: CoreHarnessEngine }): Promise<CoreHarness> {
   const runtimeRoot = process.env[HARNESS_ENV.runtimeRoot];
   if (!runtimeRoot) throw new Error(`${HARNESS_ENV.runtimeRoot} names the runtime root of the isolated core.`);
@@ -104,9 +104,9 @@ export async function startCoreHarness({ engine }: { engine: CoreHarnessEngine }
       connection: createHostConnection(protocol),
       hostId: HARNESS_HOST_ID,
       browser: () => created.hostRole(),
-      // The engine lane's development transcript, as the app records it (index.ts): MIXDOG_BROWSER_TRANSCRIPT names the directory.
+      // The engine lane's development transcript, as the app records it (index.ts): CACTUSCODE_BROWSER_TRANSCRIPT names the directory.
       browserEngineTranscript: createTranscriptTap({
-        dir: process.env.MIXDOG_BROWSER_TRANSCRIPT,
+        dir: process.env.CACTUSCODE_BROWSER_TRANSCRIPT,
         devBuild: !app.isPackaged,
       }),
       visualize: () => {
@@ -186,7 +186,7 @@ export function runCoreHarnessSuite(suite: CoreHarnessSuite): void {
   const profile = disposable.dir;
   const dataDirectory = join(profile, 'data');
   mkdirSync(dataDirectory, { recursive: true });
-  process.env.MIXDOG_DATA_DIR = dataDirectory;
+  process.env.CACTUSCODE_DATA_DIR = dataDirectory;
   app.setPath('userData', join(profile, 'user-data'));
   app.disableHardwareAcceleration();
   progress('module loaded; profile configured');

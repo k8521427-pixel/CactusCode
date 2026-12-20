@@ -19,7 +19,7 @@ const put = (file, text) => {
 test('a half-moved payload from an interrupted stage is rebuilt, never packaged', async () => {
   const work = makeTempDirSync('stage-interrupted');
   const payloadDir = join(work, 'payload');
-  const binary = join(work, 'mixdogd');
+  const binary = join(work, 'cactusd');
   put(binary, 'binary');
   const fakeNode = join(work, 'node-src');
   put(fakeNode, 'node');
@@ -46,7 +46,7 @@ test('a half-moved payload from an interrupted stage is rebuilt, never packaged'
   const assembly = `${payloadDir}.assembly`;
   put(join(assembly, 'payload', 'js', 'node'), 'half');
   put(join(assembly, 'payload', 'stale-partial-file'), 'x');
-  put(join(assembly, 'mixdogd'), 'old');
+  put(join(assembly, 'cactusd'), 'old');
   put(join(work, 'bundle.tgz'), 'truncated');
   await (await import('node:fs/promises')).rm(payloadDir, { recursive: true, force: true });
 
@@ -55,7 +55,7 @@ test('a half-moved payload from an interrupted stage is rebuilt, never packaged'
   await createBundleArchive({ binary, payloadDir, out });
   const listed = execFileSync('tar', ['-tzf', out], { encoding: 'utf8' }).split(/\r?\n/).filter(Boolean);
   assert.ok(listed.some((name) => name.replace(/\/$/, '') === 'payload/js-runtime.json'));
-  assert.ok(listed.some((name) => name === 'mixdogd'));
+  assert.ok(listed.some((name) => name === 'cactusd'));
   assert.equal(
     listed.some((name) => name.includes('stale-partial-file')),
     false

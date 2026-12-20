@@ -33,7 +33,7 @@ export interface AttachmentMenuActions {
   openStoredDefault?(stored: StoredAttachment, name: string): Promise<void>;
   /** A stored attachment saved from the host's file (save dialog / device save). */
   saveStored?(stored: StoredAttachment, name: string): Promise<unknown>;
-  /** In-app: stage the bytes and open them in Mixdog's editor pane. */
+  /** In-app: stage the bytes and open them in CactusCode's editor pane. */
   openInApp?(dataUrl: string, name: string): Promise<void>;
   /** In-app image viewer, for an image when there is no editor pane to open into. */
   openLightbox?(dataUrl: string, name: string): Promise<void>;

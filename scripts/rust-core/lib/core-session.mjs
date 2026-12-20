@@ -1,6 +1,6 @@
-// A `mixdogd serve` on an isolated profile and a protocol-2 connection to it, for the scripts that replace the
+// A `cactusd serve` on an isolated profile and a protocol-2 connection to it, for the scripts that replace the
 // Node-core CI, release and benchmark steps (K1). Nothing here reaches the user's profile, daemon or credentials:
-// every profile variable points under `root`, the parent's proxy/provider/MIXDOG_* variables are dropped, and the
+// every profile variable points under `root`, the parent's proxy/provider/CACTUSCODE_* variables are dropped, and the
 // only process ever stopped is the one this module started.
 
 import { execFile } from 'node:child_process';
@@ -12,7 +12,7 @@ import { promisify } from 'node:util';
 import { endTree, runTree, spawnTree } from './process-tree.mjs';
 
 export const REPO_ROOT = resolve(fileURLToPath(new URL('.', import.meta.url)), '..', '..', '..');
-const DROP = /^(MIXDOG_|HTTPS?_PROXY$|ALL_PROXY$|NO_PROXY$|OPENAI_|ANTHROPIC_|GOOGLE_|GEMINI_|AZURE_|XDG_|ELECTRON_)/i;
+const DROP = /^(CACTUSCODE_|HTTPS?_PROXY$|ALL_PROXY$|NO_PROXY$|OPENAI_|ANTHROPIC_|GOOGLE_|GEMINI_|AZURE_|XDG_|ELECTRON_)/i;
 
 /** Every profile path of an isolated core, under `root`. */
 export function isolatedPaths(root) {
@@ -20,8 +20,8 @@ export function isolatedPaths(root) {
   return {
     root,
     home,
-    mixdogHome: join(home, '.mixdog'),
-    dataDir: join(home, '.mixdog', 'data'),
+    cactuscodeHome: join(home, '.cactuscode'),
+    dataDir: join(home, '.cactuscode', 'data'),
     runtimeRoot: join(root, 'runtime'),
     appData: join(home, 'AppData', 'Roaming'),
     localAppData: join(home, 'AppData', 'Local'),
@@ -37,12 +37,12 @@ export function isolatedEnv(paths, extra = {}, parent = process.env) {
   for (const [name, value] of Object.entries(parent)) if (!DROP.test(name)) env[name] = value;
   return {
     ...env,
-    MIXDOG_DATA_DIR: paths.dataDir,
-    MIXDOG_HOME: paths.mixdogHome,
-    MIXDOG_CONFIG_DIR: paths.mixdogHome,
-    MIXDOG_DESKTOP_USER_DATA: join(paths.appData, 'Mixdog'),
-    MIXDOG_RUNTIME_ROOT: paths.runtimeRoot,
-    MIXDOG_SKIP_USER_DATA_BACKUP: '1',
+    CACTUSCODE_DATA_DIR: paths.dataDir,
+    CACTUSCODE_HOME: paths.cactuscodeHome,
+    CACTUSCODE_CONFIG_DIR: paths.cactuscodeHome,
+    CACTUSCODE_DESKTOP_USER_DATA: join(paths.appData, 'CactusCode'),
+    CACTUSCODE_RUNTIME_ROOT: paths.runtimeRoot,
+    CACTUSCODE_SKIP_USER_DATA_BACKUP: '1',
     HOME: paths.home,
     USERPROFILE: paths.home,
     APPDATA: paths.appData,
@@ -55,18 +55,18 @@ export function isolatedEnv(paths, extra = {}, parent = process.env) {
   };
 }
 
-/** Lays out the profile and the workspace, with the profile's `mixdog-config.json`. */
+/** Lays out the profile and the workspace, with the profile's `cactuscode-config.json`. */
 function layoutProfile(paths, config = {}) {
   for (const dir of [paths.dataDir, paths.runtimeRoot, paths.appData, paths.localAppData, paths.tmp, paths.workspace]) {
     mkdirSync(dir, { recursive: true });
   }
-  writeFileSync(join(paths.dataDir, 'mixdog-config.json'), `${JSON.stringify(config, null, 2)}\n`);
+  writeFileSync(join(paths.dataDir, 'cactuscode-config.json'), `${JSON.stringify(config, null, 2)}\n`);
 }
 
 /** Copies `bin` into `dir` with the `js-runtime.json` the core reads beside itself, and answers the copy. */
 export function stageExecutable(dir, bin, packageRoot = REPO_ROOT) {
   mkdirSync(dir, { recursive: true });
-  const staged = join(dir, process.platform === 'win32' ? 'mixdogd.exe' : 'mixdogd');
+  const staged = join(dir, process.platform === 'win32' ? 'cactusd.exe' : 'cactusd');
   copyFileSync(bin, staged);
   writeFileSync(join(dir, 'js-runtime.json'), JSON.stringify({ program: process.execPath, packageRoot }));
   return staged;
@@ -122,14 +122,14 @@ export function waitServing(runtimeRoot, { timeoutMs = 120_000 } = {}) {
 }
 
 let libraries;
-/** The protocol client (TypeScript source) and `ws`, loaded once. `@mixdog/protocol` is a workspace file dependency
+/** The protocol client (TypeScript source) and `ws`, loaded once. `@cactuscode/protocol` is a workspace file dependency
  *  that is not installed, so the specifier is mapped to its source. */
 async function loadLibraries() {
   libraries ??= (async () => {
     const target = pathToFileURL(join(REPO_ROOT, 'packages', 'protocol', 'src', 'index.ts')).href;
     register(
       `data:text/javascript,${encodeURIComponent(
-        `export async function resolve(s, c, next) { return s === '@mixdog/protocol' ? { url: ${JSON.stringify(target)}, shortCircuit: true } : next(s, c); }`
+        `export async function resolve(s, c, next) { return s === '@cactuscode/protocol' ? { url: ${JSON.stringify(target)}, shortCircuit: true } : next(s, c); }`
       )}`
     );
     const { default: WebSocket } = await import('ws');
@@ -145,7 +145,7 @@ export function coreConnectionHeaders(token, mainWindowId) {
     throw new Error('invalid isolated main window id');
   return {
     Authorization: `Bearer ${token}`,
-    ...(mainWindowId === undefined ? {} : { 'Mixdog-Window': mainWindowId, 'Mixdog-Window-Role': 'main' }),
+    ...(mainWindowId === undefined ? {} : { 'CactusCode-Window': mainWindowId, 'CactusCode-Window-Role': 'main' }),
   };
 }
 
@@ -266,12 +266,12 @@ export function watchChild(child, tail) {
 /**
  * Starts `bin serve` on the profile under `root` and connects to it.
  * @param {object} options
- * @param {string} [options.bin]   the `mixdogd` binary to stage (never run in place: it needs `js-runtime.json` beside it);
+ * @param {string} [options.bin]   the `cactusd` binary to stage (never run in place: it needs `js-runtime.json` beside it);
  *   needed unless `staged` is given
  * @param {string} [options.staged] a copy made by stageExecutable, run instead of a new copy of `bin`: the cores started from
  *   one copy share its first launch
  * @param {string} options.root    an empty directory the whole profile lives under
- * @param {object} [options.config] the profile's `mixdog-config.json`
+ * @param {object} [options.config] the profile's `cactuscode-config.json`
  * @param {(paths: object) => void} [options.prepare] runs after the profile is laid out and before the core starts
  */
 export async function startCore({
@@ -293,7 +293,7 @@ export async function startCore({
   // (--version exits at once) before the clock starts.
   const launchStart = performance.now();
   await runTree(exe, ['--version'], {
-    label: 'first launch of the staged mixdogd',
+    label: 'first launch of the staged cactusd',
     deadlineMs: 60_000,
     onDeadline: process.platform === 'darwin' ? () => launchObservation(exe) : undefined,
   });
@@ -325,7 +325,7 @@ export async function startCore({
       tail: () => tail.join('\n') || '(no output)',
       call: (method, params) => client.call(method, params),
       /**
-       * `POST /mgmt/stop` (the core's own stop, as `mixdogd ctl stop --when-idle --reason quit`), then the exit.
+       * `POST /mgmt/stop` (the core's own stop, as `cactusd ctl stop --when-idle --reason quit`), then the exit.
        * Every step has a deadline (`timeoutMs`); on any failure the child this call started is ended by its own
        * handle and the failure is thrown with the core's output tail. A clean answer is the `{ code, signal }` of the exit.
        */

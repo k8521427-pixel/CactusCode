@@ -6,7 +6,7 @@ import { roomIdOfSession } from '../shared/core-src/runtime/agent/orchestrator/s
 import type { SessionSidePanelView } from './session-side-surface-policy';
 import type { WorkbenchSideViewGroup } from './workbench-side-view-layout';
 
-const ROUTINES_TILE_KEY = 'mixdog.desktop.routines-tile-open.v1';
+const ROUTINES_TILE_KEY = 'cactuscode.desktop.routines-tile-open.v1';
 
 /** 'open' / 'closed' once the user toggled the tile; null before that. */
 export type RoutinesTilePreference = 'open' | 'closed' | null;

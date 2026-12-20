@@ -219,7 +219,7 @@ test('the remote page: phone mark, Korean copy, tooltip only on request, Stop po
   const dom = new JSDOM(overlayHtml('ko', 'remote'), { runScripts: 'outside-only' });
   t.after(() => dom.window.close());
   const calls = [];
-  dom.window.mixdogComputerControl = async (request) => {
+  dom.window.cactuscodeComputerControl = async (request) => {
     calls.push(request);
     return { accepted: true };
   };
@@ -229,7 +229,7 @@ test('the remote page: phone mark, Korean copy, tooltip only on request, Stop po
   assert.equal(document.getElementById('stop').getAttribute('aria-label'), '중단');
   assert.equal(document.getElementById('mark').querySelector('rect') !== null, true);
   assert.equal(document.getElementById('arcs'), null);
-  dom.window.mixdogComputerOverlay({ tooltip: 'Pixel', accent: '#30d158', generation: 0, renderRevision: 1 });
+  dom.window.cactuscodeComputerOverlay({ tooltip: 'Pixel', accent: '#30d158', generation: 0, renderRevision: 1 });
   assert.equal(document.getElementById('pill').title, 'Pixel');
   document.getElementById('stop').onclick();
   await new Promise((resolve) => setImmediate(resolve));

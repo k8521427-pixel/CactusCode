@@ -303,7 +303,7 @@ async function ingestComposerFiles(
     // Native selections retain their OS path; materialized internal drops
     // need the source path carried separately from their in-memory File.
     const path =
-      sourcePaths?.get(file) || serverPath || (serverWindow ? '' : window.mixdogDesktop?.folderPathForFile?.(file));
+      sourcePaths?.get(file) || serverPath || (serverWindow ? '' : window.cactuscodeDesktop?.folderPathForFile?.(file));
     if (path) {
       fallbackPathsByIndex[index] = path;
       if (unsupported) {
@@ -800,7 +800,7 @@ export function useComposerAttachments({
           return;
         }
         setAttachmentError('');
-        const loaded = await localFilesFromPaths(window.mixdogDesktop, paths);
+        const loaded = await localFilesFromPaths(window.cactuscodeDesktop, paths);
         if (abandoned()) {
           reportDroppedPaths(paths);
           return;

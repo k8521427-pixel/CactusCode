@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Read-only audit of the production relay (/opt/mixdog-relay) against release CI builds.
+// Read-only audit of the production relay (/opt/cactuscode-relay) against release CI builds.
 // Lists every renderer-releases registry entry and the default renderer tree hash, and flags
 // anything that does not match a CI release artifact or release.yml deploy log.
 // Makes zero writes on the VPS or GitHub.
@@ -11,7 +11,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const PRODUCTION_SSH_HOST = 'root@192.255.139.161';
-export const PRODUCTION_INSTALL_DIR = '/opt/mixdog-relay';
+export const PRODUCTION_INSTALL_DIR = '/opt/cactuscode-relay';
 
 function parseArgs(argv) {
   const args = {};
@@ -182,13 +182,13 @@ export function formatAuditReport(report) {
   lines.push(`Scope: ${report.scope || AUDIT_SCOPE_NOTE}`);
   lines.push(`Inspected CI release entries: ${report.ciReleaseCount}`);
   lines.push(
-    `Default tree (/opt/mixdog-relay/renderer/index.html): ${report.defaultTree.indexSha256 || 'MISSING'} -> ` +
+    `Default tree (/opt/cactuscode-relay/renderer/index.html): ${report.defaultTree.indexSha256 || 'MISSING'} -> ` +
       (report.defaultTree.status === 'ci-match'
         ? `CI MATCH (index.html) [${fmtCi(report.defaultTree.matchedCi)}]`
         : report.defaultTree.status.toUpperCase())
   );
   lines.push('');
-  lines.push('Registry entries (/opt/mixdog-relay/renderer-releases/index.json):');
+  lines.push('Registry entries (/opt/cactuscode-relay/renderer-releases/index.json):');
   if (report.entries.length === 0) {
     lines.push('  (none)');
   } else {
@@ -258,7 +258,7 @@ function collectCiReleases(limit = 60) {
     const inferredTag = tagMatch ? tagMatch[0] : '';
 
     // 1. Prefer the live production-relay-<runId> artifact when still within 7-day retention.
-    const tmpDir = mkdtempSync(join(tmpdir(), 'mixdog-audit-ci-'));
+    const tmpDir = mkdtempSync(join(tmpdir(), 'cactuscode-audit-ci-'));
     let artifactEntry = null;
     try {
       execFileSync('gh', ['run', 'download', String(runId), '-n', `production-relay-${runId}`, '-D', tmpDir], {

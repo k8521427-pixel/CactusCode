@@ -8,7 +8,7 @@ import { createTakeoverGate } from '../takeover-gate';
 import { BROWSER_PARTITION } from './host-types';
 import { createBrowserLoginPopup } from './login-popup';
 
-const directory = process.env.MIXDOG_LOGIN_POPUP_ROOT || '';
+const directory = process.env.CACTUSCODE_LOGIN_POPUP_ROOT || '';
 if (!directory) throw new Error('The sign-in window fixture requires an isolated directory.');
 app.setPath('userData', join(directory, 'profile'));
 
@@ -101,11 +101,11 @@ async function run() {
   assert.equal(window.isModal(), false);
   assert.ok(Math.abs(bounds.width - 480) <= 16 && Math.abs(bounds.height - 720) <= 40, JSON.stringify(bounds));
   // No agent observation: Browser Use refuses commands, the site has no CDP
-  // client and no Mixdog API, and only the shell holds the window's controls.
+  // client and no CactusCode API, and only the shell holds the window's controls.
   assert.throws(() => gate.beginOperation('s1'), /taken over/);
   const page = siteContents() as Electron.WebContents;
   assert.equal(page.debugger.isAttached(), false);
-  assert.equal(await page.executeJavaScript('typeof window.mixdogBrowserLogin + typeof require'), 'undefinedundefined');
+  assert.equal(await page.executeJavaScript('typeof window.cactuscodeBrowserLogin + typeof require'), 'undefinedundefined');
   // No address anywhere: the shell has only the bottom bar, the title is the page's.
   assert.equal(
     await window.webContents.executeJavaScript(`document.querySelectorAll('#host, #via, #lock, .title').length`),

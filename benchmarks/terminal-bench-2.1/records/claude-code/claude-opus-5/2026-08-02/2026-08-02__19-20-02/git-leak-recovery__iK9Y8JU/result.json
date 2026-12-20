@@ -2,7 +2,7 @@
     "id": "c20ea9b7-1ad8-43d0-badd-c484325a2bd3",
     "task_name": "terminal-bench/git-leak-recovery",
     "trial_name": "git-leak-recovery__iK9Y8JU",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/git-leak-recovery__iK9Y8JU",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/git-leak-recovery__iK9Y8JU",
     "task_id": {
         "org": "terminal-bench",
         "name": "git-leak-recovery",

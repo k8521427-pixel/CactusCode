@@ -1082,10 +1082,10 @@ test('default widths: every surface 500 on one shared width; every surface clamp
 
 test('shared dock width: v2 wins, the legacy browser key only seeds an absent or empty v2, old keys are ignored', async () => {
   const dock = await import('./pane-side-dock.tsx');
-  const V2 = 'mixdog.desktop.pane-side-dock-width.v2';
-  const LEGACY_BROWSER = 'mixdog.desktop.pane-side-dock-browser-width.v1';
-  const OLD_PANEL = 'mixdog.desktop.pane-side-dock-width.v1';
-  const OLD_TERMINAL = 'mixdog.desktop.pane-side-dock-terminal-width.v1';
+  const V2 = 'cactuscode.desktop.pane-side-dock-width.v2';
+  const LEGACY_BROWSER = 'cactuscode.desktop.pane-side-dock-browser-width.v1';
+  const OLD_PANEL = 'cactuscode.desktop.pane-side-dock-width.v1';
+  const OLD_TERMINAL = 'cactuscode.desktop.pane-side-dock-terminal-width.v1';
   const previous = globalThis.window;
   const read = (entries) => {
     const store = new Map(Object.entries(entries));
@@ -1576,8 +1576,8 @@ function mountResizableDock({ stored = {}, cellWidth = 0, pointerType = 'mouse' 
   };
 }
 
-const PANEL_WIDTH_KEY = 'mixdog.desktop.pane-side-dock-width.v2';
-const DIFF_WIDTH_KEY = 'mixdog.desktop.pane-side-dock-diff-width.v1';
+const PANEL_WIDTH_KEY = 'cactuscode.desktop.pane-side-dock-width.v2';
+const DIFF_WIDTH_KEY = 'cactuscode.desktop.pane-side-dock-diff-width.v1';
 
 function resizableDockProps(entry, groups = [['source-control'], ['browser'], ['terminal']]) {
   const Icon = () => React.createElement('span');
@@ -1948,8 +1948,8 @@ test('phone Changes panel: shared header with ⋯ switching and a × that closes
 test('a paired device downloads a Git diff’s file as the pane’s conversation', async () => {
   const { dom, root, restore } = mountPhoneDock();
   const requests = [];
-  dom.window.mixdogRemoteServer = 'https://relay.test';
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeRemoteServer = 'https://relay.test';
+  dom.window.cactuscodeDesktop = {
     fileDownloads: {
       available: () => true,
       authorize: async (request) => {
@@ -1985,7 +1985,7 @@ test('a paired device downloads a Git diff’s file as the pane’s conversation
     );
   } finally {
     await act(async () => root.unmount());
-    delete dom.window.mixdogRemoteServer;
+    delete dom.window.cactuscodeRemoteServer;
     restore();
   }
 });
@@ -2675,7 +2675,7 @@ test('paired diff dock drag across inline/overlay boundary previews overlay and 
   // Cell 1200px, room = 1200 - 360 - 4 = 836px. Start inline with panel=400, diff=400 (sum 800 <= 836).
   const dock = mountResizableDock({
     cellWidth: 1200,
-    stored: { [PANEL_WIDTH_KEY]: 400, 'mixdog.desktop.pane-side-dock-diff-width.v1': 400 },
+    stored: { [PANEL_WIDTH_KEY]: 400, 'cactuscode.desktop.pane-side-dock-diff-width.v1': 400 },
   });
   try {
     const entry = { open: true, view: 'source-control', surface: 'diff', diff: diffA };

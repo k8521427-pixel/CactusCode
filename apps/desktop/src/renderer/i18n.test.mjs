@@ -42,7 +42,7 @@ const noop = () => {};
 function browser() {
   return installTestDom(null, {
     html: '<!doctype html><body></body>',
-    jsdom: { url: 'https://mixdog.test' },
+    jsdom: { url: 'https://cactuscode.test' },
     expose: ['Node', 'Element', 'HTMLElement', 'MutationObserver', 'navigator'],
     globals: { React },
     actEnvironment: false,
@@ -234,7 +234,7 @@ function developerOptionStrings(source) {
 test('every developer option string the core declares is translated in every supported UI language', () => {
   const strings = developerOptionStrings(
     readFileSync(
-      new URL('../../../../native/core/crates/mixdog-core-config/src/config/settings.rs', import.meta.url),
+      new URL('../../../../native/core/crates/cactuscode-core-config/src/config/settings.rs', import.meta.url),
       'utf8'
     )
   );
@@ -289,7 +289,9 @@ test('locale selection honors scripts, preference validity and the ordered syste
   ])
     assert.equal(uiLanguageForLocale(locale), expected, locale);
   assert.equal(selectUiLanguage('ja', ['ko-KR']), 'ja');
-  assert.equal(selectUiLanguage('broken', ['xx-ZZ', 'fr-CA', 'ko']), 'fr');
+  assert.equal(selectUiLanguage('broken', ['xx-ZZ', 'fr-CA', 'ko']), 'ru');
+  assert.equal(selectUiLanguage(null, ['en-US']), 'ru');
+  assert.equal(selectUiLanguage('system', ['fr-CA']), 'fr');
   assert.equal(selectUiLanguage('system', ['xx']), 'en');
 });
 
@@ -397,7 +399,7 @@ test('counted UI text follows locale plural categories while preserving interpol
 test('the phone app shell labels approval notification actions in the app’s own language', async () => {
   const close = browser();
   const calls = [];
-  window.mixdogNative = {
+  window.cactuscodeNative = {
     platform: 'android',
     version: '1',
     call: async (method, args) => {
@@ -414,7 +416,7 @@ test('the phone app shell labels approval notification actions in the app’s ow
       [['setNotificationLabels', { deny: '거부', allowOnce: '이번만 허용' }]]
     );
   } finally {
-    delete window.mixdogNative;
+    delete window.cactuscodeNative;
     setUiLanguagePreference('en');
     await initUiLanguage();
     close();

@@ -25,7 +25,7 @@ const rpcError = (reason, extra = {}) =>
   });
 const domainError = (code, message) => rpcError('domainError', { ...(code ? { code } : {}), message });
 
-/** A transcript row as the item mixdogd holds it (the inverse of `rowOf` for plain rows). */
+/** A transcript row as the item cactusd holds it (the inverse of `rowOf` for plain rows). */
 const itemOf = (row) =>
   row.kind === 'user'
     ? {

@@ -179,7 +179,7 @@ removed, the session stops.
 
 ## Input injection
 
-Input reuses Mixdog's existing native `SendInput` backend; there is no new
+Input reuses CactusCode's existing native `SendInput` backend; there is no new
 injector. On the ordinary desktop, a small resident Windows helper
 (`screen-input-host.ts`) embeds the Computer Use input transport
 (`InputTransport.cs` `MixNativeInput`) unchanged. That gives it the same checked
@@ -386,7 +386,7 @@ during or after the quit.
 
 ## Secure desktop / UAC
 
-A LocalSystem service + session helper (`native/mixdog-secure-desktop/`)
+A LocalSystem service + session helper (`native/cactuscode-secure-desktop/`)
 captures and injects on the secure desktop; its TS client is
 `apps/desktop/src/main/secure-desktop/`. `secure-desktop-switch.ts` imports no
 helper implementation. It depends only on the `SecureDesktopClient` interface
@@ -454,7 +454,7 @@ The decision:
   while the live permission allows viewing. Malformed frames are dropped.
   The helper captures the whole virtual screen with GDI at most every 66 ms,
   and only once its previous frame was written out (`CAPTURE_INTERVAL` in
-  `native/mixdog-secure-desktop/src/helper.rs`; ipc-spec "Capture approach").
+  `native/cactuscode-secure-desktop/src/helper.rs`; ipc-spec "Capture approach").
 - **Deactivation.** When the desktop returns, the router switches back to
   `desktop`. The helper's presses are released through the helper first, then
   it is deactivated.
@@ -474,7 +474,7 @@ prompt, joining a request already running; nothing is single-flighted here).
   retry after the PC refused: a `declined` outcome latches in the helper
   (PC side, every session), and from then on each install request answers
   `declined` with the detail `DECLINED_ON_PC` ("refused on the PC; restart
-  Mixdog on the PC before asking again") and launches nothing. An app
+  CactusCode on the PC before asking again") and launches nothing. An app
   restart clears it (the helper lives with the main window); it stands in
   for the local action on the PC that should clear it, without a settings
   UI for now.
@@ -527,7 +527,7 @@ and grants:
 **What guarantees revocation.** A declaration alone does not: the helper
 ends its grant on `video-run` only when the epoch differs from its current
 one; re-declaring the same epoch changes nothing (`GrantBook::set_epoch`,
-native/mixdog-secure-desktop/src/security.rs). Two things do:
+native/cactuscode-secure-desktop/src/security.rs). Two things do:
 
 - **Deactivation, on every handover.** Taking the hold is always, in this
   order on the one connection: control off (on a handover: the helper
@@ -845,7 +845,7 @@ refused.
   connection, its E2EE channel must be established, the connection must not
   be revoked, and its credential must have no unpair in force (see "Unpair"
   below). The same check runs where the signal is
-  authorized (`screen_authorized` in `native/core/crates/mixdog-remote/src/webrtc/relay.rs`) and in the access it
+  authorized (`screen_authorized` in `native/core/crates/cactuscode-remote/src/webrtc/relay.rs`) and in the access it
   pushes to the window. Unpaired or plaintext peers are refused.
 - **Visible on-PC indicator** while a phone views or controls, with a
   one-click stop (`ScreenIndicator`): the remote-control pill
@@ -952,7 +952,7 @@ process's set of screen sessions for the WebRTC host
 (`apps/desktop/src/main/browser/host.ts` resolves `kind: 'screen'` through
 it; Windows only):
 
-- **Access.** The service (`native/core/crates/mixdog-remote`) owns the relay connections. Its
+- **Access.** The service (`native/core/crates/cactuscode-remote`) owns the relay connections. Its
   publisher (`screen-access-publisher.ts`) sends a client's
   `RemoteScreenAccess` (`epoch`, `revision`, `connection`, `paired`, `label`)
   over the window request `screenAccess`. Every decision is synchronous and

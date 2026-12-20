@@ -1,4 +1,4 @@
-const KEY = Symbol.for('mixdog.heldRequestHost.v1');
+const KEY = Symbol.for('cactuscode.heldRequestHost.v1');
 
 function registry() {
   globalThis[KEY] ??= { resolver: null, notifiers: [], runOwners: new Map() };

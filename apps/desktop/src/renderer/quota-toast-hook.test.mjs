@@ -26,9 +26,9 @@ function Harness({ sessionId, items, loaded = true }) {
 
 async function watch(t, run) {
   const { root, window } = installTestDom(t, { rootId: 'root' });
-  window.mixdogDesktop = { invokeCapability: async () => ({ value: null }) };
+  window.cactuscodeDesktop = { invokeCapability: async () => ({ value: null }) };
   const toasts = [];
-  window.addEventListener('mixdog:desktop-toast', (event) => toasts.push(event.detail));
+  window.addEventListener('cactuscode:desktop-toast', (event) => toasts.push(event.detail));
   const render = (props) => act(async () => root.render(React.createElement(Harness, props)));
   await run(render);
   return toasts;

@@ -93,7 +93,7 @@ export function createComputerPillControls(options: ComputerPillControlsOptions)
       if (mirror.backend() !== 'helper') return;
       core
         .configureIdleResume(seconds)
-        .catch(options.onError ?? ((error) => console.warn('[mixdog-computer] idle-resume report failed:', error)));
+        .catch(options.onError ?? ((error) => console.warn('[cactuscode-computer] idle-resume report failed:', error)));
     },
     async stop(sessionIds) {
       if (!owned()) return host?.stop(sessionIds);

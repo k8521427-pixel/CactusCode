@@ -9,7 +9,7 @@ import { withFileLock } from './file-lock.mjs';
 import { writeFileSync } from 'node:fs';
 
 test('an async contended acquire reclaims a dead owner without any synchronous fs call', async (t) => {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-lock-reclaim-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-lock-reclaim-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const lockPath = join(dir, 'state.json.lock');
   const deadPid = spawnSync(process.execPath, ['-e', '']).pid;

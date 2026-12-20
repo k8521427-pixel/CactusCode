@@ -51,7 +51,7 @@ function installEditorDom(t) {
   });
   const external = [];
   dom.window.HTMLElement.prototype.scrollIntoView = () => {};
-  dom.window.mixdogDesktop = { openExternal: async (url) => external.push(url) };
+  dom.window.cactuscodeDesktop = { openExternal: async (url) => external.push(url) };
   dom.window.document.elementFromPoint = () => null;
   dom.window.Range.prototype.getClientRects = () => [];
   dom.window.Range.prototype.getBoundingClientRect = () => ({

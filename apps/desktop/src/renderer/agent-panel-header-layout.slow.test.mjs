@@ -98,7 +98,7 @@ const PAGE = `
   window.__reported = (on) => { usage = on ? reported : exact; };
   window.__lead = (n) => { LEAD = 'lead-' + n; };
   // __usageGate holds getSessionUsage so the loading footer can be measured.
-  window.mixdogDesktop = new Proxy({
+  window.cactuscodeDesktop = new Proxy({
     // The island reads the pool from the core's agentPool section.
     sections: {
       core: async () => false,
@@ -251,7 +251,7 @@ const PAGE = `
     const close = head.querySelector('.composer-island-close');
     const size = (node) => node ? { w: box(node).width, h: box(node).height } : null;
     const items = [...panel.querySelectorAll('.composer-island-agent-item')];
-    const touch = document.documentElement.hasAttribute('data-mixdog-mobile-tabs');
+    const touch = document.documentElement.hasAttribute('data-cactuscode-mobile-tabs');
     const rowOverlaps = [];
     for (const item of items) {
       const it = box(item);
@@ -547,7 +547,7 @@ function formPage(phone) {
         );
         await tab.setContent(
           phone
-            ? `<!doctype html><html data-mixdog-mobile-tabs><head><meta name="viewport" content="width=device-width, initial-scale=1"><style>${css}</style></head><body>${HOST}</body></html>`
+            ? `<!doctype html><html data-cactuscode-mobile-tabs><head><meta name="viewport" content="width=device-width, initial-scale=1"><style>${css}</style></head><body>${HOST}</body></html>`
             : `<!doctype html><html><head><style>${css}</style></head><body>${HOST}</body></html>`
         );
         await tab.addScriptTag({ content: js });

@@ -31,7 +31,7 @@ import { createVisualizeService } from './service.ts';
 import { parseVisualizeRequest } from './targets.ts';
 import { writeExportFile } from './export.ts';
 
-const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-history-')));
+const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-history-')));
 test.after(() => rmSync(root, { recursive: true, force: true }));
 
 let counter = 0;

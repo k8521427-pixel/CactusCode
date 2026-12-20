@@ -5,9 +5,9 @@ import postcss from 'postcss';
 import { cssSubjectBuckets, expandSubjectIs, specificity, splitTopLevel } from './css-subject-buckets.ts';
 
 test('a bare :is() subject is spelled out per argument, each arm at the :is() specificity', () => {
-  assert.deepEqual(expandSubjectIs('html[data-mixdog-mobile-tabs] :is(.a, .b.c):hover::after'), [
-    'html[data-mixdog-mobile-tabs] .a:not(.mx:where(:not(.mx))):hover::after',
-    'html[data-mixdog-mobile-tabs] .b.c:hover::after',
+  assert.deepEqual(expandSubjectIs('html[data-cactuscode-mobile-tabs] :is(.a, .b.c):hover::after'), [
+    'html[data-cactuscode-mobile-tabs] .a:not(.mx:where(:not(.mx))):hover::after',
+    'html[data-cactuscode-mobile-tabs] .b.c:hover::after',
   ]);
   assert.deepEqual(expandSubjectIs(':is(button, input[type="checkbox"], [role="tab"])'), [
     'button:not(.mx:where(:not(.mx)))',

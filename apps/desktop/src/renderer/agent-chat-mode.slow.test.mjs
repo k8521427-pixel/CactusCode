@@ -8,7 +8,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/', pretendToBeVisual: true },
+  jsdom: { url: 'https://cactuscode.test/', pretendToBeVisual: true },
   expose: ['navigator', 'Node', 'Element', 'HTMLElement', 'MutationObserver'],
   globals: {
     ResizeObserver: class {
@@ -330,8 +330,8 @@ test('routine card actions: retry delivery re-sends, run history opens the run s
   const root = createRoot(host);
   const calls = [];
   const opened = [];
-  const previous = window.mixdogDesktop;
-  window.mixdogDesktop = { ...previous, invokeCapability: async (request) => calls.push(request) };
+  const previous = window.cactuscodeDesktop;
+  window.cactuscodeDesktop = { ...previous, invokeCapability: async (request) => calls.push(request) };
   // The card dispatches on the DOM's window: its own event class.
   const NodeCustomEvent = globalThis.CustomEvent;
   globalThis.CustomEvent = window.CustomEvent;
@@ -339,12 +339,12 @@ test('routine card actions: retry delivery re-sends, run history opens the run s
     globalThis.CustomEvent = NodeCustomEvent;
   });
   const onOpen = (event) => opened.push(event.detail.sessionId);
-  window.addEventListener('mixdog:open-task-session', onOpen);
+  window.addEventListener('cactuscode:open-task-session', onOpen);
   t.after(() => {
     act(() => root.unmount());
     host.remove();
-    window.mixdogDesktop = previous;
-    window.removeEventListener('mixdog:open-task-session', onOpen);
+    window.cactuscodeDesktop = previous;
+    window.removeEventListener('cactuscode:open-task-session', onOpen);
   });
   const item = {
     kind: 'notice',
@@ -420,10 +420,10 @@ function captureOpenedSessions(t) {
   const onOpen = (event) => opened.push(event.detail.sessionId);
   const NodeCustomEvent = globalThis.CustomEvent;
   globalThis.CustomEvent = window.CustomEvent;
-  window.addEventListener('mixdog:open-task-session', onOpen);
+  window.addEventListener('cactuscode:open-task-session', onOpen);
   t.after(() => {
     globalThis.CustomEvent = NodeCustomEvent;
-    window.removeEventListener('mixdog:open-task-session', onOpen);
+    window.removeEventListener('cactuscode:open-task-session', onOpen);
   });
   return opened;
 }
@@ -888,8 +888,8 @@ for (const phone of [false, true]) {
   test(`a room band keeps its rendered footprint named → deciding → named (${phone ? 'phone' : 'desktop'})`, async (t) => {
     const bandOf = roomBandOf(rowHarness(t));
     const [prompt, s1] = [roomPrompt, roomS1];
-    if (phone) document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
-    t.after(() => document.documentElement.removeAttribute('data-mixdog-mobile-tabs'));
+    if (phone) document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
+    t.after(() => document.documentElement.removeAttribute('data-cactuscode-mobile-tabs'));
     const named = await bandOf([prompt.item, roomTyping('ty-a', 'alpha')]);
     const handOff = await bandOf([prompt.item, s1.item, roomDeciding]);
     const next = await bandOf([prompt.item, s1.item, roomTyping('ty-b', 'beta')]);
@@ -943,7 +943,7 @@ function composerProps(calls, overrides = {}) {
 }
 
 async function mountComposer(t) {
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async (request) => {
       if (request.capability === 'getVoiceStatus') return { value: { installed: false } };
       if (request.capability === 'skillsStatus') return { value: { skills: [{ name: 'deploy', state: 'inUse' }] } };
@@ -1194,8 +1194,8 @@ test('the agent-mode composer runs /compact and /clear as commands, other `/` li
   const capabilities = [];
   const clearedToNewTask = [];
   const { input, type, key, render } = await mountComposer(t);
-  const base = window.mixdogDesktop.invokeCapability;
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  const base = window.cactuscodeDesktop.invokeCapability;
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     if (request.capability === 'compact' || request.capability === 'clear') capabilities.push(request.capability);
     return base(request);
   };
@@ -1332,8 +1332,8 @@ async function mountVisualize(t, initialChangedPaths = ['src/b.ts']) {
   const commands = [];
   let changedPaths = initialChangedPaths;
   resetTurnChangesCache();
-  const previous = window.mixdogDesktop;
-  window.mixdogDesktop = {
+  const previous = window.cactuscodeDesktop;
+  window.cactuscodeDesktop = {
     ...previous,
     visualizeCommand: async (command) => {
       commands.push(command);
@@ -1360,7 +1360,7 @@ async function mountVisualize(t, initialChangedPaths = ['src/b.ts']) {
     }),
   };
   t.after(() => {
-    window.mixdogDesktop = previous;
+    window.cactuscodeDesktop = previous;
     resyncVisualizeStates([]);
   });
   const open = (id, at) => ({
@@ -1626,10 +1626,10 @@ const followFlowAfter = {
 async function mountFollowFlow(t, agentMode) {
   const { resyncVisualizeStates } = await import('./visualize-store.ts');
   const render = rowHarness(t);
-  const previous = window.mixdogDesktop;
-  window.mixdogDesktop = { ...previous, visualizeCommand: async () => undefined };
+  const previous = window.cactuscodeDesktop;
+  window.cactuscodeDesktop = { ...previous, visualizeCommand: async () => undefined };
   t.after(() => {
-    window.mixdogDesktop = previous;
+    window.cactuscodeDesktop = previous;
     resyncVisualizeStates([]);
   });
   resyncVisualizeStates([followFlowTab]);
@@ -1684,8 +1684,8 @@ async function mountTurnCard(t, agentMode) {
   const SESSION = 'sess_home_lead_turncard';
   setVisualizePanelOnScreen(SESSION, true);
   const commands = [];
-  const previous = window.mixdogDesktop;
-  window.mixdogDesktop = {
+  const previous = window.cactuscodeDesktop;
+  window.cactuscodeDesktop = {
     ...previous,
     visualizeCommand: async (command) => {
       if (command.action !== 'thumbnail') commands.push(command);
@@ -1693,7 +1693,7 @@ async function mountTurnCard(t, agentMode) {
     },
   };
   t.after(() => {
-    window.mixdogDesktop = previous;
+    window.cactuscodeDesktop = previous;
     setVisualizePanelOnScreen(SESSION, false);
     resyncVisualizeStates([]);
   });

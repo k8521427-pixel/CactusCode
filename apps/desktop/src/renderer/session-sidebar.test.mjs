@@ -413,7 +413,7 @@ test('the session menu copies the session name, its id and its project name', as
     value: { writeText: (value) => writeText(value) },
   });
   const toasts = [];
-  window.addEventListener('mixdog:desktop-toast', (event) => toasts.push(event.detail));
+  window.addEventListener('cactuscode:desktop-toast', (event) => toasts.push(event.detail));
   const rightClick = (element) =>
     element.dispatchEvent(
       new window.MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: 5, clientY: 5 })
@@ -463,7 +463,7 @@ test('the session menu copies the session name, its id and its project name', as
     await copyFrom('live', 'Session ID');
     await copyFrom('live', 'Session link');
     await copyFrom('live', 'Project name');
-    assert.deepEqual(writes, ['live title', 'live', 'mixdog://session/live', 'Alpha App']);
+    assert.deepEqual(writes, ['live title', 'live', 'cactuscode://session/live', 'Alpha App']);
     assert.deepEqual(
       toasts.map((toast) => [toast.tone, toast.text]),
       Array(4).fill(['success', 'Copied'])

@@ -24,10 +24,10 @@ function additionalArgument(name: string): string {
   return process.argv.find((argument) => argument.startsWith(prefix))?.slice(prefix.length) ?? '';
 }
 
-const bootId = additionalArgument('mixdog-boot-id');
-const processStartedAt = Number(additionalArgument('mixdog-process-started-at'));
-const bootScenario = additionalArgument('mixdog-boot-scenario');
-const afterUpdate = additionalArgument('mixdog-after-update') === '1';
+const bootId = additionalArgument('cactuscode-boot-id');
+const processStartedAt = Number(additionalArgument('cactuscode-process-started-at'));
+const bootScenario = additionalArgument('cactuscode-boot-scenario');
+const afterUpdate = additionalArgument('cactuscode-after-update') === '1';
 
 function bootContextValue(): DesktopBootContext | undefined {
   if (!bootId || !Number.isFinite(processStartedAt)) return undefined;
@@ -42,12 +42,12 @@ const bootContext = bootContextValue();
 
 /** Which daemon this window drives; main passes it at window creation. */
 function connectionValue(): DesktopConnectionIdentity | undefined {
-  const id = additionalArgument('mixdog-connection-id');
-  const kind = additionalArgument('mixdog-connection-kind');
+  const id = additionalArgument('cactuscode-connection-id');
+  const kind = additionalArgument('cactuscode-connection-kind');
   if (!id || (kind !== 'local' && kind !== 'ssh')) return undefined;
   let name = '';
   try {
-    name = decodeURIComponent(additionalArgument('mixdog-connection-name'));
+    name = decodeURIComponent(additionalArgument('cactuscode-connection-name'));
   } catch {
     /* a malformed name shows as empty */
   }
@@ -73,7 +73,7 @@ const host = createHostApi({
 });
 
 contextBridge.exposeInMainWorld(
-  'mixdogDesktopHost',
+  'cactuscodeDesktopHost',
   Object.freeze({
     ...host,
     ...(bootContext ? { bootContext } : {}),

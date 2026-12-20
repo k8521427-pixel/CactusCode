@@ -27,8 +27,8 @@ export function flushEditorBackups(): Promise<void> {
 }
 
 // A quit (or an update install) asks the window for this before its core goes.
-const flushHost = (globalThis as { mixdogDesktopHost?: Partial<Pick<DesktopHostExtras, 'onEditorBackupFlush'>> })
-  .mixdogDesktopHost;
+const flushHost = (globalThis as { cactuscodeDesktopHost?: Partial<Pick<DesktopHostExtras, 'onEditorBackupFlush'>> })
+  .cactuscodeDesktopHost;
 flushHost?.onEditorBackupFlush?.(flushEditorBackups);
 
 export function useEditorBackup({
@@ -43,7 +43,7 @@ export function useEditorBackup({
   heldText,
   heldDiskText,
 }: {
-  api: typeof window.mixdogDesktop;
+  api: typeof window.cactuscodeDesktop;
   projectPath: string;
   relPath: string;
   accessToken?: string;

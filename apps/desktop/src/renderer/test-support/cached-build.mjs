@@ -1,5 +1,5 @@
 // esbuild's `build` for the tests that bundle the renderer, through a cache shared by the test processes of one runner
-// run (MIXDOG_TEST_BUNDLE_CACHE_DIR, under the run's scratch folder); without it every call is a plain esbuild build. An
+// run (CACTUSCODE_TEST_BUNDLE_CACHE_DIR, under the run's scratch folder); without it every call is a plain esbuild build. An
 // entry is found by all the build is given (options, stdin, plugin code, working directory, esbuild version) and served
 // only while every file its metafile lists, every module a plugin loaded, and the package.json/tsconfig.json/
 // jsconfig.json files esbuild consults beside them are what they were when it was built; otherwise it is rebuilt.
@@ -246,7 +246,7 @@ async function waitForHolder(lock, stallMs) {
 /** esbuild's `build(options)` (`write: false`), served from `cacheDir` while nothing it read has changed. */
 export async function build(
   options,
-  { cacheDir = process.env.MIXDOG_TEST_BUNDLE_CACHE_DIR, stallMs = HOLDER_STALL_MS } = {}
+  { cacheDir = process.env.CACTUSCODE_TEST_BUNDLE_CACHE_DIR, stallMs = HOLDER_STALL_MS } = {}
 ) {
   if (options.write !== false) throw new Error('cached build: only write: false builds are cached');
   if (!cacheDir) return esbuild.build(options);

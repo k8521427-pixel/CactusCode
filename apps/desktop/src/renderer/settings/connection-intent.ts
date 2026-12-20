@@ -7,7 +7,7 @@ export interface SshHostRequest {
   target: string;
 }
 
-const EVENT = 'mixdog:connection-dialog-request';
+const EVENT = 'cactuscode:connection-dialog-request';
 let pending: ConnectionDialogRequest | null = null;
 let pendingSshHost: SshHostRequest | null = null;
 

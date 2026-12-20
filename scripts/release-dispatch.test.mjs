@@ -28,7 +28,7 @@ const makeRun = (overrides = {}) => ({
   status: 'completed',
   conclusion: 'success',
   created_at: '2026-12-07T06:00:00Z',
-  html_url: 'https://github.com/tribgames/mixdog/actions/runs/24819201',
+  html_url: 'https://github.com/k8521427-pixel/CactusCode/actions/runs/24819201',
   ...overrides,
 });
 
@@ -68,9 +68,9 @@ test('parseArgs and parseGithubRepo validate CLI flags and GitHub remote URLs', 
   });
   assert.throws(() => parseArgs([]), /bump must be one of/);
   assert.throws(() => parseArgs(['patch', '--native=bogus']), /--native must be one of/);
-  assert.equal(parseGithubRepo('https://github.com/tribgames/mixdog.git'), 'tribgames/mixdog');
-  assert.equal(parseGithubRepo('git@github.com:tribgames/mixdog.git'), 'tribgames/mixdog');
-  assert.equal(parseGithubRepo('https://example.com/tribgames/mixdog'), null);
+  assert.equal(parseGithubRepo('https://github.com/k8521427-pixel/CactusCode.git'), 'k8521427-pixel/CactusCode');
+  assert.equal(parseGithubRepo('git@github.com:k8521427-pixel/CactusCode.git'), 'k8521427-pixel/CactusCode');
+  assert.equal(parseGithubRepo('https://example.com/k8521427-pixel/CactusCode'), null);
   assert.deepEqual(buildDeployCommand({ ref: 'main', bump: 'patch', native: 'auto' }), [
     'workflow',
     'run',
@@ -167,7 +167,7 @@ test('evaluateReleaseGate refuses when a newer push gate for a later commit is r
     status: 'in_progress',
     conclusion: null,
     created_at: '2026-12-07T06:10:00Z',
-    html_url: 'https://github.com/tribgames/mixdog/actions/runs/101',
+    html_url: 'https://github.com/k8521427-pixel/CactusCode/actions/runs/101',
   });
   const blocked = evaluateReleaseGate({
     targetSha: SHA_BASE,
@@ -221,7 +221,7 @@ test('evaluateReleaseGate waits with exact job progress while target push gate i
 });
 
 test('runReleaseDispatch waits for in-progress gate, reports informational local pass, and honors --dry-run', async (t) => {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-release-dispatch-test-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-release-dispatch-test-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const passFile = gatePassFilePath(dir);
   assert.equal(recordGatePass(passFile, SHA_BASE, { passedAt: '2026-12-07T05:55:00.000Z', durationMs: 42_500 }), null);
@@ -230,7 +230,7 @@ test('runReleaseDispatch waits for in-progress gate, reports informational local
   const dispatchedCalls = [];
   const logs = [];
   const gitRunner = (args) => {
-    if (args[0] === 'remote') return 'https://github.com/tribgames/mixdog.git\n';
+    if (args[0] === 'remote') return 'https://github.com/k8521427-pixel/CactusCode.git\n';
     if (args[0] === 'ls-remote') return `${SHA_BASE}\trefs/heads/main\n`;
     if (args[0] === 'show') return '1796575000\n';
     throw new Error(`unexpected git args: ${args.join(' ')}`);
@@ -329,7 +329,7 @@ test('runReleaseDispatch waits for in-progress gate, reports informational local
 test('runReleaseDispatch refuses if origin/main moves while waiting for the push gate', async () => {
   let lsRemoteCalls = 0;
   const gitRunner = (args) => {
-    if (args[0] === 'remote') return 'https://github.com/tribgames/mixdog.git\n';
+    if (args[0] === 'remote') return 'https://github.com/k8521427-pixel/CactusCode.git\n';
     if (args[0] === 'ls-remote') {
       lsRemoteCalls += 1;
       // Initial check sees SHA_BASE; poll after sleep sees SHA_LATER.
@@ -366,7 +366,7 @@ test('runReleaseDispatch re-checks origin/<ref> immediately before dispatch and 
   let ghJobsChecked = false;
   const dispatchedCalls = [];
   const gitRunner = (args) => {
-    if (args[0] === 'remote') return 'https://github.com/tribgames/mixdog.git\n';
+    if (args[0] === 'remote') return 'https://github.com/k8521427-pixel/CactusCode.git\n';
     if (args[0] === 'ls-remote') {
       lsRemoteCalls += 1;
       // Push lands on origin/main only after gh api calls have already proven SHA_BASE.

@@ -320,7 +320,7 @@ async function mount(t, element, host = {}, prepare) {
     rootId: 'root',
     expose: ['HTMLElement', 'Node', 'Event', 'CustomEvent', 'MutationObserver'],
   });
-  window.mixdogDesktop = { invokeCapability: async () => ({ value: null }), ...host };
+  window.cactuscodeDesktop = { invokeCapability: async () => ({ value: null }), ...host };
   prepare?.(window);
   window.matchMedia ??= () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
   if (!globalThis.getComputedStyle) {
@@ -1013,7 +1013,7 @@ test("a cleared conversation's list orders from scratch: kinds keep their places
     },
   };
   const { document, root } = await mount(t, null, host);
-  await sectionStoreFor(window.mixdogDesktop).ready();
+  await sectionStoreFor(window.cactuscodeDesktop).ready();
   const lane = (snapshot) =>
     act(async () =>
       defaultSessionLaneStore.apply({
@@ -2111,7 +2111,7 @@ test("An external agent's context uses the exact same category set as a provider
   assert.equal(sum(over) + over.free, 1000);
   const tight = contextMix(status, 120, 120, true);
   assert.ok(sum(tight) + tight.free <= 120, 'a window the reading fills has no free space and no overflow');
-  // When an external ACP CLI compacts its own history while Mixdog's local transcript stays uncompacted, standing
+  // When an external ACP CLI compacts its own history while CactusCode's local transcript stays uncompacted, standing
   // inputs keep their unscaled token counts instead of being crushed by uncompacted message bloat.
   const compactedCli = contextMix(
     {
@@ -7168,8 +7168,8 @@ test('a panel a dock covers runs nothing: no observer or read while covered; sho
   window.MutationObserver = tracked(window.MutationObserver);
   globalThis.ResizeObserver = tracked(globalThis.ResizeObserver);
   const reads = [];
-  const invoke = window.mixdogDesktop.invokeCapability;
-  window.mixdogDesktop.invokeCapability = (request) => {
+  const invoke = window.cactuscodeDesktop.invokeCapability;
+  window.cactuscodeDesktop.invokeCapability = (request) => {
     if (request.capability === 'contextStatus') reads.push(request.sessionId);
     return invoke(request);
   };
@@ -7722,7 +7722,7 @@ test('Context persisted row counts prioritize in-memory updates when localStorag
   );
 
   // Another window adding an unrelated session evicts this session from persisted storage without wiping its in-memory override.
-  backing.set('mixdog.desktop.session-rail-context-parts.v1', JSON.stringify({ 'other-window-session': 4 }));
+  backing.set('cactuscode.desktop.session-rail-context-parts.v1', JSON.stringify({ 'other-window-session': 4 }));
   await act(async () => {
     root.render(
       React.createElement(ContextSection, {
@@ -7824,7 +7824,7 @@ test('warmSessionContextStatus respects rail visibility and deduplicates with ta
   });
   const asked = [];
   const resolvers = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: (request) => {
       if (request?.capability !== 'contextStatus') return Promise.resolve({ value: null });
       asked.push(request);
@@ -8044,7 +8044,7 @@ test('warmSessionContextStatus cleanup cancels only an unowned unadopted warmup 
   });
   const asked = [];
   const resolvers = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: (request) => {
       if (request?.capability !== 'contextStatus') return Promise.resolve({ value: null });
       asked.push(request.sessionId);

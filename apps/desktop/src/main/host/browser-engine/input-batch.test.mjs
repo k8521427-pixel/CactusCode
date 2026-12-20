@@ -276,7 +276,7 @@ test('a hit guard on a page with DOM refs only finds its element in the page ref
   const ok = await harness({ stateOverride: dom, evaluated }).call({ steps: [step] });
   assert.deepEqual([ok.outcome, ok.completedSteps], ['completed', 1]);
   assert.equal(evaluated.length, 1);
-  assert.match(evaluated[0], /__mixdogAgentSnapshot/);
+  assert.match(evaluated[0], /__cactuscodeAgentSnapshot/);
   const missed = await harness({ stateOverride: dom, guardVerdict: { blocked: true } }).call({ steps: [step] });
   assert.equal(missed.outcome, 'hitGuard');
   const stale = harness({ stateOverride: dom, evaluated: Object.assign([], { stale: true }) });

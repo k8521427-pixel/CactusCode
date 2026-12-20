@@ -2,7 +2,7 @@
     "id": "7879070b-0b07-42a3-9d63-940333571119",
     "task_name": "terminal-bench/cancel-async-tasks",
     "trial_name": "cancel-async-tasks__4CLPiuz",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex/2026-08-02__12-19-11/cancel-async-tasks__4CLPiuz",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex/2026-08-02__12-19-11/cancel-async-tasks__4CLPiuz",
     "task_id": {
         "org": "terminal-bench",
         "name": "cancel-async-tasks",

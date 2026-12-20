@@ -15,7 +15,7 @@ const { canonicalSkillScriptPath, decodeSkillArgv, SKILL_ARGV_ENV } = await impo
   './runtime/shared/skill-script-runtime.mjs'
 );
 
-// The PowerShell `mixdog-skill-node` function passes its arguments in the
+// The PowerShell `cactuscode-skill-node` function passes its arguments in the
 // environment (see renderPowerShellSkillFunction); the script never sees them.
 const envArgv = process.argv.length === 2 ? decodeSkillArgv(process.env[SKILL_ARGV_ENV]) : null;
 delete process.env[SKILL_ARGV_ENV];

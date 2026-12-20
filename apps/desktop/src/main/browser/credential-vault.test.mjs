@@ -26,7 +26,7 @@ const seal = (plaintext) => Buffer.from(plaintext, 'utf8').reverse();
 const unseal = (sealed) => Buffer.from(sealed).reverse().toString('utf8');
 
 function makeVault(t) {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-cred-vault-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-cred-vault-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   return { dir, vault: new CredentialVault({ userDataDirectory: dir, seal, unseal }) };
 }
@@ -280,7 +280,7 @@ test('case variants of a prefilled identifier are ambiguous for any identifier, 
 });
 
 test('re-saving an imported login with a note saves password and note together under its own id', async (t) => {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-cred-vault-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-cred-vault-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   let writes = 0;
   let failing = false;

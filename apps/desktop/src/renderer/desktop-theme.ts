@@ -74,7 +74,7 @@ function cssVariables(palette: ThemePalette): Record<string, string> {
 const INTERACTION_TOKENS = ['--mx-focus', '--mx-text-accent'] as const;
 
 // Transition freeze during a swap (desktop.css owns the rule).
-const THEME_SWAP_ATTRIBUTE = 'data-mixdog-theme-swap';
+const THEME_SWAP_ATTRIBUTE = 'data-cactuscode-theme-swap';
 let themeSwapFrame = 0;
 
 function suppressThemeSwapTransitions(root: HTMLElement): void {
@@ -102,8 +102,8 @@ const THEME_COLOR_DARK = '#181818';
 const THEME_COLOR_LIGHT = '#f7f7f7';
 const NATIVE_SURFACE_DARK = '#111111';
 const NATIVE_SURFACE_LIGHT = '#fcfcfc';
-const USER_THEMES_STORAGE_KEY = 'mixdog.desktop.user-themes.v1';
-const USER_THEME_ACTIVE_STORAGE_KEY = 'mixdog.desktop.user-theme.v1';
+const USER_THEMES_STORAGE_KEY = 'cactuscode.desktop.user-themes.v1';
+const USER_THEME_ACTIVE_STORAGE_KEY = 'cactuscode.desktop.user-theme.v1';
 
 function parseHexColor(color: string | undefined): [number, number, number] | null {
   if (!color) return null;
@@ -141,7 +141,7 @@ function mixHexColor(a: string | undefined, b: string | undefined, weightA: numb
 
 function activeUserThemeBacking(resolved: string): { surface: string | null; band: string | null } {
   // Skins own --mx-workspace-sheet and --mx-window-band (appearance/theme-tokens.ts).
-  if (typeof document !== 'undefined' && document.documentElement.dataset.mixdogSkin) {
+  if (typeof document !== 'undefined' && document.documentElement.dataset.cactuscodeSkin) {
     return { surface: null, band: null };
   }
   const storage = safeLocalStorage();
@@ -197,16 +197,16 @@ export function syncNativeMobileTheme(resolved?: string): void {
   const active =
     resolved ??
     (typeof document !== 'undefined'
-      ? (resolveRegisteredThemeId(themeId(document.documentElement.dataset.mixdogTheme)) ?? DEFAULT_THEME_ID)
+      ? (resolveRegisteredThemeId(themeId(document.documentElement.dataset.cactuscodeTheme)) ?? DEFAULT_THEME_ID)
       : DEFAULT_THEME_ID);
   const payload = nativeMobileThemeBacking(active);
   try {
     const scope = window as unknown as {
-      MixdogNativeTheme?: { postMessage?: (message: string) => void };
-      webkit?: { messageHandlers?: { mixdogTheme?: { postMessage?: (message: unknown) => void } } };
+      CactusCodeNativeTheme?: { postMessage?: (message: string) => void };
+      webkit?: { messageHandlers?: { cactuscodeTheme?: { postMessage?: (message: unknown) => void } } };
     };
-    scope.MixdogNativeTheme?.postMessage?.(JSON.stringify(payload));
-    scope.webkit?.messageHandlers?.mixdogTheme?.postMessage?.(payload);
+    scope.CactusCodeNativeTheme?.postMessage?.(JSON.stringify(payload));
+    scope.webkit?.messageHandlers?.cactuscodeTheme?.postMessage?.(payload);
   } catch {
     /* theme application must never fail on native bridge absence */
   }
@@ -309,8 +309,8 @@ function applyDesktopTheme(value: unknown): string {
   const root = document.documentElement;
   // Re-applying the painted theme (boot) swaps nothing: holding every
   // transition for two frames would only restyle the whole document twice.
-  if (root.dataset.mixdogTheme !== resolved || !builtinTheme(resolved)) suppressThemeSwapTransitions(root);
-  root.dataset.mixdogTheme = resolved;
+  if (root.dataset.cactuscodeTheme !== resolved || !builtinTheme(resolved)) suppressThemeSwapTransitions(root);
+  root.dataset.cactuscodeTheme = resolved;
   root.style.colorScheme = resolved === 'light' ? 'light' : 'dark';
   document
     .querySelector<HTMLMetaElement>('meta[name="theme-color"]')
@@ -321,9 +321,9 @@ function applyDesktopTheme(value: unknown): string {
   try {
     (
       window as unknown as {
-        mixdogDesktop?: { applyTitleBarTheme?: (theme: string, systemPreference?: boolean) => Promise<void> };
+        cactuscodeDesktop?: { applyTitleBarTheme?: (theme: string, systemPreference?: boolean) => Promise<void> };
       }
-    ).mixdogDesktop
+    ).cactuscodeDesktop
       ?.applyTitleBarTheme?.(resolved, systemPreferenceActive)
       ?.catch?.(() => undefined);
   } catch {

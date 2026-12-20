@@ -8,7 +8,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
   jsdom: {
-    url: 'https://mixdog.test/',
+    url: 'https://cactuscode.test/',
   },
   expose: ['navigator', 'Event', 'CustomEvent'],
 });
@@ -253,12 +253,12 @@ test('useDraftStandbySync resends unchanged ACP draft demand when remote connect
       root.unmount();
     });
     container.remove();
-    delete document.documentElement.dataset.mixdogRemoteConnection;
+    delete document.documentElement.dataset.cactuscodeRemoteConnection;
   });
 
   const acpPrefs = prefsOf({ default: { provider: 'acp-antigravity', model: 'gemini-3-flash' } });
   const newLeaf = [leaf('p1', [{ kind: 'new' }], 'new:default')];
-  document.documentElement.dataset.mixdogRemoteConnection = 'connected';
+  document.documentElement.dataset.cactuscodeRemoteConnection = 'connected';
   await act(async () => {
     root.render(
       React.createElement(Harness, {
@@ -274,12 +274,12 @@ test('useDraftStandbySync resends unchanged ACP draft demand when remote connect
   assert.deepEqual(calls, [{ capability: 'noteDraftProviders', args: [['acp-antigravity']] }]);
 
   // Simulate remote relay drop and reconnect while `connected` (desktop bridge existence) stays true.
-  document.documentElement.dataset.mixdogRemoteConnection = 'reconnecting';
-  window.dispatchEvent(new window.Event('mixdog:remote-connection-state'));
+  document.documentElement.dataset.cactuscodeRemoteConnection = 'reconnecting';
+  window.dispatchEvent(new window.Event('cactuscode:remote-connection-state'));
   assert.equal(calls.length, 1);
 
-  document.documentElement.dataset.mixdogRemoteConnection = 'connected';
-  window.dispatchEvent(new window.Event('mixdog:remote-connection-state'));
+  document.documentElement.dataset.cactuscodeRemoteConnection = 'connected';
+  window.dispatchEvent(new window.Event('cactuscode:remote-connection-state'));
   assert.deepEqual(calls, [
     { capability: 'noteDraftProviders', args: [['acp-antigravity']] },
     { capability: 'noteDraftProviders', args: [['acp-antigravity']] },

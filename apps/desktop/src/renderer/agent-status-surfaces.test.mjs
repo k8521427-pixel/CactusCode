@@ -77,7 +77,7 @@ function mount(t, host) {
   // Every subscriber of the window's sections hears the pool, as the core's pushes reach each one.
   const poolListeners = new Set();
   let poolRows = [];
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     listAgentPool: async () => poolRows,
     subscribeAgentPool: (listener) => {
       poolListeners.add(listener);

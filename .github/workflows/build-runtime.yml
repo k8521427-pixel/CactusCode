@@ -277,8 +277,8 @@ jobs:
         with:
           name: runtime-signed-${{ needs.gate.outputs.tag }}-${{ inputs.sha }}-win32-x64
           path: |
-            signed/mixdog-runtime-win32-x64-pg16.4-pgvector0.8.2.tar.gz
-            signed/mixdog-runtime-win32-x64-pg16.4-pgvector0.8.2.tar.gz.sha256
+            signed/cactuscode-runtime-win32-x64-pg16.4-pgvector0.8.2.tar.gz
+            signed/cactuscode-runtime-win32-x64-pg16.4-pgvector0.8.2.tar.gz.sha256
           if-no-files-found: error
           overwrite: true
 

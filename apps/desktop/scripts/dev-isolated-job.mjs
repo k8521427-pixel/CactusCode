@@ -250,9 +250,9 @@ export function findPersistentOwnerPid(processes, selfPid = process.pid) {
 
 const SESSION_SCRATCH_PATTERN = /[\\/]scratch[\\/](s\.[0-9a-f]+)[\\/]?$/i;
 
-/** Extracts the Mixdog session scratch directory from TEMP/TMP/TMPDIR, if present. */
+/** Extracts the CactusCode session scratch directory from TEMP/TMP/TMPDIR, if present. */
 export function detectSessionScratchDir(env = process.env) {
-  for (const key of ['MIXDOG_SESSION_SCRATCH', 'TEMP', 'TMP', 'TMPDIR']) {
+  for (const key of ['CACTUSCODE_SESSION_SCRATCH', 'TEMP', 'TMP', 'TMPDIR']) {
     const raw = env[key];
     if (!raw) continue;
     const match = SESSION_SCRATCH_PATTERN.exec(raw);

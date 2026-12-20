@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Tool efficiency analysis over TB run artifacts (agent/mixdog.txt JSONL).
+// Tool efficiency analysis over TB run artifacts (agent/cactuscode.txt JSONL).
 // Measures per-tool speed (timing), context cost (output chars), and stability
 // (failure rates, error categories, recovery chains). Read-only over artifacts.
 //
@@ -103,7 +103,7 @@ for (const runDir of runDirs) {
   let trials = 0;
   let completedTrialsWithIssues = 0;
   for (const trialDir of findTrialDirs(runDir)) {
-    const txt = join(trialDir, 'agent', 'mixdog.txt');
+    const txt = join(trialDir, 'agent', 'cactuscode.txt');
     let raw;
     try { raw = readFileSync(txt, 'utf8'); } catch { continue; }
     trials++;

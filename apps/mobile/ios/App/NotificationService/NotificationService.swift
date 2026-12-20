@@ -16,7 +16,7 @@ final class NotificationService: UNNotificationServiceExtension {
         guard let content = best else { return contentHandler(request.content) }
 
         if let mx = request.content.userInfo["mx"] as? String,
-           let key = MixdogKeychain.privateKey(),
+           let key = CactusCodeKeychain.privateKey(),
            let message = try? NativePushCrypto.decrypt(mx: mx, privateKey: key),
            let title = message["title"] as? String,
            let body = message["body"] as? String,
@@ -40,7 +40,7 @@ final class NotificationService: UNNotificationServiceExtension {
             // Enter (`allowOnce`); any other offers Deny and opens the app on it.
             if (message["reason"] as? String) == "approval-pending", info["mxApprovalId"] != nil {
                 content.categoryIdentifier =
-                    (message["allowOnce"] as? Bool) == true ? "MIXDOG_APPROVAL" : "MIXDOG_APPROVAL_DENY"
+                    (message["allowOnce"] as? Bool) == true ? "CACTUSCODE_APPROVAL" : "CACTUSCODE_APPROVAL_DENY"
             }
         }
         contentHandler(content)

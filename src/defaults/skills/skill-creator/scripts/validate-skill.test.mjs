@@ -6,7 +6,7 @@ import test from 'node:test';
 import { validateSkillDirectory } from './validate-skill.mjs';
 
 test('UI summaries and model triggers have independent budgets', () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-skill-fields-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-skill-fields-'));
   const dir = join(root, 'sample');
   mkdirSync(dir);
   const validate = (trigger) => {
@@ -40,7 +40,7 @@ test('UI summaries and model triggers have independent budgets', () => {
 });
 
 test('a code fence glued to the end of a line is reported as unclosed', () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-skill-fence-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-skill-fence-'));
   const dir = join(root, 'sample');
   mkdirSync(dir);
   const validate = (bodyLines) => {

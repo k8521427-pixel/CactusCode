@@ -20,12 +20,12 @@ export type View =
       kind: 'changed';
       previous?: string;
       current?: string;
-      /** Set while the attempt is alive: the name to type, the command that forgets the old key, and whether Mixdog may replace the key itself (it is in Mixdog's own known_hosts). */
+      /** Set while the attempt is alive: the name to type, the command that forgets the old key, and whether CactusCode may replace the key itself (it is in CactusCode's own known_hosts). */
       replace?: { host: string; command: string; replaceable: boolean };
       hops?: DesktopSshHopKey[];
     }
   | { kind: 'failure'; failure: GuidanceFailure }
-  /** The user's ssh config forwards ports that Mixdog could not set aside: shown once, before the key check or the connection. */
+  /** The user's ssh config forwards ports that CactusCode could not set aside: shown once, before the key check or the connection. */
   | { kind: 'forwards'; forwards: string[] }
   | { kind: 'daemon'; busy: boolean; pid: number | null };
 

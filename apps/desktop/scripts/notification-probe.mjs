@@ -8,7 +8,7 @@ import { bundleElectronEntry, spawnElectron, waitForChildExit, withTempWorkspace
 // AUMID. A temp profile alone does not protect the installed sender identity.
 parseArgs({ options: {}, allowPositionals: false });
 
-await withTempWorkspace('mixdog-notification-probe-', async (directory) => {
+await withTempWorkspace('cactuscode-notification-probe-', async (directory) => {
   const entry = join(directory, 'probe.mjs');
   await bundleElectronEntry({
     entry: new URL('./probes/native-notification.ts', import.meta.url),
@@ -18,7 +18,7 @@ await withTempWorkspace('mixdog-notification-probe-', async (directory) => {
     args: [
       `--user-data-dir=${join(directory, 'profile')}`,
       `--probe-preload=${fileURLToPath(new URL('./probes/notification-preload.cjs', import.meta.url))}`,
-      `--probe-icon=${fileURLToPath(new URL('../build/mixdog.ico', import.meta.url))}`,
+      `--probe-icon=${fileURLToPath(new URL('../build/cactuscode.ico', import.meta.url))}`,
     ],
   });
   process.exitCode = await waitForChildExit(child, { timeoutMs: 120_000 });

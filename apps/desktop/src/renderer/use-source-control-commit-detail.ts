@@ -12,7 +12,7 @@ export function useSourceControlCommitDetail({
   setError,
   history,
 }: {
-  api: Window['mixdogDesktop'];
+  api: Window['cactuscodeDesktop'];
   projectPath: string;
   busy: string;
   setBusy: (busy: string) => void;

@@ -553,7 +553,7 @@ test('a malformed attachment from the PC ends the phone session before anything 
 });
 
 test('what a 2 MiB range costs the phone as base64 parts and as an attached message', {
-  skip: !process.env.MIXDOG_TRANSPORT_MEASURE && 'a measurement: set MIXDOG_TRANSPORT_MEASURE=1',
+  skip: !process.env.CACTUSCODE_TRANSPORT_MEASURE && 'a measurement: set CACTUSCODE_TRANSPORT_MEASURE=1',
 }, async (t) => {
   const bytes = randomBytes(CHUNK);
   const base64 = bytes.toString('base64');

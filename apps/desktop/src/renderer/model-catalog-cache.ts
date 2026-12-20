@@ -8,7 +8,7 @@ import { readResolvedEffort } from './model-route-utils';
 import { readEffortAuto } from './route-auto-effort';
 import { invokeOrHeld } from './section-capabilities';
 
-const MODEL_CATALOG_STORAGE_KEY = 'mixdog.desktop-model-catalog.v4';
+const MODEL_CATALOG_STORAGE_KEY = 'cactuscode.desktop-model-catalog.v4';
 const MODEL_CATALOG_LIMIT = 1_000;
 const NATIVE_ANTIGRAVITY_PROVIDER = 'acp-antigravity';
 
@@ -266,7 +266,7 @@ let missingRowReadQueued = false;
 
 function readCatalogForMissingRow(): void {
   if (missingRowReadQueued || typeof window === 'undefined') return;
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   if (typeof api?.listProviderModels !== 'function') return;
   missingRowReadQueued = true;
   queueMicrotask(() => {
@@ -283,7 +283,7 @@ export function agentNameInDisplay(display: string): string {
   return separator >= 0 ? display.slice(separator + 3) : '';
 }
 
-const AGENT_MODEL_NAMES_STORAGE_KEY = 'mixdog.desktop-agent-model-names.v1';
+const AGENT_MODEL_NAMES_STORAGE_KEY = 'cactuscode.desktop-agent-model-names.v1';
 let agentModelNames: { key: string; raw: string | null; names: Record<string, string> } | null = null;
 
 // The catalog lists an agent's rows only while it is ready, and each answer replaces the cached catalog: the names
@@ -612,15 +612,15 @@ function dropSharedModelCatalogRequest(request: SharedModelCatalogRequest): void
 export function subscribeModelCatalogInvalidation(listener: () => void): () => void {
   const events = typeof window === 'undefined' ? null : window;
   if (invalidationListeners.size === 0) {
-    events?.addEventListener?.('mixdog:remote-reconnected', invalidateSharedModelCatalogRequest);
-    events?.addEventListener?.('mixdog:remote-state-gap', invalidateSharedModelCatalogRequest);
+    events?.addEventListener?.('cactuscode:remote-reconnected', invalidateSharedModelCatalogRequest);
+    events?.addEventListener?.('cactuscode:remote-state-gap', invalidateSharedModelCatalogRequest);
   }
   invalidationListeners.add(listener);
   return () => {
     invalidationListeners.delete(listener);
     if (invalidationListeners.size === 0) {
-      events?.removeEventListener?.('mixdog:remote-reconnected', invalidateSharedModelCatalogRequest);
-      events?.removeEventListener?.('mixdog:remote-state-gap', invalidateSharedModelCatalogRequest);
+      events?.removeEventListener?.('cactuscode:remote-reconnected', invalidateSharedModelCatalogRequest);
+      events?.removeEventListener?.('cactuscode:remote-state-gap', invalidateSharedModelCatalogRequest);
     }
   };
 }

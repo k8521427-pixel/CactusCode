@@ -9,8 +9,8 @@ before the first rename and remains active through post-start verification.
   previous release and restarts it.
 - A unit that still runs the previous Node release (`systemctl show -p ExecStart`
   does not name the binary) is pointed at the binary by the drop-in
-  `/etc/systemd/system/mixdog-relay.service.d/exec.conf` (`ExecStart=` reset,
-  then `ExecStart=/opt/mixdog-relay/mixdog-relay`, and `UnsetEnvironment=NODE_OPTIONS`),
+  `/etc/systemd/system/cactuscode-relay.service.d/exec.conf` (`ExecStart=` reset,
+  then `ExecStart=/opt/cactuscode-relay/cactuscode-relay`, and `UnsetEnvironment=NODE_OPTIONS`),
   followed by `daemon-reload` before the restart. The transaction records
   whether the drop-in existed and what it held; a rollback restores exactly that
   (and reloads), so a failed first switch returns to the Node release completely.
@@ -19,14 +19,14 @@ before the first rename and remains active through post-start verification.
 - The successful verification boundary ends rollback eligibility. Only then
   does the installer remove its old-release backup and stale staging trees. When
   the old release is a Node tree (it holds `server.mjs`, the first switch) the
-  backup is kept as `/opt/mixdog-relay.handover` instead, for a manual return;
+  backup is kept as `/opt/cactuscode-relay.handover` instead, for a manual return;
   the cleanup globs never match that name.
 
 ## Layout
 
-The relay is one binary. An installed tree holds `mixdog-relay` (root, 0755),
+The relay is one binary. An installed tree holds `cactuscode-relay` (root, 0755),
 `deploy/`, `renderer/`, `renderer-releases/` and `mobile-release.json`; no Node
-runtime or `node_modules` is installed. A release upload carries `mixdog-relay`
+runtime or `node_modules` is installed. A release upload carries `cactuscode-relay`
 (optional for a renderer-only deploy: the installed binary is kept), `deploy/`,
 and the renderer (`renderer/`, or the delta cache from `renderer-delta`).
 `deploy.sh` (first install) places the uploaded binary and tree and writes the
@@ -90,14 +90,14 @@ What `apply` does, in this order, writing nothing already in force:
 3. Hash, the same way and independent of step 2: `nf_conntrack_buckets` is
    read and written to 131072 only when lower; a larger hash stays. The hash
    sets lookup cost per entry, never capacity.
-4. Boot configuration, one mechanism: `/etc/sysctl.d/99-mixdog-conntrack.conf`
+4. Boot configuration, one mechanism: `/etc/sysctl.d/99-cactuscode-conntrack.conf`
    sets each key whose 131072 is in force and read back after steps 2–3. For a
    key the kernel refused, or left alone, the file keeps whatever it already
    set for that key (nothing, on a first run). It is installed through a
    temporary file renamed over it, only when its content differs, and reported
    as installed only after it reads back as written; a failed install leaves
    the previous file in place. With it,
-   `/etc/modules-load.d/mixdog-conntrack.conf` loads `nf_conntrack` before
+   `/etc/modules-load.d/cactuscode-conntrack.conf` loads `nf_conntrack` before
    `systemd-sysctl` runs, so the keys exist when the file is applied. A refused
    step is reported with the value in force now and the value configured for
    the next boot, as two facts, and changes nothing else.
@@ -109,7 +109,7 @@ What `apply` does, in this order, writing nothing already in force:
    `/proc/net/stat/nf_conntrack`, else `conntrack -S`, else stated as
    unavailable, not zero), and the memory a full table takes against RAM. Any
    value it cannot read is printed as unavailable.
-   `bash /opt/mixdog-relay/deploy/conntrack.sh report` prints the same on
+   `bash /opt/cactuscode-relay/deploy/conntrack.sh report` prints the same on
    demand.
 
 By hand, on a host whose `nf_conntrack_buckets` sysctl is read-only (the
@@ -130,7 +130,7 @@ Only a run with no renderer change and no usable relay build uploads nothing.
 
 ## Verification
 
-The installed binary's `mixdog-relay verify-release` verifies:
+The installed binary's `cactuscode-relay verify-release` verifies:
 
 1. `/healthz` reports a listening relay.
 2. `/readyz` reports readable entry/bootstrap/style/manifest/worker assets,
@@ -159,8 +159,8 @@ version of the main PC it is paired with (the relay's renderer release registry)
   their device leg connects. The relay stores it on the device row in
   `devices.json` (`appVersion`, `rendererRelease`, `versionSeenAt`), so it
   survives restarts. Old desktops send nothing.
-- Layout: `/opt/mixdog-relay/renderer` stays the newest renderer (also the
-  delta base); `/opt/mixdog-relay/renderer-releases/` holds `index.json` plus one
+- Layout: `/opt/cactuscode-relay/renderer` stays the newest renderer (also the
+  delta base); `/opt/cactuscode-relay/renderer-releases/` holds `index.json` plus one
   tree per release (`<desktopVersion>-<shell hash prefix>`, and `legacy`).
   Override with `RENDERER_RELEASES_DIR`; only an absent registry allows
   single-renderer mode. An invalid registry never serves the default shell.
@@ -175,7 +175,7 @@ version of the main PC it is paired with (the relay's renderer release registry)
   discard a stale cached shell, and worker scripts remain reachable. The native
   app still gets update advice for unmatched older PCs. `/d/<id>/…` uses the route's
   device; root requests (`/sw.js`, `/assets/…`) use the paired token's device,
-  else the `mixdog_device` cookie.
+  else the `cactuscode_device` cookie.
 - **Retention rule**: `legacy` is never collected; the newest 3 releases are
   kept; releases still selected for a device seen in the last 30 days are kept
   too (newest first) up to 6 non-legacy releases.
@@ -184,14 +184,14 @@ version of the main PC it is paired with (the relay's renderer release registry)
   per device; ETags are content hashes, so service worker and shell
   validators never collide between releases.
 - Deploy: `deploy-release.sh <domain> <tag> <desktop-version>` runs
-  `mixdog-relay renderer-releases --action=prepare` against the **staged** tree: the
+  `cactuscode-relay renderer-releases --action=prepare` against the **staged** tree: the
   installed registry is hardlinked in, the new renderer is added as one more
   release, and GC runs (registry written by rename, so the installed tree
   that rollback restores is never touched). The swap, backup and rollback are
   the unchanged transaction above. A relay-only deploy passes no desktop
   version and registers nothing.
 - `/readyz` inspects the current renderer **and every retained release**; any
-  broken one is not-ready. `mixdog-relay verify-release --expected-release=<id>`
+  broken one is not-ready. `cactuscode-relay verify-release --expected-release=<id>`
   additionally requires the release this deploy added.
 
 The transaction tests use real filesystem renames only inside a generated
@@ -207,8 +207,8 @@ package, opens ports and creates a secret, so it is a separate, explicit step.
 - Credentials are TURN REST credentials: username `<expiry>:<opaque device id>`,
   password `base64(HMAC-SHA1(secret, username))`, valid 24 hours
   (draft-uberti-behave-turn-rest-00 §2.2). The secret is generated on the VPS
-  into `/etc/mixdog-relay/turn.env` (root, 0600; systemd passes it to the relay)
-  and `/etc/mixdog-coturn/turnserver.conf` (root:turnserver, 0640). It is not in
+  into `/etc/cactuscode-relay/turn.env` (root, 0600; systemd passes it to the relay)
+  and `/etc/cactuscode-coturn/turnserver.conf` (root:turnserver, 0640). It is not in
   the repo and not readable by the relay account.
 - The relay issues credentials only on the authenticated desktop leg
   (`ice-servers-request` → `ice-servers`), only for a device
@@ -226,8 +226,8 @@ package, opens ports and creates a secret, so it is a separate, explicit step.
   other's relay address on this host, so the host's own public address must stay
   a valid peer. coturn's `allowed-peer-ip`/`denied-peer-ip` take addresses and
   ranges only, no ports, so they cannot say "only the relay ports". The
-  `mixdog-coturn-egress` unit therefore loads an nftables policy
-  (`inet mixdog_coturn`, `egress.nft.template`): a packet from the `turnserver`
+  `cactuscode-coturn-egress` unit therefore loads an nftables policy
+  (`inet cactuscode_coturn`, `egress.nft.template`): a packet from the `turnserver`
   account to an address of this host is accepted only to the relay UDP range;
   replies on flows that came in from outside pass; everything else is dropped.
   "An address of this host" is two sets: the configured public address
@@ -241,12 +241,12 @@ package, opens ports and creates a secret, so it is a separate, explicit step.
   two endpoints through each other additionally needs the provider's NAT to
   hairpin; provisioning says which case it found, and `verify-turn.sh` tests
   both.
-  `mixdog-coturn` requires that unit, so coturn never runs without it. The
+  `cactuscode-coturn` requires that unit, so coturn never runs without it. The
   egress unit also merges the range into `net.ipv4.ip_local_reserved_ports`
   (never overwriting what is reserved there) and takes back only the part it
   added when it stops or fails to start (ownership is recorded before the
   sysctl is changed), so no outgoing socket of another service sits inside the
-  range (`mixdog-relay reserved-ports`). Residual: a fixed-port UDP service of this host
+  range (`cactuscode-relay reserved-ports`). Residual: a fixed-port UDP service of this host
   bound inside 49152-65535 would be reachable through a relay;
   `verify-turn.sh` fails if one exists.
 
@@ -265,13 +265,13 @@ refuses to run without them.
   `6 × (concurrent live views per device you allow)`, plus room for the previous
   set while an ICE restart replaces it. Measure: run the views you intend to
   allow, then count the device's concurrent allocations from coturn's log of
-  successful ALLOCATE requests per user (`journalctl -u mixdog-coturn`; add
+  successful ALLOCATE requests per user (`journalctl -u cactuscode-coturn`; add
   `verbose` to the config temporarily if the default level does not log them) and
   set the quota to the peak plus that restart overlap.
 - `--issue-limit=N` → relay `TURN_ISSUE_LIMIT`: credential requests per device per
   credential lifetime. A desktop asks once per lifetime and once per process
   start, so it is the number of starts you expect from one device in 24 h plus
-  one. Measure: `journalctl -u mixdog-relay | grep 'ice-servers issued'` shows one
+  one. Measure: `journalctl -u cactuscode-relay | grep 'ice-servers issued'` shows one
   line per issued credential with the device prefix; `ice-servers refused
   cause=rate-limited` shows the limit being hit. Raise it if a legitimate
   device is refused.
@@ -300,7 +300,7 @@ coturn's `max-bps`, `bps-capacity` and `total-quota` are deliberately not set
   `max-bps` (`src/apps/relay/mainrelay.c`). With ~6 allocations per view held for
   the connection's life, ~100 Mbit/s admitted only about 3 relay-capable views.
 
-Watch the real load instead (`journalctl -u mixdog-coturn`, the host's egress
+Watch the real load instead (`journalctl -u cactuscode-coturn`, the host's egress
 counters) and revisit with measurements. A `user-quota` refusal (`486`) or an
 unreachable TURN server leaves that end without relay candidates: ICE still
 tries the direct pairs, and if none works the JPEG view stays.
@@ -312,14 +312,14 @@ Before the relay deploy, so the relay restarts once. Needs `nftables` installed
 ruleset after boot):
 
 ```bash
-scp -r apps/relay/deploy/coturn root@<vps>:/root/mixdog-coturn
-ssh root@<vps> 'bash /root/mixdog-coturn/provision-coturn.sh <relay-domain> <public-ipv4> --user-quota=<N> --issue-limit=<N>'
+scp -r apps/relay/deploy/coturn root@<vps>:/root/cactuscode-coturn
+ssh root@<vps> 'bash /root/cactuscode-coturn/provision-coturn.sh <relay-domain> <public-ipv4> --user-quota=<N> --issue-limit=<N>'
 ```
 
-The egress service runs `/opt/mixdog-relay/mixdog-relay reserved-ports`, so the
+The egress service runs `/opt/cactuscode-relay/cactuscode-relay reserved-ports`, so the
 relay must be deployed first (the script stops if the binary is missing). A box
 provisioned before the switch keeps working until it is provisioned again: its
-egress unit runs the copy of `reserved-ports.mjs` in `/etc/mixdog-coturn` with
+egress unit runs the copy of `reserved-ports.mjs` in `/etc/cactuscode-coturn` with
 the Node it was provisioned with. Re-provision after the first binary release
 to drop that dependency.
 
@@ -332,8 +332,8 @@ installs anything, and waits for the listening sockets before it reports success
 After the relay deploy (which restarts the relay with the new settings):
 
 ```bash
-ssh root@<vps> 'bash /opt/mixdog-relay/deploy/coturn/verify-turn.sh <public-ipv4>'
-mixdog-relay stun-probe <relay-domain>     # from outside the VPS: a workstation binary, or `cargo run --release -p mixdog-relay -- stun-probe <relay-domain>`
+ssh root@<vps> 'bash /opt/cactuscode-relay/deploy/coturn/verify-turn.sh <public-ipv4>'
+cactuscode-relay stun-probe <relay-domain>     # from outside the VPS: a workstation binary, or `cargo run --release -p cactuscode-relay -- stun-probe <relay-domain>`
 ```
 
 `verify-turn.sh` checks the services, file modes, config, listeners, the egress
@@ -344,19 +344,19 @@ land, always addressed to the public address: a peer inside the relay range
 (must be delivered), a peer outside it (must not be, and the policy's drop
 counter must have moved), and a loopback peer (must not). The `turnutils_uclient` runs are bounded by the RFC 8489 §6.2.1 UDP
 transaction timeout (39.5 s), so the two refusals take that long each.
-`mixdog-relay stun-probe` retransmits on the same RFC schedule (up to 39.5 s without a
+`cactuscode-relay stun-probe` retransmits on the same RFC schedule (up to 39.5 s without a
 reply).
 
 ### Roll back
 
 ```bash
-ssh root@<vps> 'bash /opt/mixdog-relay/deploy/coturn/deprovision-coturn.sh'
-ssh root@<vps> 'systemctl restart mixdog-relay'
+ssh root@<vps> 'bash /opt/cactuscode-relay/deploy/coturn/deprovision-coturn.sh'
+ssh root@<vps> 'systemctl restart cactuscode-relay'
 ```
 
 `deprovision-coturn.sh` disables and removes both services, deletes the egress
 table, the certbot hook (a renewal can no longer start coturn), the relay
-drop-in, `/etc/mixdog-relay/turn.env`, `/etc/mixdog-coturn`, and exactly the
+drop-in, `/etc/cactuscode-relay/turn.env`, `/etc/cactuscode-coturn`, and exactly the
 parts of the port reservation and the ufw rules that provisioning added.
 Provisioning records the `ufw allow` rules it added (`ufw-owned`), whether or not
 ufw was active, and skips a rule that already existed; rollback removes the

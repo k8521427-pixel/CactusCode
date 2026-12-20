@@ -6,17 +6,17 @@ import { join } from 'node:path';
 import { promisify } from 'node:util';
 import test from 'node:test';
 import { loadComputerSource } from './native-assets.ts';
-import { MIXDOG_INPUT_TRANSPORT_CSHARP } from './native-source.ts';
+import { CACTUSCODE_INPUT_TRANSPORT_CSHARP } from './native-source.ts';
 
 test('watchdog protocol preserves late restoration evidence without concurrent reads or input replay', {
   skip: process.platform !== 'win32' && 'Windows only',
   timeout: 30000,
 }, async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-cursor-protocol-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-cursor-protocol-'));
   try {
     await writeFile(
       join(directory, 'protocol.cs'),
-      MIXDOG_INPUT_TRANSPORT_CSHARP +
+      CACTUSCODE_INPUT_TRANSPORT_CSHARP +
         loadComputerSource('CursorTheme.cs') +
         `
 public class FakeSnapshot { public bool Ready = true; public long Sequence; }
@@ -33,7 +33,7 @@ public static class MixInputObservation {
 }
 public static class CursorProtocolFixture {
   public static string Run(string scenario) {
-    string name = "mixdog-protocol-" + System.Guid.NewGuid().ToString("N");
+    string name = "cactuscode-protocol-" + System.Guid.NewGuid().ToString("N");
     using(var server = new System.IO.Pipes.NamedPipeServerStream(name, System.IO.Pipes.PipeDirection.InOut, 1,
       System.IO.Pipes.PipeTransmissionMode.Byte, System.IO.Pipes.PipeOptions.Asynchronous))
     using(var ready = new System.Threading.ManualResetEvent(false)) {

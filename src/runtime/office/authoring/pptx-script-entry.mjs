@@ -12,7 +12,7 @@ await import('../../shared/sharp-electron-linux.mjs');
 // normal child again.
 delete process.env.ELECTRON_RUN_AS_NODE;
 
-export const PPTX_SCRIPT_ANSWER_MARKER = '\u0000mixdog-pptx-script-answer\u0000';
+export const PPTX_SCRIPT_ANSWER_MARKER = '\u0000cactuscode-pptx-script-answer\u0000';
 
 async function readRequest() {
   const chunks = [];

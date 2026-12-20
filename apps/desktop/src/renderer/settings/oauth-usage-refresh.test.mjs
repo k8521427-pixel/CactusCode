@@ -23,7 +23,7 @@ function harness(t) {
   const { dom } = installTestDom(null, {
     html: '<!doctype html><html><body><main></main></body></html>',
     jsdom: {
-      url: 'https://mixdog.test/',
+      url: 'https://cactuscode.test/',
     },
     expose: ['HTMLElement'],
     actEnvironment: false,
@@ -111,7 +111,7 @@ test('OAuth refresh supersedes in-flight usage from before reauthentication', as
   old.resolve({ value: dashboard('old') });
   await oldRequest;
   assert.equal(getUsageDashboardSnapshot().dashboard.rows[0].account, 'new');
-  const stored = JSON.parse(window.localStorage.getItem('mixdog.desktop.sidebar-usage.v1'));
+  const stored = JSON.parse(window.localStorage.getItem('cactuscode.desktop.sidebar-usage.v1'));
   assert.equal(stored.rows[0].account, 'new');
 });
 

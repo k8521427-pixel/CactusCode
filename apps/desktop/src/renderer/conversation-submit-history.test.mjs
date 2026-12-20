@@ -6,12 +6,12 @@ import { installTestDom } from './test-support/test-dom.mjs';
 test('a positioned pane following a tail grown long asks the core for nothing; a stretch opened apart is let go once', async () => {
   const { restore } = installTestDom(null, {
     html: '<!doctype html><main></main>',
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
   });
   const { createRoot } = await import('react-dom/client');
   const { useTranscriptWindow } = await import('./use-transcript-history.ts');
   const moves = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     moveTranscriptWindow: async (_sessionId, move) => {
       moves.push(move.kind);
       return true;
@@ -48,12 +48,12 @@ test('a positioned pane following a tail grown long asks the core for nothing; a
 test('a positioned pane with a short initial tail triggers older-page backfill as soon as the snapshot folds, without waiting for reveal', async () => {
   const { restore } = installTestDom(null, {
     html: '<!doctype html><main></main>',
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
   });
   const { createRoot } = await import('react-dom/client');
   const { useTranscriptWindow } = await import('./use-transcript-history.ts');
   const moves = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     moveTranscriptWindow: async (_sessionId, move) => {
       moves.push(move);
       return true;
@@ -85,12 +85,12 @@ test('a positioned pane with a short initial tail triggers older-page backfill a
 test('a positioned pane tells the window where its reader is, and that the view follows the end when it does', async () => {
   const { restore } = installTestDom(null, {
     html: '<!doctype html><main></main>',
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
   });
   const { createRoot } = await import('react-dom/client');
   const { useTranscriptWindow } = await import('./use-transcript-history.ts');
   const moves = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     moveTranscriptWindow: async (_sessionId, move) => {
       moves.push(move);
       return true;
@@ -124,12 +124,12 @@ test('a positioned pane tells the window where its reader is, and that the view 
 test('each move goes out as it is asked, for its own session; a pane that shows another withdraws from the one it left', async () => {
   const { restore } = installTestDom(null, {
     html: '<!doctype html><main></main>',
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
   });
   const { createRoot } = await import('react-dom/client');
   const { useTranscriptWindow } = await import('./use-transcript-history.ts');
   const sent = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     moveTranscriptWindow: (sessionId, move) => {
       const out = Promise.withResolvers();
       sent.push({ sessionId, first: move.first ?? move.kind, reader: move.reader, answer: out.resolve });
@@ -181,7 +181,7 @@ test('each move goes out as it is asked, for its own session; a pane that shows 
 test('sending from history shows the live conversation without waiting for another page or host acknowledgement', async () => {
   const { document, restore } = installTestDom(null, {
     html: '<!doctype html><main></main>',
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
   });
   const { createRoot } = await import('react-dom/client');
   const { useTranscriptWindow } = await import('./use-transcript-history.ts');
@@ -189,7 +189,7 @@ test('sending from history shows the live conversation without waiting for anoth
   const host = Promise.withResolvers();
   const live = [{ id: 'a', kind: 'assistant', text: 'latest reply' }];
   const older = Promise.withResolvers();
-  window.mixdogDesktop = { readTranscriptHistory: () => older.promise };
+  window.cactuscodeDesktop = { readTranscriptHistory: () => older.promise };
   const snapshot = { sessionId: 's', items: live };
   let page, send, publish;
   function Pane() {

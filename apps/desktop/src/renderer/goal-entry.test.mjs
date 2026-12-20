@@ -33,7 +33,7 @@ test('/goal and the add menu open the same goal editor without creating or faili
   const { createRoot } = await import('react-dom/client');
   window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
   const calls = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readCapabilities: async (requests) => requests.map(() => ({ ok: true, value: [] })),
     invokeCapability: async (request) => {
       calls.push(request);

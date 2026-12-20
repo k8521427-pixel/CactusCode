@@ -25,7 +25,7 @@ import {
 import type { RecordValue } from './desktop-types';
 import { emptyStateHost } from './empty-state-host';
 
-const RECENT_MODELS_KEY = 'mixdog.desktop-recent-models';
+const RECENT_MODELS_KEY = 'cactuscode.desktop-recent-models';
 const RECENT_MODELS_LIMIT = 7;
 // A drilled catalog can unmount between choices; acknowledgement order must
 // not rewind recents across catalog instances.

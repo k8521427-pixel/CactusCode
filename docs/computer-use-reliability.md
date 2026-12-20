@@ -12,7 +12,7 @@ managed-run tool rather than a user setting.
 
 Narrowing comes from two in-process sources only:
 
-- The launch policy in `MIXDOG_COMPUTER_POLICY_FILE` (see
+- The launch policy in `CACTUSCODE_COMPUTER_POLICY_FILE` (see
   `computer-use-execution-policy.md`), loaded once at host start.
 - `host.updateAuthorization(...)` on the embedding host (used by the
   reliability harness). It can tighten, never relax, the launch policy; exact
@@ -27,7 +27,7 @@ opened windows need separate authorization.
 ## Failure bundles
 
 Bounded failure histories are stored as JSON in `computer-failures` under the
-Mixdog data directory (20 bundles, 40 recent steps per bundle, 128 KiB each).
+CactusCode data directory (20 bundles, 40 recent steps per bundle, 128 KiB each).
 Within a host lifetime, each session atomically replaces its own bundle rather
 than evicting other sessions with repeated copies of the same history;
 there is no in-app export — read the files directly when supporting a user,
@@ -66,7 +66,7 @@ repetition, not an hours-long native input soak.
 `--only=Native observation soak` runs five minutes of actual native observation
 against the harness's own Electron window, checking exact target identity and
 stable worker count, and sampling private memory every 15 seconds.
-`MIXDOG_RELIABILITY_SOAK_MS` accepts 10 seconds–10 minutes for CI.
+`CACTUSCODE_RELIABILITY_SOAK_MS` accepts 10 seconds–10 minutes for CI.
 Memory samples are evidence for review, not an arbitrary pass threshold.
 
 The live runner creates only dedicated Electron, Win32, WPF and Excel fixtures.
@@ -79,7 +79,7 @@ For WinUI3, build the dedicated fixture, then pass its exact executable:
 
 ```powershell
 dotnet build scripts/computer-winui-fixture/ComputerWinUiFixture.csproj -c Release
-$env:MIXDOG_WINUI3_FIXTURE = (Resolve-Path scripts/computer-winui-fixture/bin/Release/net8.0-windows10.0.19041.0/win-x64/ComputerWinUiFixture.exe).Path
+$env:CACTUSCODE_WINUI3_FIXTURE = (Resolve-Path scripts/computer-winui-fixture/bin/Release/net8.0-windows10.0.19041.0/win-x64/ComputerWinUiFixture.exe).Path
 node scripts/run-computer-reliability.mjs
 ```
 

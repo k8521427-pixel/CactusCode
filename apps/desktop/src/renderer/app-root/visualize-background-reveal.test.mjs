@@ -11,11 +11,11 @@ import { useAppTabActions } from './use-app-tab-actions.ts';
  *  navigation call is recorded. */
 async function mountShell(t, { tabs, active }) {
   const { dom } = installTestDom(null, {
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
     expose: ['navigator', 'HTMLElement', 'Event', 'CustomEvent', 'localStorage'],
   });
   const host = { onVisualizeChanged: () => () => {} };
-  window.mixdogDesktop = host;
+  window.cactuscodeDesktop = host;
   const { useSessionPaneSurfaces } = await import('../use-session-pane-surfaces.ts');
   const { usePaneSideDocks } = await import('../pane-side-dock-state.ts');
   const { sessionSideDockEntryForSession } = await import('../session-side-surface-policy.ts');

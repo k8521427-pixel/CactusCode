@@ -1,6 +1,6 @@
 import { REMOTE_PAIRING_STORAGE_KEYS } from './remote-pairing-recovery';
 
-const SAVED_PCS_KEY = 'mixdog.savedPcs';
+const SAVED_PCS_KEY = 'cactuscode.savedPcs';
 const MAX_SAVED = 16;
 const ROUTE_ID = /^(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[0-9a-f]{32,64})$/iu;
 

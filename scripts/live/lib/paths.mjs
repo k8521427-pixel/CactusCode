@@ -50,15 +50,15 @@ export function findOrtLibrary({
   const found = candidates.find((candidate) => exists(candidate));
   if (!found)
     throw new Error(
-      `onnxruntime library not found (tried ${candidates.join(', ')}); name one with --ort-library or MIXDOG_LIVE_ORT_LIBRARY`
+      `onnxruntime library not found (tried ${candidates.join(', ')}); name one with --ort-library or CACTUSCODE_LIVE_ORT_LIBRARY`
     );
   return found;
 }
 
 /**
- * The paths of one run. `--core` / MIXDOG_LIVE_CORE_EXE names the built mixdogd (required); `--iso-root` /
- * MIXDOG_LIVE_ISO_ROOT is the instance root (default: a folder in the system temp dir); `--electron-dist` /
- * MIXDOG_LIVE_ELECTRON_DIST and `--ort-library` / MIXDOG_LIVE_ORT_LIBRARY override what this checkout provides.
+ * The paths of one run. `--core` / CACTUSCODE_LIVE_CORE_EXE names the built cactusd (required); `--iso-root` /
+ * CACTUSCODE_LIVE_ISO_ROOT is the instance root (default: a folder in the system temp dir); `--electron-dist` /
+ * CACTUSCODE_LIVE_ELECTRON_DIST and `--ort-library` / CACTUSCODE_LIVE_ORT_LIBRARY override what this checkout provides.
  */
 export function resolveLivePaths({
   argv = process.argv.slice(2),
@@ -69,11 +69,11 @@ export function resolveLivePaths({
 } = {}) {
   const args = parseLiveArgs(argv);
   const pick = (flag, name) => (typeof args[flag] === 'string' ? args[flag] : env[name] || undefined);
-  const coreExe = pick('core', 'MIXDOG_LIVE_CORE_EXE');
-  if (!coreExe) throw new Error('no core binary: pass --core=<mixdogd> or set MIXDOG_LIVE_CORE_EXE');
+  const coreExe = pick('core', 'CACTUSCODE_LIVE_CORE_EXE');
+  if (!coreExe) throw new Error('no core binary: pass --core=<cactusd> or set CACTUSCODE_LIVE_CORE_EXE');
   if (!exists(resolve(coreExe))) throw new Error(`core binary does not exist: ${resolve(coreExe)}`);
-  const isoRoot = resolve(pick('iso-root', 'MIXDOG_LIVE_ISO_ROOT') ?? join(tmpdir(), 'mixdog-live'));
-  const electronDist = pick('electron-dist', 'MIXDOG_LIVE_ELECTRON_DIST');
+  const isoRoot = resolve(pick('iso-root', 'CACTUSCODE_LIVE_ISO_ROOT') ?? join(tmpdir(), 'cactuscode-live'));
+  const electronDist = pick('electron-dist', 'CACTUSCODE_LIVE_ELECTRON_DIST');
   const dist = electronDist ?? join(DESKTOP_DIR, 'node_modules', 'electron', 'dist');
   return {
     repoRoot: REPO_ROOT,
@@ -81,7 +81,7 @@ export function resolveLivePaths({
     coreExe: resolve(coreExe),
     isoRoot,
     electronDist: electronDist ? resolve(electronDist) : exists(dist) ? dist : undefined,
-    ortLibrary: pick('ort-library', 'MIXDOG_LIVE_ORT_LIBRARY') ?? findOrtLibrary({ platform, arch, exists }),
+    ortLibrary: pick('ort-library', 'CACTUSCODE_LIVE_ORT_LIBRARY') ?? findOrtLibrary({ platform, arch, exists }),
     out: typeof args.out === 'string' ? resolve(args.out) : undefined,
     args,
   };

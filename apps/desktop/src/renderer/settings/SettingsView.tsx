@@ -211,24 +211,24 @@ function useSettingsWarmup(api: NonNullable<SettingsViewProps['api']>, open: boo
   }, [open, api, category]);
 }
 
-/** Perf diagnostics: request→first-paint for the settings dialog (the opener stamps __mixdogSettingsOpenAt; main
- *  drops lines unless MIXDOG_DESKTOP_PERF=1). */
+/** Perf diagnostics: request→first-paint for the settings dialog (the opener stamps __cactuscodeSettingsOpenAt; main
+ *  drops lines unless CACTUSCODE_DESKTOP_PERF=1). */
 function useSettingsOpenPaintLog(open: boolean) {
   useEffect(() => {
     if (!open) return;
-    const stamped = (window as unknown as Record<string, unknown>).__mixdogSettingsOpenAt;
+    const stamped = (window as unknown as Record<string, unknown>).__cactuscodeSettingsOpenAt;
     if (typeof stamped !== 'number') return;
-    delete (window as unknown as Record<string, unknown>).__mixdogSettingsOpenAt;
+    delete (window as unknown as Record<string, unknown>).__cactuscodeSettingsOpenAt;
     window.requestAnimationFrame(() =>
       window.requestAnimationFrame(() => {
-        window.mixdogDesktop?.perfLog?.(`settings-open paint=${(performance.now() - stamped).toFixed(0)}ms`);
+        window.cactuscodeDesktop?.perfLog?.(`settings-open paint=${(performance.now() - stamped).toFixed(0)}ms`);
       })
     );
   }, [open]);
 }
 
 export const SettingsView = memo(function SettingsView({
-  api = window.mixdogDesktop,
+  api = window.cactuscodeDesktop,
   open = true,
   initialSection = null,
   onCompose,
@@ -454,7 +454,7 @@ export const SettingsView = memo(function SettingsView({
 
   return createPortal(
     <div
-      className="mixdog-settings-layer stable-surface-preserved"
+      className="cactuscode-settings-layer stable-surface-preserved"
       data-surface-active={open ? 'true' : 'false'}
       inert={open ? undefined : true}
       aria-hidden={open ? undefined : true}
@@ -465,40 +465,40 @@ export const SettingsView = memo(function SettingsView({
         aria-modal dialog as the owner of every keystroke. */}
       <section
         ref={dialogRef}
-        className="mixdog-settings mixdog-settings-v2"
+        className="cactuscode-settings cactuscode-settings-v2"
         data-settings-view={phoneLayout ? (listShown ? 'list' : 'page') : undefined}
         role="dialog"
         aria-modal={open ? 'true' : 'false'}
-        aria-labelledby="mixdog-settings-title"
+        aria-labelledby="cactuscode-settings-title"
         tabIndex={-1}
       >
         <aside
           ref={railRef}
-          className="mixdog-settings__rail"
+          className="cactuscode-settings__rail"
           aria-label={t('Settings categories')}
           inert={pageView ? true : undefined}
           aria-hidden={pageView ? true : undefined}
         >
           <nav>
             {remoteSettings && (
-              <div className="mixdog-settings__rail-group" data-settings-group="device">
-                <div className="mixdog-settings__rail-group-label">
+              <div className="cactuscode-settings__rail-group" data-settings-group="device">
+                <div className="cactuscode-settings__rail-group-label">
                   <Smartphone aria-hidden="true" size={14} />
                   <span>{t('This device')}</span>
                 </div>
                 {DEVICE_SETTINGS_CATEGORIES.map(railButton)}
               </div>
             )}
-            <div className="mixdog-settings__rail-group" data-settings-group="pc">
+            <div className="cactuscode-settings__rail-group" data-settings-group="pc">
               {remoteSettings && (
-                <div className="mixdog-settings__rail-group-label">
+                <div className="cactuscode-settings__rail-group-label">
                   <RemotePcLabel />
                 </div>
               )}
               {visibleCategories.map((item, index) => (
                 <Fragment key={item.value}>
                   {item.group !== visibleCategories[index - 1]?.group && (
-                    <div className="mixdog-settings__rail-section">{settingsGroupLabel(item.group)}</div>
+                    <div className="cactuscode-settings__rail-section">{settingsGroupLabel(item.group)}</div>
                   )}
                   {railButton(item)}
                 </Fragment>
@@ -506,10 +506,10 @@ export const SettingsView = memo(function SettingsView({
             </div>
           </nav>
         </aside>
-        <div className="mixdog-settings__panel">
-          <header className="mixdog-settings__header">
-            <div className="mixdog-settings__header-title">
-              <h1 id="mixdog-settings-title">
+        <div className="cactuscode-settings__panel">
+          <header className="cactuscode-settings__header">
+            <div className="cactuscode-settings__header-title">
+              <h1 id="cactuscode-settings-title">
                 {listView
                   ? t('Settings')
                   : t(
@@ -518,7 +518,7 @@ export const SettingsView = memo(function SettingsView({
                     )}
               </h1>
               {remoteSettings && !listView && (
-                <span className="mixdog-settings__where" data-settings-where={deviceCategory ? 'device' : 'pc'}>
+                <span className="cactuscode-settings__where" data-settings-where={deviceCategory ? 'device' : 'pc'}>
                   {deviceCategory ? (
                     <>
                       <Smartphone aria-hidden="true" size={12} />
@@ -533,21 +533,21 @@ export const SettingsView = memo(function SettingsView({
             <button
               ref={closeRef}
               type="button"
-              className="mixdog-settings__close"
+              className="cactuscode-settings__close"
               onClick={backToList ? returnToList : requestClose}
               aria-label={backToList ? t('Back') : t('Close settings')}
             >
-              <X aria-hidden="true" size={16} className="mixdog-settings__close-x" />
-              <ArrowLeft aria-hidden="true" size={16} className="mixdog-settings__close-back" />
+              <X aria-hidden="true" size={16} className="cactuscode-settings__close-x" />
+              <ArrowLeft aria-hidden="true" size={16} className="cactuscode-settings__close-back" />
             </button>
           </header>
           <div
             ref={bodyRef}
-            className="mixdog-settings__body"
+            className="cactuscode-settings__body"
             inert={listView ? true : undefined}
             aria-hidden={listView ? true : undefined}
           >
-            <div className="mixdog-settings__category-stage">
+            <div className="cactuscode-settings__category-stage">
               {serverWindow && <ServerSettingsScope />}
               <CapabilitySettings
                 api={api}

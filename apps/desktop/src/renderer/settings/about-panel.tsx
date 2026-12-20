@@ -5,9 +5,9 @@ import { FeedbackDialog } from './feedback-dialog';
 import { rememberGithubStarred } from './github-star-storage';
 import { desktopBridge } from './desktop-bridge';
 
-const MIXDOG_REPO_URL = 'https://github.com/tribgames/mixdog';
-const MIXDOG_ISSUES_URL = 'https://github.com/tribgames/mixdog/issues';
-const MIXDOG_SPONSOR_URL = 'https://github.com/sponsors/JYP8877';
+const CACTUSCODE_REPO_URL = 'https://github.com/k8521427-pixel/CactusCode';
+const CACTUSCODE_ISSUES_URL = 'https://github.com/k8521427-pixel/CactusCode/issues';
+const CACTUSCODE_SPONSOR_URL = 'https://github.com/sponsors/JYP8877';
 type ChangelogDialogComponent = ComponentType<{ onClose(): void }>;
 
 export function AboutPanel({ active = true }: { active?: boolean } = {}) {
@@ -60,7 +60,7 @@ export function AboutPanel({ active = true }: { active?: boolean } = {}) {
   };
   const star = () => {
     if (starred || !ghReady || !host?.starGithub) {
-      open(MIXDOG_REPO_URL);
+      open(CACTUSCODE_REPO_URL);
       return;
     }
     setActionError('');
@@ -68,7 +68,7 @@ export function AboutPanel({ active = true }: { active?: boolean } = {}) {
     void host
       .starGithub()
       .then((result) => setStarred(rememberGithubStarred(result?.starred === true)))
-      .catch(() => open(MIXDOG_REPO_URL))
+      .catch(() => open(CACTUSCODE_REPO_URL))
       .finally(() => setBusy(false));
   };
   let starLabel = t('Star on GitHub ↗');
@@ -80,13 +80,13 @@ export function AboutPanel({ active = true }: { active?: boolean } = {}) {
       <ResourceRow
         title={t('GitHub')}
         className="settings-about-row"
-        description={t('Source, releases, and discussions — a star helps Mixdog grow.')}
+        description={t('Source, releases, and discussions — a star helps CactusCode grow.')}
         actions={
           <>
             <ActionButton disabled={busy || starred} onClick={star}>
               {starLabel}
             </ActionButton>
-            <ActionButton disabled={busy} onClick={() => open(MIXDOG_REPO_URL)}>
+            <ActionButton disabled={busy} onClick={() => open(CACTUSCODE_REPO_URL)}>
               {t('Open ↗')}
             </ActionButton>
           </>
@@ -95,15 +95,15 @@ export function AboutPanel({ active = true }: { active?: boolean } = {}) {
       <ResourceRow
         title={t('Sponsor')}
         className="settings-about-row"
-        description={t('Help make Mixdog better.')}
-        actions={<ActionButton onClick={() => open(MIXDOG_SPONSOR_URL)}>{`${t('Sponsor')} ↗`}</ActionButton>}
+        description={t('Help make CactusCode better.')}
+        actions={<ActionButton onClick={() => open(CACTUSCODE_SPONSOR_URL)}>{`${t('Sponsor')} ↗`}</ActionButton>}
       />
       <ResourceRow
         title={t('Report an issue')}
         className="settings-about-row"
         description={t('Bug reports and feature requests.')}
         actions={
-          <ActionButton disabled={busy} onClick={() => open(MIXDOG_ISSUES_URL)}>
+          <ActionButton disabled={busy} onClick={() => open(CACTUSCODE_ISSUES_URL)}>
             {t('Issues ↗')}
           </ActionButton>
         }
@@ -111,7 +111,7 @@ export function AboutPanel({ active = true }: { active?: boolean } = {}) {
       <ResourceRow
         title={t('Feedback')}
         className="settings-about-row"
-        description={t('Send a bug report or suggestion to the Mixdog team.')}
+        description={t('Send a bug report or suggestion to the CactusCode team.')}
         actions={
           <ActionButton disabled={busy} onClick={() => setFeedbackOpen(true)}>
             {t('Give feedback')}

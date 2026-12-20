@@ -39,7 +39,7 @@ export function useClaimQueue(): Claims {
 /** Answers a claim. Resolves true when the host handled it; a lost request
  *  clears the whole stale batch. A failed call rejects and keeps the queue. */
 export async function resolveClaim(claim: DesktopRemoteClientClaim, approved: boolean): Promise<boolean> {
-  const resolve = window.mixdogDesktop?.resolveRemoteClientClaim;
+  const resolve = window.cactuscodeDesktop?.resolveRemoteClientClaim;
   if (!resolve) return false;
   if (claim.expiresAt <= Date.now()) {
     updateClaimQueue((current) => pruneRemoteClientClaims(current));

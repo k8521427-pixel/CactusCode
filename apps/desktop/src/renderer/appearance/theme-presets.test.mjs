@@ -36,7 +36,7 @@ test('presets in menu order: the five originals, then the community themes alpha
   );
 });
 
-test('every preset is a clean mixdog-theme/v1 file with a dark and a light colour for each role it sets', () => {
+test('every preset is a clean cactuscode-theme/v1 file with a dark and a light colour for each role it sets', () => {
   for (const preset of THEME_PRESETS) {
     const result = parseThemeFile(preset.source);
     assert.ok(result.ok, preset.name);

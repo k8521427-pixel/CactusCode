@@ -250,18 +250,18 @@ export const SERVER_BUNDLE_ASSET_NAMES = Object.freeze(Object.keys(SERVER_PLATFO
 
 export const DESKTOP_ASSET_NAMES = Object.freeze([
   'latest.yml',
-  'mixdog-desktop-win-x64.exe',
-  'mixdog-desktop-win-x64.exe.blockmap',
+  'cactuscode-desktop-win-x64.exe',
+  'cactuscode-desktop-win-x64.exe.blockmap',
   'latest-mac.yml',
   ...['arm64', 'x64'].flatMap((arch) =>
-    ['dmg', 'zip', 'zip.blockmap'].map((ext) => `mixdog-desktop-mac-${arch}.${ext}`)
+    ['dmg', 'zip', 'zip.blockmap'].map((ext) => `cactuscode-desktop-mac-${arch}.${ext}`)
   ),
   'latest-linux.yml',
   'latest-linux-arm64.yml',
-  'mixdog-desktop-linux-arm64.AppImage',
-  'mixdog-desktop-linux-arm64.deb',
-  'mixdog-desktop-linux-x86_64.AppImage',
-  'mixdog-desktop-linux-amd64.deb',
+  'cactuscode-desktop-linux-arm64.AppImage',
+  'cactuscode-desktop-linux-arm64.deb',
+  'cactuscode-desktop-linux-x86_64.AppImage',
+  'cactuscode-desktop-linux-amd64.deb',
   ...SERVER_BUNDLE_ASSET_NAMES,
   ...PLATFORMS.map(({ key }) => runtimeAssetName(key)),
 ]);

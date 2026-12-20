@@ -5,9 +5,9 @@ import { createRoot } from 'react-dom/client';
 import { JSDOM } from 'jsdom';
 
 const dom = new JSDOM('<!doctype html><html><body><div id="root"></div></body></html>', {
-  url: 'https://mixdog.test/',
+  url: 'https://cactuscode.test/',
 });
-dom.window.document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+dom.window.document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
 
 for (const [key, value] of Object.entries({
   window: dom.window,
@@ -124,7 +124,7 @@ async function withRoot(renderFn) {
     container.remove();
     // Let any serialized cleanup popstate echoes settle before the next test.
     const deadline = Date.now() + 500;
-    while (dom.window.history.state?.mixdogBack !== undefined && Date.now() < deadline) {
+    while (dom.window.history.state?.cactuscodeBack !== undefined && Date.now() < deadline) {
       await new Promise((resolve) => setTimeout(resolve, 10));
     }
     await new Promise((resolve) => setTimeout(resolve, 15));
@@ -152,11 +152,11 @@ test('DialogFrame registers one Back sentinel and closes on Back', async () => {
     await act(async () => {
       root.render(React.createElement(Harness));
     });
-    assert.equal(dom.window.history.state?.mixdogBack, 1);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 1);
 
     await afterPopState(() => dom.window.history.back());
     assert.equal(closed, 1);
-    assert.equal(dom.window.history.state?.mixdogBack, undefined);
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
   });
 });
 
@@ -198,7 +198,7 @@ test('ComposerIsland resume panel closes on Back and does not double-register ex
         })
       );
     });
-    assert.equal(dom.window.history.state?.mixdogBack, undefined);
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 
     // 1. Open own resume panel: exactly 1 sentinel, Back collapses it.
     const resumeBtn = container.querySelector('.composer-island-seg-resume');
@@ -206,12 +206,12 @@ test('ComposerIsland resume panel closes on Back and does not double-register ex
     await act(async () => {
       resumeBtn.click();
     });
-    assert.equal(dom.window.history.state?.mixdogBack, 1);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 1);
     assert.ok(container.querySelector('.composer-island-quota'));
 
     await afterPopState(() => dom.window.history.back());
     assert.equal(container.querySelector('.composer-island-quota'), null);
-    assert.equal(dom.window.history.state?.mixdogBack, undefined);
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 
     // 2. Open external git segment inside ComposerIsland: only 1 sentinel (no double-registration).
     const gitBtn = container.querySelector('[data-testid="ext-git"]');
@@ -220,11 +220,11 @@ test('ComposerIsland resume panel closes on Back and does not double-register ex
       gitBtn.click();
     });
     assert.equal(externalOpens, 1);
-    assert.equal(dom.window.history.state?.mixdogBack, 1, 'external segment must not double-register with island');
+    assert.equal(dom.window.history.state?.cactuscodeBack, 1, 'external segment must not double-register with island');
 
     await afterPopState(() => dom.window.history.back());
     assert.equal(externalCloses, 1);
-    assert.equal(dom.window.history.state?.mixdogBack, undefined);
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
   });
 });
 
@@ -243,17 +243,17 @@ test('useTurnReviewDisclosure collapses on Back and respects SurfaceActiveContex
       root.render(React.createElement(Harness, { active: true }));
     });
     assert.equal(api.expanded, false);
-    assert.equal(dom.window.history.state?.mixdogBack, undefined);
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 
     await act(async () => {
       api.setExpanded(true);
     });
     assert.equal(api.expanded, true);
-    assert.equal(dom.window.history.state?.mixdogBack, 1);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 1);
 
     await afterPopState(() => dom.window.history.back());
     assert.equal(api.expanded, false);
-    assert.equal(dom.window.history.state?.mixdogBack, undefined);
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
   });
 });
 
@@ -274,17 +274,17 @@ test('StudioBoardPicker menu closes on Back with a single sentinel', async () =>
       trigger.click();
     });
     assert.ok(dom.window.document.querySelector('[role="menu"]'));
-    assert.equal(dom.window.history.state?.mixdogBack, 1);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 1);
 
     await afterPopState(() => dom.window.history.back());
     assert.equal(dom.window.document.querySelector('[role="menu"]'), null);
-    assert.equal(dom.window.history.state?.mixdogBack, undefined);
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
   });
 });
 
 test('useBtwCard closes on Back when active', async () => {
   await withRoot(async (root) => {
-    globalThis.window.mixdogDesktop = {
+    globalThis.window.cactuscodeDesktop = {
       invokeCapability: () => new Promise(() => {}),
     };
     let btw;
@@ -300,11 +300,11 @@ test('useBtwCard closes on Back when active', async () => {
       btw.ask('quick question');
     });
     assert.ok(btw.card);
-    assert.equal(dom.window.history.state?.mixdogBack, 1);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 1);
 
     await afterPopState(() => dom.window.history.back());
     assert.equal(btw.card, null);
-    assert.equal(dom.window.history.state?.mixdogBack, undefined);
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
   });
 });
 
@@ -326,16 +326,16 @@ test('BrowserPagePrompts dismisses active dialog on Back', async () => {
         })
       );
     });
-    assert.equal(dom.window.history.state?.mixdogBack, 1);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 1);
 
     await afterPopState(() => dom.window.history.back());
     assert.deepEqual(actions, [{ type: 'answer-dialog', requestId: 'd1', accept: false }]);
-    assert.equal(dom.window.history.state?.mixdogBack, 1, 'prompt stays armed until host clears dialog');
+    assert.equal(dom.window.history.state?.cactuscodeBack, 1, 'prompt stays armed until host clears dialog');
 
     await act(async () => {
       root.render(React.createElement(Harness, { dialog: undefined }));
     });
-    assert.equal(dom.window.history.state?.mixdogBack, undefined);
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
   });
 });
 
@@ -374,14 +374,14 @@ test('BrowserPagePrompts keeps parent protected across pending and rejected answ
         })
       );
     });
-    assert.equal(dom.window.history.state?.mixdogBack, 2);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 2);
 
     // First Back starts async answer; second Back while busy must not invoke control twice or close parent.
     await afterPopState(() => dom.window.history.back());
     await afterPopState(() => dom.window.history.back());
     assert.equal(calls, 1, 'busy prompt ignores duplicate Back');
     assert.equal(parentClosed, 0, 'parent must stay open while answer is pending');
-    assert.equal(dom.window.history.state?.mixdogBack, 2);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 2);
 
     // Reject first answer: prompt remains open and Back stays armed to retry instead of closing parent.
     await act(async () => {
@@ -391,14 +391,14 @@ test('BrowserPagePrompts keeps parent protected across pending and rejected answ
     await afterPopState(() => dom.window.history.back());
     assert.equal(calls, 2, 'Back retries after rejected answer');
     assert.equal(parentClosed, 0, 'parent must stay open after rejected answer');
-    assert.equal(dom.window.history.state?.mixdogBack, 2);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 2);
 
     // Once host clears the dialog while parent stays open, stack shrinks 2 -> 1
     // in place without traversing history, keeping parent armed.
     await act(async () => {
       root.render(React.createElement(Harness, { dialog: undefined }));
     });
-    assert.equal(dom.window.history.state?.mixdogBack, 1);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 1);
   });
 });
 
@@ -420,7 +420,7 @@ test('useEscapeRestore and useHistorySuggestions wire Back for expanded browser 
     await act(async () => {
       root.render(React.createElement(Harness, { expanded: true, focused: false }));
     });
-    assert.equal(dom.window.history.state?.mixdogBack, 1);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 1);
 
     await act(async () => {
       root.render(React.createElement(Harness, { expanded: true, focused: true }));
@@ -429,7 +429,7 @@ test('useEscapeRestore and useHistorySuggestions wire Back for expanded browser 
       await new Promise((resolve) => setTimeout(resolve, 160));
     });
     assert.equal(suggestionsApi.historySuggestions.length, 1);
-    assert.equal(dom.window.history.state?.mixdogBack, 2, 'suggestions stack above expanded browser');
+    assert.equal(dom.window.history.state?.cactuscodeBack, 2, 'suggestions stack above expanded browser');
 
     // First Back closes suggestions; second Back restores expanded browser.
     await afterPopState(() => dom.window.history.back());
@@ -481,14 +481,14 @@ test('VisualizeCommentCard and PetMenu close on Back', async () => {
     await act(async () => {
       root.render(React.createElement(Harness, { showCard: true, showMenu: false }));
     });
-    assert.equal(dom.window.history.state?.mixdogBack, 1);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 1);
     await afterPopState(() => dom.window.history.back());
     assert.equal(cardClosed, 1);
 
     await act(async () => {
       root.render(React.createElement(Harness, { showCard: false, showMenu: true }));
     });
-    assert.equal(dom.window.history.state?.mixdogBack, 1);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 1);
     await afterPopState(() => dom.window.history.back());
     assert.equal(menuClosed, 1);
   });
@@ -524,7 +524,7 @@ test('blocked BrowserPagePrompts absorbs repeated Back presses and parked prompt
         })
       );
     });
-    assert.equal(dom.window.history.state?.mixdogBack, 1, 'only parent shell sentinel is armed');
+    assert.equal(dom.window.history.state?.cactuscodeBack, 1, 'only parent shell sentinel is armed');
 
     // Active blocked dialog absorbs repeated Back presses without closing parent.
     await act(async () => {
@@ -535,13 +535,13 @@ test('blocked BrowserPagePrompts absorbs repeated Back presses and parked prompt
         })
       );
     });
-    assert.equal(dom.window.history.state?.mixdogBack, 2);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 2);
 
     await afterPopState(() => dom.window.history.back());
     await afterPopState(() => dom.window.history.back());
     assert.equal(parentClosed, 0, 'blocked dialog must not fall through to parent');
     assert.deepEqual(actions, []);
-    assert.equal(dom.window.history.state?.mixdogBack, 2);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 2);
   });
 });
 
@@ -605,13 +605,13 @@ test('inactive VisualizeCommentCard and VisualizeChoiceConfirm do not own Back; 
     await act(async () => {
       root.render(React.createElement(Harness, { active: false }));
     });
-    assert.equal(dom.window.history.state?.mixdogBack, undefined);
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 
     // Active pane arms both: Back cancels proposal bar first, then closes comment card.
     await act(async () => {
       root.render(React.createElement(Harness, { active: true }));
     });
-    assert.equal(dom.window.history.state?.mixdogBack, 2);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 2);
 
     await afterPopState(() => dom.window.history.back());
     assert.equal(proposalReset, 1, 'Back must cancel visible Visualize proposal bar');
@@ -620,7 +620,7 @@ test('inactive VisualizeCommentCard and VisualizeChoiceConfirm do not own Back; 
 
     await afterPopState(() => dom.window.history.back());
     assert.equal(cardClosed, 1);
-    assert.equal(dom.window.history.state?.mixdogBack, undefined);
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
   });
 });
 
@@ -631,7 +631,7 @@ test('PullRequestsPane Back respects busy create guard and closes via cancel onc
       resolveCreate = resolve;
     });
     let parentClosed = 0;
-    globalThis.window.mixdogDesktop = {
+    globalThis.window.cactuscodeDesktop = {
       ghPrList: async () => [],
       gitBranches: async () => [
         { name: 'main', remote: false },
@@ -670,7 +670,7 @@ test('PullRequestsPane Back respects busy create guard and closes via cancel onc
     await act(async () => {
       newPrBtn.click();
     });
-    assert.equal(dom.window.history.state?.mixdogBack, 2, 'PR create form armed above shell');
+    assert.equal(dom.window.history.state?.cactuscodeBack, 2, 'PR create form armed above shell');
 
     // Start creating so busy === 'create'.
     const form = container.querySelector('form');
@@ -684,7 +684,7 @@ test('PullRequestsPane Back respects busy create guard and closes via cancel onc
     await afterPopState(() => dom.window.history.back());
     assert.ok(container.querySelector('form'), 'busy PR create form must remain open on Back');
     assert.equal(parentClosed, 0);
-    assert.equal(dom.window.history.state?.mixdogBack, 2);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 2);
 
     // Reject creation so busy returns to '' while form stays open with error; Back now cancels it.
     await act(async () => {
@@ -744,14 +744,14 @@ test('VisualizePane solo mode prevents hidden sibling pane choice bar from inter
         root.render(React.createElement(VisualizePane, { sessionId, active: true, onClose: () => {} }));
       });
       // Only solo mode is armed (hidden pane 1's choice bar must NOT register a sentinel).
-      assert.equal(dom.window.history.state?.mixdogBack, 1, 'hidden solo sibling must not arm Back');
+      assert.equal(dom.window.history.state?.cactuscodeBack, 1, 'hidden solo sibling must not arm Back');
 
       // Back #1 exits solo mode without cancelling hidden pane 1's proposal; pane 1 becomes visible and arms Back.
       await afterPopState(() => dom.window.history.back());
       assert.equal(visualizeSoloPane(sessionId, tabId, 2), null, 'Back exits solo mode first');
       assert.equal(proposalReset, 0, 'hidden pane proposal must not be cancelled while soloed');
       assert.notEqual(visualizeChoiceProposal(hiddenKey), null);
-      assert.equal(dom.window.history.state?.mixdogBack, 1, 'now-visible pane 1 proposal arms Back');
+      assert.equal(dom.window.history.state?.cactuscodeBack, 1, 'now-visible pane 1 proposal arms Back');
 
       // Back #2 cancels pane 1's now-visible choice bar.
       await afterPopState(() => dom.window.history.back());

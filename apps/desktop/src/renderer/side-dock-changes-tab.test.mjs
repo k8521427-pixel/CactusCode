@@ -17,7 +17,7 @@ const TERMINAL_STUB = { registerSlot() {}, unregisterSlot() {}, refresh() {}, pr
 async function mountApp(initialLeaves, initialFocus) {
   const { restore } = installTestDom(null, {
     html: '<!doctype html><html><body><main id="root"></main></body></html>',
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
     expose: ['navigator', 'Element', 'HTMLElement', 'Node', 'MutationObserver'],
   });
   window.localStorage.clear();

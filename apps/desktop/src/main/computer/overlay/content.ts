@@ -18,7 +18,7 @@ const PHONE_ICON = '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d
 const STOP_ICON_PATH =
   'M8.5 6h7a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 6 15.5v-7A2.5 2.5 0 0 1 8.5 6z';
 const RESUME_ICON_PATH = 'M9 6.8v10.4a1 1 0 0 0 1.5.86l8.3-5.2a1 1 0 0 0 0-1.72l-8.3-5.2A1 1 0 0 0 9 6.8z';
-// The Mixdog mark (design/brand): three arcs that turn while the agent works,
+// The CactusCode mark (design/brand): three arcs that turn while the agent works,
 // around a star drawn larger than the logo's so it still reads at 20px.
 const MARK_ARC_PATH = 'M116.2 61A68 68 0 0 1 191.9 104.7';
 const MARK_STAR_POINTS = '128,100 137,119 156,128 137,137 128,156 119,137 100,128 119,119';
@@ -47,7 +47,7 @@ export function overlayHtml(locale: string, kind: OverlayKind = 'computer'): str
   const stopTitle = remote ? labels.stop : `${labels.stop} (Ctrl+Alt+Esc)`;
   return `<!doctype html><html><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'none'">
-<style>@font-face{font-family:"Mixdog Overlay";font-weight:500;font-display:block;src:url(data:font/woff2;base64,${OVERLAY_FONT}) format("woff2")}
+<style>@font-face{font-family:"CactusCode Overlay";font-weight:500;font-display:block;src:url(data:font/woff2;base64,${OVERLAY_FONT}) format("woff2")}
 ${overlayStyles}</style></head><body data-kind="${kind}"><div id="pill">
 ${mark}
 <div id="status" role="status"><div id="title">${labels.title}</div></div>
@@ -69,7 +69,7 @@ export function overlayScript(locale = 'en', kind: OverlayKind = 'computer'): st
     // to the press outcome; delivery never affects the control itself.
     const report = (control) => () => {
       void Promise.resolve()
-        .then(() => window.mixdogComputerControl({ action:'press', control }))
+        .then(() => window.cactuscodeComputerControl({ action:'press', control }))
         .catch(() => {});
     };
     const render = () => {
@@ -96,7 +96,7 @@ export function overlayScript(locale = 'en', kind: OverlayKind = 'computer'): st
       let deadline;
       try {
         const reply = await Promise.race([
-          window.mixdogComputerControl({ action, generation:state.generation }),
+          window.cactuscodeComputerControl({ action, generation:state.generation }),
           new Promise((_, reject) => { deadline = setTimeout(() => reject(new Error('timeout')), 20000); }),
         ]);
         if (!reply?.accepted || reply.error) throw new Error('not accepted');
@@ -124,7 +124,7 @@ export function overlayScript(locale = 'en', kind: OverlayKind = 'computer'): st
     bind(stopControl, 'stop');
     bind(resumeControl, 'resume');
     document.addEventListener('pointerup', () => { pressed = null; });
-    window.mixdogComputerOverlay = (next) => {
+    window.cactuscodeComputerOverlay = (next) => {
       if (next.renderRevision < renderedRevision) return;
       renderedRevision = next.renderRevision;
       // The host keeps every control failure as attention while it matters.
@@ -134,7 +134,7 @@ export function overlayScript(locale = 'en', kind: OverlayKind = 'computer'): st
       document.documentElement.style.setProperty('--accent', state.accent || '#58a6ff');
       render();
     };
-    window.mixdogComputerOverlayHide = () => document.body.classList.add('hiding');
+    window.cactuscodeComputerOverlayHide = () => document.body.classList.add('hiding');
     render();
   })();`;
 }

@@ -156,13 +156,13 @@
   padding: 14px 16px 16px;
 }
 
-html[data-mixdog-mobile-tabs] .harness-system-grip,
-html[data-mixdog-mobile-tabs] .harness-system-preview-back {
+html[data-cactuscode-mobile-tabs] .harness-system-grip,
+html[data-cactuscode-mobile-tabs] .harness-system-preview-back {
   width: 36px;
   height: 36px;
 }
 
-html[data-mixdog-mobile-tabs] .harness-system-preview-btn {
+html[data-cactuscode-mobile-tabs] .harness-system-preview-btn {
   min-height: 36px;
 }
 

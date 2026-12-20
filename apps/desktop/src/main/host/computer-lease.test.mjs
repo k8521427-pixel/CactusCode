@@ -5,9 +5,9 @@ import { registerComputerLease } from './computer-lease.ts';
 
 const now = () => Number(process.hrtime.bigint()) / 1e6;
 
-/** The lease functions of mixdog_window.node, scripted: a request is granted, a release of a lease it holds ends it
+/** The lease functions of cactuscode_window.node, scripted: a request is granted, a release of a lease it holds ends it
  *  (reported on the lease callback, as the module's thread does) and anything else ends with none. The lease
- *  deadlines and unlock retries are the Rust module's (native/mixdog-window/src/foreground_lease.rs) and tested there. */
+ *  deadlines and unlock retries are the Rust module's (native/cactuscode-window/src/foreground_lease.rs) and tested there. */
 function fakeModule() {
   let next = 0;
   let onEvent;

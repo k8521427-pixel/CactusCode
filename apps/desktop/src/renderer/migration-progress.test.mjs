@@ -8,7 +8,7 @@ import { installTestDom, toolModulesSource } from './test-support/test-dom.mjs';
 test('while the earlier conversations convert the list says how many have settled, and nothing once they have', async (t) => {
   const { root, document } = installTestDom(t, { rootId: 'root' });
   const source = toolModulesSource();
-  window.mixdogDesktop = { sections: source.sections };
+  window.cactuscodeDesktop = { sections: source.sections };
   const { MigrationProgress } = await import('./migration-progress.tsx');
   const converting = () => document.querySelector('.session-panel-indexing')?.textContent ?? null;
   await act(async () => root.render(React.createElement(MigrationProgress)));
@@ -22,7 +22,7 @@ test('while the earlier conversations convert the list says how many have settle
       converting: false,
       done: 0,
       total: 0,
-      setAside: { id: 'abc', count: 6, dir: 'C:\\Users\\me\\.mixdog\\data\\quarantine' },
+      setAside: { id: 'abc', count: 6, dir: 'C:\\Users\\me\\.cactuscode\\data\\quarantine' },
     })
   );
   assert.equal(converting(), null, 'the list is whole');

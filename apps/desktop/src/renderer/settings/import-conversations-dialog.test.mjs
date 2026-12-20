@@ -6,7 +6,7 @@ import { installTestDom } from '../test-support/test-dom.mjs';
 
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'HTMLInputElement', 'CustomEvent', 'Event'],
   actEnvironment: false,
 });
@@ -112,8 +112,8 @@ test('progress snapshots never move a tracked job backwards', () => {
 });
 
 async function mount(t, { rows, calls, api = {}, invoke, complete = true }) {
-  const previous = window.mixdogDesktop;
-  window.mixdogDesktop = {
+  const previous = window.cactuscodeDesktop;
+  window.cactuscodeDesktop = {
     setTitleBarDimmed() {},
     rendererDiagnostic() {},
     listProjects: async () => [],
@@ -153,7 +153,7 @@ async function mount(t, { rows, calls, api = {}, invoke, complete = true }) {
   t.after(async () => {
     await act(async () => root.unmount());
     host.remove();
-    window.mixdogDesktop = previous;
+    window.cactuscodeDesktop = previous;
   });
   return host;
 }
@@ -167,9 +167,9 @@ test('a single import joins early app progress to its start response and ignores
   const listeners = new Set();
   const opened = [];
   const onOpen = (event) => opened.push(event.detail.sessionId);
-  window.addEventListener('mixdog:open-imported-session', onOpen);
+  window.addEventListener('cactuscode:open-imported-session', onOpen);
   t.after(() => {
-    window.removeEventListener('mixdog:open-imported-session', onOpen);
+    window.removeEventListener('cactuscode:open-imported-session', onOpen);
     importJobStore.dispose();
   });
   const publish = (snapshot) => {
@@ -363,7 +363,7 @@ test('dialog: reopening shows an unacknowledged finished job until dismissed', a
   const { importJobStore } = await import('../import-job-store.ts');
   let emit;
   const projects = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     subscribeConversationImportProgress: (listener) => {
       emit = listener;
       return () => {};
@@ -438,7 +438,7 @@ test('failure summary keeps full counts but names only the first records until e
 test('dialog: a long failure list is folded behind a toggle that shows the rest', async (t) => {
   const { importJobStore } = await import('../import-job-store.ts');
   let emit;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     subscribeConversationImportProgress: (listener) => {
       emit = listener;
       return () => {};
@@ -481,7 +481,7 @@ test('dialog: a long failure list is folded behind a toggle that shows the rest'
 test('dialog: a finished job lists which conversations failed under each reason', async (t) => {
   const { importJobStore } = await import('../import-job-store.ts');
   let emit;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     subscribeConversationImportProgress: (listener) => {
       emit = listener;
       return () => {};

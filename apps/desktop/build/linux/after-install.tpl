@@ -56,7 +56,7 @@ if apparmor_status --enabled > /dev/null 2>&1; then
   fi
 fi
 
-# --- Mixdog: Computer Use input (/dev/uinput) -------------------------------
+# --- CactusCode: Computer Use input (/dev/uinput) -------------------------------
 # The shipped udev rule tags /dev/uinput with "uaccess", which gives an ACL to
 # the active local seat user only (no group, no re-login). Load the module and
 # re-trigger udev now so the current session gets access immediately. Never

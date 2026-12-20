@@ -1,6 +1,6 @@
 ---
 name: skill-creator
-description: Create, audit, repair, or simplify your Mixdog skills and their SKILL.md.
+description: Create, audit, repair, or simplify your CactusCode skills and their SKILL.md.
 when_to_use: 'Create, audit, repair, or edit skills, including activation failures; not ordinary feature work.'
 dependencies:
   tools:
@@ -12,7 +12,7 @@ dependencies:
 
 # Skill Creator
 
-Manages the skills a user keeps in Mixdog: turning a recurring workflow into a
+Manages the skills a user keeps in CactusCode: turning a recurring workflow into a
 skill, repairing one that misfires, and keeping the whole set small and tidy.
 A skill earns its place by changing results — decisions, procedure, recovery
 and a way to prove completion — not by narrating what the model or a tool
@@ -33,9 +33,9 @@ already owns the outcome, extend it instead.
 
 ## Where skills live
 
-- The user's skills: `<mixdog-data>/skills/<name>/SKILL.md`, available in
+- The user's skills: `<cactuscode-data>/skills/<name>/SKILL.md`, available in
   every project.
-- Enabled plugins and Mixdog's built-ins are read in place. A user skill with
+- Enabled plugins and CactusCode's built-ins are read in place. A user skill with
   the same name replaces them and stops following their updates, so pick a new
   name unless replacing is the point.
 - The folder name equals the frontmatter `name`.
@@ -55,7 +55,7 @@ already owns the outcome, extend it instead.
    removing any section would lose judgement, execution, recovery or
    verification.
 3. **Validate:**
-   `${MIXDOG_SKILL_NODE} "${MIXDOG_SKILL_DIR}/scripts/validate-skill.mjs" "<skill-directory>"`.
+   `${CACTUSCODE_SKILL_NODE} "${CACTUSCODE_SKILL_DIR}/scripts/validate-skill.mjs" "<skill-directory>"`.
    Result: no errors; each warning fixed or kept on purpose.
 4. **Exercise** with `references/evaluation.md`: realistic requests, including
    an implicit positive and a near-miss negative. Result: the scenarios pass
@@ -78,7 +78,7 @@ already owns the outcome, extend it instead.
 
 When asked to review or tidy skills rather than fix one:
 
-1. List the skills in scope: the user's (`<mixdog-data>/skills`), enabled
+1. List the skills in scope: the user's (`<cactuscode-data>/skills`), enabled
    plugins, built-ins.
 2. Run the validator on each and collect its errors and warnings.
 3. Read each against the audit checklist in `references/design.md` and give a

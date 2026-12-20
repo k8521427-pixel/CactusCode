@@ -2,7 +2,7 @@
     "id": "992a2269-2a16-4558-b486-d46cae9bafc6",
     "task_name": "terminal-bench/path-tracing",
     "trial_name": "path-tracing__csgrF2A",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/path-tracing__csgrF2A",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/path-tracing__csgrF2A",
     "task_id": {
         "org": "terminal-bench",
         "name": "path-tracing",

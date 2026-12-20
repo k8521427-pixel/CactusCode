@@ -17,7 +17,7 @@ DNS hostname. Clone requires an absolute new destination under an existing
 parent. Review submissions carry the PR head commit id.
 
 Desktop IPC uses the allowlisted command builder and CLI process runner in
-`native/core/crates/mixdog-scm/src/gh`. No arbitrary `gh` command, raw
+`native/core/crates/cactuscode-scm/src/gh`. No arbitrary `gh` command, raw
 API endpoint, token, shell script, or local request-body filename is accepted.
 The CLI owns credentials. API bodies are JSON on stdin. CLI and API errors are
 visible, responses are bounded, and uncertain writes are not automatically
@@ -31,7 +31,7 @@ command: managed worktree changes (`git worktree add`, `remove`, `move`,
 `prune`, `lock`, `unlock`, `repair`; `git worktree list` runs), `git config`
 writes with `--global`, `--system`, or `--file`, and manual pages or GUIs
 (`git help <command>`, `git <command> --help`, `git gui`, `gitk`, `git difftool`,
-`git mergetool`). Mixdog-managed worktrees go through the deferred `worktree` tool.
+`git mergetool`). CactusCode-managed worktrees go through the deferred `worktree` tool.
 `GH_TOKEN` and `GITHUB_TOKEN` are removed from the shell environment, so `gh`
 uses its own sign-in (`gh auth login`, or the plugin details).
 
@@ -65,19 +65,19 @@ list. Authentication is managed in the plugin details.
 
 ## Workspace activity recovery
 
-Mixdog records which folders of a repository are in use: running prompts,
+CactusCode records which folders of a repository are in use: running prompts,
 shell and background commands, and branch or worktree changes. The record is
-kept twice, in `mixdog-workspace-admission.json` and
-`mixdog-workspace-admission.json.management`, in the repository's shared Git
+kept twice, in `cactuscode-workspace-admission.json` and
+`cactuscode-workspace-admission.json.management`, in the repository's shared Git
 directory (`git rev-parse --path-format=absolute --git-common-dir`). Both files
 always hold the same record. A merge, worktree cleanup, or branch switch runs
 only when no recorded work uses a folder it changes.
 
-"Workspace activity cannot be verified. Nothing was changed." means Mixdog
+"Workspace activity cannot be verified. Nothing was changed." means CactusCode
 could not confirm which work is running, so it changed nothing.
 
 - **One file damaged or missing** (truncated, malformed, zero-filled, or
-  deleted): nothing for you to do. Mixdog keeps the damaged bytes as
+  deleted): nothing for you to do. CactusCode keeps the damaged bytes as
   `<file>.corrupt-<time>` and rebuilds the file from the other one, which still
   lists all running work. Prompts, commands, and workspace changes continue as
   before.
@@ -86,35 +86,35 @@ could not confirm which work is running, so it changed nothing.
   worktree changes are refused with the message above until you reset the
   record (below). Waiting does not clear it, and neither does work finishing.
 - **Unreadable file** (permissions, file in use, or other storage errors):
-  Mixdog leaves both files as they are and refuses new prompts, commands, and
+  CactusCode leaves both files as they are and refuses new prompts, commands, and
   workspace changes until the file can be read again. Restore access; do not
   delete the files or the Git directory, or substitute an older copy that may
   omit still-running work.
-- **Written by a newer Mixdog** (after a downgrade): both files are left
+- **Written by a newer CactusCode** (after a downgrade): both files are left
   untouched, and new prompts, commands, and workspace changes are refused until
   you run the newer version again.
 
 To reset the record after both files were damaged:
 
-1. Stop every Mixdog instance that uses this repository or any of its linked
+1. Stop every CactusCode instance that uses this repository or any of its linked
    worktrees.
 2. Stop the background commands those instances started, or confirm they have
    finished.
 3. If you want to report the damage, copy the two files somewhere else. Leave
    the `.corrupt-` copies where they are; they do not affect the reset.
-4. Remove `mixdog-workspace-admission.json` and
-   `mixdog-workspace-admission.json.management` from the shared Git directory.
-5. Start Mixdog again, using only updated builds.
+4. Remove `cactuscode-workspace-admission.json` and
+   `cactuscode-workspace-admission.json.management` from the shared Git directory.
+5. Start CactusCode again, using only updated builds.
 
 Limits:
 
-- Every Mixdog process that uses the same shared Git directory, and the
+- Every CactusCode process that uses the same shared Git directory, and the
   background commands it started, must run an updated build. Update all
   instances together. An older build cannot read the current record: its
   prompts and commands run without being recorded, so a change can run over
   them, and when it meets a damaged file it can discard the record of other
   instances' work.
-- Removing both files while work is running is not supported. Mixdog cannot
+- Removing both files while work is running is not supported. CactusCode cannot
   tell that apart from a new repository and starts an empty record.
 
 ## Reference review
@@ -124,17 +124,17 @@ Reference repositories: `github-desktop` and
 PR/issue separation, and review flows informed the integration. The official
 `github-cli` source (https://github.com/cli/cli) was consulted for command/API
 behavior. No reference source code
-was copied into Mixdog.
+was copied into CactusCode.
 
 ## Verification
 
 Runtime contracts and agent integration:
 
 ```powershell
-cargo test --manifest-path native/core/Cargo.toml -p mixdog-scm gh::
-cargo test --manifest-path native/core/Cargo.toml -p mixdog-tools --features policy-observer,test-support exec::guard::tests
-cargo test --manifest-path native/core/Cargo.toml -p mixdog-tools --features policy-observer,test-support policy::pipeline::tests
-cargo test --manifest-path native/core/Cargo.toml -p mixdog-tools --features policy-observer,test-support git::
+cargo test --manifest-path native/core/Cargo.toml -p cactuscode-scm gh::
+cargo test --manifest-path native/core/Cargo.toml -p cactuscode-tools --features policy-observer,test-support exec::guard::tests
+cargo test --manifest-path native/core/Cargo.toml -p cactuscode-tools --features policy-observer,test-support policy::pipeline::tests
+cargo test --manifest-path native/core/Cargo.toml -p cactuscode-tools --features policy-observer,test-support git::
 ```
 
 Desktop integration (from `apps/desktop`):

@@ -16,8 +16,8 @@ export function electronProcessEnv(extra = {}) {
     ...process.env,
     CARGO_TARGET_DIR:
       process.env.CARGO_TARGET_DIR ??
-      fileURLToPath(new URL('../../../native/mixdog-main-native/target', import.meta.url)),
-    MIXDOG_HARNESS_MODULES_FROM: fileURLToPath(new URL('../package.json', import.meta.url)),
+      fileURLToPath(new URL('../../../native/cactuscode-main-native/target', import.meta.url)),
+    CACTUSCODE_HARNESS_MODULES_FROM: fileURLToPath(new URL('../package.json', import.meta.url)),
     ...extra,
   };
   delete env.ELECTRON_RUN_AS_NODE;

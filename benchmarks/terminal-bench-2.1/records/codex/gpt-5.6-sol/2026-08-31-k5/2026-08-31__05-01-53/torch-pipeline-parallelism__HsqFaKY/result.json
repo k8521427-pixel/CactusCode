@@ -2,7 +2,7 @@
     "id": "508ac91b-d49d-4324-8331-ed06461a92e7",
     "task_name": "terminal-bench/torch-pipeline-parallelism",
     "trial_name": "torch-pipeline-parallelism__HsqFaKY",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/torch-pipeline-parallelism__HsqFaKY",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/torch-pipeline-parallelism__HsqFaKY",
     "task_id": {
         "org": "terminal-bench",
         "name": "torch-pipeline-parallelism",

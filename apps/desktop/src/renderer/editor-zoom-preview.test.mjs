@@ -7,7 +7,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body><main></main></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   actEnvironment: false,
 });
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -474,7 +474,7 @@ test('the shared zoom-bar toggle hides every preview pill; keyboard and wheel zo
   const { readZoomBarVisible, setZoomBarVisible, zoomBarAction, ZOOM_BAR_STORAGE_KEY } = await import(
     './zoom-bar-pref.ts'
   );
-  assert.equal(ZOOM_BAR_STORAGE_KEY, 'mixdog:zoom-bar-visible');
+  assert.equal(ZOOM_BAR_STORAGE_KEY, 'cactuscode:zoom-bar-visible');
   assert.equal(readZoomBarVisible(), true, 'on by default');
   const documents = await render(documentWith());
   const images = await render(surface('image', true));

@@ -18,15 +18,15 @@ test('the gate pool defaults to half the cores up to 8; an explicit budget wins,
   assert.equal(gateTestBudget([], {}, 32), 8);
   assert.equal(gateTestBudget([], {}, 8), 4);
   assert.equal(gateTestBudget([], {}, 1), 1);
-  assert.equal(gateTestBudget([], { MIXDOG_TEST_CONCURRENCY: '3' }, 20), 3);
-  assert.equal(gateTestBudget(['--test-concurrency=5'], { MIXDOG_TEST_CONCURRENCY: '3' }, 20), 5);
+  assert.equal(gateTestBudget([], { CACTUSCODE_TEST_CONCURRENCY: '3' }, 20), 3);
+  assert.equal(gateTestBudget(['--test-concurrency=5'], { CACTUSCODE_TEST_CONCURRENCY: '3' }, 20), 5);
   assert.equal(gateTestBudget(['--test-concurrency', '24'], {}, 20), 24);
   assert.throws(() => gateTestBudget(['--test-concurrency=0'], {}, 20), /positive integer/);
-  assert.throws(() => gateTestBudget([], { MIXDOG_TEST_CONCURRENCY: 'many' }, 20), /positive integer/);
+  assert.throws(() => gateTestBudget([], { CACTUSCODE_TEST_CONCURRENCY: 'many' }, 20), /positive integer/);
 });
 
 test('a --test-concurrency flag without a valid value throws, even over a valid environment budget', () => {
-  for (const env of [{}, { MIXDOG_TEST_CONCURRENCY: '3' }]) {
+  for (const env of [{}, { CACTUSCODE_TEST_CONCURRENCY: '3' }]) {
     assert.throws(() => gateTestBudget(['--test-concurrency'], env, 20), /positive integer/);
     assert.throws(() => gateTestBudget(['--test-concurrency='], env, 20), /positive integer/);
     assert.throws(() => gateTestBudget(['--test-concurrency', '--other'], env, 20), /positive integer/);

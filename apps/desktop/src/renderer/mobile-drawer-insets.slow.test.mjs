@@ -190,7 +190,7 @@ async function openDrawerPages(t) {
   const measure = async (name, gutter, width = 412) => {
     await page.setViewport({ width, height: 915, isMobile: true, hasTouch: true });
     await page.setContent(
-      `<!doctype html><html data-mixdog-mobile-tabs style="--mx-scrollbar-gutter: ${gutter}px"><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>${PAGES[name]}</body></html>`
+      `<!doctype html><html data-cactuscode-mobile-tabs style="--mx-scrollbar-gutter: ${gutter}px"><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>${PAGES[name]}</body></html>`
     );
     await page.addStyleTag({ content: styles.outputFiles[0].text });
     await page.evaluate(pageAtRest);

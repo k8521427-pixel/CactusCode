@@ -58,7 +58,7 @@ test("an agent's worker session keeps the mark the sidebar hides it by, as a sto
 });
 
 test('a core row with no stored classification falls back to its folder', () => {
-  const folder = 'C:\\Users\\me\\AppData\\Roaming\\Mixdog\\workspace\\unclassified';
+  const folder = 'C:\\Users\\me\\AppData\\Roaming\\CactusCode\\workspace\\unclassified';
   const [inTasks, inProject] = summariesOfThreadRows(
     [row('t_a', { cwd: folder }), row('t_b', { cwd: 'C:\\Repo' })],
     {},

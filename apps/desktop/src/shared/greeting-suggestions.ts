@@ -1,9 +1,9 @@
 // A new agent's greeting ends with its reply suggestions in one HTML comment
 // (invisible as markdown, dropped from previews):
-//   <!-- mixdog:suggestions ["Show open PRs", "Change the interval"] -->
+//   <!-- cactuscode:suggestions ["Show open PRs", "Change the interval"] -->
 // The agent-mode transcript strips it and shows the suggestions as chips.
 
-const MARK = /<!--\s*mixdog:suggestions\b([\s\S]*?)(?:-->|$)/;
+const MARK = /<!--\s*cactuscode:suggestions\b([\s\S]*?)(?:-->|$)/;
 
 /** The text without the suggestions comment (also an unfinished one while it
  *  streams), and its suggestions: up to three short strings. */

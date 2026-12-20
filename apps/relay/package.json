@@ -1,9 +1,9 @@
 {
-  "name": "@mixdog/relay",
+  "name": "@cactuscode/relay",
   "version": "1.5.7",
   "private": true,
   "license": "Apache-2.0",
-  "description": "Mixdog remote relay: pairs phone clients with a desktop over outbound WebSockets.",
+  "description": "CactusCode remote relay: pairs phone clients with a desktop over outbound WebSockets.",
   "type": "module",
   "main": "server.mjs",
   "scripts": {

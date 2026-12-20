@@ -17,7 +17,7 @@ function installDrawerDom(t, { phone }) {
   });
   window.HTMLElement.prototype.attachEvent ??= () => {};
   window.HTMLElement.prototype.detachEvent ??= () => {};
-  if (phone) document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+  if (phone) document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
   return { root, document };
 }
 
@@ -174,8 +174,8 @@ async function mountPanel(t, { phone }) {
 
 const flipMarker = (document, phone) =>
   act(async () => {
-    if (phone) document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
-    else document.documentElement.removeAttribute('data-mixdog-mobile-tabs');
+    if (phone) document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
+    else document.documentElement.removeAttribute('data-cactuscode-mobile-tabs');
   });
 
 test('the sidebar follows a layout flip with unchanged props', async (t) => {

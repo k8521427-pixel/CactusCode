@@ -30,7 +30,7 @@ const HARNESS = `
   import { readTranscriptVirtualSnapshot } from './transcript-virtual-cache';
   import { SteerContext } from './steer-actions';
 
-  window.mixdogDesktop = { invokeCapability: async () => ({ value: null }) };
+  window.cactuscodeDesktop = { invokeCapability: async () => ({ value: null }) };
   const steer = { actions: { sendNow() {}, cancel() {}, retry() {} }, draft: { current: null }, canSendNow: true };
   const noop = () => {};
   let state = { items: [], busy: false };

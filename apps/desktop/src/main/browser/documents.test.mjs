@@ -72,7 +72,7 @@ function checkpointFixture(frames, checkpointDeadlineMs = 120, { sessions = new 
     { checkpointDeadlineMs }
   );
   const marks = () =>
-    Object.fromEntries([...windows].map(([id, window]) => [id, { ...window.__mixdogRenderCheckpoints }]));
+    Object.fromEntries([...windows].map(([id, window]) => [id, { ...window.__cactuscodeRenderCheckpoints }]));
   return {
     documents,
     evaluations,
@@ -165,7 +165,7 @@ test('a frame that has no marker yet is checkpointed, not assumed done', async (
   const original = documents.collect.byFrame;
   let polls = 0;
   documents.collect.byFrame = async (...args) => {
-    if (++polls === 2) for (const window of windows.values()) delete window.__mixdogRenderCheckpoints;
+    if (++polls === 2) for (const window of windows.values()) delete window.__cactuscodeRenderCheckpoints;
     return original(...args);
   };
   assert.equal(await documents.renderCheckpoint(guestFor(), false), true);
@@ -266,7 +266,7 @@ test('nested and shadow-root scrolling changes the scroll revision without claim
       assert.equal(browserDocumentChanged(before, after), false);
       assert.equal(browserDocumentChanged(before, after, { includeScroll: true }), true);
       assert.equal(before.split(':')[5], after.split(':')[5], 'the outer document did not scroll');
-      const state = window.__mixdogObservationRevision;
+      const state = window.__cactuscodeObservationRevision;
       target.scrollTop = 100;
       state.recordScroll(target);
       const moved = revision();

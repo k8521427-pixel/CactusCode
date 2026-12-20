@@ -19,7 +19,7 @@ export async function createDenseFixture(): Promise<BrowserWindow> {
     width: 900,
     height: 640,
     show: true,
-    title: 'Mixdog Dense Accessibility Fixture',
+    title: 'CactusCode Dense Accessibility Fixture',
     backgroundColor: '#f8fafc',
     webPreferences: { backgroundThrottling: false, contextIsolation: true, sandbox: true },
   });
@@ -36,14 +36,14 @@ export function spawnNativeDialogFixture(): ChildProcess {
     `
 Add-Type -AssemblyName System.Windows.Forms
 $form = New-Object System.Windows.Forms.Form
-$form.Text = 'Mixdog Native Dialog Fixture'
+$form.Text = 'CactusCode Native Dialog Fixture'
 $form.Width = 640
 $form.Height = 420
 $form.KeyPreview = $true
 $form.Add_KeyDown({
   if ($_.Control -and $_.KeyCode -eq [System.Windows.Forms.Keys]::O) {
     $dialog = New-Object System.Windows.Forms.OpenFileDialog
-    $dialog.Title = 'Mixdog Native Open Dialog'
+    $dialog.Title = 'CactusCode Native Open Dialog'
     [void]$dialog.ShowDialog($form)
     $_.Handled = $true
   }
@@ -63,7 +63,7 @@ $form.Add_KeyDown({
 }
 
 const WIN32_HELPER_TYPES = `
-Add-Type -Namespace Mixdog -Name Native -MemberDefinition @'
+Add-Type -Namespace CactusCode -Name Native -MemberDefinition @'
 [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
 [DllImport("user32.dll")] public static extern IntPtr SendMessage(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
 [DllImport("imm32.dll")] public static extern IntPtr ImmGetDefaultIMEWnd(IntPtr hWnd);
@@ -90,16 +90,16 @@ export function nativeHwnd(window: BrowserWindow): bigint {
 }
 
 export async function foregroundHwnd(): Promise<bigint> {
-  return BigInt(await runWin32Helper('[Mixdog.Native]::GetForegroundWindow().ToInt64()'));
+  return BigInt(await runWin32Helper('[CactusCode.Native]::GetForegroundWindow().ToInt64()'));
 }
 
 /** Reads the IME conversion mode of a window's default IME window; `set` writes one first. Returns the mode read back. */
 export async function imeConversionMode(hwnd: bigint, set?: number): Promise<number> {
   const write =
-    set === undefined ? '' : `[void][Mixdog.Native]::SendMessage($ime, 0x0283, [IntPtr]2, [IntPtr]${set})\n`;
+    set === undefined ? '' : `[void][CactusCode.Native]::SendMessage($ime, 0x0283, [IntPtr]2, [IntPtr]${set})\n`;
   return Number(
     await runWin32Helper(
-      `$ime = [Mixdog.Native]::ImmGetDefaultIMEWnd([IntPtr]${hwnd})\n${write}[Mixdog.Native]::SendMessage($ime, 0x0283, [IntPtr]1, [IntPtr]0).ToInt64()`
+      `$ime = [CactusCode.Native]::ImmGetDefaultIMEWnd([IntPtr]${hwnd})\n${write}[CactusCode.Native]::SendMessage($ime, 0x0283, [IntPtr]1, [IntPtr]0).ToInt64()`
     )
   );
 }
@@ -112,7 +112,7 @@ export async function createScenarioFixtureWindows(windows: BrowserWindow[]): Pr
     width: 820,
     height: 620,
     show: true,
-    title: 'Mixdog Scenario Renderer',
+    title: 'CactusCode Scenario Renderer',
     backgroundColor: '#f5f7fb',
     webPreferences: {
       backgroundThrottling: false,
@@ -128,7 +128,7 @@ export async function createScenarioFixtureWindows(windows: BrowserWindow[]): Pr
   // display exercises off-origin geometry, while forcing primary isolates
   // whether a failure belongs to the code or to that geometry.
   const secondary =
-    process.env.MIXDOG_COMPUTER_SCENARIO_DISPLAY === 'primary'
+    process.env.CACTUSCODE_COMPUTER_SCENARIO_DISPLAY === 'primary'
       ? undefined
       : displays.find((display) => display.id !== primary.id);
   let displayPlacement = '';
@@ -157,7 +157,7 @@ export async function createScenarioFixtureWindows(windows: BrowserWindow[]): Pr
     width: 680,
     height: 420,
     show: true,
-    title: 'Mixdog Korean OCR Fixture',
+    title: 'CactusCode Korean OCR Fixture',
     webPreferences: { backgroundThrottling: false, contextIsolation: true, sandbox: true },
   });
   windows.push(koreanFixture);
@@ -169,7 +169,7 @@ export async function createScenarioFixtureWindows(windows: BrowserWindow[]): Pr
     width: 820,
     height: 580,
     show: true,
-    title: 'Mixdog OCR Clutter Fixture',
+    title: 'CactusCode OCR Clutter Fixture',
     webPreferences: { backgroundThrottling: false, contextIsolation: true, sandbox: true },
   });
   windows.push(clutterFixture);
@@ -178,8 +178,8 @@ export async function createScenarioFixtureWindows(windows: BrowserWindow[]): Pr
   progress('SETUP clutter fixture ready');
 
   for (const [title, html, backgroundColor] of [
-    ['Mixdog Black Frame Fixture', blackFixtureHtml, '#000000'],
-    ['Mixdog White Frame Fixture', whiteFixtureHtml, '#ffffff'],
+    ['CactusCode Black Frame Fixture', blackFixtureHtml, '#000000'],
+    ['CactusCode White Frame Fixture', whiteFixtureHtml, '#ffffff'],
   ] as const) {
     const blank = new BrowserWindow({
       width: 480,
@@ -206,17 +206,17 @@ export function fixtureWindowIds(listing: string): {
   black: string;
   white: string;
   dense: string;
-  mixdog?: string;
+  cactuscode?: string;
   chrome?: string;
 } {
   return {
-    fixture: windowIdByTitle(listing, 'Mixdog Scenario Renderer'),
-    korean: windowIdByTitle(listing, 'Mixdog Korean OCR Fixture'),
-    clutter: windowIdByTitle(listing, 'Mixdog OCR Clutter Fixture'),
-    black: windowIdByTitle(listing, 'Mixdog Black Frame Fixture'),
-    white: windowIdByTitle(listing, 'Mixdog White Frame Fixture'),
-    dense: windowIdByTitle(listing, 'Mixdog Dense Accessibility Fixture'),
-    mixdog: windowIdWhere(listing, (line) => /\|\s+app=Mixdog\b/i.test(line) && line.includes('"Mixdog"')) || undefined,
+    fixture: windowIdByTitle(listing, 'CactusCode Scenario Renderer'),
+    korean: windowIdByTitle(listing, 'CactusCode Korean OCR Fixture'),
+    clutter: windowIdByTitle(listing, 'CactusCode OCR Clutter Fixture'),
+    black: windowIdByTitle(listing, 'CactusCode Black Frame Fixture'),
+    white: windowIdByTitle(listing, 'CactusCode White Frame Fixture'),
+    dense: windowIdByTitle(listing, 'CactusCode Dense Accessibility Fixture'),
+    cactuscode: windowIdWhere(listing, (line) => /\|\s+app=CactusCode\b/i.test(line) && line.includes('"CactusCode"')) || undefined,
     chrome: windowIdWhere(listing, (line) => /\|\s+app=(?:chrome|msedge)\b/i.test(line)) || undefined,
   };
 }

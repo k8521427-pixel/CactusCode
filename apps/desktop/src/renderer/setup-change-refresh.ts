@@ -5,7 +5,7 @@ import type { Snapshot } from './desktop-types';
 import { invalidatePresetsRequest, invalidateSidebarReferenceForMutation } from './sidebar-reference-cache';
 
 /** Window event every settings reader re-reads on after a setup-tool change. */
-export const SETUP_CHANGED_EVENT = 'mixdog:setup-changed';
+export const SETUP_CHANGED_EVENT = 'cactuscode:setup-changed';
 
 const SETUP_CHANGE_TTL_MS = 15_000;
 // The setup-changed action a session runtime announces after applying a

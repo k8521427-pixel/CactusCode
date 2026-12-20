@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Mixdog remote relay for the installable web app.
+// CactusCode remote relay for the installable web app.
 //
 // Topology: the desktop keeps ONE outbound WebSocket to this relay (so no
 // port-forwarding/NAT work on the user side), phones connect here with the

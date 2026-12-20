@@ -1,6 +1,6 @@
-// Runs a browser integration suite against a real mixdogd on an isolated profile, with Electron as the host.
+// Runs a browser integration suite against a real cactusd on an isolated profile, with Electron as the host.
 //   node apps/desktop/scripts/run-browser-core-integration.mjs --suite <name|file> [--engine core|host]
-// The core binary is a test-hooks build: MIXDOGD_TEST_BIN (else MIXDOGD_BIN, as scripts/dev-core-install.mjs lays out).
+// The core binary is a test-hooks build: CACTUSD_TEST_BIN (else CACTUSD_BIN, as scripts/dev-core-install.mjs lays out).
 // The hook env is set only on the core this script starts; a packaged core never gets it.
 import { existsSync, mkdtempSync } from 'node:fs';
 import { readFile, rm, writeFile } from 'node:fs/promises';
@@ -34,9 +34,9 @@ if (!suiteArg || (engine !== 'core' && engine !== 'host')) {
 const testSupport = fileURLToPath(new URL('../src/main/browser/test-support/', import.meta.url));
 // A bare name is a suite of test-support/suites; anything else is a file.
 const suiteFile = /[\\/.]/.test(suiteArg) ? resolve(suiteArg) : join(testSupport, 'suites', `${suiteArg}.suite.ts`);
-const bin = process.env.MIXDOGD_TEST_BIN || process.env.MIXDOGD_BIN;
+const bin = process.env.CACTUSD_TEST_BIN || process.env.CACTUSD_BIN;
 if (!bin || !existsSync(bin)) {
-  console.error('MIXDOGD_TEST_BIN (a mixdogd built with --features test-hooks) names no file.');
+  console.error('CACTUSD_TEST_BIN (a cactusd built with --features test-hooks) names no file.');
   process.exit(2);
 }
 if (!existsSync(suiteFile)) {
@@ -44,17 +44,17 @@ if (!existsSync(suiteFile)) {
   process.exit(2);
 }
 
-const coreRoot = mkdtempSync(join(tmpdir(), 'mixdog-browser-core-'));
+const coreRoot = mkdtempSync(join(tmpdir(), 'cactuscode-browser-core-'));
 let core = null;
 try {
   core = await startCore({
     bin,
     root: coreRoot,
-    extraEnv: { MIXDOGD_TEST_HOOKS: '1' },
+    extraEnv: { CACTUSD_TEST_HOOKS: '1' },
     clientName: 'browser-core-harness',
   });
   await withTempWorkspace(
-    'mixdog-browser-core-integration-',
+    'cactuscode-browser-core-integration-',
     async (staging) => {
       const output = join(staging, 'browser-core-integration.mjs');
       const entry = join(staging, 'entry.ts');
@@ -71,12 +71,12 @@ try {
         sourcemap: 'inline',
       });
       const env = electronProcessEnv({
-        MIXDOG_BROWSER_INTEGRATION_LOG: progressPath,
-        MIXDOG_CORE_HARNESS_RUNTIME_ROOT: core.paths.runtimeRoot,
-        MIXDOG_CORE_HARNESS_ENGINE: engine,
+        CACTUSCODE_BROWSER_INTEGRATION_LOG: progressPath,
+        CACTUSCODE_CORE_HARNESS_RUNTIME_ROOT: core.paths.runtimeRoot,
+        CACTUSCODE_CORE_HARNESS_ENGINE: engine,
         // Inside the staging folder, which is removed whatever becomes of the child (killed, timed out, crashed).
-        MIXDOG_CORE_HARNESS_PROFILE_DIR: join(staging, 'profile'),
-        MIXDOG_CORE_HARNESS_VERSION: JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))
+        CACTUSCODE_CORE_HARNESS_PROFILE_DIR: join(staging, 'profile'),
+        CACTUSCODE_CORE_HARNESS_VERSION: JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))
           .version,
       });
       const child = spawnElectron(output, { env });

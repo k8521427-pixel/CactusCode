@@ -245,7 +245,7 @@ export function useWorkflowEditors({
   };
 }
 
-/** The models a route editor offers. Explore's tool loop runs inside Mixdog, so an external agent, which runs its own, is none of them. */
+/** The models a route editor offers. Explore's tool loop runs inside CactusCode, so an external agent, which runs its own, is none of them. */
 export function routeEditorModels(
   target: Pick<RouteEditorTarget, 'id' | 'modelKind'>,
   models: DesktopModelOption[],

@@ -1,0 +1,28 @@
+[package]
+name = "cactuscode-session-view"
+version = "0.0.0"
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cactuscode-app-protocol = { workspace = true }
+cactuscode-app-server-client = { workspace = true }
+cactuscode-js = { workspace = true }
+cactuscode-view-model = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true, features = ["sync", "rt", "macros"] }
+cactuscode-workspace-hack = { version = "0.1", path = "../cactuscode-workspace-hack" }
+cactuscode-rt = { workspace = true }
+async-trait = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "macros", "sync"] }
+# Every workspace crate this crate's tests build, with its test-only features, so a test build has one feature set
+# whatever packages are selected (<build-tools>\unify-test-features.py).
+cactuscode-js = { workspace = true, features = ["prefilter-probe"] }
+cactuscode-rt = { workspace = true, features = ["test-support", "virtual-clock"] }
+cactuscode-app-server-client = { workspace = true, features = ["test-support"] }

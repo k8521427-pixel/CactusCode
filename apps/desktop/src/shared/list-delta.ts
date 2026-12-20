@@ -53,7 +53,7 @@ type ListCatchUp<T> = {
   digest: string;
 };
 
-const NO_LIST_DELTA = Symbol('mixdog.no-list-delta');
+const NO_LIST_DELTA = Symbol('cactuscode.no-list-delta');
 export function isNoListDelta(value: unknown): boolean {
   return value === NO_LIST_DELTA;
 }

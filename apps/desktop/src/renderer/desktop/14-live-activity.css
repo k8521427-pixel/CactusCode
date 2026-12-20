@@ -69,7 +69,7 @@
      and the settled ◈ is now centred by box math too — with the lift the mark
      hopped a pixel at the exact moment the turn settled. */
 }
-/* Mixdog logo-flow mark: three arcs chase around the ring; the star at the
+/* CactusCode logo-flow mark: three arcs chase around the ring; the star at the
    centre holds its static logo pose. The arc frames are precomputed from the design's buildFlow
    {dur 2000, headEnd .56, tailStart .26, pow 2.1, drift .26, pop .07}
    (transcript-status.tsx). The gradient follows the theme through
@@ -78,7 +78,7 @@
   --logo-a: #5aa2ff;
   --logo-b: #a9d3ff;
 }
-:root[data-mixdog-theme="light"] .live-activity-icon {
+:root[data-cactuscode-theme="light"] .live-activity-icon {
   --logo-a: #1552b0;
   --logo-b: #3f86ea;
 }
@@ -499,8 +499,8 @@ html[data-pet-over-transcript] .live-activity-tokens {
   }
 }
 /* A paused UI freezes the mark in its static logo pose, not mid-frame. */
-:root[data-mixdog-motion="paused"] .live-activity-arc-strip,
-:root[data-mixdog-motion="paused"] .live-activity-arcs {
+:root[data-cactuscode-motion="paused"] .live-activity-arc-strip,
+:root[data-cactuscode-motion="paused"] .live-activity-arcs {
   animation: none;
 }
 /* Loops nobody can see hold still (a loop off screen or under an opaque pane
@@ -513,7 +513,7 @@ html[data-pet-over-transcript] .live-activity-tokens {
 :is([data-conversation-parked="true"], [data-retained], .utility-dock-pane[data-surface-active="false"])
   :is(.live-activity-arcs, .live-activity-arc-strip),
 :is(
-    :root[data-mixdog-motion="paused"],
+    :root[data-cactuscode-motion="paused"],
     .transcript-virtual-row[data-offscreen="true"],
     [data-conversation-parked="true"],
     [data-retained],
@@ -541,7 +541,7 @@ html[data-pet-over-transcript] .live-activity-tokens {
     stroke-dashoffset: -48;
   }
 }
-:root[data-mixdog-motion="paused"] .persistent-glyph-trace {
+:root[data-cactuscode-motion="paused"] .persistent-glyph-trace {
   animation: none;
   stroke-dasharray: none;
 }

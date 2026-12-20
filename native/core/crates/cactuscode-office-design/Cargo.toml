@@ -1,0 +1,36 @@
+[package]
+name = "cactuscode-office-design"
+version = "0.0.0"
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde_json = { workspace = true }
+cactuscode-js = { workspace = true }
+cactuscode-office-base = { workspace = true }
+cactuscode-workspace-hack = { version = "0.1", path = "../cactuscode-workspace-hack" }
+cactuscode-fsio = { workspace = true }
+cactuscode-rt = { workspace = true }
+cactuscode-statefile = { workspace = true }
+ring = { workspace = true }
+reqwest = { workspace = true }
+tokio = { workspace = true, features = ["rt", "time", "net"] }
+url = { workspace = true }
+uuid = { workspace = true, features = ["v4"] }
+cactuscode-ooxml = { workspace = true }
+
+[dev-dependencies]
+base64 = { workspace = true }
+tempfile = { workspace = true }
+# The twin tests start the lane executors a route's file work runs on.
+cactuscode-rt = { workspace = true, features = ["test-support", "virtual-clock"] }
+# Every workspace crate this crate's tests build, with its test-only features, so a test build has one feature set
+# whatever packages are selected (<build-tools>\unify-test-features.py).
+cactuscode-fsio = { workspace = true, features = ["elide-syncs"] }
+cactuscode-js = { workspace = true, features = ["prefilter-probe"] }
+cactuscode-image-egress = { workspace = true, features = ["test-support"] }
+cactuscode-imaging = { workspace = true, features = ["test-support"] }
+cactuscode-core-api = { workspace = true, features = ["mock"] }

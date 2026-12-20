@@ -1,7 +1,7 @@
 import type { CommandResult } from './scenario-types';
 
 /** The runtime root of the isolated core the runner started, handed to the Electron process. */
-export const COMPUTER_CORE_RUNTIME_ROOT = 'MIXDOG_COMPUTER_CORE_RUNTIME_ROOT';
+export const COMPUTER_CORE_RUNTIME_ROOT = 'CACTUSCODE_COMPUTER_CORE_RUNTIME_ROOT';
 
 /** The bridge's per-command wait the scenarios were written against. */
 export const COMMAND_TIMEOUT_MS = 45_000;
@@ -73,7 +73,7 @@ export function createCommandTransport(call: CoreCall): CommandTransport {
       } catch (error) {
         if (isMethodNotFound(error)) {
           throw new Error(
-            'dev/computer/run is absent: start mixdogd from a test-hooks build (cargo feature test-hooks) with MIXDOGD_TEST_HOOKS=1'
+            'dev/computer/run is absent: start cactusd from a test-hooks build (cargo feature test-hooks) with CACTUSD_TEST_HOOKS=1'
           );
         }
         throw error;
@@ -104,7 +104,7 @@ export interface ComputerCore extends CommandTransport {
   dispose(): Promise<void>;
 }
 
-/** Needs Electron `ready`, `MIXDOG_DATA_DIR` and the app paths already pointed at a disposable profile. */
+/** Needs Electron `ready`, `CACTUSCODE_DATA_DIR` and the app paths already pointed at a disposable profile. */
 export async function openComputerCore(): Promise<ComputerCore> {
   const runtimeRoot = process.env[COMPUTER_CORE_RUNTIME_ROOT];
   if (!runtimeRoot) throw new Error(`${COMPUTER_CORE_RUNTIME_ROOT} names the runtime root of the isolated core.`);
@@ -125,8 +125,8 @@ export async function openComputerCore(): Promise<ComputerCore> {
 
   // The foreground lease the helper asks for is served by the process lock, which needs the native library of the app the
   // harness runner names (the bundle runs outside the app).
-  const modulesFrom = process.env.MIXDOG_HARNESS_MODULES_FROM;
-  if (!modulesFrom) throw new Error('MIXDOG_HARNESS_MODULES_FROM is required');
+  const modulesFrom = process.env.CACTUSCODE_HARNESS_MODULES_FROM;
+  if (!modulesFrom) throw new Error('CACTUSCODE_HARNESS_MODULES_FROM is required');
   setForegroundLeaseLibrary(micaLibraryPath({ isPackaged: false, resourcesPath: '', appPath: dirname(modulesFrom) }));
 
   const protocol = createProtocolConnection({

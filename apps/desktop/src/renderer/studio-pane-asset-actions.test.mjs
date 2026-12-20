@@ -7,7 +7,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['navigator', 'Element', 'HTMLElement', 'HTMLButtonElement', 'HTMLTextAreaElement', 'FileReader'],
   actEnvironment: false,
 });
@@ -1295,7 +1295,7 @@ test('a board without this kind says so and keeps its guidance, and a tile menu 
     assert.equal(host.querySelector('.studio-blank--board strong').textContent, '“Trips” is empty');
 
     // On a phone the tile's ⋯ opens a sheet headed by the work's picture, and its menu reaches the folder.
-    document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+    document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
     await act(async () => {
       root.render(
         React.createElement(
@@ -1313,7 +1313,7 @@ test('a board without this kind says so and keeps its guidance, and a tile menu 
     await act(async () => sheet.querySelector('[data-action-id="open-folder"]').click());
     assert.deepEqual(opened, ['img-1']);
   } finally {
-    document.documentElement.removeAttribute('data-mixdog-mobile-tabs');
+    document.documentElement.removeAttribute('data-cactuscode-mobile-tabs');
     await act(async () => root.unmount());
     host.remove();
   }

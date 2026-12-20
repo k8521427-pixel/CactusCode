@@ -27,7 +27,7 @@ const unseal = (sealed) => Buffer.from(sealed).reverse().toString('utf8');
 const origin = 'https://case.example.com';
 
 async function fixture(t, usernames) {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-saved-account-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-saved-account-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const vault = new CredentialVault({ userDataDirectory: dir, seal, unseal });
   for (const username of usernames) {

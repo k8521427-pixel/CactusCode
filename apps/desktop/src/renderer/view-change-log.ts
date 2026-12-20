@@ -76,7 +76,7 @@ if (typeof window !== 'undefined') {
 export function logViewObserved(from: string, to: string): void {
   if (!to || from === to) return;
   const now = performance.now();
-  window.mixdogDesktop?.rendererDiagnostic?.({
+  window.cactuscodeDesktop?.rendererDiagnostic?.({
     kind: 'view-observed',
     from,
     to,
@@ -89,5 +89,5 @@ export function logViewObserved(from: string, to: string): void {
 /** Code about to move the shown tab to `to` with no gesture in the page behind it logs the move as it makes it. */
 export function logViewChange(cause: DesktopViewChangeCause, to: string, from = shown): void {
   if (!to || from === to) return;
-  window.mixdogDesktop?.rendererDiagnostic?.({ kind: 'view-change', from, to, cause });
+  window.cactuscodeDesktop?.rendererDiagnostic?.({ kind: 'view-change', from, to, cause });
 }

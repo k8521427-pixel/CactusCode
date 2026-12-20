@@ -8,7 +8,7 @@ import { remoteVisualizeState } from '../../shared/visualize.ts';
 import { createVisualizeService } from './service.ts';
 
 function setup(overrides = {}) {
-  const cwd = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-gone-opens-')));
+  const cwd = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-gone-opens-')));
   for (const name of ['a', 'b', 'c']) {
     mkdirSync(join(cwd, name), { recursive: true });
     writeFileSync(join(cwd, name, 'index.html'), `<h1>${name}</h1>`);

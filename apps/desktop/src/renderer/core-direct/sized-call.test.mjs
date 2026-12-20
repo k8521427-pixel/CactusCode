@@ -125,7 +125,7 @@ test('still_too_large_refused', async () => {
 test('table_matches_rust_json', () => {
   const rust = JSON.parse(
     readFileSync(
-      new URL('../../../../../native/core/crates/mixdog-app-protocol/src/boundary/blob_fields.json', import.meta.url),
+      new URL('../../../../../native/core/crates/cactuscode-app-protocol/src/boundary/blob_fields.json', import.meta.url),
       'utf8'
     )
   ).methods;

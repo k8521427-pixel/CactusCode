@@ -146,7 +146,7 @@ export const createRemoteApi = (ctx: RemoteShimContext): DesktopApi => {
   const downloadCall = <T>(method: string, params: unknown[]): Promise<T> =>
     ctx.peerFileDownloads === true
       ? call<T>(method, params)
-      : Promise.reject(new FileDownloadError('host-too-old', 'Update Mixdog on the PC to download its files.'));
+      : Promise.reject(new FileDownloadError('host-too-old', 'Update CactusCode on the PC to download its files.'));
   const fileDownloads: FileDownloadApi = {
     available: () => ctx.peerFileDownloads === true,
     authorize: (request) => downloadCall<FileDownloadGrant>(FILE_DOWNLOAD_REMOTE_METHODS.authorize, [request]),
@@ -437,7 +437,7 @@ export const createRemoteApi = (ctx: RemoteShimContext): DesktopApi => {
     githubCliLoginCancel: (flowId) => call('githubCliLoginCancel', [flowId]),
     githubCliLogout: () => call('githubCliLogout'),
     githubCliAccount: () => call('githubCliAccount'),
-    // The host machine's updater: these act on the computer running Mixdog.
+    // The host machine's updater: these act on the computer running CactusCode.
     // A host without remoteParity answers none of them: keep the old inert
     // behavior for it.
     getUpdaterState: () => (parity() ? call('getUpdaterState') : LEGACY_HOST_FALLBACKS.getUpdaterState()),
@@ -616,7 +616,7 @@ export const createRemoteApi = (ctx: RemoteShimContext): DesktopApi => {
       await ctx.connect();
       // The export arrives as a download: a host without the lane cannot hand it over.
       if (!ctx.peerVisualize || !ctx.peerFileDownloads)
-        throw new FileDownloadError('host-too-old', 'Update Mixdog on the PC to download its files.');
+        throw new FileDownloadError('host-too-old', 'Update CactusCode on the PC to download its files.');
       return call('visualizeExport', [sessionId, tabId, format, pane]);
     },
     // '' unless the host serves the encrypted HTTP lane and the service worker that decrypts it controls this page.

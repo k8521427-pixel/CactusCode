@@ -31,7 +31,7 @@ function bundledSource(relativePath, plugins = []) {
 }
 
 async function runFixture(name, softwareRendering) {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-overlay-ipc-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-overlay-ipc-'));
   try {
     const [main, preload] = await Promise.all([
       // The installed app's pill face must still travel inside the bundle.

@@ -12,7 +12,7 @@ async function put(path, contents = 'fixture') {
 }
 
 test('Windows embedding pruning keeps DirectML and removes optional DXC payload', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-prune-embedding-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-prune-embedding-'));
   try {
     const transformerRoot = join(root, 'node_modules', '@huggingface', 'transformers');
     const ortRoot = join(root, 'node_modules', 'onnxruntime-node');
@@ -42,7 +42,7 @@ test('Windows embedding pruning keeps DirectML and removes optional DXC payload'
 });
 
 test('pruning keeps the onnxruntime-node install script npm runs concurrently (#282)', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-prune-embedding-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-prune-embedding-'));
   try {
     const transformerRoot = join(root, 'node_modules', '@huggingface', 'transformers');
     const ortRoot = join(root, 'node_modules', 'onnxruntime-node');
@@ -64,7 +64,7 @@ test('pruning keeps the onnxruntime-node install script npm runs concurrently (#
 });
 
 test('darwin-x64 pruning succeeds without an ONNX binding and removes every native payload', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-prune-embedding-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-prune-embedding-'));
   try {
     const transformerRoot = join(root, 'node_modules', '@huggingface', 'transformers');
     const webRoot = join(root, 'node_modules', 'onnxruntime-web');
@@ -94,7 +94,7 @@ test('darwin-x64 pruning succeeds without an ONNX binding and removes every nati
 });
 
 test('pruning an incomplete embedding runtime fails before removing anything', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-prune-embedding-incomplete-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-prune-embedding-incomplete-'));
   try {
     const transformerRoot = join(root, 'node_modules', '@huggingface', 'transformers');
     await put(join(transformerRoot, 'package.json'), '{}');

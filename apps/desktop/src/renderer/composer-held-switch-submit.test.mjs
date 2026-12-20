@@ -28,7 +28,7 @@ async function mountHeldPane(t) {
   });
   const noop = () => {};
   const capabilities = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     rendererDiagnostic: noop,
     listProviderModels: async () => [MODEL],
     sessionStreamPosition: async () => ({ epoch: 'unfed', seq: 1, order: 1 }),

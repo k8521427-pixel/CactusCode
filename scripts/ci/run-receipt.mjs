@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Runs Python's unittest through the structured runner (scripts/ci/coverage/py-runner.py) and leaves the receipt of the invocation
 // (scripts/ci/receipt.mjs): one record per terminal case or fixture suite with its identity and the skip reason as data. Output and exit
-// status are the runner's. Without MIXDOG_RECEIPT the command runs as it is.
+// status are the runner's. Without CACTUSCODE_RECEIPT the command runs as it is.
 //
-//   MIXDOG_RECEIPT=<file> node scripts/ci/run-receipt.mjs unittest <start-dir> <pattern>
+//   CACTUSCODE_RECEIPT=<file> node scripts/ci/run-receipt.mjs unittest <start-dir> <pattern>
 //
 // Standalone Rust crates run through scripts/ci/run-nextest.mjs, which reads nextest's own report; no output text is parsed here.
 import { spawnSync } from 'node:child_process';
@@ -32,11 +32,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   }
   const env = { ...process.env };
   const receipt = receiptPath(env);
-  delete env.MIXDOG_RECEIPT;
-  delete env.MIXDOG_CHILD_RECEIPTS;
-  const scratch = mkdtempSync(join(tmpdir(), 'mixdog-py-evidence-'));
+  delete env.CACTUSCODE_RECEIPT;
+  delete env.CACTUSCODE_CHILD_RECEIPTS;
+  const scratch = mkdtempSync(join(tmpdir(), 'cactuscode-py-evidence-'));
   const evidence = join(scratch, 'records.ndjson');
-  env.MIXDOG_PY_EVIDENCE = evidence;
+  env.CACTUSCODE_PY_EVIDENCE = evidence;
   if (receipt) beginReceipt(receipt, 'unittest');
   const run = spawnSync(
     process.platform === 'win32' ? 'python' : 'python3',

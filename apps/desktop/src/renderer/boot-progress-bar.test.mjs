@@ -18,7 +18,7 @@ test('the boot cover draws the rebuild bar only while progress is reported, fill
   const root = createRoot(document.getElementById('root'));
   const render = (progress) =>
     act(async () => {
-      root.render(React.createElement(DesktopLoadingSurface, { label: 'Starting Mixdog…', brand: true, progress }));
+      root.render(React.createElement(DesktopLoadingSurface, { label: 'Starting CactusCode…', brand: true, progress }));
     });
 
   await render(undefined);

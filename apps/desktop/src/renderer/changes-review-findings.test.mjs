@@ -59,7 +59,7 @@ function instrument(rows) {
 
 /** A Git root listing `list()` (re-read on Refresh), its patches read in one batch. */
 function gitDesktop(view, cwd, list) {
-  view.window.mixdogDesktop = {
+  view.window.cactuscodeDesktop = {
     gitReview: async () => ({
       repository: true,
       root: cwd,
@@ -506,7 +506,7 @@ test('parse: a session diff read is parsed off the input path before it is deliv
     turns += 1;
     setImmediate(tick);
   };
-  view.window.mixdogDesktop = {
+  view.window.cactuscodeDesktop = {
     invokeCapability: async (request) => {
       if (request.capability !== 'getSessionReviewDiff') return { value: null };
       counting = true;
@@ -590,7 +590,7 @@ test('recheck 3: selecting a late file listed without its patch never scans the 
     },
   });
   const last = `src/f${count - 1}.ts`;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async () => ({ value: { patch: patchFor(last) } }),
   };
   const { primeSessionDiff, fetchSessionDiffFilePatchResult } = await import('./session-diff-cache.ts');

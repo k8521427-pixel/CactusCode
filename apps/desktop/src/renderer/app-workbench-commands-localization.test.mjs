@@ -12,7 +12,7 @@ import { viewSortMenuItems } from './source-control-changes-header';
 
 const { restore } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'Element', 'Node'],
 });
 test.after(restore);

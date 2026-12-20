@@ -2,7 +2,7 @@
     "id": "03058731-dd40-4ac6-92db-b3f21ff0e751",
     "task_name": "terminal-bench/rstan-to-pystan",
     "trial_name": "rstan-to-pystan__Kjbao56",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/rstan-to-pystan__Kjbao56",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/rstan-to-pystan__Kjbao56",
     "task_id": {
         "org": "terminal-bench",
         "name": "rstan-to-pystan",

@@ -1,4 +1,4 @@
-// The phone chat's recorded fixtures, each a folder of N recordings of a running mixdogd with its MANIFEST.json: the count and order of
+// The phone chat's recorded fixtures, each a folder of N recordings of a running cactusd with its MANIFEST.json: the count and order of
 // the recordings with each file's sha256, and the recorder and the local modules it imports with theirs.
 // Loading verifies all of it: a file missing, extra or changed, or a recorder file changed since the recordings were made, fails.
 //
@@ -54,7 +54,7 @@ export function harnessHashes(lib = new URL('./remote-protocol-chat-harness/lib/
 }
 
 /** The one folder name a recording's core-visible paths live under (a run's own folder inside it, at a drive's root): no user or checkout in it. */
-export const NEUTRAL_ROOT = 'mixdog-chat-record';
+export const NEUTRAL_ROOT = 'cactuscode-chat-record';
 const DRIVE_PATH = /(?<![A-Za-z0-9])[A-Za-z]:[\\/][^\s"'<>|*?]*/g;
 const NEUTRAL_PATH = new RegExp(`^[A-Za-z]:[\\\\/]${NEUTRAL_ROOT}[\\\\/]`, 'i');
 // /home/ names a profile only as a rooted path: a protocol method such as agent/home/open is not one.

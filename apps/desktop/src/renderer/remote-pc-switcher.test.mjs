@@ -10,8 +10,8 @@ const { RemotePcBrandDot, RemotePcCard, RemotePcSwitcher } = await import('./Rem
 function installBridge(window, hosts, calls) {
   // biome-ignore lint/correctness/useHookAtTopLevel: useConnectionsCore is a test mock setter, not a React hook
   useConnectionsCore({});
-  window.mixdogRemoteWindow = { hostId: 'a', hostName: 'Home PC' };
-  window.mixdogRemoteWindowSwitcher = {
+  window.cactuscodeRemoteWindow = { hostId: 'a', hostName: 'Home PC' };
+  window.cactuscodeRemoteWindowSwitcher = {
     listHosts: () => Promise.resolve(hosts),
     openHost: (id) => {
       calls.push(['open', id]);
@@ -133,7 +133,7 @@ test('phone: socket recovery clears stale initial offline presence so the dot tu
   });
   await act(async () => clearRemoteConnectionState());
   installBridge(window, [], []);
-  window.mixdogRemoteWindowSwitcher.listHosts = () => slowFetch;
+  window.cactuscodeRemoteWindowSwitcher.listHosts = () => slowFetch;
   await act(async () => {
     setRemoteConnectionState('connecting');
     root.render(React.createElement(RemotePcBrandDot, { key: 'inflight' }));
@@ -240,7 +240,7 @@ test('phone: the drawer PC list is reached by keyboard: focus lands on its first
 test('without a saved-PC entry the name announced by the connected PC is used everywhere, "PC" last', async (t) => {
   const { root, document, window } = installTestDom(t, { rootId: 'root' });
   const { setRemoteHostName } = await import('./remote-host-access.ts');
-  window.mixdogRemoteWindowSwitcher = {
+  window.cactuscodeRemoteWindowSwitcher = {
     listHosts: () => Promise.resolve([{ id: 'a', name: '', online: true, lastConnectedAt: 1, current: true }]),
     openHost: () => Promise.resolve(true),
     manageConnections: () => Promise.resolve(true),
@@ -277,9 +277,9 @@ test('plain browser tab: no title band, the rail carries the switcher; Electron 
   const { DesktopTitlebar } = await import('./titlebar.tsx');
   await act(async () => root.render(React.createElement(DesktopTitlebar)));
   assert.equal(document.querySelector('header.topbar'), null);
-  assert.equal(document.documentElement.getAttribute('data-mixdog-titlebar'), 'hidden');
+  assert.equal(document.documentElement.getAttribute('data-cactuscode-titlebar'), 'hidden');
   await act(async () => root.render(null));
-  assert.equal(document.documentElement.hasAttribute('data-mixdog-titlebar'), false);
+  assert.equal(document.documentElement.hasAttribute('data-cactuscode-titlebar'), false);
 });
 
 test('Electron renderer keeps the title band with the switcher at its leading edge', async (t) => {
@@ -289,7 +289,7 @@ test('Electron renderer keeps the title band with the switcher at its leading ed
   await act(async () => root.render(React.createElement(DesktopTitlebar)));
   await settleChip();
   assert.ok(document.querySelector('header.topbar > .remote-pc-switcher:not(.remote-pc-switcher-rail)'));
-  assert.equal(document.documentElement.hasAttribute('data-mixdog-titlebar'), false);
+  assert.equal(document.documentElement.hasAttribute('data-cactuscode-titlebar'), false);
 });
 
 test('with several PCs the menu lists them with state, switches, and offers code connect + manage', async (t) => {
@@ -327,7 +327,7 @@ test('an authenticated host name is persisted per device and replaces an empty o
   const { savePcName, readSavedPcs } = await import('./remote-saved-pcs.ts');
   const id = '0123456789abcdef0123456789abcdef';
   const other = 'fedcba9876543210fedcba9876543210';
-  window.localStorage.setItem('mixdog.savedPcs', JSON.stringify([{ deviceId: other, name: '', lastConnectedAt: 1 }]));
+  window.localStorage.setItem('cactuscode.savedPcs', JSON.stringify([{ deviceId: other, name: '', lastConnectedAt: 1 }]));
   savePcName(id, '  Home PC ');
   savePcName(other, 'Office PC');
   assert.deepEqual(
@@ -346,14 +346,14 @@ test('an authenticated host name is persisted per device and replaces an empty o
 });
 
 // The main window is Electron without a remote-window marker (a plain browser is a remote surface).
-const ELECTRON = { navigator: { userAgent: 'Mozilla/5.0 Electron/30 Mixdog' } };
+const ELECTRON = { navigator: { userAgent: 'Mozilla/5.0 Electron/30 CactusCode' } };
 
 function installMainWindow(
   window,
   { hosts = [], settings = { enabled: true, name: 'Studio PC', defaultName: 'DESKTOP-IBLP835' } } = {},
   calls = []
 ) {
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listRemoteHosts: () => Promise.resolve(hosts),
     getRemoteAccessSettings: () => Promise.resolve(settings),
     subscribeRemoteAccessSettings: () => () => undefined,
@@ -364,7 +364,7 @@ function installMainWindow(
     },
   };
   // biome-ignore lint/correctness/useHookAtTopLevel: useConnectionsCore is a test mock setter, not a React hook
-  useConnectionsCore(window.mixdogDesktop);
+  useConnectionsCore(window.cactuscodeDesktop);
 }
 
 const settleChip = () =>
@@ -430,7 +430,7 @@ test('main window menu actions open Settings → Connection, with the C dialog, 
     hosts: [{ id: 'a', name: 'Home PC', url: '', addedAt: 1, lastConnectedAt: 2, open: false, online: false }],
   });
   let opened = 0;
-  window.addEventListener('mixdog:open-connection-settings', () => (opened += 1));
+  window.addEventListener('cactuscode:open-connection-settings', () => (opened += 1));
   await act(async () => root.render(React.createElement(RemotePcSwitcher)));
   await settleChip();
   const seen = [];
@@ -460,8 +460,8 @@ test('main window: SSH servers join the PC menu with an "SSH · " detail; an ope
     { id: 's1', name: 'My VPS', target: 'root@vps.example.com', lastConnectedAt: Date.now() - 1000, open: true },
     { id: 's2', name: 'gpu-box', target: 'gpu-box', lastConnectedAt: Date.now() - 5000, open: false },
   ];
-  window.mixdogDesktop.sshListHosts = () => Promise.resolve(ssh);
-  window.mixdogDesktop.sshOpenHost = (id) => {
+  window.cactuscodeDesktop.sshListHosts = () => Promise.resolve(ssh);
+  window.cactuscodeDesktop.sshOpenHost = (id) => {
     calls.push(['ssh-open', id]);
     return Promise.resolve({ ok: true, host: ssh[0] });
   };

@@ -155,11 +155,11 @@ export function normalizeProjectPath(projectPath: string): string {
 }
 
 export function lspMarkerOwner(projectPath: string): string {
-  return `mixdog-lsp:${normalizeProjectPath(projectPath)}`;
+  return `cactuscode-lsp:${normalizeProjectPath(projectPath)}`;
 }
 
 export function isLspMarkerOwner(owner: string): boolean {
-  return owner === 'mixdog-lsp' || owner.startsWith('mixdog-lsp:');
+  return owner === 'cactuscode-lsp' || owner.startsWith('cactuscode-lsp:');
 }
 
 function comparableRelPath(projectPath: string, relPath: string): string {
@@ -329,7 +329,7 @@ function acceptLspStatus(event: DesktopLspStatusEvent): void {
 }
 
 export function ensureEditorLanguageStore(): void {
-  const api = window.mixdogDesktop ?? null;
+  const api = window.cactuscodeDesktop ?? null;
   if (api === boundApi) return;
   unsubscribeDiagnostics?.();
   unsubscribeStatus?.();

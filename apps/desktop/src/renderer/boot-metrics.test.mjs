@@ -151,14 +151,14 @@ test('boot metrics initialize storage once and publish appended entries in order
   Object.defineProperty(globalThis, 'window', {
     configurable: true,
     value: {
-      get __mixdogBootMetrics() {
+      get __cactuscodeBootMetrics() {
         return storage;
       },
-      set __mixdogBootMetrics(value) {
+      set __cactuscodeBootMetrics(value) {
         assignments += 1;
         storage = value;
       },
-      mixdogDesktop: {
+      cactuscodeDesktop: {
         perfLog() {
           published.push(['log', storage.at(-1)]);
         },

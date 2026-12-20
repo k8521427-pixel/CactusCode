@@ -1,7 +1,7 @@
 /* Installed mobile-web runtime invariants. Browser tabs render only the
    installation card, while the admitted PWA keeps every application surface
    inside the current visual viewport as the soft keyboard opens and closes. */
-html[data-mixdog-mobile-tabs] {
+html[data-cactuscode-mobile-tabs] {
   width: 100%;
   height: 100%;
   overflow: hidden;
@@ -15,7 +15,7 @@ html[data-mixdog-mobile-tabs] {
    layout viewport. Body is the containing block for app portals and fixed
    sheets, so applying both the visual origin and size keeps the whole UI—
    composer included—on one frame instead of leaving overlays at layout y=0. */
-html[data-mixdog-mobile-tabs] body {
+html[data-cactuscode-mobile-tabs] body {
   position: fixed;
   top: var(--vv-offset-top, 0px);
   left: var(--vv-offset-left, 0px);
@@ -33,8 +33,8 @@ html[data-mixdog-mobile-tabs] body {
   transform: translateZ(0);
 }
 
-html[data-mixdog-mobile-tabs] #root,
-html[data-mixdog-mobile-tabs] .app-shell {
+html[data-cactuscode-mobile-tabs] #root,
+html[data-cactuscode-mobile-tabs] .app-shell {
   width: 100%;
   height: 100%;
   overflow: hidden;
@@ -42,13 +42,13 @@ html[data-mixdog-mobile-tabs] .app-shell {
 
 /* Transcript is the only vertical page-like scroller. Containment prevents an
    edge fling from escaping into the document and pulling the viewport frame. */
-html[data-mixdog-mobile-tabs] .transcript {
+html[data-cactuscode-mobile-tabs] .transcript {
   overscroll-behavior: contain;
 }
 
 /* The phone's main typing surface takes the sent message's size. */
-html[data-mixdog-mobile-tabs] .composer textarea,
-html[data-mixdog-mobile-tabs] .studio-composer textarea {
+html[data-cactuscode-mobile-tabs] .composer textarea,
+html[data-cactuscode-mobile-tabs] .studio-composer textarea {
   font-size: var(--mx-font-reply);
 }
 
@@ -57,13 +57,13 @@ html[data-mixdog-mobile-tabs] .studio-composer textarea {
    probes, not fields. Android has no such zoom and keeps the design sizes —
    a floor on every phone would make each text box one size larger than the
    labels around it.
-   mobile-surface.ts sets `data-mixdog-ios-web` next to the phone marker. */
-html[data-mixdog-ios-web]
+   mobile-surface.ts sets `data-cactuscode-ios-web` next to the phone marker. */
+html[data-cactuscode-ios-web]
   :is(input:not([type="hidden"]), select, textarea:not(.inputarea):not(.xterm-helper-textarea)) {
   font-size: max(16px, 1em) !important;
 }
-html[data-mixdog-ios-web] .composer textarea,
-html[data-mixdog-ios-web] .studio-composer textarea {
+html[data-cactuscode-ios-web] .composer textarea,
+html[data-cactuscode-ios-web] .studio-composer textarea {
   /* The zoom floor; a larger chat text size still grows the composer. */
   font-size: max(16px, var(--mx-font-reply)) !important;
 }

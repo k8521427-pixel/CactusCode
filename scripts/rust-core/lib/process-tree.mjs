@@ -8,7 +8,7 @@
 // becomes the helper's own child and is ended through that; macOS cannot adopt it, and the result says so
 // (`escapes: 'undetectable'`). See process-probe.mjs for how a run proves it left nothing inside its own directory.
 // The helper must be built before this module spawns anything: `cargo build --release --manifest-path scripts/rust-core/tree-helper/Cargo.toml` (the rust-core job
-// does it in its own step; MIXDOG_TREE_HELPER names a binary built elsewhere, e.g. under another CARGO_TARGET_DIR).
+// does it in its own step; CACTUSCODE_TREE_HELPER names a binary built elsewhere, e.g. under another CARGO_TARGET_DIR).
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { constants } from 'node:os';
@@ -24,7 +24,7 @@ const BUILD_COMMAND = 'cargo build --release --manifest-path scripts/rust-core/t
 /** The built `treerun` binary: a missing one is an error that says how to build it, never a fallback to an unowned spawn. */
 export function helperPath() {
   const path =
-    process.env.MIXDOG_TREE_HELPER || join(HELPER_DIR, 'target', 'release', WINDOWS ? 'treerun.exe' : 'treerun');
+    process.env.CACTUSCODE_TREE_HELPER || join(HELPER_DIR, 'target', 'release', WINDOWS ? 'treerun.exe' : 'treerun');
   if (!existsSync(path))
     throw new Error(`the process-tree helper ${path} is not built; build it with: ${BUILD_COMMAND}`);
   return path;

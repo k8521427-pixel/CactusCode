@@ -1,0 +1,24 @@
+[package]
+name = "cactuscode-markdown-ansi"
+version = "0.0.0"
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+cactuscode-highlight = { workspace = true }
+cactuscode-js = { workspace = true }
+cactuscode-termtext = { workspace = true }
+cactuscode-tui-style = { workspace = true }
+regress = { workspace = true }
+serde = { workspace = true }
+cactuscode-workspace-hack = { version = "0.1", path = "../cactuscode-workspace-hack" }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+# Every workspace crate this crate's tests build, with its test-only features, so a test build has one feature set
+# whatever packages are selected (<build-tools>\unify-test-features.py).
+cactuscode-js = { workspace = true, features = ["prefilter-probe"] }

@@ -5,18 +5,18 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import test from 'node:test';
-import { MIXDOG_HOST_CSHARP } from './native-source.ts';
+import { CACTUSCODE_HOST_CSHARP } from './native-source.ts';
 
 // Exercise ownership and rollback with fake handles; never change system cursors.
 test('cursor theme restores original handles, rolls back partial activation and fails closed on restoration failure', {
   skip: process.platform !== 'win32' && 'Windows only',
   timeout: 30000,
 }, async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-cursor-theme-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-cursor-theme-'));
   try {
     await writeFile(
       join(directory, 'native.cs'),
-      MIXDOG_HOST_CSHARP +
+      CACTUSCODE_HOST_CSHARP +
         `
 public class FakeCursorTheme : MixCursorThemeApi {
   public int Applied, Restored, Freed, Resets;

@@ -50,14 +50,14 @@ interface Probe {
 
 const ACCESSIBLE_NAME_SOURCE = loadBrowserPageAsset('accessible-name.js');
 const PAYMENT_EVIDENCE_SOURCE = loadBrowserPageAsset('payment-evidence.js')
-  .replace('__MIXDOG_ACCNAME__', () => ACCESSIBLE_NAME_SOURCE)
-  .replace('__MIXDOG_HOSTS__', () => JSON.stringify(PAYMENT_PROCESSOR_FRAME_HOSTS))
-  .replace('__MIXDOG_COMMIT_LABEL__', () => JSON.stringify(APPROVAL_RULES.commitControlLabel))
-  .replace('__MIXDOG_CARD_PAGE_PAY_LABEL__', () => JSON.stringify(APPROVAL_RULES.cardPagePayLabel))
-  .replace('__MIXDOG_CHECKOUT_ENTRY_LABEL__', () => JSON.stringify(APPROVAL_RULES.checkoutEntryLabel));
+  .replace('__CACTUSCODE_ACCNAME__', () => ACCESSIBLE_NAME_SOURCE)
+  .replace('__CACTUSCODE_HOSTS__', () => JSON.stringify(PAYMENT_PROCESSOR_FRAME_HOSTS))
+  .replace('__CACTUSCODE_COMMIT_LABEL__', () => JSON.stringify(APPROVAL_RULES.commitControlLabel))
+  .replace('__CACTUSCODE_CARD_PAGE_PAY_LABEL__', () => JSON.stringify(APPROVAL_RULES.cardPagePayLabel))
+  .replace('__CACTUSCODE_CHECKOUT_ENTRY_LABEL__', () => JSON.stringify(APPROVAL_RULES.checkoutEntryLabel));
 
 function paymentEvidenceSource(mode: string): string {
-  return PAYMENT_EVIDENCE_SOURCE.replace('__MIXDOG_TARGET__', () => mode);
+  return PAYMENT_EVIDENCE_SOURCE.replace('__CACTUSCODE_TARGET__', () => mode);
 }
 
 /** The expression read in every frame: the control that holds focus when the

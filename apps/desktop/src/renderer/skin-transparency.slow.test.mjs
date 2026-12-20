@@ -224,21 +224,21 @@ test('an old single value (or the soft / normal / strong key) gives both sliders
     ['soft', 75],
     ['normal', 50],
   ]) {
-    store.setItem('mixdog.desktop.skin-dim.v1', dim);
+    store.setItem('cactuscode.desktop.skin-dim.v1', dim);
     assert.deepEqual(both(), [position, position]);
-    assert.equal(store.getItem('mixdog.desktop.skin-dim.v1'), dim, 'old key kept');
+    assert.equal(store.getItem('cactuscode.desktop.skin-dim.v1'), dim, 'old key kept');
   }
   // The old single key wins over the soft / normal / strong one, for both sliders.
-  store.setItem('mixdog.desktop.skin-dim.v1', 'strong');
-  store.setItem('mixdog.desktop.skin-transparency.v1', '63');
+  store.setItem('cactuscode.desktop.skin-dim.v1', 'strong');
+  store.setItem('cactuscode.desktop.skin-transparency.v1', '63');
   assert.deepEqual(both(), [63, 63]);
-  assert.equal(store.getItem('mixdog.desktop.skin-transparency.v1'), '63', 'old key kept');
+  assert.equal(store.getItem('cactuscode.desktop.skin-transparency.v1'), '63', 'old key kept');
   // A slider's own key wins over the inherited value, and only for that slider.
   skin.setSkinOuterTransparency(10);
   assert.deepEqual(both(), [10, 63]);
   skin.setSkinMainTransparency(90);
   assert.deepEqual(both(), [10, 90]);
-  store.setItem('mixdog.desktop.skin-transparency-outer.v1', 'oops');
+  store.setItem('cactuscode.desktop.skin-transparency-outer.v1', 'oops');
   assert.deepEqual(both(), [63, 90], 'garbage falls back to the old single value');
   skin.resetSkin();
   assert.deepEqual(both(), [50, 50]);
@@ -263,8 +263,8 @@ test('the skin sheet re-declares the hairline / fill / icon tokens from the plat
   ]) {
     assert.match(css, new RegExp(`\\n  ${token}: var\\(--mx-skin-`), `${token} comes from the skin marks`);
   }
-  // 06-activity-rail.css colours the light rail with `:root[data-mixdog-theme="light"] .activity-rail`
+  // 06-activity-rail.css colours the light rail with `:root[data-cactuscode-theme="light"] .activity-rail`
   // (0,3,0); the skin's rail colour must be at least as specific and later.
-  assert.match(css, /:root\[data-mixdog-skin\] \.activity-rail \{\s*color: var\(--mx-skin-chrome-muted\)/);
-  assert.doesNotMatch(css, /data-mixdog-skin-dim|data-skin-dim/);
+  assert.match(css, /:root\[data-cactuscode-skin\] \.activity-rail \{\s*color: var\(--mx-skin-chrome-muted\)/);
+  assert.doesNotMatch(css, /data-cactuscode-skin-dim|data-skin-dim/);
 });

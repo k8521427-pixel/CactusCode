@@ -54,7 +54,7 @@ function readConfiguredMode(): Promise<void> {
     try {
       for (;;) {
         const started = generation;
-        const result = await window.mixdogDesktop.invokeCapability<DesktopOrchestrationMode>({
+        const result = await window.cactuscodeDesktop.invokeCapability<DesktopOrchestrationMode>({
           capability: 'getConfiguredOrchestrationMode',
           args: [],
         });
@@ -89,7 +89,7 @@ function reconnected(): void {
  *  cached while no composer is open is never stale on the next mount. */
 function watchConfig(): void {
   if (stopWatching) return;
-  const unsubscribe = window.mixdogDesktop?.subscribeOrchestrationModeChanged?.((change) =>
+  const unsubscribe = window.cactuscodeDesktop?.subscribeOrchestrationModeChanged?.((change) =>
     publishInheritedOrchestrationMode(change.mode)
   );
   window.addEventListener(REMOTE_CONNECTION_READY_EVENT, reconnected);
@@ -129,7 +129,7 @@ export function useInheritedOrchestrationMode(wanted: boolean): DesktopOrchestra
     }
     // The pre-store behavior, exactly: this composer asks once per mount.
     let cancelled = false;
-    void window.mixdogDesktop
+    void window.cactuscodeDesktop
       .invokeCapability<DesktopOrchestrationMode>({ capability: 'getOrchestrationMode', args: [] })
       .then((result) => {
         if (!cancelled) setOwn(result.value);

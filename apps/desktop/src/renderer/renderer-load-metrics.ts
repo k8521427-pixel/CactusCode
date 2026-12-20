@@ -16,7 +16,7 @@ export function now(): number {
 
 function perfLog(line: string): void {
   try {
-    if (typeof window !== 'undefined') window.mixdogDesktop?.perfLog?.(line);
+    if (typeof window !== 'undefined') window.cactuscodeDesktop?.perfLog?.(line);
   } catch {
     // Performance diagnostics must never become a loading failure.
   }

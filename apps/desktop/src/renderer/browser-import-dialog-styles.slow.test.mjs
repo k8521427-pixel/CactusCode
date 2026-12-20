@@ -13,7 +13,7 @@ const HARNESS = `
   import { createRoot } from 'react-dom/client';
   import { BrowserImportDialog } from './BrowserImportDialog';
 
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     browserProfileImportSources: async () => [{
       id: 'chrome',
       name: 'Google Chrome',

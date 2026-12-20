@@ -35,7 +35,7 @@ const { EditorBreadcrumbs } = await import('./editor-breadcrumbs.tsx');
 const { DESKTOP_TOAST_EVENT } = await import('./desktop-toasts.tsx');
 
 async function mountNavigation(t, api) {
-  window.mixdogDesktop = api;
+  window.cactuscodeDesktop = api;
   const opened = [];
   const tabs = [];
   const current = { value: null };
@@ -140,13 +140,13 @@ test('remote document clicks keep their internal page-viewer tab instead of call
 });
 
 test('on a paired device the ⋯ menu offers Download / Share, never the host-only default app', async (t) => {
-  window.mixdogRemoteServer = 'wss://relay.example';
-  window.mixdogDesktop = {};
+  window.cactuscodeRemoteServer = 'wss://relay.example';
+  window.cactuscodeDesktop = {};
   const host = document.createElement('main');
   document.body.append(host);
   const root = createRoot(host);
   t.after(async () => {
-    delete window.mixdogRemoteServer;
+    delete window.cactuscodeRemoteServer;
     await act(async () => root.unmount());
     host.remove();
   });
@@ -181,11 +181,11 @@ test('opening a file externally on a paired device downloads it instead of toast
   const notices = [];
   const receive = (event) => notices.push(event.detail);
   window.addEventListener(DESKTOP_TOAST_EVENT, receive);
-  window.mixdogRemoteServer = 'wss://relay.example';
+  window.cactuscodeRemoteServer = 'wss://relay.example';
   const opened = [];
-  window.mixdogDesktop = { openFilePath: async (...args) => opened.push(args) };
+  window.cactuscodeDesktop = { openFilePath: async (...args) => opened.push(args) };
   t.after(() => {
-    delete window.mixdogRemoteServer;
+    delete window.cactuscodeRemoteServer;
     window.removeEventListener(DESKTOP_TOAST_EVENT, receive);
   });
   const { openEditorFileExternally } = await import('./editor-external-file.ts');
@@ -194,12 +194,12 @@ test('opening a file externally on a paired device downloads it instead of toast
   // This host serves no downloads: the download path says why, not the old "host computer only" note.
   assert.equal(notices.length, 1);
   assert.equal(notices[0].tone, 'error');
-  assert.match(notices[0].text, /Update Mixdog on the PC/);
+  assert.match(notices[0].text, /Update CactusCode on the PC/);
 });
 
 test('the external-open escape stays visible even for a successfully loaded PDF preview', async (t) => {
   const opened = [];
-  window.mixdogDesktop = { openFilePath: async (...args) => opened.push(args) };
+  window.cactuscodeDesktop = { openFilePath: async (...args) => opened.push(args) };
   const host = document.createElement('main');
   document.body.append(host);
   const root = createRoot(host);
@@ -217,7 +217,7 @@ test('the external-open escape stays visible even for a successfully loaded PDF 
         preview: {
           kind: 'pdf',
           mime: 'application/pdf',
-          url: 'mixdog-media://preview/token/report.pdf',
+          url: 'cactuscode-media://preview/token/report.pdf',
           mtimeMs: 1,
           size: 1,
         },
@@ -245,7 +245,7 @@ test('the external-open escape stays visible even for a successfully loaded PDF 
 
 test('the side file ↗ leaves the question of asking to the host for every file, a script too large to load included', async (t) => {
   const opened = [];
-  window.mixdogDesktop = { openFilePath: async (...args) => opened.push(args) };
+  window.cactuscodeDesktop = { openFilePath: async (...args) => opened.push(args) };
   const { useEditorSideChrome } = await import('./use-editor-side-chrome.ts');
   const host = document.createElement('main');
   document.body.append(host);
@@ -256,11 +256,11 @@ test('the side file ↗ leaves the question of asking to the host for every file
   });
   const chrome = { current: null };
   const text = { content: 'print(1)', binary: false, tooLarge: false, mtimeMs: 1, encoding: 'utf8' };
-  const image = { kind: 'image', mime: 'image/png', url: 'mixdog-media://preview/t/a.png', mtimeMs: 1, size: 1 };
+  const image = { kind: 'image', mime: 'image/png', url: 'cactuscode-media://preview/t/a.png', mtimeMs: 1, size: 1 };
   function Harness({ relPath, load, preview }) {
     chrome.current = useEditorSideChrome({
       zoomable: false,
-      api: window.mixdogDesktop,
+      api: window.cactuscodeDesktop,
       projectPath: 'C:/Project/demo',
       relPath,
       load,

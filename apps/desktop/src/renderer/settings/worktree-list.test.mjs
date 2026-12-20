@@ -40,7 +40,7 @@ const row = {
   ownerArchived: false,
   cleanupReason: null,
 };
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   invokeCapability: async ({ capability, args }) => {
     calls.push(capability);
     if (capability === 'getWorktreeSettings') {
@@ -124,7 +124,7 @@ test('an external Git change refreshes the list and a failed read keeps the last
     const read = Promise.withResolvers();
     listRead = read.promise;
     listFailure = new Error('could not read worktrees');
-    await act(async () => window.dispatchEvent(new Event('mixdog:git-changed')));
+    await act(async () => window.dispatchEvent(new Event('cactuscode:git-changed')));
     assert.equal(deleteButton()?.disabled, true, 'delete is disabled before the read completes');
     assert.equal(cleanupButton()?.disabled, true, 'cleanup is disabled before the read completes');
     await act(async () => read.resolve());
@@ -160,7 +160,7 @@ test('a state change withdraws either delete confirmation before a stale approva
       await settle();
       await act(async () => deleteButton().click());
       const signal = await offered.promise;
-      await act(async () => window.dispatchEvent(new Event('mixdog:git-changed')));
+      await act(async () => window.dispatchEvent(new Event('cactuscode:git-changed')));
       assert.equal(signal.aborted, true);
       await act(async () => answer.resolve(true));
       assert.equal(calls.filter((name) => name === 'deleteWorktree').length - deletesBefore, force ? 1 : 0);

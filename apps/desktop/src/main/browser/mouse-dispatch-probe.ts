@@ -13,14 +13,14 @@ export async function probeMouseDispatch(guest: WebContents, progress: (message:
       state.event = { at: Date.now(), trusted: e.isTrusted, x: e.clientX, y: e.clientY };
       state.resolve?.(state.event);
     };
-    window.__mixdogDispatchProbe = state;
+    window.__cactuscodeDispatchProbe = state;
     window.addEventListener('mousemove', state.listener, true);
   })()`);
   try {
     for (const mode of ['cdp', 'native', 'cdp', 'native', 'frame']) {
       progress(`mouse dispatch starting ${mode}`);
       await guest.executeJavaScript(`(() => {
-        const s = window.__mixdogDispatchProbe;
+        const s = window.__cactuscodeDispatchProbe;
         s.event = null; s.pending = new Promise(r => { s.resolve = r; });
       })()`);
       const x = 600 + samples.length * 6;
@@ -63,7 +63,7 @@ export async function probeMouseDispatch(guest: WebContents, progress: (message:
         });
       }
       const event = await guest.executeJavaScript(`Promise.race([
-        window.__mixdogDispatchProbe.pending,
+        window.__cactuscodeDispatchProbe.pending,
         new Promise(resolve => setTimeout(() => resolve(null), 2000)),
       ])`);
       assert.equal(owner.isVisible(), visible);
@@ -80,8 +80,8 @@ export async function probeMouseDispatch(guest: WebContents, progress: (message:
     progress(`mouse dispatch comparison ${JSON.stringify(samples)}`);
   } finally {
     await guest.executeJavaScript(`(() => {
-      window.removeEventListener('mousemove', window.__mixdogDispatchProbe.listener, true);
-      delete window.__mixdogDispatchProbe;
+      window.removeEventListener('mousemove', window.__cactuscodeDispatchProbe.listener, true);
+      delete window.__cactuscodeDispatchProbe;
     })()`);
   }
 }

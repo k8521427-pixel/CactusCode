@@ -183,14 +183,14 @@ export function sectionError(data: Record<string, unknown>, key: string): string
 // that the whole sweep is still a handful of IPC round-trips.
 const READ_BATCH_SIZE = 4;
 
-// Opt-in tracing for the settings sweep (localStorage.mixdogSettingsDebug='1'):
+// Opt-in tracing for the settings sweep (localStorage.cactuscodeSettingsDebug='1'):
 // hydration bugs are timing-shaped and otherwise invisible in a packaged app.
 function trace(event: string, detail: Record<string, unknown> = {}): void {
   try {
-    if (window.localStorage.getItem('mixdogSettingsDebug') !== '1') return;
-    const host = window as unknown as { __mixdogSettingsTrace?: unknown[] };
-    host.__mixdogSettingsTrace ??= [];
-    host.__mixdogSettingsTrace.push({ at: Date.now(), event, ...detail });
+    if (window.localStorage.getItem('cactuscodeSettingsDebug') !== '1') return;
+    const host = window as unknown as { __cactuscodeSettingsTrace?: unknown[] };
+    host.__cactuscodeSettingsTrace ??= [];
+    host.__cactuscodeSettingsTrace.push({ at: Date.now(), event, ...detail });
   } catch {
     /* tracing never breaks settings */
   }

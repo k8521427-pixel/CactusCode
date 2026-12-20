@@ -10,9 +10,9 @@ const POLL_WAIT_MS = 2_000;
 const FAST_EMPTY_BACKOFF_MS = 50;
 const COPY_FEEDBACK_MS = 1_500;
 // Dispatched once a phone's or browser's remote leg is ready again.
-const REMOTE_RECONNECTED_EVENT = 'mixdog:remote-reconnected';
+const REMOTE_RECONNECTED_EVENT = 'cactuscode:remote-reconnected';
 const AT_END_TOLERANCE_PX = 4;
-/** Matches `VIEWER_MEMORY_CAP` in `native/core/crates/mixdog-tools/src/exec/jobs.rs` (512 KiB UTF-8). */
+/** Matches `VIEWER_MEMORY_CAP` in `native/core/crates/cactuscode-tools/src/exec/jobs.rs` (512 KiB UTF-8). */
 const VIEWER_MEMORY_CAP_BYTES = 512 * 1024;
 
 interface ViewerTextState {
@@ -216,7 +216,7 @@ export function ShellJobOutputView({
     setFailed(false);
     setShowJump(false);
 
-    const readOutput = window.mixdogDesktop?.readShellJobOutput;
+    const readOutput = window.cactuscodeDesktop?.readShellJobOutput;
     if (!sessionId || !taskId || typeof readOutput !== 'function') {
       setLoaded(true);
       setFound(false);

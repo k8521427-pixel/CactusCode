@@ -49,7 +49,7 @@ for (const root of runs) {
     if (!entry.isDirectory() || !entry.name.includes('__')) continue;
     const agent = join(report.paths.runDir, entry.name, 'agent');
     const trace = jsonl(join(agent, 'agent-trace.jsonl'));
-    const events = jsonl(join(agent, 'mixdog.txt'));
+    const events = jsonl(join(agent, 'cactuscode.txt'));
     const usage = trace.filter((event) => event.kind === 'usage_raw');
     runUsage.push(...usage);
     let response = 0;

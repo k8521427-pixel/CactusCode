@@ -6,7 +6,7 @@ export function remoteHostPartition(id: string): string {
 
 /** The window title; the in-app indicator reads the same name. */
 export function remoteWindowTitle(name: string): string {
-  return `Connected to ${name} — Mixdog`;
+  return `Connected to ${name} — CactusCode`;
 }
 
 /** The page must see an ordinary browser (no Electron token), because that is
@@ -16,7 +16,7 @@ export function remoteWindowUserAgent(defaultUserAgent: string, appName: string)
   const stripped = defaultUserAgent
     .replace(/\sElectron\/\S+/gu, '')
     .replace(new RegExp(`\\s${escaped}\\/\\S+`, 'gu'), '');
-  return `${stripped} MixdogDesktop/1`;
+  return `${stripped} CactusCodeDesktop/1`;
 }
 
 /** A host's reachability from the core's presence answer: a host in neither list could not be asked (its relay did not answer),

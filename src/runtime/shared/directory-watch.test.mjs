@@ -6,7 +6,7 @@ import test from 'node:test';
 import { watchDirectory } from './directory-watch.mjs';
 
 test('a parent watch lost and later reopened follows its child again: the child is trusted and its replacement heard', async (t) => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-directory-watch-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-directory-watch-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const ancestor = join(root, 'anc');
   const child = join(ancestor, 'child');
@@ -55,7 +55,7 @@ test('a parent watch lost and later reopened follows its child again: the child 
 });
 
 test('a subscription made while recovery ends a vanished child is backed by a live watch, and hears its directory', async (t) => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-directory-watch-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-directory-watch-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const parent = join(root, 'parent');
   const child = join(parent, 'child');
@@ -102,7 +102,7 @@ test('a subscription made while recovery ends a vanished child is backed by a li
 test('a watched directory deleted under its watch ends it at once instead of reporting itself without pause', {
   skip: process.platform !== 'win32' && 'only Windows reports the watched directory itself',
 }, async (t) => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-directory-watch-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-directory-watch-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const dir = join(root, 'goals');
   mkdirSync(dir);

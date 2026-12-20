@@ -33,7 +33,7 @@ test('ongoing geometry changes do not flash errors but a stalled transition is b
 test('transient compositor capture errors are retried silently and surface only when persistent', () => {
   for (const name of ['UnknownVizError', 'VizSentEmptyBitmap']) {
     const health = createBrowserDisplayHealth();
-    const error = new Error(`Error invoking remote method 'mixdog:browser-page-frame': Error: ${name}`);
+    const error = new Error(`Error invoking remote method 'cactuscode:browser-page-frame': Error: ${name}`);
     assert.equal(health.failed(error, 0, '600:400'), '');
     assert.equal(health.failed(error, 2600, '600:400'), '');
     assert.equal(health.failed(error, 4999, '600:400'), '');

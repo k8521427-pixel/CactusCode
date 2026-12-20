@@ -11,7 +11,7 @@ import electron from 'electron';
 import { build } from 'esbuild';
 
 async function runFixture() {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-offscreen-isolation-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-offscreen-isolation-'));
   try {
     const { outputFiles } = await build({
       entryPoints: [fileURLToPath(new URL('./test-fixtures/offscreen-isolation.ts', import.meta.url))],

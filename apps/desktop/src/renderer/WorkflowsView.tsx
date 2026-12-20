@@ -40,7 +40,7 @@ type WorkflowsApi = Partial<
   Pick<DesktopApi, 'invokeCapability' | 'listProviderModels' | 'getSnapshot' | 'setModelRoute'>
 >;
 
-export function WorkflowsPane({ api = window.mixdogDesktop, active = true }: { api?: WorkflowsApi; active?: boolean }) {
+export function WorkflowsPane({ api = window.cactuscodeDesktop, active = true }: { api?: WorkflowsApi; active?: boolean }) {
   // App pre-mounts rail destinations while idle, and boot prewarms these keys,
   // so a normal first click is already a warm, atomic reveal.
   const { values, loading, completeMutation } = useSidebarReferences(api, WORKFLOW_REFERENCE_KEYS, active);
@@ -75,7 +75,7 @@ export function WorkflowsPane({ api = window.mixdogDesktop, active = true }: { a
   // Bots (agent-mode contacts) are not delegation roles.
   const editableAgents = agentRoster.filter((agent) => !DEFAULT_AGENT_IDS.has(agent.id) && !agent.contact);
   const workflowOrder = usePersistedListOrder(
-    'mixdog.sidebar-order.workflows.v1',
+    'cactuscode.sidebar-order.workflows.v1',
     workflows.map((workflow) => String(workflow.id || ''))
   );
   const orderedWorkflows = workflowOrder.orderedIds
@@ -86,9 +86,9 @@ export function WorkflowsPane({ api = window.mixdogDesktop, active = true }: { a
     ...(exploreAgent ? [exploreAgent.id] : []),
     ...(maintainerAgent ? [maintainerAgent.id] : []),
   ];
-  const defaultAgentOrder = usePersistedListOrder('mixdog.sidebar-order.default-agents.v1', defaultAgentIds);
+  const defaultAgentOrder = usePersistedListOrder('cactuscode.sidebar-order.default-agents.v1', defaultAgentIds);
   const agentOrder = usePersistedListOrder(
-    'mixdog.sidebar-order.agents.v1',
+    'cactuscode.sidebar-order.agents.v1',
     editableAgents.map((agent) => agent.id)
   );
   const orderedEditableAgents = agentOrder.orderedIds

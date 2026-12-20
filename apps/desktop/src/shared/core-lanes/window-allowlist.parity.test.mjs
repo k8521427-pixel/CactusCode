@@ -20,7 +20,7 @@ import { LOGIN_CANCEL_METHODS, LOGIN_START_METHODS } from './login-feed.ts';
 import { routeService } from './service-route.ts';
 
 const WINDOW_METHODS = new URL(
-  '../../../../../native/core/crates/mixdog-app-protocol/src/boundary/window_methods.json',
+  '../../../../../native/core/crates/cactuscode-app-protocol/src/boundary/window_methods.json',
   import.meta.url
 );
 const table = JSON.parse(fs.readFileSync(fileURLToPath(WINDOW_METHODS), 'utf8'));

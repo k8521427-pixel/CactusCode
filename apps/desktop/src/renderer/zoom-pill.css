@@ -121,7 +121,7 @@
   cursor: default;
 }
 /* Touch tier: a 44dp pill holding 44dp steps; no hover rest state. */
-html[data-mixdog-mobile-tabs] .browser-zoom-pill {
+html[data-cactuscode-mobile-tabs] .browser-zoom-pill {
   height: var(--mx-touch);
   bottom: 12px;
   padding: 0 6px 0 2px;
@@ -129,32 +129,32 @@ html[data-mixdog-mobile-tabs] .browser-zoom-pill {
 }
 /* The open menu lives inside the pill: the pill is solid while it is open,
    so the page does not show through the menu. */
-html[data-mixdog-mobile-tabs] .browser-zoom-pill:has(> .browser-zoom-percent-wrap > .browser-zoom-menu) {
+html[data-cactuscode-mobile-tabs] .browser-zoom-pill:has(> .browser-zoom-percent-wrap > .browser-zoom-menu) {
   opacity: 1;
 }
-html[data-mixdog-mobile-tabs] .browser-zoom-step {
+html[data-cactuscode-mobile-tabs] .browser-zoom-step {
   width: var(--mx-touch);
   height: var(--mx-touch);
 }
-html[data-mixdog-mobile-tabs] .browser-zoom-step > svg {
+html[data-cactuscode-mobile-tabs] .browser-zoom-step > svg {
   width: 14px;
   height: 14px;
 }
-html[data-mixdog-mobile-tabs] .browser-zoom-percent {
+html[data-cactuscode-mobile-tabs] .browser-zoom-percent {
   height: var(--mx-touch);
   min-width: 56px;
   padding: 0 6px;
   font-size: 12px;
 }
-html[data-mixdog-mobile-tabs] .browser-zoom-percent > svg {
+html[data-cactuscode-mobile-tabs] .browser-zoom-percent > svg {
   width: 12px;
   height: 12px;
 }
-html[data-mixdog-mobile-tabs] .browser-zoom-menu {
+html[data-cactuscode-mobile-tabs] .browser-zoom-menu {
   bottom: calc(100% + 8px);
   min-width: 140px;
 }
-html[data-mixdog-mobile-tabs] .browser-zoom-menu-item {
+html[data-cactuscode-mobile-tabs] .browser-zoom-menu-item {
   min-height: 32px;
   font-size: 12px;
 }

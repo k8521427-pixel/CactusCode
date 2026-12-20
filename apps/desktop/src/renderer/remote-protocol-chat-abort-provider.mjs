@@ -1,4 +1,4 @@
-// The model endpoint both abort recordings use (Node's daemon and mixdogd are pointed at the same one): an OpenAI-compatible chat stream on
+// The model endpoint both abort recordings use (Node's daemon and cactusd are pointed at the same one): an OpenAI-compatible chat stream on
 // loopback whose answer comes from a marker in the prompt, never from time. A turn request (tools offered) whose last user message carries
 //   HOLD-EMPTY  streams the assistant role and nothing else, then stays open until the client hangs up (a turn that produced no output);
 //   HOLD-TEXT   streams one text delta, then stays open (a turn that produced output);

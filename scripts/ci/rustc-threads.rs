@@ -1,12 +1,12 @@
 //! The RUSTC_WORKSPACE_WRAPPER of the gate's core builds (.github/actions/rustc-threads): compiles each workspace crate with
 //! rustc's parallel front end, as the local build's wrapper does (rustc-slot under cargo-gate.ps1). The longest chain of the
-//! build is one large crate after another (mixdog-core-session, mixdog-core, its test build), each spending most of its time in
+//! build is one large crate after another (cactuscode-core-session, cactuscode-core, its test build), each spending most of its time in
 //! the single-threaded front end while the runner's other cores have nothing to do. `-Zthreads` is unstable on the pinned
 //! stable toolchain, so RUSTC_BOOTSTRAP is set for that one compiler process only: set for the whole build, it would reach the
 //! compiler probes of build scripts, and proc-macro2 would turn its nightly code on. A compiler crash (exit 101) compiles
 //! again without the flag.
 //!
-//!   MIXDOG_RUSTC_THREADS: threads per compiler (default 4; 0 or 1: the plain compiler)
+//!   CACTUSCODE_RUSTC_THREADS: threads per compiler (default 4; 0 or 1: the plain compiler)
 use std::env;
 use std::ffi::OsString;
 use std::process::{exit, Command};
@@ -18,7 +18,7 @@ fn main() {
         exit(2)
     });
     let rest: Vec<OsString> = args.collect();
-    let threads = env::var("MIXDOG_RUSTC_THREADS").unwrap_or_else(|_| "4".to_owned());
+    let threads = env::var("CACTUSCODE_RUSTC_THREADS").unwrap_or_else(|_| "4".to_owned());
     // Cargo's version and target probes, and a build script's own probes (CARGO_CFG_TARGET_OS is set only while one runs).
     let probe = env::var_os("CARGO_CFG_TARGET_OS").is_some()
         || rest.iter().any(|a| a == "-vV" || a == "--version" || a == "-" || a.to_string_lossy().starts_with("--print"));

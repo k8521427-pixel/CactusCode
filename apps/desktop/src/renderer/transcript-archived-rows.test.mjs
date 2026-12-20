@@ -79,7 +79,7 @@ test('compaction archiving older turns keeps their changed-files card mounted an
   const keys = ['window', 'document', 'IS_REACT_ACT_ENVIRONMENT', 'ResizeObserver', 'HTMLElement', 'Element'];
   const previous = new Map(keys.map((key) => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));
   const mutations = [];
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     invokeCapability: async (request) => {
       if (request?.capability === 'getTurnChanges') {
         return {

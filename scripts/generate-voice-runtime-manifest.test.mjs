@@ -22,7 +22,7 @@ test('voice runtime release assets produce a complete fail-closed manifest', () 
     name,
     size: index + 1,
     digest: `sha256:${String(index + 1).padStart(64, '0')}`,
-    browser_download_url: `https://github.com/tribgames/mixdog/releases/download/${VOICE_RUNTIME_TAG}/${name}`,
+    browser_download_url: `https://github.com/k8521427-pixel/CactusCode/releases/download/${VOICE_RUNTIME_TAG}/${name}`,
   }));
   const platforms = buildVoiceRuntimePlatforms(assets);
   assert.equal(platforms['win32-x64'].variants[0].id, 'vulkan');
@@ -62,7 +62,7 @@ test('voice runtime manifest generation rejects undeclared archives', () => {
           name: 'whisper-server-linux-riscv64-cpu.zip',
           size: 1,
           digest: `sha256:${'1'.padStart(64, '0')}`,
-          browser_download_url: `https://github.com/tribgames/mixdog/releases/download/${VOICE_RUNTIME_TAG}/whisper-server-linux-riscv64-cpu.zip`,
+          browser_download_url: `https://github.com/k8521427-pixel/CactusCode/releases/download/${VOICE_RUNTIME_TAG}/whisper-server-linux-riscv64-cpu.zip`,
         },
       ]),
     /unexpected runtime asset/
@@ -72,27 +72,27 @@ test('voice runtime manifest generation rejects undeclared archives', () => {
 test('hidden draft release URLs accept only GitHub untagged asset paths', () => {
   const asset = 'whisper-server-win32-x64-vulkan.zip';
   assert.equal(
-    isHiddenDraftReleaseUrl(`https://github.com/tribgames/mixdog/releases/download/untagged-fixture/${asset}`, {
-      repository: 'tribgames/mixdog',
+    isHiddenDraftReleaseUrl(`https://github.com/k8521427-pixel/CactusCode/releases/download/untagged-fixture/${asset}`, {
+      repository: 'k8521427-pixel/CactusCode',
       asset,
     }),
     true
   );
   assert.equal(
-    isHiddenDraftReleaseUrl(`https://github.com/tribgames/mixdog/releases/download/voice-runtime-v1.0.0/${asset}`, {
-      repository: 'tribgames/mixdog',
+    isHiddenDraftReleaseUrl(`https://github.com/k8521427-pixel/CactusCode/releases/download/voice-runtime-v1.0.0/${asset}`, {
+      repository: 'k8521427-pixel/CactusCode',
       asset,
     }),
     false
   );
   assert.equal(
-    isHiddenDraftReleaseUrl(`https://github.com/tribgames/mixdog/releases/download/untagged-fixture/${asset}?token=1`, {
-      repository: 'tribgames/mixdog',
+    isHiddenDraftReleaseUrl(`https://github.com/k8521427-pixel/CactusCode/releases/download/untagged-fixture/${asset}?token=1`, {
+      repository: 'k8521427-pixel/CactusCode',
       asset,
     }),
     false
   );
-  assert.equal(isHiddenDraftReleaseUrl('not a url', { repository: 'tribgames/mixdog', asset }), false);
+  assert.equal(isHiddenDraftReleaseUrl('not a url', { repository: 'k8521427-pixel/CactusCode', asset }), false);
 });
 
 test('voice runtime manifest normalizes hidden draft asset URLs to the published tag', () => {
@@ -100,12 +100,12 @@ test('voice runtime manifest normalizes hidden draft asset URLs to the published
     name,
     size: index + 1,
     digest: `sha256:${String(index + 1).padStart(64, '0')}`,
-    browser_download_url: `https://github.com/tribgames/mixdog/releases/download/untagged-fixture/${name}`,
+    browser_download_url: `https://github.com/k8521427-pixel/CactusCode/releases/download/untagged-fixture/${name}`,
   }));
   const platforms = buildVoiceRuntimePlatforms(assets);
   assert.equal(
     platforms['win32-x64'].variants[0].url,
-    `https://github.com/tribgames/mixdog/releases/download/${VOICE_RUNTIME_TAG}/whisper-server-win32-x64-vulkan.zip`
+    `https://github.com/k8521427-pixel/CactusCode/releases/download/${VOICE_RUNTIME_TAG}/whisper-server-win32-x64-vulkan.zip`
   );
 });
 
@@ -129,7 +129,7 @@ test('voice runtime release lookup finds an authenticated untagged draft', async
     ]);
   };
 
-  const release = await fetchGithubRelease('tribgames/mixdog', VOICE_RUNTIME_TAG, 'fixture-token');
+  const release = await fetchGithubRelease('k8521427-pixel/CactusCode', VOICE_RUNTIME_TAG, 'fixture-token');
   assert.equal(release.draft, true);
   assert.equal(release.tag_name, VOICE_RUNTIME_TAG);
   assert.equal(requests.length, 2);
@@ -147,7 +147,7 @@ test('voice runtime build identity is stable and merge preserves model metadata'
           {
             id: platform.backend,
             requires: null,
-            url: `https://github.com/tribgames/mixdog/releases/download/${VOICE_RUNTIME_TAG}/${platform.asset}`,
+            url: `https://github.com/k8521427-pixel/CactusCode/releases/download/${VOICE_RUNTIME_TAG}/${platform.asset}`,
             sha256: String(index + 1).padStart(64, '0'),
             size: index + 1,
             format: 'zip',
@@ -204,7 +204,7 @@ async function publishedManifest() {
             {
               id: platform.backend,
               requires: null,
-              url: `https://github.com/tribgames/mixdog/releases/download/${VOICE_RUNTIME_TAG}/${platform.asset}`,
+              url: `https://github.com/k8521427-pixel/CactusCode/releases/download/${VOICE_RUNTIME_TAG}/${platform.asset}`,
               sha256: sha(index),
               size: index + 1,
               format: 'zip',

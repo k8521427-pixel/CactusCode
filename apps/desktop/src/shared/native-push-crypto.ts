@@ -6,14 +6,14 @@
 //   device key   P-256; `publicKey` = 65-byte uncompressed point, base64url
 //   encrypt      ephemeral P-256 key pair per message
 //   secret       ECDH(ephemeral private, device public) -> 32-byte x coordinate
-//   key          HKDF-SHA256(ikm = secret, salt = empty, info = "mixdog-native-push-v1", 32 bytes)
+//   key          HKDF-SHA256(ikm = secret, salt = empty, info = "cactuscode-native-push-v1", 32 bytes)
 //   cipher       AES-256-GCM, random 12-byte IV, no AAD, plaintext = UTF-8 JSON
 //   `ct`         ciphertext || 16-byte GCM tag (WebCrypto / CryptoKit combined form)
 //   `mx`         base64url(UTF-8 JSON `{ v:1, epk, iv, ct }`), epk = 65-byte
 //                uncompressed ephemeral public key, iv and ct base64url
 import { createCipheriv, createDecipheriv, createECDH, createPublicKey, hkdfSync, randomBytes } from 'node:crypto';
 
-export const NATIVE_PUSH_INFO = 'mixdog-native-push-v1';
+export const NATIVE_PUSH_INFO = 'cactuscode-native-push-v1';
 export const NATIVE_PUSH_VERSION = 1;
 const TAG_BYTES = 16;
 const IV_BYTES = 12;
@@ -113,7 +113,7 @@ export const NATIVE_PUSH_TEST_VECTOR = {
   ephemeralPrivateKey: 'iXlhZqRfCiv2mye1cYq3RnadfOjcm1cnd1ufrqaClCM',
   iv: 'AAECAwQFBgcICQoL',
   content: {
-    title: 'Mixdog',
+    title: 'CactusCode',
     body: 'Build finished: 42 tests passed',
     sessionId: 'session-1',
     reason: 'approval-pending',

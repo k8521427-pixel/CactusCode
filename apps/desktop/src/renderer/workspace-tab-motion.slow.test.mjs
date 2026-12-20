@@ -20,7 +20,7 @@ test('tab creation keeps fitting runs anchored and still reveals genuine overflo
   timeout: 45_000,
   skip: headlessLinux && 'no display server for Electron',
 }, async (t) => {
-  const scratch = await mkdtemp(join(tmpdir(), 'mixdog-tab-motion-'));
+  const scratch = await mkdtemp(join(tmpdir(), 'cactuscode-tab-motion-'));
   try {
     const bundle = await build({
       entryPoints: [fileURLToPath(new URL('../../scripts/tab-motion-probe/entry.tsx', import.meta.url))],

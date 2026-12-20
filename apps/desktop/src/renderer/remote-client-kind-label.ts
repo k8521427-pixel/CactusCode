@@ -1,10 +1,10 @@
 import type { RemoteClientKind } from '../shared/remote-trust';
 import { t } from './i18n';
 
-/** What kind of Mixdog client a remote device is, in the user's words. */
+/** What kind of CactusCode client a remote device is, in the user's words. */
 export function kindLabel(kind: RemoteClientKind): string {
-  if (kind === 'app') return t('Mixdog app');
-  if (kind === 'pc') return t('Mixdog PC');
+  if (kind === 'app') return t('CactusCode app');
+  if (kind === 'pc') return t('CactusCode PC');
   return t('Browser');
 }
 
@@ -17,7 +17,7 @@ export function deviceTitle(
   const full = client.name || `${client.platform || t('Device')} · ${client.browser || t('Browser')}`;
   const parts = full.split(' · ');
   const last = parts[parts.length - 1].toLowerCase();
-  const kinds = [client.browser, kindLabel(kind), 'Mixdog App', 'Mixdog Desktop', 'Mixdog PC'];
+  const kinds = [client.browser, kindLabel(kind), 'CactusCode App', 'CactusCode Desktop', 'CactusCode PC'];
   if (parts.length > 1 && kinds.some((value) => value && value.toLowerCase() === last)) parts.pop();
   return parts.join(' · ');
 }

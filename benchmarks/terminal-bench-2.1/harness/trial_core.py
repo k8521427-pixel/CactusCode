@@ -9,11 +9,11 @@ import os
 import sys
 from pathlib import Path
 
-PREBAKE_DIR = Path(__file__).resolve().parents[1] / "mixdog-prebake"
-CORE_BUNDLE_ENV = "MIXDOG_TB_CORE_BUNDLE"
-DEFAULT_CORE_BUNDLE = PREBAKE_DIR / "mixdogd-linux-x64.tgz"
-PREBAKE_TAR_ENV = "MIXDOG_TB_PREBAKE_TAR"
-DEFAULT_PREBAKE_TAR = PREBAKE_DIR / "mixdog-core-prebake.tar.gz"
+PREBAKE_DIR = Path(__file__).resolve().parents[1] / "cactuscode-prebake"
+CORE_BUNDLE_ENV = "CACTUSCODE_TB_CORE_BUNDLE"
+DEFAULT_CORE_BUNDLE = PREBAKE_DIR / "cactusd-linux-x64.tgz"
+PREBAKE_TAR_ENV = "CACTUSCODE_TB_PREBAKE_TAR"
+DEFAULT_PREBAKE_TAR = PREBAKE_DIR / "cactuscode-core-prebake.tar.gz"
 
 
 class TrialCoreError(RuntimeError):

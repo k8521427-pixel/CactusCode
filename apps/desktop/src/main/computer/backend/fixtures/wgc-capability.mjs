@@ -131,11 +131,11 @@ try {
     $stage = 'compositor frame delivery'
     $clock = [Diagnostics.Stopwatch]::StartNew()
     $frame = $null
-    while ($null -eq $frame -and $clock.ElapsedMilliseconds -lt @@MIXDOG_FRAME_BUDGET_MS@@) {
+    while ($null -eq $frame -and $clock.ElapsedMilliseconds -lt @@CACTUSCODE_FRAME_BUDGET_MS@@) {
       $frame = $pool.TryGetNextFrame()
       if ($null -eq $frame) { Start-Sleep -Milliseconds 20 }
     }
-    if ($null -eq $frame) { $reason = 'no compositor frame arrived within @@MIXDOG_FRAME_BUDGET_MS@@ ms' }
+    if ($null -eq $frame) { $reason = 'no compositor frame arrived within @@CACTUSCODE_FRAME_BUDGET_MS@@ ms' }
   }
 } catch {
   # One line: the reason is quoted verbatim in a node:test skip message, and
@@ -148,10 +148,10 @@ try {
   if ($window) { $window.Dispose() }
 }
 @{ available = ($null -eq $reason); reason = [string]$reason } | ConvertTo-Json -Compress
-`.replaceAll('@@MIXDOG_FRAME_BUDGET_MS@@', String(FRAME_BUDGET_MS));
+`.replaceAll('@@CACTUSCODE_FRAME_BUDGET_MS@@', String(FRAME_BUDGET_MS));
 
 async function runProbe() {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-wgc-probe-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-wgc-probe-'));
   const path = join(directory, 'probe.ps1');
   try {
     await writeFile(path, PROBE_PROGRAM);

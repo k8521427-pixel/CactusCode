@@ -2,7 +2,7 @@
 // A package.json and package-lock.json that hold only the named root dependencies of this repository and everything they need,
 // with the versions and integrity hashes the repository's own lockfile pins, so `npm ci` in the folder installs exactly those
 // packages. release-gate.yml `core-tests` uses it: the Rust tests read the checkout's node_modules for pptxgenjs and jszip only
-// (mixdog-office tests/pptx_script.rs), and the root tree's other packages (sharp, onnxruntime-node, esbuild, ...) are what makes
+// (cactuscode-office tests/pptx_script.rs), and the root tree's other packages (sharp, onnxruntime-node, esbuild, ...) are what makes
 // a full install slow.
 //
 // Usage: node scripts/ci/lock-subset.mjs <output folder> [--from <package folder>] <package>...

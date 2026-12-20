@@ -3,7 +3,7 @@ import { JSDOM } from 'jsdom';
 
 // react-dom decides at import time whether a DOM exists, so the globals come first.
 export const dom = new JSDOM('<!doctype html><section class="conversation"><div id="root"></div></section>', {
-  url: 'https://mixdog.test/',
+  url: 'https://cactuscode.test/',
 });
 dom.window.Element.prototype.scrollIntoView = () => {};
 // jsdom's hasFocus() is true only while an element holds focus; a window with
@@ -95,7 +95,7 @@ export const comment = {
   remember: ['once', 'agent'],
   outbound: {
     category: 'comment',
-    target: '22nsuk/mixdog#120',
+    target: '22nsuk/cactuscode#120',
     account: 'github.com',
     payload: 'LGTM',
     editable: ['body'],

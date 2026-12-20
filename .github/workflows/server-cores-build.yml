@@ -1,14 +1,14 @@
-# Builds the four server bundles (Linux and macOS, x64 and arm64: mixdogd and its JS runtime, the file the SSH
-# install uploads) ONCE per run. The set (`servers.json` and one `mixdog-server-<os>-<arch>.tgz` per platform)
+# Builds the four server bundles (Linux and macOS, x64 and arm64: cactusd and its JS runtime, the file the SSH
+# install uploads) ONCE per run. The set (`servers.json` and one `cactuscode-server-<os>-<arch>.tgz` per platform)
 # is the artifact `server-cores`: a release's desktop packages take only its manifest (the artifact
 # `server-cores-manifest`, `stage-core.mjs --server-manifest=<dir>`), and the release uploads the four bundles as
 # assets of its hidden draft (release.yml, server-bundle-assets) once `stage-core.mjs --server-cores=<dir>` there has
-# refused a set that does not match the run's mixdogd builds; a desktop fetches from the draft the one a server needs. No job here writes to the repository: the Linux
-# verification calls this workflow with read access only. The inputs are the same in every job: the mixdogd artifacts of
-# mixdogd-build.yml, package-lock.json, node-pin.json and src/. The artifact name is unique per run, so
+# refused a set that does not match the run's cactusd builds; a desktop fetches from the draft the one a server needs. No job here writes to the repository: the Linux
+# verification calls this workflow with read access only. The inputs are the same in every job: the cactusd artifacts of
+# cactusd-build.yml, package-lock.json, node-pin.json and src/. The artifact name is unique per run, so
 # call this once per run.
 # With sign_darwin (the release), every Mach-O file of the two macOS bundles is signed once, on our macOS
-# signing runner (`mixdog-m4-gate`), before any package or the release takes them: the programs run on the Macs
+# signing runner (`cactuscode-m4-gate`), before any package or the release takes them: the programs run on the Macs
 # they are uploaded to.
 name: server-cores-build
 
@@ -63,11 +63,11 @@ jobs:
         with:
           path: apps/desktop/.runtime/node-cache/*.tar.gz
           key: server-node-v2-${{ hashFiles('apps/desktop/scripts/node-pin.json') }}
-      # The caller runs this after its mixdogd-build.yml call of the Unix legs (server cores are Linux and macOS only), so the
-      # four mixdogd-<target> artifacts exist and no runner is held while they build.
-      - uses: ./.github/actions/stage-mixdogd
+      # The caller runs this after its cactusd-build.yml call of the Unix legs (server cores are Linux and macOS only), so the
+      # four cactusd-<target> artifacts exist and no runner is held while they build.
+      - uses: ./.github/actions/stage-cactusd
         with:
-          pattern: mixdogd-*-{linux-gnu,apple-darwin}
+          pattern: cactusd-*-{linux-gnu,apple-darwin}
       - name: Build the server bundles
         run: node apps/desktop/scripts/stage-core.mjs --servers-only
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -86,7 +86,7 @@ jobs:
         if: ${{ inputs.sign_darwin }}
         with:
           name: server-cores-linux
-          path: apps/desktop/.runtime/server-cores/mixdog-server-linux-*.tgz
+          path: apps/desktop/.runtime/server-cores/cactuscode-server-linux-*.tgz
           # Already gzip-compressed (.tgz).
           compression-level: 0
           if-no-files-found: error
@@ -98,7 +98,7 @@ jobs:
           name: server-cores-darwin-unsigned-arm64
           path: |
             apps/desktop/.runtime/server-cores/servers.json
-            apps/desktop/.runtime/server-cores/mixdog-server-darwin-arm64.tgz
+            apps/desktop/.runtime/server-cores/cactuscode-server-darwin-arm64.tgz
           compression-level: 0
           if-no-files-found: error
           retention-days: ${{ github.event.inputs.rehearsal == 'true' && 1 || '' }}
@@ -106,13 +106,13 @@ jobs:
         if: ${{ inputs.sign_darwin }}
         with:
           name: server-cores-darwin-unsigned-x64
-          path: apps/desktop/.runtime/server-cores/mixdog-server-darwin-x64.tgz
+          path: apps/desktop/.runtime/server-cores/cactuscode-server-darwin-x64.tgz
           # Already gzip-compressed (.tgz).
           compression-level: 0
           if-no-files-found: error
           retention-days: ${{ github.event.inputs.rehearsal == 'true' && 1 || '' }}
 
-  # The Developer ID signs on our own macOS signing runner (`mixdog-m4-gate`, the single runner shared by signing
+  # The Developer ID signs on our own macOS signing runner (`cactuscode-m4-gate`, the single runner shared by signing
   # jobs so they never run side by side). The release takes a signed macOS core for the run's build of it only when
   # the two are the same program apart from the signature (stage-core.mjs adoptServerCores, in server-bundle-assets).
   # The certificate secrets are in the import step alone, no step that has the keychain runs a program of the
@@ -121,7 +121,7 @@ jobs:
     name: sign-darwin-server-cores
     needs: [server-cores]
     if: inputs.sign_darwin
-    runs-on: mixdog-m4-gate
+    runs-on: cactuscode-m4-gate
     timeout-minutes: 30
     permissions:
       contents: read
@@ -156,8 +156,8 @@ jobs:
       - name: Require both macOS bundles and their manifest before signing
         run: |
           test -s server-cores-in/servers.json
-          test -s server-cores-in/mixdog-server-darwin-arm64.tgz
-          test -s server-cores-in/mixdog-server-darwin-x64.tgz
+          test -s server-cores-in/cactuscode-server-darwin-arm64.tgz
+          test -s server-cores-in/cactuscode-server-darwin-x64.tgz
       # GNU tar unpacks and packs the bundles, as on the Linux producer: macOS tar would also archive the files'
       # extended attributes. Homebrew on Apple Silicon lives under /opt/homebrew/bin and needs no sudo.
       - name: Take GNU tar for the bundles
@@ -277,7 +277,7 @@ jobs:
           rm -rf "$home"
           mkdir -p "$home"
           trap 'rm -rf "$home"' EXIT
-          HOME="$home" MIXDOG_HOME="$home/.mixdog" \
+          HOME="$home" CACTUSCODE_HOME="$home/.cactuscode" \
             node apps/desktop/scripts/sign-server-cores.mjs --start --server-cores=server-cores-signed
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:

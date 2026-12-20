@@ -4,7 +4,7 @@ import { catalogStorageKey } from './catalog-storage-scope';
 
 export { projectIdentity, sessionProjectKey } from '../shared/project-identity';
 
-export const PROJECT_CATALOG_CACHE_KEY = 'mixdog.desktop-project-catalog.v1';
+export const PROJECT_CATALOG_CACHE_KEY = 'cactuscode.desktop-project-catalog.v1';
 
 type ProjectCatalogStorage = Pick<Storage, 'getItem' | 'setItem'>;
 

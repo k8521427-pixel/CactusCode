@@ -59,7 +59,7 @@ test('the built prefetch module lists only files its own imports have not alread
   plugin.generateBundle.handler.call({ warn: () => assert.fail('placeholder not found') }, {}, output);
   const before = bundle()['assets/index.js'].code;
   const code = output['assets/index.js'].code;
-  assert.ok(!code.includes('__MIXDOG_CHUNK_PREFETCH__'));
+  assert.ok(!code.includes('__CACTUSCODE_CHUNK_PREFETCH__'));
   // The chunk's sourcemap was made before this hook: no generated position may move.
   assert.equal(code.length, before.length);
   assert.deepEqual(

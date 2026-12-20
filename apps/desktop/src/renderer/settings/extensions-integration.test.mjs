@@ -8,7 +8,7 @@ import { installTestDom, toolModulesSource } from '../test-support/test-dom.mjs'
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
   jsdom: {
-    url: 'https://mixdog.test/',
+    url: 'https://cactuscode.test/',
   },
   expose: ['HTMLElement', 'Event'],
   actEnvironment: false,
@@ -27,7 +27,7 @@ window.matchMedia = () => ({
   removeEventListener() {},
 });
 const modules = toolModulesSource();
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   setTitleBarDimmed() {},
   rendererDiagnostic() {},
   sections: modules.sections,
@@ -162,21 +162,21 @@ async function renderPanel(category, overrides = {}) {
 }
 
 test('About offers GitHub, GitHub Sponsors, and issue links', async (t) => {
-  const previousApi = window.mixdogDesktop;
+  const previousApi = window.cactuscodeDesktop;
   const opened = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     ...previousApi,
     async openExternal(url) {
       opened.push(url);
     },
   };
   t.after(() => {
-    window.mixdogDesktop = previousApi;
+    window.cactuscodeDesktop = previousApi;
   });
   const panel = await renderPanel('about');
   t.after(() => panel.cleanup());
 
-  assert.doesNotMatch(panel.host.textContent, /Ko-fi|Support mixdog development/i);
+  assert.doesNotMatch(panel.host.textContent, /Ko-fi|Support cactuscode development/i);
   const rows = [...panel.host.querySelectorAll('.settings-about-row')];
   const rowButtons = (row) => [...row.querySelectorAll('button')].map((button) => button.textContent.trim());
   assert.deepEqual(
@@ -195,10 +195,10 @@ test('About offers GitHub, GitHub Sponsors, and issue links', async (t) => {
     await act(async () => button.click());
   }
   assert.deepEqual(opened, [
-    'https://github.com/tribgames/mixdog',
-    'https://github.com/tribgames/mixdog',
+    'https://github.com/k8521427-pixel/CactusCode',
+    'https://github.com/k8521427-pixel/CactusCode',
     'https://github.com/sponsors/JYP8877',
-    'https://github.com/tribgames/mixdog/issues',
+    'https://github.com/k8521427-pixel/CactusCode/issues',
   ]);
   await act(async () => buttons[4].click());
   assert.ok(document.querySelector('[role="dialog"][data-settings-nested-dialog]'));
@@ -967,7 +967,7 @@ test("saving a plugin row's required tools names that row, not the own skill of 
 test("the saved notice of a read-only skill's required tools names that skill", async () => {
   const toasts = [];
   const onToast = (event) => toasts.push(event.detail.text);
-  window.addEventListener('mixdog:desktop-toast', onToast);
+  window.addEventListener('cactuscode:desktop-toast', onToast);
   const rendered = await renderSourceSkills(sourceSkills(), [], []);
   try {
     await act(async () => skillRowElement('plugin:acme:review').querySelector('.skills-row-open').click());
@@ -983,7 +983,7 @@ test("the saved notice of a read-only skill's required tools names that skill", 
     });
     assert.deepEqual(toasts, ['Saved "review".']);
   } finally {
-    window.removeEventListener('mixdog:desktop-toast', onToast);
+    window.removeEventListener('cactuscode:desktop-toast', onToast);
     await rendered.cleanup();
   }
 });
@@ -1198,7 +1198,7 @@ test('opening the hidden row of a shared name asks for that row, not the one in 
 });
 
 test('a collapsed skill category stays collapsed the next time the pane opens', async () => {
-  window.localStorage.removeItem('mixdog:skills-panel-category-open');
+  window.localStorage.removeItem('cactuscode:skills-panel-category-open');
   const first = await renderSourceSkills(sourceSkills(), [], []);
   try {
     const heading = () => document.querySelector('[data-skill-source="plugin:acme"] .sidebar-heading-toggle');
@@ -1218,7 +1218,7 @@ test('a collapsed skill category stays collapsed the next time the pane opens', 
     assert.equal(skillRowElement('plugin:acme:lint'), null);
   } finally {
     await second.cleanup();
-    window.localStorage.removeItem('mixdog:skills-panel-category-open');
+    window.localStorage.removeItem('cactuscode:skills-panel-category-open');
   }
 });
 
@@ -1472,7 +1472,7 @@ test('Workflow card surface opens an immediate loading popup before editor data 
 
 test('Code Tidy card renders engine list, install progress, and failed engine row', async () => {
   let tidyEngineStatus = {
-    toolsDir: 'C:\\Users\\alice\\.mixdog\\data\\tools',
+    toolsDir: 'C:\\Users\\alice\\.cactuscode\\data\\tools',
     core: ['biome', 'ruff', 'shfmt', 'shellcheck', 'psscriptanalyzer'],
     engines: [
       {
@@ -1704,7 +1704,7 @@ test('Code Tidy card renders engine list, install progress, and failed engine ro
     // ExtensionNote under Engines section
     assert.match(
       dialog.textContent,
-      /Structural rules are built in; engines download to C:\\Users\\alice\\\.mixdog\\data\\tools\./
+      /Structural rules are built in; engines download to C:\\Users\\alice\\\.cactuscode\\data\\tools\./
     );
 
     // Info block fact

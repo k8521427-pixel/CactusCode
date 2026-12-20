@@ -2,7 +2,7 @@
     "id": "0ef4e860-b726-4134-98bd-e565f5576381",
     "task_name": "terminal-bench/sanitize-git-repo",
     "trial_name": "sanitize-git-repo__kcdt66G",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/sanitize-git-repo__kcdt66G",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/sanitize-git-repo__kcdt66G",
     "task_id": {
         "org": "terminal-bench",
         "name": "sanitize-git-repo",

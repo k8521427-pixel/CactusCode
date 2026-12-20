@@ -10,7 +10,7 @@ function mount(t) {
     expose: ['HTMLElement', 'Element', 'Node', 'MouseEvent', 'PointerEvent', 'Event', 'KeyboardEvent'],
     rootId: 'root',
   });
-  dom.window.mixdogDesktop = new Proxy({}, { get: () => async () => undefined });
+  dom.window.cactuscodeDesktop = new Proxy({}, { get: () => async () => undefined });
   const render = (item) => act(async () => root.render(React.createElement(TranscriptRow, { item })));
   return { render, document: dom.window.document };
 }

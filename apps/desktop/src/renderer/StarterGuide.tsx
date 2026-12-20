@@ -85,7 +85,7 @@ function sameGuideState(a: GuideState, b: GuideState): boolean {
   );
 }
 
-type GuideApi = Window['mixdogDesktop'] | undefined;
+type GuideApi = Window['cactuscodeDesktop'] | undefined;
 
 /** The config file is the durable copy (the renderer's localStorage can be
  *  lost); localStorage stays as the fast local one. */
@@ -131,7 +131,7 @@ function markVisited(step: StepId): (current: GuideState) => GuideState {
 function toastPosition(pill: HTMLElement | null): CSSProperties {
   // On a phone the fixed toast's containing block is the body, pinned to the
   // visual viewport (soft keyboard): measure from that box, not the window.
-  const frame = document.documentElement.hasAttribute('data-mixdog-mobile-tabs')
+  const frame = document.documentElement.hasAttribute('data-cactuscode-mobile-tabs')
     ? document.body.getBoundingClientRect()
     : { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
   const box = pill?.getBoundingClientRect();
@@ -167,13 +167,13 @@ export function starterTours(): Record<StepId, TourStop[]> {
     // lights every option; any sign-in or key action hands over.
     provider: [
       {
-        target: ['.settings-provider-cards', '.mixdog-settings__body'],
+        target: ['.settings-provider-cards', '.cactuscode-settings__body'],
         title: t('Have a subscription? Sign in'),
         body: t('Subscribed to ChatGPT, Claude, or Grok? Select a provider card to sign in.'),
         action: true,
       },
       {
-        target: ['.settings-api-key-providers', '.mixdog-settings__body'],
+        target: ['.settings-api-key-providers', '.cactuscode-settings__body'],
         title: t('No subscription? Use an API key'),
         body: t('Choose an API-key provider, paste your key, and save.'),
         action: true,
@@ -240,7 +240,7 @@ export function starterTours(): Record<StepId, TourStop[]> {
       // Pairing starts from Connect a device (QR, browser or code), so the
       // tour ends on that live control and hands over to its dialog.
       {
-        target: ['.conn-connect-device', '.mixdog-settings__body'],
+        target: ['.conn-connect-device', '.cactuscode-settings__body'],
         title: t('Connect a device'),
         body: t('Click Connect a device to pair with a QR code, browser, or pairing code.'),
         action: true,
@@ -331,7 +331,7 @@ export function StarterGuide({
   onOpenSettings(section: 'providers' | 'connection'): void;
   onCloseSettings(): void;
 }) {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   const [state, setState] = useState(readGuideState);
   // Until the config copy has been read, the guide stays hidden: a lost
   // localStorage must not flash a guide the user already closed.

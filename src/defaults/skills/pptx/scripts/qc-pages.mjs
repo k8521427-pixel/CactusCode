@@ -4,16 +4,16 @@ import { basename, dirname, extname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 
-import { runMixdogdExec } from './lib/mixdogd-exec.mjs';
+import { runCactusdExec } from './lib/cactusd-exec.mjs';
 
 export const QC_MAX_PAGES = 20;
 const QC_MAX_ROUNDS = 2;
 
 const CHILD_FEATURES = {
-  MIXDOG_FEATURE_OFFICE: '1',
-  MIXDOG_FEATURE_GIT: '0',
-  MIXDOG_FEATURE_BROWSER: '0',
-  MIXDOG_FEATURE_COMPUTER: '0',
+  CACTUSCODE_FEATURE_OFFICE: '1',
+  CACTUSCODE_FEATURE_GIT: '0',
+  CACTUSCODE_FEATURE_BROWSER: '0',
+  CACTUSCODE_FEATURE_COMPUTER: '0',
 };
 const text = (value) => (typeof value === 'string' ? value.trim() : '');
 const number = (value) => (Number.isFinite(value) ? Number(value.toFixed(2)) : null);
@@ -234,7 +234,7 @@ export async function runPageQc(
     vision = true,
     maxPages = QC_MAX_PAGES,
   },
-  { execute = runMixdogdExec, office, measure } = {}
+  { execute = runCactusdExec, office, measure } = {}
 ) {
   if (!text(provider) || !text(model)) throw new Error('explicit --provider and --model are required');
   const deck = resolve(deckPath);
@@ -290,7 +290,7 @@ async function renderPageImage({ callOffice, deck }, page, entry) {
   }
 }
 
-// One `mixdogd exec` turn against the page's working copy; the reply text
+// One `cactusd exec` turn against the page's working copy; the reply text
 // and stderr lines are captured for the report entry.
 async function runPageFix(ctx, { copy, page, start, defects, imagePath }) {
   const { run, deck, total, provider, model, effort, target } = ctx;

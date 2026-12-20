@@ -16,7 +16,7 @@ import {
   serverManifestProblems,
 } from '../src/main/ssh/server-manifest.mjs';
 import {
-  desktopMixdogRoot,
+  desktopCactusCodeRoot,
   PACKAGE_DIR,
   UNPACKED_NODE_MODULES,
   verifyCoreInstall,
@@ -43,7 +43,7 @@ export function parseDeletionList(text) {
 
 const defaultDeleted = () => parseDeletionList(readFileSync(DEFAULT_DELETION_LIST, 'utf8'));
 
-/** The problem of a copy of the Mixdog package at `where` whose package-root-relative `files` include some of `deleted`. */
+/** The problem of a copy of the CactusCode package at `where` whose package-root-relative `files` include some of `deleted`. */
 function packedDeleted(where, files, deleted) {
   const packed = files.filter((file) => deleted.has(file));
   return packed.length
@@ -54,13 +54,13 @@ function packedDeleted(where, files, deleted) {
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
 function verifyCoreResources({ resources, platform, arch }) {
-  const exe = join(resources, 'core', platform === 'win32' ? 'mixdogd.exe' : 'mixdogd');
+  const exe = join(resources, 'core', platform === 'win32' ? 'cactusd.exe' : 'cactusd');
   if (!existsSync(exe) || !statSync(exe).isFile()) throw new Error(`the Rust core ${exe} is not in the package`);
-  const askpass = join(resources, 'core', platform === 'win32' ? 'mixdog-askpass.exe' : 'mixdog-askpass');
+  const askpass = join(resources, 'core', platform === 'win32' ? 'cactuscode-askpass.exe' : 'cactuscode-askpass');
   if (!existsSync(askpass) || !statSync(askpass).isFile())
     throw new Error(`the ssh askpass helper ${askpass} is not in the package`);
   if (platform === 'win32') {
-    const helper = join(resources, 'native-tools', 'mixdog-computer.exe');
+    const helper = join(resources, 'native-tools', 'cactuscode-computer.exe');
     if (!existsSync(helper) || !statSync(helper).isFile())
       throw new Error(`the Computer Use helper ${helper} is not in the package`);
     if (!nativeBinaryRunsOn(readFileSync(helper), arch))
@@ -68,27 +68,27 @@ function verifyCoreResources({ resources, platform, arch }) {
   }
   // The Browser Use rules live only in this module: a package without it, or with one built for another architecture,
   // must fail here, at the build, and never reach a user.
-  const mainNative = join(resources, 'native-tools', 'mixdog_main_native.node');
+  const mainNative = join(resources, 'native-tools', 'cactuscode_main_native.node');
   if (!existsSync(mainNative) || !statSync(mainNative).isFile())
     throw new Error(`the main-process native module ${mainNative} is not in the package`);
   if (!nativeBinaryRunsOn(readFileSync(mainNative), arch))
     throw new Error(`the main-process native module ${mainNative} does not run on ${platform}-${arch}`);
-  const mixdogRoot = desktopMixdogRoot(resources);
-  // The core's resources are real files under MIXDOG_ROOT, and no archive of the runtime is shipped: a package that
+  const cactuscodeRoot = desktopCactusCodeRoot(resources);
+  // The core's resources are real files under CACTUSCODE_ROOT, and no archive of the runtime is shipped: a package that
   // carries one has the root production tree packed for nothing (and a core resource only inside it would be unreadable).
   if (existsSync(join(resources, 'runtime.asar'))) {
     throw new Error(
-      `${join(resources, 'runtime.asar')} is shipped, but nothing opens it: the core reads the real files under ${mixdogRoot}`
+      `${join(resources, 'runtime.asar')} is shipped, but nothing opens it: the core reads the real files under ${cactuscodeRoot}`
     );
   }
   verifyCoreInstall({ manifestDir: join(resources, 'core'), kind: 'desktop', platform, arch });
 }
 
-/** The core this app starts runs here: `mixdogd --version` answers, with the version of the server manifest the package
+/** The core this app starts runs here: `cactusd --version` answers, with the version of the server manifest the package
  *  carries when it carries one. A package for another machine cannot be run, so it is not. */
 function verifyHostCore({ resources, platform, version, hostRunnable, reportedVersion }) {
   if (!hostRunnable) return;
-  const exe = join(resources, 'core', platform === 'win32' ? 'mixdogd.exe' : 'mixdogd');
+  const exe = join(resources, 'core', platform === 'win32' ? 'cactusd.exe' : 'cactusd');
   let reported;
   try {
     reported = reportedVersion(exe);
@@ -106,7 +106,7 @@ function verifyServerManifest({ resources, hostOnly }) {
   const serversDir = join(resources, 'server-cores');
   const problems = [];
   for (const path of readdirSync(resources, { recursive: true }))
-    if (/^mixdog-server-.+\.tgz$|^bundle\.tgz$/.test(basename(path)))
+    if (/^cactuscode-server-.+\.tgz$|^bundle\.tgz$/.test(basename(path)))
       problems.push(
         `${join(resources, path)} is a server bundle: those are release assets, the package carries their manifest`
       );
@@ -158,10 +158,10 @@ export function verifyServerSet({ dir, deleted = defaultDeleted() }) {
         problems.push(`${key}: tar could not unpack ${asset}: ${extraction.stderr}`);
         continue;
       }
-      const binary = join(unpacked, 'mixdogd');
-      if (!existsSync(binary)) problems.push(`${key}: ${asset} holds no mixdogd`);
+      const binary = join(unpacked, 'cactusd');
+      if (!existsSync(binary)) problems.push(`${key}: ${asset} holds no cactusd`);
       else if (sha256(readFileSync(binary)) !== entry.sha256)
-        problems.push(`${key}: the bundle's mixdogd does not match ${SERVER_MANIFEST_FILE}`);
+        problems.push(`${key}: the bundle's cactusd does not match ${SERVER_MANIFEST_FILE}`);
       try {
         verifyRemotePayload({ key, payloadDir: join(unpacked, 'payload') });
       } catch (error) {

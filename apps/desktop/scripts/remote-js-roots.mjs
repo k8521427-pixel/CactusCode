@@ -189,7 +189,7 @@ export const fitsTarget = (name, entry, target) =>
 /**
  * The package directories `roots` need in an installed tree: every root, and every dependency, optional
  * dependency and required peer of what is reached, found the way Node finds it from the owner's directory
- * upward. `modulesDir` is the tree's `node_modules`; the roots are resolved from the `mixdog` package inside
+ * upward. `modulesDir` is the tree's `node_modules`; the roots are resolved from the `cactuscode` package inside
  * it. Returns `{ dirs: absolute package directories, missing: messages, skipped: names }`. A dependency absent
  * from the tree is a miss, unless `tolerate(name, kind)` accepts it (then it is in `skipped`) or it is an
  * optional peer. `tolerate` is for what npm left out because os/cpu/libc does not fit, which the lockfile does
@@ -222,7 +222,7 @@ export function installedClosure(modulesDir, roots, tolerate = () => false) {
       }
     }
   };
-  const owner = join(modulesDir, 'mixdog');
+  const owner = join(modulesDir, 'cactuscode');
   for (const name of roots) {
     const found = find(owner, name);
     if (found) visit(found);

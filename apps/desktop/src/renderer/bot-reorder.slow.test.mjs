@@ -37,7 +37,7 @@ const PAGE = `
   ];
   const state = { order: [], calls: [], listeners: new Set() };
   window.__bots = state;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     // The core pushes the bot list and the pool as sections; the order and Mixy's status stay capabilities.
     sections: {
       core: async () => false,
@@ -103,11 +103,11 @@ const DRAG = (selector, fromId, toId, release) => {
   }
 };
 
-// Set MIXDOG_QA_DIR to keep the screenshots.
+// Set CACTUSCODE_QA_DIR to keep the screenshots.
 
 test('bots reorder by drag in the Bots page and the sidebar, one shared order, with a drop line', async (t) => {
   const resolveDir = fileURLToPath(new URL('.', import.meta.url));
-  const shots = process.env.MIXDOG_QA_DIR || '';
+  const shots = process.env.CACTUSCODE_QA_DIR || '';
   if (shots) mkdirSync(shots, { recursive: true });
   const shot = (name) => (shots ? page.screenshot({ path: join(shots, name) }) : undefined);
   const [bundle, styles] = await Promise.all([
@@ -119,7 +119,7 @@ test('bots reorder by drag in the Bots page and the sidebar, one shared order, w
       loader: { '.jpg': 'dataurl', '.png': 'dataurl', '.svg': 'dataurl', '.woff': 'dataurl', '.woff2': 'dataurl' },
       format: 'iife',
       jsx: 'automatic',
-      define: { 'process.env.NODE_ENV': '"production"', 'import.meta.url': '"http://mixdog.test/assets/index.js"' },
+      define: { 'process.env.NODE_ENV': '"production"', 'import.meta.url': '"http://cactuscode.test/assets/index.js"' },
       plugins: [lazyChunkBoundary],
     }),
     build({
@@ -148,10 +148,10 @@ test('bots reorder by drag in the Bots page and the sidebar, one shared order, w
   page.on('request', (request) =>
     request.respond({
       contentType: 'text/html',
-      body: '<!doctype html><html data-mixdog-theme="dark"><head></head><body style="margin:0;padding:12px"><div id="root"></div></body></html>',
+      body: '<!doctype html><html data-cactuscode-theme="dark"><head></head><body style="margin:0;padding:12px"><div id="root"></div></body></html>',
     })
   );
-  await page.goto('http://mixdog.test/');
+  await page.goto('http://cactuscode.test/');
   for (const file of [...styles.outputFiles, ...bundle.outputFiles.filter((f) => f.path.endsWith('.css'))])
     await page.addStyleTag({ content: file.text });
   await page.addScriptTag({ content: bundle.outputFiles.find((file) => file.path.endsWith('.js')).text });

@@ -13,7 +13,7 @@ import './desktop/31-extensions.css';
 export const SkillsPane = memo(function SkillsPane({ active }: { active: boolean }) {
   const [createOpen, setCreateOpen] = useState(false);
   useSurfaceNavigationReset(active, () => setCreateOpen(false));
-  const api = window.mixdogDesktop ?? {};
+  const api = window.cactuscodeDesktop ?? {};
   return (
     <div
       className="extensions-pane skills-pane schedules-pane stable-surface-preserved stable-takeover-surface"

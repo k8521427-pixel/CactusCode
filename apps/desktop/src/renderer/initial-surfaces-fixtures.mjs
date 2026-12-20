@@ -29,7 +29,7 @@ function harness(t, { globalTimers = false } = {}) {
     requestAnimationFrame: (callback) => clock.win.setTimeout(() => callback(clock.now), 16),
     cancelAnimationFrame: clock.win.clearTimeout,
     matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }),
-    mixdogDesktop: {
+    cactuscodeDesktop: {
       rendererDiagnostic() {},
       invokeCapability: () => new Promise(() => {}),
       listAgentPool: () => new Promise(() => {}),
@@ -87,13 +87,13 @@ async function inheritedModeHarness(
   const view = harness(t);
   const state = { configured, calls: [], failNext: failFirstRead, changeListener: null, settingsListeners: 0 };
   // The ONLY host event the store may follow; a settings-changed subscription is a defect.
-  window.mixdogDesktop.subscribeOrchestrationModeChanged = (listener) => {
+  window.cactuscodeDesktop.subscribeOrchestrationModeChanged = (listener) => {
     state.changeListener = listener;
     return () => {
       state.changeListener = null;
     };
   };
-  window.mixdogDesktop.subscribeSettingsChanged = () => {
+  window.cactuscodeDesktop.subscribeSettingsChanged = () => {
     state.settingsListeners += 1;
     return () => {};
   };
@@ -101,7 +101,7 @@ async function inheritedModeHarness(
     state.configured = mode;
     state.changeListener({ mode });
   };
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     state.calls.push(request.capability);
     if (request.capability === 'getOrchestrationMode') return { value: activeSession, snapshot: null };
     if (request.capability === 'getConfiguredOrchestrationMode') {

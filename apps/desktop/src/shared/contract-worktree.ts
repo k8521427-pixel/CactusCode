@@ -151,7 +151,7 @@ export const DESKTOP_WORKTREE_NEW_TASK_DEFAULTS = ['branch', 'worktree'] as cons
 export interface DesktopWorktreeSettings {
   /** `branch` (default): new tasks use the current branch; `worktree`: a new worktree. */
   newTaskDefault: (typeof DESKTOP_WORKTREE_NEW_TASK_DEFAULTS)[number];
-  /** Optional ref prefix ending with "/" (e.g. "mixdog/"); default "" names branches after the task alone. */
+  /** Optional ref prefix ending with "/" (e.g. "cactuscode/"); default "" names branches after the task alone. */
   branchPrefix: string;
   /** Repository size that asks for confirmation first; 0 never asks. Default 2 GiB. */
   sizeWarnBytes: number;
@@ -164,7 +164,7 @@ export interface DesktopWorktreeSettings {
   unusedDays: number;
   /** Archiving a session cleans up its worktrees. Default true. */
   cleanupArchived: boolean;
-  /** Cleanup also deletes the branch Mixdog created, once git considers it
+  /** Cleanup also deletes the branch CactusCode created, once git considers it
    *  merged (its commits stay reachable). Default false: the branch stays. */
   deleteBranch: boolean;
 }
@@ -303,10 +303,10 @@ export interface DesktopManagedWorktreeRow extends DesktopRetainedWorktree {
 }
 
 /** deleteWorktree's input: the row's id; `force` deletes despite uncommitted
- *  or unmerged work. The branch Mixdog created goes with it once git considers
+ *  or unmerged work. The branch CactusCode created goes with it once git considers
  *  it merged (`removed.branchDeleted`); any other stays (`removed.preservedBranch`).
  *  A HEAD commit or deleted branch tip no ref reaches stays under
- *  refs/mixdog/recovered/<id>/<oid> (`removed.recoveryRefs`). */
+ *  refs/cactuscode/recovered/<id>/<oid> (`removed.recoveryRefs`). */
 export interface DesktopDeleteWorktreeInput {
   entryId: string;
   force?: boolean;

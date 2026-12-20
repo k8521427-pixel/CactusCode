@@ -74,7 +74,7 @@ test('key chords parse to browser chords', () => {
   assert.throws(() => electronKeyPresses('insert'), /background_unsupported/);
 });
 
-test('background key and scroll on a Mixdog window use its own input channel, never native', async () => {
+test('background key and scroll on a CactusCode window use its own input channel, never native', async () => {
   const commands = [];
   const nativeCalls = [];
   globalThis.inputWindows = [fixtureWindow(commands)];

@@ -57,7 +57,7 @@ test('authenticated expansion overflow rejects without poisoning the channel que
       {
         name: 'AES-GCM',
         iv: nonce,
-        additionalData: new TextEncoder().encode(`mixdog-relay-e2ee-v1\0client-to-server\0${current}`),
+        additionalData: new TextEncoder().encode(`cactuscode-relay-e2ee-v1\0client-to-server\0${current}`),
       },
       key,
       plaintext

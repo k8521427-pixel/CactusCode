@@ -160,7 +160,7 @@ export function ChangesSection({
   );
 }
 
-const GIT_ACTION_KEY = 'mixdog.desktop.session-rail-git-action.v1';
+const GIT_ACTION_KEY = 'cactuscode.desktop.session-rail-git-action.v1';
 
 /** The action picked last, in any panel; Commit until one is picked. */
 function pickedGitAction(): IslandGitAction {

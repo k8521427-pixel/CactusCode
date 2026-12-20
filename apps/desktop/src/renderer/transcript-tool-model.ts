@@ -500,7 +500,7 @@ function presentationRawOutput(
   return { rawOutput, rawOutputText, backgroundTask, restoredNotice, checkIn };
 }
 
-/** A silent shell's check-in (mixdog-tools `check_in_notification`): its envelope's summary names the silence; its
+/** A silent shell's check-in (cactuscode-tools `check_in_notification`): its envelope's summary names the silence; its
  *  `<result>` is guidance for the model, not for the reader. */
 const EXEC_CHECK_IN_ENVELOPE_RE =
   /^(?:<|&lt;)task-notification>\n(?:<|&lt;)task-id>[^\n]*\n(?:<|&lt;)status>running(?:<|&lt;)\/status>\n(?:<|&lt;)summary>Check-in, not a completion: background shell task \S+ wrote no output for ([^\s:<&]*)/;

@@ -5,7 +5,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 // React DOM reads the document when it loads (its input-event support among it): the DOM comes first.
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/', pretendToBeVisual: true },
+  jsdom: { url: 'https://cactuscode.test/', pretendToBeVisual: true },
   expose: ['Element', 'HTMLElement', 'Node', 'KeyboardEvent', 'MouseEvent', 'Event', 'CustomEvent', 'navigator'],
 });
 window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
@@ -16,7 +16,7 @@ globalThis.ResizeObserver = window.ResizeObserver = class {
   disconnect() {}
 };
 globalThis.MutationObserver ??= window.MutationObserver;
-window.mixdogDesktop = {};
+window.cactuscodeDesktop = {};
 
 const { default: React, act } = await import('react');
 const { createRoot } = await import('react-dom/client');

@@ -211,7 +211,7 @@ test('what is queued for a page that closed is dropped at the flush: no seq is t
   gone.add('p1');
   const text = 'x'.repeat(30_000);
   for (let n = 0; n < 20; n += 1)
-    events.push('p1', { method: 'Mixdog.internalConsole', params: { level: 'error', text } });
+    events.push('p1', { method: 'CactusCode.internalConsole', params: { level: 'error', text } });
   events.push('p2', { method: 'Log.entryAdded', params: { n: 1 } });
   // The scheduled flush is a timer callback: a throw from it is an uncaught exception of the process.
   assert.doesNotThrow(() => {

@@ -127,7 +127,7 @@ function useDetachedCommit(workspace: BranchPresentation | null, detached: boole
     setCommit('');
     if (!detached || own || !cwd) return undefined;
     let active = true;
-    void Promise.resolve(window.mixdogDesktop?.gitStatus?.(cwd, { skipLineStats: true }))
+    void Promise.resolve(window.cactuscodeDesktop?.gitStatus?.(cwd, { skipLineStats: true }))
       .then((status) => {
         const match = String(status?.branch ?? '').match(/\(([0-9a-f]{4,})\)/i);
         if (active && match) setCommit(match[1] ?? '');

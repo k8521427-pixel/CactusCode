@@ -7,7 +7,7 @@ import { JSDOM } from 'jsdom';
 
 // react-dom decides at import time whether a DOM exists, so the globals come first.
 const dom = new JSDOM('<!doctype html><section class="conversation"><div id="root"></div></section>', {
-  url: 'https://mixdog.test/',
+  url: 'https://cactuscode.test/',
 });
 dom.window.Element.prototype.scrollIntoView = () => {};
 dom.window.document.hasFocus = () => true;

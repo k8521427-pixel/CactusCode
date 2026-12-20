@@ -44,9 +44,9 @@ function afterPopState(dom, trigger) {
 
 test('useAppMobileBack opens each layer, re-renders with fresh callbacks without extra pop/push, and preserves quickAccessMode transitions', async () => {
   const dom = new JSDOM('<!doctype html><div id="root"></div>', {
-    url: 'https://mixdog.test/',
+    url: 'https://cactuscode.test/',
   });
-  dom.window.document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+  dom.window.document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
 
   const prior = new Map(
     ['window', 'document', 'history', 'IS_REACT_ACT_ENVIRONMENT'].map((key) => [
@@ -141,7 +141,7 @@ test('useAppMobileBack opens each layer, re-renders with fresh callbacks without
         `Expected pushState count ${expectedDepth} when opening layer on history fallback`
       );
       assert.equal(
-        dom.window.history.state?.mixdogBack,
+        dom.window.history.state?.cactuscodeBack,
         expectedDepth,
         `Expected sentinel depth ${expectedDepth} when opening layer`
       );
@@ -191,7 +191,7 @@ test('useAppMobileBack opens each layer, re-renders with fresh callbacks without
 
     assert.equal(backCount, backBeforeRerender, 'quickAccessMode transition should not pop shared sentinel');
     assert.equal(pushStateCount, pushesBeforeRerender, 'quickAccessMode transition should not re-push shared sentinel');
-    assert.equal(dom.window.history.state?.mixdogBack, expectedDepth);
+    assert.equal(dom.window.history.state?.cactuscodeBack, expectedDepth);
 
     // Closing the two higher-priority modals leaves quickAccessMode on top of
     // the overlay tier, and hardware Back invokes its handler.
@@ -232,9 +232,9 @@ test('isConversationTabSelection distinguishes conversation home tabs from non-c
 
 test('mobile Back closes child overlays and sidebar sub-panels before returning from a non-conversation tab', async () => {
   const dom = new JSDOM('<!doctype html><div id="root"></div>', {
-    url: 'https://mixdog.test/',
+    url: 'https://cactuscode.test/',
   });
-  dom.window.document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+  dom.window.document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
 
   const prior = new Map(
     ['window', 'document', 'history', 'IS_REACT_ACT_ENVIRONMENT'].map((key) => [
@@ -316,12 +316,12 @@ test('mobile Back closes child overlays and sidebar sub-panels before returning 
   try {
     // Home conversation with nothing open leaves no sentinel.
     await rerender();
-    assert.equal(dom.window.history.state?.mixdogBack, undefined);
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 
     // 1. Open non-conversation tab (e.g. File/Diff/Studio) from home conversation.
     state = { nonConversationTabOpen: true, sidebarOpen: false, sidebarSubPanelOpen: false, childOverlayOpen: false };
     await rerender();
-    assert.equal(dom.window.history.state?.mixdogBack, 1);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 1);
 
     // 2. Open Sidebar -> open Schedules/Webhooks sub-panel -> open child dialog inside it.
     state = { ...state, sidebarOpen: true };
@@ -330,7 +330,7 @@ test('mobile Back closes child overlays and sidebar sub-panels before returning 
     await rerender();
     state = { ...state, childOverlayOpen: true };
     await rerender();
-    assert.equal(dom.window.history.state?.mixdogBack, 4);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 4);
 
     // Press Back 4 times: dialog -> sub-panel -> sidebar -> return to conversation.
     await afterPopState(dom, () => dom.window.history.back());
@@ -343,7 +343,7 @@ test('mobile Back closes child overlays and sidebar sub-panels before returning 
     await rerender();
 
     assert.deepEqual(events, ['close-child', 'close-subpanel', 'sidebar:false', 'return-tab']);
-    assert.equal(dom.window.history.state?.mixdogBack, undefined, 'home conversation leaves no sentinel');
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined, 'home conversation leaves no sentinel');
   } finally {
     await act(async () => {
       root.unmount();
@@ -358,9 +358,9 @@ test('mobile Back closes child overlays and sidebar sub-panels before returning 
 
 test('mobile Back preserves tier order when Studio opens from an open drawer and when retained dock reopens with child overlay', async () => {
   const dom = new JSDOM('<!doctype html><div id="root"></div>', {
-    url: 'https://mixdog.test/',
+    url: 'https://cactuscode.test/',
   });
-  dom.window.document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+  dom.window.document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
 
   const prior = new Map(
     ['window', 'document', 'history', 'IS_REACT_ACT_ENVIRONMENT'].map((key) => [
@@ -455,7 +455,7 @@ test('mobile Back preserves tier order when Studio opens from an open drawer and
     await rerender();
     state = { ...state, nonConversationTabOpen: true };
     await rerender();
-    assert.equal(dom.window.history.state?.mixdogBack, 2);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 2);
 
     // Back #1 must close drawer, NOT Studio behind it.
     await afterPopState(dom, () => dom.window.history.back());
@@ -468,7 +468,7 @@ test('mobile Back preserves tier order when Studio opens from an open drawer and
     await afterPopState(dom, () => dom.window.history.back());
     await rerender();
     assert.deepEqual(events, ['sidebar:false', 'return-tab']);
-    assert.equal(dom.window.history.state?.mixdogBack, 2, 'tab stays armed under dirty confirm');
+    assert.equal(dom.window.history.state?.cactuscodeBack, 2, 'tab stays armed under dirty confirm');
 
     // Back dismisses dirty confirm first, then next Back returns from tab once clean.
     await afterPopState(dom, () => dom.window.history.back());
@@ -478,25 +478,25 @@ test('mobile Back preserves tier order when Studio opens from an open drawer and
     await afterPopState(dom, () => dom.window.history.back());
     await rerender();
     assert.deepEqual(events, ['sidebar:false', 'return-tab', 'cancel-unsaved', 'return-tab']);
-    assert.equal(dom.window.history.state?.mixdogBack, undefined);
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 
     // Retained dock reopens with historyOpen already true in the same commit
     // (child useEffect runs before parent useEffect). Back must close history first, then dock.
     events.length = 0;
     state = { ...state, dockOpen: false, historyOpen: true };
     await rerender();
-    assert.equal(dom.window.history.state?.mixdogBack, undefined);
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 
     state = { ...state, dockOpen: true, historyOpen: true };
     await rerender();
-    assert.equal(dom.window.history.state?.mixdogBack, 2);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 2);
 
     await afterPopState(dom, () => dom.window.history.back());
     await rerender();
     await afterPopState(dom, () => dom.window.history.back());
     await rerender();
     assert.deepEqual(events, ['close-history', 'close-dock']);
-    assert.equal(dom.window.history.state?.mixdogBack, undefined);
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
   } finally {
     await act(async () => {
       root.unmount();
@@ -511,9 +511,9 @@ test('mobile Back preserves tier order when Studio opens from an open drawer and
 
 test('Back on an open dock lets its content go back first and keeps the dock armed; then it closes the dock', async () => {
   const dom = new JSDOM('<!doctype html><div id="root"></div><div class="pane-side-dock" data-open="true"></div>', {
-    url: 'https://mixdog.test/',
+    url: 'https://cactuscode.test/',
   });
-  dom.window.document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+  dom.window.document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
   const prior = new Map(
     ['window', 'document', 'history', 'IS_REACT_ACT_ENVIRONMENT'].map((key) => [
       key,
@@ -571,11 +571,11 @@ test('Back on an open dock lets its content go back first and keeps the dock arm
   const rerender = () => act(async () => root.render(React.createElement(TestHarness)));
   try {
     await rerender();
-    assert.equal(dom.window.history.state?.mixdogBack, 1);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 1);
     await afterPopState(dom, () => dom.window.history.back());
     await rerender();
     assert.deepEqual(events, ['page-back']);
-    assert.equal(dom.window.history.state?.mixdogBack, 1, 'the dock stays armed');
+    assert.equal(dom.window.history.state?.cactuscodeBack, 1, 'the dock stays armed');
     await afterPopState(dom, () => dom.window.history.back());
     await rerender();
     assert.deepEqual(events, ['page-back', 'close-dock']);
@@ -590,7 +590,7 @@ test('Back on an open dock lets its content go back first and keeps the dock arm
 });
 
 async function mountWideSurface(userAgent) {
-  const dom = new JSDOM('<!doctype html><div id="root"></div>', { url: 'https://mixdog.test/' });
+  const dom = new JSDOM('<!doctype html><div id="root"></div>', { url: 'https://cactuscode.test/' });
   const prior = new Map(
     ['window', 'document', 'history', 'navigator', 'IS_REACT_ACT_ENVIRONMENT'].map((key) => [
       key,
@@ -659,8 +659,8 @@ test('Android Back on a wide (unfolded/tablet) screen without the phone marker c
   const view = await mountWideSurface('Mozilla/5.0 (Linux; Android 14; SM-F956N) AppleWebKit/537.36 Chrome/126.0');
   try {
     await view.rerender();
-    assert.equal(view.dom.window.document.documentElement.hasAttribute('data-mixdog-mobile-tabs'), false);
-    assert.equal(view.dom.window.history.state?.mixdogBack, 2, 'Settings and the tab arm the sentinel');
+    assert.equal(view.dom.window.document.documentElement.hasAttribute('data-cactuscode-mobile-tabs'), false);
+    assert.equal(view.dom.window.history.state?.cactuscodeBack, 2, 'Settings and the tab arm the sentinel');
     await afterPopState(view.dom, () => view.dom.window.history.back());
     await view.rerender();
     assert.deepEqual(view.events, ['settings:false']);
@@ -676,7 +676,7 @@ test('a wide desktop surface without the phone marker registers no Back layers',
   const view = await mountWideSurface('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0');
   try {
     await view.rerender();
-    assert.equal(view.dom.window.history.state?.mixdogBack, undefined);
+    assert.equal(view.dom.window.history.state?.cactuscodeBack, undefined);
   } finally {
     await view.dispose();
   }

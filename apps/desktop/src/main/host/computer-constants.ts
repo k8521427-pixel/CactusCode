@@ -1,6 +1,6 @@
 /** What the client says when no desktop serves Computer Use (`computer-bridge/client.mjs` `BRIDGE_UNAVAILABLE_MESSAGE`). */
 export const COMPUTER_UNAVAILABLE =
-  'computer use is unavailable; open the Mixdog desktop app and enable Computer Use in settings';
+  'computer use is unavailable; open the CactusCode desktop app and enable Computer Use in settings';
 
 /** The `host/computer/*` request methods served lazily via `./computer`. */
 export const HOST_COMPUTER_HANDLER_METHODS: readonly string[] = [

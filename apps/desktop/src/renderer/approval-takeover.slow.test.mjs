@@ -15,8 +15,8 @@ import {
 test('a browser takeover offers "Import again from Chrome" as its own button, which keeps the card open', async () => {
   const { MarkdownSessionContext } = await import('./MarkdownLink.tsx');
   const { onBrowserImportRequested } = await import('./browser-page-request.ts');
-  const previous = dom.window.mixdogDesktop;
-  dom.window.mixdogDesktop = { browserProfileImportSources: async () => [] };
+  const previous = dom.window.cactuscodeDesktop;
+  dom.window.cactuscodeDesktop = { browserProfileImportSources: async () => [] };
   const imports = [];
   const stop = onBrowserImportRequested('sess-t', () => imports.push('sess-t'));
   const c = card({
@@ -35,7 +35,7 @@ test('a browser takeover offers "Import again from Chrome" as its own button, wh
     assert.equal(ui.rows().length, 3);
   } finally {
     stop();
-    dom.window.mixdogDesktop = previous;
+    dom.window.cactuscodeDesktop = previous;
     await ui.done();
   }
 });
@@ -52,7 +52,7 @@ async function mountOpenTakeover(
   } = {}
 ) {
   const { MarkdownSessionContext } = await import('./MarkdownLink.tsx');
-  const previous = dom.window.mixdogDesktop;
+  const previous = dom.window.cactuscodeDesktop;
   const takeover = { surface: 'browser', instructions: 'Sign in', ...(tab ? { tab } : {}) };
   const approval = {
     id: 't-open',
@@ -62,14 +62,14 @@ async function mountOpenTakeover(
     ...(surfaceSessionId ? { surfaceSessionId } : {}),
     takeover,
   };
-  dom.window.mixdogDesktop = desktop;
+  dom.window.cactuscodeDesktop = desktop;
   const element = card(approval, hostSessionId !== undefined ? { hostSessionId } : {}).element;
   const ui = await mount(
     wrapContext ? React.createElement(MarkdownSessionContext.Provider, { value: contextSessionId }, element) : element
   );
   const done = ui.done;
   ui.done = async () => {
-    dom.window.mixdogDesktop = previous;
+    dom.window.cactuscodeDesktop = previous;
     await done();
   };
   return ui;
@@ -426,9 +426,9 @@ test("a paired phone's failed browser takeover Open names the real cause with a 
 });
 
 test('a login takeover asks with 취소 / 로그인하기, and its window decides what the card says next', async () => {
-  const previous = dom.window.mixdogDesktop;
+  const previous = dom.window.cactuscodeDesktop;
   const desktop = loginDesktop();
-  dom.window.mixdogDesktop = desktop.api;
+  dom.window.cactuscodeDesktop = desktop.api;
   const c = card(loginTakeover('l1'));
   const ui = await mount(c.element);
   const prompt = () => ui.doc.querySelector('.approval-prompt');
@@ -456,16 +456,16 @@ test('a login takeover asks with 취소 / 로그인하기, and its window decide
     await ui.click(ui.button('Cancel'));
     assert.deepEqual(c.decisions, [{ approved: false }], '취소 denies the takeover');
   } finally {
-    dom.window.mixdogDesktop = previous;
+    dom.window.cactuscodeDesktop = previous;
     await ui.done();
   }
 });
 
 test("a core login takeover's card asks for its window by the session and card id the core's request carries", async () => {
   const { desktopSessionState } = await import('../../../../packages/protocol-client/src/index.ts');
-  const previous = dom.window.mixdogDesktop;
+  const previous = dom.window.cactuscodeDesktop;
   const desktop = loginDesktop();
-  dom.window.mixdogDesktop = desktop.api;
+  dom.window.cactuscodeDesktop = desktop.api;
   const takeover = { ...loginTakeover('').takeover, tab: 'oci' };
   // The Lead's own takeover as the core sends it (actor.rs `approval_id`): its card's id is not the request's.
   const request = {
@@ -487,15 +487,15 @@ test("a core login takeover's card asks for its window by the session and card i
     await ui.click(ui.button('Sign in…'));
     assert.deepEqual(desktop.calls, [['sess_lead', 'itm_card7']]);
   } finally {
-    dom.window.mixdogDesktop = previous;
+    dom.window.cactuscodeDesktop = previous;
     await ui.done();
   }
 });
 
 test('완료 in the window: the card reads 로그인됨 with the site while the agent continues', async () => {
-  const previous = dom.window.mixdogDesktop;
+  const previous = dom.window.cactuscodeDesktop;
   const desktop = loginDesktop();
-  dom.window.mixdogDesktop = desktop.api;
+  dom.window.cactuscodeDesktop = desktop.api;
   const c = card(loginTakeover('l2'), { agentMode: true });
   const ui = await mount(c.element);
   try {
@@ -510,20 +510,20 @@ test('완료 in the window: the card reads 로그인됨 with the site while the 
     assert.deepEqual(ui.rows(), []);
     assert.deepEqual(c.decisions, [], 'the main process settled it, not the card');
   } finally {
-    dom.window.mixdogDesktop = previous;
+    dom.window.cactuscodeDesktop = previous;
     await ui.done();
   }
 });
 
 test('a login card waits for the agent to stop before 로그인하기 can open anything; ✕ and Esc decide later', async () => {
-  const previous = dom.window.mixdogDesktop;
+  const previous = dom.window.cactuscodeDesktop;
   const desktop = loginDesktop();
   let markReady;
   desktop.api.takeoverReady = () =>
     new Promise((resolve) => {
       markReady = resolve;
     });
-  dom.window.mixdogDesktop = desktop.api;
+  dom.window.cactuscodeDesktop = desktop.api;
   const c = card(loginTakeover('l3'));
   const ui = await mount(c.element);
   try {
@@ -546,14 +546,14 @@ test('a login card waits for the agent to stop before 로그인하기 can open a
     await ui.click(chip);
     assert.ok(ui.doc.querySelector('.approval-prompt'));
   } finally {
-    dom.window.mixdogDesktop = previous;
+    dom.window.cactuscodeDesktop = previous;
     await ui.done();
   }
 });
 
 test('the phone says "PC에서 로그인하세요" and can cancel the takeover', async () => {
-  const previous = dom.window.mixdogDesktop;
-  dom.window.mixdogDesktop = {};
+  const previous = dom.window.cactuscodeDesktop;
+  dom.window.cactuscodeDesktop = {};
   const c = card(loginTakeover('l4'));
   const ui = await mount(c.element);
   try {
@@ -566,7 +566,7 @@ test('the phone says "PC에서 로그인하세요" and can cancel the takeover',
     await ui.click(ui.button('Cancel'));
     assert.deepEqual(c.decisions, [{ approved: false }], 'Cancel settles the takeover from the phone');
   } finally {
-    dom.window.mixdogDesktop = previous;
+    dom.window.cactuscodeDesktop = previous;
     await ui.done();
   }
 });

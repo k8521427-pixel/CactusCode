@@ -6,7 +6,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 // The DOM globals land before react-dom/client and the pane load (see explorer-tree.test.mjs).
 const { restore } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/', pretendToBeVisual: true },
+  jsdom: { url: 'https://cactuscode.test/', pretendToBeVisual: true },
   expose: ['Node', 'HTMLElement', 'HTMLInputElement', 'Event', 'KeyboardEvent'],
 });
 after(restore);
@@ -32,7 +32,7 @@ test('the tree keyboard moves focus, extends and clears the selection, folds fol
   const listed = [];
   const opened = [];
   const transfers = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listProjectDir: async (_project, rel) => {
       listed.push(rel);
       const listings = {

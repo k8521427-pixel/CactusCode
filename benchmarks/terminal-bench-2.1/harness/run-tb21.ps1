@@ -118,7 +118,7 @@ if ($hasRouteProfile) {
 $env:PYTHONUTF8 = "1"
 $env:PYTHONIOENCODING = "utf-8"
 # Run from the terminal-bench-2.1 dir (parent of this harness/ dir) so that
-# `harness.mixdog_agent` is importable regardless of where the repo lives.
+# `harness.cactuscode_agent` is importable regardless of where the repo lives.
 $benchRoot = Split-Path $PSScriptRoot -Parent
 Set-Location $benchRoot
 $env:PYTHONPATH = $benchRoot
@@ -143,7 +143,7 @@ function Get-RuntimeProvenance {
         throw "runtime bundle preflight produced no bundle digest"
     }
     $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..\..")).Path
-    $mixdogVersion = [string]((Get-Content -Raw -LiteralPath (Join-Path $repoRoot "package.json") | ConvertFrom-Json).version)
+    $cactuscodeVersion = [string]((Get-Content -Raw -LiteralPath (Join-Path $repoRoot "package.json") | ConvertFrom-Json).version)
     $commit = ""
     $dirty = $null
     $dirtyPaths = @()
@@ -172,13 +172,13 @@ function Get-RuntimeProvenance {
     if ($LASTEXITCODE -ne 0) { throw "Harness provenance capture failed." }
     $harnessStatus = @(& git -C $repoRoot status --porcelain --untracked-files=all -- benchmarks/terminal-bench-2.1/harness benchmarks/terminal-bench-2.1/analysis benchmarks/terminal-bench-2.1/run.ps1 benchmarks/terminal-bench-2.1/presets.json 2>$null)
     if ($LASTEXITCODE -ne 0) { throw "Harness Git provenance capture failed." }
-    # The core the trials install; the overlay replaces src/ and the spawn binary, never mixdogd.
+    # The core the trials install; the overlay replaces src/ and the spawn binary, never cactusd.
     $trialCore = (& python -m harness.trial_core) | ConvertFrom-Json
     if ($LASTEXITCODE -ne 0) { throw "Trial core identity capture failed." }
     return [ordered]@{
         schemaVersion       = 1
         capturedAt          = (Get-Date).ToUniversalTime().ToString("o")
-        mixdogVersion       = $mixdogVersion
+        cactuscodeVersion       = $cactuscodeVersion
         sourceCommit        = $commit
         sourceDirty         = $dirty
         sourceDirtyPaths    = @($dirtyPaths | Select-Object -First 50)
@@ -200,8 +200,8 @@ function Get-RuntimeProvenance {
 # Freeze the complete local runtime before Harbor starts. The local build
 # couples current src with its matching Linux native spawn binary; every trial
 # uploads only this immutable bundle.
-$snapshotRoot = Join-Path ([IO.Path]::GetTempPath()) ("mixdog-tb-src-" + [guid]::NewGuid().ToString("N"))
-$harnessSnapshotRoot = Join-Path ([IO.Path]::GetTempPath()) ("mixdog-tb-harness-" + [guid]::NewGuid().ToString("N"))
+$snapshotRoot = Join-Path ([IO.Path]::GetTempPath()) ("cactuscode-tb-src-" + [guid]::NewGuid().ToString("N"))
+$harnessSnapshotRoot = Join-Path ([IO.Path]::GetTempPath()) ("cactuscode-tb-harness-" + [guid]::NewGuid().ToString("N"))
 $harborExitCode = 0
 $prebakeComposePath = ""
 try {
@@ -236,7 +236,7 @@ try {
             $provenance | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $ProvenanceOut -Encoding utf8
             $commitLabel = if ($provenance.sourceCommit) { $provenance.sourceCommit.Substring(0, 12) } else { "unknown" }
             $dirtyLabel = if ($null -eq $provenance.sourceDirty) { "unknown" } else { [string]$provenance.sourceDirty }
-            "runtime source=$commitLabel dirty=$dirtyLabel bundle=$($provenance.bundleSha256.Substring(0, 12)) files=$($provenance.bundleFileCount) mixdog=$($provenance.mixdogVersion)"
+            "runtime source=$commitLabel dirty=$dirtyLabel bundle=$($provenance.bundleSha256.Substring(0, 12)) files=$($provenance.bundleFileCount) cactuscode=$($provenance.cactuscodeVersion)"
             if ($provenance.sourceDirty) {
                 Write-Warning (
                     "source tree differs from HEAD in $($provenance.sourceDirtyPaths.Count) path(s) under src/ or native/; " +
@@ -253,16 +253,16 @@ try {
             (Get-Item -LiteralPath $target).IsReadOnly = $true
             $harnessManifest[$name] = (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash.ToLowerInvariant()
         }
-        $env:MIXDOG_TB_SRC_SNAPSHOT = $snapshotRoot
-        $env:MIXDOG_TB_HARNESS_SNAPSHOT = $harnessSnapshotRoot
-        $env:MIXDOG_TB_HARNESS_SNAPSHOT_MANIFEST = ($harnessManifest | ConvertTo-Json -Compress)
+        $env:CACTUSCODE_TB_SRC_SNAPSHOT = $snapshotRoot
+        $env:CACTUSCODE_TB_HARNESS_SNAPSHOT = $harnessSnapshotRoot
+        $env:CACTUSCODE_TB_HARNESS_SNAPSHOT_MANIFEST = ($harnessManifest | ConvertTo-Json -Compress)
         if ($FastSetup) {
-            $prebakeTar = [string]$env:MIXDOG_TB_PREBAKE_TAR
+            $prebakeTar = [string]$env:CACTUSCODE_TB_PREBAKE_TAR
             if ([string]::IsNullOrWhiteSpace($prebakeTar)) {
-                $prebakeTar = Join-Path $PSScriptRoot "../mixdog-prebake/mixdog-core-prebake.tar.gz"
+                $prebakeTar = Join-Path $PSScriptRoot "../cactuscode-prebake/cactuscode-core-prebake.tar.gz"
             }
             $prebakeDirectory = [IO.Path]::GetDirectoryName([IO.Path]::GetFullPath($prebakeTar))
-            if ((Test-Path -LiteralPath (Join-Path $prebakeDirectory "mixdog-core-prebake.tar.zst")) -and
+            if ((Test-Path -LiteralPath (Join-Path $prebakeDirectory "cactuscode-core-prebake.tar.zst")) -and
                 (Test-Path -LiteralPath (Join-Path $prebakeDirectory "zstd-amd64"))) {
                 $prebakeComposePath = Join-Path $harnessSnapshotRoot "prebake-cache.json"
                 & python -m harness.prebake_cache --directory $prebakeDirectory --output $prebakeComposePath
@@ -274,7 +274,7 @@ try {
     $harborArgs = @(
         "run",
         "-d", "terminal-bench/terminal-bench-2-1",
-        "--agent-import-path", "harness.mixdog_agent:MixdogAgent",
+        "--agent-import-path", "harness.cactuscode_agent:CactusCodeAgent",
         "-o", $JobsDir,
         "-n", $Concurrent,
         "-k", $Attempts,
@@ -370,9 +370,9 @@ try {
     }
 }
 finally {
-    Remove-Item Env:MIXDOG_TB_SRC_SNAPSHOT -ErrorAction SilentlyContinue
-    Remove-Item Env:MIXDOG_TB_HARNESS_SNAPSHOT -ErrorAction SilentlyContinue
-    Remove-Item Env:MIXDOG_TB_HARNESS_SNAPSHOT_MANIFEST -ErrorAction SilentlyContinue
+    Remove-Item Env:CACTUSCODE_TB_SRC_SNAPSHOT -ErrorAction SilentlyContinue
+    Remove-Item Env:CACTUSCODE_TB_HARNESS_SNAPSHOT -ErrorAction SilentlyContinue
+    Remove-Item Env:CACTUSCODE_TB_HARNESS_SNAPSHOT_MANIFEST -ErrorAction SilentlyContinue
     if (Test-Path -LiteralPath $snapshotRoot) {
         Remove-Item -LiteralPath $snapshotRoot -Recurse -Force
     }

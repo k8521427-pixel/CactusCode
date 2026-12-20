@@ -1,7 +1,7 @@
 /**
  * TypeScript mirror of the secure-desktop IPC wire contract. Kept in lock-step
- * with `native/mixdog-secure-desktop/src/protocol.rs` and documented in
- * `native/mixdog-secure-desktop/docs/ipc-spec.md`. Pure (no Electron/Node I/O)
+ * with `native/cactuscode-secure-desktop/src/protocol.rs` and documented in
+ * `native/cactuscode-secure-desktop/docs/ipc-spec.md`. Pure (no Electron/Node I/O)
  * so it can be unit-tested directly.
  *
  * Frame layout:

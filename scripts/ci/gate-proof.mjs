@@ -12,7 +12,7 @@
 //      exactly what its writer makes of the base's copy (the version of the packages and of the lock entries those writers
 //      move, the release's heading under Unreleased dated by the base commit, or the Unreleased notes of a resumed version folded
 //      under its heading), no mode change, and `graph-manifest.json` exactly as graph-release.yml writes it for the published
-//      `graph-vX.Y.Z` release: that tag names a commit of this release whose `native/mixdog-graph` is the release commit's, and
+//      `graph-vX.Y.Z` release: that tag names a commit of this release whose `native/cactuscode-graph` is the release commit's, and
 //      each sha256 is the digest GitHub records for that release's asset. Runtime
 //      manifests (`runtime-manifest.json`, `voice-runtime-manifest.json`) swap live runtime binaries tested by `core-pg` / voice
 //      lanes and remain rejected so they still run the full gate.
@@ -37,9 +37,9 @@ const APP_PACKAGES = ['package.json', 'apps/desktop/package.json', 'apps/relay/p
 const APP_LOCKS = ['package-lock.json', 'apps/desktop/package-lock.json', 'apps/relay/package-lock.json'];
 const CORE_MANIFEST = 'native/core/Cargo.toml';
 const CORE_LOCK = 'native/core/Cargo.lock';
-const GRAPH_CARGO = 'native/mixdog-graph/Cargo.toml';
-const GRAPH_MIRROR = 'native/core/crates/mixdog-graph/Cargo.toml';
-const GRAPH_LOCK = 'native/mixdog-graph/Cargo.lock';
+const GRAPH_CARGO = 'native/cactuscode-graph/Cargo.toml';
+const GRAPH_MIRROR = 'native/core/crates/cactuscode-graph/Cargo.toml';
+const GRAPH_LOCK = 'native/cactuscode-graph/Cargo.lock';
 const VERSIONED = new Set([...APP_PACKAGES, ...APP_LOCKS, CORE_MANIFEST, CORE_LOCK, GRAPH_CARGO, GRAPH_MIRROR, GRAPH_LOCK]);
 const GRAPH_MANIFEST = 'src/runtime/agent/orchestrator/tools/graph-manifest.json';
 const STRICT = /^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/;
@@ -47,7 +47,7 @@ const WORKSPACE_VERSION = /(\[workspace\.package\][\s\S]*?^\s*version\s*=\s*")([
 const PACKAGE_VERSION = /(^version\s*=\s*")([^"]+)(")/m;
 const LOCK_ENTRY = /(\[\[package\]\]\r?\nname = "([^"]+)"\r?\nversion = ")([^"]+)("\r?\n)(?!source = )/g;
 const CHANGELOG = /^(?:CHANGELOG\.md|changelog\/[^/]+\.md)$/;
-const GRAPH_SOURCE = 'native/mixdog-graph';
+const GRAPH_SOURCE = 'native/cactuscode-graph';
 // The JSON writers are compared by value; their text may change on the version lines alone.
 const JSON_VERSION_LINE = /^\s*"version": "\d+\.\d+\.\d+",?$/;
 
@@ -68,7 +68,7 @@ function stampJson(text, to, lock) {
 /** A Cargo.lock as the writers leave it: every workspace entry (no `source`) of the app's old version, and the graph tool's own. */
 function stampLock(text, app, graph) {
   return text.replace(LOCK_ENTRY, (whole, head, name, version, tail) => {
-    if (graph && name === 'mixdog-graph') return `${head}${graph.to}${tail}`;
+    if (graph && name === 'cactuscode-graph') return `${head}${graph.to}${tail}`;
     if (app && version === app.coreFrom) return `${head}${app.to}${tail}`;
     return whole;
   });
@@ -106,7 +106,7 @@ function stampChangelog(text, version, date) {
 /**
  * graph-release.yml's manifest for the published release of `version`, from the base's: the same platforms and files, under
  * that release's tag, with the digests GitHub records for its assets. The release must be built from this release's graph
- * source: its tag names a commit of the release's chain whose `native/mixdog-graph` tree is the release commit's.
+ * source: its tag names a commit of the release's chain whose `native/cactuscode-graph` tree is the release commit's.
  */
 function stampGraphManifest(base, version, { graphRelease, chain, tree }) {
   const tag = `graph-v${version}`;

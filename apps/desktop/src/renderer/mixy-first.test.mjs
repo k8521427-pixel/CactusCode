@@ -77,7 +77,7 @@ function mount(t, { created, name = '', failedStatusReads = 0, failBodyRead = fa
   core.publishSection('workflows', []);
   core.publishSection('webSearch', {});
   core.publishSection('providerSetup', null);
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     sections: core.sections,
     listProviderModels: async () => MODELS,
     listProjects: async () => [{ path: 'C:/work' }, { path: 'C:/docs' }],
@@ -460,15 +460,15 @@ test('a created representative greets once with the welcome guide', async (t) =>
   const [, sessionId, kickoff, options] = greetings[0];
   assert.equal(sessionId, 'sess_home_lead');
   assert.deepEqual(options, { kickoff: true });
-  assert.match(kickoff, /^\[mixdog-runtime\] The user just created you as their primary agent named "Navi"/);
-  assert.match(kickoff, /Mixdog에 오신 걸 환영합니다/);
+  assert.match(kickoff, /^\[cactuscode-runtime\] The user just created you as their primary agent named "Navi"/);
+  assert.match(kickoff, /CactusCode에 오신 걸 환영합니다/);
   assert.match(kickoff, /하나씩 안내하겠습니다/);
   assert.match(kickoff, /setup-guide skill/);
   assert.match(kickoff, /필수 기능인데 설치할까요\?/);
   // The facts block: what is already set up, so the guide skips it.
   assert.match(kickoff, /Setup state \(facts from the app\):\n- Model provider: not connected\n- Projects added: 2\n/);
   assert.match(kickoff, /- Other agents: 0/);
-  assert.doesNotMatch(kickoff, /mixdog:suggestions/);
+  assert.doesNotMatch(kickoff, /cactuscode:suggestions/);
   assert.ok(
     opened.some(([id, title]) => id === 'sess_home_lead' && title === 'Navi'),
     'the thread opens as Navi'

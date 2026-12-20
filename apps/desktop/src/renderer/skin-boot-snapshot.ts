@@ -1,21 +1,21 @@
 // One localStorage record, replayed by public/boot.js (generated from scripts/i18n/boot.template.js):
 // { v, sig, inputs, themeId, skin, userTheme }.
-//  - sig: window.mixdogBootSig, a hash of this build's chunk list; another
+//  - sig: window.cactuscodeBootSig, a hash of this build's chunk list; another
 //    build (an update changes the picture URL) ignores the record.
-//  - inputs: window.mixdogThemeInputs(), what boot resolves the light/dark
+//  - inputs: window.cactuscodeThemeInputs(), what boot resolves the light/dark
 //    mode from; when it differs the recorded vars were computed for another
 //    appearance and the record is ignored.
-//  - skin: the data-mixdog-skin* attributes, the --mx-skin-* inline values
+//  - skin: the data-cactuscode-skin* attributes, the --mx-skin-* inline values
 //    and the picture (a built-in's URL, or the key the custom picture is
 //    already stored under; it is never copied here).
 //  - userTheme: the active theme's id and the injected style sheet's text.
 import { safeLocalStorage } from './local-storage';
 
-const SKIN_BOOT_KEY = 'mixdog.desktop.skin-boot.v1';
+const SKIN_BOOT_KEY = 'cactuscode.desktop.skin-boot.v1';
 /** desktop-skin.ts's key of the custom picture (a data URL, too large to copy). */
-const SKIN_BOOT_CUSTOM_IMAGE_KEY = 'mixdog.desktop.skin-custom-image.v1';
-const USER_THEME_STYLE_ID = 'mixdog-user-theme';
-const SKIN_ATTRIBUTES = ['data-mixdog-skin', 'data-mixdog-skin-plate', 'data-mixdog-skin-photo'];
+const SKIN_BOOT_CUSTOM_IMAGE_KEY = 'cactuscode.desktop.skin-custom-image.v1';
+const USER_THEME_STYLE_ID = 'cactuscode-user-theme';
+const SKIN_ATTRIBUTES = ['data-cactuscode-skin', 'data-cactuscode-skin-plate', 'data-cactuscode-skin-photo'];
 const IMAGE_VAR = '--mx-skin-image';
 
 type BootSkin = {
@@ -33,7 +33,7 @@ type SkinBootSnapshot = {
   userTheme: BootUserTheme | null;
 };
 
-type BootHost = Window & { mixdogBootSig?: string; mixdogThemeInputs?: () => string };
+type BootHost = Window & { cactuscodeBootSig?: string; cactuscodeThemeInputs?: () => string };
 
 function read(): SkinBootSnapshot | null {
   try {
@@ -45,7 +45,7 @@ function read(): SkinBootSnapshot | null {
 }
 
 function skinSection(root: HTMLElement): BootSkin | null {
-  if (!root.dataset.mixdogSkin) return null;
+  if (!root.dataset.cactuscodeSkin) return null;
   const attributes: Record<string, string> = {};
   for (const name of SKIN_ATTRIBUTES) {
     const value = root.getAttribute(name);
@@ -68,11 +68,11 @@ function write(update: (current: SkinBootSnapshot) => SkinBootSnapshot): void {
   const store = safeLocalStorage();
   if (!store) return;
   const host = window as BootHost;
-  const themeId = document.documentElement.dataset.mixdogTheme;
+  const themeId = document.documentElement.dataset.cactuscodeTheme;
   const current = read() ?? { v: 1 as const, sig: '', inputs: '', themeId: '', skin: null, userTheme: null };
   const next = update(current);
-  next.sig = host.mixdogBootSig ?? '';
-  next.inputs = host.mixdogThemeInputs?.() ?? '';
+  next.sig = host.cactuscodeBootSig ?? '';
+  next.inputs = host.cactuscodeThemeInputs?.() ?? '';
   // Only the appearances boot can reproduce without the palette registry.
   if (themeId === 'basic' || themeId === 'light') next.themeId = themeId;
   try {
@@ -95,6 +95,6 @@ export function syncSkinBootSnapshot(): void {
 export function syncUserThemeBootSnapshot(): void {
   const root = document.documentElement;
   const css = document.getElementById(USER_THEME_STYLE_ID)?.textContent ?? '';
-  const id = root.dataset.mixdogUserTheme;
+  const id = root.dataset.cactuscodeUserTheme;
   write((current) => ({ ...current, userTheme: id && css ? { id, css } : null }));
 }

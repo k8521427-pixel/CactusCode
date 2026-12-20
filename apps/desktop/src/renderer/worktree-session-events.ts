@@ -1,7 +1,7 @@
 import { OPEN_TASK_SESSION_EVENT } from './agent-task-events';
 
 /** `detail: { projectPath, branch }`: handled in use-app-task-lifecycle.ts. */
-export const NEW_TASK_IN_WORKTREE_EVENT = 'mixdog:new-task-in-worktree';
+export const NEW_TASK_IN_WORKTREE_EVENT = 'cactuscode:new-task-in-worktree';
 
 export interface NewTaskInWorktreeDetail {
   projectPath: string;

@@ -194,13 +194,13 @@ const openedDetails = async (notice) => {
 test('the instructions pane tells a data folder the database cannot use once, with no Retry and no further read', async (t) => {
   const { reads, settle, pane } = await memoryEditor(t);
   const cause =
-    'PostgreSQL cannot use the folder C:/Users/x: move the Mixdog data folder to a path of letters your system code page can write.';
+    'PostgreSQL cannot use the folder C:/Users/x: move the CactusCode data folder to a path of letters your system code page can write.';
   await settle(({ reject }) => reject(refusedOverIpc(cause, 'MEMORY_RUNTIME_UNSUPPORTED_PATH')));
   const notice = pane().querySelector('.error-notice');
   assert.match(notice.textContent, /Memory cannot use its data folder\./);
   assert.match(
     notice.textContent,
-    /set MIXDOG_DATA_DIR to a folder elsewhere \(Mixdog then starts with empty memory; your memories stay in the old folder\), then restart Mixdog\./
+    /set CACTUSCODE_DATA_DIR to a folder elsewhere \(CactusCode then starts with empty memory; your memories stay in the old folder\), then restart CactusCode\./
   );
   assert.ok(!notice.textContent.includes(cause), 'the core text is not the body');
   assert.ok((await openedDetails(notice)).includes(cause));
@@ -244,8 +244,8 @@ function undoSnapshotFixture(t, initial = null, initialError = null) {
   const calls = [];
   let state = initial ? { ...initial } : null;
   let readError = initialError;
-  const previous = window.mixdogDesktop;
-  window.mixdogDesktop = {
+  const previous = window.cactuscodeDesktop;
+  window.cactuscodeDesktop = {
     invokeCapability: async ({ capability, args }) => {
       calls.push([capability, ...args]);
       if (capability === 'getProjectConnectors') return { value: [] };
@@ -276,7 +276,7 @@ function undoSnapshotFixture(t, initial = null, initialError = null) {
     },
   };
   t.after(() => {
-    window.mixdogDesktop = previous;
+    window.cactuscodeDesktop = previous;
   });
   return {
     calls,
@@ -497,8 +497,8 @@ test('switching projects while Undo snapshot confirmation is open aborts confirm
     ],
   ]);
   const calls = [];
-  const previous = window.mixdogDesktop;
-  window.mixdogDesktop = {
+  const previous = window.cactuscodeDesktop;
+  window.cactuscodeDesktop = {
     invokeCapability: async ({ capability, args }) => {
       calls.push([capability, ...args]);
       if (capability === 'getProjectConnectors') return { value: [] };
@@ -510,7 +510,7 @@ test('switching projects while Undo snapshot confirmation is open aborts confirm
     },
   };
   t.after(() => {
-    window.mixdogDesktop = previous;
+    window.cactuscodeDesktop = previous;
   });
 
   const prompts = [];
@@ -704,8 +704,8 @@ test('failed Undo snapshot clear refreshes usage while preserving the error stat
   };
   const calls = [];
   let pendingClear = null;
-  const previous = window.mixdogDesktop;
-  window.mixdogDesktop = {
+  const previous = window.cactuscodeDesktop;
+  window.cactuscodeDesktop = {
     invokeCapability: async ({ capability, args }) => {
       calls.push([capability, ...args]);
       if (capability === 'getProjectConnectors') return { value: [] };
@@ -719,7 +719,7 @@ test('failed Undo snapshot clear refreshes usage while preserving the error stat
     },
   };
   t.after(() => {
-    window.mixdogDesktop = previous;
+    window.cactuscodeDesktop = previous;
   });
   overrideConfirmAction(() => true);
   t.after(() => overrideConfirmAction(null));
@@ -778,8 +778,8 @@ test('failed Undo snapshot clear preserves the clear error even when the follow-
   const projectPath = '/work/repo/apps/web';
   const scopedProjects = [{ path: projectPath, name: 'web', alias: '' }];
   let readCount = 0;
-  const previous = window.mixdogDesktop;
-  window.mixdogDesktop = {
+  const previous = window.cactuscodeDesktop;
+  window.cactuscodeDesktop = {
     invokeCapability: async ({ capability }) => {
       if (capability === 'getProjectConnectors') return { value: [] };
       if (capability === 'getProjectUndoSnapshots') {
@@ -805,7 +805,7 @@ test('failed Undo snapshot clear preserves the clear error even when the follow-
     },
   };
   t.after(() => {
-    window.mixdogDesktop = previous;
+    window.cactuscodeDesktop = previous;
   });
   overrideConfirmAction(() => true);
   t.after(() => overrideConfirmAction(null));

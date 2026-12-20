@@ -1,0 +1,41 @@
+[package]
+name = "cactuscode-pdf"
+version = "0.0.0"
+edition.workspace = true
+publish.workspace = true
+description = "PDF reader of the read path: structure (lexer, parser, xref with repair), document and page tree, codecs wired in, following pdf.js 6.4.299"
+autotests = false
+
+[lints]
+workspace = true
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+
+[dependencies]
+cactuscode-js = { workspace = true }
+brotli = { workspace = true }
+cactuscode-fonts = { workspace = true }
+cactuscode-fsio = { workspace = true }
+url = { workspace = true }
+flate2 = { workspace = true }
+cactuscode-pdf-codec = { workspace = true }
+tracing = { workspace = true }
+cactuscode-office-base = { workspace = true }
+cactuscode-raster = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+aes = { workspace = true }
+cactuscode-fsio = { workspace = true, features = ["elide-syncs"] }
+cactuscode-testkit = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+# Every workspace crate this crate's tests build, with its test-only features, so a test build has one feature set
+# whatever packages are selected (<build-tools>\unify-test-features.py).
+cactuscode-js = { workspace = true, features = ["prefilter-probe"] }
+cactuscode-rt = { workspace = true, features = ["test-support", "virtual-clock"] }
+cactuscode-image-egress = { workspace = true, features = ["test-support"] }
+cactuscode-imaging = { workspace = true, features = ["test-support"] }
+cactuscode-core-api = { workspace = true, features = ["mock"] }

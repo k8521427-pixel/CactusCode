@@ -186,7 +186,7 @@ test('a window destroyed before its queued update never touches its stale HWND',
 test('real Mica windows keep a native window procedure that answers deactivation as activation', {
   skip: process.platform !== 'win32',
 }, async () => {
-  const crate = join(import.meta.dirname, '..', '..', '..', '..', 'native', 'mixdog-window');
+  const crate = join(import.meta.dirname, '..', '..', '..', '..', 'native', 'cactuscode-window');
   // The crate's own linker setup (.cargo/config.toml) applies from its directory.
   execFileSync('cargo', ['build', '--locked', '--release'], { cwd: crate, stdio: 'ignore', windowsHide: true });
   const library = join(process.env.CARGO_TARGET_DIR || join(crate, 'target'), 'release', MICA_BUILD_FILE);

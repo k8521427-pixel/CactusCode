@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { buildAppWorkbenchCommands } from './app-workbench-commands.ts';
 
-// Command id → `mixdog:editor-action` detail, in palette order.
+// Command id → `cactuscode:editor-action` detail, in palette order.
 const EDITOR_ACTIONS = [
   ['editor.action.toggleWordWrap', 'editor.action.toggleWordWrap'],
   ['editor.action.revealDefinition', 'editor.action.revealDefinition'],
@@ -100,7 +100,7 @@ test('the command palette lists commands only in commands mode', () => {
 test('editor commands dispatch their editor action in palette order', () => {
   withWindow((target) => {
     const details = [];
-    target.addEventListener('mixdog:editor-action', (event) => details.push(event.detail));
+    target.addEventListener('cactuscode:editor-action', (event) => details.push(event.detail));
     const commands = buildCommands();
     const editorIds = new Set(EDITOR_ACTIONS.map(([id]) => id));
     assert.deepEqual(

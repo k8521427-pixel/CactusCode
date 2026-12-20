@@ -304,7 +304,7 @@ function keysOpen(card: HTMLElement, active: Element | null): boolean {
   return scope.contains(active) && !ownsItsKeys(active, scope);
 }
 
-const phoneSurface = () => document.documentElement.hasAttribute('data-mixdog-mobile-tabs');
+const phoneSurface = () => document.documentElement.hasAttribute('data-cactuscode-mobile-tabs');
 
 /** This conversation's composer field, when it held the caret as the card arrived. */
 function arrivalComposer(scope: Element | null, arrival: Element | null): HTMLElement | null {

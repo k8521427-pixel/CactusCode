@@ -13,7 +13,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
 
-public static class MixdogProgressDriver {
+public static class CactusCodeProgressDriver {
   public delegate bool EnumProc(IntPtr hwnd, IntPtr lParam);
 
   [StructLayout(LayoutKind.Sequential)]
@@ -57,48 +57,48 @@ $lastNorm = 0.0
 $display = 0.0
 
 for ($attempt = 0; $attempt -lt 200 -and $source -eq [IntPtr]::Zero; $attempt++) {
-    if (-not [MixdogProgressDriver]::IsWindow($installer) -or
-        -not [MixdogProgressDriver]::IsWindow($progress)) { exit }
-    $source = [MixdogProgressDriver]::FindProgress($installer, 1001)
+    if (-not [CactusCodeProgressDriver]::IsWindow($installer) -or
+        -not [CactusCodeProgressDriver]::IsWindow($progress)) { exit }
+    $source = [CactusCodeProgressDriver]::FindProgress($installer, 1001)
     if ($source -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 10 }
 }
 if ($source -eq [IntPtr]::Zero) { exit }
 
 # Match the final SpiderBanner bar before swapping controls.
-$rect = New-Object MixdogProgressDriver+RECT
-if (-not [MixdogProgressDriver]::GetWindowRect($source, [ref]$rect)) { exit }
-[void][MixdogProgressDriver]::MapWindowPoints([IntPtr]::Zero, $installer, [ref]$rect, 2)
+$rect = New-Object CactusCodeProgressDriver+RECT
+if (-not [CactusCodeProgressDriver]::GetWindowRect($source, [ref]$rect)) { exit }
+[void][CactusCodeProgressDriver]::MapWindowPoints([IntPtr]::Zero, $installer, [ref]$rect, 2)
 $width = $rect.Right - $rect.Left
 $height = $rect.Bottom - $rect.Top
-[void][MixdogProgressDriver]::SetWindowPos(
+[void][CactusCodeProgressDriver]::SetWindowPos(
     $progress, [IntPtr]::Zero, $rect.Left, $rect.Top, $width, $height, 0x0010)
 
 # Seed only the source baseline. The installer is still fully transparent, so
 # reveal the replacement at a true 0% and let it catch up smoothly.
-$position = [MixdogProgressDriver]::SendMessage($source, 0x0408, [IntPtr]::Zero, [IntPtr]::Zero).ToInt64()
-$low = [MixdogProgressDriver]::SendMessage($source, 0x0407, [IntPtr]1, [IntPtr]::Zero).ToInt64()
-$high = [MixdogProgressDriver]::SendMessage($source, 0x0407, [IntPtr]::Zero, [IntPtr]::Zero).ToInt64()
+$position = [CactusCodeProgressDriver]::SendMessage($source, 0x0408, [IntPtr]::Zero, [IntPtr]::Zero).ToInt64()
+$low = [CactusCodeProgressDriver]::SendMessage($source, 0x0407, [IntPtr]1, [IntPtr]::Zero).ToInt64()
+$high = [CactusCodeProgressDriver]::SendMessage($source, 0x0407, [IntPtr]::Zero, [IntPtr]::Zero).ToInt64()
 $span = $high - $low
 if ($span -gt 0) {
     $lastNorm = [Math]::Min(1.0, [Math]::Max(0.0, ($position - $low) / $span))
 }
-[void][MixdogProgressDriver]::SetWindowPos(
+[void][CactusCodeProgressDriver]::SetWindowPos(
     $source, [IntPtr]::Zero, -32000, -32000, 0, 0, 0x0015)
-[void][MixdogProgressDriver]::ShowWindow($progress, 4) # SW_SHOWNOACTIVATE
+[void][CactusCodeProgressDriver]::ShowWindow($progress, 4) # SW_SHOWNOACTIVATE
 
 # Reveal only the final centred 387x156 shell with its aligned 0% bar.
-[void][MixdogProgressDriver]::SetLayeredWindowAttributes($installer, 0, 255, 2)
-$extendedStyle = [MixdogProgressDriver]::GetWindowLong($installer, -20)
-[void][MixdogProgressDriver]::SetWindowLong($installer, -20, ($extendedStyle -band (-bnot 0x00080000)))
-[void][MixdogProgressDriver]::ShowWindow($installer, 4)
+[void][CactusCodeProgressDriver]::SetLayeredWindowAttributes($installer, 0, 255, 2)
+$extendedStyle = [CactusCodeProgressDriver]::GetWindowLong($installer, -20)
+[void][CactusCodeProgressDriver]::SetWindowLong($installer, -20, ($extendedStyle -band (-bnot 0x00080000)))
+[void][CactusCodeProgressDriver]::ShowWindow($installer, 4)
 Start-Sleep -Milliseconds 120
 
-while ([MixdogProgressDriver]::IsWindow($installer) -and
-    [MixdogProgressDriver]::IsWindow($progress) -and
-    [MixdogProgressDriver]::GetProp($progress, 'MixdogProgressComplete') -eq [IntPtr]::Zero) {
-    $position = [MixdogProgressDriver]::SendMessage($source, 0x0408, [IntPtr]::Zero, [IntPtr]::Zero).ToInt64()
-    $low = [MixdogProgressDriver]::SendMessage($source, 0x0407, [IntPtr]1, [IntPtr]::Zero).ToInt64()
-    $high = [MixdogProgressDriver]::SendMessage($source, 0x0407, [IntPtr]::Zero, [IntPtr]::Zero).ToInt64()
+while ([CactusCodeProgressDriver]::IsWindow($installer) -and
+    [CactusCodeProgressDriver]::IsWindow($progress) -and
+    [CactusCodeProgressDriver]::GetProp($progress, 'CactusCodeProgressComplete') -eq [IntPtr]::Zero) {
+    $position = [CactusCodeProgressDriver]::SendMessage($source, 0x0408, [IntPtr]::Zero, [IntPtr]::Zero).ToInt64()
+    $low = [CactusCodeProgressDriver]::SendMessage($source, 0x0407, [IntPtr]1, [IntPtr]::Zero).ToInt64()
+    $high = [CactusCodeProgressDriver]::SendMessage($source, 0x0407, [IntPtr]::Zero, [IntPtr]::Zero).ToInt64()
     $span = $high - $low
     $norm = if ($span -gt 0) {
         [Math]::Min(1.0, [Math]::Max(0.0, ($position - $low) / $span))
@@ -120,7 +120,7 @@ while ([MixdogProgressDriver]::IsWindow($installer) -and
     }
     if ($target -gt $display) {
         $display = [Math]::Min($target, $display + 0.025)
-        [void][MixdogProgressDriver]::SendMessage(
+        [void][CactusCodeProgressDriver]::SendMessage(
             $progress, 0x0402, [IntPtr]([int]($display * 1000)), [IntPtr]::Zero)
     }
     Start-Sleep -Milliseconds 25

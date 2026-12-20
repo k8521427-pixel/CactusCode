@@ -82,7 +82,7 @@ test('the live status line stays one row and never paints one item over the next
   timeout: 45_000,
   skip: headlessLinux && 'no display server for Electron',
 }, async (t) => {
-  const scratch = await mkdtemp(join(tmpdir(), 'mixdog-live-activity-layout-'));
+  const scratch = await mkdtemp(join(tmpdir(), 'cactuscode-live-activity-layout-'));
   try {
     const bundle = await build({
       stdin: { contents: PROBE, loader: 'tsx', resolveDir: rendererDir, sourcefile: 'live-activity-probe.tsx' },

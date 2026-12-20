@@ -5,7 +5,7 @@ import { errorMessage } from './editor-pane-session-errors';
 import { t } from './i18n';
 import { titleFromBranch } from './pull-requests-model';
 
-type PullRequestCreateHost = NonNullable<Window['mixdogDesktop']>;
+type PullRequestCreateHost = NonNullable<Window['cactuscodeDesktop']>;
 
 export function usePullRequestCreate({
   api,

@@ -4,7 +4,7 @@ import { relative } from 'node:path';
 const SLOW_HINT_MS = 10_000;
 const TOP = 8;
 // Where the runner (scripts/lib/run-node-tests.mjs) takes each file's time from, to balance queues on later runs.
-export const DURATIONS_ENV = 'MIXDOG_TEST_DURATIONS';
+export const DURATIONS_ENV = 'CACTUSCODE_TEST_DURATIONS';
 
 // Each test file runs in its own process; its top-level tests arrive as
 // nesting-0 events tagged with the file, so a file's time is the sum of its

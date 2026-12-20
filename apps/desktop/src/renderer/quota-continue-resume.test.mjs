@@ -33,7 +33,7 @@ test('a desktop reservation keeps the original quota countdown and leaves an unk
 
 test('phone quota actions distinguish reset time, the actual reservation and a usable model', async (t) => {
   const { document, host, waiting, render } = quotaReservation(t);
-  document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+  document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
   const check = (heading, label, pressed) => {
     const section = banner(document);
     const button = section.querySelector('button');
@@ -377,7 +377,7 @@ test('a pinned account’s own stop is escaped by changing or clearing the pin o
   await render('acct-a', unpinned);
   assert.equal(banner(document).querySelector('button'), null);
 
-  document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+  document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
   await render('acct-a', pinnedStop({ kind: 'pinnedLimit' }));
   assert.equal(banner(document).querySelector('.composer-quota-card-title').textContent, 'Account changed');
   assert.equal(banner(document).querySelector('button').textContent, 'Resume now');
@@ -433,7 +433,7 @@ test('a usable route offers one-click immediate resume even with a timed reserva
 test('a refused immediate resume reports an actionable error instead of silently doing nothing', async (t) => {
   const { root, document } = mount(t);
   quotaHost(document);
-  document.defaultView.mixdogDesktop.invokeCapability = async () => ({ value: false });
+  document.defaultView.cactuscodeDesktop.invokeCapability = async () => ({ value: false });
   const errors = [];
   await act(async () => {
     root.render(
@@ -466,7 +466,7 @@ test('an explicit whole carry refuses a chat the target model cannot hold; /inhe
   const { document } = mount(t);
   const seen = [];
   document.defaultView.addEventListener(DESKTOP_TOAST_EVENT, (event) => seen.push(event.detail));
-  document.defaultView.mixdogDesktop = {
+  document.defaultView.cactuscodeDesktop = {
     invokeCapability: async () => ({
       value: { known: true, fits: false, willCompact: true, used: 900, limit: 100, percent: 900 },
     }),

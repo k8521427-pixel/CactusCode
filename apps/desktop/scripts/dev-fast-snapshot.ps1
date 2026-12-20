@@ -30,7 +30,7 @@ param(
     # Visualize, phone screens) ends with it.
     [switch]$AcceptInterruptedHosts,
     [switch]$KeepDaemon,
-    # A mixdogd built ahead and stamped (dev-fast-direct.mjs --action=stamp-core-binary): cargo is not run.
+    # A cactusd built ahead and stamped (dev-fast-direct.mjs --action=stamp-core-binary): cargo is not run.
     [string]$CoreBinary = '',
     # Everything up to the swap; the detached worker is not started and the install is not touched.
     [switch]$StopBeforeSwap,
@@ -48,9 +48,9 @@ param(
     # Deploy HEAD as committed: uncommitted and untracked changes (another
     # session's work in progress) stay out of the snapshot.
     [switch]$CommittedOnly,
-    # Clear the per-user MIXDOG_RELAY_URL environment variable so the installed app returns to the production relay.
+    # Clear the per-user CACTUSCODE_RELAY_URL environment variable so the installed app returns to the production relay.
     [switch]$UseProductionRelay,
-    [string]$InstallDir = (Join-Path $env:LOCALAPPDATA 'Programs\mixdog-desktop')
+    [string]$InstallDir = (Join-Path $env:LOCALAPPDATA 'Programs\cactuscode-desktop')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -68,9 +68,9 @@ $deployId = [guid]::NewGuid().ToString('N')
 # still honours.
 $snapshotRoot = Join-Path $env:TEMP ("mxsnap-" + $deployId.Substring(0, 8))
 $snapshotClaim = "$snapshotRoot.deploy.json"
-$deployStartedAtUtc = if ($env:MIXDOG_FASTDIRECT_STARTED_AT) {
+$deployStartedAtUtc = if ($env:CACTUSCODE_FASTDIRECT_STARTED_AT) {
     [DateTimeOffset]::Parse(
-        [string]$env:MIXDOG_FASTDIRECT_STARTED_AT,
+        [string]$env:CACTUSCODE_FASTDIRECT_STARTED_AT,
         [Globalization.CultureInfo]::InvariantCulture,
         [Globalization.DateTimeStyles]::RoundtripKind
     ).UtcDateTime
@@ -90,10 +90,10 @@ function Save-Timing {
 }
 
 function Resolve-CargoGate {
-    if ($env:MIXDOG_CARGO_GATE) { return $env:MIXDOG_CARGO_GATE }
+    if ($env:CACTUSCODE_CARGO_GATE) { return $env:CACTUSCODE_CARGO_GATE }
     # A build drive apart from the system drive comes first.
     foreach ($drive in ([IO.DriveInfo]::GetDrives() | Where-Object DriveType -eq 'Fixed' | ForEach-Object Name | Sort-Object -Descending)) {
-        $candidate = Join-Path $drive 'mixdog-build\tools\cargo-gate.ps1'
+        $candidate = Join-Path $drive 'cactuscode-build\tools\cargo-gate.ps1'
         if (Test-Path -LiteralPath $candidate -PathType Leaf) { return $candidate }
     }
     return ''
@@ -123,7 +123,7 @@ function Start-EarlyCoreBuild {
             '-NoLogo', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
             '-File', "`"$(Join-Path $PSScriptRoot 'deploy-core-build.ps1')`"",
             '-Repo', "`"$repoRoot`"", '-Commit', $Commit, '-ResultPath', "`"$resultPath`"", '-LogPath', "`"$logPath`"",
-            '-CargoGate', "`"$cargoGate`"", '-InstalledCore', "`"$(Join-Path $InstallDir 'resources\core\mixdogd.exe')`""
+            '-CargoGate', "`"$cargoGate`"", '-InstalledCore', "`"$(Join-Path $InstallDir 'resources\core\cactusd.exe')`""
         ) `
         -WindowStyle Hidden -PassThru
     return [pscustomobject]@{
@@ -426,7 +426,7 @@ if ($CleanupOnly) {
 $planPath = Join-Path $desktopDir '.cache\dev-fast-direct-plan.json'
 $statePath = Join-Path $desktopDir '.cache\dev-fast-direct-state.json'
 $artifactDir = Join-Path $desktopDir '.cache\dev-fast-direct-artifact'
-$resolvedReceiptPath = if ($ReceiptPath) { $ReceiptPath } else { Join-Path $env:USERPROFILE '.mixdog\data\dev-fast-deploy.json' }
+$resolvedReceiptPath = if ($ReceiptPath) { $ReceiptPath } else { Join-Path $env:USERPROFILE '.cactuscode\data\dev-fast-deploy.json' }
 $earlyCoreBuild = $null
 $handedOff = $false
 $failure = $null
@@ -484,7 +484,7 @@ try {
         $stepTimer = [Diagnostics.Stopwatch]::StartNew()
         try {
             # `native` whole: the core reads the vendored crates of native/core and the crates beside it
-            # (mixdog-spawn, mixdog-graph, mixdog-patch, mixdog-secure-desktop; its dep-info names them), and the
+            # (cactuscode-spawn, cactuscode-graph, cactuscode-patch, cactuscode-secure-desktop; its dep-info names them), and the
             # commit is what the core is built from.
             $snapshotPaths = @(
                 '.npmignore', 'package.json', 'package-lock.json', 'README.md', 'NOTICE.md',
@@ -578,8 +578,8 @@ try {
         if ($LASTEXITCODE -ne 0) { throw "git worktree add exited with $LASTEXITCODE" }
         $sparsePaths = @(
             'apps/desktop', 'src', 'scripts', 'bin',
-            'native/mixdog-browser-import', 'native/mixdog-computer',
-            'native/mixdog-main-native', 'native/mixdog-secure-desktop', 'native/mixdog-window',
+            'native/cactuscode-browser-import', 'native/cactuscode-computer',
+            'native/cactuscode-main-native', 'native/cactuscode-secure-desktop', 'native/cactuscode-window',
             'packages', 'LICENSES', 'changelog'
         )
         if ($PrepareOnly) {
@@ -753,17 +753,17 @@ try {
         )
     }
     if ($StopBeforeSwap) { $arguments += '-StopBeforeSwap' }
-    $env:MIXDOG_FASTDIRECT_STARTED_AT = $deployStartedAtUtc.ToString('o')
+    $env:CACTUSCODE_FASTDIRECT_STARTED_AT = $deployStartedAtUtc.ToString('o')
     # All but the capture's path lists, which can outgrow an environment variable (32,767 characters): the receipt holds
     # them from snapshot-ready on, and a receipt write keeps the snapshot keys it does not send (deploy-receipt.mjs).
     $deployTimings = [ordered]@{}
     foreach ($key in $timings.Keys) { if ($key -ne 'capture') { $deployTimings[$key] = $timings[$key] } }
-    $env:MIXDOG_FASTDIRECT_SNAPSHOT_TIMINGS = ($deployTimings | ConvertTo-Json -Compress)
-    $env:MIXDOG_RUNTIME_DEPENDENCY_CACHE = Join-Path $realDesktopCache 'runtime-dependencies\win32-x64'
-    $env:MIXDOG_RUNTIME_NPM_CACHE = Join-Path $realDesktopCache 'runtime-npm-cache'
+    $env:CACTUSCODE_FASTDIRECT_SNAPSHOT_TIMINGS = ($deployTimings | ConvertTo-Json -Compress)
+    $env:CACTUSCODE_RUNTIME_DEPENDENCY_CACHE = Join-Path $realDesktopCache 'runtime-dependencies\win32-x64'
+    $env:CACTUSCODE_RUNTIME_NPM_CACHE = Join-Path $realDesktopCache 'runtime-npm-cache'
     # The snapshot is a detached commit whose parent is this checkout's HEAD, so
     # the deploy checks this checkout's branch against its upstream.
-    $env:MIXDOG_FASTDIRECT_SOURCE_ROOT = [string]$repoRoot
+    $env:CACTUSCODE_FASTDIRECT_SOURCE_ROOT = [string]$repoRoot
     if (-not $StopBeforeSwap) {
         Update-SnapshotReceipt -Path $receiptPath -Status 'snapshot-ready'
     }

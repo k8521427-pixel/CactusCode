@@ -10,7 +10,7 @@ import { connect, createServer } from 'node:net';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 
-export const BROWSER_POOL_ENV = 'MIXDOG_TEST_BROWSER_POOL';
+export const BROWSER_POOL_ENV = 'CACTUSCODE_TEST_BROWSER_POOL';
 const DEFAULT_LAUNCH_TIMEOUT_MS = 30_000;
 
 // The launch options a pooled browser is started with; a launch asking for another option starts its own browser.

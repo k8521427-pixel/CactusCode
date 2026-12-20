@@ -11,7 +11,7 @@ const REWIND_TARGETS = 20;
 /** The prompts the session can be rewound to, oldest → newest, read from its stored history (`thread/rewindTargets/list`):
  *  every prompt counts, wherever the window of rows held is. Undefined when the host cannot list them. */
 async function storedRewindTargets(sessionId: string): Promise<Array<{ id: string; text: string }> | undefined> {
-  const list = window.mixdogDesktop?.listRewindTargets;
+  const list = window.cactuscodeDesktop?.listRewindTargets;
   if (!sessionId || !list) return undefined;
   const { data } = await list(sessionId, { limit: REWIND_TARGETS });
   return data
@@ -46,7 +46,7 @@ export function useComposerMessageSelector({
   // history is asked whether it holds one the rows do not (again whenever the held rows lose their last prompt).
   const listedNone = listed.length === 0;
   useEffect(() => {
-    if (!sessionId || !listedNone || !window.mixdogDesktop?.listRewindTargets) return;
+    if (!sessionId || !listedNone || !window.cactuscodeDesktop?.listRewindTargets) return;
     let live = true;
     void storedRewindTargets(sessionId)
       .catch(() => undefined)
@@ -59,7 +59,7 @@ export function useComposerMessageSelector({
   }, [sessionId, listedNone]);
   const hasTargets = !listedNone || Boolean(stored && stored.sessionId === sessionId && stored.rows.length > 0);
   // With nothing to clear, Esc-Esc may still ask the stored history.
-  const canList = Boolean(sessionId && window.mixdogDesktop?.listRewindTargets);
+  const canList = Boolean(sessionId && window.cactuscodeDesktop?.listRewindTargets);
   useMobileBack(open, () => setOpen(false));
   // biome-ignore lint/correctness/useExhaustiveDependencies: index is the trigger that re-scrolls the selected option into view
   useEffect(() => {
@@ -75,7 +75,7 @@ export function useComposerMessageSelector({
   };
   const openSelector = () => {
     const asked = ++opening.current;
-    if (!sessionId || !window.mixdogDesktop?.listRewindTargets) {
+    if (!sessionId || !window.cactuscodeDesktop?.listRewindTargets) {
       show(listed);
       return;
     }

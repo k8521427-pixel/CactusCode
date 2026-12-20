@@ -552,7 +552,7 @@ test('a long outcome gives way inside the row instead of pushing the chevron out
       .map((path) => readFileSync(new URL(path, import.meta.url), 'utf8'))
       .join('\n');
     document.head.append(style);
-    document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+    document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
     const row = present({
       id: 'e',
       name: 'edit',

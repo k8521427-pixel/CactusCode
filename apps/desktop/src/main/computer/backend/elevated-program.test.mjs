@@ -12,7 +12,7 @@ import {
   elevatedProgramInvocation,
 } from './elevated-program.ts';
 import { powershellHostProgram } from './program.ts';
-import { MIXDOG_HOST_CSHARP } from './native-source.ts';
+import { CACTUSCODE_HOST_CSHARP } from './native-source.ts';
 import { createHash } from 'node:crypto';
 
 const exec = promisify(execFile);
@@ -20,7 +20,7 @@ const exec = promisify(execFile);
 test('elevated cleanup extracts authenticated literal native source without executing the host', {
   skip: process.platform !== 'win32' && 'Windows only',
 }, async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-owned-source-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-owned-source-'));
   try {
     await writeFile(join(directory, 'host.ps1'), powershellHostProgram());
     const script = `
@@ -31,9 +31,9 @@ $sha = [Security.Cryptography.SHA256]::Create()
 try { [Console]::WriteLine(([BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($source.Trim())))).Replace('-','').ToLowerInvariant()) }
 finally { $sha.Dispose() }
 foreach ($bad in @(
-  '$MixdogHostSource = (throw "must not run")',
-  '$MixdogHostSource = "first"; $MixdogHostSource = "second"',
-  '$MixdogHostSource = "$env:PATH"')) {
+  '$CactusCodeHostSource = (throw "must not run")',
+  '$CactusCodeHostSource = "first"; $CactusCodeHostSource = "second"',
+  '$CactusCodeHostSource = "$env:PATH"')) {
   $rejected = $false
   try { Read-OwnedInputSource ([Text.Encoding]::UTF8.GetBytes($bad)) | Out-Null }
   catch { $rejected = $true }
@@ -49,7 +49,7 @@ foreach ($bad in @(
         env: { ...process.env, AUDIT_DIRECTORY: directory },
       }
     );
-    assert.equal(stdout.trim(), createHash('sha256').update(MIXDOG_HOST_CSHARP.trim()).digest('hex'));
+    assert.equal(stdout.trim(), createHash('sha256').update(CACTUSCODE_HOST_CSHARP.trim()).digest('hex'));
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
@@ -80,9 +80,9 @@ $errors = $null
   [ref]$tokens, [ref]$errors)
 if ($errors.Count) { throw ($errors | Out-String) }
 ${ELEVATED_SUPERVISION}
-$env:MIXDOG_ELEVATED_PARENT_PID = [string]$PID
-$env:MIXDOG_ELEVATED_PARENT_TICKS = [string]([Diagnostics.Process]::GetCurrentProcess().StartTime.ToUniversalTime().Ticks)
-$parentTicks = $env:MIXDOG_ELEVATED_PARENT_TICKS
+$env:CACTUSCODE_ELEVATED_PARENT_PID = [string]$PID
+$env:CACTUSCODE_ELEVATED_PARENT_TICKS = [string]([Diagnostics.Process]::GetCurrentProcess().StartTime.ToUniversalTime().Ticks)
+$parentTicks = $env:CACTUSCODE_ELEVATED_PARENT_TICKS
 $token = 'test-token'
 $responsePath = Join-Path $env:AUDIT_DIRECTORY 'receipt'
 $releaseInput = { $script:released = $true }
@@ -90,10 +90,10 @@ $results = @()
 foreach ($mode in @('cancel','deadline','parent','success')) {
   $cancelPath = Join-Path $env:AUDIT_DIRECTORY $mode
   $deadline = [DateTime]::UtcNow.AddSeconds(10)
-  $env:MIXDOG_ELEVATED_PARENT_TICKS = $parentTicks
+  $env:CACTUSCODE_ELEVATED_PARENT_TICKS = $parentTicks
   if ($mode -eq 'cancel') { [IO.File]::WriteAllText($cancelPath, 'cancel') }
   if ($mode -eq 'deadline') { $deadline = [DateTime]::UtcNow.AddSeconds(-1) }
-  if ($mode -eq 'parent') { $env:MIXDOG_ELEVATED_PARENT_TICKS = '1' }
+  if ($mode -eq 'parent') { $env:CACTUSCODE_ELEVATED_PARENT_TICKS = '1' }
   $start = New-Object Diagnostics.ProcessStartInfo
   $start.FileName = $env:AUDIT_NODE
   $start.Arguments = if ($mode -eq 'success') { '-e "process.exit(0)"' } else { '-e "setTimeout(()=>{},30000)"' }
@@ -120,7 +120,7 @@ $results | ConvertTo-Json -Compress
 let supervisorResults;
 function runSupervisor() {
   supervisorResults ??= (async () => {
-    const directory = await mkdtemp(join(tmpdir(), 'mixdog-supervisor-'));
+    const directory = await mkdtemp(join(tmpdir(), 'cactuscode-supervisor-'));
     try {
       const { stdout } = await exec(
         'powershell.exe',

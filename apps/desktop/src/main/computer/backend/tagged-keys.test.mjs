@@ -5,16 +5,16 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { promisify } from 'node:util';
 import test from 'node:test';
-import { MIXDOG_HOST_CSHARP } from './native-source.ts';
+import { CACTUSCODE_HOST_CSHARP } from './native-source.ts';
 
 test('tagged key streams preserve grouping, repeats and literal escapes; invalid streams emit nothing; release survives interruption', {
   skip: process.platform !== 'win32' && 'Windows only',
 }, async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-tagged-keys-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-tagged-keys-'));
   try {
     await writeFile(
       join(directory, 'native.cs'),
-      MIXDOG_HOST_CSHARP +
+      CACTUSCODE_HOST_CSHARP +
         `
 public class FakeKeySink : IMixKeySink {
   public string Events = "";

@@ -15,7 +15,7 @@ export type LinkOpenContext = {
   external?: boolean;
   /** The clicked address. A remote http(s) page defaults to the system
    *  browser, which holds the user's sign-ins; the pane has none. Loopback
-   *  addresses and every other scheme (file:, Mixdog's media/preview
+   *  addresses and every other scheme (file:, CactusCode's media/preview
    *  schemes) stay in the pane. */
   url?: string;
 };

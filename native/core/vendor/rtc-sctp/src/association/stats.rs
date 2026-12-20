@@ -9,7 +9,7 @@ pub struct AssociationStats {
     n_retransmits: u64,
 }
 
-/// mixdog: what the sender's congestion control holds at one moment.
+/// cactuscode: what the sender's congestion control holds at one moment.
 #[derive(Default, Debug, Copy, Clone, PartialEq, Eq)]
 pub struct Congestion {
     /// Congestion window, bytes.
@@ -81,7 +81,7 @@ impl AssociationStats {
         self.n_fast_retrans
     }
 
-    /// mixdog: the number of DATA chunks sent again, by fast retransmission or after a T3-rtx
+    /// cactuscode: the number of DATA chunks sent again, by fast retransmission or after a T3-rtx
     /// timeout. Counted where `nsent` grows past one.
     pub fn get_num_retransmits(&self) -> u64 {
         self.n_retransmits

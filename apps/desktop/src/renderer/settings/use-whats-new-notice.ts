@@ -17,7 +17,7 @@ const loadWhatsNewDialog = (): Promise<WhatsNewDialogModule> => import('./whats-
 
 // Main keeps an update pending (bootContext.afterUpdate) on every launch until
 // told the notice was on screen, so a launch that failed to show it retries.
-const updatePending = () => window.mixdogDesktop?.bootContext?.afterUpdate === true;
+const updatePending = () => window.cactuscodeDesktop?.bootContext?.afterUpdate === true;
 
 function readWhatsNewStatus(version: string): WhatsNewStatus {
   // Phones and tablets never announce: the notes describe the PC app.
@@ -30,7 +30,7 @@ function readWhatsNewStatus(version: string): WhatsNewStatus {
 }
 
 function acknowledgeUpdate(version: string): void {
-  if (updatePending()) window.mixdogDesktop?.acknowledgeWhatsNew?.(version);
+  if (updatePending()) window.cactuscodeDesktop?.acknowledgeWhatsNew?.(version);
 }
 
 function markSeen(version: string): void {

@@ -16,7 +16,7 @@ const png = (text) => Buffer.from(text);
 const dataUrl = (text) => `data:image/png;base64,${png(text).toString('base64')}`;
 
 function setup(overrides = {}) {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-turn-thumbs-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-turn-thumbs-')));
   const cwd = join(root, 'project');
   const versions = join(root, 'versions');
   mkdirSync(join(cwd, 'site'), { recursive: true });

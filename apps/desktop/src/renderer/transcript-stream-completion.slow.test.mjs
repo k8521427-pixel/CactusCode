@@ -27,7 +27,7 @@ const HARNESS = `
   import { useStreamingTail, useTranscriptRows } from './use-conversation-rows';
   import { useTranscriptFollow } from './use-transcript-follow';
 
-  window.mixdogDesktop = {};
+  window.cactuscodeDesktop = {};
   const store = createSessionLaneStore();
   const root = createRoot(document.getElementById('root'));
   const noop = () => {};

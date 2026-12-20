@@ -134,8 +134,8 @@ listed and no longer exists. `node scripts/regress-clients.mjs --list-mobile-imp
 These are not checked by the script; they are listed so a deletion keeps them too.
 
 - apps/desktop/src/renderer/desktop-api.d.ts: named in the `include` of apps/mobile/tsconfig.json.
-- apps/desktop/src/renderer/public/mixdog.svg: copied by apps/mobile/scripts/build-web.mjs.
-- packages/protocol/src/index.ts: reached as `@mixdog/protocol` through packages/protocol-client.
+- apps/desktop/src/renderer/public/cactuscode.svg: copied by apps/mobile/scripts/build-web.mjs.
+- packages/protocol/src/index.ts: reached as `@cactuscode/protocol` through packages/protocol-client.
 
 apps/desktop/src/renderer/remote-protocol-terminal.ts and apps/desktop/src/shared/terminal-protocol.ts are not
 imported by the phone sources at present; if a phone file starts importing them, they join the list (the script reports it).

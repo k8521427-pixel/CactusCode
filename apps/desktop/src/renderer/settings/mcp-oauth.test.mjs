@@ -6,7 +6,7 @@ import { installTestDom } from '../test-support/test-dom.mjs';
 
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'MutationObserver'],
   actEnvironment: false,
 });
@@ -61,7 +61,7 @@ function loginFeed() {
 }
 const feed = loginFeed();
 beforeEach(() => feed.reset());
-window.mixdogDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {}, sections: feed.sections };
+window.cactuscodeDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {}, sections: feed.sections };
 
 // react-dom reads the DOM capabilities once at load (text input events), so it loads after the test DOM exists.
 const { createRoot } = await import('react-dom/client');
@@ -164,7 +164,7 @@ test("Studio's Change limit opens Dreamina's dialog, whether Connectors opens wi
   const { openDreaminaSettings } = await import('../connector-connect.ts');
   const connected = { installed: true, signedIn: true, connected: true, account: { credits: 5 }, creditLimit: 100 };
   let answer = () => {};
-  window.mixdogDesktop.invokeCapability = ({ capability }) =>
+  window.cactuscodeDesktop.invokeCapability = ({ capability }) =>
     capability === 'getDreaminaConnector'
       ? new Promise((resolve) => {
           answer = () => resolve({ value: connected });
@@ -201,7 +201,7 @@ test("Studio's Change limit opens Dreamina's dialog, whether Connectors opens wi
       await openedWithIt.cleanup();
     }
   } finally {
-    delete window.mixdogDesktop.invokeCapability;
+    delete window.cactuscodeDesktop.invokeCapability;
   }
 });
 
@@ -450,8 +450,8 @@ for (const [name, failure] of Object.entries(feedFailures)) {
 }
 
 test('a client with neither a feed nor a status reply shows the status-failure notice', async () => {
-  const { sections } = window.mixdogDesktop;
-  delete window.mixdogDesktop.sections;
+  const { sections } = window.cactuscodeDesktop;
+  delete window.cactuscodeDesktop.sections;
   const view = await mountMcp({
     servers: [server({ authRequired: true })],
     async run(capability) {
@@ -467,7 +467,7 @@ test('a client with neither a feed nor a status reply shows the status-failure n
     assert.match(document.querySelector('.settings-oauth-dialog').textContent, /OAuth status could not be checked\./);
   } finally {
     await view.cleanup();
-    window.mixdogDesktop.sections = sections;
+    window.cactuscodeDesktop.sections = sections;
   }
 });
 
@@ -544,15 +544,15 @@ test('a failed or disconnected server still offers Connect, a connected unsigned
 // A client away from the host: a remote device, or an SSH server window.
 const awayVariants = {
   remote: () => {
-    window.mixdogRemoteServer = 'https://host.test';
+    window.cactuscodeRemoteServer = 'https://host.test';
     return () => {
-      delete window.mixdogRemoteServer;
+      delete window.cactuscodeRemoteServer;
     };
   },
   ssh: () => {
-    window.mixdogDesktop.connection = { kind: 'ssh' };
+    window.cactuscodeDesktop.connection = { kind: 'ssh' };
     return () => {
-      delete window.mixdogDesktop.connection;
+      delete window.cactuscodeDesktop.connection;
     };
   },
 };
@@ -563,7 +563,7 @@ for (const [variant, enter] of Object.entries(awayVariants)) {
     const leave = enter();
     setRemoteHostOpenAccess(true);
     const opened = [];
-    window.mixdogDesktop.openExternal = async (url) => {
+    window.cactuscodeDesktop.openExternal = async (url) => {
       opened.push(url);
     };
     const calls = [];
@@ -658,7 +658,7 @@ for (const [variant, enter] of Object.entries(awayVariants)) {
     } finally {
       await view.cleanup();
       leave();
-      delete window.mixdogDesktop.openExternal;
+      delete window.cactuscodeDesktop.openExternal;
       setRemoteHostOpenAccess(false);
     }
   });
@@ -995,7 +995,7 @@ test('MCP OAuth dialog preserves codes and raw diagnostics on begin failure, fai
 
   const host = document.body.appendChild(document.createElement('main'));
   const root = createRoot(host);
-  const previousRemote = window.mixdogDesktop?.remoteHost;
+  const previousRemote = window.cactuscodeDesktop?.remoteHost;
   try {
     // 1. Begin failure preserves code + raw diagnostic in toast
     let handle;
@@ -1094,7 +1094,7 @@ test('MCP OAuth dialog preserves codes and raw diagnostics on begin failure, fai
       setRemoteHostOpenAccess(false);
     }
   } finally {
-    if (window.mixdogDesktop) window.mixdogDesktop.remoteHost = previousRemote;
+    if (window.cactuscodeDesktop) window.cactuscodeDesktop.remoteHost = previousRemote;
     await act(async () => root.unmount());
     host.remove();
     await i18n.changeLanguage('en');

@@ -16,7 +16,7 @@ export const WORKSPACES = [
       'test:release-critical': 'alias of test:release-assets, swept on its own',
       'test:bench-tools':
         'the terminal-bench harness suites for the Rust core; the release gate core-real job runs them',
-      'test:spec-advisory': 'advisory by design (MIXDOG_TEST_ADVISORY)',
+      'test:spec-advisory': 'advisory by design (CACTUSCODE_TEST_ADVISORY)',
     },
   },
   {
@@ -27,8 +27,8 @@ export const WORKSPACES = [
       'test:all': 'aggregate of the fast, slow, live, and electron lanes',
       'test:electron': 'needs a real Electron window and graphics device, which the Linux sweep runner lacks',
       'test:live':
-        'the packaging workflow runs only packaging-artifact.live.test.mjs (verify:packaging-artifact); cursor-theme and clipboard live tests are manual Windows checks (MIXDOG_CURSOR_LIVE_TEST, MIXDOG_COMPUTER_LIVE_CLIPBOARD) that change the real cursor and clipboard',
-      'test:spec-advisory': 'advisory by design (MIXDOG_TEST_ADVISORY)',
+        'the packaging workflow runs only packaging-artifact.live.test.mjs (verify:packaging-artifact); cursor-theme and clipboard live tests are manual Windows checks (CACTUSCODE_CURSOR_LIVE_TEST, CACTUSCODE_COMPUTER_LIVE_CLIPBOARD) that change the real cursor and clipboard',
+      'test:spec-advisory': 'advisory by design (CACTUSCODE_TEST_ADVISORY)',
       'test:browser-host:integration':
         'manual live desktop integration harness; no CI owner (needs a real desktop runner)',
       'test:browser-profile-import:integration':
@@ -47,15 +47,15 @@ export const WORKSPACES = [
 // has no X server, so they run inside a virtual one (xvfb-run, as
 // linux-desktop-verify.yml does). The runner also has no usable keyring (a
 // keyring daemon there prompts for an unlock on a display it cannot open and
-// stalls the entry), and these entries check Mixdog's own persistence and
+// stalls the entry), and these entries check CactusCode's own persistence and
 // sign-out logic, not the OS keychain. So on Linux the sweep sets
 // TEST_PLAINTEXT_SAFE_STORAGE_ENV and the test harness alone (never the app)
 // switches Electron's safeStorage to its in-memory-password fallback.
-// test:browser-login-popup:integration also needs mixdog_main_native.node (the
+// test:browser-login-popup:integration also needs cactuscode_main_native.node (the
 // Browser Use URL policy): suite-health.yml builds it before the sweep, and
 // electron-harness.mjs points the bundle at it.
 export const DISPLAY_SUITES = ['test:browser-login-persistence:integration', 'test:browser-login-popup:integration'];
-export const TEST_PLAINTEXT_SAFE_STORAGE_ENV = 'MIXDOG_TEST_PLAINTEXT_SAFE_STORAGE';
+export const TEST_PLAINTEXT_SAFE_STORAGE_ENV = 'CACTUSCODE_TEST_PLAINTEXT_SAFE_STORAGE';
 
 const runsUnderDisplay = (ws, name, platform) =>
   platform === 'linux' && ws.dir !== '.' && DISPLAY_SUITES.includes(name);

@@ -67,11 +67,11 @@ test("the frame stays hidden (the panel's background shows) until the page itsel
   const unloadSlow = loadSandboxedPage(slow, '<img src="https://slow.test/x.png">');
   const fromFrame = (type) =>
     window.dispatchEvent(new window.MessageEvent('message', { data: { type }, source: slow.contentWindow }));
-  fromFrame('mixdog-preview-painted');
+  fromFrame('cactuscode-preview-painted');
   assert.equal(slow.style.visibility, 'hidden', 'nothing is posted into the frame yet');
-  fromFrame('mixdog-preview-ready');
+  fromFrame('cactuscode-preview-ready');
   slow.fireLoad(); // /preview-frame itself
-  fromFrame('mixdog-preview-painted');
+  fromFrame('cactuscode-preview-painted');
   assert.equal(slow.style.visibility, '');
   unloadSlow();
 
@@ -87,13 +87,13 @@ test('onShown waits for the page’s paint report; only a scriptless srcdoc fall
   const unload = loadSandboxedPage(frame, '<p>a</p>', () => (shown += 1));
   const fromFrame = (type) =>
     window.dispatchEvent(new window.MessageEvent('message', { data: { type }, source: frame.contentWindow }));
-  fromFrame('mixdog-preview-ready');
+  fromFrame('cactuscode-preview-ready');
   frame.fireLoad(); // /preview-frame itself
   frame.fireLoad(); // the document written into it
   assert.equal(frame.style.visibility, '', 'the load unhides the frame');
   assert.equal(shown, 0, 'a load is not a paint');
-  fromFrame('mixdog-preview-painted');
-  fromFrame('mixdog-preview-painted');
+  fromFrame('cactuscode-preview-painted');
+  fromFrame('cactuscode-preview-painted');
   assert.equal(shown, 1);
   unload();
 

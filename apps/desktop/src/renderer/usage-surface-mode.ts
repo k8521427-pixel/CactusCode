@@ -3,8 +3,8 @@ import { useCallback, useState } from 'react';
 export type UsageSurfaceMode = 'tokens' | 'quota' | 'requests';
 export type QuotaFocus = { provider: string; window?: string; account?: string };
 
-const MODE_STORAGE_KEY = 'mixdog.desktop.usage-surface-mode.v1';
-const SUBSCRIPTION_STORAGE_KEY = 'mixdog.desktop.usage-quota-subscription.v1';
+const MODE_STORAGE_KEY = 'cactuscode.desktop.usage-surface-mode.v1';
+const SUBSCRIPTION_STORAGE_KEY = 'cactuscode.desktop.usage-quota-subscription.v1';
 let pendingFocus: QuotaFocus | null = null;
 
 type QuotaSubscription = { provider: string; window: string };

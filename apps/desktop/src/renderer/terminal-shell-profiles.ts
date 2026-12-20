@@ -20,7 +20,7 @@ export function loadShellProfiles(): Promise<ShellProfilesState> {
   if (shellProfilesCache) return Promise.resolve({ status: 'ready', profiles: shellProfilesCache });
   shellProfilesRequest ??= (async (): Promise<ShellProfilesState> => {
     try {
-      const request = window.mixdogDesktop.termProfiles?.();
+      const request = window.cactuscodeDesktop.termProfiles?.();
       const list = request ? await request : [];
       if (!Array.isArray(list)) return { status: 'failed' };
       const profiles = list as ShellProfile[];

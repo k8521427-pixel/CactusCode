@@ -99,7 +99,7 @@ test('the read on mount reaches the host as an ordinary read, and Retry as a ret
   const { requestSessionRead } = await import('./session-read-request.ts');
   const reads = [];
   const pane = await mountPane(t, requestSessionRead, () => {
-    window.mixdogDesktop = {
+    window.cactuscodeDesktop = {
       prefetchSession: (...args) => {
         reads.push(args[3]);
         return new Promise(() => {});

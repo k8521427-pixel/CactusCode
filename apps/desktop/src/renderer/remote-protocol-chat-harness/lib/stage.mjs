@@ -3,7 +3,7 @@
 // `.version-sha256`, `active-version`), because the daemon downloads from GitHub when they do not match, and a fresh private pgdata made by
 // initdb with the repository's own fresh_cluster_conf_append(false). Nothing is shared between runs and nothing is read from or written outside `paths`.
 //
-// The runtime is MIXDOG_PG_RUNTIME_ARCHIVE: the win32-x64 tar.gz of src/runtime/memory/data/runtime-manifest.json. Its bytes must hash to the
+// The runtime is CACTUSCODE_PG_RUNTIME_ARCHIVE: the win32-x64 tar.gz of src/runtime/memory/data/runtime-manifest.json. Its bytes must hash to the
 // manifest's sha256 before anything is extracted; the stamp is written here from that verified digest, never copied from a tree.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
@@ -13,7 +13,7 @@ import { daemonEnv } from './env.mjs';
 
 const MANIFEST = new URL('../../../../../../src/runtime/memory/data/runtime-manifest.json', import.meta.url);
 const CLUSTER_RS = new URL(
-  '../../../../../../native/core/crates/mixdog-services/src/memory/pg/cluster.rs',
+  '../../../../../../native/core/crates/cactuscode-services/src/memory/pg/cluster.rs',
   import.meta.url
 );
 
@@ -49,17 +49,17 @@ function freshClusterConf(source) {
 }
 
 /** Stages the verified runtime and a fresh cluster under `paths.dataDir`; returns the runtime key. */
-export function seedPgRuntime(paths, archive = process.env.MIXDOG_PG_RUNTIME_ARCHIVE) {
+export function seedPgRuntime(paths, archive = process.env.CACTUSCODE_PG_RUNTIME_ARCHIVE) {
   if (!archive || !existsSync(archive))
     throw new Error(
-      `MIXDOG_PG_RUNTIME_ARCHIVE must name the win32-x64 runtime tar.gz (got ${JSON.stringify(archive)})`
+      `CACTUSCODE_PG_RUNTIME_ARCHIVE must name the win32-x64 runtime tar.gz (got ${JSON.stringify(archive)})`
     );
   const manifest = JSON.parse(readFileSync(MANIFEST, 'utf8'));
   const asset = manifest.assets['win32-x64'];
   const bytes = readFileSync(archive);
   if (bytes.length !== asset.size || createHash('sha256').update(bytes).digest('hex') !== asset.sha256)
     throw new Error(
-      'MIXDOG_PG_RUNTIME_ARCHIVE does not match the size and sha256 of the win32-x64 asset in runtime-manifest.json'
+      'CACTUSCODE_PG_RUNTIME_ARCHIVE does not match the size and sha256 of the win32-x64 asset in runtime-manifest.json'
     );
   const pkg = JSON.parse(readFileSync(new URL('./pg-version.json', import.meta.url), 'utf8'));
   if (pkg.version !== `pg${manifest.pg.major}.${manifest.pg.minor}+pgvector-${manifest.pgvector.version}`)

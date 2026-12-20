@@ -1,6 +1,6 @@
 import type { BrowserWindow } from 'electron';
 
-export const IDLE_RECLAIM_EVENT = 'mixdog:idle-reclaim';
+export const IDLE_RECLAIM_EVENT = 'cactuscode:idle-reclaim';
 const IDLE_RECLAIM_DELAY_MS = 5 * 60_000;
 const IDLE_RECLAIM_POLL_MS = 30_000;
 

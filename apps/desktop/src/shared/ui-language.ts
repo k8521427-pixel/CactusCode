@@ -16,7 +16,7 @@ export const SUPPORTED_UI_LANGUAGES = [
 
 export type UiLanguage = (typeof SUPPORTED_UI_LANGUAGES)[number]['value'];
 export type UiLanguagePreference = 'system' | UiLanguage;
-export const UI_LANGUAGE_STORAGE_KEY = 'mixdog.desktop.ui-language.v1';
+export const UI_LANGUAGE_STORAGE_KEY = 'cactuscode.desktop.ui-language.v1';
 
 export function uiLanguageForLocale(locale: string): UiLanguage | null {
   const lower = String(locale || '')
@@ -38,6 +38,8 @@ export function uiLanguageForLocale(locale: string): UiLanguage | null {
 export function selectUiLanguage(preference: unknown, systemLocales: readonly string[]): UiLanguage {
   const selected = SUPPORTED_UI_LANGUAGES.find(({ value }) => value === preference);
   if (selected) return selected.value;
+  // CactusCode fork: Russian on first launch; only explicit 'system' follows the OS.
+  if (preference !== 'system') return 'ru';
   for (const locale of systemLocales) {
     const language = uiLanguageForLocale(locale);
     if (language) return language;

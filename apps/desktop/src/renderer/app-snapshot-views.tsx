@@ -733,7 +733,7 @@ const recoverSessionLanesFromRemoteGap = (): void => {
   }
 };
 if (typeof window !== 'undefined') {
-  window.addEventListener('mixdog:remote-state-gap', recoverSessionLanesFromRemoteGap);
+  window.addEventListener('cactuscode:remote-state-gap', recoverSessionLanesFromRemoteGap);
 }
 
 function selectPaneIslandSnapshot(lane: Snapshot | null): Snapshot {

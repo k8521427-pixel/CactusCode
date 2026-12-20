@@ -112,7 +112,7 @@ test('a reloading server window can reach the PC for Retry even when its server 
   assert.deepEqual(core.calls, [['connections/endpoint', { connectionId: 'srv' }]]);
 });
 
-test('MIXDOG_SSH_TARGET opens the target through the core and reports a refusal by its code', async () => {
+test('CACTUSCODE_SSH_TARGET opens the target through the core and reports a refusal by its code', async () => {
   const ok = fakeCore({ 'connections/ssh/openEphemeral': { ok: true, host: {} } });
   await openEnvSshTarget(ok, 'root@box');
   assert.deepEqual(ok.calls, [['connections/ssh/openEphemeral', { target: 'root@box', name: 'root@box' }]]);

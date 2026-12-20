@@ -1,4 +1,4 @@
-// A copy of mixdog-app-protocol src/boundary/blob_fields.json (which params of a method may carry a blob reference); sized-call.test.mjs
+// A copy of cactuscode-app-protocol src/boundary/blob_fields.json (which params of a method may carry a blob reference); sized-call.test.mjs
 // asserts the two are equal, so a change to the Rust table fails there until this one follows.
 export const BLOB_REF_FIELDS: Readonly<Record<string, readonly string[]>> = {
   'turn/start': [

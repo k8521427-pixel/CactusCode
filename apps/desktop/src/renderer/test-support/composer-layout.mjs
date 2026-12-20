@@ -19,7 +19,7 @@ export async function composerLayouts(t, snapshots, { mobile, draft }) {
   const width = mobile ? 390 : 800;
   await page.setViewport({ width, height: 700 });
   await page.setContent(
-    `<!doctype html><html${mobile ? ' data-mixdog-mobile-tabs' : ''}><head><style>${await appStyles()}</style></head>` +
+    `<!doctype html><html${mobile ? ' data-cactuscode-mobile-tabs' : ''}><head><style>${await appStyles()}</style></head>` +
       `<body><div class="conversation" style="width:${width}px;height:700px;display:flex;flex-direction:column;justify-content:flex-end"></div></body></html>`
   );
   const measured = {};

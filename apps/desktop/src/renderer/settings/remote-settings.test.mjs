@@ -34,16 +34,16 @@ async function renderSettings(t, { remote, ssh = false, initialSection = null })
     expose: ['HTMLElement', 'Node', 'Element', 'KeyboardEvent', 'MutationObserver'],
   });
   if (remote) {
-    window.mixdogRemoteServer = 'relay';
-    window.mixdogRemoteWindow = { hostId: 'a', hostName: 'Home PC' };
-    window.mixdogRemoteWindowSwitcher = {
+    window.cactuscodeRemoteServer = 'relay';
+    window.cactuscodeRemoteWindow = { hostId: 'a', hostName: 'Home PC' };
+    window.cactuscodeRemoteWindowSwitcher = {
       listHosts: () => Promise.resolve([{ id: 'a', name: 'Home PC', online: true, lastConnectedAt: 1, current: true }]),
       openHost: () => Promise.resolve(true),
       manageConnections: () => Promise.resolve(true),
     };
   }
   const desktop = api();
-  if (ssh) window.mixdogDesktop = { ...desktop, connection: { id: 'server', kind: 'ssh', name: 'Server' } };
+  if (ssh) window.cactuscodeDesktop = { ...desktop, connection: { id: 'server', kind: 'ssh', name: 'Server' } };
   const { SettingsView } = await import('./SettingsView');
   await act(async () =>
     root.render(React.createElement(SettingsView, { api: desktop, open: true, initialSection, onClose: () => {} }))
@@ -52,26 +52,26 @@ async function renderSettings(t, { remote, ssh = false, initialSection = null })
 }
 
 const railLabels = (document) =>
-  [...document.querySelectorAll('.mixdog-settings__rail-group button')].map((button) =>
+  [...document.querySelectorAll('.cactuscode-settings__rail-group button')].map((button) =>
     button.getAttribute('aria-label')
   );
 
 test('remote settings: This device group holds Display and Theme, the PC group holds the rest, pages carry a where badge', async (t) => {
   const document = await renderSettings(t, { remote: true });
-  const groups = [...document.querySelectorAll('.mixdog-settings__rail-group')];
+  const groups = [...document.querySelectorAll('.cactuscode-settings__rail-group')];
   assert.equal(groups.length, 2);
-  assert.match(groups[0].querySelector('.mixdog-settings__rail-group-label').textContent, /This device/);
+  assert.match(groups[0].querySelector('.cactuscode-settings__rail-group-label').textContent, /This device/);
   assert.deepEqual(
     [...groups[0].querySelectorAll('button')].map((button) => button.getAttribute('aria-label')),
     // Theme, skin, fonts and color themes are stored per device (localStorage).
     ['Theme', 'Display']
   );
-  assert.match(groups[1].querySelector('.mixdog-settings__rail-group-label').textContent, /Home PC/);
+  assert.match(groups[1].querySelector('.cactuscode-settings__rail-group-label').textContent, /Home PC/);
   assert.ok(railLabels(document).includes('General'));
   assert.ok(railLabels(document).includes('Notifications'));
   // General (a PC page): badge names the PC and the device-local settings are gone.
-  assert.match(document.querySelector('.mixdog-settings__where').textContent, /Home PC/);
-  assert.equal(document.querySelector('.mixdog-settings__where').dataset.settingsWhere, 'pc');
+  assert.match(document.querySelector('.cactuscode-settings__where').textContent, /Home PC/);
+  assert.equal(document.querySelector('.cactuscode-settings__where').dataset.settingsWhere, 'pc');
   assert.equal(document.body.textContent.includes('Display language'), false);
   assert.equal(
     document.body.textContent.includes('Confirm question answers'),
@@ -79,9 +79,9 @@ test('remote settings: This device group holds Display and Theme, the PC group h
     'a device-local toggle stays off the PC page'
   );
   await act(async () => groups[0].querySelector('button[aria-label="Display"]').click());
-  assert.equal(document.querySelector('#mixdog-settings-title').textContent, 'Display');
-  assert.equal(document.querySelector('.mixdog-settings__where').dataset.settingsWhere, 'device');
-  assert.match(document.querySelector('.mixdog-settings__where').textContent, /This device/);
+  assert.equal(document.querySelector('#cactuscode-settings-title').textContent, 'Display');
+  assert.equal(document.querySelector('.cactuscode-settings__where').dataset.settingsWhere, 'device');
+  assert.match(document.querySelector('.cactuscode-settings__where').textContent, /This device/);
   for (const title of [
     'Display language',
     'Link preview',
@@ -95,20 +95,20 @@ test('remote settings: This device group holds Display and Theme, the PC group h
 
 test('main PC settings: one nav in five headed sections, no badge, display settings on the Display page', async (t) => {
   const document = await renderSettings(t, { remote: false });
-  assert.equal(document.querySelectorAll('.mixdog-settings__rail-group').length, 1);
-  assert.equal(document.querySelector('.mixdog-settings__rail-group-label'), null);
+  assert.equal(document.querySelectorAll('.cactuscode-settings__rail-group').length, 1);
+  assert.equal(document.querySelector('.cactuscode-settings__rail-group-label'), null);
   assert.deepEqual(
-    [...document.querySelectorAll('.mixdog-settings__rail-section')].map((node) => node.textContent),
+    [...document.querySelectorAll('.cactuscode-settings__rail-section')].map((node) => node.textContent),
     ['Basics', 'AI behavior', 'Integrations', 'Support', 'Harness configuration']
   );
-  assert.equal(document.querySelector('.mixdog-settings__where'), null);
+  assert.equal(document.querySelector('.cactuscode-settings__where'), null);
   assert.ok(railLabels(document).includes('Notifications'));
   assert.equal(document.body.textContent.includes('Display language'), false, 'General no longer holds it');
   for (const title of ['Confirm question answers', 'Suggest the next message']) {
     assert.ok(document.body.textContent.includes(title), `General holds ${title}`);
   }
-  await act(async () => document.querySelector('.mixdog-settings__rail-group button[aria-label="Display"]').click());
-  assert.equal(document.querySelector('#mixdog-settings-title').textContent, 'Display');
+  await act(async () => document.querySelector('.cactuscode-settings__rail-group button[aria-label="Display"]').click());
+  assert.equal(document.querySelector('#cactuscode-settings-title').textContent, 'Display');
   for (const title of ['Display language', 'Side panels', 'Link preview', 'Expand tool activity']) {
     assert.ok(document.body.textContent.includes(title), title);
   }
@@ -139,5 +139,5 @@ test('main PC settings: one nav in five headed sections, no badge, display setti
 test('SSH settings hide Notifications and redirect a direct request to General', async (t) => {
   const document = await renderSettings(t, { remote: false, ssh: true, initialSection: 'notifications' });
   assert.equal(railLabels(document).includes('Notifications'), false);
-  assert.equal(document.querySelector('#mixdog-settings-title').textContent, 'General');
+  assert.equal(document.querySelector('#cactuscode-settings-title').textContent, 'General');
 });

@@ -243,7 +243,7 @@ function spec(name) {
 }
 // A spec carrier signs its shape: the receipt reads the name back (composition.md §9) and reports per slide and per deck
 // how many of each carrier the deck holds, in which variants, and whether their anatomy (type size and face) stayed one.
-const specName = (name, variant = '') => `mixdog-spec:${name}${variant ? `:${variant}` : ''}`;
+const specName = (name, variant = '') => `cactuscode-spec:${name}${variant ? `:${variant}` : ''}`;
 // tone: the field + type pair a toned carrier takes — neutral ink on tint, accent the mark form of the accent with the
 // type that reads on it (Kakao's yellow pill carries dark type; a blue one white), a state its word on its weak field
 // (direction.md §5: the solid form never sits under type).
@@ -414,7 +414,7 @@ const quiet = () => (masters(), onField(pres.addSlide({ masterName: 'QUIET' }), 
 function gradient(slide, x, y, w, h, stops, angle = 0, { radial = null, shape = S.rect } = {}) {
   const spec = { stops: stops.map(([o, c, a = 1]) => [o, c, a]), angle, ...(radial ? { radial } : {}) };
   slide.addShape(shape, { ...box(x, y, w, h), fill: { color: stops[0][1] }, line: { color: stops[0][1] },
-    objectName: 'mixdog-gradient:' + encodeURIComponent(JSON.stringify(spec)) });
+    objectName: 'cactuscode-gradient:' + encodeURIComponent(JSON.stringify(spec)) });
 }
 // gradientField: the same gradient under its older name (scripts await it).
 async function gradientField(slide, x, y, w, h, stops, angle = 0) { gradient(slide, x, y, w, h, stops, angle); }
@@ -427,7 +427,7 @@ async function png(svg) {
 // alt: what a reader who cannot see it is told — pptxgenjs otherwise stores the file name, which describes nothing.
 async function vector(slide, svg, x, y, w, h, { alt, ...options } = {}) {
   slide.addImage({ data: await png(svg), ...box(x, y, w, h), ...options, ...(alt ? { altText: alt } : {}),
-    objectName: 'mixdog-svg:' + encodeURIComponent(svg) });
+    objectName: 'cactuscode-svg:' + encodeURIComponent(svg) });
 }
 // Icon by name from the offline set (ICON is injected: 256 Lucide stroke icons — ICON.names lists them; an unknown
 // name throws with the nearest), or a 24-unit fill path of your own. d: a size band — glyph 0.3 (inline with a text
@@ -456,7 +456,7 @@ async function icon(slide, x, y, d, name, { tint = T.paperAlt, color = T.accent,
   // at any zoom in PowerPoint 2016 and later (older readers and the preview draw the PNG).
   // alt names what the mark stands for (iconRow passes its label); without it a reader hears the file name.
   slide.addImage({ data: await png(svg), ...box(x + d * inset, y + d * inset, d * (1 - inset * 2), d * (1 - inset * 2)),
-    altText: alt || (/^[Mm]/.test(name) ? 'icon' : `${name} icon`), objectName: 'mixdog-svg:' + encodeURIComponent(svg) });
+    altText: alt || (/^[Mm]/.test(name) ? 'icon' : `${name} icon`), objectName: 'cactuscode-svg:' + encodeURIComponent(svg) });
 }
 // A row of icon-led items: icon in a disc, bold header, measured description — widths by weight.
 // label / detail: role names (default strong / caption); a row that owns the body zone takes lead / body and a larger d.
@@ -506,7 +506,7 @@ async function orb(slide, cx, cy, d, { light: lit = T.accent, shade = T.dark, gl
     + `<radialGradient id="body" cx="35%" cy="30%" r="72%">${stop(0, lit)}${stop(0.35, blend(lit, shade, 0.35))}${stop(0.7, blend(lit, shade, 0.85))}${stop(1, shade)}</radialGradient>`
     + `</defs><circle cx="50" cy="50" r="50" fill="url(#halo)"/><circle cx="50" cy="50" r="${r.toFixed(3)}" fill="url(#body)"/></svg>`;
   // Named as a device: the receipt reads a picture as evidence, and a cover with its sphere is a beat, not a picture page.
-  slide.addImage({ data: await png(svg), ...box(cx - span / 2, cy - span / 2, span, span), altText: 'sphere', objectName: 'mixdog-device:orb' });
+  slide.addImage({ data: await png(svg), ...box(cx - span / 2, cy - span / 2, span, span), altText: 'sphere', objectName: 'cactuscode-device:orb' });
   return box(cx - d / 2, cy - d / 2, d, d);
 }
 // Motif: the deck's device drawn as a vector — rings (concentric circles), rays (diagonal bands), dots (a dot grid),

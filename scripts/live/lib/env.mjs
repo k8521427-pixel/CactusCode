@@ -40,7 +40,7 @@ function inProcessProviderControl(provider) {
 }
 
 /**
- * Starts provider, fixtures and the instance. `coreExe` is the built mixdogd, `desktopDir` the checkout's apps/desktop,
+ * Starts provider, fixtures and the instance. `coreExe` is the built cactusd, `desktopDir` the checkout's apps/desktop,
  * `isoRoot` the root every instance of the run lives under (nothing else is touched), `electronDist` an Electron
  * dist folder to use as it is (optional), `inspector` whether the Electron main's V8 inspector is opened.
  */

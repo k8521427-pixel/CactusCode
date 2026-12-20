@@ -184,7 +184,7 @@ export function useIslandSessionUsage(
       followUp.current = null;
       return undefined;
     }
-    const api = window.mixdogDesktop;
+    const api = window.cactuscodeDesktop;
     if (typeof api?.invokeCapability !== 'function') return undefined;
     const read = () => {
       if (reading.current.has(sessionId)) {

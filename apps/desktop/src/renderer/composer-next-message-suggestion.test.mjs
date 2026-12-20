@@ -5,7 +5,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { restore } = installTestDom(null, {
   html: '<!doctype html><body><main></main></body>',
-  jsdom: { pretendToBeVisual: true, url: 'https://mixdog.test/' },
+  jsdom: { pretendToBeVisual: true, url: 'https://cactuscode.test/' },
   expose: ['navigator', 'Node', 'Element', 'HTMLElement', 'MutationObserver', 'sessionStorage', 'localStorage'],
   globals: {
     // A take is read as Node's Blob (jsdom's has no arrayBuffer).
@@ -44,7 +44,7 @@ const { getNextMessageSuggestion, setNextMessageSuggestion } = await import('./n
 const GUESS = 'run the tests';
 const asks = [];
 const submitted = [];
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   invokeCapability: async (request) => {
     if (request.capability === 'askSide') {
       return new Promise((resolve) => asks.push(() => resolve({ value: { text: GUESS } })));
@@ -165,7 +165,7 @@ function mountComposer(id) {
 }
 
 test('the suggestion is off until a saved choice turns it on, and a saved off stays off', () => {
-  const key = 'mixdog.desktop.next-message-suggestion.v1';
+  const key = 'cactuscode.desktop.next-message-suggestion.v1';
   window.localStorage.removeItem(key);
   assert.equal(getNextMessageSuggestion(), false, 'off by default');
   window.localStorage.setItem(key, 'on');
@@ -449,7 +449,7 @@ test('an attachment that lands after Enter on the empty composer is sent and cle
 test('a file that lands as its path after Enter on the empty composer is sent and clears the suggestion', async () => {
   setNextMessageSuggestion(true);
   const view = mountComposer('suggest-late-path');
-  window.mixdogDesktop.folderPathForFile = () => 'C:/project/big.png';
+  window.cactuscodeDesktop.folderPathForFile = () => 'C:/project/big.png';
   try {
     await view.render();
     await view.finishTurn();
@@ -476,7 +476,7 @@ test('a file that lands as its path after Enter on the empty composer is sent an
     assert.equal(submitted.length, before + 1, 'the press went out once the path landed');
     assert.equal(shown(), '', 'the path-only send clears it');
   } finally {
-    delete window.mixdogDesktop.folderPathForFile;
+    delete window.cactuscodeDesktop.folderPathForFile;
     await view.cleanup();
   }
 });

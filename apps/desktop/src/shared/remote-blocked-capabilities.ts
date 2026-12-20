@@ -24,7 +24,7 @@ export function isAllowAllActionsEnable(capability: string, args: readonly unkno
 /** The argument-sensitive refusals of a remote client's capability call before it runs:
  *  a standing allow is never created from a phone, and "Allow all actions"
  *  is only turned on at this PC (any other permission mode, and turning the option off, stay allowed). The core refuses the same
- *  calls to a relay connection (mixdog-core-agents agents/service.rs, mixdog-core-config config/service.rs); this is the page's
+ *  calls to a relay connection (cactuscode-core-agents agents/service.rs, cactuscode-core-config config/service.rs); this is the page's
  *  answer without a round trip. */
 export function assertRemoteCapabilityCall(capability: string, args: readonly unknown[] = []): void {
   if (remoteCapabilityBlocked(capability))

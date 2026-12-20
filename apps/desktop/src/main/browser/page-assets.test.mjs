@@ -33,7 +33,7 @@ function fill(text, values) {
     assert.ok(result.includes(placeholder), `placeholder ${placeholder} is used`);
     result = result.split(placeholder).join(value);
   }
-  assert.equal(/__MIXDOG_[A-Z_]+__/.test(result), false, 'no placeholder is left unfilled');
+  assert.equal(/__CACTUSCODE_[A-Z_]+__/.test(result), false, 'no placeholder is left unfilled');
   return result;
 }
 
@@ -57,11 +57,11 @@ test('editability, stable-rect, frame-transform and document-roots assets equal 
 
 test('ref-rect asset equals the rect function and the ref expression', () => {
   const parts = sections('ref-rect.js');
-  assert.equal(fill(parts.BROWSER_REF_RECT, { __MIXDOG_STABLE_RECT__: BROWSER_STABLE_RECT }), BROWSER_REF_RECT);
+  assert.equal(fill(parts.BROWSER_REF_RECT, { __CACTUSCODE_STABLE_RECT__: BROWSER_STABLE_RECT }), BROWSER_REF_RECT);
   assert.equal(
     fill(parts.browserRefRectExpression, {
-      __MIXDOG_REF_RECT__: BROWSER_REF_RECT,
-      __MIXDOG_REF__: JSON.stringify('e12'),
+      __CACTUSCODE_REF_RECT__: BROWSER_REF_RECT,
+      __CACTUSCODE_REF__: JSON.stringify('e12'),
     }),
     browserRefRectExpression('e12')
   );
@@ -72,14 +72,14 @@ test('scroll-text asset equals the match and apply expressions', () => {
   for (const wanted of ['Hello World', 'quote " and  slash']) {
     assert.equal(
       fill(parts.browserScrollTextMatchExpression, {
-        __MIXDOG_DOCUMENT_ROOTS__: BROWSER_DOCUMENT_ROOTS,
-        __MIXDOG_WANTED__: JSON.stringify(wanted.toLowerCase()),
+        __CACTUSCODE_DOCUMENT_ROOTS__: BROWSER_DOCUMENT_ROOTS,
+        __CACTUSCODE_WANTED__: JSON.stringify(wanted.toLowerCase()),
       }),
       browserScrollTextMatchExpression(wanted)
     );
   }
   assert.equal(
-    fill(parts.browserScrollTextApplyExpression, { __MIXDOG_TOKEN__: JSON.stringify('t:1') }),
+    fill(parts.browserScrollTextApplyExpression, { __CACTUSCODE_TOKEN__: JSON.stringify('t:1') }),
     browserScrollTextApplyExpression('t:1')
   );
 });
@@ -95,8 +95,8 @@ test('visual-locator asset equals the expression for every query and maximum', (
     const clamped = Math.min(50, Math.max(1, Math.trunc(maximum)));
     assert.equal(
       fill(text, {
-        __MIXDOG_QUERY__: JSON.stringify(query.trim().toLowerCase()),
-        __MIXDOG_MAXIMUM__: String(clamped),
+        __CACTUSCODE_QUERY__: JSON.stringify(query.trim().toLowerCase()),
+        __CACTUSCODE_MAXIMUM__: String(clamped),
       }),
       browserVisualLocatorExpression(query, maximum)
     );
@@ -106,12 +106,12 @@ test('visual-locator asset equals the expression for every query and maximum', (
 test('payment-evidence asset equals the frame expressions and the ref function', () => {
   const filled = (mode) =>
     fill(asset('payment-evidence.js'), {
-      __MIXDOG_ACCNAME__: asset('accessible-name.js'),
-      __MIXDOG_HOSTS__: JSON.stringify(PAYMENT_PROCESSOR_FRAME_HOSTS),
-      __MIXDOG_COMMIT_LABEL__: JSON.stringify(APPROVAL_RULES.commitControlLabel),
-      __MIXDOG_CARD_PAGE_PAY_LABEL__: JSON.stringify(APPROVAL_RULES.cardPagePayLabel),
-      __MIXDOG_CHECKOUT_ENTRY_LABEL__: JSON.stringify(APPROVAL_RULES.checkoutEntryLabel),
-      __MIXDOG_TARGET__: mode,
+      __CACTUSCODE_ACCNAME__: asset('accessible-name.js'),
+      __CACTUSCODE_HOSTS__: JSON.stringify(PAYMENT_PROCESSOR_FRAME_HOSTS),
+      __CACTUSCODE_COMMIT_LABEL__: JSON.stringify(APPROVAL_RULES.commitControlLabel),
+      __CACTUSCODE_CARD_PAGE_PAY_LABEL__: JSON.stringify(APPROVAL_RULES.cardPagePayLabel),
+      __CACTUSCODE_CHECKOUT_ENTRY_LABEL__: JSON.stringify(APPROVAL_RULES.checkoutEntryLabel),
+      __CACTUSCODE_TARGET__: mode,
     });
   assert.equal(filled('null'), paymentEvidenceExpression(true));
   assert.equal(filled("'__page_card__'"), paymentEvidenceExpression(false));
@@ -122,10 +122,10 @@ test('approval-inspect asset equals the TypeScript inspection expression', () =>
   const targets = [{ ref: 'p1-s1-e1' }, { useActive: true }];
   assert.equal(
     fill(asset('approval-inspect.js'), {
-      __MIXDOG_ACCNAME__: asset('accessible-name.js'),
-      __MIXDOG_SECRET_FIELD__: JSON.stringify(APPROVAL_RULES.sensitiveFieldName),
-      __MIXDOG_CARD_NUMBER__: JSON.stringify(APPROVAL_RULES.cardNumberValue),
-      __MIXDOG_STEPS__: JSON.stringify(targets),
+      __CACTUSCODE_ACCNAME__: asset('accessible-name.js'),
+      __CACTUSCODE_SECRET_FIELD__: JSON.stringify(APPROVAL_RULES.sensitiveFieldName),
+      __CACTUSCODE_CARD_NUMBER__: JSON.stringify(APPROVAL_RULES.cardNumberValue),
+      __CACTUSCODE_STEPS__: JSON.stringify(targets),
     }),
     approvalInspectExpression(targets)
   );
@@ -134,8 +134,8 @@ test('approval-inspect asset equals the TypeScript inspection expression', () =>
 test('ref-point-probe asset equals the probe function of ref-point-probe.ts', () => {
   assert.equal(
     fill(asset('ref-point-probe.js'), {
-      __MIXDOG_STABLE_RECT__: BROWSER_STABLE_RECT,
-      __MIXDOG_FRAME_HAS_TRANSFORM__: BROWSER_FRAME_HAS_TRANSFORM,
+      __CACTUSCODE_STABLE_RECT__: BROWSER_STABLE_RECT,
+      __CACTUSCODE_FRAME_HAS_TRANSFORM__: BROWSER_FRAME_HAS_TRANSFORM,
     }),
     refPointProbeSource()
   );
@@ -143,14 +143,14 @@ test('ref-point-probe asset equals the probe function of ref-point-probe.ts', ()
 
 test('every asset parses as page JavaScript once its placeholders are filled', () => {
   // custom-control.js and accessible-name.js are shared statement heads spliced in at
-  // __MIXDOG_CUSTOM_CONTROL__ and __MIXDOG_ACCNAME__: they parse as part of their host scripts, not standalone.
+  // __CACTUSCODE_CUSTOM_CONTROL__ and __CACTUSCODE_ACCNAME__: they parse as part of their host scripts, not standalone.
   const head = asset('custom-control.js');
   const accname = asset('accessible-name.js');
   const filled = (text) =>
     text
-      .replace(/__MIXDOG_CUSTOM_CONTROL__/g, () => head)
-      .replace(/__MIXDOG_ACCNAME__/g, () => accname)
-      .replace(/__MIXDOG_[A-Z_]+__/g, '(function() {})');
+      .replace(/__CACTUSCODE_CUSTOM_CONTROL__/g, () => head)
+      .replace(/__CACTUSCODE_ACCNAME__/g, () => accname)
+      .replace(/__CACTUSCODE_[A-Z_]+__/g, '(function() {})');
   const files = fs.readdirSync(ASSETS).filter((name) => name.endsWith('.js'));
   assert.equal(files.length, 19);
   for (const name of files.filter((file) => file !== 'custom-control.js' && file !== 'accessible-name.js')) {

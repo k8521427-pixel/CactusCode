@@ -2,7 +2,7 @@
     "id": "aa4acacd-eeb7-4687-98fe-d6868a278c81",
     "task_name": "terminal-bench/raman-fitting",
     "trial_name": "raman-fitting__t5PEmWB",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-codex-sol61-xhigh-full/2026-10-15__13-09-29/raman-fitting__t5PEmWB",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-codex-sol61-xhigh-full/2026-10-15__13-09-29/raman-fitting__t5PEmWB",
     "task_id": {
         "org": "terminal-bench",
         "name": "raman-fitting",

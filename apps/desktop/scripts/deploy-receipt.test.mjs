@@ -16,13 +16,13 @@ import {
 const scriptPath = join(dirname(fileURLToPath(import.meta.url)), 'deploy-receipt.mjs');
 
 test('historyPathForReceipt places a JSONL history file beside the receipt', () => {
-  const dir = resolve(tmpdir(), 'mixdog-deploy-receipt-path');
+  const dir = resolve(tmpdir(), 'cactuscode-deploy-receipt-path');
   const receipt = join(dir, 'dev-fast-deploy.json');
   assert.equal(historyPathForReceipt(receipt), join(dir, 'dev-fast-deploy-history.jsonl'));
 });
 
 test('startedAt stays fixed as the original UTC instant and snapshot/VPS/local timings survive detached worker writes', async (t) => {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-deploy-receipt-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-deploy-receipt-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const receiptPath = join(dir, 'dev-fast-deploy.json');
 
@@ -173,7 +173,7 @@ test('startedAt stays fixed as the original UTC instant and snapshot/VPS/local t
 });
 
 test('a new deploy with a different startedAt starts a fresh receipt and appends a second history entry', async (t) => {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-deploy-history-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-deploy-history-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const receiptPath = join(dir, 'dev-fast-deploy.json');
 
@@ -235,7 +235,7 @@ test('a new deploy with a different startedAt starts a fresh receipt and appends
 });
 
 test('CLI handles UTF-8 BOM payload files and round-trips receipt updates', async (t) => {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-deploy-cli-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-deploy-cli-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const receiptPath = join(dir, 'dev-fast-deploy.json');
   const payloadFile = join(dir, 'payload.json');

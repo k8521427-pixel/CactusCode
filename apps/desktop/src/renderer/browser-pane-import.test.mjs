@@ -9,7 +9,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
   jsdom: {
-    url: 'https://mixdog.test/',
+    url: 'https://cactuscode.test/',
   },
   expose: ['HTMLElement', 'KeyboardEvent', 'navigator'],
 });
@@ -100,7 +100,7 @@ test('Browser viewport choice persists per session and fails closed to responsiv
   assert.equal(readBrowserViewportPreset(window.localStorage, 'alpha').id, 'phone-412');
   assert.equal(readBrowserViewportPreset(window.localStorage, 'beta').id, 'responsive');
 
-  window.localStorage.setItem('mixdog.browser-viewport.v1:alpha', 'invalid-device');
+  window.localStorage.setItem('cactuscode.browser-viewport.v1:alpha', 'invalid-device');
   assert.equal(readBrowserViewportPreset(window.localStorage, 'alpha').id, 'responsive');
 });
 
@@ -181,7 +181,7 @@ function renderDialog(api, props = {}) {
   const host = document.createElement('main');
   document.body.append(host);
   const root = createRoot(host);
-  window.mixdogDesktop = api;
+  window.cactuscodeDesktop = api;
   return {
     host,
     root,
@@ -267,7 +267,7 @@ test('a refused import keeps the kinds that reported done and fails the rest wit
     },
     browserProfileImportStart: async (input) => {
       progress({ jobId: input.jobId, item: 'history', state: 'completed', count: 5 });
-      throw new Error("Error invoking remote method 'mixdog:browser-profile-import-start': Error: Importer stopped.");
+      throw new Error("Error invoking remote method 'cactuscode:browser-profile-import-start': Error: Importer stopped.");
     },
   });
   try {
@@ -385,7 +385,7 @@ test('import dialog starts only one job when submit is activated twice', async (
 });
 
 test('import dialog closes with Escape and restores the trigger focus', async () => {
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     browserProfileImportSources: async () => [chromeSource({ cookies: false, history: true })],
     onBrowserProfileImportProgress: () => () => {},
   };

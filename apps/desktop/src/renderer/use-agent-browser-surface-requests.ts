@@ -129,7 +129,7 @@ export function useAgentBrowserSurfaceRequests(options: BrowserSurfaceRequests) 
   requestRef.current = handleRequest;
   useEffect(
     () =>
-      window.mixdogDesktop?.onBrowserOpenRequested?.((request) => {
+      window.cactuscodeDesktop?.onBrowserOpenRequested?.((request) => {
         requestRef.current(request, true, false);
       }),
     []

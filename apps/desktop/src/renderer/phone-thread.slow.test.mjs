@@ -256,7 +256,7 @@ async function phoneThread(t, items, { hold = null, pageItems } = {}) {
     await client.close();
   });
   const pages = { hold, waiting: [], asked: new Set(), release: async () => {} };
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     prefetchSession: (sessionId, limit) => {
       const ask = () => {
         const answer = adapter.calls.prefetchSession([sessionId, limit], host);
@@ -356,7 +356,7 @@ async function sentFromPhone(t, recent, fields) {
   const pane = await installPhonePaneDom(t);
   const doc = pane.dom.window.document;
   pane.defaultSessionLaneStore.apply(lane(recent, fields));
-  pane.dom.window.mixdogDesktop = { prefetchSession: () => new Promise(() => {}), invokeCapability: ISLAND_READ };
+  pane.dom.window.cactuscodeDesktop = { prefetchSession: () => new Promise(() => {}), invokeCapability: ISLAND_READ };
   const sent = [];
   const props = { ...pane.props('s'), submit: (_content, options) => new Promise(() => sent.push(options.id)) };
   const settle = async (sample = () => {}) => {

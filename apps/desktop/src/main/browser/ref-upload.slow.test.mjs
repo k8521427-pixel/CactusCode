@@ -89,7 +89,7 @@ function fixture({ fileInput = true, chooser = null } = {}) {
           return { object: { objectId: `w${params.backendNodeId}@${params.executionContextId}` } };
         }
         if (method === 'DOM.resolveNode') return { object: { objectId: `n${params.backendNodeId}` } };
-        if (method === 'Runtime.callFunctionOn' && params.functionDeclaration.includes('__mixdogDropGuard')) {
+        if (method === 'Runtime.callFunctionOn' && params.functionDeclaration.includes('__cactuscodeDropGuard')) {
           log.aimed.push([params.objectId, options.sessionId]);
           return { result: { value: true } };
         }

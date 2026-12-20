@@ -1,0 +1,98 @@
+[package]
+name = "cactuscode-entry"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+# The native `cactuscode` command: Node's `src/cli.mjs` and `src/app.mjs` (the argv grammar, the help, the refusals). It holds no core:
+# `exec` and the helper processes a core starts run on the `cactusd` installed beside it (src/handoff.rs).
+[[bin]]
+name = "cactuscode"
+path = "src/main.rs"
+
+[dependencies]
+# `worktree_name_error`, which names what a `--worktree` value may not be.
+cactuscode-app-protocol = { workspace = true }
+# The process lifecycle and the live-session mark a start goes through before an interactive run, and the command words this
+# program shares with `cactusd exec` (`command`).
+cactuscode-launch = { workspace = true }
+cactuscode-js = { workspace = true }
+cactuscode-rt = { workspace = true }
+# The two interactive runs: the terminal interface (`cactuscode_tui::run::run_tui`) and the `--plain` REPL (`cactuscode_repl::run`) with the
+# footer's renderer.
+cactuscode-tui = { workspace = true }
+cactuscode-repl = { workspace = true }
+serde_json = { workspace = true }
+cactuscode-workspace-hack = { version = "0.1", path = "../cactuscode-workspace-hack" }
+
+[target.'cfg(windows)'.dependencies]
+# The hand-off's wait on `cactusd` in this console: Ctrl+C, Ctrl+Break and an exec's console close left to it (within the close
+# window the system parameters set), no console window of its own without one, and the job that ends it with this process.
+windows-sys = { workspace = true, features = ["Win32_Foundation", "Win32_Security", "Win32_System_Console", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging"] }
+
+[dev-dependencies]
+cactuscode-testkit = { workspace = true }
+# The pseudo-terminals of the interactive tests (tests/node_free.rs, tests/pty_twin.rs) and the screen their output is replayed on.
+portable-pty = { workspace = true }
+cactuscode-term = { workspace = true }
+# The stand-in provider of tests/node_free.rs: the binary runs against a stand-in provider that serves TLS under a throwaway
+# certificate the binary is pinned to (`REPLAY_PROVIDER_PIN`, a `test-support` control of the HTTP client).
+httparse = { workspace = true }
+flate2 = { workspace = true }
+rcgen = { workspace = true }
+rustls = { workspace = true, features = ["ring", "std"] }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["rt-multi-thread", "net", "io-util", "sync", "time", "macros"] }
+tokio-rustls = { workspace = true, features = ["ring"] }
+regex = { workspace = true }
+uuid = { workspace = true, features = ["v4"] }
+
+# Every workspace crate this crate's tests build, with its test-only features, so a test build has one feature set
+# whatever packages are selected (<build-tools>\unify-test-features.py).
+cactuscode-ai = { workspace = true, features = ["count-work", "replay-bytes", "test-support", "virtual-clock"] }
+fancy-regex = { workspace = true, features = ["probe"] }
+cactuscode-acp = { workspace = true, features = ["test-support"] }
+cactuscode-agent = { workspace = true, features = ["test-support"] }
+cactuscode-app-server = { workspace = true, features = ["replay-controls"] }
+cactuscode-app-server-daemon = { workspace = true, features = ["replay-controls", "test-hooks"] }
+cactuscode-browser-engine = { workspace = true, features = ["test-support"] }
+cactuscode-cli = { workspace = true, features = ["crash-gates"] }
+cactuscode-core = { workspace = true, features = ["count-work", "replay-bytes", "test-support"] }
+cactuscode-core-api = { workspace = true, features = ["mock"] }
+cactuscode-core-base = { workspace = true, features = ["test-support"] }
+cactuscode-core-config = { workspace = true, features = ["count-work"] }
+cactuscode-core-domains = { workspace = true, features = ["count-work"] }
+cactuscode-core-review = { workspace = true, features = ["test-support"] }
+cactuscode-core-rooms = { workspace = true, features = ["test-support"] }
+cactuscode-core-run = { workspace = true, features = ["replay-controls", "test-support"] }
+cactuscode-core-session = { workspace = true, features = ["crash-gates", "replay-settled", "test-support", "virtual-clock"] }
+cactuscode-exthost = { workspace = true, features = ["test-support"] }
+cactuscode-exthost-worker = { workspace = true, features = ["test-support"] }
+cactuscode-fsio = { workspace = true, features = ["elide-syncs"] }
+cactuscode-js = { workspace = true, features = ["prefilter-probe"] }
+cactuscode-launch = { workspace = true, features = ["fake-core"] }
+cactuscode-mcp = { workspace = true, features = ["test-support"] }
+cactuscode-migrate = { workspace = true, features = ["crash-hook"] }
+cactuscode-office-com = { workspace = true, features = ["test-support"] }
+cactuscode-rt = { workspace = true, features = ["test-support", "virtual-clock"] }
+cactuscode-scm = { workspace = true, features = ["write-queue-hook"] }
+cactuscode-secrets = { workspace = true, features = ["count-work", "test-support"] }
+cactuscode-services = { workspace = true, features = ["assigned-pg-port", "test-support"] }
+cactuscode-skill-scripts = { workspace = true, features = ["test-support"] }
+cactuscode-spawn = { workspace = true, features = ["core", "core-test", "lease-clock", "scripted-shell"] }
+cactuscode-store = { workspace = true, features = ["crash-hook", "test-support"] }
+cactuscode-tools = { workspace = true, features = ["policy-observer", "test-support"] }
+cactuscode-trace = { workspace = true, features = ["flush-probe"] }
+cactuscode-workspace = { workspace = true, features = ["count-jobs", "kill-points", "replay-controls", "test-support"] }
+cactuscode-app-server-client = { workspace = true, features = ["test-support"] }
+cactuscode-image-egress = { workspace = true, features = ["test-support"] }
+cactuscode-imaging = { workspace = true, features = ["test-support"] }
+cactuscode-graph-host = { workspace = true, features = ["test-support"] }
+cactuscode-daemon-lifecycle = { workspace = true, features = ["test-support"] }
+
+[target.'cfg(windows)'.dev-dependencies]
+# The replay's Ctrl+C (a console control event to the binary's own console) and the processes a killed run leaves.
+windows-sys = { workspace = true, features = ["Win32_Foundation", "Win32_System_Console", "Win32_System_Diagnostics_ToolHelp", "Win32_System_Threading"] }

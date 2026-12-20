@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { promisify } from 'node:util';
 import test from 'node:test';
 import { PS_SESSION } from './ps-session.ts';
-import { MIXDOG_HOST_CSHARP } from './native-source.ts';
+import { CACTUSCODE_HOST_CSHARP } from './native-source.ts';
 import { PS_WINDOW_CAPTURE } from './ps-runtime.ts';
 import { NATIVE_CAPTURE_WORK_MS } from '../shared/capture-attempts.ts';
 import { probeWindowsGraphicsCapture } from './fixtures/wgc-capability.mjs';
@@ -20,7 +20,7 @@ test('WGC captures a covered fixture without foreign pixels, preserves foregroun
     t.skip(`WGC capability probe reported Windows.Graphics.Capture unavailable on this host: ${capability.reason}`);
     return;
   }
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-wgc-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-wgc-'));
   const fixture = `
 public sealed class WgcFixture : System.Windows.Forms.Form {
   [System.Runtime.InteropServices.DllImport("user32.dll")]
@@ -64,13 +64,13 @@ public sealed class WgcFixture : System.Windows.Forms.Form {
   }
 }
 `;
-  const session = PS_SESSION.replace(MIXDOG_HOST_CSHARP, `${MIXDOG_HOST_CSHARP}\n${fixture}`);
+  const session = PS_SESSION.replace(CACTUSCODE_HOST_CSHARP, `${CACTUSCODE_HOST_CSHARP}\n${fixture}`);
   const withForms = session.replace(
     /'System\.Drawing\.dll'\s*,\s*\$AccessibilityAssemblyPath/,
     "'System.Drawing.dll','System.Windows.Forms.dll',$$AccessibilityAssemblyPath"
   );
   if (withForms === session) {
-    throw new Error('WGC fixture could not add System.Windows.Forms.dll to MixdogHostRefs');
+    throw new Error('WGC fixture could not add System.Windows.Forms.dll to CactusCodeHostRefs');
   }
   const program =
     '[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)\n' +
@@ -143,7 +143,7 @@ try {
       {
         windowsHide: true,
         timeout: 60_000,
-        env: { ...process.env, MIXDOG_COMPUTER_HOST_CACHE: '', MIXDOG_COMPUTER_HOST_BUILD: '' },
+        env: { ...process.env, CACTUSCODE_COMPUTER_HOST_CACHE: '', CACTUSCODE_COMPUTER_HOST_BUILD: '' },
       }
     );
     const value = JSON.parse(stdout.trim());

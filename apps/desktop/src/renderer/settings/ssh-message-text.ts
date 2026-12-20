@@ -1,4 +1,4 @@
-import { sshMessages } from '@mixdog/protocol';
+import { sshMessages } from '@cactuscode/protocol';
 
 import type { SshMessage } from '../../shared/contract-ssh';
 import { t } from '../i18n';

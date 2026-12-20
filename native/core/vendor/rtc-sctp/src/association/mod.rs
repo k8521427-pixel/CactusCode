@@ -655,7 +655,7 @@ impl Association {
         Duration::from_millis(self.rto_mgr.srtt)
     }
 
-    /// mixdog: the sender's congestion state now.
+    /// cactuscode: the sender's congestion state now.
     pub fn congestion(&self) -> stats::Congestion {
         stats::Congestion {
             cwnd: self.cwnd,

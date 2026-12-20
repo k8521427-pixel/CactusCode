@@ -9,14 +9,14 @@
 // into a clean tree, recompute them there with that commit's own digest
 // implementation, and compare against what the run recorded. A run recorded
 // on the Node runtime is recomputed with that commit's contract-hash.mjs; one
-// recorded on the Rust core (its digest says `source: 'mixdogd'`) with that
-// commit's contract-hash-rust.mjs on a mixdogd built from the same tree
-// (cargo, or the command line in MIXDOG_CARGO), or on `--mixdogd <bin>` when
+// recorded on the Rust core (its digest says `source: 'cactusd'`) with that
+// commit's contract-hash-rust.mjs on a cactusd built from the same tree
+// (cargo, or the command line in CACTUSCODE_CARGO), or on `--cactusd <bin>` when
 // that build already exists.
 //
 //   node analysis/verify-source-commit.mjs
 //   node analysis/verify-source-commit.mjs --run jobs-full-sol-xhigh-k5-20260825-182921
-//   node analysis/verify-source-commit.mjs --run <jobsDir> --commit <sha> [--mixdogd <bin>]
+//   node analysis/verify-source-commit.mjs --run <jobsDir> --commit <sha> [--cactusd <bin>]
 //
 // Exit code is 0 only when every checked digest matches.
 import { execFileSync } from 'node:child_process';
@@ -106,30 +106,30 @@ function removeLink(link) {
   return false;
 }
 
-// The commit's own mixdogd: the one named on the command line, else built
+// The commit's own cactusd: the one named on the command line, else built
 // from the extracted tree into the verification's work folder.
 function commitBinary(tree, workDir) {
-  const given = optionValue('--mixdogd');
+  const given = optionValue('--cactusd');
   if (given) return resolve(given);
   const target = join(workDir, 'target');
-  const cargo = process.env.MIXDOG_CARGO;
-  execFileSync(cargo || 'cargo', ['build', '--locked', '-p', 'mixdog-cli', '--bin', 'mixdogd', '--target-dir', target], {
+  const cargo = process.env.CACTUSCODE_CARGO;
+  execFileSync(cargo || 'cargo', ['build', '--locked', '-p', 'cactuscode-cli', '--bin', 'cactusd', '--target-dir', target], {
     cwd: join(tree, 'native', 'core'),
     stdio: ['ignore', 'inherit', 'inherit'],
-    // MIXDOG_CARGO is a command line, which only a shell splits.
+    // CACTUSCODE_CARGO is a command line, which only a shell splits.
     shell: Boolean(cargo),
   });
-  return join(target, 'debug', platform() === 'win32' ? 'mixdogd.exe' : 'mixdogd');
+  return join(target, 'debug', platform() === 'win32' ? 'cactusd.exe' : 'cactusd');
 }
 
 function recomputeContract(tree, recorded, contractArgs, workDir) {
-  const rust = recorded.source === 'mixdogd';
+  const rust = recorded.source === 'cactusd';
   const name = rust ? 'contract-hash-rust.mjs' : 'contract-hash.mjs';
   const script = join(tree, 'benchmarks', 'terminal-bench-2.1', 'analysis', name);
   if (!existsSync(script)) {
     throw new Error(`the commit has no analysis/${name} to reproduce its ${rust ? 'Rust-core' : 'Node'} digests with`);
   }
-  const args = rust ? [...contractArgs, '--mixdogd', commitBinary(tree, workDir)] : contractArgs;
+  const args = rust ? [...contractArgs, '--cactusd', commitBinary(tree, workDir)] : contractArgs;
   const stdout = execFileSync(process.execPath, [script, ...args], {
     cwd: tree,
     encoding: 'utf8',
@@ -151,7 +151,7 @@ function verifyRun(entry, commitOverride) {
   const commit = commitOverride || String(entry.sourceCommit || '');
   if (!commit) throw new Error(`${entry.jobsDir}: no sourceCommit recorded`);
   const { contract, path } = recordedContract(entry.jobsDir);
-  const workDir = mkdtempSync(join(tmpdir(), 'mixdog-tb-verify-'));
+  const workDir = mkdtempSync(join(tmpdir(), 'cactuscode-tb-verify-'));
   let link = null;
   try {
     const tree = extractCommit(commit, workDir);
@@ -164,12 +164,12 @@ function verifyRun(entry, commitOverride) {
       rebuilt: rebuilt[field],
       ok: String(contract[field]) === String(rebuilt[field]),
     }));
-    if (entry.mixdogVersion) {
+    if (entry.cactuscodeVersion) {
       checks.unshift({
-        field: 'mixdogVersion',
-        recorded: entry.mixdogVersion,
+        field: 'cactuscodeVersion',
+        recorded: entry.cactuscodeVersion,
         rebuilt: version,
-        ok: String(entry.mixdogVersion) === String(version),
+        ok: String(entry.cactuscodeVersion) === String(version),
       });
     }
     return { commit, checks, evidence: path };

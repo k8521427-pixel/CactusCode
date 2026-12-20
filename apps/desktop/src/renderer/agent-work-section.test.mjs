@@ -50,7 +50,7 @@ function mount(t, pool, sessions, agentModeIds = [], unreadIds = []) {
   });
   dom.window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
   resetDismissedShellJobsCache();
-  dom.window.mixdogDesktop = { listAgentPool: async () => pool, subscribeAgentPool: () => () => {} };
+  dom.window.cactuscodeDesktop = { listAgentPool: async () => pool, subscribeAgentPool: () => () => {} };
   const opened = [];
   const render = () =>
     act(async () =>
@@ -336,8 +336,8 @@ function leadHost(window, stored = null) {
       for (const listener of host.listeners) listener({ scope: 'desktop' });
     },
   };
-  const base = window.mixdogDesktop;
-  window.mixdogDesktop = {
+  const base = window.cactuscodeDesktop;
+  window.cactuscodeDesktop = {
     ...base,
     invokeCapability: async ({ capability, args }) => {
       host.calls.push([capability, ...args]);
@@ -403,11 +403,11 @@ test('a face this device kept in localStorage moves to the host once, then is dr
   t.after(resetLeadAvatar);
   resetLeadAvatar();
   const m = mount(t, [poolLead('c1')], [coding('c1')]);
-  m.window.localStorage.setItem('mixdog.leadAvatar', JSON.stringify(CORGI));
+  m.window.localStorage.setItem('cactuscode.leadAvatar', JSON.stringify(CORGI));
   const host = leadHost(m.window, null);
   await m.render();
   assert.deepEqual(host.stored, CORGI, 'adopted by the host');
-  assert.equal(m.window.localStorage.getItem('mixdog.leadAvatar'), null, 'and dropped locally');
+  assert.equal(m.window.localStorage.getItem('cactuscode.leadAvatar'), null, 'and dropped locally');
 });
 
 // Sub-agents under a Lead row or a bot row: the chevron, the existing tree rows, keyboard, attention.

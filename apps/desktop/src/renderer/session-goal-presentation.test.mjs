@@ -18,7 +18,7 @@ import i18n, { t } from './i18n.ts';
 
 installTestDom(null, {
   html: '<!doctype html><body></body>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['Node'],
 });
 
@@ -315,7 +315,7 @@ test('step rows carry accessible status text', async () => {
 });
 test('closing the drawer drops an armed Stop confirmation', async () => {
   const calls = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async (request) => {
       calls.push(request);
       return { value: { ok: true } };
@@ -360,7 +360,7 @@ test('closing the drawer drops an armed Stop confirmation', async () => {
   } finally {
     await act(async () => root.unmount());
     host.remove();
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
 });
 

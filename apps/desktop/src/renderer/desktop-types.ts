@@ -346,14 +346,14 @@ export const EMPTY_TRANSCRIPT_ITEMS: TranscriptItem[] = [];
 
 /** Legacy shared Unified/Split key; the three surfaces below persist
  *  separately now and only read this one as the first-run fallback. */
-export const REVIEW_DIFF_STYLE_KEY = 'mixdog.review-diff-style.v1';
+export const REVIEW_DIFF_STYLE_KEY = 'cactuscode.review-diff-style.v1';
 /** Unified/Split is remembered PER SURFACE: the Source Control diff
  *  tab, the TurnReview bar above the composer, the Session Diff dock's tab. */
-export const SCM_DIFF_STYLE_KEY = 'mixdog.scm-diff-style.v1';
-export const TURN_REVIEW_DIFF_STYLE_KEY = 'mixdog.turn-review-diff-style.v1';
-export const SESSION_DIFF_STYLE_KEY = 'mixdog.session-diff-style.v1';
+export const SCM_DIFF_STYLE_KEY = 'cactuscode.scm-diff-style.v1';
+export const TURN_REVIEW_DIFF_STYLE_KEY = 'cactuscode.turn-review-diff-style.v1';
+export const SESSION_DIFF_STYLE_KEY = 'cactuscode.session-diff-style.v1';
 /** The composer chip's and Changes pane's one global source (uncommitted, branch, …). */
-export const SESSION_CHANGES_SOURCE_KEY = 'mixdog.session-changes-source.v1';
+export const SESSION_CHANGES_SOURCE_KEY = 'cactuscode.session-changes-source.v1';
 
 export type DiffStyle = 'unified' | 'split';
 

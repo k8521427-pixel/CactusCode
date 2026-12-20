@@ -7,7 +7,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { restore } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/', pretendToBeVisual: true },
+  jsdom: { url: 'https://cactuscode.test/', pretendToBeVisual: true },
   expose: ['Node', 'HTMLElement', 'HTMLInputElement', 'Event', 'KeyboardEvent'],
 });
 after(restore);
@@ -19,7 +19,7 @@ const { clearActiveEditorDocument, setActiveEditorDocument } = await import('./e
 
 test('command palette shortcut hints show on desktop and are hidden on the phone surface', async (t) => {
   const root = document.documentElement;
-  t.after(() => root.removeAttribute('data-mixdog-mobile-tabs'));
+  t.after(() => root.removeAttribute('data-cactuscode-mobile-tabs'));
   const render = async () => {
     const host = document.createElement('main');
     document.body.append(host);
@@ -43,7 +43,7 @@ test('command palette shortcut hints show on desktop and are hidden on the phone
   };
 
   assert.deepEqual(await render(), ['Ctrl+B']);
-  root.setAttribute('data-mixdog-mobile-tabs', '');
+  root.setAttribute('data-cactuscode-mobile-tabs', '');
   assert.deepEqual(await render(), []);
 });
 
@@ -52,7 +52,7 @@ test('Quick Open # project symbols explains why results are empty when no projec
   t.mock.method(window, 'setTimeout', (...args) => globalThis.setTimeout(...args));
   t.mock.method(window, 'clearTimeout', (id) => globalThis.clearTimeout(id));
   const typeQuery = async (props, query, desktop) => {
-    window.mixdogDesktop = desktop;
+    window.cactuscodeDesktop = desktop;
     const host = document.createElement('main');
     document.body.append(host);
     const reactRoot = createRoot(host);
@@ -80,7 +80,7 @@ test('Quick Open # project symbols explains why results are empty when no projec
     const statusText = document.querySelector('.workbench-quick-results')?.textContent || '';
     await act(async () => reactRoot.unmount());
     host.remove();
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
     return statusText;
   };
 

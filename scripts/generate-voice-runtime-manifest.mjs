@@ -22,7 +22,7 @@ function loadVoiceRuntimeConfig() {
   if (!/^[a-f0-9]{40}$/.test(config.whisperCommit || '')) {
     throw new Error('voice runtime config has an invalid whisperCommit')
   }
-  if (!/^\d+\.\d+\.\d+-mixdog\.\d+$/.test(config.ffmpegVersion || '')) {
+  if (!/^\d+\.\d+\.\d+-cactuscode\.\d+$/.test(config.ffmpegVersion || '')) {
     throw new Error('voice runtime config has an invalid ffmpegVersion')
   }
   if (!Array.isArray(config.platforms) || config.platforms.length === 0) {
@@ -102,7 +102,7 @@ export function isHiddenDraftReleaseUrl(sourceUrl, { repository, asset }) {
 
 export function buildVoiceRuntimePlatforms(
   releaseAssets,
-  { repository = 'tribgames/mixdog', tag = VOICE_RUNTIME_TAG } = {},
+  { repository = 'k8521427-pixel/CactusCode', tag = VOICE_RUNTIME_TAG } = {},
 ) {
   const byName = new Map((releaseAssets || []).map((asset) => [asset.name, asset]))
   const expectedAssets = new Set(VOICE_RUNTIME_CONFIG.platforms.map((platform) => platform.asset))
@@ -148,7 +148,7 @@ function ffmpegAssetName(spec) {
 
 export function buildVoiceFfmpegPlatforms(
   releaseAssets,
-  { repository = 'tribgames/mixdog', tag = VOICE_RUNTIME_TAG } = {},
+  { repository = 'k8521427-pixel/CactusCode', tag = VOICE_RUNTIME_TAG } = {},
 ) {
   const byName = new Map((releaseAssets || []).map((asset) => [asset.name, asset]))
   const platforms = {}
@@ -178,7 +178,7 @@ function githubHeaders(token, accept = 'application/vnd.github+json') {
   return {
     Accept: accept,
     'X-GitHub-Api-Version': '2022-11-28',
-    'User-Agent': 'mixdog-voice-runtime-manifest',
+    'User-Agent': 'cactuscode-voice-runtime-manifest',
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   }
 }
@@ -256,7 +256,7 @@ export function sameVoiceRuntimeIdentity(left, right) {
 
 export async function assertVoiceRuntimeManifestIdentity(
   manifest,
-  { repository = 'tribgames/mixdog' } = {},
+  { repository = 'k8521427-pixel/CactusCode' } = {},
 ) {
   const expectedSource = `ggml-org/whisper.cpp@${VOICE_RUNTIME_COMMIT}`
   const expectedHash = await voiceRuntimeBuildHash()
@@ -338,7 +338,7 @@ function assertVoiceFfmpegManifest(manifest, repository) {
 }
 
 async function main() {
-  const repository = String(process.env.GITHUB_REPOSITORY || 'tribgames/mixdog')
+  const repository = String(process.env.GITHUB_REPOSITORY || 'k8521427-pixel/CactusCode')
   const tag = String(process.env.RELEASE_TAG || VOICE_RUNTIME_TAG)
   if (tag !== VOICE_RUNTIME_TAG) {
     throw new Error(`voice runtime tag must be ${VOICE_RUNTIME_TAG}, got ${tag}`)

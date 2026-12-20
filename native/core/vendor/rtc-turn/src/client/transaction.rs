@@ -37,7 +37,7 @@ pub(crate) struct TransactionConfig {
     pub(crate) peer_addr: SocketAddr,
     pub(crate) transport_protocol: TransportProtocol,
     pub(crate) interval: u64,
-    /// mixdog: wait before a transaction over a reliable transport times out (default Ti, 39.5 s).
+    /// cactuscode: wait before a transaction over a reliable transport times out (default Ti, 39.5 s).
     pub(crate) reliable_timeout: Duration,
 }
 

@@ -20,7 +20,7 @@ test('the preference defaults to the system clock and persists a choice', (t) =>
   let changes = 0;
   const unsubscribe = subscribeTimeFormat(() => (changes += 1));
   assert.equal(setTimeFormat('24h'), true);
-  assert.equal(window.localStorage.getItem('mixdog.desktop.time-format.v1'), '24h');
+  assert.equal(window.localStorage.getItem('cactuscode.desktop.time-format.v1'), '24h');
   assert.equal(getTimeFormat(), '24h');
   assert.deepEqual(timeFormatOptions(), { hourCycle: 'h23' });
   setTimeFormat('12h');
@@ -28,7 +28,7 @@ test('the preference defaults to the system clock and persists a choice', (t) =>
   unsubscribe();
   setTimeFormat('system');
   assert.equal(changes, 2);
-  window.localStorage.setItem('mixdog.desktop.time-format.v1', 'bogus');
+  window.localStorage.setItem('cactuscode.desktop.time-format.v1', 'bogus');
   assert.equal(getTimeFormat(), 'system');
 });
 
@@ -106,7 +106,7 @@ test('the settings row reloads only after a saved change; a failed write shows a
     rootId: 'root',
     jsdom: { virtualConsole },
   });
-  dom.window.mixdogDesktop = { subscribeSettingsChanged: () => () => {} };
+  dom.window.cactuscodeDesktop = { subscribeSettingsChanged: () => () => {} };
   const { DisplayPanel } = await import('./settings/general-panel.tsx');
   const { t: translate } = await import('./i18n.ts');
   setTimeFormat('system');

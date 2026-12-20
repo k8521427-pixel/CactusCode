@@ -10,7 +10,7 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const cases = JSON.parse(readFileSync(join(root, 'test-vectors', 'origin-policy.json'), 'utf8'));
 const j = (value) => (value === null ? 'null' : JSON.stringify(value));
 
-const source = `package io.mixdog.app;
+const source = `package io.cactuscode.app;
 import java.util.*;
 public class OriginPolicyCheck {
   static int failures = 0;
@@ -30,7 +30,7 @@ ${cases.allowed.map((c) => `    eq(OriginPolicy.isAllowed(${j(c.url)}, saved), $
 }
 `;
 
-const queueSource = `package io.mixdog.app;
+const queueSource = `package io.cactuscode.app;
 import java.util.*;
 public class QueueCheck {
   static int failures = 0;
@@ -98,7 +98,7 @@ public class QueueCheck {
 }
 `;
 
-const fileSaveSource = `package io.mixdog.app;
+const fileSaveSource = `package io.cactuscode.app;
 import java.util.*;
 public class FileSaveCheck {
   static int failures = 0;
@@ -194,7 +194,7 @@ public class FileSaveCheck {
 }
 `;
 
-const reconnectSource = `package io.mixdog.app;
+const reconnectSource = `package io.cactuscode.app;
 import java.util.*;
 public class ReconnectCheck {
   static int failures = 0;
@@ -447,24 +447,24 @@ public class ReconnectCheck {
 }
 `;
 
-const dir = mkdtempSync(join(tmpdir(), 'mixdog-origin-'));
+const dir = mkdtempSync(join(tmpdir(), 'cactuscode-origin-'));
 try {
-  const pkg = join(dir, 'io', 'mixdog', 'app');
+  const pkg = join(dir, 'io', 'cactuscode', 'app');
   mkdirSync(pkg, { recursive: true });
-  cpSync(join(root, 'android/app/src/main/java/io/mixdog/app/OriginPolicy.java'), join(pkg, 'OriginPolicy.java'));
+  cpSync(join(root, 'android/app/src/main/java/io/cactuscode/app/OriginPolicy.java'), join(pkg, 'OriginPolicy.java'));
   writeFileSync(join(pkg, 'OriginPolicyCheck.java'), source);
   for (const name of ['PendingActionQueue', 'NavigationPolicy', 'WebViewInsets']) {
-    cpSync(join(root, `android/app/src/main/java/io/mixdog/app/${name}.java`), join(pkg, `${name}.java`));
+    cpSync(join(root, `android/app/src/main/java/io/cactuscode/app/${name}.java`), join(pkg, `${name}.java`));
   }
   writeFileSync(join(pkg, 'QueueCheck.java'), queueSource);
   cpSync(
-    join(root, 'android/app/src/main/java/io/mixdog/app/FileSaveSessions.java'),
+    join(root, 'android/app/src/main/java/io/cactuscode/app/FileSaveSessions.java'),
     join(pkg, 'FileSaveSessions.java')
   );
   writeFileSync(join(pkg, 'FileSaveCheck.java'), fileSaveSource);
-  cpSync(join(root, 'android/app/src/main/java/io/mixdog/app/ReconnectState.java'), join(pkg, 'ReconnectState.java'));
+  cpSync(join(root, 'android/app/src/main/java/io/cactuscode/app/ReconnectState.java'), join(pkg, 'ReconnectState.java'));
   cpSync(
-    join(root, 'android/app/src/main/java/io/mixdog/app/NetworkSwitchTracker.java'),
+    join(root, 'android/app/src/main/java/io/cactuscode/app/NetworkSwitchTracker.java'),
     join(pkg, 'NetworkSwitchTracker.java')
   );
   writeFileSync(join(pkg, 'ReconnectCheck.java'), reconnectSource);
@@ -489,10 +489,10 @@ try {
     ],
     { stdio: 'inherit' }
   );
-  execFileSync('java', ['-cp', dir, 'io.mixdog.app.OriginPolicyCheck'], { stdio: 'inherit' });
-  execFileSync('java', ['-cp', dir, 'io.mixdog.app.QueueCheck'], { stdio: 'inherit' });
-  execFileSync('java', ['-cp', dir, 'io.mixdog.app.FileSaveCheck'], { stdio: 'inherit' });
-  execFileSync('java', ['-cp', dir, 'io.mixdog.app.ReconnectCheck'], { stdio: 'inherit' });
+  execFileSync('java', ['-cp', dir, 'io.cactuscode.app.OriginPolicyCheck'], { stdio: 'inherit' });
+  execFileSync('java', ['-cp', dir, 'io.cactuscode.app.QueueCheck'], { stdio: 'inherit' });
+  execFileSync('java', ['-cp', dir, 'io.cactuscode.app.FileSaveCheck'], { stdio: 'inherit' });
+  execFileSync('java', ['-cp', dir, 'io.cactuscode.app.ReconnectCheck'], { stdio: 'inherit' });
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }

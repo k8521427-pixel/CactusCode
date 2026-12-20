@@ -9,7 +9,7 @@ const select = (cls, label) => `<div class="mx-select-root route-select ${cls}">
   <button type="button" class="mx-select-trigger"><span class="mx-select-value">${label}</span><svg width="12" height="12"></svg></button></div>`;
 const chips = `<div class="composer-project-context" id="c-project"><svg width="14" height="14"></svg>
     <div class="mx-select-root context-pill-select project-context-select">
-      <button type="button" class="mx-select-trigger"><span class="mx-select-value">mixdog-project</span><svg width="12" height="12"></svg></button></div></div>
+      <button type="button" class="mx-select-trigger"><span class="mx-select-value">cactuscode-project</span><svg width="12" height="12"></svg></button></div></div>
   <div class="composer-route-workflow" id="c-workflow">${select('workflow-context-select', 'Default workflow')}</div>
   <div class="composer-route-workflow" id="c-delegation">${select('context-pill-select orchestration-mode-select', 'Collaborative')}</div>
   <div class="composer-branch-context" id="c-branch"><button type="button" class="branch-chip-trigger">
@@ -35,7 +35,7 @@ test('new-session phone layout: chips above the card, model in the card row, not
   t.after(() => browser.close());
   const page = await browser.newPage();
   await page.setViewport({ width: 390, height: 800 });
-  await page.setContent(`<!doctype html><html data-mixdog-mobile-tabs><body style="margin:0">
+  await page.setContent(`<!doctype html><html data-cactuscode-mobile-tabs><body style="margin:0">
     <main class="workspace" style="width:100vw;height:700px">
       <section class="conversation" style="height:700px;justify-content:flex-end">
         <div class="composer-region">

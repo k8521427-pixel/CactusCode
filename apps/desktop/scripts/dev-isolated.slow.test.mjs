@@ -31,15 +31,15 @@ const exec = promisify(execFile);
 const moduleUrl = new URL('./dev-isolated.mjs', import.meta.url).href;
 
 // Fixture instances must sit outside every shared location assertIsolation forbids. A TEMP
-// inside ~/.mixdog (an agent session's scratch) is one of them, so the base moves out of it.
+// inside ~/.cactuscode (an agent session's scratch) is one of them, so the base moves out of it.
 const isInside = (parent, path) => {
   const rel = relative(parent, path);
   return rel === '' || (rel.split(sep)[0] !== '..' && !isAbsolute(rel));
 };
-const fixtureBase = isInside(join(homedir(), '.mixdog'), tmpdir()) ? homedir() : tmpdir();
+const fixtureBase = isInside(join(homedir(), '.cactuscode'), tmpdir()) ? homedir() : tmpdir();
 
 async function tempRoot(t) {
-  const root = await mkdtemp(join(fixtureBase, 'mixdog-isolated-test-'));
+  const root = await mkdtemp(join(fixtureBase, 'cactuscode-isolated-test-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   return root;
 }
@@ -109,9 +109,9 @@ test('an isolated instance keeps the Google OAuth client so the built-in sign-in
   const instanceDir = join(root, 'instances', 'google-000000');
   const parent = {
     ...process.env,
-    MIXDOG_GOOGLE_OAUTH_CLIENT_ID: 'mixdog.apps.googleusercontent.com',
-    MIXDOG_GOOGLE_OAUTH_CLIENT_SECRET: 'GOCSPX-public',
-    MIXDOG_RELAY_URL: 'wss://relay.example.com',
+    CACTUSCODE_GOOGLE_OAUTH_CLIENT_ID: 'cactuscode.apps.googleusercontent.com',
+    CACTUSCODE_GOOGLE_OAUTH_CLIENT_SECRET: 'GOCSPX-public',
+    CACTUSCODE_RELAY_URL: 'wss://relay.example.com',
   };
   const env = await instanceEnv({
     instanceDir,
@@ -120,9 +120,9 @@ test('an isolated instance keeps the Google OAuth client so the built-in sign-in
     appDir: join(instanceDir, 'app', 'desktop'),
     parent,
   });
-  assert.equal(env.MIXDOG_GOOGLE_OAUTH_CLIENT_ID, 'mixdog.apps.googleusercontent.com');
-  assert.equal(env.MIXDOG_GOOGLE_OAUTH_CLIENT_SECRET, 'GOCSPX-public');
-  assert.equal(env.MIXDOG_RELAY_URL, 'off', 'every other live override is still replaced');
+  assert.equal(env.CACTUSCODE_GOOGLE_OAUTH_CLIENT_ID, 'cactuscode.apps.googleusercontent.com');
+  assert.equal(env.CACTUSCODE_GOOGLE_OAUTH_CLIENT_SECRET, 'GOCSPX-public');
+  assert.equal(env.CACTUSCODE_RELAY_URL, 'off', 'every other live override is still replaced');
 });
 
 test('the instance environment never names the real data, userData or the shared dev profile', async (t) => {
@@ -130,10 +130,10 @@ test('the instance environment never names the real data, userData or the shared
   const instanceDir = join(root, 'instances', 'x-000000');
   const parent = {
     ...process.env,
-    MIXDOG_DATA_DIR: join(homedir(), '.mixdog', 'data'),
-    MIXDOG_HOME: join(homedir(), '.mixdog'),
-    MIXDOG_DESKTOP_USER_DATA: 'C:\\real-user-data',
-    MIXDOG_RELAY_URL: 'wss://relay.example.com',
+    CACTUSCODE_DATA_DIR: join(homedir(), '.cactuscode', 'data'),
+    CACTUSCODE_HOME: join(homedir(), '.cactuscode'),
+    CACTUSCODE_DESKTOP_USER_DATA: 'C:\\real-user-data',
+    CACTUSCODE_RELAY_URL: 'wss://relay.example.com',
   };
   const env = await instanceEnv({
     instanceDir,
@@ -143,33 +143,33 @@ test('the instance environment never names the real data, userData or the shared
     parent,
   });
   for (const key of [
-    'MIXDOG_DESKTOP_USER_DATA',
-    'MIXDOG_HOME',
-    'MIXDOG_DATA_DIR',
-    'MIXDOG_RUNTIME_ROOT',
-    'MIXDOG_BRIDGE_DISCOVERY_DIR',
-    'MIXDOG_PROJECTS_FILE',
+    'CACTUSCODE_DESKTOP_USER_DATA',
+    'CACTUSCODE_HOME',
+    'CACTUSCODE_DATA_DIR',
+    'CACTUSCODE_RUNTIME_ROOT',
+    'CACTUSCODE_BRIDGE_DISCOVERY_DIR',
+    'CACTUSCODE_PROJECTS_FILE',
   ]) {
     assert.ok(env[key].startsWith(instanceDir), `${key}=${env[key]}`);
   }
-  assert.equal(env.MIXDOG_RELAY_URL, 'off');
-  assert.equal(env.MIXDOG_DEV_RENDERER_PORT, '10500');
+  assert.equal(env.CACTUSCODE_RELAY_URL, 'off');
+  assert.equal(env.CACTUSCODE_DEV_RENDERER_PORT, '10500');
 
   const ports = { instanceDir, cdpPort: 9500, rendererPort: 10500, parent };
   assert.throws(
-    () => assertIsolation({ ...env, MIXDOG_DATA_DIR: join(homedir(), '.mixdog', 'data') }, ports),
-    /MIXDOG_DATA_DIR/
+    () => assertIsolation({ ...env, CACTUSCODE_DATA_DIR: join(homedir(), '.cactuscode', 'data') }, ports),
+    /CACTUSCODE_DATA_DIR/
   );
-  assert.throws(() => assertIsolation({ ...env, MIXDOG_RELAY_URL: '' }, ports), /relay/);
+  assert.throws(() => assertIsolation({ ...env, CACTUSCODE_RELAY_URL: '' }, ports), /relay/);
   // A provider's credential file named by its variable may not be one of the shared locations' files.
-  for (const shared of [join(homedir(), '.mixdog', 'data'), persistentDevProfileDir('default', parent)]) {
+  for (const shared of [join(homedir(), '.cactuscode', 'data'), persistentDevProfileDir('default', parent)]) {
     assert.throws(
       () => assertIsolation({ ...env, CURSOR_OAUTH_CREDENTIALS_PATH: join(shared, 'cursor-oauth.json') }, ports),
       /CURSOR_OAUTH_CREDENTIALS_PATH/
     );
   }
   assert.throws(
-    () => assertIsolation({ ...env, OPENAI_OAUTH_CREDENTIALS_PATH: join(homedir(), '.mixdog') }, ports),
+    () => assertIsolation({ ...env, OPENAI_OAUTH_CREDENTIALS_PATH: join(homedir(), '.cactuscode') }, ports),
     /OPENAI_OAUTH_CREDENTIALS_PATH/
   );
   assert.doesNotThrow(() =>
@@ -178,7 +178,7 @@ test('the instance environment never names the real data, userData or the shared
   assert.throws(() => assertIsolation(env, { ...ports, cdpPort: DEV_DEBUG_PORT }), /9342/);
   assert.throws(() => assertIsolation(env, { ...ports, rendererPort: devRendererPortFor(DEV_DEBUG_PORT) }), /9342/);
   // An instance root placed inside a shared location is refused too.
-  for (const shared of [join(homedir(), '.mixdog'), persistentDevProfileDir('default', parent)]) {
+  for (const shared of [join(homedir(), '.cactuscode'), persistentDevProfileDir('default', parent)]) {
     const inside = join(shared, 'instances', 'y');
     const sharedEnv = Object.fromEntries(
       Object.entries(env).map(([key, value]) => [key, value.replace(instanceDir, inside)])
@@ -197,8 +197,8 @@ test('a ready profile skips onboarding and the guide, and keeps the dev profile 
     agent: { default: 'workflow-lead', providers: { 'anthropic-oauth': {} }, onboarding: { completed: false } },
     defaultsVersion: 3,
   };
-  await writeFile(join(devDataDir, 'mixdog-config.json'), JSON.stringify(devConfig));
-  const read = async () => JSON.parse(await readFile(join(dataDir, 'mixdog-config.json'), 'utf8'));
+  await writeFile(join(devDataDir, 'cactuscode-config.json'), JSON.stringify(devConfig));
+  const read = async () => JSON.parse(await readFile(join(dataDir, 'cactuscode-config.json'), 'utf8'));
 
   await seedReadyConfig(dataDir, { withRoutes: true, devDataDir });
   const signedIn = await read();
@@ -216,7 +216,7 @@ test('a ready profile skips onboarding and the guide, and keeps the dev profile 
   assert.equal(skipped.agent.onboarding.completed, true);
 
   await writeFile(
-    join(devDataDir, 'mixdog-config.json'),
+    join(devDataDir, 'cactuscode-config.json'),
     JSON.stringify({ agent: { ...devConfig.agent, onboarding: { completed: true } }, defaultsVersion: 3 })
   );
   await seedReadyConfig(dataDir, { withRoutes: true, skipOnboarding: false, devDataDir });
@@ -427,26 +427,26 @@ test('a start with --copy-auth is refused, and cleaned up, when the GPT access t
   assert.deepEqual(await readdir(join(isolated, 'leases')), []);
 });
 
-test('the core an instance would start is found as the app finds it: MIXDOGD_BIN, else mixdogd on PATH', () => {
-  const bin = join(fixtureBase, 'core', 'mixdogd.exe');
-  const onPath = join(fixtureBase, 'tools', 'mixdogd.exe');
+test('the core an instance would start is found as the app finds it: CACTUSD_BIN, else cactusd on PATH', () => {
+  const bin = join(fixtureBase, 'core', 'cactusd.exe');
+  const onPath = join(fixtureBase, 'tools', 'cactusd.exe');
   const only = (...files) => ({
     platform: 'win32',
     cwd: join(fixtureBase, 'cwd'),
     canRun: (path) => files.includes(path),
   });
-  assert.equal(assertCoreBinary({ MIXDOGD_BIN: bin }, only(bin)), bin);
+  assert.equal(assertCoreBinary({ CACTUSD_BIN: bin }, only(bin)), bin);
   assert.equal(
     assertCoreBinary({ Path: [join(fixtureBase, 'empty'), join(fixtureBase, 'tools')].join(delimiter) }, only(onPath)),
     onPath
   );
   assert.throws(
-    () => assertCoreBinary({ MIXDOGD_BIN: bin, Path: join(fixtureBase, 'tools') }, only(onPath)),
-    /MIXDOGD_BIN names no file that can be run/
+    () => assertCoreBinary({ CACTUSD_BIN: bin, Path: join(fixtureBase, 'tools') }, only(onPath)),
+    /CACTUSD_BIN names no file that can be run/
   );
   assert.throws(
     () => assertCoreBinary({ Path: join(fixtureBase, 'empty') }, only(bin)),
-    /MIXDOGD_BIN is not set and PATH has no mixdogd that can be run/
+    /CACTUSD_BIN is not set and PATH has no cactusd that can be run/
   );
 });
 
@@ -454,27 +454,27 @@ test('a core without execute permission is refused like a missing one', {
   skip: process.platform === 'win32' && 'Windows has no execute bit',
 }, async (t) => {
   const root = await tempRoot(t);
-  const bin = join(root, 'mixdogd');
+  const bin = join(root, 'cactusd');
   await writeFile(bin, '', { mode: 0o644 });
-  assert.throws(() => assertCoreBinary({ MIXDOGD_BIN: bin }), /MIXDOGD_BIN names no file that can be run/);
-  assert.throws(() => assertCoreBinary({ PATH: root }), /PATH has no mixdogd that can be run/);
+  assert.throws(() => assertCoreBinary({ CACTUSD_BIN: bin }), /CACTUSD_BIN names no file that can be run/);
+  assert.throws(() => assertCoreBinary({ PATH: root }), /PATH has no cactusd that can be run/);
   await chmod(bin, 0o755);
-  assert.equal(assertCoreBinary({ MIXDOGD_BIN: bin }), bin);
+  assert.equal(assertCoreBinary({ CACTUSD_BIN: bin }), bin);
   assert.equal(assertCoreBinary({ PATH: root }), bin);
 });
 
 test('a start with no core to run is refused before anything is built, and cleaned up', async (t) => {
   const root = await tempRoot(t);
-  const saved = process.env.MIXDOGD_BIN;
-  process.env.MIXDOGD_BIN = join(root, 'absent', 'mixdogd.exe');
+  const saved = process.env.CACTUSD_BIN;
+  process.env.CACTUSD_BIN = join(root, 'absent', 'cactusd.exe');
   t.after(() => {
-    if (saved === undefined) delete process.env.MIXDOGD_BIN;
-    else process.env.MIXDOGD_BIN = saved;
+    if (saved === undefined) delete process.env.CACTUSD_BIN;
+    else process.env.CACTUSD_BIN = saved;
   });
   const isolated = join(root, 'isolated');
   await assert.rejects(
     startInstance({ name: 'nocore', root: isolated, devProfileDir: join(root, 'profile'), timeoutMs: 1000 }),
-    /MIXDOGD_BIN names no file that can be run/
+    /CACTUSD_BIN names no file that can be run/
   );
   assert.deepEqual(await readdir(join(isolated, 'instances')), []);
   assert.deepEqual(await readdir(join(isolated, 'leases')), []);
@@ -542,12 +542,12 @@ test('--copy-auth refuses a link above the kept dev profile, but accepts a linke
   await mkdir(join(outside, 'default', 'data', 'secrets'), { recursive: true });
   await writeFile(join(outside, 'default', 'data', 'provider-accounts.json'), 'stolen');
   await writeFile(join(outside, 'default', 'data', 'secrets', 'x.dpapi'), 'stolen');
-  await writeFile(join(outside, 'default', 'data', 'mixdog-config.json'), '{}');
+  await writeFile(join(outside, 'default', 'data', 'cactuscode-config.json'), '{}');
 
-  // base/mixdog-dev is a junction (on Windows: fs.symlinkSync(target, path, 'junction'), no admin needed).
+  // base/cactuscode-dev is a junction (on Windows: fs.symlinkSync(target, path, 'junction'), no admin needed).
   const base = join(root, 'base');
   await mkdir(base);
-  const keptRoot = join(base, 'mixdog-dev');
+  const keptRoot = join(base, 'cactuscode-dev');
   try {
     await symlink(outside, keptRoot, linkType);
   } catch (error) {
@@ -558,7 +558,7 @@ test('--copy-auth refuses a link above the kept dev profile, but accepts a linke
   const dataDir = join(root, 'data');
   await mkdir(dataDir);
 
-  // The default trusted root is the directory holding mixdog-dev.
+  // The default trusted root is the directory holding cactuscode-dev.
   await assert.rejects(copyDevAuth(dataDir, { devProfileDir: join(keptRoot, 'default') }), /symlink or junction/);
   await assert.rejects(
     seedReadyConfig(dataDir, { withRoutes: true, devDataDir: join(keptRoot, 'default', 'data') }),
@@ -641,7 +641,7 @@ test('process matching: the instance tree and its daemon, never a reused or unre
   const processes = [
     { pid: 10, ppid: 1, cmd: `node electron-vite.js dev --outDir ${instanceDir}\\app\\desktop\\out` },
     { pid: 11, ppid: 10, cmd: `electron.exe ${instanceDir}\\app\\desktop` },
-    { pid: 12, ppid: 11, cmd: 'C:\\repo\\target\\mixdogd.exe serve' },
+    { pid: 12, ppid: 11, cmd: 'C:\\repo\\target\\cactusd.exe serve' },
     { pid: 13, ppid: 12, cmd: 'node memory\\index.mjs' },
     { pid: 20, ppid: 1, cmd: 'electron.exe C:\\iso\\instances\\a-123456-ffffff\\app\\desktop' },
     { pid: 30, ppid: 1, cmd: 'electron.exe --remote-debugging-port=9342 .' },
@@ -708,8 +708,8 @@ test('stop kills the whole tree, including an orphaned daemon staged inside the 
   // An orphaned daemon running from the instance's staged `<instanceDir>/core/` copy.
   const daemonDir = join(instanceDir, 'core');
   await mkdir(daemonDir, { recursive: true });
-  await writeFile(join(daemonDir, 'mixdogd'), 'setInterval(() => {}, 1000);');
-  const daemon = spawn(process.execPath, [join(daemonDir, 'mixdogd')], {
+  await writeFile(join(daemonDir, 'cactusd'), 'setInterval(() => {}, 1000);');
+  const daemon = spawn(process.execPath, [join(daemonDir, 'cactusd')], {
     stdio: 'ignore',
     detached: true,
     windowsHide: true,
@@ -1074,11 +1074,11 @@ async function seedConfigAsStart(instance, profile, { copyAuth, skipOnboarding }
   }
   await restoreProviderConfig(instance.dataDir, instance.providerConfigs, instance.developerOptions);
   // A first start with nothing kept and onboarding left to run writes no config.
-  return readJsonFile(join(instance.dataDir, 'mixdog-config.json')).catch(() => ({}));
+  return readJsonFile(join(instance.dataDir, 'cactuscode-config.json')).catch(() => ({}));
 }
 
 async function setProviderConfig(dataDir, provider, entry) {
-  const file = join(dataDir, 'mixdog-config.json');
+  const file = join(dataDir, 'cactuscode-config.json');
   const config = await readJsonFile(file).catch(() => ({}));
   config.agent = { ...config.agent, providers: { ...config.agent?.providers, [provider]: entry } };
   await writeFile(file, JSON.stringify(config));
@@ -1142,7 +1142,7 @@ test('a sign-in kept before configs were saved comes back enabled, and stays so 
   // cursor-meta: started on the saved entry with no config, so its own config never named Cursor.
   const meta = await keepAuthInstance(root, profile, 'cursor-meta');
   assert.deepEqual(meta.providerConfigs, { 'cursor-oauth': { enabled: true } });
-  await writeFile(join(meta.dataDir, 'mixdog-config.json'), JSON.stringify({ agent: {} }));
+  await writeFile(join(meta.dataDir, 'cactuscode-config.json'), JSON.stringify({ agent: {} }));
   assert.deepEqual((await meta.stop()).carried, ['cursor-oauth']);
 
   const next = await keepAuthInstance(root, profile, 'next');
@@ -1161,9 +1161,9 @@ test('a developer-only provider comes back with its developer option as the inst
   await signInToAll(first.dataDir);
   await writeFile(join(first.dataDir, 'devin-oauth.json'), JSON.stringify({ access_token: 'devin-access' }));
   await writeFile(join(first.dataDir, 'mimo-oauth.json'), JSON.stringify({ apiKey: 'mimo-key' }));
-  const config = await readJsonFile(join(first.dataDir, 'mixdog-config.json'));
+  const config = await readJsonFile(join(first.dataDir, 'cactuscode-config.json'));
   config.agent.developer = { ...left, otherOption: true };
-  await writeFile(join(first.dataDir, 'mixdog-config.json'), JSON.stringify(config));
+  await writeFile(join(first.dataDir, 'cactuscode-config.json'), JSON.stringify(config));
   await first.stop();
 
   const second = await keepAuthInstance(root, profile, 'second');

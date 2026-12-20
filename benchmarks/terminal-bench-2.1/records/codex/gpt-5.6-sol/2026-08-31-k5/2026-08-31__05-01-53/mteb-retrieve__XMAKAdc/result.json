@@ -2,7 +2,7 @@
     "id": "d0d1858e-5b47-4afb-9fa8-31aa9cc947c8",
     "task_name": "terminal-bench/mteb-retrieve",
     "trial_name": "mteb-retrieve__XMAKAdc",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/mteb-retrieve__XMAKAdc",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/mteb-retrieve__XMAKAdc",
     "task_id": {
         "org": "terminal-bench",
         "name": "mteb-retrieve",

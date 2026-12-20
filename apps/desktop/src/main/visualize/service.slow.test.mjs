@@ -54,7 +54,7 @@ setCoreLocalPages(
 );
 
 function workspace() {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-visualize-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-visualize-'));
   const cwd = join(root, 'project');
   mkdirSync(join(cwd, 'site'), { recursive: true });
   writeFileSync(join(cwd, 'site', 'index.html'), '<h1>hi</h1>');
@@ -2175,7 +2175,7 @@ test('the overlay script carries its operation as JSON only', () => {
 });
 
 test('the visualize bridge publishes its discovery file and answers flat results', async () => {
-  const dataDirectory = mkdtempSync(join(tmpdir(), 'mixdog-visualize-bridge-'));
+  const dataDirectory = mkdtempSync(join(tmpdir(), 'cactuscode-visualize-bridge-'));
   const discoveryPath = join(dataDirectory, 'visualize-bridge.json');
   const { cwd, cleanup } = workspace();
   const { deps } = fakeDeps();

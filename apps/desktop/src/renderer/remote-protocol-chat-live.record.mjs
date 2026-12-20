@@ -1,9 +1,9 @@
-// Records what a RUNNING mixdogd answers for the roster scenario of remote-protocol-chat-roster.recorded.json: it starts the daemon in an
+// Records what a RUNNING cactusd answers for the roster scenario of remote-protocol-chat-roster.recorded.json: it starts the daemon in an
 // isolated env (the real-turn harness's env, PostgreSQL seeding, fake provider), builds the roster's sessions through the protocol (start,
 // name, favorite, read cursor, fork, answered turns), then archives, unarchives, re-archives and deletes, and after each action saves the core's
 // `thread/list` and every app-feed edge it pushed for it.
 //
-// Usage: node remote-protocol-chat-live.record.mjs <mixdogd.exe> <out file>   (MIXDOG_PG_RUNTIME_ARCHIVE = the win32-x64 PostgreSQL runtime tar.gz)
+// Usage: node remote-protocol-chat-live.record.mjs <cactusd.exe> <out file>   (CACTUSCODE_PG_RUNTIME_ARCHIVE = the win32-x64 PostgreSQL runtime tar.gz)
 // The out file is installed as the fixture by remote-protocol-chat-fixtures.mjs (`live`). The harness files this imports are pinned by sha256 in the recording's manifest. Nothing here waits for time: each step ends when the app
 // feed has delivered edges that fold to the core's own list (an event wait), and a hang ends the run through the harness deadline.
 import { isDeepStrictEqual } from 'node:util';
@@ -15,7 +15,7 @@ import { CLIENT_VERSION, openRecording } from './remote-protocol-chat-record-cor
 const [bin, outFile] = process.argv.slice(2);
 if (!outFile)
   throw new Error(
-    'usage: <mixdogd.exe> <out file> (MIXDOG_PG_RUNTIME_ARCHIVE names the win32-x64 PostgreSQL runtime tar.gz)'
+    'usage: <cactusd.exe> <out file> (CACTUSCODE_PG_RUNTIME_ARCHIVE names the win32-x64 PostgreSQL runtime tar.gz)'
   );
 // One run, one owned storage folder, one teardown (remote-protocol-chat-record-core.mjs): a dev core of THIS checkout, the public harness, and
 // everything started is ended on every path, the ones before the core serves included.
@@ -243,7 +243,7 @@ try {
       // The task workspace as the core itself names it (project/taskWorkspace): where a session made outside a project lives.
       taskWorkspace: (await call('project/taskWorkspace', {})).path,
       source:
-        'running mixdogd serve, isolated env (the public harness remote-protocol-chat-harness/lib, pinned above), driven over the WebSocket JSON-RPC protocol',
+        'running cactusd serve, isolated env (the public harness remote-protocol-chat-harness/lib, pinned above), driven over the WebSocket JSON-RPC protocol',
     }),
     made,
     projects,

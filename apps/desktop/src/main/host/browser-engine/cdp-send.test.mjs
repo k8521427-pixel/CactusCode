@@ -60,7 +60,7 @@ test('every method that is not on the list is -32015 and nothing is sent', async
     'Target.createTarget',
     'Debugger.enable',
     'Page.captureScreenshot',
-    'Mixdog.anything',
+    'CactusCode.anything',
     'page.getFrameTree',
     'Page.getFrameTree ',
     '',

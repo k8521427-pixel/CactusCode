@@ -5,7 +5,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { window, document, root, restore } = installTestDom(null, {
   html: '<!doctype html><html><body><div id="root"></div></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   globals: { navigator: { userAgent: 'Electron/43.0.0' } },
   rootId: 'root',
   expose: ['navigator', 'Node', 'Element', 'HTMLElement', 'Event', 'CustomEvent'],
@@ -22,7 +22,7 @@ const { useAppDockWarmup, useAppModuleWarmup, useAppWorkspaceWarmup } = await im
 
 async function drainWarmup(idle) {
   await act(async () => {
-    for (let round = 0; round < 500 && !window.__mixdogBootWarmupDrained; round += 1) {
+    for (let round = 0; round < 500 && !window.__cactuscodeBootWarmupDrained; round += 1) {
       for (const link of document.querySelectorAll('link[rel="modulepreload"]:not([data-landed])')) {
         link.dataset.landed = '';
         link.dispatchEvent(new window.Event('load'));
@@ -34,7 +34,7 @@ async function drainWarmup(idle) {
 }
 
 test('restored tabs behind the shown one, and the goal capsule, are downloaded at boot, never evaluated', async (t) => {
-  window.mixdogDesktop = { readCapabilities: async (requests) => requests.map(() => ({ ok: true, value: null })) };
+  window.cactuscodeDesktop = { readCapabilities: async (requests) => requests.map(() => ({ ok: true, value: null })) };
   const shown = { kind: 'new', draftId: 'd1' };
   const behind = [
     { kind: 'session', id: 's1' },
@@ -75,7 +75,7 @@ test('restored tabs behind the shown one, and the goal capsule, are downloaded a
     'non-surface tabs and duplicate hidden tabs collapse to one warmup task per surface kind'
   );
   await drainWarmup(idle);
-  assert.equal(window.__mixdogBootWarmupDrained, true);
+  assert.equal(window.__cactuscodeBootWarmupDrained, true);
   const preloaded = [...document.querySelectorAll('link[rel="modulepreload"]')].map((link) =>
     link.getAttribute('href')
   );
@@ -97,7 +97,7 @@ test("a restored project conversation's Source Control state is read at idle wit
   const { utilityDockModule } = await import('./app-snapshot-views.tsx');
   const statusReads = [];
   const dirReads = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     bootContext: { bootId: 'native-boot' },
     gitStatus: async (cwd) => {
       statusReads.push(cwd);
@@ -108,7 +108,7 @@ test("a restored project conversation's Source Control state is read at idle wit
       return [];
     },
   };
-  window.__mixdogWindowShown = true;
+  window.__cactuscodeWindowShown = true;
   const shownStudio = { kind: 'studio', id: 'st-shown' };
   const studioLoads = t.mock.method(studioViewModule, 'load', async () => ({}));
   const workspace = {
@@ -135,7 +135,7 @@ test("a restored project conversation's Source Control state is read at idle wit
   armBootWarmup();
   t.after(() => {
     for (const link of document.head.querySelectorAll('link')) link.remove();
-    delete window.__mixdogWindowShown;
+    delete window.__cactuscodeWindowShown;
     _setChunkFilesForTest({});
     _resetBootWarmupForTest();
   });
@@ -157,7 +157,7 @@ test("a restored project conversation's Source Control state is read at idle wit
       'native Electron skips sidebar chunks, explorer root, and hidden dock body, and collapses shown+hidden studio to one task'
     );
     await drainWarmup(idle);
-    assert.equal(window.__mixdogBootWarmupDrained, true);
+    assert.equal(window.__cactuscodeBootWarmupDrained, true);
     assert.deepEqual(statusReads, ['C:/dock-repo'], 'the git state is read ahead');
     assert.deepEqual(dirReads, [], 'native Electron skips eager explorer root reads at boot');
     assert.equal(dockWarm, false, 'native Electron does not hidden-mount the closed pane dock body');
@@ -179,7 +179,7 @@ test('an SSH server window with a native boot id keeps sidebar chunk, explorer r
   const { purgeDockGitState } = await import('./utility-dock-git-state.ts');
   const statusReads = [];
   const dirReads = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     bootContext: { bootId: 'ssh-boot' },
     connection: { id: 'srv-1', kind: 'ssh', name: 'build-box' },
     gitStatus: async (cwd) => {
@@ -191,7 +191,7 @@ test('an SSH server window with a native boot id keeps sidebar chunk, explorer r
       return [];
     },
   };
-  window.__mixdogWindowShown = true;
+  window.__cactuscodeWindowShown = true;
   const workspace = {
     focusedLeafId: 'L1',
     leaves: [{ type: 'leaf', id: 'L1', tabs: [{ kind: 'new', draftId: 'd1' }], activeKey: 'new:d1' }],
@@ -209,7 +209,7 @@ test('an SSH server window with a native boot id keeps sidebar chunk, explorer r
   armBootWarmup();
   t.after(() => {
     for (const link of document.head.querySelectorAll('link')) link.remove();
-    delete window.__mixdogWindowShown;
+    delete window.__cactuscodeWindowShown;
     purgeDockGitState('/srv/repo');
     resetExplorerRootCache();
     _setChunkFilesForTest({});
@@ -228,7 +228,7 @@ test('an SSH server window with a native boot id keeps sidebar chunk, explorer r
   try {
     await act(async () => sshRoot.render(React.createElement(Boot)));
     await drainWarmup(idle);
-    assert.equal(window.__mixdogBootWarmupDrained, true);
+    assert.equal(window.__cactuscodeBootWarmupDrained, true);
     const preloaded = [...document.querySelectorAll('link[rel="modulepreload"]')].map((link) =>
       link.getAttribute('href')
     );

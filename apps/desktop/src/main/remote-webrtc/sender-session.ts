@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url';
 import type { Session } from 'electron';
 
 /** No `persist:` prefix: the partition lives in memory and leaves nothing on disk. */
-export const REMOTE_WEBRTC_SENDER_PARTITION = 'mixdog-live-view-sender';
+export const REMOTE_WEBRTC_SENDER_PARTITION = 'cactuscode-live-view-sender';
 
 /** Load target of the sender page: the dev server's, or the built file. */
 export interface RemoteWebrtcSenderPage {

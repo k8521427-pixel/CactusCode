@@ -40,25 +40,25 @@ function makeDeps() {
 }
 
 test('keys_match_classification', () => {
-  const before = process.env.MIXDOG_DESKTOP_PERF;
-  process.env.MIXDOG_DESKTOP_PERF = '1';
+  const before = process.env.CACTUSCODE_DESKTOP_PERF;
+  process.env.CACTUSCODE_DESKTOP_PERF = '1';
   try {
     const api = createHostApi(makeDeps().deps);
     const expected = [...Object.values(HOST_KEYS).flat(), ...EXTRAS].sort();
     assert.deepEqual(Object.keys(api).sort(), expected);
   } finally {
-    if (before === undefined) delete process.env.MIXDOG_DESKTOP_PERF;
-    else process.env.MIXDOG_DESKTOP_PERF = before;
+    if (before === undefined) delete process.env.CACTUSCODE_DESKTOP_PERF;
+    else process.env.CACTUSCODE_DESKTOP_PERF = before;
   }
 });
 
 test('perfLog is absent unless the perf switch is on', () => {
-  const before = process.env.MIXDOG_DESKTOP_PERF;
-  delete process.env.MIXDOG_DESKTOP_PERF;
+  const before = process.env.CACTUSCODE_DESKTOP_PERF;
+  delete process.env.CACTUSCODE_DESKTOP_PERF;
   try {
     assert.equal('perfLog' in createHostApi(makeDeps().deps), false);
   } finally {
-    if (before !== undefined) process.env.MIXDOG_DESKTOP_PERF = before;
+    if (before !== undefined) process.env.CACTUSCODE_DESKTOP_PERF = before;
   }
 });
 

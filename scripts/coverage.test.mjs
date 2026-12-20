@@ -119,7 +119,7 @@ function sample(cwd) {
 async function fixture(t) {
   // The resolved path: macOS's temp directory sits behind /var → /private/var, and a CLI
   // spawned there reports the real cwd, so a path on the link read as outside the project.
-  const cwd = await realpath(await mkdtemp(join(tmpdir(), 'mixdog-coverage-')));
+  const cwd = await realpath(await mkdtemp(join(tmpdir(), 'cactuscode-coverage-')));
   t.after(() => rm(cwd, { recursive: true, force: true }));
   await mkdir(join(cwd, 'src/nested'), { recursive: true });
   await writeFile(join(cwd, 'src/nested/app.mjs'), APP_SOURCE);

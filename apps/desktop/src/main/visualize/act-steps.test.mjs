@@ -254,7 +254,7 @@ test('a timed-out evaluate stops the run and says the script may still be runnin
 });
 
 function service(overrides = {}) {
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-act-')));
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-act-')));
   mkdirSync(join(dir, 'site'));
   writeFileSync(join(dir, 'site', 'a.html'), '<button id="go">Go</button>');
   writeFileSync(join(dir, 'site', 'pic.png'), 'png');

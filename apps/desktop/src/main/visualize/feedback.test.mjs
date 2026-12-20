@@ -25,7 +25,7 @@ setCoreLocalPages(
 );
 
 function workspace() {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-visualize-feedback-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-visualize-feedback-'));
   const cwd = join(root, 'project');
   mkdirSync(join(cwd, 'site'), { recursive: true });
   writeFileSync(join(cwd, 'site', 'index.html'), '<h1>hi</h1>');

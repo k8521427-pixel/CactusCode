@@ -6,7 +6,7 @@ test('a rejected browser panel report reaches the renderer diagnostics', async (
   const { window } = installTestDom(t, { rootId: 'root' });
   const diagnostics = [];
   const calls = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     rendererDiagnostic: (entry) => diagnostics.push(entry),
     browserPanelShown: async (sessionId, shown, pane) => {
       calls.push([sessionId, shown, pane]);

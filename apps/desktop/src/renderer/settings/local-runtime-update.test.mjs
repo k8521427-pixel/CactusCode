@@ -5,7 +5,7 @@ import { installTestDom } from '../test-support/test-dom.mjs';
 
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/', pretendToBeVisual: true },
+  jsdom: { url: 'https://cactuscode.test/', pretendToBeVisual: true },
   expose: ['HTMLElement', 'Event'],
   actEnvironment: false,
 });
@@ -18,7 +18,7 @@ Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { us
 window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
 let pushSections = () => {};
 let sectionRevision = 0;
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   setTitleBarDimmed() {},
   rendererDiagnostic() {},
   sections: {
@@ -30,7 +30,7 @@ window.mixdogDesktop = {
   },
 };
 const { sectionStoreFor } = await import('../section-store.ts');
-sectionStoreFor(window.mixdogDesktop);
+sectionStoreFor(window.cactuscodeDesktop);
 const push = (localProvider) =>
   act(async () =>
     pushSections({

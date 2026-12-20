@@ -18,7 +18,7 @@ import type { VisualGrounding } from './ref-points';
 import type { AccessibilityRefSnapshot } from './snapshot-capture';
 
 /** Must match the renderer BrowserPane's <webview partition>. */
-export const BROWSER_PARTITION = 'persist:mixdog-browser';
+export const BROWSER_PARTITION = 'persist:cactuscode-browser';
 export const OPEN_SURFACE_TIMEOUT_MS = 8_000;
 export const NAVIGATE_SETTLE_TIMEOUT_MS = 20_000;
 export const ACTION_SETTLE_QUIET_MS = 350;
@@ -302,7 +302,7 @@ export type GuestChangeReason = 'document' | 'dialog' | 'chooser' | 'crash' | 's
 
 /** What the record tells an observer: a fact changed, or the host itself
  *  logged or refused something the core must see in order with the page's own
- *  events (`Mixdog.internalConsole`, `Mixdog.requestRefused`). */
+ *  events (`CactusCode.internalConsole`, `CactusCode.requestRefused`). */
 export type GuestStateEvent =
   | { kind: 'changed'; reason: GuestChangeReason }
   | { kind: 'internalConsole'; text: string }

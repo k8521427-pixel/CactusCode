@@ -4,7 +4,7 @@ import type { WorkspaceSelection } from './nav-types';
 import { createPaneLeaf, normalizePaneLayoutSessions, paneLeaves, type PaneLeaf, type PaneNode } from './pane-layout';
 import { parsePaneLayout } from './pane-layout-parse';
 
-export const PANE_LAYOUT_KEY = 'mixdog.desktop.pane-layout.v1';
+export const PANE_LAYOUT_KEY = 'cactuscode.desktop.pane-layout.v1';
 
 export interface PaneWorkspaceState {
   layout: PaneNode;
@@ -30,7 +30,7 @@ function fillEmptyPaneLeaves(layout: PaneNode): PaneNode {
  *  `readStoredPaneLayout` validates it the same way. Chromium can lose
  *  localStorage; the file survives. */
 export function paneLayoutFileStorage(): StorageLike {
-  return { getItem: () => window.mixdogDesktop?.readPaneLayoutFile?.() ?? null };
+  return { getItem: () => window.cactuscodeDesktop?.readPaneLayoutFile?.() ?? null };
 }
 
 /** Restore a persisted workspace; any malformed layout rejects the whole

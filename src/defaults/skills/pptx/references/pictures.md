@@ -257,10 +257,10 @@ async function render(slide, source, x, y, w, h, { glow = T.accent, glowAlpha = 
   if (glow) {
     const span = Math.max(w, h) * 1.6, px = Math.round(span * PX);
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 100 100"><defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#${glow}" stop-opacity="${glowAlpha}"/><stop offset="0.45" stop-color="#${glow}" stop-opacity="${glowAlpha * 0.3}"/><stop offset="1" stop-color="#${glow}" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="50" fill="url(#g)"/></svg>`;
-    slide.addImage({ data: await png(svg), ...box(x + w / 2 - span / 2, y + h / 2 - span / 2, span, span), altText: 'glow', objectName: 'mixdog-device:glow' });
+    slide.addImage({ data: await png(svg), ...box(x + w / 2 - span / 2, y + h / 2 - span / 2, span, span), altText: 'glow', objectName: 'cactuscode-device:glow' });
   }
   const buf = await sharp(source).resize(pw, ph, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
-  slide.addImage({ data: 'image/png;base64,' + buf.toString('base64'), ...box(x, y, w, h), ...(alt ? { altText: alt } : {}), objectName: 'mixdog-device:render' });
+  slide.addImage({ data: 'image/png;base64,' + buf.toString('base64'), ...box(x, y, w, h), ...(alt ? { altText: alt } : {}), objectName: 'cactuscode-device:render' });
   return box(x, y, w, h);
 }
 // Spot illustration: the drawn object a page without a photograph stands on — the organic blob and ribbon of the

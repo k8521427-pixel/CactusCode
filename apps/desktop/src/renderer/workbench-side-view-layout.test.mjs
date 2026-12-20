@@ -271,7 +271,7 @@ test('a corrupt or missing persisted layout falls back to the defaults', () => {
 });
 
 test('the stored arrangement is dropped once so the new defaults apply', () => {
-  const layoutKey = 'mixdog.desktop.workbench-side-view-layout.v1';
+  const layoutKey = 'cactuscode.desktop.workbench-side-view-layout.v1';
   const store = new Map([[layoutKey, '{}']]);
   const storage = {
     getItem: (key) => (store.has(key) ? store.get(key) : null),

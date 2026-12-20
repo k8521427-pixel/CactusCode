@@ -4,7 +4,7 @@ import test from 'node:test';
 const { approvalCardModel } = await import('./ApprovalCard.tsx');
 const { desktopToolActivityItemPresentation } = await import('./transcript-tool-model.ts');
 
-// An ACP agent's permission request (mixdog-acp turn.rs): the call's input plus its title, the title as the reason.
+// An ACP agent's permission request (cactuscode-acp turn.rs): the call's input plus its title, the title as the reason.
 // Both Antigravity presets name their own tools `antigravity_<kind>`; this one is the CLI's.
 const agentCall = (kind, input, title) => ({
   id: 'appr_1',
@@ -35,7 +35,7 @@ test("an external agent's call says its title once and shows only what the title
 });
 
 test("a result that arrived after its call closed reads as that call's result", () => {
-  // mixdog-acp rows.rs `late_arguments`: the call's own arguments and `resultOf`, the earlier call's id.
+  // cactuscode-acp rows.rs `late_arguments`: the call's own arguments and `resultOf`, the earlier call's id.
   const call = { kind: 'tool', id: 'call_2', name: 'antigravity_execute', result: 'woke', status: 'completed' };
   const earlier = desktopToolActivityItemPresentation({
     ...call,

@@ -27,7 +27,7 @@ export function useMixyCreated(api: StatusApi, enabled = true): boolean | null {
  *  opens only on request — the empty state's button, "+" or the automation
  *  picker. */
 export function useMixyFirstPane(active: boolean) {
-  const mixyCreated = useMixyCreated(window.mixdogDesktop, active);
+  const mixyCreated = useMixyCreated(window.cactuscodeDesktop, active);
   const [creatingMixy, setCreatingMixy] = useState(false);
   useEffect(() => onMixyDialogRequest(() => setCreatingMixy(true)), []);
   useEffect(() => (creatingMixy ? holdMixyDialogOpen() : undefined), [creatingMixy]);

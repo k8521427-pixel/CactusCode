@@ -10,7 +10,7 @@ const modules = toolModulesSource();
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
   jsdom: {
-    url: 'https://mixdog.test/',
+    url: 'https://cactuscode.test/',
   },
   expose: ['HTMLElement', 'Event'],
   actEnvironment: false,
@@ -26,7 +26,7 @@ window.matchMedia = () => ({
   addEventListener() {},
   removeEventListener() {},
 });
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   setTitleBarDimmed() {},
   rendererDiagnostic() {},
   sections: modules.sections,
@@ -365,7 +365,7 @@ test('an installed Git & GitHub keeps its switch, offers Install Git CLI while t
   }
 });
 
-test('system Git alone does not bypass the Mixdog install marker', async () => {
+test('system Git alone does not bypass the CactusCode install marker', async () => {
   const host = document.createElement('main');
   document.body.append(host);
   const root = createRoot(host);
@@ -1028,7 +1028,7 @@ test('the voice dialog saves the vocabulary on blur and shows the in-use count a
   // What the daemon answers: its fit kept the top two lines and left the third out.
   const answer = {
     ...installed,
-    vocabulary: { terms: ['Kubernetes', 'Mixdog', '김서연'], used: ['Kubernetes', 'Mixdog'], dropped: ['김서연'] },
+    vocabulary: { terms: ['Kubernetes', 'CactusCode', '김서연'], used: ['Kubernetes', 'CactusCode'], dropped: ['김서연'] },
   };
   const run = async (capability, args) => {
     calls.push([capability, args]);
@@ -1057,15 +1057,15 @@ test('the voice dialog saves the vocabulary on blur and shows the in-use count a
       field.focus();
       Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value').set.call(
         field,
-        'Kubernetes\n\n  Mixdog \n김서연\n'
+        'Kubernetes\n\n  CactusCode \n김서연\n'
       );
       field.dispatchEvent(new window.Event('input', { bubbles: true }));
     });
     assert.deepEqual(calls, [], 'typing alone saves nothing');
     await act(async () => field.blur());
-    assert.deepEqual(calls, [['setVoiceVocabulary', [['Kubernetes', 'Mixdog', '김서연']]]]);
+    assert.deepEqual(calls, [['setVoiceVocabulary', [['Kubernetes', 'CactusCode', '김서연']]]]);
     assert.deepEqual(status(), ['In use: 2 of 3', 'Not in use · 김서연']);
-    assert.equal(field.value, 'Kubernetes\nMixdog\n김서연');
+    assert.equal(field.value, 'Kubernetes\nCactusCode\n김서연');
   } finally {
     await act(async () => root.unmount());
     host.remove();

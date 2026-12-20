@@ -2,7 +2,7 @@
     "id": "f929904b-0f8f-4b4b-8913-3d598db8f986",
     "task_name": "terminal-bench/git-multibranch",
     "trial_name": "git-multibranch__gtuN5RT",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/git-multibranch__gtuN5RT",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/git-multibranch__gtuN5RT",
     "task_id": {
         "org": "terminal-bench",
         "name": "git-multibranch",

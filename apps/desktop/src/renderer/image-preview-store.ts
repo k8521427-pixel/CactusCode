@@ -69,7 +69,7 @@ export function memoryPreviewBackend(): PreviewBackend {
   };
 }
 
-const DB_NAME = 'mixdog-image-previews';
+const DB_NAME = 'cactuscode-image-previews';
 
 export function request<T>(req: IDBRequest<T>): Promise<T> {
   return new Promise((resolve, reject) => {
@@ -323,7 +323,7 @@ export function deleteSessionImagePreviews(session: string): void {
 
 // Earlier builds saved a new chat's first-send previews under the empty
 // session, where any chat could show them and nothing deleted them. Purged once.
-const LEGACY_PURGE_FLAG = 'mixdog.image-previews.empty-session-purged.v1';
+const LEGACY_PURGE_FLAG = 'cactuscode.image-previews.empty-session-purged.v1';
 
 /** The page's localStorage; undefined where reading it throws (an opaque or
  *  sandboxed origin denies the property itself, not just its writes). */

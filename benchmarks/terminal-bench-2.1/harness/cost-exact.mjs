@@ -1,4 +1,4 @@
-// Exact cost report for a mixdog jobs run — NO estimates.
+// Exact cost report for a cactuscode jobs run — NO estimates.
 // Replaces cost-exact.ps1: PS5's ConvertFrom-Json chokes on transcript JSON
 // (case-duplicate keys => non-terminating error left the previous trial's
 // object in scope and silently duplicated rows — observed 2026-08-03).
@@ -14,7 +14,7 @@
 //     (uncached + cached) for OpenAI mirrors — subtract cacheTokens there
 //     (verified 2026-08-08: sol trial in 24,601 = unc 9,753 + cr 14,848).
 // Rates: analysis/model-rates.mjs (unknown models report unsupported). Opus 5 cache write
-// $10/M (1h TTL) for BOTH sides — mixdog runs 1h TTL, and CC does too
+// $10/M (1h TTL) for BOTH sides — cactuscode runs 1h TTL, and CC does too
 // (measured 2026-08-03: all 89 jobs-full-cc-n8 trajectories report writes
 // exclusively under ephemeral_1h_input_tokens; ephemeral_5m total is 0).
 // GPT-5.6+ bills cache writes at 1.25x input (sol $6.25/M). Responses usage
@@ -36,7 +36,7 @@ const cc = ccPath && existsSync(ccPath) ? readJson(ccPath) : null;
 const rows = [];
 const sum = { n: 0, t: 0, cost: 0, costN: 0, turns: 0, turnN: 0, ctx: 0, win: 0, in: 0, cr: 0, cw: 0, out: 0 };
 const ccSum = { n: 0, t: 0, cost: 0, calls: 0, win: 0 };
-const pairs = []; // matched tasks: per-task 1:1 ratios (mixdog / CC)
+const pairs = []; // matched tasks: per-task 1:1 ratios (cactuscode / CC)
 const paired = { mixCost: 0, ccCost: 0, mixT: 0, ccT: 0 };
 for (const entry of readdirSync(runDir, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
@@ -79,7 +79,7 @@ for (const entry of readdirSync(runDir, { withFileTypes: true })) {
     let turns = Number.isFinite(Number(s?.lastIterationIndex)) ? Number(s.lastIterationIndex) : null;
     if (turns == null) {
         try {
-            const measured = (readFileSync(join(dir, 'agent', 'mixdog.txt'), 'utf8').match(/\[turn-timing\]/g) || []).length;
+            const measured = (readFileSync(join(dir, 'agent', 'cactuscode.txt'), 'utf8').match(/\[turn-timing\]/g) || []).length;
             if (measured > 0) turns = measured;
         } catch { /* older trials have no turn-timing log */ }
     }
@@ -124,8 +124,8 @@ if (sum.n > 0) {
     const avgCost = sum.costN > 0 ? `$${(sum.cost / sum.costN).toFixed(3)}` : 'unsupported';
     const totalCost = sum.costN > 0 ? `$${sum.cost.toFixed(2)}` : 'unsupported';
     const unsupported = sum.n - sum.costN;
-    console.log(`-- mixdog n=${sum.n}: win=${sum.win} avg agent=${Math.round(sum.t / sum.n)}s avg turns=${avgTurns} avg finalCtx=${Math.round(sum.ctx / sum.n / 1e3)}K avg cost=${avgCost} total=${totalCost}${unsupported ? ` unsupported=${unsupported}` : ''}`);
-    console.log(`-- mixdog components: in=${Math.round(sum.in / 1e3)}K cr=${Math.round(sum.cr / 1e3)}K cw=${Math.round(sum.cw / 1e3)}K out=${Math.round(sum.out / 1e3)}K`);
+    console.log(`-- cactuscode n=${sum.n}: win=${sum.win} avg agent=${Math.round(sum.t / sum.n)}s avg turns=${avgTurns} avg finalCtx=${Math.round(sum.ctx / sum.n / 1e3)}K avg cost=${avgCost} total=${totalCost}${unsupported ? ` unsupported=${unsupported}` : ''}`);
+    console.log(`-- cactuscode components: in=${Math.round(sum.in / 1e3)}K cr=${Math.round(sum.cr / 1e3)}K cw=${Math.round(sum.cw / 1e3)}K out=${Math.round(sum.out / 1e3)}K`);
 }
 if (ccSum.n > 0) {
     console.log(`-- CC 1:1  n=${ccSum.n}: win=${Math.round(ccSum.win)} avg agent=${Math.round(ccSum.t / ccSum.n)}s avg calls=${(ccSum.calls / ccSum.n).toFixed(1)} avg cost=$${(ccSum.cost / ccSum.n).toFixed(3)} total=$${ccSum.cost.toFixed(2)}`);
@@ -137,6 +137,6 @@ if (pairs.length > 0) {
     const median = (a) => a.length % 2 ? a[(a.length - 1) / 2] : (a[a.length / 2 - 1] + a[a.length / 2]) / 2;
     const geo = (a) => Math.exp(mean(a.map(Math.log)));
     const cheaper = pairs.filter((p) => p.ratio < 1).length;
-    console.log(`-- paired n=${pairs.length} (mixdog/CC per-task): cost mean=${mean(rs).toFixed(2)} geomean=${geo(rs).toFixed(2)} median=${median(rs).toFixed(2)} cheaper=${cheaper}/${pairs.length}; time mean=${mean(ts).toFixed(2)} geomean=${geo(ts).toFixed(2)} median=${median(ts).toFixed(2)}`);
-    console.log(`-- paired totals: mixdog $${paired.mixCost.toFixed(2)} vs CC $${paired.ccCost.toFixed(2)} (x${(paired.mixCost / paired.ccCost).toFixed(2)}); time ${Math.round(paired.mixT)}s vs ${Math.round(paired.ccT)}s (x${(paired.mixT / paired.ccT).toFixed(2)})`);
+    console.log(`-- paired n=${pairs.length} (cactuscode/CC per-task): cost mean=${mean(rs).toFixed(2)} geomean=${geo(rs).toFixed(2)} median=${median(rs).toFixed(2)} cheaper=${cheaper}/${pairs.length}; time mean=${mean(ts).toFixed(2)} geomean=${geo(ts).toFixed(2)} median=${median(ts).toFixed(2)}`);
+    console.log(`-- paired totals: cactuscode $${paired.mixCost.toFixed(2)} vs CC $${paired.ccCost.toFixed(2)} (x${(paired.mixCost / paired.ccCost).toFixed(2)}); time ${Math.round(paired.mixT)}s vs ${Math.round(paired.ccT)}s (x${(paired.mixT / paired.ccT).toFixed(2)})`);
 }

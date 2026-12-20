@@ -36,8 +36,8 @@ async function mountVoicePane(t) {
       return undefined;
     },
   });
-  const invokeCapability = pane.window.mixdogDesktop.invokeCapability;
-  pane.window.mixdogDesktop.invokeCapability = (request, options) => {
+  const invokeCapability = pane.window.cactuscodeDesktop.invokeCapability;
+  pane.window.cactuscodeDesktop.invokeCapability = (request, options) => {
     const promise = invokeCapability(request, options);
     if (request.capability === 'transcribeAudio') asked.lastTranscription = promise;
     return promise;
@@ -198,9 +198,9 @@ test('a voice send blocked for want of a model leaves its words in the draft', a
   };
   const customEvent = Object.getOwnPropertyDescriptor(globalThis, 'CustomEvent');
   Object.defineProperty(globalThis, 'CustomEvent', { configurable: true, writable: true, value: window.CustomEvent });
-  window.addEventListener('mixdog:open-model-picker', claim);
+  window.addEventListener('cactuscode:open-model-picker', claim);
   t.after(() => {
-    window.removeEventListener('mixdog:open-model-picker', claim);
+    window.removeEventListener('cactuscode:open-model-picker', claim);
     Object.defineProperty(globalThis, 'CustomEvent', customEvent);
   });
   await show({ shown: 'sess_v5', selected: 'sess_v5', lane: { provider: '', model: '' } });
@@ -248,9 +248,9 @@ test('a voice send before the picked lane lands keeps its words in the draft and
 
 /** Holds every transcription until `held.finish()` answers the latest one with `text` and flushes its consumer. */
 function holdTranscription(pane, text = WORDS) {
-  const transcribe = pane.window.mixdogDesktop.invokeCapability;
+  const transcribe = pane.window.cactuscodeDesktop.invokeCapability;
   const held = { finish: null, capabilities: [] };
-  pane.window.mixdogDesktop.invokeCapability = (request, options) => {
+  pane.window.cactuscodeDesktop.invokeCapability = (request, options) => {
     held.capabilities.push(request.capability);
     if (request.capability === 'transcribeAudio') {
       let resolveTranscription;

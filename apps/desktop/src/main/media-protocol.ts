@@ -1,4 +1,4 @@
-// Desktop byte lane: `mixdog-media://asset/<id>?variant=thumb`.
+// Desktop byte lane: `cactuscode-media://asset/<id>?variant=thumb`.
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { createReadStream, statSync } from 'node:fs';
 import { Readable } from 'node:stream';
@@ -38,7 +38,7 @@ function textResponse(status: number, body: string): Response {
   return new Response(body, { status, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }
 
-const PAGE_THUMB_PROOF_HEADER = 'x-mixdog-page-thumb-proof';
+const PAGE_THUMB_PROOF_HEADER = 'x-cactuscode-page-thumb-proof';
 
 function trustedRendererOrigin(): string | null {
   const raw = process.env.ELECTRON_RENDERER_URL;

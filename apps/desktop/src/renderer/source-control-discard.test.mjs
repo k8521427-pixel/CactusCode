@@ -52,7 +52,7 @@ async function mount(t, files, gitRevert) {
   window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
   window.HTMLElement.prototype.attachEvent = () => {};
   window.HTMLElement.prototype.detachEvent = () => {};
-  window.mixdogDesktop = { rendererDiagnostic() {}, gitStatus: async () => status, gitRevert };
+  window.cactuscodeDesktop = { rendererDiagnostic() {}, gitStatus: async () => status, gitRevert };
   const { SourceControlDock } = await import('./SourceControlDock.tsx');
   const { overrideConfirmAction } = await import('./app-confirm.tsx');
   const prompts = [];

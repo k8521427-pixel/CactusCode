@@ -2,7 +2,7 @@
     "id": "a90f6d97-cc18-449c-9830-d55ec92b4d1d",
     "task_name": "terminal-bench/protein-assembly",
     "trial_name": "protein-assembly__9acmqYD",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/protein-assembly__9acmqYD",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/protein-assembly__9acmqYD",
     "task_id": {
         "org": "terminal-bench",
         "name": "protein-assembly",

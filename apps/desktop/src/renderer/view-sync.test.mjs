@@ -66,7 +66,7 @@ test('only interrupted durable creations are retried, not application errors', a
     async () => {
       attempts++;
       if (attempts === 1)
-        throw Object.assign(new Error('lost receipt'), { code: 'MIXDOG_REMOTE_CONNECTION_INTERRUPTED' });
+        throw Object.assign(new Error('lost receipt'), { code: 'CACTUSCODE_REMOTE_CONNECTION_INTERRUPTED' });
       return 'same-session';
     },
     async () => {

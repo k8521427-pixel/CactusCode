@@ -4,7 +4,7 @@ import { requestSessionRead } from './session-read-request.ts';
 import { defaultSessionLaneStore } from './session-lane-store.ts';
 import { setRemoteConnectionState } from './remote-connection-state.ts';
 
-const STATE_EVENT = 'mixdog:remote-connection-state';
+const STATE_EVENT = 'cactuscode:remote-connection-state';
 
 /** A window that counts live connection-state listeners and holds timers, so a
  *  test can run a read's deadline on demand. */
@@ -28,8 +28,8 @@ function fixture(t, { remote = true, state = 'syncing', prefetchSession }) {
   const priorDocument = Object.getOwnPropertyDescriptor(globalThis, 'document');
   const win = Object.assign(new CountingWindow(), {
     Event,
-    mixdogDesktop: { prefetchSession },
-    ...(remote ? { mixdogRemoteServer: 'https://relay.example' } : {}),
+    cactuscodeDesktop: { prefetchSession },
+    ...(remote ? { cactuscodeRemoteServer: 'https://relay.example' } : {}),
   });
   Object.defineProperty(globalThis, 'window', { configurable: true, value: win });
   Object.defineProperty(globalThis, 'document', {

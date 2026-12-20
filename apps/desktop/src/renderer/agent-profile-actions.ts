@@ -31,7 +31,7 @@ const ask = (deps: AgentActionDeps, message: string, confirmLabel: string, key: 
 
 /** Switch a (non-Mixy) agent on or off; its model stays stored either way. */
 export async function setAgentOn(deps: AgentActionDeps, agentId: string, on: boolean): Promise<boolean> {
-  const api = deps.api ?? window.mixdogDesktop;
+  const api = deps.api ?? window.cactuscodeDesktop;
   if (agentId === MIXY_AGENT_ID || !api?.invokeCapability) return false;
   try {
     // A flag-only write must not re-save the route or check provider availability.
@@ -77,13 +77,13 @@ export async function resetConversation(
 }
 
 /** Fired on this window when the user deleted a bot here: its chat's tabs close. */
-export const BOT_DELETED_EVENT = 'mixdog:bot-deleted';
+export const BOT_DELETED_EVENT = 'cactuscode:bot-deleted';
 
 /** Delete a (non-Mixy) agent: the host archives its chat under its name
  *  (agent-home-sessions.ts), its schedules and webhooks wait, paused and
  *  hidden, for a restore (routine-owner.mjs); its open tabs close. */
 export async function deleteAgent(deps: AgentActionDeps, agentId: string, name: string): Promise<boolean> {
-  const api = deps.api ?? window.mixdogDesktop;
+  const api = deps.api ?? window.cactuscodeDesktop;
   if (agentId === MIXY_AGENT_ID || !api?.invokeCapability) return false;
   const question = t(
     'Delete {{name}}? The bot is archived with its chat, and its schedules and webhooks are paused until it is restored. Delete it again from Archived to remove it for good.',
@@ -107,7 +107,7 @@ export async function deleteAgent(deps: AgentActionDeps, agentId: string, name: 
 /** 복원 of a deleted bot's archived chat: the bot comes back as it was under
  *  its own id, its chat leaves 보관됨 and its routines return as they were. */
 export async function restoreAgent(deps: AgentActionDeps, agentId: string, name: string): Promise<boolean> {
-  const api = deps.api ?? window.mixdogDesktop;
+  const api = deps.api ?? window.cactuscodeDesktop;
   if (agentId === MIXY_AGENT_ID || !api?.invokeCapability) return false;
   try {
     // The host publishes the restored home on the session feed before answering.
@@ -138,7 +138,7 @@ async function askNewName(title: string, current: string, label: string, maxLeng
  *  saves it (Mixy's through its identity, as the profile does). Other fields
  *  stay as stored. */
 async function renameAgent(deps: AgentActionDeps, agentId: string, currentName: string): Promise<boolean> {
-  const api = deps.api ?? window.mixdogDesktop;
+  const api = deps.api ?? window.cactuscodeDesktop;
   if (!api?.invokeCapability) return false;
   const name = await askNewName(t('Rename bot'), currentName, t('Bot name'), BOT_NAME_MAX, `agent-rename:${agentId}`);
   if (!name) return false;
@@ -179,7 +179,7 @@ async function renameRoom(roomId: string, currentName: string): Promise<boolean>
   const name = await askNewName(t('Rename room'), currentName, t('Room name'), ROOM_NAME_MAX, `room-rename:${roomId}`);
   if (!name) return false;
   try {
-    await window.mixdogDesktop?.agentRoomAction?.('update', [roomId, { name }]);
+    await window.cactuscodeDesktop?.agentRoomAction?.('update', [roomId, { name }]);
     return true;
   } catch (reason) {
     showLocalizedErrorToast(reason, { scope: `room:rename:${roomId}` });
@@ -230,7 +230,7 @@ export function agentRoomMenuItems(
   // A room that was left or deleted no longer has a conversation: its open
   // tabs close, so no pane is left on a session that is gone.
   const act = (action: 'leave' | 'remove') =>
-    Promise.resolve(window.mixdogDesktop?.agentRoomAction?.(action, [room.id])).then(
+    Promise.resolve(window.cactuscodeDesktop?.agentRoomAction?.(action, [room.id])).then(
       () => closeRoomTabs(room.id),
       (reason) => showLocalizedErrorToast(reason, { scope: `room:${action}:${room.id}` })
     );
@@ -250,7 +250,7 @@ export function agentRoomMenuItems(
         void resetConversation(deps, {
           scope: `room:reset:${room.id}`,
           running: Boolean(room.running),
-          reset: async () => window.mixdogDesktop?.agentRoomAction?.('reset', [room.id]),
+          reset: async () => window.cactuscodeDesktop?.agentRoomAction?.('reset', [room.id]),
         }),
     },
     { id: 'room-leave', label: t('Leave room'), onSelect: () => void act('leave') },

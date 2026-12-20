@@ -667,7 +667,7 @@ test('a compositor miss on the display sample after a tab control is not reporte
       browserPageFrame: async () => {
         if (missNext) {
           missNext = false;
-          throw new Error("Error invoking remote method 'mixdog:browser-page-frame': Error: VizSentEmptyBitmap");
+          throw new Error("Error invoking remote method 'cactuscode:browser-page-frame': Error: VizSentEmptyBitmap");
         }
         return frame(`p1:${++reads}`);
       },

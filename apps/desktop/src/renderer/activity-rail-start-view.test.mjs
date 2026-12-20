@@ -11,9 +11,9 @@ import { useSideViewSelection } from './app-shell-side-views.ts';
 import { useSessionPaneSurfaces } from './use-session-pane-surfaces.ts';
 import { installTestDom } from './test-support/test-dom.mjs';
 
-const PINS_KEY = 'mixdog.desktop.activity-rail-pins.v1';
-const LAYOUT_KEY = 'mixdog.desktop.workbench-side-view-layout.v1';
-const LAYOUT_MIGRATION_KEY = 'mixdog.desktop.workbench-side-view-layout.pane-bound-right.v1';
+const PINS_KEY = 'cactuscode.desktop.activity-rail-pins.v1';
+const LAYOUT_KEY = 'cactuscode.desktop.workbench-side-view-layout.v1';
+const LAYOUT_MIGRATION_KEY = 'cactuscode.desktop.workbench-side-view-layout.pane-bound-right.v1';
 const LEAVES = [{ type: 'leaf', id: 'L1', tabs: [{ kind: 'session', id: 's1' }], activeKey: 'session:s1' }];
 const DEFAULT_ORDER = ['sessions', 'agents', 'schedules', 'workflows', 'projects', 'extensions', 'skills'];
 const Icon = () => React.createElement('span');
@@ -38,7 +38,7 @@ function fakeHost(pins) {
 function setup(t) {
   const { restore } = installTestDom(null, {
     html: '<!doctype html><div id="root"></div>',
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
     expose: ['navigator', 'Element', 'HTMLElement', 'Node'],
   });
   const mounted = [];
@@ -48,7 +48,7 @@ function setup(t) {
   });
   /** One app launch: the side docks and the real rail over the same host. */
   const launch = async (host) => {
-    window.mixdogDesktop = host;
+    window.cactuscodeDesktop = host;
     const record = { sidebarOpen: false };
     function App() {
       const [, rerender] = React.useState(0);

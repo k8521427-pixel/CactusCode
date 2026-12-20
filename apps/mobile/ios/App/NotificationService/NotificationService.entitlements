@@ -4,7 +4,7 @@
 <dict>
 	<key>keychain-access-groups</key>
 	<array>
-		<string>$(AppIdentifierPrefix)io.mixdog.app.shared</string>
+		<string>$(AppIdentifierPrefix)io.cactuscode.app.shared</string>
 	</array>
 </dict>
 </plist>

@@ -12,7 +12,7 @@ const RECHECK_DELAY_MS = 400;
 const HEARTBEAT_MS = 10_000;
 
 export function installViewportGuard(window: BrowserWindow): void {
-  if (process.env.MIXDOG_DISABLE_VIEWPORT_GUARD === '1') return;
+  if (process.env.CACTUSCODE_DISABLE_VIEWPORT_GUARD === '1') return;
   let timer: ReturnType<typeof setTimeout> | null = null;
   let repairing = false;
 

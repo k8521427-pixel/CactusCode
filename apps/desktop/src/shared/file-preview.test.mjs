@@ -14,7 +14,7 @@ test('Office documents and SVG preview in-app; formats with no in-app viewer sta
   }
 });
 
-test('native previews and editable files stay inside Mixdog', () => {
+test('native previews and editable files stay inside CactusCode', () => {
   for (const extension of [
     'png',
     'jpg',

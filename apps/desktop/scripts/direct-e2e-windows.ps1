@@ -75,7 +75,7 @@ $profileHelper = Join-Path $PSScriptRoot 'dev-profile.mjs'
 $helperOutput = & node.exe $profileHelper --env-json --fresh --port $Port
 if ($LASTEXITCODE -ne 0) { throw "Isolated profile helper failed (exit $LASTEXITCODE) for port $Port." }
 $isolatedEnv = ($helperOutput -join "`n") | ConvertFrom-Json
-$profilePath = [string]$isolatedEnv.MIXDOG_DESKTOP_USER_DATA
+$profilePath = [string]$isolatedEnv.CACTUSCODE_DESKTOP_USER_DATA
 
 # Electron 42+ downloads its binary on first use; the helper keeps that
 # download's stdout out of the path captured here.
@@ -99,7 +99,7 @@ $runs = [Collections.Generic.List[object]]::new()
 $peakRssMb = 0.0
 $appProcess = $null
 $caughtError = $null
-$envPattern = '^(MIXDOG_|ELECTRON_)'
+$envPattern = '^(CACTUSCODE_|ELECTRON_)'
 $previousEnv = @{}
 foreach ($entry in [Environment]::GetEnvironmentVariables('Process').GetEnumerator()) {
     if ([string]$entry.Key -match $envPattern) { $previousEnv[[string]$entry.Key] = [string]$entry.Value }
@@ -133,7 +133,7 @@ try {
         Start-Sleep -Milliseconds 100
         if ($appProcess.HasExited) {
             $startupStderr = if (Test-Path -LiteralPath $stderrPath) { (Get-Content -LiteralPath $stderrPath -Raw) } else { '' }
-            throw "Mixdog exited before CDP became available (exit $($appProcess.ExitCode)). Startup stderr: $startupStderr"
+            throw "CactusCode exited before CDP became available (exit $($appProcess.ExitCode)). Startup stderr: $startupStderr"
         }
         try {
             $targets = Invoke-RestMethod -Uri "http://127.0.0.1:$Port/json/list" -TimeoutSec 2
@@ -143,7 +143,7 @@ try {
             # CDP is not listening yet; the deadline loop retries.
         }
     } while (-not $target -and [DateTime]::UtcNow -lt $deadline)
-    if (-not $target) { throw "Mixdog CDP target did not appear on port $Port." }
+    if (-not $target) { throw "CactusCode CDP target did not appear on port $Port." }
 
     $iteration = 0
     while ($true) {

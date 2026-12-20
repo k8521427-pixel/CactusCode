@@ -1,4 +1,4 @@
-// Directories are named `mixdog-<prefix>-*` in the system temp dir and removed whether the test passed or failed.
+// Directories are named `cactuscode-<prefix>-*` in the system temp dir and removed whether the test passed or failed.
 // On Windows a just-closed file or just-exited child can hold a path (EBUSY / EPERM / ENOTEMPTY), so removal retries.
 // Close anything holding files inside the directory (sqlite handles, servers, child processes) first.
 //   tempDirFor(t, prefix)            removed after the node:test context `t`
@@ -17,9 +17,9 @@ let exitHookInstalled = false;
 
 function directoryPrefix(prefix) {
   const bare = String(prefix)
-    .replace(/^mixdog-/, '')
+    .replace(/^cactuscode-/, '')
     .replace(/-+$/, '');
-  return `mixdog-${bare}-`;
+  return `cactuscode-${bare}-`;
 }
 
 function removeAllAtExit() {
@@ -41,7 +41,7 @@ function installExitHook() {
   });
 }
 
-/** Creates `mixdog-<prefix>-*` in the system temp dir; removed at process exit unless removed sooner. */
+/** Creates `cactuscode-<prefix>-*` in the system temp dir; removed at process exit unless removed sooner. */
 export function makeTempDirSync(prefix) {
   const dir = mkdtempSync(join(tmpdir(), directoryPrefix(prefix)));
   live.add(dir);
@@ -49,11 +49,11 @@ export function makeTempDirSync(prefix) {
   return dir;
 }
 
-/** Registers a directory its creator made as test-owned, swept again as the last exit step. Only an exact `mixdog-*` child of the system temp dir is accepted. */
+/** Registers a directory its creator made as test-owned, swept again as the last exit step. Only an exact `cactuscode-*` child of the system temp dir is accepted. */
 export function registerOwnedTempDir(dir) {
   const resolved = resolve(dir);
   const same = (a, b) => (process.platform === 'win32' ? a.toLowerCase() === b.toLowerCase() : a === b);
-  if (!basename(resolved).startsWith('mixdog-') || !same(dirname(resolved), resolve(tmpdir()))) {
+  if (!basename(resolved).startsWith('cactuscode-') || !same(dirname(resolved), resolve(tmpdir()))) {
     throw new Error(`refusing to own a directory outside the system temp root: ${dir}`);
   }
   live.add(resolved);
@@ -62,7 +62,7 @@ export function registerOwnedTempDir(dir) {
 }
 
 /**
- * For code under test that makes its own mixdog-* directories in the system
+ * For code under test that makes its own cactuscode-* directories in the system
  * temp dir: points TEMP/TMP/TMPDIR at one scoped directory for the rest of the
  * process, so everything created there is removed with it at exit.
  */

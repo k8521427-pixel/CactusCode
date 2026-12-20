@@ -142,7 +142,7 @@ async function withPhoneShell(answer, run) {
     opened.push(url);
     return null;
   };
-  window.mixdogNative = {
+  window.cactuscodeNative = {
     platform: 'ios',
     version: '1.0.0',
     call: async (method, args) => {

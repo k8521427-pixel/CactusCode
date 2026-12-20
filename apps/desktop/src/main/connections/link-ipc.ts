@@ -20,7 +20,7 @@ export interface ConnectionLinkIpcDeps {
 export function registerConnectionLinkIpc(deps: ConnectionLinkIpcDeps): () => void {
   const routed = (event: IpcMainInvokeEvent): void => {
     if (deps.routes.connectionIdFor(event.sender.id) === undefined) {
-      throw new ConnectionError('connection-route-missing', 'This window is not attached to a Mixdog connection.');
+      throw new ConnectionError('connection-route-missing', 'This window is not attached to a CactusCode connection.');
     }
   };
   const handlers: Array<[string, (event: IpcMainInvokeEvent) => void]> = [

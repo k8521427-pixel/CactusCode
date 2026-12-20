@@ -13,7 +13,7 @@ import {
 } from './generate-voice-runtime-manifest.mjs'
 
 async function main() {
-  const repository = String(process.env.GITHUB_REPOSITORY || 'tribgames/mixdog')
+  const repository = String(process.env.GITHUB_REPOSITORY || 'k8521427-pixel/CactusCode')
   const requestedTag = String(process.env.INPUT_TAG || '').trim()
   if (requestedTag && requestedTag !== VOICE_RUNTIME_TAG) {
     throw new Error(`voice runtime tag must be ${VOICE_RUNTIME_TAG}, got ${requestedTag}`)

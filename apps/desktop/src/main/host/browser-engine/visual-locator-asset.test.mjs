@@ -9,13 +9,13 @@ import { fileURLToPath } from 'node:url';
 // the clamped candidate count replace the two placeholders).
 const SOURCE = readFileSync(
   fileURLToPath(
-    new URL('../../../../../../native/core/crates/mixdog-browser-engine/assets/page/visual-locator.js', import.meta.url)
+    new URL('../../../../../../native/core/crates/cactuscode-browser-engine/assets/page/visual-locator.js', import.meta.url)
   ),
   'utf8'
 );
 const browserVisualLocatorExpression = (query, maximum) =>
-  SOURCE.replace('__MIXDOG_QUERY__', JSON.stringify(query.trim().toLowerCase())).replace(
-    '__MIXDOG_MAXIMUM__',
+  SOURCE.replace('__CACTUSCODE_QUERY__', JSON.stringify(query.trim().toLowerCase())).replace(
+    '__CACTUSCODE_MAXIMUM__',
     String(maximum)
   );
 

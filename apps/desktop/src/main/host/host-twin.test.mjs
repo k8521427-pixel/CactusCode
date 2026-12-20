@@ -30,7 +30,7 @@ function handlers() {
 }
 
 function workspace() {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-host-twin-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-host-twin-')));
   const cwd = join(root, 'project');
   mkdirSync(join(cwd, 'site'), { recursive: true });
   writeFileSync(join(cwd, 'site', 'index.html'), '<h1>hi</h1>');
@@ -63,7 +63,7 @@ test('host/visualize/command equals the loopback bridge on every step', async ()
   const { root, cwd } = workspace();
   const nodeSide = freshService();
   const hostSide = freshService();
-  const dataDirectory = mkdtempSync(join(tmpdir(), 'mixdog-host-twin-bridge-'));
+  const dataDirectory = mkdtempSync(join(tmpdir(), 'cactuscode-host-twin-bridge-'));
   const { promise: ready, resolve } = Promise.withResolvers();
   const bridge = new VisualizeBridgeServer({
     dataDirectory,

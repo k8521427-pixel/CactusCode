@@ -41,10 +41,10 @@ from cryptography.hazmat.primitives.serialization import pkcs12
 from cryptography.x509.oid import NameOID
 
 PROFILES = {
-    "io.mixdog.app": "Mixdog CI App Store",
-    "io.mixdog.app.NotificationService": "Mixdog CI NotificationService App Store",
+    "io.cactuscode.app": "CactusCode CI App Store",
+    "io.cactuscode.app.NotificationService": "CactusCode CI NotificationService App Store",
 }
-REPO = "tribgames/mixdog"
+REPO = "k8521427-pixel/CactusCode"
 SECRET_P12 = "IOS_DIST_P12_BASE64"
 SECRET_PASSWORD = "IOS_DIST_P12_PASSWORD"
 WARN_BEFORE = datetime.timedelta(days=30)
@@ -176,7 +176,7 @@ def issue():
     key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     csr = (
         x509.CertificateSigningRequestBuilder()
-        .subject_name(x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "Mixdog CI")]))
+        .subject_name(x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "CactusCode CI")]))
         .sign(key, hashes.SHA256())
     )
     cert = call(
@@ -208,7 +208,7 @@ def issue():
         .build(password.encode())
     )
     p12 = pkcs12.serialize_key_and_certificates(
-        b"Mixdog CI", key, x509.load_der_x509_certificate(der), None, encryption
+        b"CactusCode CI", key, x509.load_der_x509_certificate(der), None, encryption
     )
     for name, value in (
         (SECRET_P12, base64.b64encode(p12).decode()),

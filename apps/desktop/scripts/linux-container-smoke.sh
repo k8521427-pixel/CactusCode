@@ -27,7 +27,7 @@ check_native_tools() { # check_native_tools <label> <tools dir>
 	local label=$1 tools=$2
 	echo "== native tools: $label ($family, $(ldd --version | sed -n 1p))"
 	ls -l "$tools"
-	sha256sum "$tools"/mixdog-*
+	sha256sum "$tools"/cactuscode-*
 	exec_tool() {
 		local name=$1
 		shift
@@ -46,17 +46,17 @@ check_native_tools() { # check_native_tools <label> <tools dir>
 		echo "unresolved native tool libraries ($label)"
 		exit 1
 	fi
-	exec_tool mixdog-computer --version
-	exec_tool mixdog-graph /tmp --langs
+	exec_tool cactuscode-computer --version
+	exec_tool cactuscode-graph /tmp --langs
 }
-# The core the app starts (resources/core/mixdogd) must load and answer here too, by the same test.
+# The core the app starts (resources/core/cactusd) must load and answer here too, by the same test.
 check_core() { # check_core <label> <core dir>
 	local label=$1 core=$2 out rc=0
-	out=$(timeout 30 "$core/mixdogd" --version </dev/null 2>&1) || rc=$?
-	echo "-- $label mixdogd --version (exit $rc)"
+	out=$(timeout 30 "$core/cactusd" --version </dev/null 2>&1) || rc=$?
+	echo "-- $label cactusd --version (exit $rc)"
 	echo "$out" | head -n 5
 	if [ "$rc" -ne 0 ] || echo "$out" | grep -Eq "GLIBC_[0-9.]+' not found|error while loading shared libraries|cannot execute"; then
-		echo "CORE FAILED TO LOAD: $label mixdogd"
+		echo "CORE FAILED TO LOAD: $label cactusd"
 		exit 1
 	fi
 }
@@ -65,11 +65,11 @@ check_native_tools AppImage /tmp/ex/squashfs-root/resources/native-tools
 check_core AppImage /tmp/ex/squashfs-root/resources/core
 echo "== AppImage ($family)"
 SMOKE_LAUNCH_ARGS=--appimage-extract-and-run xvfb-run -a --server-args="-screen 0 1440x900x24" \
-	node /w/ctr/linux-launch-smoke.mjs /w/pkg/mixdog-desktop-linux-*.AppImage "/w/out/appimage-$family"
+	node /w/ctr/linux-launch-smoke.mjs /w/pkg/cactuscode-desktop-linux-*.AppImage "/w/out/appimage-$family"
 if [ "$family" = debian ]; then
 	echo "== .deb ($family)"
 	apt-get install -y /w/pkg/*.deb
-	check_core .deb /opt/Mixdog/resources/core
+	check_core .deb /opt/CactusCode/resources/core
 	xvfb-run -a --server-args="-screen 0 1440x900x24" \
-		node /w/ctr/linux-launch-smoke.mjs /opt/Mixdog/mixdog-desktop "/w/out/deb-$family"
+		node /w/ctr/linux-launch-smoke.mjs /opt/CactusCode/cactuscode-desktop "/w/out/deb-$family"
 fi

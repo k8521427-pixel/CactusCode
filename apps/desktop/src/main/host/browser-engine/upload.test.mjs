@@ -11,7 +11,7 @@ import { registerUpload } from './upload.ts';
 const DOCUMENT_KEY = '\nF1\nL1\nhttps://a.example/';
 
 function harness({ onResolveNode } = {}) {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-upload-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-upload-'));
   const file = join(dir, 'a.txt');
   writeFileSync(file, 'x');
   const handlers = new Map();

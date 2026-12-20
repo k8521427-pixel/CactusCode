@@ -5,7 +5,7 @@ import { createRoot } from 'react-dom/client';
 import { installTestDom } from './test-support/test-dom.mjs';
 import { GoalSubmissionContext, useGoalAfterSubmission } from './session-goal-submission.ts';
 
-installTestDom(null, { html: '<!doctype html><body></body>', jsdom: { url: 'https://mixdog.test/' } });
+installTestDom(null, { html: '<!doctype html><body></body>', jsdom: { url: 'https://cactuscode.test/' } });
 
 function mountGoal(t) {
   const host = document.createElement('div');

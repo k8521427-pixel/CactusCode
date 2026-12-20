@@ -7,7 +7,7 @@ const { restore } = installTestDom(null, {
   expose: ['navigator', 'Node', 'Element', 'HTMLElement'],
 });
 test.after(() => restore());
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   readSessionAttachment: async (session, id) => ({
     dataUrl: `data:text/plain;base64,${Buffer.from(`${id} of ${session}`).toString('base64')}`,
   }),
@@ -26,11 +26,11 @@ const pasteOf = (id) => ({ ...message, id: `row-${id}`, attachments: [{ id, name
 
 /** The host's reads held until `settle(id)`: those started, and the most running at once. */
 function heldReads() {
-  const previous = window.mixdogDesktop.readSessionAttachment;
+  const previous = window.cactuscodeDesktop.readSessionAttachment;
   const waiting = new Map();
   const first = Promise.withResolvers();
   const state = { started: 0, running: 0, most: 0 };
-  window.mixdogDesktop.readSessionAttachment = (session, id) =>
+  window.cactuscodeDesktop.readSessionAttachment = (session, id) =>
     new Promise((resolve) => {
       first.resolve();
       state.started += 1;
@@ -54,7 +54,7 @@ function heldReads() {
       waiting.clear();
     },
     restore: () => {
-      window.mixdogDesktop.readSessionAttachment = previous;
+      window.cactuscodeDesktop.readSessionAttachment = previous;
     },
   };
 }

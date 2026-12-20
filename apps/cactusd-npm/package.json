@@ -1,0 +1,23 @@
+{
+  "name": "@cactuscode/cactusd",
+  "version": "0.0.0",
+  "description": "The CactusCode core (cactusd). The binary comes from the platform package npm selects for this machine.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/k8521427-pixel/CactusCode.git",
+    "directory": "apps/cactusd-npm"
+  },
+  "type": "module",
+  "bin": {
+    "cactusd": "bin/cactusd.mjs"
+  },
+  "files": [
+    "bin/",
+    "platform.mjs"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "optionalDependencies": {}
+}

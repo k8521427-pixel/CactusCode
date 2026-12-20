@@ -56,7 +56,7 @@ test('with the first of two same-name pastes shown inline, the remaining card ac
     ],
   };
   const reads = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readSessionAttachment: async (session, id) => {
       reads.push([session, id]);
       // The row's own read of the second paste fails, so its card stays.
@@ -101,7 +101,7 @@ test('with the first of two same-name pastes shown inline, the remaining card ac
 async function renderRow(item) {
   const { TranscriptRow } = await import('./transcript-row.tsx');
   const { MarkdownSessionContext } = await import('./MarkdownLink.tsx');
-  window.mixdogDesktop = {};
+  window.cactuscodeDesktop = {};
   const host = document.createElement('div');
   document.body.append(host);
   const root = createRoot(host);
@@ -242,7 +242,7 @@ test('one finished read does not restart the reads still in flight', async () =>
   };
   const calls = [];
   const settlers = {};
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readSessionAttachment: (session, id) => {
       calls.push([session, id]);
       return new Promise((resolve) => {

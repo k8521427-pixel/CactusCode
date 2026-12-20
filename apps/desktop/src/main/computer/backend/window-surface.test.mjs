@@ -5,13 +5,13 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import test from 'node:test';
-import { MIXDOG_HOST_CSHARP } from './native-source.ts';
+import { CACTUSCODE_HOST_CSHARP } from './native-source.ts';
 
 test('native window capture reads only its off-screen fixture surface and preserves foreground', {
   skip: process.platform !== 'win32' && 'Windows only',
   timeout: 40_000,
 }, async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-window-surface-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-window-surface-'));
   const harness = `
 public sealed class SurfaceFixture : System.Windows.Forms.Form {
   public int Prints;
@@ -111,7 +111,7 @@ try {
     // in any process, printed the window before. The compiled copy blackens the
     // successful full-content result so the product's black-frame fallback runs.
     const fullContentRender = 'bool rendered = RenderWindowInto(h, graphics, PW_RENDERFULLCONTENT);';
-    const parts = MIXDOG_HOST_CSHARP.split(fullContentRender);
+    const parts = CACTUSCODE_HOST_CSHARP.split(fullContentRender);
     assert.equal(parts.length, 2, 'native source has exactly one full-content render');
     const native = parts.join(`${fullContentRender}
             if (!rendered) throw new InvalidOperationException("fixture full-content render failed");

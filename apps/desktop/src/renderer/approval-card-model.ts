@@ -271,7 +271,7 @@ export function approvalCardModel(approval: Approval) {
   const takeover = asRecord(approval.takeover);
   const secret = asRecord(approval.secret);
   const scopes = asRecord(approval.permission)?.scopes;
-  // An external agent's call (mixdog-acp): its own title is the reason, and an untitled one is worded here.
+  // An external agent's call (cactuscode-acp): its own title is the reason, and an untitled one is worded here.
   const agentLabel = kind === 'approval' ? String(asRecord(approval.agent)?.label || '').trim() : '';
   const untitledAgentCall =
     agentLabel && approval.untitled === true ? t('{{agent}} asks to run a tool', { agent: agentLabel }) : '';
@@ -339,7 +339,7 @@ export function approvalCardModel(approval: Approval) {
     tool: outbound || kind !== 'approval' ? '' : String(approval.name || ''),
     /** The tool the call is for, whatever the card (an outbound card shows its action instead of the tool). */
     callName: String(approval.name || ''),
-    /** The external agent whose call this is ('' for Mixdog's own tools): the card's service. */
+    /** The external agent whose call this is ('' for CactusCode's own tools): the card's service. */
     agentLabel,
     /** The external agent offers no single-call option: approval is always lasting. */
     lastingOnly: kind === 'approval' && approval.lastingOnly === true,

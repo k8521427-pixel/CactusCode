@@ -31,7 +31,7 @@ function installJobsHost(t) {
     setItem: (key, value) => storage.set(key, value),
   };
   resetDismissedShellJobsCache();
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     sections: {
       snapshot: async () => ({
         status: 'ready',
@@ -47,7 +47,7 @@ function installJobsHost(t) {
   });
   return {
     ...dom,
-    ready: () => sectionStoreFor(window.mixdogDesktop).ready(),
+    ready: () => sectionStoreFor(window.cactuscodeDesktop).ready(),
   };
 }
 

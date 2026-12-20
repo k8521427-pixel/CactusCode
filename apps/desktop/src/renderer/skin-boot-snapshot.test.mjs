@@ -5,8 +5,8 @@ import { installTestDom } from './test-support/test-dom.mjs';
 import { THEME_SCHEMA_URL } from './appearance/theme-file';
 
 const BOOT = readFileSync(new URL('./public/boot.js', import.meta.url), 'utf8');
-const KEY = 'mixdog.desktop.skin-boot.v1';
-const CUSTOM_KEY = 'mixdog.desktop.skin-custom-image.v1';
+const KEY = 'cactuscode.desktop.skin-boot.v1';
+const CUSTOM_KEY = 'cactuscode.desktop.skin-custom-image.v1';
 const THEME = JSON.stringify({
   $schema: THEME_SCHEMA_URL,
   name: 'Harbor',
@@ -48,14 +48,14 @@ function storedEntries(window) {
 function painted(window) {
   const root = window.document.documentElement;
   const attributes = Object.fromEntries(
-    [...root.attributes].filter((a) => a.name.startsWith('data-mixdog-')).map((a) => [a.name, a.value])
+    [...root.attributes].filter((a) => a.name.startsWith('data-cactuscode-')).map((a) => [a.name, a.value])
   );
   const vars = {};
   for (let index = 0; index < root.style.length; index += 1) {
     const name = root.style[index];
     if (name.startsWith('--mx-skin-')) vars[name] = root.style.getPropertyValue(name);
   }
-  return { attributes, vars, sheet: window.document.getElementById('mixdog-user-theme')?.textContent ?? null };
+  return { attributes, vars, sheet: window.document.getElementById('cactuscode-user-theme')?.textContent ?? null };
 }
 
 /** A first run: boot.js, then the bundle paints a skin / theme, which records the snapshot. */
@@ -86,15 +86,15 @@ test('painting a skin records its attributes and exact values; the custom pictur
   const snapshot = record();
   assert.equal(snapshot.v, 1);
   assert.equal(snapshot.themeId, 'basic');
-  assert.equal(snapshot.skin.attributes['data-mixdog-skin'], 'spring-window');
-  assert.equal(snapshot.skin.attributes['data-mixdog-skin-plate'], first.root.dataset.mixdogSkinPlate);
+  assert.equal(snapshot.skin.attributes['data-cactuscode-skin'], 'spring-window');
+  assert.equal(snapshot.skin.attributes['data-cactuscode-skin-plate'], first.root.dataset.cactuscodeSkinPlate);
   assert.equal(snapshot.skin.image.url, first.root.style.getPropertyValue('--mx-skin-image'));
   assert.equal(snapshot.skin.vars['--mx-skin-tint'], first.root.style.getPropertyValue('--mx-skin-tint'));
   assert.equal(snapshot.skin.vars['--mx-skin-image'], undefined);
   assert.equal(snapshot.userTheme, null);
 
   skin.setSkinPhoto(false);
-  assert.equal(record().skin.attributes['data-mixdog-skin-photo'], 'off');
+  assert.equal(record().skin.attributes['data-cactuscode-skin-photo'], 'off');
 
   skin.commitCustomSkin({ dataUrl: PICTURE, accent: '#336699', cast: { hue: 210, sat: 50 } }, { x: 0.5, y: 0.5 });
   assert.deepEqual(record().skin.image, { custom: CUSTOM_KEY });
@@ -115,7 +115,7 @@ test('a user theme records its sheet text and clears with the theme', async (t) 
   assert.equal(record(), null);
   const imported = userTheme.importUserTheme(THEME);
   assert.ok(imported.ok);
-  const sheet = first.window.document.getElementById('mixdog-user-theme').textContent;
+  const sheet = first.window.document.getElementById('cactuscode-user-theme').textContent;
   assert.deepEqual(record().userTheme, { id: imported.id, css: sheet });
   assert.equal(record().skin, null);
   userTheme.setActiveUserTheme(null);
@@ -128,24 +128,24 @@ for (const preference of ['dark', 'white']) {
       assert.ok(userTheme.importUserTheme(THEME).ok);
       skin.commitCustomSkin({ dataUrl: PICTURE, accent: '#336699', cast: { hue: 210, sat: 50 } }, { x: 0.3, y: 0.6 });
     });
-    assert.equal(run.painted.attributes['data-mixdog-skin'], 'custom');
+    assert.equal(run.painted.attributes['data-cactuscode-skin'], 'custom');
     const second = bootWindow(t, run.entries);
     // Nothing of the app has run: boot.js alone must have painted everything.
     second.run();
     assert.deepEqual(painted(second.window), run.painted);
-    assert.equal(second.root.dataset.mixdogTheme, preference === 'white' ? 'light' : 'basic');
+    assert.equal(second.root.dataset.cactuscodeTheme, preference === 'white' ? 'light' : 'basic');
     assert.equal(second.root.style.colorScheme, preference === 'white' ? 'light' : 'dark');
-    assert.equal(second.window.mixdogBootPictureImage.src, PICTURE);
-    assert.ok(second.window.document.getElementById('mixdog-boot-skin'), 'wash over the picture until the app mounts');
+    assert.equal(second.window.cactuscodeBootPictureImage.src, PICTURE);
+    assert.ok(second.window.document.getElementById('cactuscode-boot-skin'), 'wash over the picture until the app mounts');
     // The bundle's later paint writes the identical values.
     const skin = await import('./desktop-skin');
     const userTheme = await import('./appearance/user-theme');
-    const sheetBefore = second.window.document.getElementById('mixdog-user-theme');
+    const sheetBefore = second.window.document.getElementById('cactuscode-user-theme');
     userTheme.applyStoredUserTheme();
     skin.applyStoredSkin();
     assert.deepEqual(painted(second.window), run.painted);
-    assert.equal(second.window.document.getElementById('mixdog-user-theme'), sheetBefore);
-    assert.equal(second.window.document.querySelectorAll('#mixdog-user-theme').length, 1);
+    assert.equal(second.window.document.getElementById('cactuscode-user-theme'), sheetBefore);
+    assert.equal(second.window.document.querySelectorAll('#cactuscode-user-theme').length, 1);
   });
 }
 
@@ -154,17 +154,17 @@ test('a preset records its id and sheet, and boot.js replays it before the bundl
   const record = JSON.parse(run.entries[KEY]);
   assert.equal(record.userTheme.id, 'preset:mossgrove');
   assert.match(record.userTheme.css, /--mx-bg-deep: #f4f8f4;/);
-  assert.equal(run.entries['mixdog.desktop.user-themes.v1'], undefined, 'the preset is not stored as an import');
+  assert.equal(run.entries['cactuscode.desktop.user-themes.v1'], undefined, 'the preset is not stored as an import');
   const second = bootWindow(t, run.entries);
   second.run();
   assert.deepEqual(painted(second.window), run.painted);
-  assert.equal(second.root.dataset.mixdogUserTheme, 'preset:mossgrove');
-  assert.equal(second.root.dataset.mixdogTheme, 'light');
+  assert.equal(second.root.dataset.cactuscodeUserTheme, 'preset:mossgrove');
+  assert.equal(second.root.dataset.cactuscodeTheme, 'light');
   const userTheme = await import('./appearance/user-theme');
-  const sheetBefore = second.window.document.getElementById('mixdog-user-theme');
+  const sheetBefore = second.window.document.getElementById('cactuscode-user-theme');
   userTheme.applyStoredUserTheme();
   assert.deepEqual(painted(second.window), run.painted);
-  assert.equal(second.window.document.getElementById('mixdog-user-theme'), sheetBefore);
+  assert.equal(second.window.document.getElementById('cactuscode-user-theme'), sheetBefore);
 });
 
 test('a stored preset id the catalog no longer has boots as Built-in and clears its recorded snapshot', async (t) => {
@@ -174,20 +174,20 @@ test('a stored preset id the catalog no longer has boots as Built-in and clears 
   const second = bootWindow(t, {
     ...run.entries,
     [KEY]: JSON.stringify(record),
-    'mixdog.desktop.user-theme.v1': 'preset:retired',
+    'cactuscode.desktop.user-theme.v1': 'preset:retired',
   });
   second.run();
   const userTheme = await import('./appearance/user-theme');
   userTheme.applyStoredUserTheme();
   assert.equal(userTheme.getActiveUserThemeId(), null);
-  assert.equal(second.root.dataset.mixdogUserTheme, undefined);
-  assert.equal(second.window.document.getElementById('mixdog-user-theme'), null, 'no stale sheet');
+  assert.equal(second.root.dataset.cactuscodeUserTheme, undefined);
+  assert.equal(second.window.document.getElementById('cactuscode-user-theme'), null, 'no stale sheet');
   assert.equal(second.window.localStorage.getItem(KEY), null, 'the snapshot is cleared');
   const third = bootWindow(t, storedEntries(second.window));
   second.restore();
   third.run();
-  assert.equal(third.root.dataset.mixdogUserTheme, undefined, 'the next boot paints Built-in at once');
-  assert.equal(third.window.document.getElementById('mixdog-user-theme'), null);
+  assert.equal(third.root.dataset.cactuscodeUserTheme, undefined, 'the next boot paints Built-in at once');
+  assert.equal(third.window.document.getElementById('cactuscode-user-theme'), null);
 });
 test('a built-in skin replays its picture URL and starts decoding it', async (t) => {
   const run = await firstRun('dark', ({ skin }) => skin.setSkin('night-city'));
@@ -195,25 +195,25 @@ test('a built-in skin replays its picture URL and starts decoding it', async (t)
   second.run();
   assert.deepEqual(painted(second.window), run.painted);
   const url = run.painted.vars['--mx-skin-image'].slice(5, -2);
-  assert.equal(second.window.mixdogBootPictureImage.src, new URL(url, second.window.document.baseURI).href);
-  assert.equal(second.root.dataset.mixdogUserTheme, undefined);
+  assert.equal(second.window.cactuscodeBootPictureImage.src, new URL(url, second.window.document.baseURI).href);
+  assert.equal(second.root.dataset.cactuscodeUserTheme, undefined);
 });
 
 test('a removed skin id (sunset-meadow, city-afternoon) falls back to no skin and clears its recorded snapshot', async (t) => {
   const run = await firstRun('dark', ({ skin }) => skin.setSkin('spring-window'));
   for (const removed of ['sunset-meadow', 'city-afternoon']) {
     const record = JSON.parse(run.entries[KEY]);
-    record.skin.attributes['data-mixdog-skin'] = removed;
+    record.skin.attributes['data-cactuscode-skin'] = removed;
     const second = bootWindow(t, {
       ...run.entries,
       [KEY]: JSON.stringify(record),
-      'mixdog.desktop.skin.v1': JSON.stringify({ id: removed, accent: '#e07938' }),
+      'cactuscode.desktop.skin.v1': JSON.stringify({ id: removed, accent: '#e07938' }),
     });
     second.run();
     const skin = await import('./desktop-skin');
     skin.applyStoredSkin();
     assert.equal(skin.getSkinId(), 'none', removed);
-    assert.equal(second.root.dataset.mixdogSkin, undefined, removed);
+    assert.equal(second.root.dataset.cactuscodeSkin, undefined, removed);
     assert.equal(second.window.localStorage.getItem(KEY), null, `${removed}: the snapshot is cleared`);
     second.restore();
   }
@@ -235,7 +235,7 @@ test('a stale, foreign or corrupt snapshot is ignored without breaking boot', as
     'unknown attribute': () =>
       JSON.stringify({ ...record, skin: { ...record.skin, attributes: { ...record.skin.attributes, onclick: 'x' } } }),
     'foreign picture key': () =>
-      JSON.stringify({ ...record, skin: { ...record.skin, image: { custom: 'mixdog.other' } } }),
+      JSON.stringify({ ...record, skin: { ...record.skin, image: { custom: 'cactuscode.other' } } }),
     'picture URL that breaks out': () =>
       JSON.stringify({ ...record, skin: { ...record.skin, image: { url: 'url("x") ; color:red' } } }),
     'empty skin and theme': () => JSON.stringify({ ...record, skin: null, userTheme: null }),

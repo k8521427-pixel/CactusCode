@@ -1,7 +1,7 @@
 // Whether a command line is one that never touches the host's data folder (`skipHostPrelude` of 1.4.5's
-// `classifyCliInvocation`, `skip_host_prelude` of mixdog-entry/src/argv.rs): `mixdog exec` and the refusals made before the host
+// `classifyCliInvocation`, `skip_host_prelude` of cactuscode-entry/src/argv.rs): `cactuscode exec` and the refusals made before the host
 // matters. 1.4.5's cli.mjs ran its staged-update swap only when this is false, so the launcher asks it before swapping.
-// The launcher ships alone, so the reading is restated here; native/core/crates/mixdog-entry/tests/prelude-cases.json holds the two
+// The launcher ships alone, so the reading is restated here; native/core/crates/cactuscode-entry/tests/prelude-cases.json holds the two
 // together (a JS test and a Rust test read the same table).
 
 const VALUE_OPTIONS = ['--provider', '--model', '--effort', '--workflow'];

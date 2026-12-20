@@ -12,8 +12,8 @@ import { join } from 'node:path';
 import { summarizeToolBatching } from './tool-batching.mjs';
 
 function defaultTracePath() {
-  const home = process.env.MIXDOG_HOME || join(homedir(), '.mixdog');
-  const data = process.env.MIXDOG_DATA_DIR || join(home, 'data');
+  const home = process.env.CACTUSCODE_HOME || join(homedir(), '.cactuscode');
+  const data = process.env.CACTUSCODE_DATA_DIR || join(home, 'data');
   return join(data, 'history', 'agent-trace.jsonl');
 }
 

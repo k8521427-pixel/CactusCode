@@ -12,9 +12,9 @@ import {
 
 const rejectedPush = new Error(
   [
-    "Error invoking remote method 'mixdog:git-push': Error: To https://github.com/tribgames/mixdog.git",
+    "Error invoking remote method 'cactuscode:git-push': Error: To https://github.com/k8521427-pixel/CactusCode.git",
     '! [rejected] main -> main (fetch first)',
-    "error: failed to push some refs to 'https://github.com/tribgames/mixdog.git'",
+    "error: failed to push some refs to 'https://github.com/k8521427-pixel/CactusCode.git'",
     'hint: Updates were rejected because the remote contains work that you do not have locally.',
   ].join('\n')
 );
@@ -22,7 +22,7 @@ const rejectedPush = new Error(
 test('a behind-remote push renders concise guidance with collapsed Git details', () => {
   const presentation = describeSourceControlError(rejectedPush);
   assert.equal(presentation.kind, 'non-fast-forward');
-  assert.match(presentation.details, /^To https:\/\/github\.com\/tribgames\/mixdog\.git/);
+  assert.match(presentation.details, /^To https:\/\/github\.com\/tribgames\/cactuscode\.git/);
   assert.doesNotMatch(presentation.details, /Error invoking remote method/);
 
   const markup = renderToStaticMarkup(
@@ -52,7 +52,7 @@ test('an unclassified Git failure heads with fixed copy and keeps Git output beh
 test('authentication failures expose sign-in help without dumping transport noise', () => {
   const markup = renderToStaticMarkup(
     createElement(SourceControlErrorNotice, {
-      error: "Error: fatal: Authentication failed for 'https://github.com/tribgames/mixdog.git'",
+      error: "Error: fatal: Authentication failed for 'https://github.com/k8521427-pixel/CactusCode.git'",
       onAuthenticationHelp: () => {},
       authenticationHelpLabel: 'GitHub CLI help',
     })
@@ -67,7 +67,7 @@ test('a failed push toasts as one classified line with the Git output behind it'
   assert.match(text, /^Push blocked — /);
   // The raw Git output stays off the headline and rides as the toast's details.
   assert.doesNotMatch(text, /rejected|hint:/);
-  assert.match(details, /^To https:\/\/github\.com\/tribgames\/mixdog\.git/);
+  assert.match(details, /^To https:\/\/github\.com\/tribgames\/cactuscode\.git/);
 });
 
 test('an unclassified failure toasts with the fixed Git line and its output as details', () => {

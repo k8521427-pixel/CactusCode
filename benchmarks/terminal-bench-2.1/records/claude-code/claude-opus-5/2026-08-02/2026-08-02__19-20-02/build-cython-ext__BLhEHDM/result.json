@@ -2,7 +2,7 @@
     "id": "5155530d-879f-46a8-a3e4-4f0ae83d5475",
     "task_name": "terminal-bench/build-cython-ext",
     "trial_name": "build-cython-ext__BLhEHDM",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/build-cython-ext__BLhEHDM",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/build-cython-ext__BLhEHDM",
     "task_id": {
         "org": "terminal-bench",
         "name": "build-cython-ext",

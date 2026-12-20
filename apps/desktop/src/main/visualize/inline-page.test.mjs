@@ -27,7 +27,7 @@ test('a chart page carries its option as data and the bundled library by file', 
   assert.deepEqual(Object.keys(html), ['index.html']);
   const body = html['index.html'].body.toString();
   assert.ok(body.endsWith('<h1>x</h1><script>1</script>'), 'the author markup follows the prelude unchanged');
-  assert.ok(body.startsWith('<style data-mixdog-theme>'));
+  assert.ok(body.startsWith('<style data-cactuscode-theme>'));
 });
 
 test('a chart page marks its root once ECharts finished drawing, or the chart failed', async () => {
@@ -103,13 +103,13 @@ test('an html sketch gets a zero-specificity app-theme base the author overrides
   // Placement keeps standards mode and a real head.
   assert.match(
     withHtmlThemePrelude('<!doctype html><html><head><title>t</title></head><body/></html>'),
-    /<head><style data-mixdog-theme>/
+    /<head><style data-cactuscode-theme>/
   );
   assert.match(
     withHtmlThemePrelude('<!doctype html><html><body>b</body></html>'),
-    /<html><head><style data-mixdog-theme>[\s\S]*<\/head><body>/
+    /<html><head><style data-cactuscode-theme>[\s\S]*<\/head><body>/
   );
-  assert.ok(withHtmlThemePrelude('<!DOCTYPE html><p>x</p>').startsWith('<!DOCTYPE html><style data-mixdog-theme>'));
+  assert.ok(withHtmlThemePrelude('<!DOCTYPE html><p>x</p>').startsWith('<!DOCTYPE html><style data-cactuscode-theme>'));
 });
 
 test('the remote form inlines the library, and is gated like any page that runs scripts', () => {

@@ -3,10 +3,10 @@ import test from 'node:test';
 import { JSDOM } from 'jsdom';
 
 // react-dom decides at import time whether a DOM exists, so the globals come first.
-const dom = new JSDOM('<!doctype html><div id="root"></div>', { url: 'https://mixdog.test/', pretendToBeVisual: true });
+const dom = new JSDOM('<!doctype html><div id="root"></div>', { url: 'https://cactuscode.test/', pretendToBeVisual: true });
 dom.window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
 let answer = async () => true;
-dom.window.mixdogDesktop = { resolveToolApprovalForSession: (...args) => answer(...args) };
+dom.window.cactuscodeDesktop = { resolveToolApprovalForSession: (...args) => answer(...args) };
 for (const key of ['window', 'document', 'HTMLElement', 'Element', 'Node', 'navigator']) {
   Object.defineProperty(globalThis, key, {
     configurable: true,
@@ -127,7 +127,7 @@ for (const [label, pane, first, second] of [
 
 test('a refused answer claims another device only when the core published the request as decided; otherwise the pane reads its state again', async () => {
   const resynced = [];
-  dom.window.mixdogDesktop.resyncSessionState = (id) => resynced.push(id);
+  dom.window.cactuscodeDesktop.resyncSessionState = (id) => resynced.push(id);
   answer = async () => false;
   const ui = await mountHook('s1');
   try {
@@ -147,7 +147,7 @@ test('a refused answer claims another device only when the core published the re
     assert.equal(ui.state.approvals.answeredElsewhere?.id, 'ap-1');
     assert.deepEqual(resynced, ['s1'], 'no further refresh once the core says it is decided');
   } finally {
-    delete dom.window.mixdogDesktop.resyncSessionState;
+    delete dom.window.cactuscodeDesktop.resyncSessionState;
     await ui.done();
   }
 });
@@ -218,7 +218,7 @@ test("after a refusal the core did not confirm, the card shows the client's curr
   const ui = await mountCard('s1');
   try {
     const asked = [];
-    dom.window.mixdogDesktop.resyncSessionState = async (id, options) => {
+    dom.window.cactuscodeDesktop.resyncSessionState = async (id, options) => {
       asked.push([id, options]);
       return true;
     };
@@ -230,7 +230,7 @@ test("after a refusal the core did not confirm, the card shows the client's curr
     assert.equal(ui.buttons().length, 0, 'the request is no longer held: the card disappears');
     assert.equal(ui.host.textContent.includes('another device'), false);
   } finally {
-    delete dom.window.mixdogDesktop.resyncSessionState;
+    delete dom.window.cactuscodeDesktop.resyncSessionState;
     await ui.done();
   }
 });
@@ -244,7 +244,7 @@ test('after a refusal the core did not confirm, a request still held leaves the 
   };
   const ui = await mountCard('s1');
   try {
-    dom.window.mixdogDesktop.resyncSessionState = async () => true;
+    dom.window.cactuscodeDesktop.resyncSessionState = async () => true;
     // 항상 허용 the request does not offer stays disabled throughout.
     const offered = ui.buttons().filter((button) => !button.disabled);
     await click(ui.buttons()[0]);
@@ -258,7 +258,7 @@ test('after a refusal the core did not confirm, a request still held leaves the 
     await click(ui.buttons()[0]);
     assert.equal(answers.length, 2, 'the retry reached the resolver');
   } finally {
-    delete dom.window.mixdogDesktop.resyncSessionState;
+    delete dom.window.cactuscodeDesktop.resyncSessionState;
     await ui.done();
   }
 });
@@ -271,14 +271,14 @@ test('the card is answerable again even when the refresh never completes', async
   };
   const ui = await mountCard('s1');
   try {
-    dom.window.mixdogDesktop.resyncSessionState = () => new Promise(() => {});
+    dom.window.cactuscodeDesktop.resyncSessionState = () => new Promise(() => {});
     const offered = ui.buttons().filter((button) => !button.disabled);
     await click(ui.buttons()[0]);
     assert.ok(offered.every((button) => !button.disabled && button.getAttribute('aria-disabled') !== 'true'));
     await click(ui.buttons()[0]);
     assert.equal(answers.length, 2);
   } finally {
-    delete dom.window.mixdogDesktop.resyncSessionState;
+    delete dom.window.cactuscodeDesktop.resyncSessionState;
     await ui.done();
   }
 });

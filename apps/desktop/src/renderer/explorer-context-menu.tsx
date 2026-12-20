@@ -48,7 +48,7 @@ export function explorerContextMenu({
   menu: ExplorerMenu;
   /** A phone's bottom sheet (useExplorerMenu), named by its row, in place of the menu at the pointer. */
   sheet: boolean;
-  api: typeof window.mixdogDesktop;
+  api: typeof window.cactuscodeDesktop;
   projectPath: string;
   selected: ReadonlySet<string>;
   clipboard: { rels: string[]; cut: boolean } | null;

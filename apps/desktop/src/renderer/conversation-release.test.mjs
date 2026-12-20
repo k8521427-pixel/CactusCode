@@ -136,10 +136,10 @@ test('a pending question with a typed answer keeps the conversation', async (t) 
 test('a partly filled secret field keeps the conversation', async (t) => {
   const c = await conversation(t);
   // The desktop API that takes a typed value; without it the card offers Cancel only.
-  const had = c.dom.window.mixdogDesktop;
-  c.dom.window.mixdogDesktop = { ...had, provideSecretInput: async () => true };
+  const had = c.dom.window.cactuscodeDesktop;
+  c.dom.window.cactuscodeDesktop = { ...had, provideSecretInput: async () => true };
   t.after(() => {
-    c.dom.window.mixdogDesktop = had;
+    c.dom.window.cactuscodeDesktop = had;
   });
   await c.deliver({
     toolApproval: {

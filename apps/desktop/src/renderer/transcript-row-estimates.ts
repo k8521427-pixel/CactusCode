@@ -20,7 +20,7 @@ export type TranscriptRowSurface = 'coding' | 'agent' | 'room';
 
 // The key is the phone's and the browser's; the desktop's heights are the main
 // process's cache of that name.
-const STORAGE_KEY = 'mixdog.transcript-row-heights.v2';
+const STORAGE_KEY = 'cactuscode.transcript-row-heights.v2';
 const PROFILE_CACHE = 'transcript-row-heights-v2' satisfies RendererCacheName;
 const KEY_LIMIT = 2_000;
 const SHAPE_SAMPLES = 24;

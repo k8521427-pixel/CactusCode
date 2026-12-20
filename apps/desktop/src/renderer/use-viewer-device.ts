@@ -9,7 +9,7 @@ export function useViewerDevice(): string | null {
   const [device, setDevice] = useState<string | null>(null);
   useEffect(() => {
     let live = true;
-    const api = window.mixdogDesktop;
+    const api = window.cactuscodeDesktop;
     const settle = (name: string) => {
       if (live) setDevice(name);
     };

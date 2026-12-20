@@ -78,7 +78,7 @@ function mount(t, { agents = AGENTS, sessions = SESSIONS, stored = [], pool = []
       for (const listener of host.listeners) listener({ scope: 'desktop' });
     },
   };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listAgentPool: async () => pool,
     subscribeAgentPool: () => () => {},
     invokeCapability: async ({ capability, args }) => {

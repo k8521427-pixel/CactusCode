@@ -14,7 +14,7 @@ async function mountPane(t, desktop, props) {
     expose: ['navigator', 'HTMLElement', 'Node', 'Event', 'MouseEvent', 'KeyboardEvent'],
     rootId: 'root',
   });
-  view.window.mixdogDesktop = desktop;
+  view.window.cactuscodeDesktop = desktop;
   // Landed file patches are announced in one batch per 100ms.
   const settle = async () => {
     await act(async () => {
@@ -99,7 +99,7 @@ test('the source menu lists the conversation sources apart from Git’s; choosin
   assert.equal(separators[0].nextElementSibling, options[2]);
   await act(async () => options[2].click());
   await view.settle();
-  assert.equal(view.window.localStorage.getItem('mixdog.session-changes-source.v1'), 'branch');
+  assert.equal(view.window.localStorage.getItem('cactuscode.session-changes-source.v1'), 'branch');
   assert.deepEqual(reviews, ['uncommitted', 'branch']);
   assert.equal(view.q('.utility-dock-empty').textContent, 'No branch changes.');
 });

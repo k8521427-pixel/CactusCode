@@ -26,7 +26,7 @@ async function post(dataDirectory, body) {
 }
 
 async function withBridge(handlers, run) {
-  const dataDirectory = mkdtempSync(join(tmpdir(), 'mixdog-bridge-forward-'));
+  const dataDirectory = mkdtempSync(join(tmpdir(), 'cactuscode-bridge-forward-'));
   const core = fakeCore(handlers);
   const events = [];
   const { promise: ready, resolve } = Promise.withResolvers();
@@ -136,7 +136,7 @@ test('an unreachable core answers the runtime with its reason', async () => {
 });
 
 test('createBrowserAgentBridge with forward routes loopback commands to the core and never invokes local execution', async () => {
-  const dataDirectory = mkdtempSync(join(tmpdir(), 'mixdog-agent-bridge-forward-'));
+  const dataDirectory = mkdtempSync(join(tmpdir(), 'cactuscode-agent-bridge-forward-'));
   const core = fakeCore({
     'browser/bridge/run': ({ command }) => ({ ok: true, value: { text: `core:${command.action}` } }),
   });

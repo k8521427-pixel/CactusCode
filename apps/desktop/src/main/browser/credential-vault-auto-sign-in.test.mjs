@@ -28,7 +28,7 @@ const ORIGIN = 'https://shop.example.com';
 /** A vault holding `usernames` (each with its own password), and a sign-in page
  *  prefilling `identifier`; the run reports who was filled and submitted. */
 async function signInWith(t, usernames, identifier) {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-cred-autosignin-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-cred-autosignin-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const vault = new CredentialVault({ userDataDirectory: dir, seal, unseal });
   for (const username of usernames) {

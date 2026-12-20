@@ -1,6 +1,6 @@
-# Contributing to Mixdog
+# Contributing to CactusCode
 
-Thanks for helping make Mixdog better. Bug reports, reproductions, and root-cause
+Thanks for helping make CactusCode better. Bug reports, reproductions, and root-cause
 analysis are as valuable as code. Everyone taking part follows our
 [Code of Conduct](CODE_OF_CONDUCT.md).
 
@@ -11,8 +11,8 @@ Small changes — typo and wording fixes, documentation, and small type or
 formatting fixes that don't change behavior — can go straight to a pull
 request. Maintainers and automated dependency updates are always exempt.
 
-1. Search [open and closed issues](https://github.com/tribgames/mixdog/issues?q=is%3Aissue)
-   and [pull requests](https://github.com/tribgames/mixdog/pulls?q=is%3Apr) first.
+1. Search [open and closed issues](https://github.com/k8521427-pixel/CactusCode/issues?q=is%3Aissue)
+   and [pull requests](https://github.com/k8521427-pixel/CactusCode/pulls?q=is%3Apr) first.
    If one already covers your problem, add what you know there instead.
 2. Open an issue with the bug or feature form and describe the problem.
 3. For a feature, wait for a maintainer to confirm the issue before you write

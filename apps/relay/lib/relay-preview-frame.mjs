@@ -40,13 +40,13 @@ const PREVIEW_FRAME_HTML = `<!doctype html>
   window.addEventListener('message', function (event) {
     if (received || event.source !== window.parent) return;
     var data = event.data;
-    if (!data || data.type !== 'mixdog-preview-document' || typeof data.html !== 'string') return;
+    if (!data || data.type !== 'cactuscode-preview-document' || typeof data.html !== 'string') return;
     received = true;
     document.open();
     document.write(data.html);
     document.close();
   });
-  window.parent.postMessage({ type: 'mixdog-preview-ready' }, '*');
+  window.parent.postMessage({ type: 'cactuscode-preview-ready' }, '*');
 })();
 </script>
 `;

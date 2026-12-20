@@ -10,15 +10,15 @@ import test, { after } from 'node:test';
 import { configTimers } from './config-timers.fixture.mjs';
 import { syncFsCalls } from './sync-fs-calls.fixture.mjs';
 
-const root = fs.mkdtempSync(path.join(os.tmpdir(), 'mixdog-config-watched-reads-'));
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cactuscode-config-watched-reads-'));
 const dataDir = path.join(root, 'data');
 fs.mkdirSync(dataDir);
 const saved = new Map();
 for (const [key, value] of Object.entries({
-  MIXDOG_DATA_DIR: dataDir,
-  MIXDOG_HOME: path.join(root, 'home'),
-  MIXDOG_CONFIG_DIR: path.join(root, 'config'),
-  MIXDOG_USER_DATA_BACKUP_ROOT: path.join(root, 'backups'),
+  CACTUSCODE_DATA_DIR: dataDir,
+  CACTUSCODE_HOME: path.join(root, 'home'),
+  CACTUSCODE_CONFIG_DIR: path.join(root, 'config'),
+  CACTUSCODE_USER_DATA_BACKUP_ROOT: path.join(root, 'backups'),
 })) {
   saved.set(key, process.env[key]);
   process.env[key] = value;
@@ -33,7 +33,7 @@ after(() => {
   fs.rmSync(root, { recursive: true, force: true });
 });
 
-const configFile = path.join(dataDir, 'mixdog-config.json');
+const configFile = path.join(dataDir, 'cactuscode-config.json');
 const inDataDir = (calls) => calls.filter((call) => call.includes(dataDir));
 const writeTitle = (title) => fs.writeFileSync(configFile, JSON.stringify({ agent: { title } }));
 
@@ -240,7 +240,7 @@ test('where the watch does not vouch, a watch event and a read finding the same 
     // The event first, the read before its pass.
     let told = fired();
     writeTitle('heard-by-watch');
-    event('mixdog-config.json');
+    event('cactuscode-config.json');
     assert.equal(config.readSection('agent').title, 'heard-by-watch');
     await told;
     assert.deepEqual(seen, ['heard-by-watch']);
@@ -250,7 +250,7 @@ test('where the watch does not vouch, a watch event and a read finding the same 
     assert.equal(config.readSection('agent').title, 'read-first');
     await told;
     told = fired();
-    event('mixdog-config.json');
+    event('cactuscode-config.json');
     await told;
     assert.deepEqual(seen, ['heard-by-watch', 'read-first']);
     assert.equal(config.readSection('agent').title, 'read-first');
@@ -283,7 +283,7 @@ test('where the watch does not vouch, a change landing between a pass’s two lo
     land = true;
     let pass = fired();
     // A pass with nothing to do: its bytes are the ones from before the save.
-    event('mixdog-config.json');
+    event('cactuscode-config.json');
     await pass;
     assert.equal(land, false, 'the save landed inside the pass');
     assert.deepEqual(seen, []);

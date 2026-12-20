@@ -46,7 +46,7 @@ async function presentAsWindows(root, restores) {
 
 for (const [index, fixture] of cases.entries()) {
   test(`Windows ACL principal selection handles ${fixture.name}`, async (t) => {
-    const root = await mkdtemp(join(tmpdir(), 'mixdog-acl-principal-'));
+    const root = await mkdtemp(join(tmpdir(), 'cactuscode-acl-principal-'));
     const restores = [];
     t.after(async () => {
       for (const restore of restores.reverse()) restore();

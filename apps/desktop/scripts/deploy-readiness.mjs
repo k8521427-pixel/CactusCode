@@ -127,7 +127,7 @@ export async function waitReady({
 }
 
 /** How long a core its app released waits for the next app before it ends (HANDOFF_WINDOW,
- *  native/core/crates/mixdog-daemon-lifecycle/src/lifecycle/model.rs). */
+ *  native/core/crates/cactuscode-daemon-lifecycle/src/lifecycle/model.rs). */
 export const HANDOFF_WINDOW_MS = 120_000;
 
 function processAlive(pid) {

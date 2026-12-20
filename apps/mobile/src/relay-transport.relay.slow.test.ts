@@ -553,7 +553,7 @@ for (const { runtime, present } of runtimes) {
 }
 
 test('the Rust relay serves the release the Android updater reads', { timeout: 60_000 }, async (t) => {
-  const url = 'https://github.com/tribgames/mixdog/releases/download/mobile-v1.2.3/mixdog-1.2.3.apk';
+  const url = 'https://github.com/k8521427-pixel/CactusCode/releases/download/mobile-v1.2.3/cactuscode-1.2.3.apk';
   const relay = await startRelay('rust', { mobileRelease: { androidUrl: url } });
   t.after(() => relay.stop());
   const reply = await http(relay, 'GET', '/app/latest.json');

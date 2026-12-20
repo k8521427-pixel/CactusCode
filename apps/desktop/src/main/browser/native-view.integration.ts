@@ -21,10 +21,10 @@ import { DESKTOP_IPC } from '../../shared/contract';
 import { readyBrowserFrame } from './harness-frame';
 import { browserPageView, browserPageWindow } from './page-window';
 
-const directory = process.env.MIXDOG_INPUT_ISOLATION_DIRECTORY!;
-const logPath = process.env.MIXDOG_INPUT_ISOLATION_LOG!;
-process.env.MIXDOG_DATA_DIR = join(directory, 'data');
-process.env.MIXDOG_BROWSER_NATIVE_VIEW = '1';
+const directory = process.env.CACTUSCODE_INPUT_ISOLATION_DIRECTORY!;
+const logPath = process.env.CACTUSCODE_INPUT_ISOLATION_LOG!;
+process.env.CACTUSCODE_DATA_DIR = join(directory, 'data');
+process.env.CACTUSCODE_BROWSER_NATIVE_VIEW = '1';
 app.setPath('userData', join(directory, 'profile'));
 if (!process.argv.includes('--gpu')) app.disableHardwareAcceleration();
 // Same Windows occlusion setting as the desktop app (see main/index.ts).

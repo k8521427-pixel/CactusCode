@@ -54,7 +54,7 @@ test('a link inside the repository that leads outside it is neither opened nor r
 test('an attachment image is written into a fresh folder, never one that already exists in the temp folder', async () => {
   const temp = await mkdtemp(join(tmpdir(), 'scm-temp-'));
   try {
-    const planted = join(temp, 'mixdog-attachments');
+    const planted = join(temp, 'cactuscode-attachments');
     await mkdir(planted);
     const { call, opened } = setup(temp);
     await call(DESKTOP_IPC.openAttachmentImage, 'data:image/png;base64,iVBORw0KGgo=', 'a');

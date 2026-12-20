@@ -370,7 +370,7 @@ export function RemotePaneContent({
   // Inline content rides the tab state; the pane remounts per revision.
   const inline = useRef(pane.inline);
   // A PDF / Office pane is drawn as page images when the host can make them.
-  const readPages = window.mixdogDesktop?.visualizePanePages;
+  const readPages = window.cactuscodeDesktop?.visualizePanePages;
   const pages = useCallback(
     (list: number[], maxWidth: number) =>
       readPages

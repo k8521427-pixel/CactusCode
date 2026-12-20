@@ -6,7 +6,7 @@ const { overrideConfirmAction, overridePromptAction } = await import('./app-conf
 
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'Element', 'Node', 'navigator'],
 });
 const { createRoot } = await import('react-dom/client');
@@ -26,7 +26,7 @@ const calls = [];
 let menuReply;
 let projectMenuReply;
 let handlers = {};
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   rendererDiagnostic() {},
   async invokeCapability(request) {
     calls.push(request);
@@ -73,11 +73,11 @@ const menuFor = (over = {}) => ({
 const draftMenu = () =>
   menuFor({
     workspace: workspace({ revision: 0 }),
-    branches: [branch('main', true), branch('dev'), branch('mixdog/held')],
+    branches: [branch('main', true), branch('dev'), branch('cactuscode/held')],
     occupancy: [
       { branch: 'main', kind: 'current' },
       { branch: 'dev', kind: 'free' },
-      { branch: 'mixdog/held', kind: 'session', sessionId: 'holder' },
+      { branch: 'cactuscode/held', kind: 'session', sessionId: 'holder' },
     ],
   });
 const rect = (top = 600) => ({ x: 300, y: top, left: 300, right: 460, top, bottom: top + 28, width: 160, height: 28 });
@@ -435,10 +435,10 @@ test("a row action confirmed in the Branch row's popup leaves the popup open on 
   assert.ok(confirm, 'the confirmation is shown');
   projectMenuReply = menuFor({
     workspace: workspace({ revision: 0 }),
-    branches: [branch('main', true), branch('mixdog/held')],
+    branches: [branch('main', true), branch('cactuscode/held')],
     occupancy: [
       { branch: 'main', kind: 'current' },
-      { branch: 'mixdog/held', kind: 'session', sessionId: 'holder' },
+      { branch: 'cactuscode/held', kind: 'session', sessionId: 'holder' },
     ],
   });
   const reads = calls.filter((call) => call.capability === 'getProjectBranchMenu').length;
@@ -553,20 +553,20 @@ test('chip state: a worktree-bound session shows its generated branch with the f
   setUiLanguagePreference('en');
   await initUiLanguage();
   menuReply = menuFor({
-    workspace: workspace({ worktreeId: 'w1', branch: 'mixdog/fix-bom', cwd: '/wt' }),
-    branches: [branch('main', true), branch('mixdog/fix-bom')],
+    workspace: workspace({ worktreeId: 'w1', branch: 'cactuscode/fix-bom', cwd: '/wt' }),
+    branches: [branch('main', true), branch('cactuscode/fix-bom')],
     occupancy: [
       { branch: 'main', kind: 'current' },
-      { branch: 'mixdog/fix-bom', kind: 'session', sessionId: 's2' },
+      { branch: 'cactuscode/fix-bom', kind: 'session', sessionId: 's2' },
     ],
   });
   const bound = await mount(t, { sessionId: 's2' });
-  assert.equal(bound.trigger.querySelector('.branch-chip-label').textContent, 'mixdog/fix-bom');
+  assert.equal(bound.trigger.querySelector('.branch-chip-label').textContent, 'cactuscode/fix-bom');
   assert.ok(bound.trigger.querySelector('.branch-chip-fork'));
   const boundMenu = await openMenu(bound.trigger);
   const [own, project] = items(boundMenu.querySelector('.branch-menu-list'));
   // The worktree's branch leads with the folder mark and the check; the project folder's follows it, unlabelled.
-  assert.equal(own.dataset.branch, 'mixdog/fix-bom');
+  assert.equal(own.dataset.branch, 'cactuscode/fix-bom');
   assert.ok(own.querySelector('svg[class*="lucide-folder-git"]'));
   assert.ok(own.querySelector('.branch-menu-check'));
   assert.equal(project.dataset.branch, 'main');
@@ -989,7 +989,7 @@ test('large repository confirms once and resends with confirmLarge', async (t) =
       throw error;
     }
     // A session's worktree is created and entered now.
-    const bound = workspace({ worktreeId: 'w9', branch: 'mixdog/now', cwd: '/wt', revision: 4 });
+    const bound = workspace({ worktreeId: 'w9', branch: 'cactuscode/now', cwd: '/wt', revision: 4 });
     menuReply = menuFor({ workspace: bound });
     return { revision: 4, workspace: bound };
   };
@@ -1002,7 +1002,7 @@ test('large repository confirms once and resends with confirmLarge', async (t) =
     { expectedRevision: 3, provision: true },
     { expectedRevision: 3, provision: true, confirmLarge: true },
   ]);
-  assert.equal(trigger.querySelector('.branch-chip-label').textContent, 'mixdog/now');
+  assert.equal(trigger.querySelector('.branch-chip-label').textContent, 'cactuscode/now');
   assert.equal(model.getWorktreeIntent('s1'), false, 'a session keeps no client-side choice');
   menuReply = menuFor();
 });
@@ -1012,8 +1012,8 @@ test('mid-session the chip follows the backend menu, never a stale client-side c
   await initUiLanguage();
   // A worktree-bound session…
   menuReply = menuFor({
-    workspace: workspace({ worktreeId: 'w1', branch: 'mixdog/fix', cwd: '/wt', revision: 5 }),
-    retainedWorktree: { id: 'w1', branch: 'mixdog/fix', path: '/wt' },
+    workspace: workspace({ worktreeId: 'w1', branch: 'cactuscode/fix', cwd: '/wt', revision: 5 }),
+    retainedWorktree: { id: 'w1', branch: 'cactuscode/fix', path: '/wt' },
   });
   // …with a leftover "Worktree" choice under its key (e.g. from a draft or an older build).
   model.setWorktreeIntent('s1', true);
@@ -1169,7 +1169,7 @@ test('a missing worktree shows the recovery chip and notice', async (t) => {
   setUiLanguagePreference('en');
   await initUiLanguage();
   menuReply = menuFor({
-    workspace: workspace({ worktreeId: 'w1', branch: 'mixdog/x', transition: { state: 'recovery', txId: null } }),
+    workspace: workspace({ worktreeId: 'w1', branch: 'cactuscode/x', transition: { state: 'recovery', txId: null } }),
   });
   const { trigger } = await mount(t);
   assert.equal(trigger.querySelector('.branch-chip-label').textContent, 'Worktree missing');
@@ -1562,10 +1562,10 @@ test('a draft defers its branch selection until first send without changing the 
   );
   assert.deepEqual(
     rows.map((row) => row.dataset.branch),
-    ['main', 'mixdog/held', 'dev']
+    ['main', 'cactuscode/held', 'dev']
   );
   handlers.selectProjectBranch = () => {
-    throw new Error("Error invoking remote method 'mixdog:invoke-capability': Error: WORKTREE_DIRTY: dirty");
+    throw new Error("Error invoking remote method 'cactuscode:invoke-capability': Error: WORKTREE_DIRTY: dirty");
   };
   await act(async () => menu.querySelector('[data-branch="dev"]').click());
   assert.deepEqual(
@@ -1636,7 +1636,7 @@ test('a failed New Task send gives the Worktree choice back; a started task cons
   // Refused by the host (the session was not bound): still kept.
   await assert.rejects(
     model.sendDraftWithWorktreeIntent(key, async () => {
-      throw new Error("Error invoking remote method 'mixdog:submit-new-task': Error: WORKTREE_NOT_IMPLEMENTED: x");
+      throw new Error("Error invoking remote method 'cactuscode:submit-new-task': Error: WORKTREE_NOT_IMPLEMENTED: x");
     })
   );
   assert.equal(model.getWorktreeIntent(key), true);
@@ -1917,7 +1917,7 @@ test('a refused carry names its own reason and never reads as the worktree-remov
     assert.match(text(details, { checkout: true }), expected);
   }
   // A carry failure keeps the runtime's recovery hint.
-  assert.equal(text({ reason: 'carry-failed', recoveryRef: 'refs/mixdog/carry/1' }), 'refused');
+  assert.equal(text({ reason: 'carry-failed', recoveryRef: 'refs/cactuscode/carry/1' }), 'refused');
   // No details across the hop: a carry still never reads as a removal.
   assert.equal(
     model.worktreeFailureText(model.worktreeFailure(new Error('WORKTREE_DIRTY: refused')), { carry: true }),
@@ -1936,7 +1936,7 @@ test('a refused carry names its own reason and never reads as the worktree-remov
 });
 
 const codedNewTaskError = (code) =>
-  new Error(`Error invoking remote method 'mixdog:submit-new-task': Error: ${code}: refused`);
+  new Error(`Error invoking remote method 'cactuscode:submit-new-task': Error: ${code}: refused`);
 
 test('a New Task first send without a worktree choice is one plain send', async () => {
   const plain = [];

@@ -7,13 +7,13 @@ using System;
 using System.Drawing;
 using System.Windows.Forms;
 
-internal static class MixdogNativeTextFixture {
+internal static class CactusCodeNativeTextFixture {
   [STAThread]
   private static void Main() {
     Application.EnableVisualStyles();
     Application.SetCompatibleTextRenderingDefault(false);
     Form form = new Form {
-      Text = "Mixdog Native Text Fixture",
+      Text = "CactusCode Native Text Fixture",
       Width = 640,
       Height = 420,
       StartPosition = FormStartPosition.CenterScreen
@@ -23,7 +23,7 @@ internal static class MixdogNativeTextFixture {
       Dock = DockStyle.Fill,
       Multiline = true,
       AcceptsReturn = true,
-      Text = "Mixdog Computer Use native scenario."
+      Text = "CactusCode Computer Use native scenario."
     };
     TextBox second = new TextBox {
       AccessibleName = "Native second field",
@@ -41,7 +41,7 @@ internal static class MixdogNativeTextFixture {
     ToolStripMenuItem activate = new ToolStripMenuItem("Activate");
     activate.Click += delegate {
       status.Text = "MENU ACTIVATED";
-      form.Text = "Mixdog Native Menu Activated";
+      form.Text = "CactusCode Native Menu Activated";
     };
     fixtureMenu.DropDownItems.Add(activate);
     menu.Items.Add(fixtureMenu);
@@ -65,13 +65,13 @@ internal static class MixdogNativeTextFixture {
 `;
 
 export function compileNativeTextFixture(directory: string): string {
-  const sourcePath = join(directory, 'mixdog-native-text-fixture.cs');
-  const outputPath = join(directory, 'mixdog-native-text-fixture.exe');
+  const sourcePath = join(directory, 'cactuscode-native-text-fixture.cs');
+  const outputPath = join(directory, 'cactuscode-native-text-fixture.exe');
   writeFileSync(sourcePath, NATIVE_TEXT_FIXTURE_SOURCE, 'utf8');
   const compile = [
     "$ErrorActionPreference = 'Stop'",
-    '$source = [IO.File]::ReadAllText($env:MIXDOG_NATIVE_FIXTURE_SOURCE, [Text.Encoding]::UTF8)',
-    "Add-Type -TypeDefinition $source -Language CSharp -ReferencedAssemblies @('System.dll','System.Drawing.dll','System.Windows.Forms.dll') -OutputAssembly $env:MIXDOG_NATIVE_FIXTURE_OUTPUT -OutputType WindowsApplication",
+    '$source = [IO.File]::ReadAllText($env:CACTUSCODE_NATIVE_FIXTURE_SOURCE, [Text.Encoding]::UTF8)',
+    "Add-Type -TypeDefinition $source -Language CSharp -ReferencedAssemblies @('System.dll','System.Drawing.dll','System.Windows.Forms.dll') -OutputAssembly $env:CACTUSCODE_NATIVE_FIXTURE_OUTPUT -OutputType WindowsApplication",
   ].join('; ');
   execFileSync(
     'powershell.exe',
@@ -81,8 +81,8 @@ export function compileNativeTextFixture(directory: string): string {
       stdio: 'pipe',
       env: {
         ...process.env,
-        MIXDOG_NATIVE_FIXTURE_SOURCE: sourcePath,
-        MIXDOG_NATIVE_FIXTURE_OUTPUT: outputPath,
+        CACTUSCODE_NATIVE_FIXTURE_SOURCE: sourcePath,
+        CACTUSCODE_NATIVE_FIXTURE_OUTPUT: outputPath,
       },
     }
   );
@@ -92,7 +92,7 @@ export function compileNativeTextFixture(directory: string): string {
 const WPF = `
 Add-Type -AssemblyName PresentationFramework
 $window = New-Object Windows.Window
-$window.Title = 'Mixdog WPF Reliability Fixture'
+$window.Title = 'CactusCode WPF Reliability Fixture'
 $window.Width = 640; $window.Height = 420
 $editor = New-Object Windows.Controls.TextBox
 $editor.Text = 'fixture'
@@ -102,8 +102,8 @@ $timer = New-Object Windows.Threading.DispatcherTimer
 $timer.Interval = [TimeSpan]::FromMilliseconds(250)
 $deadline = [DateTime]::UtcNow.AddMinutes(3)
 $timer.Add_Tick({
-  [IO.File]::WriteAllText($env:MIXDOG_FIXTURE_STATE, $editor.Text)
-  if ([DateTime]::UtcNow -gt $deadline -or [IO.File]::Exists($env:MIXDOG_FIXTURE_STOP)) { $window.Close() }
+  [IO.File]::WriteAllText($env:CACTUSCODE_FIXTURE_STATE, $editor.Text)
+  if ([DateTime]::UtcNow -gt $deadline -or [IO.File]::Exists($env:CACTUSCODE_FIXTURE_STOP)) { $window.Close() }
 })
 $window.Add_Closed({ $timer.Stop() })
 $timer.Start()
@@ -115,7 +115,7 @@ $null = $window.ShowDialog()
 const WPF_DOCUMENT = `
 Add-Type -AssemblyName PresentationFramework
 $window = New-Object Windows.Window
-$window.Title = 'Mixdog WPF Document Fixture'
+$window.Title = 'CactusCode WPF Document Fixture'
 $window.Width = 640; $window.Height = 420
 $document = New-Object Windows.Controls.RichTextBox
 $document.IsReadOnly = $true
@@ -129,7 +129,7 @@ $timer = New-Object Windows.Threading.DispatcherTimer
 $timer.Interval = [TimeSpan]::FromMilliseconds(250)
 $deadline = [DateTime]::UtcNow.AddMinutes(3)
 $timer.Add_Tick({
-  if ([DateTime]::UtcNow -gt $deadline -or [IO.File]::Exists($env:MIXDOG_FIXTURE_STOP)) { $window.Close() }
+  if ([DateTime]::UtcNow -gt $deadline -or [IO.File]::Exists($env:CACTUSCODE_FIXTURE_STOP)) { $window.Close() }
 })
 $window.Add_Closed({ $timer.Stop() })
 $timer.Start()
@@ -143,15 +143,15 @@ try {
   $excel.DisplayAlerts = $false
   $excel.Visible = $true
   $book = $excel.Workbooks.Add()
-  $excel.Caption = 'Mixdog Excel Reliability Fixture'
+  $excel.Caption = 'CactusCode Excel Reliability Fixture'
   $sheet = $book.Worksheets.Item(1)
   $cell = $sheet.Range('A1')
   $cell.Value2 = 'fixture'
   $null = $cell.Select()
-  [IO.File]::WriteAllText($env:MIXDOG_FIXTURE_STATE + '.hwnd', ('hwnd:0x{0:x}' -f [long]$excel.Hwnd))
+  [IO.File]::WriteAllText($env:CACTUSCODE_FIXTURE_STATE + '.hwnd', ('hwnd:0x{0:x}' -f [long]$excel.Hwnd))
   $deadline = [DateTime]::UtcNow.AddMinutes(3)
-  while ([DateTime]::UtcNow -lt $deadline -and -not [IO.File]::Exists($env:MIXDOG_FIXTURE_STOP)) {
-    try { [IO.File]::WriteAllText($env:MIXDOG_FIXTURE_STATE, [string]$cell.Value2) } catch {}
+  while ([DateTime]::UtcNow -lt $deadline -and -not [IO.File]::Exists($env:CACTUSCODE_FIXTURE_STOP)) {
+    try { [IO.File]::WriteAllText($env:CACTUSCODE_FIXTURE_STATE, [string]$cell.Value2) } catch {}
     Start-Sleep -Milliseconds 250
   }
 } finally {
@@ -185,7 +185,7 @@ export function startManagedFixture(
     {
       windowsHide: true,
       stdio: ['ignore', 'ignore', 'pipe'],
-      env: { ...process.env, MIXDOG_FIXTURE_STATE: state, MIXDOG_FIXTURE_STOP: stop },
+      env: { ...process.env, CACTUSCODE_FIXTURE_STATE: state, CACTUSCODE_FIXTURE_STOP: stop },
     }
   );
   child.stderr?.on('data', (chunk) => {

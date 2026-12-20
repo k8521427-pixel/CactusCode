@@ -156,7 +156,7 @@ function QuotaMix({
         label: usageModelTitle(row, provider),
         value: statsNumber(row.consumed),
       })),
-    ...(outside > 0 ? [{ key: 'outside', ink: 'outside', label: t('Outside Mixdog'), value: outside }] : []),
+    ...(outside > 0 ? [{ key: 'outside', ink: 'outside', label: t('Outside CactusCode'), value: outside }] : []),
     ...(unattributed > 0
       ? [
           {
@@ -270,7 +270,7 @@ function QuotaTable({
   providerNames: Record<string, string>;
   totals: Row;
   summary: Row;
-  /** Share of the limit used in the period: by Mixdog, from outside it and what the readings cannot assign. */
+  /** Share of the limit used in the period: by CactusCode, from outside it and what the readings cannot assign. */
   consumed: number;
   models: Row[];
   outside: number;
@@ -362,7 +362,7 @@ function QuotaTable({
               ))}
             {open && outside > 0 && (
               <tr className="stats-model-row">
-                <td className="stats-model-cell">{t('Outside Mixdog')}</td>
+                <td className="stats-model-cell">{t('Outside CactusCode')}</td>
                 <ShareCell value={outside} figures={figures} />
                 <BlankRouteCells />
                 <td
@@ -485,7 +485,7 @@ function QuotaHistory({
             if (exhaustedAt) maxed = quotaClock(exhaustedAt, now, compact);
             else if (estimated) maxed = quotaClock(forecastAt, now, compact);
             // What the window's requests cost at list price: in all, per
-            // percent of the limit, and the whole limit at Mixdog's rate.
+            // percent of the limit, and the whole limit at CactusCode's rate.
             const perPercent = row.costPerPercent == null ? null : statsNumber(row.costPerPercent);
             const used = quotaPercent(row.peak);
             const value = quotaValue(row);
@@ -659,12 +659,12 @@ function quotaCards(loaded: Row, windowView: boolean, now: number, summary: Row)
   const paceDelta = pace === null ? null : used - pace;
   const runsOutAt = statsNumber(forecast.exhaustAt);
   const tone = current ? quotaTone(used, paceDelta, runsOutAt > 0) : '';
-  // A limit window: the whole limit at Mixdog's own rate, outside use excluded.
+  // A limit window: the whole limit at CactusCode's own rate, outside use excluded.
   const perPercent = summary.costPerPercent == null ? null : statsNumber(summary.costPerPercent);
   const valueCard: CardSpec = {
     label: t('Est. value'),
     value: quotaValue(summary, windowView),
-    // A window is valued over its whole limit, which needs Mixdog's rate.
+    // A window is valued over its whole limit, which needs CactusCode's rate.
     note: windowView && perPercent === null ? t('Not enough measured usage to estimate.') : '',
     detail: `${quotaValueBreakdown(summary)}\n${quotaValueCaution()}\n${t('OAuth values use list prices. API costs may be estimates; neither is an invoice.')}`,
   };
@@ -717,7 +717,7 @@ function quotaCards(loaded: Row, windowView: boolean, now: number, summary: Row)
 const QUOTA_REFERENCE_KEYS = ['providerSetup'] as const satisfies readonly SidebarReferenceKey[];
 
 export function QuotaUsageBody({ api }: { api: QuotaApi }) {
-  const { values: references } = useSidebarReferences(window.mixdogDesktop, QUOTA_REFERENCE_KEYS, true);
+  const { values: references } = useSidebarReferences(window.cactuscodeDesktop, QUOTA_REFERENCE_KEYS, true);
   const providerNames = useMemo(() => customProviderDisplayNames(references.providerSetup), [references.providerSetup]);
   // A provider meter that opened the dialog picks the subscription; otherwise
   // the one shown last does.

@@ -18,4 +18,4 @@ const bridge = {
   },
 };
 
-contextBridge.exposeInMainWorld('mixdogTransportPeer', Object.freeze(bridge));
+contextBridge.exposeInMainWorld('cactuscodeTransportPeer', Object.freeze(bridge));

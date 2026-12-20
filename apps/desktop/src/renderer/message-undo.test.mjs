@@ -126,7 +126,7 @@ function composer(draft = '') {
 
 function host({ previewUndo, undoToPoint, abandonUndo = () => ({}) }) {
   const calls = { previews: [], undos: [], abandons: [] };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     previewUndo: async (sessionId, position) => {
       calls.previews.push([sessionId, position]);
       return previewUndo(calls.previews.length);
@@ -543,7 +543,7 @@ async function forcedReceipt(t, sessionId, leftOnReapply = '') {
     },
   };
   const capabilities = [];
-  window.mixdogDesktop.invokeCapability = async ({ capability, args }) => {
+  window.cactuscodeDesktop.invokeCapability = async ({ capability, args }) => {
     capabilities.push([capability, args]);
     const checkpointId = capability === 'getTurnChanges' ? args[0].checkpointId : args[0];
     const record = records[checkpointId];
@@ -677,10 +677,10 @@ test('a Reapply reply for a session deleted meanwhile asks nothing more and publ
   const published = [];
   const stopReview = subscribeReviewInvalidation(sessionId, () => published.push('review'));
   const onGit = () => published.push('git');
-  window.addEventListener('mixdog:git-changed', onGit);
+  window.addEventListener('cactuscode:git-changed', onGit);
   t.after(() => {
     stopReview();
-    window.removeEventListener('mixdog:git-changed', onGit);
+    window.removeEventListener('cactuscode:git-changed', onGit);
   });
   const before = capabilities.length;
   await act(async () => {
@@ -706,7 +706,7 @@ test('Reapply uses checkpoints from the core receipt even when a running turn ha
     'cp-running': { revision: 4, files: [{ path: 'src/chart.ts', state: 'reverted' }] },
   };
   const capabilities = [];
-  window.mixdogDesktop.invokeCapability = async ({ capability, args }) => {
+  window.cactuscodeDesktop.invokeCapability = async ({ capability, args }) => {
     capabilities.push([capability, args]);
     const checkpointId = capability === 'getTurnChanges' ? args[0].checkpointId : args[0];
     const record = records[checkpointId];
@@ -790,7 +790,7 @@ test('forced-file Reapply survives dismissing the receipt line, works on another
     'cp-b': { revision: 2, files: [{ path: 'src/chart.ts', state: 'reverted' }] },
   };
   const reapplied = [];
-  window.mixdogDesktop.invokeCapability = async ({ capability, args }) => {
+  window.cactuscodeDesktop.invokeCapability = async ({ capability, args }) => {
     const checkpointId = capability === 'getTurnChanges' ? args[0].checkpointId : args[0];
     if (evicted) {
       return {
@@ -918,7 +918,7 @@ test('Reapply with several forced files keeps each file in its own oldest-first 
     },
   });
   host({ previewUndo: () => preview(), undoToPoint: () => ({}) });
-  window.mixdogDesktop.invokeCapability = async ({ capability, args }) => {
+  window.cactuscodeDesktop.invokeCapability = async ({ capability, args }) => {
     if (capability === 'getTurnChanges') return snapshot(args[0].checkpointId);
     if (capability === 'reapplyTurnChanges') {
       const [checkpointId, filePath] = args;
@@ -997,7 +997,7 @@ test('Reapply reaches hand edits behind a rename listed under its new path', asy
     },
   });
   host({ previewUndo: () => preview(), undoToPoint: () => ({}) });
-  window.mixdogDesktop.invokeCapability = async ({ capability, args }) => {
+  window.cactuscodeDesktop.invokeCapability = async ({ capability, args }) => {
     if (capability === 'getTurnChanges') return snapshot(args[0].checkpointId);
     if (capability === 'reapplyTurnChanges') {
       const [checkpointId, filePath] = args;

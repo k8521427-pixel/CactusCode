@@ -23,8 +23,8 @@ let pushedDuringRefresh: Map<string, TerminalActivityState | null> | null = null
 const REFRESH_EVENTS = [
   'focus',
   REMOTE_CONNECTION_READY_EVENT,
-  'mixdog:remote-reconnected',
-  'mixdog:remote-state-gap',
+  'cactuscode:remote-reconnected',
+  'cactuscode:remote-state-gap',
 ] as const;
 
 const notify = (): void => {
@@ -43,7 +43,7 @@ export function applyTerminalActivity(event: TerminalActivityEvent): void {
   notify();
   // A tab this view shows focused never stays "finished" (its lease may have
   // lapsed while the timers were throttled): claim it again.
-  if (event.state === 'finished' && focusCounts.has(event.id)) window.mixdogDesktop?.termFocus?.(event.id, true);
+  if (event.state === 'finished' && focusCounts.has(event.id)) window.cactuscodeDesktop?.termFocus?.(event.id, true);
 }
 
 /** Replace everything with the host's current list (a later entry for the
@@ -61,7 +61,7 @@ function applyTerminalActivitySnapshot(events: readonly TerminalActivityEvent[])
 /** Read the host's list. A response is dropped when a newer request was made
  *  meanwhile, and events pushed while it was loading override it. */
 const refresh = (): void => {
-  const read = window.mixdogDesktop?.termActivity;
+  const read = window.cactuscodeDesktop?.termActivity;
   if (!read) return;
   const generation = ++refreshGeneration;
   // Pushes before this request are older than its snapshot.
@@ -81,7 +81,7 @@ const refresh = (): void => {
 export function subscribeTerminalActivity(listener: () => void): () => void {
   listeners.add(listener);
   if (!detach) {
-    const unsubscribe = window.mixdogDesktop?.subscribeTermActivity?.(applyTerminalActivity) ?? (() => {});
+    const unsubscribe = window.cactuscodeDesktop?.subscribeTermActivity?.(applyTerminalActivity) ?? (() => {});
     // Events missed while disconnected or reloading are recovered here.
     for (const name of REFRESH_EVENTS) window.addEventListener(name, refresh);
     detach = () => {
@@ -105,7 +105,7 @@ export function subscribeTerminalActivity(listener: () => void): () => void {
 export const getTerminalActivityStates = (): ReadonlyMap<string, TerminalActivityState> => states;
 
 const renewFocus = (): void => {
-  for (const id of focusCounts.keys()) window.mixdogDesktop?.termFocus?.(id, true);
+  for (const id of focusCounts.keys()) window.cactuscodeDesktop?.termFocus?.(id, true);
 };
 
 /** This view shows terminal `id` focused; the returned function ends that.
@@ -113,7 +113,7 @@ const renewFocus = (): void => {
 export function holdTerminalFocus(id: string): () => void {
   const count = focusCounts.get(id) ?? 0;
   focusCounts.set(id, count + 1);
-  if (count === 0) window.mixdogDesktop?.termFocus?.(id, true);
+  if (count === 0) window.cactuscodeDesktop?.termFocus?.(id, true);
   renewTimer ??= setInterval(renewFocus, TERMINAL_FOCUS_RENEW_MS);
   let released = false;
   return () => {
@@ -125,7 +125,7 @@ export function holdTerminalFocus(id: string): () => void {
       return;
     }
     focusCounts.delete(id);
-    window.mixdogDesktop?.termFocus?.(id, false);
+    window.cactuscodeDesktop?.termFocus?.(id, false);
     if (focusCounts.size === 0 && renewTimer) {
       clearInterval(renewTimer);
       renewTimer = null;

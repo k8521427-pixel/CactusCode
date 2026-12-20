@@ -6,7 +6,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { restore } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['Element', 'HTMLElement', 'MouseEvent', 'FocusEvent', 'Event', 'CustomEvent', 'navigator'],
 });
 test.after(restore);
@@ -28,14 +28,14 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 test('keyboard focus on a session tab starts the same open intent as a press', async (t) => {
   defaultSessionLaneStore.clear();
   const reads = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     prefetchSession: async (id) => {
       reads.push(id);
       return true;
     },
   };
   t.after(() => {
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   });
   const host = document.createElement('div');
   document.body.append(host);
@@ -142,14 +142,14 @@ async function tabScenario(t, id, onSelectTab = () => {}) {
       stop();
     };
   };
-  window.mixdogDesktop = { prefetchSession: async () => true };
+  window.cactuscodeDesktop = { prefetchSession: async () => true };
   const host = document.createElement('div');
   document.body.append(host);
   const root = createRoot(host);
   t.after(async () => {
     await act(async () => root.unmount());
     defaultSessionLaneStore.subscribe = subscribe;
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   });
   const tab = { key: `session:${id}`, title: 'Tab', selection: { kind: 'session', id } };
   await act(async () =>

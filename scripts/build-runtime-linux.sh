@@ -3,7 +3,7 @@
 # Designed to run inside ubuntu:20.04 container (glibc 2.31 floor) so produced
 # binaries run on every distro from Ubuntu 20.04 / Debian 11 / RHEL 8 forward.
 # Targets the runner's native arch (x64 or arm64).
-# Produces: dist/mixdog-runtime-linux-{arch}-pg{pgver}-pgvector{vecver}.tar.gz
+# Produces: dist/cactuscode-runtime-linux-{arch}-pg{pgver}-pgvector{vecver}.tar.gz
 # Bundles foreign dyn deps via ldd transitive closure (binaries + ALL extension
 # modules under lib/postgresql/) + patchelf rpath rewrite. Final smoke: initdb,
 # pg_ctl start, CREATE EXTENSION vector, distance query, stop.
@@ -26,7 +26,7 @@ STAGE_DIR="$BUILD_DIR/stage"
 DIST_DIR="$ROOT_DIR/dist"
 RUNTIME_DIR="$BUILD_DIR/runtime"
 
-OUTPUT_NAME="mixdog-runtime-${TARGET_OS}-${TARGET_ARCH}-pg${PG_VERSION}-pgvector${PGVECTOR_VERSION}.tar.gz"
+OUTPUT_NAME="cactuscode-runtime-${TARGET_OS}-${TARGET_ARCH}-pg${PG_VERSION}-pgvector${PGVECTOR_VERSION}.tar.gz"
 
 mkdir -p "$BUILD_DIR" "$STAGE_DIR" "$DIST_DIR" "$RUNTIME_DIR"/{bin,lib,share}
 
@@ -276,7 +276,7 @@ for attempt in 1 2 3; do
 			exit 1
 		}
 		"${RUN_AS[@]}" "$RUNTIME_DIR/bin/psql" -h 127.0.0.1 -p "$SMOKE_PORT" -U postgres -d postgres -c "CREATE EXTENSION pg_trgm;" >/dev/null
-		SIM="$("${RUN_AS[@]}" "$RUNTIME_DIR/bin/psql" -h 127.0.0.1 -p "$SMOKE_PORT" -U postgres -d postgres -tAc "SELECT similarity('mixdog','mixdig') > 0;")"
+		SIM="$("${RUN_AS[@]}" "$RUNTIME_DIR/bin/psql" -h 127.0.0.1 -p "$SMOKE_PORT" -U postgres -d postgres -tAc "SELECT similarity('cactuscode','mixdig') > 0;")"
 		echo "  pg_trgm similarity probe: $SIM"
 		[[ "$SIM" == "t" ]] || {
 			echo "FAIL: pg_trgm similarity=$SIM"

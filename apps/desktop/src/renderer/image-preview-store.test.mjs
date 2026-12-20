@@ -66,7 +66,7 @@ const renderRow = (session, item) =>
 function stubHost(impl) {
   globalThis.window ??= {};
   const calls = [];
-  globalThis.window.mixdogDesktop = {
+  globalThis.window.cactuscodeDesktop = {
     readAttachmentThumbnail: (ref) => {
       calls.push(ref);
       return impl(ref);

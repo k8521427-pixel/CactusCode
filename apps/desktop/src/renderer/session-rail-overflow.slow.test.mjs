@@ -56,7 +56,7 @@ const HARNESS = `
     worktreeId: 'wt-1', mergeTarget: 'main', revision: 7, baseCommit: 'abcdef1234',
     transition: { state: 'idle', txId: null },
   };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async ({ capability }) => {
       if (capability === 'getBranchMenu') {
         // A test can hold the read (window.branchGate) to see the tab before its rows land.

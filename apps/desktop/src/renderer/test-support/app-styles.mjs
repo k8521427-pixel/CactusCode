@@ -3,9 +3,9 @@
 import { fileURLToPath } from 'node:url';
 import { build } from './cached-build.mjs';
 
-/* MIXDOG_PROBE_CSS_ROOT: another renderer tree's stylesheets (a before/after
+/* CACTUSCODE_PROBE_CSS_ROOT: another renderer tree's stylesheets (a before/after
    comparison against an exported revision). */
-const renderer = process.env.MIXDOG_PROBE_CSS_ROOT || fileURLToPath(new URL('..', import.meta.url));
+const renderer = process.env.CACTUSCODE_PROBE_CSS_ROOT || fileURLToPath(new URL('..', import.meta.url));
 
 /** The renderer entry's order (bootstrap-styles.ts), then the sheets the
     probed surfaces' own components import. */
@@ -33,7 +33,7 @@ export async function appStyles() {
 
 /* A two-appearance theme whose surfaces differ from the built-in ones. */
 export const QA_THEME = JSON.stringify({
-  $schema: 'mixdog-theme/v1',
+  $schema: 'cactuscode-theme/v1',
   name: 'QA Pair',
   roles: {
     background: { dark: '#14161c', light: '#f4efe6' },
@@ -101,21 +101,21 @@ export function paintState(page, state) {
   return page.evaluate((state) => {
     const root = document.documentElement;
     root.removeAttribute('style');
-    for (const key of ['mixdogSkin', 'mixdogSkinPlate', 'mixdogUserTheme', 'mixdogMobileTabs'])
+    for (const key of ['cactuscodeSkin', 'cactuscodeSkinPlate', 'cactuscodeUserTheme', 'cactuscodeMobileTabs'])
       delete root.dataset[key];
-    root.dataset.mixdogTheme = state.theme;
-    if (state.phone) root.dataset.mixdogMobileTabs = 'true';
+    root.dataset.cactuscodeTheme = state.theme;
+    if (state.phone) root.dataset.cactuscodeMobileTabs = 'true';
     document.getElementById('qa-user-theme')?.remove();
     if (state.themeSheet) {
       const style = document.createElement('style');
       style.id = 'qa-user-theme';
       style.textContent = state.themeSheet;
       document.head.append(style);
-      root.dataset.mixdogUserTheme = 'qa';
+      root.dataset.cactuscodeUserTheme = 'qa';
     }
     if (state.skin) {
-      root.dataset.mixdogSkin = state.skin;
-      root.dataset.mixdogSkinPlate = state.plate;
+      root.dataset.cactuscodeSkin = state.skin;
+      root.dataset.cactuscodeSkinPlate = state.plate;
       for (const [name, value] of Object.entries(state.vars)) root.style.setProperty(name, value);
     }
   }, state);

@@ -103,7 +103,7 @@ const CASES = [
   ],
   [
     'session create is not a project check',
-    [finished('session', { action: 'create', project: 'mixdog', title: 'UI 테스트', worktree: { mode: 'branch' } })],
+    [finished('session', { action: 'create', project: 'cactuscode', title: 'UI 테스트', worktree: { mode: 'branch' } })],
     'Session creation',
     '세션 생성',
   ],

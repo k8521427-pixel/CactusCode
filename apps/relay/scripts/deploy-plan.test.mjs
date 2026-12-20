@@ -108,7 +108,7 @@ test('the live renderer fingerprint includes the renderer source tree', async ()
 });
 
 test('transitive local codec changes invalidate the renderer, but unrelated tests do not', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-renderer-inputs-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-renderer-inputs-'));
   try {
     const rendererDir = join(root, 'renderer');
     await mkdir(rendererDir);
@@ -134,11 +134,11 @@ test('the relay fingerprint covers what the binary is built from and the deploy 
     relative(join(import.meta.dirname, '..', '..', '..'), input).replaceAll('\\', '/')
   );
   assert.deepEqual(names, [
-    'native/core/crates/mixdog-relay',
-    'native/core/crates/mixdog-js',
-    'native/core/crates/mixdog-fsio',
-    'native/core/crates/mixdog-rt',
-    'native/core/crates/mixdog-workspace-hack',
+    'native/core/crates/cactuscode-relay',
+    'native/core/crates/cactuscode-js',
+    'native/core/crates/cactuscode-fsio',
+    'native/core/crates/cactuscode-rt',
+    'native/core/crates/cactuscode-workspace-hack',
     'native/core/vendor/regress',
     'native/core/vendor/icu_collator',
     'native/core/Cargo.toml',
@@ -150,7 +150,7 @@ test('the relay fingerprint covers what the binary is built from and the deploy 
 });
 
 test('a CI relay deploy clears the local-build marker, so returning to the local sources ships them again', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-local-marker-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-local-marker-'));
   const marker = join(dir, 'relay-local-deploy.json');
   try {
     assert.equal(localRelayCurrent(marker, 'H1'), false);
@@ -171,7 +171,7 @@ test('a CI relay deploy clears the local-build marker, so returning to the local
 
 test('planRelayManualSteps detects uncommitted relay edits and prints commit, push, workflow dispatch, and re-deploy steps', () => {
   const plan = planRelayManualSteps({
-    dirtyFiles: ['native/core/crates/mixdog-relay/src/main.rs'],
+    dirtyFiles: ['native/core/crates/cactuscode-relay/src/main.rs'],
     branch: 'main',
     headSha: '0123456789abcdef0123456789abcdef01234567',
     headPushed: true,
@@ -182,9 +182,9 @@ test('planRelayManualSteps detects uncommitted relay edits and prints commit, pu
   });
   assert.equal(plan.reason, 'uncommitted-relay-changes');
   assert.equal(plan.steps.length, 5);
-  assert.match(plan.steps[0], /git add -- native\/core\/crates\/mixdog-relay\/src\/main\.rs/);
+  assert.match(plan.steps[0], /git add -- native\/core\/crates\/cactuscode-relay\/src\/main\.rs/);
   assert.match(plan.steps[1], /git push origin main/);
-  assert.match(plan.steps[2], /gh workflow run mixdogd-build\.yml -f ref=\$\(git rev-parse HEAD\)/);
+  assert.match(plan.steps[2], /gh workflow run cactusd-build\.yml -f ref=\$\(git rev-parse HEAD\)/);
   assert.match(plan.steps[3], /gh run watch/);
   assert.match(plan.steps[4], /npm run deploy:fast/);
   const text = formatRelayManualSteps(plan);
@@ -208,7 +208,7 @@ test('planRelayManualSteps detects committed-but-unpushed relay changes and omit
   assert.equal(plan.reason, 'unpushed-relay-commit');
   assert.equal(plan.steps.length, 4);
   assert.match(plan.steps[0], /git push origin main/);
-  assert.match(plan.steps[1], new RegExp(`gh workflow run mixdogd-build\\.yml -f ref=${sha}`));
+  assert.match(plan.steps[1], new RegExp(`gh workflow run cactusd-build\\.yml -f ref=${sha}`));
   assert.match(plan.steps[3], /npm run deploy:vps/);
   assert.match(plan.disposition, /skipping the VPS deploy/);
 });
@@ -227,7 +227,7 @@ test('planRelayManualSteps detects pushed commits missing a CI artifact and star
   });
   assert.equal(plan.reason, 'missing-ci-artifact');
   assert.equal(plan.steps.length, 3);
-  assert.match(plan.steps[0], new RegExp(`gh workflow run mixdogd-build\\.yml -f ref=${sha}`));
+  assert.match(plan.steps[0], new RegExp(`gh workflow run cactusd-build\\.yml -f ref=${sha}`));
   assert.match(plan.steps[1], /gh run watch/);
   assert.match(plan.steps[2], /npm run deploy:vps/);
 });
@@ -263,12 +263,12 @@ test('resolveDevRelayTarget refuses production relay domain, RELAY_DOMAIN env, d
       }),
     /Refusing to deploy locally to production relay domain "custom-prod\.example\.com"/
   );
-  assert.throws(() => resolveDevRelayTarget({ installDir: '/opt/mixdog-relay' }), /production relay install directory/);
+  assert.throws(() => resolveDevRelayTarget({ installDir: '/opt/cactuscode-relay' }), /production relay install directory/);
   assert.throws(
-    () => resolveDevRelayTarget({ installDir: '/opt/mixdog-relay/sub' }),
+    () => resolveDevRelayTarget({ installDir: '/opt/cactuscode-relay/sub' }),
     /production relay install directory/
   );
-  assert.throws(() => resolveDevRelayTarget({ dataDir: '/var/lib/mixdog-relay' }), /production relay data directory/);
+  assert.throws(() => resolveDevRelayTarget({ dataDir: '/var/lib/cactuscode-relay' }), /production relay data directory/);
   assert.throws(() => resolveDevRelayTarget({ port: 443 }), /Refusing production relay port 443/);
   assert.throws(() => resolveDevRelayTarget({ port: 80 }), /unprivileged port in 1024\.\.65535/);
   assert.throws(
@@ -280,19 +280,19 @@ test('resolveDevRelayTarget refuses production relay domain, RELAY_DOMAIN env, d
     /production certbot\/TLS directory/
   );
   assert.throws(
-    () => resolveDevRelayTarget({ lockFile: '/run/mixdog-relay-deploy.lock' }),
+    () => resolveDevRelayTarget({ lockFile: '/run/cactuscode-relay-deploy.lock' }),
     /production deploy lock file/
   );
-  assert.throws(() => resolveDevRelayTarget({ serviceName: 'mixdog-relay' }), /production systemd unit/);
-  assert.throws(() => resolveDevRelayTarget({ serviceName: 'mixdog-relay.service' }), /production systemd unit/);
-  assert.throws(() => resolveDevRelayTarget({ serviceUser: 'mixdog-relay' }), /must be distinct from "mixdog-relay"/);
+  assert.throws(() => resolveDevRelayTarget({ serviceName: 'cactuscode-relay' }), /production systemd unit/);
+  assert.throws(() => resolveDevRelayTarget({ serviceName: 'cactuscode-relay.service' }), /production systemd unit/);
+  assert.throws(() => resolveDevRelayTarget({ serviceUser: 'cactuscode-relay' }), /must be distinct from "cactuscode-relay"/);
   assert.throws(() => resolveDevRelayTarget({ deployScript: 'deploy/deploy-release.sh' }), /production deploy script/);
   assert.throws(
     () => resolveDevRelayTarget({ uploadDir: '/root/relay-upload' }),
     /production staging or install paths/
   );
   assert.throws(
-    () => resolveDevRelayTarget({ uploadDir: '/opt/mixdog-relay/upload' }),
+    () => resolveDevRelayTarget({ uploadDir: '/opt/cactuscode-relay/upload' }),
     /production staging or install paths/
   );
 });
@@ -305,8 +305,8 @@ test('deploy-plan CLI --action=dev-target resolves the dev target and refuses pr
     })
   );
   assert.equal(ok.domain, 'dev.192-255-139-161.sslip.io');
-  assert.equal(ok.installDir, '/opt/mixdog-relay-dev');
-  assert.equal(ok.serviceName, 'mixdog-relay-dev');
+  assert.equal(ok.installDir, '/opt/cactuscode-relay-dev');
+  assert.equal(ok.serviceName, 'cactuscode-relay-dev');
 
   assert.throws(
     () =>

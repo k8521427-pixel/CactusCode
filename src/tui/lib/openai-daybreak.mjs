@@ -52,7 +52,7 @@ export function accessProgramOnly(model) {
   return programs[0];
 }
 
-/** The model parameters that select an access program on a regular model; null when Mixdog offers no toggle for it. */
+/** The model parameters that select an access program on a regular model; null when CactusCode offers no toggle for it. */
 export function accessProgramModelParameters(program) {
   return program === DAYBREAK_BLUE_PROGRAM ? { [DAYBREAK_PARAMETER_ID]: DAYBREAK_ON } : null;
 }

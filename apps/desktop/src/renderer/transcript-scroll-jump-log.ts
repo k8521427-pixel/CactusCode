@@ -5,7 +5,7 @@ const JUMP_PX = 200;
 const EVENT_SLOTS = 16;
 const RECORD_EVENTS = 10;
 const VISIBLE_KEYS = 12;
-const STORAGE_KEY = 'mixdog.transcript-scroll-jump-log';
+const STORAGE_KEY = 'cactuscode.transcript-scroll-jump-log';
 
 type JumpEvent = { at: number; kind: string; key: string; a: number; b: number };
 
@@ -164,8 +164,8 @@ const place = (sample: Sample) => ({
 
 function writeDesktopLog(record: Record<string, unknown>): void {
   (
-    globalThis as { mixdogDesktop?: { rendererDiagnostic?(payload: unknown): void } }
-  ).mixdogDesktop?.rendererDiagnostic?.(record);
+    globalThis as { cactuscodeDesktop?: { rendererDiagnostic?(payload: unknown): void } }
+  ).cactuscodeDesktop?.rendererDiagnostic?.(record);
 }
 
 /** While on: each scroll event and each frame, how far the row at the top of `root` moved. A move past `JUMP_PX` with

@@ -8,7 +8,7 @@ const events = new EventTarget();
 globalThis.window = {
   addEventListener: (name, listener) => events.addEventListener(name, listener),
   removeEventListener: (name, listener) => events.removeEventListener(name, listener),
-  mixdogDesktop: {
+  cactuscodeDesktop: {
     termActivity: () => readActivity(),
     termFocus: (id, focused) => focusCalls.push([id, focused]),
     subscribeTermActivity: (listener) => {
@@ -57,7 +57,7 @@ test('a reconnecting view re-reads the host on connection-ready and the recovery
   await settle();
   pushActivity({ id: 'stale', state: 'running' });
   assert.equal(store.getTerminalActivityStates().get('stale'), 'running');
-  for (const name of ['mixdog:remote-connection-ready', 'mixdog:remote-reconnected', 'mixdog:remote-state-gap']) {
+  for (const name of ['cactuscode:remote-connection-ready', 'cactuscode:remote-reconnected', 'cactuscode:remote-state-gap']) {
     pushActivity({ id: 'stale', state: 'running' });
     events.dispatchEvent(new Event(name));
     await settle();
@@ -65,7 +65,7 @@ test('a reconnecting view re-reads the host on connection-ready and the recovery
   }
   assert.equal(reads, 4);
   unsubscribe();
-  events.dispatchEvent(new Event('mixdog:remote-connection-ready'));
+  events.dispatchEvent(new Event('cactuscode:remote-connection-ready'));
   await settle();
   assert.equal(reads, 4, 'no listener is left behind');
 });

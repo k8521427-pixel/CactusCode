@@ -79,7 +79,7 @@ function response() {
 const windowsOnly = { skip: process.platform !== 'win32' };
 
 test('the font of another drive is answered with its bytes, not handed to the page fallback', windowsOnly, async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-linked-assets-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-linked-assets-'));
   try {
     const font = Buffer.from([0x77, 0x4f, 0x46, 0x32, 0, 1, 2, 3]);
     writeFileSync(join(dir, 'face.woff2'), font);

@@ -68,7 +68,7 @@ function fakeCore(stored, { gated = false, fails = false } = {}) {
 
 async function mount(t, api) {
   const dom = installTestDom(t, DOM);
-  dom.window.mixdogDesktop = api;
+  dom.window.cactuscodeDesktop = api;
   await act(async () => dom.root.render(React.createElement(BotHandoffLimitRow, {})));
   await settle();
   return dom.window;

@@ -8,7 +8,7 @@ import { useAppToolProject, LAST_PROJECT_KEY } from './app-shell-tool-project.ts
 test('useAppToolProject tracks active tool project, allows override, and persists to localStorage', async () => {
   const { dom, restore } = installTestDom(null, {
     html: '<!doctype html><div id="root"></div>',
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
   });
 
   let hookResult;

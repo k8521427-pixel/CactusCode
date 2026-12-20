@@ -1,5 +1,5 @@
 function Get-WindowCaptureRemaining($clock) {
-    $remaining = @@MIXDOG_CAPTURE_WORK_MS@@ - $clock.ElapsedMilliseconds
+    $remaining = @@CACTUSCODE_CAPTURE_WORK_MS@@ - $clock.ElapsedMilliseconds
     if ($remaining -le 0) { throw [TimeoutException]::new('capture_timeout|window capture exhausted its work budget') }
     return [int]$remaining
 }

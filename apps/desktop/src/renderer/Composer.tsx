@@ -121,17 +121,17 @@ import { useLaneLanding } from './use-composer-lane-landing';
 // Chips of a conversation not shown keep their payloads in this window's store (memory on the remote surface).
 setParkedPayloadStore(defaultParkedPayloadStore());
 
-// Perf diagnostics (MIXDOG_DESKTOP_PERF=1): keystroke→paint latency, logged
+// Perf diagnostics (CACTUSCODE_DESKTOP_PERF=1): keystroke→paint latency, logged
 // only when a frame is actually slow.
 function sampleKeystrokePaint(pending: MutableRefObject<boolean>) {
-  if (!window.mixdogDesktop?.perfLog || pending.current) return;
+  if (!window.cactuscodeDesktop?.perfLog || pending.current) return;
   pending.current = true;
   const inputAt = performance.now();
   window.requestAnimationFrame(() =>
     window.requestAnimationFrame(() => {
       pending.current = false;
       const ms = performance.now() - inputAt;
-      if (ms >= 25) window.mixdogDesktop?.perfLog?.(`composer-keystroke paint=${ms.toFixed(0)}ms`);
+      if (ms >= 25) window.cactuscodeDesktop?.perfLog?.(`composer-keystroke paint=${ms.toFixed(0)}ms`);
     })
   );
 }

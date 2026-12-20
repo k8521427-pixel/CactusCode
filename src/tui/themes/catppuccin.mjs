@@ -7,9 +7,9 @@ export const catppuccinPalette = {
   claude: 'rgb(137,180,250)',
   logo: 'rgb(170,202,255)', // welcome banner — brighter than accent
   claudeShimmer: 'rgb(180,190,254)',
-  mixdogOrange: 'rgb(137,180,250)',
-  mixdogAmber: 'rgb(180,190,254)',
-  mixdogIvory: 'rgb(205,214,244)',
+  cactuscodeOrange: 'rgb(137,180,250)',
+  cactuscodeAmber: 'rgb(180,190,254)',
+  cactuscodeIvory: 'rgb(205,214,244)',
   spinnerGlyph: 'rgb(250,179,135)', // most-emphasized: peach
   spinnerText: 'rgb(250,179,135)',
   spinnerShimmer: 'rgb(252,200,170)',

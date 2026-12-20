@@ -112,7 +112,7 @@ function useRemotePcs(reloadOn: unknown = false) {
     remote,
     reloadOn,
     () => (bridge ? bridge.listHosts() : loadWebSwitcherPcs()),
-    (load) => window.mixdogDesktop?.subscribeHostListsChanged?.(load),
+    (load) => window.cactuscodeDesktop?.subscribeHostListsChanged?.(load),
     () => {
       const startedConnected = currentRemoteConnectionState() === 'connected';
       const startedEpoch = connectedEpoch.current;
@@ -216,14 +216,14 @@ export function RemotePcLabel() {
 /** The main window's own PC and the computers saved here, for the title-bar
  *  chip: this PC is always the first row and in use. */
 function useMainWindowPcs(reloadOn: unknown, enabled: boolean) {
-  const api = typeof window === 'undefined' ? undefined : window.mixdogDesktop;
+  const api = typeof window === 'undefined' ? undefined : window.cactuscodeDesktop;
   const [settings] = useRemoteAccessSettings(enabled ? api : undefined);
   const listed = enabled && Boolean(api?.listRemoteHosts);
   const hosts = useReloadedList<DesktopRemoteHost>(
     listed,
     reloadOn,
-    () => window.mixdogDesktop?.listRemoteHosts?.(),
-    (load) => window.mixdogDesktop?.subscribeHostListsChanged?.(load)
+    () => window.cactuscodeDesktop?.listRemoteHosts?.(),
+    (load) => window.cactuscodeDesktop?.subscribeHostListsChanged?.(load)
   );
   const sshHosts = useReloadedList<DesktopSshHost>(enabled, reloadOn, sshListHosts, subscribeSshHostsChanged);
   const thisPc: SwitcherPc = {
@@ -541,7 +541,7 @@ export function RemotePcSwitcher({ placement = 'titlebar' }: { placement?: 'titl
               setOpen(false);
               if (!main) switchTo(pc);
               else if (pc.ssh) openSavedSsh(pc);
-              else void window.mixdogDesktop?.openRemoteHost?.(pc.id)?.catch(() => undefined);
+              else void window.cactuscodeDesktop?.openRemoteHost?.(pc.id)?.catch(() => undefined);
             }}
             onOpenPc={act(() => (main ? openConnectionSettings('open-pc') : connectAnother()))}
             onSshConnect={main && mainPcs.sshListed ? act(() => openConnectionSettings('ssh')) : undefined}

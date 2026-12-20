@@ -3,9 +3,9 @@
 export const POWERSHELL_UTF8_PREFIX =
   '[Console]::OutputEncoding=[System.Text.Encoding]::UTF8; $OutputEncoding=New-Object System.Text.UTF8Encoding $false;';
 
-// The `mixdog-skill-node` definition PowerShell commands carry next
+// The `cactuscode-skill-node` definition PowerShell commands carry next
 // (renderPowerShellSkillFunction) is the same kind of execution detail.
-const SKILL_FUNCTION_LINE = /^[ \t]*function mixdog-skill-node \{[^\r\n]*\r?\n/;
+const SKILL_FUNCTION_LINE = /^[ \t]*function cactuscode-skill-node \{[^\r\n]*\r?\n/;
 
 export function displayShellCommand(value) {
   const text = String(value ?? '');

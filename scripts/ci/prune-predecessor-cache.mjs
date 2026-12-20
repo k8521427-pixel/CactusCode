@@ -37,11 +37,11 @@ export const CACHE_FAMILIES = [
   /^(window-cargo-(?:Linux|macOS|Windows)-)/i,
   /^(spawn-deps-(?:Linux|macOS|Windows)-(?:X64|ARM64)-)/i,
   /^(core-deps-(?:linux|macos|windows)-(?:X64|ARM64)-)/i,
-  /^(mixdogd-dev-(?:linux|macos|windows)-(?:X64|ARM64)-(?:(?:zstd|gzip)-)?dev-controls-)/i,
-  /^(mixdogd-dev-(?:linux|macos|windows)-(?:X64|ARM64)-nonshipping-)/i,
-  /^(mixdogd-deps-(?:linux|macos|windows)-(?:X64|ARM64)-)/i,
+  /^(cactusd-dev-(?:linux|macos|windows)-(?:X64|ARM64)-(?:(?:zstd|gzip)-)?dev-controls-)/i,
+  /^(cactusd-dev-(?:linux|macos|windows)-(?:X64|ARM64)-nonshipping-)/i,
+  /^(cactusd-deps-(?:linux|macos|windows)-(?:X64|ARM64)-)/i,
   /^(core-clippy-(?:linux|macos|windows)-(?:X64|ARM64)-)/i,
-  /^(mixdogd-release-(?:linux|macos|windows)-(?:X64|ARM64)-shipping-)/i,
+  /^(cactusd-release-(?:linux|macos|windows)-(?:X64|ARM64)-shipping-)/i,
   /^(core-release-(?:linux|macos|windows)-(?:X64|ARM64)-(?:shipping|nolto)-)/i,
   // dependency-audit.yml
   /^(cargo-audit-(?:Linux|macOS|Windows)-)/i,
@@ -167,7 +167,7 @@ function makeHeaders(token, accept = 'application/vnd.github+json') {
     Authorization: `Bearer ${token}`,
     Accept: accept,
     'X-GitHub-Api-Version': '2022-11-28',
-    'User-Agent': 'mixdog-ci-prune-predecessor-cache',
+    'User-Agent': 'cactuscode-ci-prune-predecessor-cache',
   };
 }
 

@@ -5,7 +5,7 @@ import { registerIdleReclaim } from './idle-reclaim';
 /** Finished rows the user dismissed (shell jobs, settled agent outcomes), per
  *  owner session, persisted locally so a dismissed row never reappears
  *  (records age out on the runtime side). */
-const STORAGE_PREFIX = 'mixdog.dismissedShellJobs.';
+const STORAGE_PREFIX = 'cactuscode.dismissedShellJobs.';
 const EMPTY: ReadonlySet<string> = new Set();
 
 const cache = new Map<string, ReadonlySet<string>>();

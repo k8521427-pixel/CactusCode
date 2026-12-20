@@ -14,7 +14,7 @@ const xtermState = {
   disposeOrder: [],
   proposedGrid: { cols: 80, rows: 24 },
 };
-globalThis.__mixdogXtermTestState = xtermState;
+globalThis.__cactuscodeXtermTestState = xtermState;
 
 const dataModule = (source) => `data:text/javascript;base64,${Buffer.from(source, 'utf8').toString('base64')}`;
 
@@ -32,7 +32,7 @@ const xtermStubUrl = dataModule(`
       this.addons = [];
       this.modes = { applicationCursorKeysMode: false };
       this.buffer = { active: { type: 'normal', baseY: 0, viewportY: 0, cursorX: 0, cursorY: 0, getLine: () => null } };
-      globalThis.__mixdogXtermTestState.terminals.push(this);
+      globalThis.__cactuscodeXtermTestState.terminals.push(this);
     }
     loadAddon(addon) { this.addons.push(addon); }
     attachCustomKeyEventHandler() {}
@@ -68,7 +68,7 @@ const xtermStubUrl = dataModule(`
       return { dispose: () => { this.scrollListener = null; } };
     }
     dispose() {
-      globalThis.__mixdogXtermTestState.disposeOrder.push('term.dispose');
+      globalThis.__cactuscodeXtermTestState.disposeOrder.push('term.dispose');
       this.disposed = true;
       this.element?.remove();
     }
@@ -79,10 +79,10 @@ const fitStubUrl = dataModule(`
   export class FitAddon {
     constructor() {
       this.disposed = false;
-      globalThis.__mixdogXtermTestState.fits.push(this);
+      globalThis.__cactuscodeXtermTestState.fits.push(this);
     }
     proposeDimensions() {
-      const grid = globalThis.__mixdogXtermTestState.proposedGrid;
+      const grid = globalThis.__cactuscodeXtermTestState.proposedGrid;
       return grid ? { ...grid } : undefined;
     }
     fit() {}
@@ -94,18 +94,18 @@ const webglStubUrl = dataModule(`
   export class WebglAddon {
     constructor() {
       this.disposed = false;
-      globalThis.__mixdogXtermTestState.webgls.push(this);
+      globalThis.__cactuscodeXtermTestState.webgls.push(this);
     }
     onContextLoss() {
       return {
         dispose() {
-          globalThis.__mixdogXtermTestState.disposeOrder.push('contextLoss.dispose');
+          globalThis.__cactuscodeXtermTestState.disposeOrder.push('contextLoss.dispose');
         },
       };
     }
     clearTextureAtlas() {}
     dispose() {
-      globalThis.__mixdogXtermTestState.disposeOrder.push('webgl.dispose');
+      globalThis.__cactuscodeXtermTestState.disposeOrder.push('webgl.dispose');
       this.disposed = true;
     }
   }
@@ -116,7 +116,7 @@ const searchStubUrl = dataModule(`
     constructor() {
       this.calls = [];
       this.listeners = new Set();
-      globalThis.__mixdogXtermTestState.searches.push(this);
+      globalThis.__cactuscodeXtermTestState.searches.push(this);
     }
     findNext(query, options) { this.calls.push(['next', query, options]); return true; }
     findPrevious(query, options) { this.calls.push(['previous', query, options]); return true; }
@@ -150,7 +150,7 @@ test.after(() => hooks.deregister());
 
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'ResizeObserver', 'getComputedStyle', 'requestAnimationFrame', 'cancelAnimationFrame'],
 });
 globalThis.ResizeObserver ??= class {
@@ -175,7 +175,7 @@ function installFakeDesktop() {
   const disposed = [];
   const acked = [];
 
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     termEnsure: async (id) => {
       const tabId = id || 'generated-1';
       ensured.push(tabId);
@@ -316,12 +316,12 @@ test('unmounting a reopened TerminalPane before ensure, replay, or viewport rest
   xtermState.terminals.length = 0;
   xtermState.fits.length = 0;
   const saved = { cols: 120, rows: 35, scrollY: 42, atBottom: false };
-  window.localStorage.setItem('mixdog.desktop-terminal-view.v1', JSON.stringify({ 'term-saved': saved }));
+  window.localStorage.setItem('cactuscode.desktop-terminal-view.v1', JSON.stringify({ 'term-saved': saved }));
 
   let resolveEnsure;
   const desktop = installFakeDesktop();
   desktop.replays.set('term-saved', 'line1\r\nline2\r\n');
-  window.mixdogDesktop.termEnsure = (id) =>
+  window.cactuscodeDesktop.termEnsure = (id) =>
     new Promise((resolve) => {
       resolveEnsure = () => {
         desktop.attachedTabs.add(id);
@@ -343,7 +343,7 @@ test('unmounting a reopened TerminalPane before ensure, replay, or viewport rest
       root.render(null);
     });
     assert.deepEqual(
-      JSON.parse(window.localStorage.getItem('mixdog.desktop-terminal-view.v1'))['term-saved'],
+      JSON.parse(window.localStorage.getItem('cactuscode.desktop-terminal-view.v1'))['term-saved'],
       saved,
       'unmounting before termEnsure settles must not clobber saved view state'
     );
@@ -372,7 +372,7 @@ test('unmounting a reopened TerminalPane before ensure, replay, or viewport rest
       });
       finishReplayWrite();
       assert.deepEqual(
-        JSON.parse(window.localStorage.getItem('mixdog.desktop-terminal-view.v1'))['term-saved'],
+        JSON.parse(window.localStorage.getItem('cactuscode.desktop-terminal-view.v1'))['term-saved'],
         saved,
         'unmounting mid-replay must not clobber saved view state'
       );
@@ -382,12 +382,12 @@ test('unmounting a reopened TerminalPane before ensure, replay, or viewport rest
   } finally {
     await act(async () => root.unmount());
     host.remove();
-    window.localStorage.removeItem('mixdog.desktop-terminal-view.v1');
+    window.localStorage.removeItem('cactuscode.desktop-terminal-view.v1');
   }
 });
 
 test('view state survives malformed storage, and output while pinned at the bottom writes nothing', async (t) => {
-  const storageKey = 'mixdog.desktop-terminal-view.v1';
+  const storageKey = 'cactuscode.desktop-terminal-view.v1';
   const stored = () => JSON.parse(window.localStorage.getItem(storageKey));
   const pause = () => act(async () => new Promise((resolve) => setTimeout(resolve, 150)));
   window.localStorage.setItem(storageKey, 'null');
@@ -562,7 +562,7 @@ test('unmounting TerminalPane while shell-change termDispose is pending skips sp
     assert.equal(desktop.ensured.length, 1);
 
     let resolveDispose;
-    window.mixdogDesktop.termDispose = (id) => {
+    window.cactuscodeDesktop.termDispose = (id) => {
       desktop.disposed.push(id);
       return new Promise((resolve) => {
         resolveDispose = resolve;
@@ -603,7 +603,7 @@ test('unmounting TerminalPane while ensure is pending and immediately remounting
   const desktop = installFakeDesktop();
   desktop.replays.set('term-remount', 'initial\r\n');
   const resolvers = [];
-  window.mixdogDesktop.termEnsure = (id) =>
+  window.cactuscodeDesktop.termEnsure = (id) =>
     new Promise((resolve) => {
       desktop.ensured.push(id);
       resolvers.push(() => {
@@ -667,7 +667,7 @@ test('stale ensure resolving while an unbound replacement mount is pending still
   const desktop = installFakeDesktop();
   desktop.replays.set('term-orphan-ensure', 'initial\r\n');
   const pending = [];
-  window.mixdogDesktop.termEnsure = (id) =>
+  window.cactuscodeDesktop.termEnsure = (id) =>
     new Promise((resolve, reject) => {
       desktop.ensured.push(id);
       pending.push({
@@ -740,7 +740,7 @@ test('stale prewarm resolving while an unbound replacement mount is pending stil
   desktop.replays.set('term-orphan-prewarm', 'warm\r\n');
 
   let resolvePrewarm;
-  window.mixdogDesktop.termAttach = (id) =>
+  window.cactuscodeDesktop.termAttach = (id) =>
     new Promise((resolve) => {
       resolvePrewarm = () => {
         desktop.attachedTabs.add(id);
@@ -748,7 +748,7 @@ test('stale prewarm resolving while an unbound replacement mount is pending stil
       };
     });
   let rejectReplacement;
-  window.mixdogDesktop.termEnsure = (id) =>
+  window.cactuscodeDesktop.termEnsure = (id) =>
     new Promise((_resolve, reject) => {
       desktop.ensured.push(id);
       rejectReplacement = () => reject(new Error('replacement ensure failed'));
@@ -842,7 +842,7 @@ test('two overlapping termAttach calls sharing one feed promise do not unsubscri
     },
   });
   // Wrap termAttach without signal propagation to reproduce two overlapping termAttach calls sharing one feed promise.
-  window.mixdogDesktop = { ...api, termAttach: (id) => api.termAttach(id) };
+  window.cactuscodeDesktop = { ...api, termAttach: (id) => api.termAttach(id) };
 
   const emitDelta = (tab, text, seq) => {
     const event = {
@@ -961,7 +961,7 @@ test('unmounting the last replacement while its own termEnsure is stalled detach
     },
     { deferredDetachTimeoutMs: 10_000 }
   );
-  window.mixdogDesktop = api;
+  window.cactuscodeDesktop = api;
 
   const host = document.createElement('div');
   document.body.append(host);
@@ -1038,7 +1038,7 @@ test('mounting a prewarmed attach-only pane does not lose or duplicate PTY outpu
       return {};
     },
   });
-  window.mixdogDesktop = api;
+  window.cactuscodeDesktop = api;
 
   const emitDelta = (tab, text, seq) => {
     const event = {
@@ -1149,7 +1149,7 @@ test('unmounting the last unbound view while its feed attach is stalled unwants 
       return {};
     },
   });
-  window.mixdogDesktop = api;
+  window.cactuscodeDesktop = api;
 
   const host = document.createElement('div');
   document.body.append(host);
@@ -1249,7 +1249,7 @@ test('prewarmed pane recovers and applies snapshot replay after a failed relink 
         return {};
       },
     });
-    window.mixdogDesktop = api;
+    window.cactuscodeDesktop = api;
 
     const emitDelta = (tab, text, epoch, seq) => {
       const event = {
@@ -1373,7 +1373,7 @@ test('mounting a prewarmed pane during a pending relink does not duplicate repla
           return {};
         },
       });
-      window.mixdogDesktop = api;
+      window.cactuscodeDesktop = api;
 
       const emitDelta = (tab, text, epoch, seq) => {
         const event = {
@@ -1514,7 +1514,7 @@ test('real open on a prewarmed pane applies snapshot replay when ensure spawns a
       return {};
     },
   });
-  window.mixdogDesktop = api;
+  window.cactuscodeDesktop = api;
 
   const emitDelta = (tab, text, epoch, seq, incarnation) => {
     const event = {
@@ -1629,7 +1629,7 @@ test('reattached snapshot reset runs inside the write pump barrier so queued old
       return {};
     },
   });
-  window.mixdogDesktop = api;
+  window.cactuscodeDesktop = api;
 
   const emitDelta = (tab, text, epoch, seq, incarnation) => {
     const event = {
@@ -1795,7 +1795,7 @@ test('reconnect snapshot and pre-subscribe live output arriving before first pan
         return {};
       },
     });
-    window.mixdogDesktop = api;
+    window.cactuscodeDesktop = api;
 
     const emitDelta = (tab, text, epoch, seq) => {
       const event = {
@@ -1949,7 +1949,7 @@ test('stale xterm acknowledgement from an old shell does not prematurely resume 
       return {};
     },
   });
-  window.mixdogDesktop = api;
+  window.cactuscodeDesktop = api;
 
   const emitDelta = (tab, text, epoch, seq, incarnation) => {
     const event = {
@@ -2082,7 +2082,7 @@ test('unmounting the sole unbound pane after a background relink succeeded detac
       return {};
     },
   });
-  window.mixdogDesktop = api;
+  window.cactuscodeDesktop = api;
 
   const host = document.createElement('div');
   document.body.append(host);
@@ -2191,7 +2191,7 @@ test('delayed first attach after chained relinks renders latest relink C snapsho
       return {};
     },
   });
-  window.mixdogDesktop = api;
+  window.cactuscodeDesktop = api;
 
   const emitOutput = (chunk, epoch, seq) => {
     const bytesB64 = Buffer.from(chunk, 'utf8').toString('base64');
@@ -2276,7 +2276,7 @@ test('switching terminal tabs on phone releases size-owner before deleting termi
     configurable: true,
   });
 
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     remoteTermSizeOwner: true,
     termEnsure: async (id) => ({ id: id ?? 'tab-1', replay: '' }),
     termAttach: async (id) => ({ id, replay: '' }),
@@ -2353,10 +2353,10 @@ test('switching terminal tabs on phone releases size-owner before deleting termi
 test('TerminalPane never focuses merely on mount/activate/shell-ready, focuses only on explicit user action, and keeps the scrollback the settings choose', async () => {
   const { clearTerminalFocusRequest, requestTerminalFocus } = await import('./terminal-command-request.ts');
   const { setTerminalScrollback } = await import('./terminal-scrollback-preference.ts');
-  window.localStorage.removeItem('mixdog.desktop.terminal-scrollback.v1');
+  window.localStorage.removeItem('cactuscode.desktop.terminal-scrollback.v1');
   clearTerminalFocusRequest();
   xtermState.terminals.length = 0;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     termEnsure: async (id) => ({ id: id || 'focus-tab-1', replay: 'hello\r\n' }),
     termAttach: async () => null,
     termDetach: () => {},
@@ -2401,7 +2401,7 @@ test('TerminalPane never focuses merely on mount/activate/shell-ready, focuses o
     assert.equal(firstTerm.options.scrollback, 10_000);
     assert.equal(setTerminalScrollback(50_000), true);
     assert.equal(firstTerm.options.scrollback, 50_000);
-    window.localStorage.removeItem('mixdog.desktop.terminal-scrollback.v1');
+    window.localStorage.removeItem('cactuscode.desktop.terminal-scrollback.v1');
 
     // 2. Explicit user action while active focuses synchronously once.
     requestTerminalFocus('', 'focus-tab-1');
@@ -2492,12 +2492,12 @@ test('a new terminal the user opened takes focus once its loading cover lifts, n
   clearTerminalFocusRequest();
   xtermState.terminals.length = 0;
   installFakeDesktop();
-  const ensure = window.mixdogDesktop.termEnsure;
+  const ensure = window.cactuscodeDesktop.termEnsure;
   let release = () => {};
   const shellReady = new Promise((resolve) => {
     release = resolve;
   });
-  window.mixdogDesktop.termEnsure = async (id) => {
+  window.cactuscodeDesktop.termEnsure = async (id) => {
     await shellReady;
     return ensure(id);
   };
@@ -2628,11 +2628,11 @@ test('files dragged over the terminal show the drop zone and paste their paths; 
     assert.equal(text.dataTransfer.dropEffect, '', 'a drag with no files is left alone');
     assert.equal(surface.hasAttribute('data-drag-invalid'), false);
 
-    const paths = { types: ['application/x-mixdog-folder-paths'] };
+    const paths = { types: ['application/x-cactuscode-folder-paths'] };
     await drag('dragover', paths);
     await drag('drop', {
       ...paths,
-      data: { 'application/x-mixdog-folder-paths': JSON.stringify(['C:/proj/a b.txt']) },
+      data: { 'application/x-cactuscode-folder-paths': JSON.stringify(['C:/proj/a b.txt']) },
     });
     assert.ok(
       xtermState.terminals.some((term) => term.writes.includes('"C:/proj/a b.txt"')),
@@ -2833,16 +2833,16 @@ async function recordWrites(t) {
 /** The fake desktop, its ensure recording the size each one asked for and answering `answer(id)` (the fake's own by default). */
 function recordEnsures(answer) {
   const desktop = installFakeDesktop();
-  const ensure = window.mixdogDesktop.termEnsure;
+  const ensure = window.cactuscodeDesktop.termEnsure;
   const asked = [];
-  window.mixdogDesktop.termEnsure = async (id, _cwd, _shell, size) => {
+  window.cactuscodeDesktop.termEnsure = async (id, _cwd, _shell, size) => {
     asked.push({ id, size: size ?? null });
     return answer ? answer(id) : ensure(id);
   };
   return { desktop, asked };
 }
 
-const VIEW_STATES = 'mixdog.desktop-terminal-view.v1';
+const VIEW_STATES = 'cactuscode.desktop-terminal-view.v1';
 const saveViewport = (t, id, cols, rows) => {
   window.localStorage.setItem(VIEW_STATES, JSON.stringify({ [id]: { cols, rows, scrollY: 0, atBottom: true } }));
   t.after(() => window.localStorage.removeItem(VIEW_STATES));
@@ -2868,7 +2868,7 @@ test('a pane asks for its shell at the grid it shows: a utility tab and a sessio
   try {
     xtermState.proposedGrid = { cols: 44, rows: 16 };
     const phone = recordEnsures();
-    window.mixdogDesktop.remoteTermSizeOwner = true;
+    window.cactuscodeDesktop.remoteTermSizeOwner = true;
     for (const terminalId of ['term_sized_phone', 'session-terminal:sized:3'])
       await (await mountPane({ terminalId })).unmount();
     assert.deepEqual(desktop.asked, [
@@ -3112,7 +3112,7 @@ test('a warmed-up shell with no output yet has its first output parsed at its gr
   const seen = await recordWrites(t);
   const desktop = installFakeDesktop();
   const id = 'term_warm_quiet';
-  window.mixdogDesktop.termAttach = async (tabId) => {
+  window.cactuscodeDesktop.termAttach = async (tabId) => {
     desktop.attachedTabs.add(tabId);
     return { id: tabId, replay: '', replayGrids: [{ at: 0, cols: 44, rows: 16 }] };
   };
@@ -3130,8 +3130,8 @@ test("a shell the open started under the id a warm-up attached is drawn from its
   installFakeDesktop();
   const id = 'term_warm_respawned';
   // A phone's shim: no feed generations to tell the shells apart.
-  window.mixdogDesktop.termAttach = async (tabId) => ({ id: tabId, replay: 'exited shell screen' });
-  window.mixdogDesktop.termEnsure = async (tabId) => ({
+  window.cactuscodeDesktop.termAttach = async (tabId) => ({ id: tabId, replay: 'exited shell screen' });
+  window.cactuscodeDesktop.termEnsure = async (tabId) => ({
     id: tabId,
     replay: 'PS C:\\proj> ',
     spawned: true,

@@ -2,7 +2,7 @@ import { useCallback, useMemo } from 'react';
 import { localizedInvocationError } from '../composer-submit-error';
 import { errorMessage } from '../editor-pane-session-errors';
 
-export const BRIDGE_UNAVAILABLE_ERROR = 'Desktop bridge is unavailable. Open this renderer inside Mixdog Desktop.';
+export const BRIDGE_UNAVAILABLE_ERROR = 'Desktop bridge is unavailable. Open this renderer inside CactusCode Desktop.';
 
 export function useAppInvocation({
   error,

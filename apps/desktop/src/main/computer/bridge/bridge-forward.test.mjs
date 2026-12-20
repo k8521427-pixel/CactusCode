@@ -125,7 +125,7 @@ test('a malformed or forbidden command is a 400 naming why, and never reaches th
     { action: 'capture', session_id: '__computer_host_warmup__' },
     { action: 'capture', session_id: '__computer_user_wait__' },
     { action: 'capture', session_id: '__computer_window_arrivals__' },
-    { action: 'capture', session_id: '__mixdog_browser_chrome_setup__' },
+    { action: 'capture', session_id: '__cactuscode_browser_chrome_setup__' },
     { action: 'capture', session_id: 's', known_injection_tick: 1 },
   ]) {
     assert.match((await send(command(body))).body.error, /^invalid request: computer_policy_denied: /);
@@ -334,7 +334,7 @@ test('a connection that closes while its owner is being attached detaches at onc
 });
 
 test('the published bridge forwards over loopback and a stop ends every session that used it in the core', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-bridge-forward-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-bridge-forward-'));
   let enabled = true;
   const discovery = Promise.withResolvers();
   const core = fakeCore();

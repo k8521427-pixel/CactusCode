@@ -1775,7 +1775,7 @@ impl RTCPeerConnection {
         )
     }
 
-    /// mixdog: [`Self::add_local_candidate`] with the transport the gatherer reached the TURN
+    /// cactuscode: [`Self::add_local_candidate`] with the transport the gatherer reached the TURN
     /// server over.
     ///
     /// The candidate line has no field for it (RFC 8839 §5.1), so the candidate rebuilt from that
@@ -1817,7 +1817,7 @@ impl RTCPeerConnection {
         Ok(())
     }
 
-    /// mixdog: tells ICE that the relay candidate at `relay_addr` is gone, because the transport
+    /// cactuscode: tells ICE that the relay candidate at `relay_addr` is gone, because the transport
     /// its TURN allocation was made over is. Its pairs go with it: a selected pair on it is
     /// deselected at `now`, so the agent moves to a pair that still works or, once gathering has
     /// ended with none left, fails, instead of sending into the lost route until consent expires.

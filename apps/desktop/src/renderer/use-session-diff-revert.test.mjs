@@ -18,7 +18,7 @@ test('a revert published for the session drops the reverted file from the enable
   const view = installTestDom(t, { rootId: 'root' });
   let files = ['a.ts', 'b.ts'];
   let reads = 0;
-  view.window.mixdogDesktop = {
+  view.window.cactuscodeDesktop = {
     invokeCapability: async () => {
       reads += 1;
       return { value: { checkpointId: 'cp', files: files.map((path) => ({ path })) } };

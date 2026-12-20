@@ -2,7 +2,7 @@
     "id": "bce14aa8-9715-44a5-ae74-53649059e6a0",
     "task_name": "terminal-bench/mailman",
     "trial_name": "mailman__v8VWKj9",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/mailman__v8VWKj9",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/mailman__v8VWKj9",
     "task_id": {
         "org": "terminal-bench",
         "name": "mailman",

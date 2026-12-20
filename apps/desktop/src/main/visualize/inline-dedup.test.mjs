@@ -25,7 +25,7 @@ const dataUrl = (bytes) => `data:image/png;base64,${bytes.toString('base64')}`;
 const dupString = (value) => `${value.slice(0, 1)}${value.slice(1)}`;
 
 test('parkStore preserves exact on-disk ParkedSession format while deduplicating hydrated inline content in memory', async () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-dedup-park-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-dedup-park-')));
   const parkDir = join(root, 'parked');
   const sourceA = `<svg data-id="A">${'a'.repeat(32_000)}</svg>`;
   const sourceB = `<svg data-id="B">${'b'.repeat(32_000)}</svg>`;
@@ -168,7 +168,7 @@ test('parkStore preserves exact on-disk ParkedSession format while deduplicating
 });
 
 test('inline park/hydrate preserves compare, thumbnails, export, complete history, and failed-write recovery', async () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-dedup-e2e-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-dedup-e2e-')));
   const versionsDir = join(root, 'versions');
   const parkedDir = parkDirectoryFor(versionsDir);
   const sourceA = `<h1>Version A ${'x'.repeat(24_000)}</h1>`;
@@ -326,7 +326,7 @@ test('inline park/hydrate preserves compare, thumbnails, export, complete histor
 });
 
 test('same-content inline reopen preserves concurrent version-selection and lease-refresh race detection', async () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-dedup-race-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-dedup-race-')));
   const revoked = [];
   let seq = 0;
   let holdPrepare = false;

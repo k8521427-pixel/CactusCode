@@ -2,7 +2,7 @@
     "id": "2251a58e-b835-4343-8718-91bb3346f48e",
     "task_name": "terminal-bench/install-windows-3.11",
     "trial_name": "install-windows-3.11__Gdg3Tju",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex/2026-08-02__12-19-11/install-windows-3.11__Gdg3Tju",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex/2026-08-02__12-19-11/install-windows-3.11__Gdg3Tju",
     "task_id": {
         "org": "terminal-bench",
         "name": "install-windows-3.11",

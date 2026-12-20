@@ -1,7 +1,7 @@
-import { mixdogDataDirectory } from '../../data-directory';
+import { cactuscodeDataDirectory } from '../../data-directory';
 import { DEFAULT_CAPTURE_AFTER_DELAY_MS } from '../../computer-helper-binary';
 
-export { DEFAULT_CAPTURE_AFTER_DELAY_MS, mixdogDataDirectory };
+export { DEFAULT_CAPTURE_AFTER_DELAY_MS, cactuscodeDataDirectory };
 
 /** Line marker the resident PowerShell host prefixes on every response line. */
 export const RESPONSE_MARKER = '@@MIXCU@@';
@@ -50,7 +50,7 @@ export function elapsedMs(startedAt: number): number {
 
 /** The session Chrome remote-debugging setup runs under, so the host can exempt
  *  its own setup work from the rules that apply to agent-driven Computer Use. */
-export const CHROME_SETUP_SESSION_ID = '__mixdog_browser_chrome_setup__';
+export const CHROME_SETUP_SESSION_ID = '__cactuscode_browser_chrome_setup__';
 
 /** The session idle-resume observation runs under; bridge callers cannot use it. */
 export const USER_WAIT_SESSION_ID = '__computer_user_wait__';

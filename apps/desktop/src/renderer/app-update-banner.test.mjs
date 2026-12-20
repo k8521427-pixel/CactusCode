@@ -16,7 +16,7 @@ test('state → view mapping', () => {
   assert.equal(appUpdateView({ ...base, status: 'available', dismissed: true }), null);
 
   const available = appUpdateView({ ...base, status: 'available' });
-  assert.equal(available.title, 'Mixdog app v1.4.0 is available');
+  assert.equal(available.title, 'CactusCode app v1.4.0 is available');
   assert.equal(available.sub, 'Currently installed: v1.3.2');
   assert.deepEqual(labels(available), ['Update', 'Later']);
 
@@ -50,7 +50,7 @@ test('state → view mapping', () => {
 
 function mount(t, native) {
   const { root, document, window } = installTestDom(t, { rootId: 'root', expose: ['Event'] });
-  if (native) window.mixdogNative = native;
+  if (native) window.cactuscodeNative = native;
   return { root, document, window };
 }
 
@@ -90,7 +90,7 @@ test('android banner follows the native event and drives the bridge', async (t) 
   assert.ok(calls.includes('startAppUpdate'));
   assert.equal(document.querySelector('.app-update-banner').dataset.kind, 'downloading');
   state = { ...base, status: 'up-to-date' };
-  await act(async () => window.dispatchEvent(new window.Event('mixdognativeupdate')));
+  await act(async () => window.dispatchEvent(new window.Event('cactuscodenativeupdate')));
   assert.equal(document.querySelector('.app-update-banner'), null);
 });
 
@@ -111,10 +111,10 @@ test('"Later" hides the toast for this page session only and never dismisses', a
   await act(async () => later.click());
   assert.equal(document.querySelector('.app-update-banner'), null);
   assert.ok(!calls.includes('dismissAppUpdate'));
-  await act(async () => window.dispatchEvent(new window.Event('mixdognativeupdate')));
+  await act(async () => window.dispatchEvent(new window.Event('cactuscodenativeupdate')));
   assert.equal(document.querySelector('.app-update-banner'), null);
   state = { ...base, status: 'ready' };
-  await act(async () => window.dispatchEvent(new window.Event('mixdognativeupdate')));
+  await act(async () => window.dispatchEvent(new window.Event('cactuscodenativeupdate')));
   assert.ok(document.querySelector('.app-update-banner'));
 });
 
@@ -174,17 +174,17 @@ test('rail slot (phone app): follows the native state and ignores the PC updater
   assert.ok(calls.includes('installAppUpdate'));
   assert.ok(!calls.includes('pc'));
   state = { ...base, status: 'downloading', receivedBytes: 62, totalBytes: 100 };
-  await act(async () => window.dispatchEvent(new window.Event('mixdognativeupdate')));
+  await act(async () => window.dispatchEvent(new window.Event('cactuscodenativeupdate')));
   assert.equal(slot().getAttribute('aria-label'), 'Phone app v1.4.0 downloading 62%');
   assert.ok(slot().querySelector('.rail-update-ring'));
   await act(async () => slot().click());
   assert.deepEqual(opened, ['update']);
   state = { ...base, status: 'available' };
-  await act(async () => window.dispatchEvent(new window.Event('mixdognativeupdate')));
+  await act(async () => window.dispatchEvent(new window.Event('cactuscodenativeupdate')));
   await act(async () => slot().click());
   assert.equal(calls.at(-1), 'startAppUpdate');
   state = { ...base, status: 'up-to-date' };
-  await act(async () => window.dispatchEvent(new window.Event('mixdognativeupdate')));
+  await act(async () => window.dispatchEvent(new window.Event('cactuscodenativeupdate')));
   assert.equal(slot(), null);
 });
 
@@ -210,15 +210,15 @@ test('rail slot (desktop): reads the desktop updater', async (t) => {
   await show({ status: 'error', message: 'x' });
   assert.equal(slot(), null);
   await show({ status: 'ready', version: '1.2.7' });
-  assert.equal(slot().getAttribute('aria-label'), 'Mixdog v1.2.7 install');
+  assert.equal(slot().getAttribute('aria-label'), 'CactusCode v1.2.7 install');
   await act(async () => slot().click());
   assert.deepEqual(calls, ['install']);
   await show({ status: 'downloading', version: '1.2.7', percent: 40 });
-  assert.equal(slot().getAttribute('aria-label'), 'Mixdog v1.2.7 downloading 40%');
+  assert.equal(slot().getAttribute('aria-label'), 'CactusCode v1.2.7 downloading 40%');
   await act(async () => slot().click());
   assert.deepEqual(opened, ['update']);
   await show({ status: 'downloading', version: '1.2.7' });
-  assert.equal(slot().getAttribute('aria-label'), 'Mixdog v1.2.7 downloading');
+  assert.equal(slot().getAttribute('aria-label'), 'CactusCode v1.2.7 downloading');
 });
 
 test('settings view mirrors the host updater rows', () => {
@@ -313,7 +313,7 @@ test('phone update group drives the bridge and refreshes on the event', async (t
   assert.equal(buttons()[1].textContent, 'Downloading v1.4.0… 25%');
   assert.equal(buttons()[0].disabled, true);
   state = { ...base, status: 'ready' };
-  await act(async () => window.dispatchEvent(new window.Event('mixdognativeupdate')));
+  await act(async () => window.dispatchEvent(new window.Event('cactuscodenativeupdate')));
   assert.equal(buttons()[1].textContent, 'Update to v1.4.0');
   await act(async () => buttons()[1].click());
   assert.equal(calls.at(-1)[0], 'installAppUpdate');

@@ -48,8 +48,8 @@ export type {
   WorkbenchSideViewPlacement,
 } from './workbench-side-view-model';
 
-const WORKBENCH_SIDE_VIEW_MIME = 'application/x-mixdog-side-view';
-const WORKBENCH_SIDE_GROUP_MIME = 'application/x-mixdog-side-group';
+const WORKBENCH_SIDE_VIEW_MIME = 'application/x-cactuscode-side-view';
+const WORKBENCH_SIDE_GROUP_MIME = 'application/x-cactuscode-side-group';
 
 export interface WorkbenchSideViewDescriptor {
   id: WorkbenchSideViewId;
@@ -418,8 +418,8 @@ const WorkbenchSideSection = memo(function WorkbenchSideSection({
 }, sameHiddenSection);
 
 const SIDE_PANEL_WIDTH_KEY: Record<WorkbenchSide, string> = {
-  left: 'mixdog:session-sidebar-width',
-  right: 'mixdog.desktop-utility-dock-width.v1',
+  left: 'cactuscode:session-sidebar-width',
+  right: 'cactuscode.desktop-utility-dock-width.v1',
 };
 const SIDE_PANEL_MIN_WIDTH: Record<WorkbenchSide, number> = {
   left: DESKTOP_SIDEBAR_MIN_WIDTH,
@@ -466,7 +466,7 @@ export function resizeSideSplitSizes(
 
 /** Storage key of one group's section split ratios. */
 function sideSplitKey(side: WorkbenchSide, group: readonly WorkbenchSideViewId[]): string {
-  return `mixdog.desktop.side-view-split.${side}.${group.join('+')}.v1`;
+  return `cactuscode.desktop.side-view-split.${side}.${group.join('+')}.v1`;
 }
 
 /** The current roots when `next` names the same roots in the same order. */

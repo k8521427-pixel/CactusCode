@@ -292,16 +292,16 @@ function evalBootDom(html, { url, userAgent, languages = ['en-US'], standalone =
         crossorigin: link.hasAttribute('crossorigin'),
         fetchpriority: link.getAttribute('fetchpriority'),
         href: link.getAttribute('href'),
-        surface: link.getAttribute('data-mixdog-surface'),
-        locale: link.getAttribute('data-mixdog-locale'),
+        surface: link.getAttribute('data-cactuscode-surface'),
+        locale: link.getAttribute('data-cactuscode-locale'),
       }));
     return {
       links,
-      booting: dom.window.document.documentElement.hasAttribute('data-mixdog-booting'),
+      booting: dom.window.document.documentElement.hasAttribute('data-cactuscode-booting'),
       lang: dom.window.document.documentElement.lang,
     };
   } finally {
-    dom.window.mixdogRevealApp?.();
+    dom.window.cactuscodeRevealApp?.();
     for (const observer of observers) observer.disconnect();
     dom.window.close();
   }
@@ -309,7 +309,7 @@ function evalBootDom(html, { url, userAgent, languages = ['en-US'], standalone =
 
 test('the renderer keeps typed text visible while another Hangul subset loads', async () => {
   const { default: config } = await loadDesktopConfig();
-  const fonts = config.renderer.plugins.find((plugin) => plugin?.name === 'mixdog-local-font-display-fallback');
+  const fonts = config.renderer.plugins.find((plugin) => plugin?.name === 'cactuscode-local-font-display-fallback');
   const path = createRequire(import.meta.url).resolve(
     'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css'
   );
@@ -324,8 +324,8 @@ test('first-screen hints emit overlapping desktop bootstrap, locale, style and c
   const warnings = [];
   const inputHtml = `<!doctype html><html><head>
     <meta name="viewport" content="width=device-width">
-    <link rel="preload" href="./assets/seti-3333cccc.woff" as="font" type="font/woff" crossorigin data-mixdog-surface="desktop" />
-    <!--mixdog-first-screen-->
+    <link rel="preload" href="./assets/seti-3333cccc.woff" as="font" type="font/woff" crossorigin data-cactuscode-surface="desktop" />
+    <!--cactuscode-first-screen-->
   </head><body><div id="root"></div></body></html>`;
   const stampedHtml = injectFirstScreenHints(inputHtml, makeFirstScreenBundle(), {
     desktopDir: app,
@@ -338,7 +338,7 @@ test('first-screen hints emit overlapping desktop bootstrap, locale, style and c
     url: 'file:///app/out/renderer/index.html',
     userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/144 Electron/43.0.0',
     languages: ['ja-JP', 'ja'],
-    storage: { 'mixdog.desktop.ui-language.v1': 'ko' },
+    storage: { 'cactuscode.desktop.ui-language.v1': 'ko' },
   });
   assert.equal(desktopKo.lang, 'ko');
   assert.equal(desktopKo.booting, false, 'Electron keeps its native hidden-window / boot-cover gate');
@@ -426,7 +426,7 @@ test('first-screen hints emit overlapping desktop bootstrap, locale, style and c
     url: 'file:///app/out/renderer/index.html',
     userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/144 Electron/43.0.0',
     languages: ['en-US'],
-    storage: { 'mixdog.desktop.fonts.v1': JSON.stringify({ ui: 'Inter' }) },
+    storage: { 'cactuscode.desktop.fonts.v1': JSON.stringify({ ui: 'Inter' }) },
   });
   const customFonts = desktopCustomUi.links
     .filter((link) => link.rel === 'preload' && link.as === 'font')
@@ -442,7 +442,7 @@ test('first-screen hints emit overlapping desktop bootstrap, locale, style and c
 
   // 4. Installed phone app keeps its remote-first stylesheets and modulepreloads, never promoting desktop-only assets:
   const phoneKo = evalBootDom(stampedHtml, {
-    url: 'https://mixdog.test/d/device/',
+    url: 'https://cactuscode.test/d/device/',
     userAgent: 'Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 Chrome/131 Mobile',
     languages: ['ko-KR', 'ko'],
     standalone: true,
@@ -466,7 +466,7 @@ test('first-screen hints emit overlapping desktop bootstrap, locale, style and c
 
   // 5. Plain browser tab promotes nothing:
   const plainTab = evalBootDom(stampedHtml, {
-    url: 'https://mixdog.test/d/device/',
+    url: 'https://cactuscode.test/d/device/',
     userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/144',
     languages: ['ko-KR'],
     standalone: false,

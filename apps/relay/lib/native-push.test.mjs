@@ -17,8 +17,8 @@ const APNS_TOKEN = 'ab'.repeat(32);
 const FCM_TOKEN = `${'f'.repeat(40)}:APA91b-token_x`;
 const serviceAccount = (extra = {}) =>
   JSON.stringify({
-    project_id: 'mixdog-test',
-    client_email: 'push@mixdog-test.iam.gserviceaccount.com',
+    project_id: 'cactuscode-test',
+    client_email: 'push@cactuscode-test.iam.gserviceaccount.com',
     private_key: rsa.privateKey.export({ type: 'pkcs8', format: 'pem' }),
     token_uri: 'https://oauth.example.test/token',
     ...extra,
@@ -78,7 +78,7 @@ test('APNs request shape: token auth, headers, mutable-content, and no action ca
   await push.send(message());
   const [approval, ordinary] = apns.requests;
   assert.equal(approval.headers[':path'], `/3/device/${APNS_TOKEN}`);
-  assert.equal(approval.headers['apns-topic'], 'io.mixdog.app');
+  assert.equal(approval.headers['apns-topic'], 'io.cactuscode.app');
   assert.equal(approval.headers['apns-push-type'], 'alert');
   assert.equal(approval.headers['apns-priority'], '10');
   assert.equal(approval.headers['apns-collapse-id'], 'collapse-1');
@@ -197,7 +197,7 @@ function fcmFetch(sendResponse) {
 }
 
 test('FCM request shape: service-account JWT exchange, data-only high priority message', async () => {
-  const { calls, fetchImpl } = fcmFetch(() => Response.json({ name: 'projects/mixdog-test/messages/1' }));
+  const { calls, fetchImpl } = fcmFetch(() => Response.json({ name: 'projects/cactuscode-test/messages/1' }));
   const push = createNativePush({ env: { FCM_SERVICE_ACCOUNT_JSON: serviceAccount() }, fetchImpl });
   assert.deepEqual(push.platforms, ['fcm']);
   const result = await push.send(message({ platform: 'fcm', token: FCM_TOKEN }));
@@ -217,7 +217,7 @@ test('FCM request shape: service-account JWT exchange, data-only high priority m
     true
   );
   const send = calls[1];
-  assert.equal(send.url, 'https://fcm.googleapis.com/v1/projects/mixdog-test/messages:send');
+  assert.equal(send.url, 'https://fcm.googleapis.com/v1/projects/cactuscode-test/messages:send');
   assert.equal(send.init.headers.authorization, 'Bearer ya29.token');
   const body = JSON.parse(send.init.body).message;
   assert.equal(body.token, FCM_TOKEN);

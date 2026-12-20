@@ -2,7 +2,7 @@
     "id": "d820a113-90b5-48c1-b8c8-c9fa1f02764f",
     "task_name": "terminal-bench/path-tracing-reverse",
     "trial_name": "path-tracing-reverse__xzJhJGo",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-codex-sol61-xhigh-full/2026-10-15__13-09-29/path-tracing-reverse__xzJhJGo",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-codex-sol61-xhigh-full/2026-10-15__13-09-29/path-tracing-reverse__xzJhJGo",
     "task_id": {
         "org": "terminal-bench",
         "name": "path-tracing-reverse",

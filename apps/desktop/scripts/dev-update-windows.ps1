@@ -9,8 +9,8 @@
                   -> relaunch. The core stop is the point: a dev rebuild keeps
                   the same version, so a fresh install would otherwise attach
                   to the still-running old core. The stop is
-                  `mixdogd ctl stop --force --reason fastDeploy`, sent by
-                  the mixdogd this deploy installs: it ends the work the
+                  `cactusd ctl stop --force --reason fastDeploy`, sent by
+                  the cactusd this deploy installs: it ends the work the
                   core runs without waiting, and the user resumes it after.
 
     -ViaUpdater   build a version-bumped artifact, serve dist over 127.0.0.1 and
@@ -22,15 +22,15 @@
 
     -FastDirect   fingerprint build inputs, rebuild only changed targets, then
                   atomically swap only affected installed artifacts: the
-                  app shell (app.asar), the core (resources\core\mixdogd.exe)
+                  app shell (app.asar), the core (resources\core\cactusd.exe)
                   and the package root the core reads
-                  (resources\runtime.asar.unpacked\node_modules\mixdog).
+                  (resources\runtime.asar.unpacked\node_modules\cactuscode).
                   Native, dependency or packaging changes, and any install
                   this script did not deploy last, fall back to win-unpacked.
 
   The core is built with cargo in the `release` profile, the published
   build's, except -FastDirect (`update:dev:fast`), which uses `release-local`
-  (release without LTO; see $coreProfile) (`cargo build --release -p mixdog-cli --bin mixdogd -p mixdog-askpass --bin mixdog-askpass`, in the checkout
+  (release without LTO; see $coreProfile) (`cargo build --release -p cactuscode-cli --bin cactusd -p cactuscode-askpass --bin cactuscode-askpass`, in the checkout
   that holds native\core, through this PC's build gate when it is there, so
   the build lands in the gate's folder and no second one is made beside it),
   and staged by `stage-core.mjs --binary`; a local deploy ships no
@@ -56,12 +56,12 @@ param(
     [switch]$NoLaunch,
     [switch]$KeepDaemon,
     [switch]$DryRun,
-    [string]$InstallDir = (Join-Path $env:LOCALAPPDATA 'Programs\mixdog-desktop'),
+    [string]$InstallDir = (Join-Path $env:LOCALAPPDATA 'Programs\cactuscode-desktop'),
     [string]$Version = '',
-    # Set the per-user MIXDOG_RELAY_URL environment variable (used by deploy-remote.ps1 to point the
-    # owner's installed desktop at the dev relay). Standalone deploy:local leaves MIXDOG_RELAY_URL untouched.
+    # Set the per-user CACTUSCODE_RELAY_URL environment variable (used by deploy-remote.ps1 to point the
+    # owner's installed desktop at the dev relay). Standalone deploy:local leaves CACTUSCODE_RELAY_URL untouched.
     [string]$SetRelayEnv = '',
-    # Clear the per-user MIXDOG_RELAY_URL environment variable so the installed desktop returns to the
+    # Clear the per-user CACTUSCODE_RELAY_URL environment variable so the installed desktop returns to the
     # default production relay (wss://192-255-139-161.sslip.io).
     [switch]$UseProductionRelay,
     # Verify upstream/behind-branch and FastDirect plan freshness without starting the swap worker.
@@ -75,7 +75,7 @@ param(
     # The checkout the core is built in; the detached worker (started through WMI, which passes no environment)
     # gets it here.
     [string]$CoreBuildRoot = '',
-    # A mixdogd built ahead (see `dev-fast-direct.mjs --action=stamp-core-binary`): used instead of running cargo.
+    # A cactusd built ahead (see `dev-fast-direct.mjs --action=stamp-core-binary`): used instead of running cargo.
     [string]$CoreBinary = '',
     # An in-flight core cargo build started earlier (by dev-fast-snapshot.ps1) to overlap with snapshot prep.
     [int]$CoreBuildPid = 0,
@@ -122,14 +122,14 @@ if ($CoreBinary -and -not (Test-Path -LiteralPath $CoreBinary -PathType Leaf)) {
 $desktopDir = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $repoRoot = (Resolve-Path (Join-Path $desktopDir '..\..')).Path
 $distDir = Join-Path $desktopDir 'dist'
-$installer = Join-Path $distDir 'mixdog-desktop-win-x64.exe'
+$installer = Join-Path $distDir 'cactuscode-desktop-win-x64.exe'
 $unpackedDir = Join-Path $distDir 'win-unpacked'
-$installedExe = Join-Path $InstallDir 'Mixdog.exe'
-$runtimeRoot = if ($env:MIXDOG_RUNTIME_ROOT) { $env:MIXDOG_RUNTIME_ROOT } else { Join-Path $env:TEMP 'mixdog' }
+$installedExe = Join-Path $InstallDir 'CactusCode.exe'
+$runtimeRoot = if ($env:CACTUSCODE_RUNTIME_ROOT) { $env:CACTUSCODE_RUNTIME_ROOT } else { Join-Path $env:TEMP 'cactuscode' }
 $daemonDiscovery = Join-Path $runtimeRoot 'daemon.json'
 # The installed core (electron-builder.yml extraResources). The control requests go through the core this deploy
 # installs (Get-DeployedCore), not this one: an installed build can predate the flags a replacement stop needs.
-$coreExe = Join-Path $InstallDir 'resources\core\mixdogd.exe'
+$coreExe = Join-Path $InstallDir 'resources\core\cactusd.exe'
 $fastDirectHelper = Join-Path $PSScriptRoot 'dev-fast-direct.mjs'
 $deployReceiptHelper = Join-Path $PSScriptRoot 'deploy-receipt.mjs'
 . (Join-Path $PSScriptRoot 'deploy-guard.ps1')
@@ -156,12 +156,12 @@ if ([string]::IsNullOrWhiteSpace($FastArtifactDir)) {
     $FastArtifactDir = Join-Path $desktopDir '.cache\dev-fast-direct-artifact'
 }
 if ($FastDirect -and -not $FastDirectWorker -and [string]::IsNullOrWhiteSpace($ReceiptPath)) {
-    $ReceiptPath = Join-Path $env:USERPROFILE '.mixdog\data\dev-fast-deploy.json'
+    $ReceiptPath = Join-Path $env:USERPROFILE '.cactuscode\data\dev-fast-deploy.json'
 }
 # One start for the whole deploy: the snapshot sets it; a direct run sets it here. The detached worker gets no
 # environment and continues its front process's receipt.
-if ($FastDirect -and -not $FastDirectWorker -and -not $env:MIXDOG_FASTDIRECT_STARTED_AT) {
-    $env:MIXDOG_FASTDIRECT_STARTED_AT = [DateTime]::UtcNow.ToString('o')
+if ($FastDirect -and -not $FastDirectWorker -and -not $env:CACTUSCODE_FASTDIRECT_STARTED_AT) {
+    $env:CACTUSCODE_FASTDIRECT_STARTED_AT = [DateTime]::UtcNow.ToString('o')
 }
 
 function Write-Step { param([string]$Text) Write-Host "==> $Text" -ForegroundColor Cyan }
@@ -170,11 +170,11 @@ function Assert-DesktopCoreArtifact {
     param([string]$ArtifactRoot)
     # What the app starts (local-core.ts) and what the core reads (core-layout.mjs).
     foreach ($relative in @(
-            'resources\core\mixdogd.exe',
-            'resources\core\mixdog-askpass.exe',
+            'resources\core\cactusd.exe',
+            'resources\core\cactuscode-askpass.exe',
             'resources\core\js-runtime.json',
-            'resources\runtime.asar.unpacked\node_modules\mixdog\package.json',
-            'resources\runtime.asar.unpacked\node_modules\mixdog\src\skill-script-entry.mjs'
+            'resources\runtime.asar.unpacked\node_modules\cactuscode\package.json',
+            'resources\runtime.asar.unpacked\node_modules\cactuscode\src\skill-script-entry.mjs'
         )) {
         $artifact = Join-Path $ArtifactRoot $relative
         if (-not (Test-Path -LiteralPath $artifact -PathType Leaf)) {
@@ -202,8 +202,8 @@ function Write-FastDirectReceipt {
     )
     if ([string]::IsNullOrWhiteSpace($ReceiptPath)) { return }
     $snapshotTimings = $null
-    if ($env:MIXDOG_FASTDIRECT_SNAPSHOT_TIMINGS) {
-        try { $snapshotTimings = $env:MIXDOG_FASTDIRECT_SNAPSHOT_TIMINGS | ConvertFrom-Json } catch {}
+    if ($env:CACTUSCODE_FASTDIRECT_SNAPSHOT_TIMINGS) {
+        try { $snapshotTimings = $env:CACTUSCODE_FASTDIRECT_SNAPSHOT_TIMINGS | ConvertFrom-Json } catch {}
     }
     $payload = [ordered]@{
         status           = $Status
@@ -216,8 +216,8 @@ function Write-FastDirectReceipt {
     if (-not $FastDirectWorker -and -not $SkipBuild -and $DeployMode) {
         $payload.mode = $DeployMode
     }
-    if ($env:MIXDOG_FASTDIRECT_STARTED_AT) {
-        $payload.startedAt = [string]$env:MIXDOG_FASTDIRECT_STARTED_AT
+    if ($env:CACTUSCODE_FASTDIRECT_STARTED_AT) {
+        $payload.startedAt = [string]$env:CACTUSCODE_FASTDIRECT_STARTED_AT
     }
     if ($null -ne $snapshotTimings) {
         $payload.snapshot = $snapshotTimings
@@ -257,7 +257,7 @@ function Start-DetachedDeployWorker {
     $workerCommand = "& $(ConvertTo-PowerShellLiteral $PSCommandPath)$WorkerArguments"
     $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($workerCommand))
     $commandLine = "`"$pwsh`" -NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -EncodedCommand $encoded"
-    # WMI owns the deployment worker, not Mixdog's shell process tree. Stopping
+    # WMI owns the deployment worker, not CactusCode's shell process tree. Stopping
     # the app/daemon therefore cannot kill the worker before the swap it runs --
     # the installed directory for FastDirect.
     $created = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{
@@ -335,18 +335,18 @@ function Stop-UnattachedEarlyCore {
 # Windows stamps a shortcut's AppUserModelID onto the process it launches and
 # every descendant inherits it. That identity — not the parent PID — is what
 # Task Manager groups by, so a shortcut launch keeps the app, the daemon, the
-# session worker and whisper folded into one Mixdog row. Starting Mixdog.exe
+# session worker and whisper folded into one CactusCode row. Starting CactusCode.exe
 # directly drops it and scatters the node-mode children across the list.
-$script:mixdogShortcutResolved = $false
-$script:mixdogShortcutPath = ''
-function Get-MixdogShortcutPath {
-    if ($script:mixdogShortcutResolved) { return $script:mixdogShortcutPath }
-    $script:mixdogShortcutResolved = $true
+$script:cactuscodeShortcutResolved = $false
+$script:cactuscodeShortcutPath = ''
+function Get-CactusCodeShortcutPath {
+    if ($script:cactuscodeShortcutResolved) { return $script:cactuscodeShortcutPath }
+    $script:cactuscodeShortcutResolved = $true
     $candidates = @(
-        (Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\Mixdog.lnk'),
-        (Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\Mixdog.lnk'),
-        (Join-Path $env:PUBLIC 'Desktop\Mixdog.lnk'),
-        (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Mixdog.lnk')
+        (Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\CactusCode.lnk'),
+        (Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\CactusCode.lnk'),
+        (Join-Path $env:PUBLIC 'Desktop\CactusCode.lnk'),
+        (Join-Path ([Environment]::GetFolderPath('Desktop')) 'CactusCode.lnk')
     )
     $shell = $null
     try { $shell = New-Object -ComObject WScript.Shell } catch { return '' }
@@ -360,27 +360,27 @@ function Get-MixdogShortcutPath {
             # Only a shortcut pointing at THIS install carries the right identity; a
             # stale one from another install dir would launch the wrong build.
             if ([string]::Equals([System.IO.Path]::GetFullPath($target), $wanted, [StringComparison]::OrdinalIgnoreCase)) {
-                $script:mixdogShortcutPath = $candidate
+                $script:cactuscodeShortcutPath = $candidate
                 break
             }
         }
     }
     catch {
-        $script:mixdogShortcutPath = ''
+        $script:cactuscodeShortcutPath = ''
     }
     finally {
         if ($shell) { [void][Runtime.InteropServices.Marshal]::ReleaseComObject($shell) }
     }
-    return $script:mixdogShortcutPath
+    return $script:cactuscodeShortcutPath
 }
 
-function Start-InstalledMixdogApp {
+function Start-InstalledCactusCodeApp {
     param([string]$Exe = '')
     if ([string]::IsNullOrWhiteSpace($Exe)) { $Exe = $installedExe }
-    $shortcut = Get-MixdogShortcutPath
-    # Launch the executable directly when MIXDOG_RELAY_URL is active or just changed so the
+    $shortcut = Get-CactusCodeShortcutPath
+    # Launch the executable directly when CACTUSCODE_RELAY_URL is active or just changed so the
     # app deterministically inherits this process's environment instead of Explorer's cached block.
-    if ($shortcut -and -not $SetRelayEnv -and -not $UseProductionRelay -and -not $env:MIXDOG_RELAY_URL) {
+    if ($shortcut -and -not $SetRelayEnv -and -not $UseProductionRelay -and -not $env:CACTUSCODE_RELAY_URL) {
         Start-Process -FilePath $shortcut | Out-Null
     }
     else {
@@ -388,20 +388,20 @@ function Start-InstalledMixdogApp {
     }
 }
 
-function Start-DetachedMixdogApp {
+function Start-DetachedCactusCodeApp {
     if (-not (Test-Path -LiteralPath $installedExe -PathType Leaf)) {
         throw "Installed app is missing: $installedExe"
     }
-    # The detached worker is already owned by WMI (outside Mixdog's process tree) and synced its
-    # own MIXDOG_RELAY_URL to the per-user value; starting Mixdog.exe directly guarantees the
-    # relaunched GUI app inherits the exact MIXDOG_RELAY_URL without waiting on Explorer's WM_SETTINGCHANGE.
+    # The detached worker is already owned by WMI (outside CactusCode's process tree) and synced its
+    # own CACTUSCODE_RELAY_URL to the per-user value; starting CactusCode.exe directly guarantees the
+    # relaunched GUI app inherits the exact CACTUSCODE_RELAY_URL without waiting on Explorer's WM_SETTINGCHANGE.
     Start-Process -FilePath $installedExe | Out-Null
 }
 
 function Get-AppProcess {
     # The desktop MAIN process only: Chromium children carry --type=, and the
     # Daemon/memory forks run the same exe with a script argument.
-    return @(Get-CimInstance Win32_Process -Filter "Name='Mixdog.exe'" | Where-Object {
+    return @(Get-CimInstance Win32_Process -Filter "Name='CactusCode.exe'" | Where-Object {
             $_.ExecutablePath -eq $installedExe `
                 -and $_.CommandLine -notmatch '--type=' `
                 -and $_.CommandLine -notmatch '--eval' `
@@ -409,28 +409,28 @@ function Get-AppProcess {
         })
 }
 
-function Get-InstalledMixdogProcess {
-    return @(Get-CimInstance Win32_Process -Filter "Name='Mixdog.exe'" | Where-Object {
+function Get-InstalledCactusCodeProcess {
+    return @(Get-CimInstance Win32_Process -Filter "Name='CactusCode.exe'" | Where-Object {
             $_.ExecutablePath -eq $installedExe
         })
 }
 
-function Stop-InstalledMixdogProcess {
+function Stop-InstalledCactusCodeProcess {
     $deadline = [DateTime]::UtcNow.AddSeconds(10)
-    while (@(Get-InstalledMixdogProcess).Count -gt 0 -and [DateTime]::UtcNow -lt $deadline) {
+    while (@(Get-InstalledCactusCodeProcess).Count -gt 0 -and [DateTime]::UtcNow -lt $deadline) {
         Start-Sleep -Milliseconds 200
     }
-    foreach ($process in @(Get-InstalledMixdogProcess)) {
-        Write-Host "    force stopping installed Mixdog child pid=$($process.ProcessId)"
+    foreach ($process in @(Get-InstalledCactusCodeProcess)) {
+        Write-Host "    force stopping installed CactusCode child pid=$($process.ProcessId)"
         Stop-Process -Id $process.ProcessId -Force -ErrorAction SilentlyContinue
     }
     $deadline = [DateTime]::UtcNow.AddSeconds(10)
-    while (@(Get-InstalledMixdogProcess).Count -gt 0 -and [DateTime]::UtcNow -lt $deadline) {
+    while (@(Get-InstalledCactusCodeProcess).Count -gt 0 -and [DateTime]::UtcNow -lt $deadline) {
         Start-Sleep -Milliseconds 200
     }
-    $remaining = @(Get-InstalledMixdogProcess)
+    $remaining = @(Get-InstalledCactusCodeProcess)
     if ($remaining.Count) {
-        throw "Installed Mixdog processes still hold the deployment directory: $($remaining.ProcessId -join ', ')"
+        throw "Installed CactusCode processes still hold the deployment directory: $($remaining.ProcessId -join ', ')"
     }
 }
 
@@ -479,7 +479,7 @@ function Get-InstalledSemVer {
 }
 
 function Get-UserRelayEnv {
-    $value = [Environment]::GetEnvironmentVariable('MIXDOG_RELAY_URL', 'User')
+    $value = [Environment]::GetEnvironmentVariable('CACTUSCODE_RELAY_URL', 'User')
     if ([string]::IsNullOrWhiteSpace($value)) { return '' }
     return $value.Trim()
 }
@@ -502,7 +502,7 @@ function Assert-ValidDevRelayEnv {
     $prodDomains = @('192-255-139-161.sslip.io')
     if ($env:RELAY_DOMAIN) { $prodDomains += $env:RELAY_DOMAIN.Trim().ToLowerInvariant().TrimEnd('.') }
     if ($prodDomains -contains $hostLower) {
-        throw "Refusing to set per-user MIXDOG_RELAY_URL to production relay '$Url'; use -UseProductionRelay to clear it instead."
+        throw "Refusing to set per-user CACTUSCODE_RELAY_URL to production relay '$Url'; use -UseProductionRelay to clear it instead."
     }
 }
 
@@ -515,9 +515,9 @@ function Get-TargetRelayEnv {
 function Format-RelayDisplay {
     param([string]$Url)
     if ([string]::IsNullOrWhiteSpace($Url)) {
-        return 'wss://192-255-139-161.sslip.io (production default; per-user MIXDOG_RELAY_URL unset)'
+        return 'wss://192-255-139-161.sslip.io (production default; per-user CACTUSCODE_RELAY_URL unset)'
     }
-    return "$Url (per-user MIXDOG_RELAY_URL)"
+    return "$Url (per-user CACTUSCODE_RELAY_URL)"
 }
 
 function Test-RelayEnvChanged {
@@ -529,39 +529,39 @@ function Test-RelayEnvChanged {
 
 function Sync-RelayEnvironment {
     if ($UseProductionRelay) {
-        [Environment]::SetEnvironmentVariable('MIXDOG_RELAY_URL', $null, 'User')
-        Remove-Item Env:MIXDOG_RELAY_URL -ErrorAction SilentlyContinue
+        [Environment]::SetEnvironmentVariable('CACTUSCODE_RELAY_URL', $null, 'User')
+        Remove-Item Env:CACTUSCODE_RELAY_URL -ErrorAction SilentlyContinue
         return
     }
     if (-not [string]::IsNullOrWhiteSpace($SetRelayEnv)) {
         $trimmed = $SetRelayEnv.Trim()
         Assert-ValidDevRelayEnv $trimmed
-        [Environment]::SetEnvironmentVariable('MIXDOG_RELAY_URL', $trimmed, 'User')
-        $env:MIXDOG_RELAY_URL = $trimmed
+        [Environment]::SetEnvironmentVariable('CACTUSCODE_RELAY_URL', $trimmed, 'User')
+        $env:CACTUSCODE_RELAY_URL = $trimmed
         return
     }
     # Standalone deploy:local leaves the per-user variable untouched, but the detached WMI worker
     # inherits WmiPrvSE's environment rather than the caller's, so mirror the current user value here.
     $current = Get-UserRelayEnv
     if (-not [string]::IsNullOrWhiteSpace($current)) {
-        $env:MIXDOG_RELAY_URL = $current
+        $env:CACTUSCODE_RELAY_URL = $current
     }
     else {
-        Remove-Item Env:MIXDOG_RELAY_URL -ErrorAction SilentlyContinue
+        Remove-Item Env:CACTUSCODE_RELAY_URL -ErrorAction SilentlyContinue
     }
 }
 
 function Get-DesktopUserDataDir {
-    if (-not [string]::IsNullOrWhiteSpace($env:MIXDOG_DESKTOP_USER_DATA)) {
-        return $env:MIXDOG_DESKTOP_USER_DATA
+    if (-not [string]::IsNullOrWhiteSpace($env:CACTUSCODE_DESKTOP_USER_DATA)) {
+        return $env:CACTUSCODE_DESKTOP_USER_DATA
     }
     $appData = [Environment]::GetFolderPath('ApplicationData')
     if ([string]::IsNullOrWhiteSpace($appData)) { $appData = $env:APPDATA }
     if ([string]::IsNullOrWhiteSpace($appData)) { return '' }
-    return Join-Path $appData 'mixdog-desktop'
+    return Join-Path $appData 'cactuscode-desktop'
 }
 
-function Stop-MixdogApp {
+function Stop-CactusCodeApp {
     # -ReleaseCore: the app quits leaving its core running for the next app (`quit-request` with `release-core`, core-handoff.ts). Its
     # window is not closed meanwhile: a close the app takes for an ordinary quit would stop the core.
     param([switch]$ReleaseCore)
@@ -575,7 +575,7 @@ function Stop-MixdogApp {
     }
     else { '' }
     foreach ($app in $apps) {
-        Write-Host "    closing Mixdog.exe pid=$($app.ProcessId)$(if ($ReleaseCore) { ' (its core keeps running)' })"
+        Write-Host "    closing CactusCode.exe pid=$($app.ProcessId)$(if ($ReleaseCore) { ' (its core keeps running)' })"
         $process = Get-Process -Id $app.ProcessId -ErrorAction SilentlyContinue
         if (-not $process) { continue }
         $quitSignaled = $false
@@ -625,7 +625,7 @@ function Get-CoreRunningWork {
     try {
         $json = $process.StandardOutput.ReadToEnd()
         $process.WaitForExit()
-        if ($process.ExitCode -ne 0) { throw "mixdogd ctl status exited with $($process.ExitCode)" }
+        if ($process.ExitCode -ne 0) { throw "cactusd ctl status exited with $($process.ExitCode)" }
     }
     finally { $process.Dispose() }
     return $json | ConvertFrom-Json
@@ -644,7 +644,7 @@ function Stop-Daemon {
     $record = Get-DaemonRecord
     if (-not $record -or -not $record.pid) { Write-Host '    no core running'; return }
     if (-not (Test-Path -LiteralPath $coreExe -PathType Leaf)) {
-        # An install without mixdogd (1.4.5 and earlier) runs a daemon no `ctl` reaches, and is not one this script
+        # An install without cactusd (1.4.5 and earlier) runs a daemon no `ctl` reaches, and is not one this script
         # deploys over: its daemon is ended with the installed processes.
         Write-Host '    the install has no core binary; nothing to ask'
         return
@@ -663,7 +663,7 @@ function Stop-Daemon {
         # reaches here is a core that ended by itself (noClients: the app just closed was its last client) between the
         # look above and the ask, and is still leaving: give its process the time to finish.
         if ($process.WaitForExit(15000)) { Write-Host '    core ended by itself before the stop was asked'; return }
-        throw "mixdogd ctl stop exited with $stopExit"
+        throw "cactusd ctl stop exited with $stopExit"
     }
     Write-Host "    asked core pid=$($record.pid) to stop"
     $waited = 0
@@ -730,10 +730,10 @@ function Wait-ForFreshDaemon {
             $relaunchAttempts += 1
             Write-Step "desktop exited before daemon readiness; relaunching (attempt $relaunchAttempts)"
             if ($DetachedRelaunch) {
-                Start-DetachedMixdogApp
+                Start-DetachedCactusCodeApp
             }
             else {
-                Start-InstalledMixdogApp -Exe $RelaunchExe
+                Start-InstalledCactusCodeApp -Exe $RelaunchExe
             }
             $nextRelaunchAt = [DateTime]::UtcNow.AddSeconds(15)
         }
@@ -742,7 +742,7 @@ function Wait-ForFreshDaemon {
     return $null
 }
 
-# The sha256 of the program the core `Record` names runs (core\Mixdog.exe is a hard link of the installed mixdogd.exe).
+# The sha256 of the program the core `Record` names runs (core\CactusCode.exe is a hard link of the installed cactusd.exe).
 function Get-RunningCoreDigest {
     param($Record)
     if (-not $Record -or -not $Record.pid) { return '' }
@@ -780,7 +780,7 @@ function Get-FastDirectDeployKind {
 }
 
 # The deployed build serves (deploy-readiness.mjs: serving, authenticated status of the target version, a protocol session
-# answering a read-only call) and its core runs -ExpectCore (sha256 of mixdogd.exe). Throws what failed.
+# answering a read-only call) and its core runs -ExpectCore (sha256 of cactusd.exe). Throws what failed.
 function Assert-DeployReady {
     param([int]$OtherThanPid = 0, [string]$ExpectCore = '', [string]$Version = $targetVersion)
     $probe = @((Join-Path $PSScriptRoot 'deploy-readiness.mjs'), "--runtime-root=$runtimeRoot", "--version=$Version")
@@ -804,24 +804,24 @@ function Assert-DeployReady {
 # The real checkout: where the modes other than FastDirect build their core, and whose snapshot script removes a
 # handed-off snapshot. FastDirect builds in the deploy's own worktree at its commit (deploy-core-build.ps1): a fixed
 # folder, so cargo's incremental state carries over, and one no session edits.
-$coreBuildRoot = if ($CoreBuildRoot) { $CoreBuildRoot } elseif ($env:MIXDOG_FASTDIRECT_SOURCE_ROOT) { $env:MIXDOG_FASTDIRECT_SOURCE_ROOT } else { $repoRoot }
+$coreBuildRoot = if ($CoreBuildRoot) { $CoreBuildRoot } elseif ($env:CACTUSCODE_FASTDIRECT_SOURCE_ROOT) { $env:CACTUSCODE_FASTDIRECT_SOURCE_ROOT } else { $repoRoot }
 $coreCommit = ''
 
 # This PC's build gate (machine-wide build slots; it places each checkout's build folder). Where it is not there,
 # cargo runs as it is and builds in the checkout.
-$cargoGate = if ($env:MIXDOG_CARGO_GATE) {
-    $env:MIXDOG_CARGO_GATE
+$cargoGate = if ($env:CACTUSCODE_CARGO_GATE) {
+    $env:CACTUSCODE_CARGO_GATE
 }
 else {
     # A build drive apart from the system drive comes first.
     $found = [IO.DriveInfo]::GetDrives() | Where-Object DriveType -EQ 'Fixed' | ForEach-Object Name | Sort-Object -Descending |
-        ForEach-Object { Join-Path $_ 'mixdog-build\tools\cargo-gate.ps1' } |
+        ForEach-Object { Join-Path $_ 'cactuscode-build\tools\cargo-gate.ps1' } |
         Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
-    if ($found) { $found } else { 'C:\mixdog-build\tools\cargo-gate.ps1' }
+    if ($found) { $found } else { 'C:\cactuscode-build\tools\cargo-gate.ps1' }
 }
 # The native tools (prepare-runtime.mjs) keep their build folders on the gate's volume.
-if (-not $env:MIXDOG_BUILD_ROOT -and (Test-Path -LiteralPath $cargoGate -PathType Leaf)) {
-    $env:MIXDOG_BUILD_ROOT = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $cargoGate))
+if (-not $env:CACTUSCODE_BUILD_ROOT -and (Test-Path -LiteralPath $cargoGate -PathType Leaf)) {
+    $env:CACTUSCODE_BUILD_ROOT = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $cargoGate))
 }
 
 # `release-local` (native\core\Cargo.toml) is release with more codegen units, for a shorter build: the fast deploy's
@@ -839,12 +839,12 @@ function Get-CoreTargetDir {
             $rc = $LASTEXITCODE
             $text = ($raw | Out-String).Trim()
             if ($rc -ne 0) {
-                throw "cargo-gate at $cargoGate does not support --placement (exit $rc): $text. Update cargo-gate.ps1 or set MIXDOG_CARGO_GATE to one that does."
+                throw "cargo-gate at $cargoGate does not support --placement (exit $rc): $text. Update cargo-gate.ps1 or set CACTUSCODE_CARGO_GATE to one that does."
             }
             $parsed = $null
             try { $parsed = $text | ConvertFrom-Json } catch {}
             if (-not $parsed -or [string]::IsNullOrWhiteSpace([string]$parsed.Target)) {
-                throw "cargo-gate at $cargoGate returned an invalid --placement response (expected JSON with .Target): $text. Update cargo-gate.ps1 or set MIXDOG_CARGO_GATE to one that does."
+                throw "cargo-gate at $cargoGate returned an invalid --placement response (expected JSON with .Target): $text. Update cargo-gate.ps1 or set CACTUSCODE_CARGO_GATE to one that does."
             }
             return [string]$parsed.Target
         }
@@ -861,9 +861,9 @@ function Get-BuiltCorePath {
         # The stored artifact the plan names: immutable, so the restore paths and the control requests have it too.
         $artifactDir = if ($script:coreArtifactDir) { $script:coreArtifactDir } elseif ($fastPlan) { [string]$fastPlan.groups.core.artifactDir } else { '' }
         if ([string]::IsNullOrWhiteSpace($artifactDir)) { return '' }
-        return Join-Path $artifactDir 'mixdogd.exe'
+        return Join-Path $artifactDir 'cactusd.exe'
     }
-    return Join-Path (Get-CoreTargetDir) "$coreProfile\mixdogd.exe"
+    return Join-Path (Get-CoreTargetDir) "$coreProfile\cactusd.exe"
 }
 
 # FastDirect builds its core from one commit (deploy-core-artifact.mjs): the frozen snapshot's HEAD, or the checkout's
@@ -912,7 +912,7 @@ function Start-CoreArtifactBuild {
     return [pscustomobject]@{ Process = $process; Binary = $null; ExternalPid = 0; ResultPath = $resultPath; LogPath = "$resultPath.log"; Stopwatch = [Diagnostics.Stopwatch]::StartNew(); Commit = $Commit }
 }
 
-# The mixdogd that sends this deploy's control requests: the core it installs, built from this tree, so it knows the
+# The cactusd that sends this deploy's control requests: the core it installs, built from this tree, so it knows the
 # replacement stop the running core requires. Cargo's copy, which a swap never moves, so the restore paths have it
 # too. An incremental deploy that keeps the installed core builds none, and needs none: its plan exists only over an
 # install this script deployed last, and an unchanged core group means that core was built from these sources.
@@ -922,8 +922,8 @@ function Get-DeployedCore {
 }
 
 # The app's own updater stops its core for the update, and that core refuses a replacement stop that does not name
-# the build replacing it. The updater began naming it in the change that gave mixdogd `ctl stop --revision`, so the
-# installed mixdogd's usage tells an older app apart; an install without mixdogd runs 1.4.5's daemon, which asks none.
+# the build replacing it. The updater began naming it in the change that gave cactusd `ctl stop --revision`, so the
+# installed cactusd's usage tells an older app apart; an install without cactusd runs 1.4.5's daemon, which asks none.
 function Assert-InstalledUpdaterNamesBuild {
     if (-not (Test-Path -LiteralPath $coreExe -PathType Leaf)) { return }
     $usage = & $coreExe ctl stop --help | Out-String
@@ -969,8 +969,8 @@ function Start-LocalCoreBuild {
     # `release` for every mode but the fast deploy (see $coreProfile); a change is checked before this, by its tests
     # and in an isolated instance on a `dev` build.
     $profileArguments = if ($coreProfile -eq 'release') { @('--release') } else { @('--profile', $coreProfile) }
-    Write-Step "building mixdogd and mixdog-askpass (cargo build $($profileArguments -join ' ') -p mixdog-cli --bin mixdogd -p mixdog-askpass --bin mixdog-askpass)"
-    $cargoArguments = @('build') + $profileArguments + @('--locked', '-p', 'mixdog-cli', '--bin', 'mixdogd', '-p', 'mixdog-askpass', '--bin', 'mixdog-askpass')
+    Write-Step "building cactusd and cactuscode-askpass (cargo build $($profileArguments -join ' ') -p cactuscode-cli --bin cactusd -p cactuscode-askpass --bin cactuscode-askpass)"
+    $cargoArguments = @('build') + $profileArguments + @('--locked', '-p', 'cactuscode-cli', '--bin', 'cactusd', '-p', 'cactuscode-askpass', '--bin', 'cactuscode-askpass')
     $workingDirectory = Join-Path $coreBuildRoot 'native\core'
     $buildTimer = [Diagnostics.Stopwatch]::StartNew()
     if (Test-Path -LiteralPath $cargoGate -PathType Leaf) {
@@ -1056,7 +1056,7 @@ function Wait-LocalCoreBuild {
     }
     $built = Get-BuiltCorePath
     if (-not (Test-Path -LiteralPath $built -PathType Leaf)) { throw "cargo did not produce $built" }
-    $builtAskpass = Join-Path (Split-Path -Parent $built) 'mixdog-askpass.exe'
+    $builtAskpass = Join-Path (Split-Path -Parent $built) 'cactuscode-askpass.exe'
     if (-not (Test-Path -LiteralPath $builtAskpass -PathType Leaf)) { throw "cargo did not produce $builtAskpass" }
     return $built
 }
@@ -1096,7 +1096,7 @@ function Wait-CoreArtifact {
     if ($LASTEXITCODE -ne 0) { throw "FastDirect could not record the core artifact $artifactDir in its plan" }
     $script:fastPlan = ($updated | Out-String | ConvertFrom-Json)
     Write-Host "  core artifact: $artifactDir (core swap: $([bool]$script:fastPlan.core))"
-    return Join-Path $artifactDir 'mixdogd.exe'
+    return Join-Path $artifactDir 'cactusd.exe'
 }
 
 # prepare:runtime recreates .runtime from nothing, so the core is staged after it, never before.
@@ -1213,7 +1213,7 @@ function Complete-FastDirectNoOp {
             try { Assert-DeployReady -ExpectCore ([string]$fastPlan.installed.coreExe) -Version (Get-InstalledSemVer) | Out-Null }
             catch {
                 Write-Step "the installed build is not serving ($($_.Exception.Message)); starting it"
-                Start-DetachedMixdogApp
+                Start-DetachedCactusCodeApp
                 Assert-DeployReady -ExpectCore ([string]$fastPlan.installed.coreExe) -Version (Get-InstalledSemVer) | Out-Null
             }
             Write-FastDirectReceipt -Status 'completed' -Detail 'no changes; the installed build serves'
@@ -1290,8 +1290,8 @@ function Complete-FastRendererWatchBuild {
     param([object]$Plan)
     # A snapshot deploy builds in a throwaway worktree that is removed afterwards: a watcher started there would
     # watch a folder about to vanish, so the renderer is built once, as the plan says.
-    if ($env:MIXDOG_FASTDIRECT_SOURCE_ROOT -and
-        ([IO.Path]::GetFullPath($env:MIXDOG_FASTDIRECT_SOURCE_ROOT).TrimEnd('\') -ine $repoRoot.TrimEnd('\'))) {
+    if ($env:CACTUSCODE_FASTDIRECT_SOURCE_ROOT -and
+        ([IO.Path]::GetFullPath($env:CACTUSCODE_FASTDIRECT_SOURCE_ROOT).TrimEnd('\') -ine $repoRoot.TrimEnd('\'))) {
         return $Plan
     }
     try {
@@ -1591,40 +1591,40 @@ function Invoke-SelectedElectronBuild {
     if (@($Targets).Count -eq 0) { return }
     Push-Location $desktopDir
     try {
-        $previousTargets = $env:MIXDOG_ELECTRON_BUILD_TARGETS
-        $previousUnminified = $env:MIXDOG_DEV_UNMINIFIED
-        $previousInputsManifest = $env:MIXDOG_BUILD_INPUTS_MANIFEST
-        $env:MIXDOG_ELECTRON_BUILD_TARGETS = $Targets -join ','
+        $previousTargets = $env:CACTUSCODE_ELECTRON_BUILD_TARGETS
+        $previousUnminified = $env:CACTUSCODE_DEV_UNMINIFIED
+        $previousInputsManifest = $env:CACTUSCODE_BUILD_INPUTS_MANIFEST
+        $env:CACTUSCODE_ELECTRON_BUILD_TARGETS = $Targets -join ','
         if (-not [string]::IsNullOrWhiteSpace($BuildInputsManifestPath)) {
-            $env:MIXDOG_BUILD_INPUTS_MANIFEST = $BuildInputsManifestPath
+            $env:CACTUSCODE_BUILD_INPUTS_MANIFEST = $BuildInputsManifestPath
         }
         if (Test-LocalUnminifiedBuild) {
-            $env:MIXDOG_DEV_UNMINIFIED = '1'
+            $env:CACTUSCODE_DEV_UNMINIFIED = '1'
         }
         elseif ($FastDirect) {
-            Remove-Item Env:MIXDOG_DEV_UNMINIFIED -ErrorAction SilentlyContinue
+            Remove-Item Env:CACTUSCODE_DEV_UNMINIFIED -ErrorAction SilentlyContinue
         }
         & npx.cmd electron-vite build
         if ($LASTEXITCODE -ne 0) { throw "electron-vite incremental build exited with $LASTEXITCODE" }
     }
     finally {
         if ($null -eq $previousTargets) {
-            Remove-Item Env:MIXDOG_ELECTRON_BUILD_TARGETS -ErrorAction SilentlyContinue
+            Remove-Item Env:CACTUSCODE_ELECTRON_BUILD_TARGETS -ErrorAction SilentlyContinue
         }
         else {
-            $env:MIXDOG_ELECTRON_BUILD_TARGETS = $previousTargets
+            $env:CACTUSCODE_ELECTRON_BUILD_TARGETS = $previousTargets
         }
         if ($null -eq $previousUnminified) {
-            Remove-Item Env:MIXDOG_DEV_UNMINIFIED -ErrorAction SilentlyContinue
+            Remove-Item Env:CACTUSCODE_DEV_UNMINIFIED -ErrorAction SilentlyContinue
         }
         else {
-            $env:MIXDOG_DEV_UNMINIFIED = $previousUnminified
+            $env:CACTUSCODE_DEV_UNMINIFIED = $previousUnminified
         }
         if ($null -eq $previousInputsManifest) {
-            Remove-Item Env:MIXDOG_BUILD_INPUTS_MANIFEST -ErrorAction SilentlyContinue
+            Remove-Item Env:CACTUSCODE_BUILD_INPUTS_MANIFEST -ErrorAction SilentlyContinue
         }
         else {
-            $env:MIXDOG_BUILD_INPUTS_MANIFEST = $previousInputsManifest
+            $env:CACTUSCODE_BUILD_INPUTS_MANIFEST = $previousInputsManifest
         }
         Pop-Location
     }
@@ -1813,22 +1813,22 @@ function Resolve-PendingDeploy {
             Assert-DeployReady -ExpectCore ([string]$journal.expectCore) -Version (Get-InstalledSemVer) | Out-Null
         }
         catch {
-            throw "The deploy $($journal.deployId) installed a build no launch has proven, and the running app does not serve it ($($_.Exception.Message)). Quit Mixdog and deploy again: the previous generation is put back first."
+            throw "The deploy $($journal.deployId) installed a build no launch has proven, and the running app does not serve it ($($_.Exception.Message)). Quit CactusCode and deploy again: the previous generation is put back first."
         }
         Complete-DeploySwap -InstallDir $InstallDir -DeployId ([string]$journal.deployId) -Entries @($journal.entries) `
             -PlanPath ([string]$journal.plan) -Commit $commit
         Write-Step "the running app proves the -NoLaunch deploy $($journal.deployId); its previous generation is dropped"
         return
     }
-    if (@(Get-InstalledMixdogProcess).Count) {
-        throw "The deploy $($journal.deployId) left $InstallDir $($journal.phase) ($journalPath). Quit Mixdog and deploy again: the previous generation is put back first."
+    if (@(Get-InstalledCactusCodeProcess).Count) {
+        throw "The deploy $($journal.deployId) left $InstallDir $($journal.phase) ($journalPath). Quit CactusCode and deploy again: the previous generation is put back first."
     }
     Write-Step "putting back the generation the deploy $($journal.deployId) left $($journal.phase)"
     [void](Resume-DeploySwap -InstallDir $InstallDir -Commit $commit)
 }
 
 function Install-UnpackedBuild {
-    if (-not (Test-Path -LiteralPath (Join-Path $unpackedDir 'Mixdog.exe') -PathType Leaf)) {
+    if (-not (Test-Path -LiteralPath (Join-Path $unpackedDir 'CactusCode.exe') -PathType Leaf)) {
         throw "Unpacked desktop artifact missing: $unpackedDir"
     }
     Assert-DesktopCoreArtifact $unpackedDir
@@ -1874,7 +1874,7 @@ function Install-UnpackedBuild {
         $swapSw = [Diagnostics.Stopwatch]::StartNew()
         New-Item -ItemType Directory -Path $backupDir -ErrorAction Stop | Out-Null
         # Every entry the build produced is app-owned: an Electron upgrade also
-        # changes the Chromium files beside Mixdog.exe, and a new executable
+        # changes the Chromium files beside CactusCode.exe, and a new executable
         # beside the previous version's V8 snapshot dies at startup. Leaving the
         # installation directory itself in place avoids locks on debug.log and
         # preserves the registered uninstaller and shortcuts.
@@ -1887,20 +1887,20 @@ function Install-UnpackedBuild {
             -Install { param($Entry) Move-WithRetry $Entry.Source $Entry.Installed "install $(Split-Path -Leaf $Entry.Installed)" }
         Save-LocalStepTiming 'swapArtifactsMs' $swapSw
         if ($NoLaunch) {
-            Save-PendingDeploy -Entries $replaced -ExpectCore ([string]$fastPlan.groups.core.files.'mixdogd.exe')
+            Save-PendingDeploy -Entries $replaced -ExpectCore ([string]$fastPlan.groups.core.files.'cactusd.exe')
             return
         }
         $relaunchSw = [Diagnostics.Stopwatch]::StartNew()
         Write-Step 'starting the fast-deployed app'
-        Start-DetachedMixdogApp
+        Start-DetachedCactusCodeApp
         $fresh = Wait-ForFreshDaemon -Previous $daemonBefore -RelaunchExe $installedExe -DetachedRelaunch
-        if (-not $fresh) { throw 'Fast-deployed Mixdog did not publish a fresh daemon.' }
+        if (-not $fresh) { throw 'Fast-deployed CactusCode did not publish a fresh daemon.' }
         # A first start reads the whole converted profile before the window is composed.
         if (-not (Wait-ForVisibleAppWindow -TimeoutSeconds 180)) {
-            throw 'Fast-deployed Mixdog did not open a visible application window.'
+            throw 'Fast-deployed CactusCode did not open a visible application window.'
         }
         Assert-DeployReady -OtherThanPid $(if ($daemonBefore) { [int]$daemonBefore.pid } else { 0 }) `
-            -ExpectCore ([string]$fastPlan.groups.core.files.'mixdogd.exe') | Out-Null
+            -ExpectCore ([string]$fastPlan.groups.core.files.'cactusd.exe') | Out-Null
         $script:daemonAfter = Get-DaemonRecord
         Save-LocalStepTiming 'relaunchAndReadyMs' $relaunchSw
         # The previous generation goes only once this one is recorded as the deployed one.
@@ -1918,16 +1918,16 @@ function Install-UnpackedBuild {
         $rollback = 'nothing was replaced'
         if ($replaced.Count) {
             Write-Step 'fast deploy failed; restoring the previous installation'
-            Stop-MixdogApp
+            Stop-CactusCodeApp
             Stop-Daemon
-            Stop-InstalledMixdogProcess
+            Stop-InstalledCactusCodeProcess
             Undo-DeploySwap -Entries $replaced -Move { param($From, $To) Move-WithRetry $From $To "restore $(Split-Path -Leaf $To)" }
             Clear-DeployJournal $InstallDir
             $rollback = 'restored, not started (-NoLaunch)'
         }
         Remove-Item -LiteralPath $backupDir -Recurse -Force -ErrorAction SilentlyContinue
         if (-not $NoLaunch -and (Test-Path -LiteralPath $installedExe -PathType Leaf)) {
-            Start-DetachedMixdogApp
+            Start-DetachedCactusCodeApp
             if ($replaced.Count) {
                 try {
                     # The restored generation is judged as the new one was: its app opens, its core serves.
@@ -1964,14 +1964,14 @@ function Install-IncrementalBuild {
     try {
         $swapSw = [Diagnostics.Stopwatch]::StartNew()
         if ($shellChanged) {
-            Add-SwapEntry (Join-Path $InstallDir 'Mixdog.exe') 'Mixdog.exe' (Join-Path $FastArtifactDir 'Mixdog.exe')
+            Add-SwapEntry (Join-Path $InstallDir 'CactusCode.exe') 'CactusCode.exe' (Join-Path $FastArtifactDir 'CactusCode.exe')
             Add-SwapEntry (Join-Path $installedResources 'app.asar') 'app.asar' (Join-Path $FastArtifactDir 'resources\app.asar')
             Add-SwapEntry (Join-Path $installedResources 'app.asar.unpacked') 'app.asar.unpacked' (Join-Path $FastArtifactDir 'resources\app.asar.unpacked')
         }
         if ($runtimeChanged) {
             # The package root js-runtime.json names: real files beside the core's other modules.
-            $runtimeCode = Join-Path $desktopDir '.runtime\fast-runtime-code\node_modules\mixdog'
-            $installedPackage = Join-Path $installedResources 'runtime.asar.unpacked\node_modules\mixdog'
+            $runtimeCode = Join-Path $desktopDir '.runtime\fast-runtime-code\node_modules\cactuscode'
+            $installedPackage = Join-Path $installedResources 'runtime.asar.unpacked\node_modules\cactuscode'
             if (-not (Test-Path -LiteralPath (Join-Path $runtimeCode 'src\skill-script-entry.mjs') -PathType Leaf)) {
                 throw "Prepared runtime package is missing: $runtimeCode"
             }
@@ -1980,25 +1980,25 @@ function Install-IncrementalBuild {
             }
             $sameVolume = [string]::Equals([IO.Path]::GetPathRoot([IO.Path]::GetFullPath($runtimeCode)),
                 [IO.Path]::GetPathRoot([IO.Path]::GetFullPath($installedPackage)), [StringComparison]::OrdinalIgnoreCase)
-            Add-SwapEntry $installedPackage 'runtime-package-mixdog' $runtimeCode -MoveIn $sameVolume
+            Add-SwapEntry $installedPackage 'runtime-package-cactuscode' $runtimeCode -MoveIn $sameVolume
         }
         if ($coreChanged) {
             $builtCore = Get-BuiltCorePath
             if (-not (Test-Path -LiteralPath $builtCore -PathType Leaf)) { throw "Built core is missing: $builtCore" }
-            $installedCore = Join-Path $installedResources 'core\mixdogd.exe'
+            $installedCore = Join-Path $installedResources 'core\cactusd.exe'
             # The ssh askpass helper is built with the core and sits beside it.
-            $builtAskpass = Join-Path (Split-Path -Parent $builtCore) 'mixdog-askpass.exe'
+            $builtAskpass = Join-Path (Split-Path -Parent $builtCore) 'cactuscode-askpass.exe'
             if (-not (Test-Path -LiteralPath $builtAskpass -PathType Leaf)) { throw "Built askpass helper is missing: $builtAskpass" }
-            $installedAskpass = Join-Path $installedResources 'core\mixdog-askpass.exe'
-            # The Office engine reads its templates from assets\templates beside mixdogd: the crate's assets, as stage-core stages them.
-            $builtTemplates = Join-Path $repoRoot 'native\core\crates\mixdog-office-design\assets\templates'
-            foreach ($template in @('mixdog-executive.pptx', 'mixdog-executive.pptx.mixdog.json', 'mixdog-executive.mixdog-edit.pptx')) {
+            $installedAskpass = Join-Path $installedResources 'core\cactuscode-askpass.exe'
+            # The Office engine reads its templates from assets\templates beside cactusd: the crate's assets, as stage-core stages them.
+            $builtTemplates = Join-Path $repoRoot 'native\core\crates\cactuscode-office-design\assets\templates'
+            foreach ($template in @('cactuscode-executive.pptx', 'cactuscode-executive.pptx.cactuscode.json', 'cactuscode-executive.cactuscode-edit.pptx')) {
                 if (-not (Test-Path -LiteralPath (Join-Path $builtTemplates $template) -PathType Leaf)) { throw "Office template is missing: $builtTemplates\$template" }
             }
             $installedTemplates = Join-Path $installedResources 'core\assets\templates'
             New-Item -ItemType Directory -Force -Path (Split-Path -Parent $installedTemplates) | Out-Null
-            Add-SwapEntry $installedCore 'mixdogd.exe' $builtCore
-            Add-SwapEntry $installedAskpass 'mixdog-askpass.exe' $builtAskpass
+            Add-SwapEntry $installedCore 'cactusd.exe' $builtCore
+            Add-SwapEntry $installedAskpass 'cactuscode-askpass.exe' $builtAskpass
             Add-SwapEntry $installedTemplates 'office-templates' $builtTemplates
         }
         # Journaled before each move: a swap cut off from here on is undone by the next deploy (Resolve-PendingDeploy).
@@ -2012,20 +2012,20 @@ function Install-IncrementalBuild {
         if (-not $NoLaunch) {
             $relaunchSw = [Diagnostics.Stopwatch]::StartNew()
             Write-Step 'starting the incrementally deployed app'
-            Start-DetachedMixdogApp
+            Start-DetachedCactusCodeApp
             # The core the deployed build runs: the stored artifact when it was swapped, the installed one otherwise.
-            $expectCore = if ($coreChanged) { [string]$Plan.groups.core.files.'mixdogd.exe' } else { [string]$Plan.installed.coreExe }
+            $expectCore = if ($coreChanged) { [string]$Plan.groups.core.files.'cactusd.exe' } else { [string]$Plan.installed.coreExe }
             $fresh = Wait-ForFreshDaemon -Previous $daemonBefore -RelaunchExe $installedExe -DetachedRelaunch
-            if (-not $fresh) { throw 'Incrementally deployed Mixdog did not publish a fresh core.' }
+            if (-not $fresh) { throw 'Incrementally deployed CactusCode did not publish a fresh core.' }
             if ($shellChanged -and -not (Wait-ForVisibleAppWindow -TimeoutSeconds 30)) {
-                throw 'Incrementally deployed Mixdog did not open a visible application window.'
+                throw 'Incrementally deployed CactusCode did not open a visible application window.'
             }
             Assert-DeployReady -OtherThanPid $(if ($daemonBefore) { [int]$daemonBefore.pid } else { 0 }) -ExpectCore $expectCore | Out-Null
             $script:daemonAfter = Get-DaemonRecord
             Save-LocalStepTiming 'relaunchAndReadyMs' $relaunchSw
         }
         else {
-            Save-PendingDeploy -Entries $backedUp -ExpectCore $(if ($coreChanged) { [string]$Plan.groups.core.files.'mixdogd.exe' } else { [string]$Plan.installed.coreExe })
+            Save-PendingDeploy -Entries $backedUp -ExpectCore $(if ($coreChanged) { [string]$Plan.groups.core.files.'cactusd.exe' } else { [string]$Plan.installed.coreExe })
             return
         }
         $commitSw = [Diagnostics.Stopwatch]::StartNew()
@@ -2040,9 +2040,9 @@ function Install-IncrementalBuild {
             throw "$($failure.Exception.Message) [the new generation is installed and proven; the next deploy finishes retiring the previous one]"
         }
         Write-Step 'incremental deploy failed; restoring the previous installation'
-        Stop-MixdogApp
+        Stop-CactusCodeApp
         Stop-Daemon
-        Stop-InstalledMixdogProcess
+        Stop-InstalledCactusCodeProcess
         # Nothing journaled means the swap was refused before it moved anything: the journal, if any, is another deploy's.
         if ($backedUp.Count) {
             Undo-DeploySwap -Entries $backedUp
@@ -2050,7 +2050,7 @@ function Install-IncrementalBuild {
         }
         $rollback = 'restored, not started (-NoLaunch)'
         if (-not $NoLaunch -and (Test-Path -LiteralPath $installedExe -PathType Leaf)) {
-            Start-DetachedMixdogApp
+            Start-DetachedCactusCodeApp
             # The previous generation is judged as the new one was: its app opens (a kept core serves without one),
             # its core serves, of its version, its own.
             try {
@@ -2123,7 +2123,7 @@ if ($ViaUpdater) { Assert-InstalledUpdaterNamesBuild }
 # FastDirect snapshot is a detached copy; its source checkout holds the branch.
 if (-not $FastDirectWorker -and -not $SkipUpstreamCheck) {
     $upstreamSw = [Diagnostics.Stopwatch]::StartNew()
-    $upstreamCheckRoot = if ($env:MIXDOG_FASTDIRECT_SOURCE_ROOT) { $env:MIXDOG_FASTDIRECT_SOURCE_ROOT } else { $repoRoot }
+    $upstreamCheckRoot = if ($env:CACTUSCODE_FASTDIRECT_SOURCE_ROOT) { $env:CACTUSCODE_FASTDIRECT_SOURCE_ROOT } else { $repoRoot }
     # Work branches are never pushed, so one has no upstream and no release commits to be behind.
     # --quiet: no stderr text, which a native command under ErrorActionPreference=Stop would raise as an error.
     & git -C $upstreamCheckRoot rev-parse --verify --quiet '@{upstream}' | Out-Null
@@ -2225,7 +2225,7 @@ if ($FastDirect -and $PreSwapCheckOnly) {
 
 if ($FastDirect -and -not $FastDirectWorker) {
     if ([string]::IsNullOrWhiteSpace($ReceiptPath)) {
-        $ReceiptPath = Join-Path $env:USERPROFILE '.mixdog\data\dev-fast-deploy.json'
+        $ReceiptPath = Join-Path $env:USERPROFILE '.cactuscode\data\dev-fast-deploy.json'
     }
     if ($StopBeforeSwap) {
         $kind = Get-FastDirectDeployKind -RelayEnvChanged (Test-RelayEnvChanged)
@@ -2234,7 +2234,7 @@ if ($FastDirect -and -not $FastDirectWorker) {
         Write-Host "  1. close the app$(if (Test-AppReleasesCore) { ', leaving its core running' }): $(if ($appBefore.Count) { 'pid ' + ($appBefore.ProcessId -join ', ') } else { '(not running)' })"
         Write-Host "  2. $drain"
         Write-Host '  3. force-stop what still holds files under the install dir (after 10 s)'
-        Write-Host "  4. $(if ($fastPlan.full) { "replace every entry of $InstallDir with $unpackedDir (the old ones are kept aside until the new build is ready)" } else { "swap the changed artifacts (shell: $(@($fastPlan.targets).Count -gt 0), core: $([bool]$fastPlan.core), runtime package: $([bool]$fastPlan.runtime), MIXDOG_RELAY_URL changed: $(Test-RelayEnvChanged))" })"
+        Write-Host "  4. $(if ($fastPlan.full) { "replace every entry of $InstallDir with $unpackedDir (the old ones are kept aside until the new build is ready)" } else { "swap the changed artifacts (shell: $(@($fastPlan.targets).Count -gt 0), core: $([bool]$fastPlan.core), runtime package: $([bool]$fastPlan.runtime), CACTUSCODE_RELAY_URL changed: $(Test-RelayEnvChanged))" })"
         Write-Host '  5. start the app and wait until the core serves the target version and a protocol session opens (deploy-readiness.mjs); on failure restore step 4 and check the restored build the same way'
         Write-Host "plan current: yes (inputs match the plan); installed now: $installedBefore; target: $targetVersion; installed app relay: $targetRelayDisplay; core: $(Get-BuiltCorePath)"
         exit 0
@@ -2256,11 +2256,11 @@ if ($ViaUpdater) {
     ) -PassThru -WindowStyle Hidden
     try {
         Write-Step 'restarting the installed app against the dev feed'
-        Stop-MixdogApp
+        Stop-CactusCodeApp
         if (-not $KeepDaemon) { Stop-Daemon }
-        $env:MIXDOG_UPDATER_DEV_FEED = "http://127.0.0.1:$FeedPort"
-        $env:MIXDOG_UPDATER_DEV_AUTO_INSTALL = '1'
-        Start-InstalledMixdogApp
+        $env:CACTUSCODE_UPDATER_DEV_FEED = "http://127.0.0.1:$FeedPort"
+        $env:CACTUSCODE_UPDATER_DEV_AUTO_INSTALL = '1'
+        Start-InstalledCactusCodeApp
         Write-Step "waiting for the app's own updater to install $targetVersion"
         $deadline = [DateTime]::UtcNow.AddMinutes(6)
         while ((Get-InstalledVersion) -ne $targetVersion -and [DateTime]::UtcNow -lt $deadline) {
@@ -2272,8 +2272,8 @@ if ($ViaUpdater) {
     }
     finally {
         if ($feed -and -not $feed.HasExited) { Stop-Process -Id $feed.Id -Force -ErrorAction SilentlyContinue }
-        Remove-Item Env:MIXDOG_UPDATER_DEV_FEED -ErrorAction SilentlyContinue
-        Remove-Item Env:MIXDOG_UPDATER_DEV_AUTO_INSTALL -ErrorAction SilentlyContinue
+        Remove-Item Env:CACTUSCODE_UPDATER_DEV_FEED -ErrorAction SilentlyContinue
+        Remove-Item Env:CACTUSCODE_UPDATER_DEV_AUTO_INSTALL -ErrorAction SilentlyContinue
     }
 }
 elseif ($FastDirect) {
@@ -2300,13 +2300,13 @@ elseif ($FastDirect) {
         $releaseCore = Test-AppReleasesCore
         Write-Step "stopping the installed app ($deployKind deploy)"
         $stopAppSw = [Diagnostics.Stopwatch]::StartNew()
-        Stop-MixdogApp -ReleaseCore:$releaseCore
+        Stop-CactusCodeApp -ReleaseCore:$releaseCore
         Save-LocalStepTiming 'stopAppMs' $stopAppSw
         Write-Step 'stopping the session daemon; its running work ends and is resumed by hand'
         $stopCoreSw = [Diagnostics.Stopwatch]::StartNew()
         Stop-Daemon
-        Write-Step 'waiting for every installed Mixdog process to release files'
-        Stop-InstalledMixdogProcess
+        Write-Step 'waiting for every installed CactusCode process to release files'
+        Stop-InstalledCactusCodeProcess
         Save-LocalStepTiming 'stopCoreMs' $stopCoreSw
         if ($fastPlan.full) {
             Write-Step 'atomically replacing the installed directory'
@@ -2336,7 +2336,7 @@ elseif ($FastDirect) {
 else {
     Sync-RelayEnvironment
     Write-Step 'stopping the installed app'
-    Stop-MixdogApp
+    Stop-CactusCodeApp
     if (-not $KeepDaemon) {
         Write-Step 'stopping the session daemon (a same-version rebuild never drains it on its own)'
         Stop-Daemon
@@ -2348,13 +2348,13 @@ else {
     # did not, so a single-instance lock never turns into a second window.
     if (-not (Wait-ForApp -TimeoutSeconds 20) -and -not $NoLaunch) {
         Write-Step 'starting the installed app'
-        Start-InstalledMixdogApp
+        Start-InstalledCactusCodeApp
     }
 }
 
 if ($NoLaunch) {
     Write-Step 'stopping the app again (-NoLaunch)'
-    Stop-MixdogApp
+    Stop-CactusCodeApp
     if (-not $KeepDaemon) { Stop-Daemon }
 }
 elseif (-not $FastDirect) {
@@ -2365,9 +2365,9 @@ elseif (-not $FastDirect) {
         # again either creates the missing app or activates the primary instance
         # through Electron's second-instance handler.
         Write-Step 'activating the installed app window'
-        Start-InstalledMixdogApp
+        Start-InstalledCactusCodeApp
         if (-not (Wait-ForVisibleAppWindow -TimeoutSeconds 30)) {
-            throw 'Mixdog restarted without a visible application window.'
+            throw 'CactusCode restarted without a visible application window.'
         }
     }
 }

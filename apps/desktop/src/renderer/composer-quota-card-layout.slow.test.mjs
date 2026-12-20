@@ -185,7 +185,7 @@ async function openFixture(t, { phone = false } = {}) {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.stack.split('\n').slice(0, 4).join(' <- ')));
   await page.setContent(
-    `<!doctype html><html${phone ? ' data-mixdog-mobile-tabs' : ''}><body style="margin:0"><div id="root"></div></body></html>`
+    `<!doctype html><html${phone ? ' data-cactuscode-mobile-tabs' : ''}><body style="margin:0"><div id="root"></div></body></html>`
   );
   const css = bundle.outputFiles.find((file) => file.path.endsWith('.css'));
   if (css) await page.addStyleTag({ content: css.text });

@@ -49,7 +49,7 @@ test('a launch error that is not a timeout is not retried', async () => {
 
 const windowsTempProfileLock = () =>
   new Error(
-    'The browser is already running for C:\\Users\\runner\\AppData\\Local\\Temp\\mixdog\\puppeteer_dev_chrome_profile-CYYjXg. Use a different `userDataDir` or stop the running browser first.'
+    'The browser is already running for C:\\Users\\runner\\AppData\\Local\\Temp\\cactuscode\\puppeteer_dev_chrome_profile-CYYjXg. Use a different `userDataDir` or stop the running browser first.'
   );
 
 test('a Windows temp-profile lock error on an implicit userDataDir is retried once', async () => {

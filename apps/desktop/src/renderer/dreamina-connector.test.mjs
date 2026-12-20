@@ -6,7 +6,7 @@ import { waitFor } from './test-support/wait-for.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['Event'],
   actEnvironment: false,
 });
@@ -19,7 +19,7 @@ const { CONNECTORS_CHANGED_EVENT } = await import('./connector-connect.ts');
 
 test('a Dreamina connection made in another view reaches the Studio balance', async () => {
   let connected = false;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async ({ capability }) => ({
       value:
         capability === 'getDreaminaConnector' ? { connected, account: connected ? { credits: 58730 } : null } : null,
@@ -42,13 +42,13 @@ test('a Dreamina connection made in another view reaches the Studio balance', as
   } finally {
     await act(async () => root.unmount());
     host.remove();
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
 });
 
 test('saving a new credit limit in Settings updates an open Studio hook at once', async () => {
   let creditLimit = 100;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async ({ capability, args }) => {
       if (capability === 'setDreaminaConnector' && args?.[0]?.creditLimit) {
         creditLimit = args[0].creditLimit;
@@ -94,7 +94,7 @@ test('saving a new credit limit in Settings updates an open Studio hook at once'
   } finally {
     await act(async () => root.unmount());
     host.remove();
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
 });
 
@@ -102,7 +102,7 @@ test('a status read still on its way when a new limit is saved does not bring th
   let creditLimit = 100;
   let hold = false;
   let release = () => {};
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async ({ capability, args }) => {
       if (capability === 'setDreaminaConnector') creditLimit = args[0].creditLimit;
       const value = { connected: true, creditLimit };
@@ -146,7 +146,7 @@ test('a status read still on its way when a new limit is saved does not bring th
   } finally {
     await act(async () => root.unmount());
     host.remove();
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
 });
 
@@ -333,7 +333,7 @@ test('concurrent Dreamina status refreshes share one host call and self-announce
     announced += 1;
   };
   window.addEventListener(CONNECTORS_CHANGED_EVENT, onAnnounce);
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async ({ capability }) => {
       assert.equal(capability, 'getDreaminaConnector');
       reads += 1;
@@ -386,13 +386,13 @@ test('concurrent Dreamina status refreshes share one host call and self-announce
     window.removeEventListener(CONNECTORS_CHANGED_EVENT, onAnnounce);
     await act(async () => root.unmount());
     host.remove();
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
 });
 
 test('an external CONNECTORS_CHANGED_EVENT starts a fresh Dreamina read instead of reusing a stale in-flight read', async () => {
   const pending = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: ({ capability }) => {
       assert.equal(capability, 'getDreaminaConnector');
       return new Promise((resolve) => {
@@ -430,6 +430,6 @@ test('an external CONNECTORS_CHANGED_EVENT starts a fresh Dreamina read instead 
   } finally {
     await act(async () => root.unmount());
     host.remove();
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   }
 });

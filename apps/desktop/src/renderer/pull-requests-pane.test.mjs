@@ -54,11 +54,11 @@ function mount(t, apiOverrides = {}) {
     openExternal: () => undefined,
     ...apiOverrides,
   };
-  window.mixdogDesktop = api;
+  window.cactuscodeDesktop = api;
   t.after(async () => {
     await act(async () => root.unmount());
     host.remove();
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   });
   const baseProps = {
     projectPath: '/a',

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { sshMessages } from '@mixdog/protocol';
+import { sshMessages } from '@cactuscode/protocol';
 import i18n, { SUPPORTED_UI_LANGUAGES } from '../i18n';
 import { SSH_MESSAGE_CODES, SSH_MESSAGE_TEXT, sshMessageText } from './ssh-message-text.ts';
 

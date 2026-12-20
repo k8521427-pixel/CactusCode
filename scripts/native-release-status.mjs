@@ -16,7 +16,7 @@
 //   node scripts/native-release-status.mjs --check    exit 1 when a tool is unreleased
 //   node scripts/native-release-status.mjs --warn-dev warnings for a dev build, exit 0
 //
-// native/mixdog-computer, native/mixdog-browser-import, native/mixdog-secure-desktop
+// native/cactuscode-computer, native/cactuscode-browser-import, native/cactuscode-secure-desktop
 // and native/gnome-extension have no release/manifest: the desktop package builds them from source, keyed
 // on a hash of that source (desktop-package.yml), so they cannot go stale.
 import { spawn, spawnSync } from 'node:child_process';
@@ -30,10 +30,10 @@ export const NATIVE_RELEASE_TOOLS = Object.freeze(
   ['graph'].map((kind) =>
     Object.freeze({
       kind,
-      dir: `native/mixdog-${kind}`,
+      dir: `native/cactuscode-${kind}`,
       manifestPath: `${TOOLS_DIR}/${kind}-manifest.json`,
       tagPrefix: `${kind}-v`,
-      binaryName: `mixdog-${kind}${process.platform === 'win32' ? '.exe' : ''}`,
+      binaryName: `cactuscode-${kind}${process.platform === 'win32' ? '.exe' : ''}`,
     })
   )
 );
@@ -130,7 +130,7 @@ export function unreleasedProblems(statuses) {
       return (
         `${status.kind}: ${what}, but users still get ${status.tag}. ` +
         `Publish a new ${status.kind}-v release and bump ${TOOLS_DIR}/${status.kind}-manifest.json: ` +
-        `run Deploy with native=auto (or force); it bumps native/mixdog-${status.kind}/Cargo.toml, tags and syncs the manifest.`
+        `run Deploy with native=auto (or force); it bumps native/cactuscode-${status.kind}/Cargo.toml, tags and syncs the manifest.`
       );
     });
 }
@@ -149,7 +149,7 @@ export function devWarnings(statuses) {
     if (status.local.stale) {
       warnings.push(
         `native ${status.kind}: ${status.local.path} is older than its sources and is preferred by source checkouts. ` +
-          `Rebuild: cargo build --release --manifest-path native/mixdog-${status.kind}/Cargo.toml`
+          `Rebuild: cargo build --release --manifest-path native/cactuscode-${status.kind}/Cargo.toml`
       );
     }
   }

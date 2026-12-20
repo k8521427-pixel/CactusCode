@@ -1,10 +1,10 @@
 // What the package owes the core beside its programs: `js-runtime.json`. The core reads the script interpreter, the
 // package root that holds src/skill-script-entry.mjs and the ONNX Runtime library from that manifest
-// (mixdog-app-server-daemon js_runtime.rs), with paths relative to the manifest's folder. The programs are in the
+// (cactuscode-app-server-daemon js_runtime.rs), with paths relative to the manifest's folder. The programs are in the
 // user's runtime cache (bin/runtime.mjs), which every install of the same version shares, so the launcher writes the
 // manifest for the install it starts from, each time it differs, right before it starts the program.
 //
-// The ONNX Runtime library is the file onnxruntime-node (a dependency of `mixdog`) installed for the program's
+// The ONNX Runtime library is the file onnxruntime-node (a dependency of `cactuscode`) installed for the program's
 // platform; the manifest names it when it is there, and names none when it is not (an install without the models:
 // macOS x64, ONNXRUNTIME_NODE_INSTALL=skip), which the core starts with.
 import { randomBytes } from 'node:crypto';
@@ -20,7 +20,7 @@ const ORT_LIBRARY_FILE = { win32: 'onnxruntime.dll', linux: 'libonnxruntime.so.1
 
 const forward = (path) => path.split('\\').join('/');
 
-/** The onnxruntime-node package of this install: inside `mixdog`, or beside it when npm hoisted it. */
+/** The onnxruntime-node package of this install: inside `cactuscode`, or beside it when npm hoisted it. */
 export function ortPackageRoot(packageRoot, exists = existsSync) {
   return [join(packageRoot, 'node_modules', 'onnxruntime-node'), join(dirname(packageRoot), 'onnxruntime-node')].find((root) =>
     exists(join(root, 'package.json'))

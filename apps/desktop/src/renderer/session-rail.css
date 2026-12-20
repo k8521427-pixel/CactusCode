@@ -12,7 +12,7 @@
 }
 /* Under Mica and skins the band token is cleared inside the main panel: the
    left panel's and the pane dock's solid plate (03-titlebar.css). */
-html:is([data-window-material="mica"], [data-mixdog-skin]) .pane-cell {
+html:is([data-window-material="mica"], [data-cactuscode-skin]) .pane-cell {
   --session-rail-surface: var(--mx-mica-panel-solid);
 }
 /* From the pane's top, beside the tab strip, as the left panel stands beside
@@ -34,7 +34,7 @@ html:is([data-window-material="mica"], [data-mixdog-skin]) .pane-cell {
 }
 /* The tab strip, its end buttons with it, ends at the panel's edge
    (--session-rail-band, the panel's whole width). */
-:root:not([data-mixdog-mobile-tabs]) .pane-cell:has(> .session-rail:not([hidden])) > .workspace-tabs-shell {
+:root:not([data-cactuscode-mobile-tabs]) .pane-cell:has(> .session-rail:not([hidden])) > .workspace-tabs-shell {
   margin-right: var(--session-rail-band);
   border-top-right-radius: 0;
 }

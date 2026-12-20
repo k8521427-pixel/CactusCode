@@ -28,14 +28,14 @@ void app
       await emulateMotionPreference(window.webContents, 'no-preference');
       await window.webContents.executeJavaScript(cursorScript());
       const result = await window.webContents.executeJavaScript(`(() => {
-      window.mixdogAgentCursor({ effect: 'move' });
+      window.cactuscodeAgentCursor({ effect: 'move' });
       const ring = document.querySelector('#ring');
       const box = ring.getBoundingClientRect();
       const movingAnimations = ring.getAnimations().length;
       const movingOpacity = Number(getComputedStyle(ring).opacity);
-      window.mixdogAgentCursor({ effect: 'prepare' });
+      window.cactuscodeAgentCursor({ effect: 'prepare' });
       const preparation = ring.getAnimations().map(a => a.animationName);
-      window.mixdogAgentCursor({ effect: 'click' });
+      window.cactuscodeAgentCursor({ effect: 'click' });
       const animations = ring.getAnimations();
       return { center: [box.x + box.width/2, box.y + box.height/2],
         text: document.body.innerText.trim(), movingAnimations, movingOpacity, preparation,
@@ -51,7 +51,7 @@ void app
       assert.equal(result.pointer, true, 'the overlay carries its own pointer, whatever the delivery mode');
       const feedback = await window.webContents.executeJavaScript(`(() => {
       const sample = (effect, time) => {
-        window.mixdogAgentCursor({ effect });
+        window.cactuscodeAgentCursor({ effect });
         for (const animation of document.getAnimations()) {
           animation.pause();
           animation.currentTime = time;
@@ -85,7 +85,7 @@ void app
       for (const mode of ['background', 'foreground']) {
         for (const effect of ['move', 'prepare', 'press', 'click', 'double_click', 'drag', 'scroll', 'type']) {
           await window.webContents.executeJavaScript(`(async () => {
-        window.mixdogAgentCursor({ mode: ${JSON.stringify(mode)}, effect: ${JSON.stringify(effect)} });
+        window.cactuscodeAgentCursor({ mode: ${JSON.stringify(mode)}, effect: ${JSON.stringify(effect)} });
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         for (const animation of document.getAnimations()) {
           animation.pause();

@@ -10,7 +10,7 @@ import { eventually, profile, progress } from './scenario-runtime';
 import type { ScenarioCommand } from './scenario-types';
 import { userControlDetail } from './scenario-user-control';
 
-export const FOCUS_LOCK_SENTINEL_TITLE = 'Mixdog Focus Lock Sentinel';
+export const FOCUS_LOCK_SENTINEL_TITLE = 'CactusCode Focus Lock Sentinel';
 /** The character the watch types into the sentinel. */
 export const FOCUS_LOCK_KEY = 'x';
 /** How long the watch goes on after the reply: well past the foreground lock's
@@ -209,7 +209,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading;
 
-public static class MixdogFocusWatch {
+public static class CactusCodeFocusWatch {
   [StructLayout(LayoutKind.Sequential)] struct Rect { public int Left, Top, Right, Bottom; }
   [StructLayout(LayoutKind.Sequential)] struct GuiThreadInfo {
     public int Size; public int Flags; public IntPtr Active; public IntPtr Focus; public IntPtr Capture;
@@ -228,7 +228,7 @@ public static class MixdogFocusWatch {
   [DllImport("winmm.dll")] static extern uint timeEndPeriod(uint period);
 
   // The recorder: low-level hooks on a thread of their own, so the evidence of
-  // what reached the desktop does not depend on Mixdog's own observer.
+  // what reached the desktop does not depend on CactusCode's own observer.
   delegate IntPtr HookProc(int code, IntPtr message, IntPtr data);
   [StructLayout(LayoutKind.Sequential)] struct HookPoint { public int X, Y; }
   [StructLayout(LayoutKind.Sequential)] struct MouseHook { public HookPoint Point; public uint Data; public uint Flags; public uint Time; public IntPtr Extra; }
@@ -461,7 +461,7 @@ $ErrorActionPreference = 'Stop'
 Add-Type -TypeDefinition @'
 ${FOCUS_WATCH_SOURCE}
 '@
-[Console]::Out.WriteLine([MixdogFocusWatch]::Run($Sentinel, $StartPath, $StopPath, $KeyIntervalMs, $TimeoutMs, $Key))
+[Console]::Out.WriteLine([CactusCodeFocusWatch]::Run($Sentinel, $StartPath, $StopPath, $KeyIntervalMs, $TimeoutMs, $Key))
 `;
 
 let watchCount = 0;

@@ -6,7 +6,7 @@ import { installTestDom } from '../test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/', pretendToBeVisual: true },
+  jsdom: { url: 'https://cactuscode.test/', pretendToBeVisual: true },
   expose: ['Element', 'HTMLElement', 'Node', 'KeyboardEvent', 'MouseEvent', 'Event', 'CustomEvent', 'navigator'],
 });
 window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
@@ -19,7 +19,7 @@ globalThis.ResizeObserver = window.ResizeObserver = class {
 globalThis.MutationObserver ??= window.MutationObserver;
 
 const calls = [];
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   listAgentPool: async () => [],
   subscribeAgentPool: () => () => {},
   listProviderModels: async () => [],

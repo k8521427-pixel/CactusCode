@@ -541,17 +541,17 @@ pub(crate) struct PeerConnectionDriver<A = SocketAddr> {
     /// old candidates and replacing the transports they name are the same decision (webrtc#868).
     discard_local_candidates_during_ice_restart: bool,
     turn_allocation_refresh_interval_cap: Option<Duration>,
-    /// mixdog
+    /// cactuscode
     turn_rto: Option<Duration>,
-    /// mixdog
+    /// cactuscode
     turn_reliable_transaction_timeout: Option<Duration>,
-    /// mixdog
+    /// cactuscode
     turn_timeout_gate: Option<Arc<TurnTimeoutGate>>,
-    /// mixdog
+    /// cactuscode
     on_turn_gatherer_finished: Option<TurnGathererFinishedCallback>,
-    /// mixdog: what every relayer this driver builds opens its TCP and TLS connections with.
+    /// cactuscode: what every relayer this driver builds opens its TCP and TLS connections with.
     turn_stream_io: TurnStreamIo,
-    /// mixdog: what those connections report, on a queue of their own: the application's queue
+    /// cactuscode: what those connections report, on a queue of their own: the application's queue
     /// is not theirs to fill. Taken by the event loop.
     turn_stream_rx: Option<Receiver<TurnStreamEvent>>,
 }
@@ -666,12 +666,12 @@ where
         // 5-tuple, leaving it on the server until it expires. The initial bind has no previous
         // generation to release.
         //
-        // mixdog: asked of the relayer, not of the socket count: a TCP or TLS relay outlasts the
+        // cactuscode: asked of the relayer, not of the socket count: a TCP or TLS relay outlasts the
         // last UDP socket, and is retired here like any other.
         if !self.udp_sockets.is_empty() || self.turn_relayer.has_clients() {
             self.turn_relayer.close()?;
             self.poll_writes().await?;
-            // mixdog: the relayer is replaced below, and what it retired is ICE's to hear first:
+            // cactuscode: the relayer is replaced below, and what it retired is ICE's to hear first:
             // a restart that keeps its local candidates would go on pairing the released ones.
             while let Some(relay_addr) = self.turn_relayer.poll_gone() {
                 self.take_back_relay_candidate(relay_addr).await;
@@ -791,7 +791,7 @@ where
         }
         let _ = init_tx.try_send(Ok(()));
 
-        // mixdog: `None` only if the loop were entered twice; then no connection reports.
+        // cactuscode: `None` only if the loop were entered twice; then no connection reports.
         let (_no_streams, no_stream_events) = channel::<TurnStreamEvent>(1);
         let mut turn_stream_rx = self.turn_stream_rx.take().unwrap_or(no_stream_events);
 
@@ -913,7 +913,7 @@ where
                 self.inner.data_channel_backpressure.notify_waiters();
             }
 
-            // mixdog: register before `poll_timeout` so a concurrent release cannot be missed.
+            // cactuscode: register before `poll_timeout` so a concurrent release cannot be missed.
             let turn_gate = self
                 .turn_timeout_gate
                 .as_ref()
@@ -1037,15 +1037,15 @@ where
                     self.handle_timeout(self.inner.runtime.now()).await?;
                 }
 
-                // mixdog: held TURN timeouts were released; handle due timeouts now.
+                // cactuscode: held TURN timeouts were released; handle due timeouts now.
                 _ = turn_gate_released.fuse() => {
                     self.handle_timeout(self.inner.runtime.now()).await?;
                 }
 
-                // mixdog: `closing` is set; the top of the loop reads it.
+                // cactuscode: `closing` is set; the top of the loop reads it.
                 _ = close_wake_rx.recv().fuse() => {}
 
-                // mixdog: one report of a TCP or TLS connection to a TURN server. One per pass,
+                // cactuscode: one report of a TCP or TLS connection to a TURN server. One per pass,
                 // so the timers above and the sockets below are served between any two.
                 event = turn_stream_rx.recv().fuse() => {
                     if let Some(event) = event
@@ -1197,7 +1197,7 @@ where
                                 error!("Socket recv error on {}: {}", local_addr, err);
                                 self.udp_sockets.remove(&local_addr);
                                 active_socket_count -= 1;
-                                // mixdog: the allocations made from this socket are out of
+                                // cactuscode: the allocations made from this socket are out of
                                 // reach. Nothing else would say so: a write to a socket that
                                 // is no longer there is dropped, not failed.
                                 if let Err(err) = self
@@ -1207,12 +1207,12 @@ where
                                     error!("Failed to retire the relays of a lost socket: {}", err);
                                 }
 
-                                // mixdog: a connection to a TURN server is a transport too.
+                                // cactuscode: a connection to a TURN server is a transport too.
                                 if active_socket_count == 0
                                     && self.tcp_transport.is_empty()
                                     && !self.turn_relayer.has_streams()
                                 {
-                                    // mixdog: ICE hears of the relays that went with the
+                                    // cactuscode: ICE hears of the relays that went with the
                                     // socket before the driver stops.
                                     while let Some(relay_addr) = self.turn_relayer.poll_gone() {
                                         self.take_back_relay_candidate(relay_addr).await;
@@ -1359,7 +1359,7 @@ where
             RTCTurnRelayEventOut::LocalIceCandidate(candidate, relay_protocol, _) => {
                 trace!("LocalRelayCandidate {:?}", candidate);
                 let mut core = self.inner.core.lock().await;
-                // mixdog: the transport of the allocation travels beside the candidate line.
+                // cactuscode: the transport of the allocation travels beside the candidate line.
                 if let Err(err) = core.add_local_relay_candidate(candidate, relay_protocol) {
                     error!("Failed to add relay local candidate: {}", err);
                 }
@@ -1375,7 +1375,7 @@ where
         }
     }
 
-    /// mixdog: ICE hears now that a relay candidate is gone, so a pair selected on it is given up
+    /// cactuscode: ICE hears now that a relay candidate is gone, so a pair selected on it is given up
     /// here instead of when its consent runs out.
     async fn take_back_relay_candidate(&mut self, relay_addr: SocketAddr) {
         let now = self.inner.runtime.now();

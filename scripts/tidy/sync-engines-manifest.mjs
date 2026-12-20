@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Resolve, download, hash, and write native/core/crates/mixdog-services/data/tidy-engines-manifest.json.
+ * Resolve, download, hash, and write native/core/crates/cactuscode-services/data/tidy-engines-manifest.json.
  *
  *   node scripts/tidy/sync-engines-manifest.mjs
  *   node scripts/tidy/sync-engines-manifest.mjs --check
@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const MANIFEST_PATH = join(ROOT, 'native/core/crates/mixdog-services/data/tidy-engines-manifest.json');
+const MANIFEST_PATH = join(ROOT, 'native/core/crates/cactuscode-services/data/tidy-engines-manifest.json');
 const TMP_DIR = join(ROOT, '.tmp-tidy-engines');
 const MANIFEST_VERSION = 1;
 const MAX_ASSET_BYTES = 200 * 1024 * 1024;
@@ -285,7 +285,7 @@ function parseArgs(argv) {
 function githubHeaders() {
   const headers = {
     Accept: 'application/vnd.github+json',
-    'User-Agent': 'mixdog-tidy-engines-sync',
+    'User-Agent': 'cactuscode-tidy-engines-sync',
     'X-GitHub-Api-Version': '2022-11-28',
   };
   const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
@@ -295,7 +295,7 @@ function githubHeaders() {
 
 /** The GitHub token travels only to GitHub; other asset hosts get none. */
 function downloadHeaders(url) {
-  const headers = { 'User-Agent': 'mixdog-tidy-engines-sync' };
+  const headers = { 'User-Agent': 'cactuscode-tidy-engines-sync' };
   const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
   if (token && new URL(url).hostname === 'github.com') headers.Authorization = `Bearer ${token}`;
   return headers;
@@ -304,7 +304,7 @@ function downloadHeaders(url) {
 /** The newest PyPI `clang-format` manylinux aarch64 wheel of one major. */
 async function clangFormatWheel(major) {
   const response = await fetch('https://pypi.org/pypi/clang-format/json', {
-    headers: { 'User-Agent': 'mixdog-tidy-engines-sync' },
+    headers: { 'User-Agent': 'cactuscode-tidy-engines-sync' },
     signal: AbortSignal.timeout(60_000),
   });
   if (!response.ok) throw new Error(`PyPI ${response.status} for clang-format`);

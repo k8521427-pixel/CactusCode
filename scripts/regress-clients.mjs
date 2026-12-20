@@ -4,16 +4,16 @@
 //   1. protocol-client typecheck and tests.
 //   2. apps/mobile typecheck and tests, and the check that docs/internal/mobile-imports-of-desktop.md lists every file
 //      outside apps/mobile that the phone app reaches through its imports (the deletion tasks keep those files).
-//   3. The TUI smoke: a real `mixdogd serve` on an isolated profile, the protocol client of kind tui, a thread started
-//      and a status call answered (scripts/rust-core/smoke-mixdogd.mjs bootOnce).
-//   4. The corpus native/core/crates/mixdog-app-protocol/src/boundary/validate/fixtures/clients-accepted.json (every call
+//   3. The TUI smoke: a real `cactusd serve` on an isolated profile, the protocol client of kind tui, a thread started
+//      and a status call answered (scripts/rust-core/smoke-cactusd.mjs bootOnce).
+//   4. The corpus native/core/crates/cactuscode-app-protocol/src/boundary/validate/fixtures/clients-accepted.json (every call
 //      the TUI, the phone, the protocol client and the desktop send) sent over a real connection of each client kind to
 //      a serving core: a refusal of a row (invalidParams, permissionDenied, methodNotFound) fails the run. Other errors
 //      (a thread that does not exist, a host that is not attached) are not refusals of the row.
-// A step whose prerequisite is not on this machine (a dependency that is not installed, no mixdogd binary) is reported
+// A step whose prerequisite is not on this machine (a dependency that is not installed, no cactusd binary) is reported
 // as blocked with the reason and the run exits 2; a failed step exits 1; all passed exits 0.
-// Usage: node scripts/regress-clients.mjs [--mixdogd <path>] [--only <step>[,<step>...]] [--list-mobile-imports]
-//   --mixdogd defaults to $MIXDOGD_BIN. Steps: protocol-client, mobile, mobile-imports, tui-smoke, corpus.
+// Usage: node scripts/regress-clients.mjs [--cactusd <path>] [--only <step>[,<step>...]] [--list-mobile-imports]
+//   --cactusd defaults to $CACTUSD_BIN. Steps: protocol-client, mobile, mobile-imports, tui-smoke, corpus.
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -24,7 +24,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = resolve(fileURLToPath(new URL('.', import.meta.url)), '..');
 const CORPUS = join(
   ROOT,
-  'native/core/crates/mixdog-app-protocol/src/boundary/validate/fixtures/clients-accepted.json'
+  'native/core/crates/cactuscode-app-protocol/src/boundary/validate/fixtures/clients-accepted.json'
 );
 const IMPORTS_DOC = join(ROOT, 'docs/internal/mobile-imports-of-desktop.md');
 const REFUSALS = new Set(['invalidParams', 'permissionDenied', 'methodNotFound']);
@@ -297,7 +297,7 @@ async function sendCorpus(doc, version) {
 
 async function corpus(bin) {
   const session = await import(pathToFileURL(join(ROOT, 'scripts/rust-core/lib/core-session.mjs')).href);
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-regress-clients-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-regress-clients-'));
   const version = String(JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version);
   let core;
   try {
@@ -314,7 +314,7 @@ async function corpus(bin) {
 }
 
 async function tuiSmoke(bin) {
-  const smoke = await import(pathToFileURL(join(ROOT, 'scripts/rust-core/smoke-mixdogd.mjs')).href);
+  const smoke = await import(pathToFileURL(join(ROOT, 'scripts/rust-core/smoke-cactusd.mjs')).href);
   const { servingMs, answeredMs } = await smoke.bootOnce(bin);
   return `serving ${servingMs.toFixed(0)} ms, first answer ${answeredMs.toFixed(0)} ms`;
 }
@@ -341,11 +341,11 @@ export async function main(argv) {
   const want = new Set(only ? only.split(',') : STEPS);
   for (const step of want)
     if (!STEPS.includes(step)) throw new Error(`unknown step ${step} (steps: ${STEPS.join(', ')})`);
-  const given = arg('--mixdogd') ?? process.env.MIXDOGD_BIN;
+  const given = arg('--cactusd') ?? process.env.CACTUSD_BIN;
   const bin = given ? resolve(given) : null;
   const withCore = (work) => async () => {
-    if (!bin) throw new Blocked('no mixdogd binary: pass --mixdogd <path> or set MIXDOGD_BIN');
-    if (!existsSync(bin)) throw new Blocked(`the mixdogd binary ${bin} does not exist`);
+    if (!bin) throw new Blocked('no cactusd binary: pass --cactusd <path> or set CACTUSD_BIN');
+    if (!existsSync(bin)) throw new Blocked(`the cactusd binary ${bin} does not exist`);
     return work(bin);
   };
   const steps = {

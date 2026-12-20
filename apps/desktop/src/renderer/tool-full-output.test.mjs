@@ -7,7 +7,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['Element', 'HTMLElement', 'MouseEvent', 'Event'],
 });
 
@@ -77,7 +77,7 @@ test('Show full output: loading, retry after a failure, then the full text repla
   resetFullToolOutputs();
   const reads = [];
   const pending = [deferred(), deferred()];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readTranscriptItem: (sessionId, itemId) => {
       reads.push([sessionId, itemId]);
       return pending[reads.length - 1].promise;
@@ -119,7 +119,7 @@ test('Show full output: loading, retry after a failure, then the full text repla
 
 test('a host that no longer has the row reads as a failure to retry', async () => {
   resetFullToolOutputs();
-  window.mixdogDesktop = { readTranscriptItem: async () => null };
+  window.cactuscodeDesktop = { readTranscriptItem: async () => null };
   const view = await mount({ ...CUT, id: 'call-gone' });
   await view.click();
   assert.equal(view.button().textContent, 'Retry');
@@ -128,13 +128,13 @@ test('a host that no longer has the row reads as a failure to retry', async () =
 
 test('a prefetch holds its read while its group stays mounted; the read goes with the group and can be read again', async (t) => {
   resetFullToolOutputs();
-  const originalApi = window.mixdogDesktop;
+  const originalApi = window.cactuscodeDesktop;
   t.after(() => {
     resetFullToolOutputs();
-    window.mixdogDesktop = originalApi;
+    window.cactuscodeDesktop = originalApi;
   });
   const asked = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readTranscriptItem: async (sessionId, id) => {
       asked.push([sessionId, id]);
       return { id, result: FULL };
@@ -157,13 +157,13 @@ test('a prefetch holds its read while its group stays mounted; the read goes wit
 });
 test('a loaded output is released once its row unmounts and read again on reopening', async (t) => {
   resetFullToolOutputs();
-  const originalApi = window.mixdogDesktop;
+  const originalApi = window.cactuscodeDesktop;
   t.after(() => {
     resetFullToolOutputs();
-    window.mixdogDesktop = originalApi;
+    window.cactuscodeDesktop = originalApi;
   });
   let reads = 0;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readTranscriptItem: async (_sessionId, id) => ({ id, result: ++reads === 1 ? FULL : 'newer revision' }),
   };
   const first = await mount(CUT);
@@ -197,7 +197,7 @@ test('an edit digest loads its diff by itself once the row opens, with no button
   };
   const item = { id: 'edit-1', kind: 'tool', name: 'edit', result: 'ok', uiDiffSummary: digest };
   const reads = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readTranscriptItem: async (_sessionId, itemId) => {
       reads.push(itemId);
       return { id: itemId, result: 'ok', uiDiff: 'diff --git a/a.ts b/a.ts\n' };
@@ -223,12 +223,12 @@ test('a row that changed is never shown a text fetched for its earlier revision'
     completedAt: 2,
   };
   const grown = FULL + 'x'.repeat(500);
-  window.mixdogDesktop = { readTranscriptItem: async () => ({ id: 'call-1', result: FULL, rawResult: FULL }) };
+  window.cactuscodeDesktop = { readTranscriptItem: async () => ({ id: 'call-1', result: FULL, rawResult: FULL }) };
   const view = await mount(v1);
   await view.click();
   assert.equal(view.result(), FULL);
   // The same row id, longer output and a newer completion: the cache entry is for v1 only.
-  window.mixdogDesktop = { readTranscriptItem: async () => ({ id: 'call-1', result: grown, rawResult: grown }) };
+  window.cactuscodeDesktop = { readTranscriptItem: async () => ({ id: 'call-1', result: grown, rawResult: grown }) };
   await view.render({ item: v2 });
   assert.match(view.result(), /head2/u);
   assert.equal(view.button().textContent, 'Show full output');
@@ -250,7 +250,7 @@ test('an answer that arrives after the row changed is dropped', async () => {
     completedAt: 2,
   };
   const late = deferred();
-  window.mixdogDesktop = { readTranscriptItem: () => late.promise };
+  window.cactuscodeDesktop = { readTranscriptItem: () => late.promise };
   const view = await mount(v1);
   await view.click();
   assert.equal(view.button().textContent, 'Loading…');
@@ -264,7 +264,7 @@ test('an answer that arrives after the row changed is dropped', async () => {
 
 test('a withheld row offers Retry and shows nothing more than the copy the phone has', async () => {
   resetFullToolOutputs();
-  window.mixdogDesktop = { readTranscriptItem: async () => ({ id: 'call-1', withheld: true }) };
+  window.cactuscodeDesktop = { readTranscriptItem: async () => ({ id: 'call-1', withheld: true }) };
   const view = await mount(CUT);
   await view.click();
   assert.equal(view.button().textContent, 'Retry');
@@ -278,14 +278,14 @@ test('two revisions that differ only in the omitted middle do not share a read',
   const WHOLE_2 = `a${'2'.repeat(5_000)}z`;
   const v1 = { ...CUT, remoteOutputRevision: 'rev-1' };
   const v2 = { ...CUT, remoteOutputRevision: 'rev-2' };
-  window.mixdogDesktop = { readTranscriptItem: async () => ({ id: 'call-1', result: WHOLE_1, rawResult: WHOLE_1 }) };
+  window.cactuscodeDesktop = { readTranscriptItem: async () => ({ id: 'call-1', result: WHOLE_1, rawResult: WHOLE_1 }) };
   const view = await mount(v1);
   await view.click();
   assert.equal(view.result(), WHOLE_1);
   await view.render({ item: v2 });
   assert.equal(view.result(), CUT.result, 'the older middle is not shown for the newer revision');
   assert.equal(view.button().textContent, 'Show full output');
-  window.mixdogDesktop = { readTranscriptItem: async () => ({ id: 'call-1', result: WHOLE_2, rawResult: WHOLE_2 }) };
+  window.cactuscodeDesktop = { readTranscriptItem: async () => ({ id: 'call-1', result: WHOLE_2, rawResult: WHOLE_2 }) };
   await view.click();
   assert.equal(view.result(), WHOLE_2);
   await view.unmount();
@@ -314,7 +314,7 @@ test('a grouped card reads its diff by the member the digest belongs to, and kee
     uiDiffMemberId: 'second-call',
   };
   const reads = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readTranscriptItem: async (_sessionId, itemId) => {
       reads.push(itemId);
       return { id: itemId, result: 'ok: b.ts', uiDiff: 'diff --git a/b.ts b/b.ts\n' };
@@ -368,13 +368,13 @@ test('Copy on a cut row asks for the whole output and copies that, never the pre
 
 test('a row the core sent cut is read when the person asks, never ahead of that', async (t) => {
   resetFullToolOutputs();
-  const originalApi = window.mixdogDesktop;
+  const originalApi = window.cactuscodeDesktop;
   const reads = [];
   t.after(() => {
     resetFullToolOutputs();
-    window.mixdogDesktop = originalApi;
+    window.cactuscodeDesktop = originalApi;
   });
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readTranscriptItem: (sessionId, id) => {
       reads.push([sessionId, id]);
       return Promise.resolve({ id, result: FULL });
@@ -395,15 +395,15 @@ test('a row the core sent cut is read when the person asks, never ahead of that'
 
 test('observed tool outputs count in the shared budget, release heavy payloads when hidden while preserving viewed receipts, and drop unobserved failures', async (t) => {
   resetFullToolOutputs();
-  const originalApi = window.mixdogDesktop;
+  const originalApi = window.cactuscodeDesktop;
   const bigOutput = 'Z'.repeat(120_000);
   let shouldFail = false;
   const readCalls = [];
   t.after(() => {
     resetFullToolOutputs();
-    window.mixdogDesktop = originalApi;
+    window.cactuscodeDesktop = originalApi;
   });
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readTranscriptItem: async (_sessionId, id, replayToken) => {
       readCalls.push({ id, replayToken });
       if (shouldFail) throw new Error('boom');

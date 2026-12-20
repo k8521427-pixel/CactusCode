@@ -7,20 +7,20 @@ test('cursor renders no labels, and movement does not announce a click', () => {
   const dom = new JSDOM(cursorHtml(), { runScripts: 'outside-only' });
   try {
     dom.window.eval(cursorScript());
-    dom.window.mixdogAgentCursor({ effect: 'move', badge: 'private session', context: 'Background' });
+    dom.window.cactuscodeAgentCursor({ effect: 'move', badge: 'private session', context: 'Background' });
     assert.equal(dom.window.document.body.textContent.trim(), '');
     assert.equal(dom.window.document.getElementById('surface').className, 'visible move');
-    dom.window.mixdogAgentCursor({ effect: 'click' });
+    dom.window.cactuscodeAgentCursor({ effect: 'click' });
     assert.equal(dom.window.document.getElementById('surface').className, 'visible click');
-    dom.window.mixdogAgentCursor({ effect: 'move' });
+    dom.window.cactuscodeAgentCursor({ effect: 'move' });
     assert.equal(dom.window.document.getElementById('surface').className, 'visible move');
     const shown = (id) => dom.window.getComputedStyle(dom.window.document.getElementById(id)).display !== 'none';
     for (const mode of ['background', 'foreground']) {
-      dom.window.mixdogAgentCursor({ mode, effect: 'move' });
+      dom.window.cactuscodeAgentCursor({ mode, effect: 'move' });
       assert.equal(shown('arrow'), true, 'every delivery mode draws the overlay its own pointer');
       // Typing shows as the cursor's own pulse: no attached badge, and never an
       // echo of what is being typed.
-      dom.window.mixdogAgentCursor({ mode, effect: 'type', text: 'private input' });
+      dom.window.cactuscodeAgentCursor({ mode, effect: 'type', text: 'private input' });
       assert.equal(dom.window.document.getElementById('surface').className, 'visible type');
       assert.equal(dom.window.document.body.textContent.trim(), '');
     }
@@ -38,7 +38,7 @@ test('ongoing input stays visible in both delivery modes until its lifecycle cha
     dom.window.setTimeout = schedule;
     dom.window.requestAnimationFrame = (callback) => schedule(callback, 16);
     dom.window.eval(cursorScript());
-    dom.window.mixdogAgentCursor({ mode, effect: 'type' });
+    dom.window.cactuscodeAgentCursor({ mode, effect: 'type' });
     return { dom, mode, queued };
   });
   try {
@@ -53,7 +53,7 @@ test('ongoing input stays visible in both delivery modes until its lifecycle cha
       const surface = dom.window.document.getElementById('surface');
       assert.ok(surface.classList.contains('visible'), `${mode} hid an ongoing input`);
       assert.ok(surface.classList.contains('type'), `${mode} dropped the typing state`);
-      dom.window.mixdogAgentCursor({ mode, effect: 'move' });
+      dom.window.cactuscodeAgentCursor({ mode, effect: 'move' });
       assert.equal(surface.classList.contains('type'), false);
     }
   } finally {

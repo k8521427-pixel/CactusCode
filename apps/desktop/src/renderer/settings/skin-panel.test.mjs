@@ -37,7 +37,7 @@ test('the skin cards are a radiogroup; clicking applies at once', async (t) => {
   );
   assert.equal(card('dark').getAttribute('aria-checked'), 'true', 'a fresh install runs the dark default');
   await act(async () => card('night-city').click());
-  assert.equal(html.dataset.mixdogSkin, 'night-city');
+  assert.equal(html.dataset.cactuscodeSkin, 'night-city');
   assert.equal(skin.getSkinId(), 'night-city');
   assert.equal(card('night-city').getAttribute('aria-checked'), 'true');
   assert.equal(card('night-city').tabIndex, 0);
@@ -54,7 +54,7 @@ test('hover and focus preview only inside the preview, then revert', async (t) =
   await hover('night-city', true);
   assert.equal(preview().dataset.skinPreview, 'night-city');
   assert.ok(document.querySelector('.skin-preview-tag'));
-  assert.equal(html.dataset.mixdogSkin, 'glass-flow', 'the app behind does not change');
+  assert.equal(html.dataset.cactuscodeSkin, 'glass-flow', 'the app behind does not change');
   assert.equal(html.style.getPropertyValue('--mx-skin-accent'), accentBefore);
   // The preview takes the previewed skin's own default plate.
   assert.notEqual(
@@ -84,7 +84,7 @@ test('the detail rows explain themselves, and plate / accent / toggles apply liv
   assert.match(document.body.textContent, /Color of sidebar and message panels/);
   assert.equal(plate.querySelector('[aria-pressed="true"]').dataset.value, 'light');
   await act(async () => plate.querySelector('[data-value="dark"]').click());
-  assert.equal(html.dataset.mixdogSkinPlate, 'dark');
+  assert.equal(html.dataset.cactuscodeSkinPlate, 'dark');
 
   const swatch = document.querySelector('.skin-swatch[data-color="#5bb0ff"]');
   await act(async () => swatch.click());
@@ -94,7 +94,7 @@ test('the detail rows explain themselves, and plate / accent / toggles apply liv
   assert.equal(skin.getSkinAccent(), null);
 
   await act(async () => document.querySelector('input[aria-label="Background photo"]').click());
-  assert.equal(html.dataset.mixdogSkinPhoto, 'off');
+  assert.equal(html.dataset.cactuscodeSkinPhoto, 'off');
   // The desktop pet moved to Settings → General: no corner character here.
   assert.equal(document.querySelector('input[aria-label="Corner character"]'), null);
   assert.equal(document.querySelector('.skin-preview-buddy'), null);
@@ -102,7 +102,7 @@ test('the detail rows explain themselves, and plate / accent / toggles apply liv
   await act(async () =>
     [...document.querySelectorAll('button')].find((b) => b.textContent === 'Reset to defaults').click()
   );
-  assert.equal(html.dataset.mixdogSkin, undefined);
+  assert.equal(html.dataset.cactuscodeSkin, undefined);
   await act(async () => root.render(null));
 });
 
@@ -195,7 +195,7 @@ test('a hover preview is cancelled when the custom-picture dialog opens', async 
   const proto = window.HTMLCanvasElement.prototype;
   const realContext = proto.getContext;
   const realDataUrl = proto.toDataURL;
-  URL.createObjectURL = () => 'blob:mixdog-test';
+  URL.createObjectURL = () => 'blob:cactuscode-test';
   URL.revokeObjectURL = () => {};
   globalThis.Image = class {
     naturalWidth = 64;
@@ -396,7 +396,7 @@ test('System / Dark / Light tiles turn the skin off and set the theme; one tile 
   await act(async () => card('white').click());
   assert.equal(skin.getSkinId(), 'none');
   assert.equal(theme.getDesktopThemePreference(), 'white');
-  assert.equal(html.dataset.mixdogTheme, 'light');
+  assert.equal(html.dataset.cactuscodeTheme, 'light');
   assert.deepEqual(checked(), ['white']);
   assert.equal(document.querySelector('.skin-seg[aria-label="Panel color"]'), null, 'no fine tuning without a skin');
   await act(async () => card('system').click());

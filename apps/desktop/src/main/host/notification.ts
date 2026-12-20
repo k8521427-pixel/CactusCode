@@ -36,7 +36,7 @@ export interface NotificationPresenter {
   idleSeconds(): number;
 }
 
-export const TEST_NOTIFICATION_BODY = 'Notifications from Mixdog appear like this.';
+export const TEST_NOTIFICATION_BODY = 'Notifications from CactusCode appear like this.';
 
 /** Registers the toast methods; the result closes every toast this host still holds (the app is quitting). */
 export function registerNotificationHost(connection: HostConnection, presenter: NotificationPresenter): () => void {

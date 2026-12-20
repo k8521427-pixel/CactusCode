@@ -158,12 +158,12 @@ export function EditorPaneFileFallback({
   // The install may finish after this pane was left and reopened: whichever
   // pane is open then retries its own preview.
   useEffect(() => (installable ? subscribeOfficeInstalled(() => retryRef.current?.()) : undefined), [installable]);
-  // LibreOffice may be installed outside Mixdog while this failed preview stays
+  // LibreOffice may be installed outside CactusCode while this failed preview stays
   // open: re-read the engine status when the pane is activated or the window
   // regains focus; a newly installed engine fires the retry above.
   useEffect(() => {
     if (!installable || !active) return undefined;
-    const refresh = () => refreshOfficeAvailability(window.mixdogDesktop);
+    const refresh = () => refreshOfficeAvailability(window.cactuscodeDesktop);
     refresh();
     window.addEventListener('focus', refresh);
     return () => window.removeEventListener('focus', refresh);
@@ -216,7 +216,7 @@ export function EditorPaneFileFallback({
             type="button"
             className="primary"
             disabled={installing}
-            onClick={() => void installOfficeForPreview(window.mixdogDesktop)}
+            onClick={() => void installOfficeForPreview(window.cactuscodeDesktop)}
           >
             {installing ? (
               <ProgressSpinner size={14} className="editor-pane-spinner" aria-hidden="true" />

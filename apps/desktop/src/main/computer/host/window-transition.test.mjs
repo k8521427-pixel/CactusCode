@@ -55,7 +55,7 @@ test('Computer Use overlay windows never become automation transition targets', 
     assert.equal(transition.next_target, undefined);
     assert.equal(
       filterComputerUseWindowListText(
-        `Windows:\r\n${target.id} | app=fixture\r\n${cursorOverlay.id} | app=Mixdog`,
+        `Windows:\r\n${target.id} | app=fixture\r\n${cursorOverlay.id} | app=CactusCode`,
         after
       ),
       `Windows:\r\n${target.id} | app=fixture`

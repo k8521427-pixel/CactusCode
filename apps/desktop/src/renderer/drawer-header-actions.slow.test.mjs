@@ -29,7 +29,7 @@ const harness = `
   import { UtilityDock } from './UtilityDock';
 
   // No representative bot yet: the Bots header's + is "Create representative bot".
-  window.mixdogDesktop = new Proxy(
+  window.cactuscodeDesktop = new Proxy(
     {
       sections: {
         core: async () => false,
@@ -149,7 +149,7 @@ test("on a 412px phone, the Bots page's header buttons take the Sessions header'
   page.on('pageerror', (error) => errors.push(error.message));
   await page.setViewport({ width: 412, height: 915, isMobile: true, hasTouch: true });
   // Served from an origin, not set on about:blank: the Bots page keeps its group choices in localStorage.
-  const html = `<!doctype html><html data-mixdog-mobile-tabs><head><meta name="viewport" content="width=device-width, initial-scale=1"><style>${css.map((file) => file.text).join('\n')}</style></head><body>${body}</body></html>`;
+  const html = `<!doctype html><html data-cactuscode-mobile-tabs><head><meta name="viewport" content="width=device-width, initial-scale=1"><style>${css.map((file) => file.text).join('\n')}</style></head><body>${body}</body></html>`;
   await page.setRequestInterception(true);
   page.on('request', (request) => request.respond({ contentType: 'text/html', body: html }));
   await page.goto('http://drawer-header-actions.test/');

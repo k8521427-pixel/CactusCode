@@ -15,7 +15,7 @@ export const MONACO_TYPESCRIPT_STUB = resolve(
  *  @returns {import('esbuild').Plugin} */
 export function monacoTypescriptExternalEsbuildPlugin() {
   return {
-    name: 'mixdog-monaco-typescript-external',
+    name: 'cactuscode-monaco-typescript-external',
     setup(build) {
       build.onResolve({ filter: MONACO_TYPESCRIPT_CONTRIBUTION }, () => ({ path: MONACO_TYPESCRIPT_STUB }));
     },

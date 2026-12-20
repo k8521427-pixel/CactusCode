@@ -8,7 +8,7 @@ import test from 'node:test';
 import { BrowserBridgeServer } from './bridge-server.ts';
 
 test('browser bridge authenticates commands and removes its discovery file', async () => {
-  const dataDirectory = mkdtempSync(join(tmpdir(), 'mixdog-browser-bridge-'));
+  const dataDirectory = mkdtempSync(join(tmpdir(), 'cactuscode-browser-bridge-'));
   const discoveryPath = join(dataDirectory, 'browser-bridge.json');
   const { promise: readyPromise, resolve: ready } = Promise.withResolvers();
   const { promise: held, resolve: announceHeld } = Promise.withResolvers();
@@ -80,7 +80,7 @@ test('browser bridge authenticates commands and removes its discovery file', asy
 });
 
 test('a command that outlasts the keep-alive period keeps its response alive, then answers in the same JSON shape', async () => {
-  const dataDirectory = mkdtempSync(join(tmpdir(), 'mixdog-browser-bridge-'));
+  const dataDirectory = mkdtempSync(join(tmpdir(), 'cactuscode-browser-bridge-'));
   const { promise: readyPromise, resolve: ready } = Promise.withResolvers();
   const gates = new Map();
   const server = new BrowserBridgeServer({
@@ -147,7 +147,7 @@ test('a command that outlasts the keep-alive period keeps its response alive, th
 });
 
 test('a client that goes away during the keep-alive aborts the command it was waiting on', async () => {
-  const dataDirectory = mkdtempSync(join(tmpdir(), 'mixdog-browser-bridge-'));
+  const dataDirectory = mkdtempSync(join(tmpdir(), 'cactuscode-browser-bridge-'));
   const { promise: readyPromise, resolve: ready } = Promise.withResolvers();
   const aborted = Promise.withResolvers();
   const entered = Promise.withResolvers();
@@ -186,7 +186,7 @@ test('a client that goes away during the keep-alive aborts the command it was wa
 });
 
 test('browser bridge reclaims its discovery file from a dead foreign writer', async () => {
-  const dataDirectory = mkdtempSync(join(tmpdir(), 'mixdog-browser-bridge-'));
+  const dataDirectory = mkdtempSync(join(tmpdir(), 'cactuscode-browser-bridge-'));
   const discoveryPath = join(dataDirectory, 'browser-bridge.json');
   const { promise: readyPromise, resolve: ready } = Promise.withResolvers();
   const server = new BrowserBridgeServer({

@@ -2,7 +2,7 @@
     "id": "fbf2af8d-bc02-4c3d-b256-88ccc198a2c9",
     "task_name": "terminal-bench/train-fasttext",
     "trial_name": "train-fasttext__w8fdori",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex/2026-08-02__12-19-11/train-fasttext__w8fdori",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex/2026-08-02__12-19-11/train-fasttext__w8fdori",
     "task_id": {
         "org": "terminal-bench",
         "name": "train-fasttext",

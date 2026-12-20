@@ -9,11 +9,11 @@ test('findCargoGateScript locates cargo-gate.ps1 from env or Cargo rustc-wrapper
   const existing = new Set([gate, cfg]);
   const fileExists = (p) => existing.has(resolve(p));
 
-  assert.equal(findCargoGateScript({ MIXDOG_CARGO_GATE: gate }, { platform: 'linux', fileExists }), null);
-  assert.equal(findCargoGateScript({ MIXDOG_CARGO_GATE: gate }, { platform: 'win32', fileExists }), gate);
+  assert.equal(findCargoGateScript({ CACTUSCODE_CARGO_GATE: gate }, { platform: 'linux', fileExists }), null);
+  assert.equal(findCargoGateScript({ CACTUSCODE_CARGO_GATE: gate }, { platform: 'win32', fileExists }), gate);
   assert.equal(
     findCargoGateScript(
-      { MIXDOG_CARGO: `pwsh -File ${gate}` },
+      { CACTUSCODE_CARGO: `pwsh -File ${gate}` },
       { platform: 'win32', cargoHome: 'C:/none', fileExists }
     ),
     gate
@@ -69,7 +69,7 @@ test('runProtocolCodegen runs steps in order, includes collect-client-inputs whe
       'npm run typecheck:packages',
     ]
   );
-  assert.equal(ran[0].env.MIXDOG_UPDATE_PROTOCOL_GOLDEN, '1');
+  assert.equal(ran[0].env.CACTUSCODE_UPDATE_PROTOCOL_GOLDEN, '1');
   assert.ok(ran[0].args.includes(gatePath));
   assert.ok(ran[0].args.includes('test(/schema_and_typescript_goldens_match/)'));
 

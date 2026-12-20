@@ -169,8 +169,8 @@ test('Goal and load control tools stay hidden while ordinary tools remain visibl
     kind: 'tool',
     id: 'skill-user',
     name: 'Skill',
-    args: { name: 'mixdog-refs' },
-    result: 'Loaded skill: mixdog-refs',
+    args: { name: 'cactuscode-refs' },
+    result: 'Loaded skill: cactuscode-refs',
   };
   const rows = project([...hidden, pendingSkill, builtinSkill, userSkill, visible]).rows;
 
@@ -659,7 +659,7 @@ test('desktop activity normalizes common provider tool aliases', () => {
   assert.equal(desktopToolActivityCategory('write', { filePath: 'src/a.ts' }), 'Patch');
   assert.equal(desktopToolActivityCategory('patch', { patch: '*** Begin Patch' }), 'Patch');
   assert.equal(desktopToolActivityCategory('webfetch', { url: 'https://example.com' }), 'Web Research');
-  assert.equal(desktopToolActivityCategory('websearch', { query: 'mixdog' }), 'Web Research');
+  assert.equal(desktopToolActivityCategory('websearch', { query: 'cactuscode' }), 'Web Research');
   assert.equal(desktopToolActivityCategory('question', { questions: [] }), 'Setup');
   assert.equal(desktopToolActivityCategory('todowrite', { todos: [] }), 'Setup');
 });
@@ -1469,7 +1469,7 @@ test('running, failed, stopped and other rows keep their states; read, search, w
   for (const [name, args, verb] of [
     ['read', { file_path: 'src/a.ts' }, 'Read file'],
     ['grep', { pattern: 'TODO' }, 'Search code'],
-    ['web_search', { query: 'mixdog' }, 'Search web'],
+    ['web_search', { query: 'cactuscode' }, 'Search web'],
     ['agent', { prompt: 'Review', description: 'Reviewer' }, 'Agent'],
   ]) {
     const done = row(name, args, { result: 'ok', completedAt: 1 });

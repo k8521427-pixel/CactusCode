@@ -10,7 +10,7 @@ import { waitForComputerWorkerExit } from './worker-capacity.ts';
 
 // macOS and Linux spawn the native backend: the pool names its binary before
 // handing the spawn to these tests' fakes, which never run it.
-process.env.MIXDOG_COMPUTER_BIN ||= 'mixdog-computer';
+process.env.CACTUSCODE_COMPUTER_BIN ||= 'cactuscode-computer';
 
 test('a successful kill request is not confused with an observed process exit', async () => {
   const child = Object.assign(new EventEmitter(), { killed: true, exitCode: null, signalCode: null });
@@ -21,7 +21,7 @@ test('a successful kill request is not confused with an observed process exit', 
 });
 
 test('worker capacity counts retiring children until exit without evicting another session', async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-capacity-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-capacity-'));
   const children = [];
   const pool = createWorkerPool({
     dataDirectory: () => directory,

@@ -271,7 +271,7 @@ function BrowserSettingToggles({
   );
 }
 
-export function AuthPanel({ api = window.mixdogDesktop, active = true }: { api?: AuthApi; active?: boolean } = {}) {
+export function AuthPanel({ api = window.cactuscodeDesktop, active = true }: { api?: AuthApi; active?: boolean } = {}) {
   const { logins, sites, linked, readError, listRead, refreshList } = useAuthLists(api, active);
   const [menu, setMenu] = useState<ScmContextMenuState | null>(null);
   const [dialog, setDialog] = useState<LoginDialogState | null>(null);

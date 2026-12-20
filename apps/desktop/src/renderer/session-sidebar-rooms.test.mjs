@@ -86,7 +86,7 @@ test('Bots render as one row per bot: avatar, name and status, click opens it', 
 
 test('a muted bot row shows the mute mark; an unmuted one does not', async (t) => {
   const { root, document, window } = installTestDom(t, { rootId: 'root', expose: ['HTMLElement', 'CustomEvent'] });
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listConversationNotifications: async () => [
       { target: { kind: 'agent', id: 'a' }, setting: { mode: 'muted', until: null } },
     ],
@@ -137,7 +137,7 @@ test('a room row opens its menu on right-click: reset, leave, delete', async (t)
   await act(async () => row.dispatchEvent(new window.MouseEvent('contextmenu', { bubbles: true, cancelable: true })));
   assert.deepEqual(menus, ['sess_r1']);
   const calls = [];
-  window.mixdogDesktop = { agentRoomAction: async (action, args) => calls.push([action, ...args]) };
+  window.cactuscodeDesktop = { agentRoomAction: async (action, args) => calls.push([action, ...args]) };
   const items = agentRoomMenuItems({ id: 'abc123' }, { confirm: () => true });
   assert.deepEqual(
     items.map((item) => item.id),

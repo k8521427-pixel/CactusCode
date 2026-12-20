@@ -13,9 +13,9 @@ export const tokyonightPalette = {
   claude: 'rgb(122,162,247)', // blue accent
   logo: 'rgb(160,190,255)', // welcome banner — brighter than accent
   claudeShimmer: 'rgb(160,190,255)', // lighter blue
-  mixdogOrange: 'rgb(122,162,247)', // signature accent (blue)
-  mixdogAmber: 'rgb(160,190,255)', // lighter accent
-  mixdogIvory: 'rgb(192,202,245)', // fg
+  cactuscodeOrange: 'rgb(122,162,247)', // signature accent (blue)
+  cactuscodeAmber: 'rgb(160,190,255)', // lighter accent
+  cactuscodeIvory: 'rgb(192,202,245)', // fg
   spinnerGlyph: 'rgb(255,158,100)', // most-emphasized: orange
   spinnerText: 'rgb(255,158,100)',
   spinnerShimmer: 'rgb(255,180,130)',

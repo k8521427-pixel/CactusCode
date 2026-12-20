@@ -309,7 +309,7 @@ export interface BranchRow {
 
 /** The list's groups, in order: the session's (and the project folder's)
  *  branch, branches held by managed worktrees, recently committed branches,
- *  the rest, and branches held by worktrees Mixdog does not manage. */
+ *  the rest, and branches held by worktrees CactusCode does not manage. */
 export type BranchGroup = 'current' | 'worktree' | 'recent' | 'other' | 'external';
 
 /** A branch is recent when its tip was committed within this window; at most
@@ -659,7 +659,7 @@ export type WorktreeInvoker = <T>(
 
 /** Calls one worktree session capability and returns its value. */
 export const invokeWorktree: WorktreeInvoker = async (capability, args = [], sessionId = '') => {
-  const result = await window.mixdogDesktop.invokeCapability<never>({
+  const result = await window.cactuscodeDesktop.invokeCapability<never>({
     capability,
     args,
     ...(sessionId ? { sessionId } : {}),

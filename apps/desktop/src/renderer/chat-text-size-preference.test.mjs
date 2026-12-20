@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-const KEY = 'mixdog.desktop.chat-text-size.v1';
+const KEY = 'cactuscode.desktop.chat-text-size.v1';
 const storage = new Map();
 const rootStyle = new Map();
 const target = new EventTarget();

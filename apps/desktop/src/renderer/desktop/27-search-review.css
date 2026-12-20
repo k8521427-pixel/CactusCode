@@ -269,7 +269,7 @@
   border-radius: var(--mx-radius-pill);
   color: var(--mx-text-muted);
 }
-html[data-mixdog-mobile-tabs] .turn-review-files-panel .composer-island-phead .row-overflow-trigger {
+html[data-cactuscode-mobile-tabs] .turn-review-files-panel .composer-island-phead .row-overflow-trigger {
   width: 44px;
   height: 44px;
 }
@@ -687,14 +687,14 @@ html[data-mixdog-mobile-tabs] .turn-review-files-panel .composer-island-phead .r
   white-space: nowrap;
   overflow: hidden;
 }
-html[data-mixdog-mobile-tabs] .session-diff-file-band,
-html[data-mixdog-mobile-tabs] .session-diff-summary-line {
+html[data-cactuscode-mobile-tabs] .session-diff-file-band,
+html[data-cactuscode-mobile-tabs] .session-diff-summary-line {
   height: var(--mx-touch-main);
 }
-html[data-mixdog-mobile-tabs] .session-diff-file-band {
+html[data-cactuscode-mobile-tabs] .session-diff-file-band {
   padding-right: 2px;
 }
-html[data-mixdog-mobile-tabs] .session-diff-file-band .browser-pane-nav-button {
+html[data-cactuscode-mobile-tabs] .session-diff-file-band .browser-pane-nav-button {
   flex: 0 0 var(--mx-touch-main);
   width: var(--mx-touch-main);
   height: var(--mx-touch-main);
@@ -776,7 +776,7 @@ html[data-mixdog-mobile-tabs] .session-diff-file-band .browser-pane-nav-button {
   font-weight: var(--mx-weight-medium);
 }
 /* The phone's header has the room: the file count is never cut. */
-html[data-mixdog-mobile-tabs] .session-diff-summary .session-diff-count {
+html[data-cactuscode-mobile-tabs] .session-diff-summary .session-diff-count {
   flex-shrink: 0;
 }
 .session-diff-summary .diff-stats {
@@ -940,7 +940,7 @@ html[data-mixdog-mobile-tabs] .session-diff-summary .session-diff-count {
   line-height: calc(19px * var(--mx-content-scale, 1));
 }
 /* The phone reads code on the 20px rung of the line ladder. */
-html[data-mixdog-mobile-tabs] :is(.session-diff-section, .tool-diff-frame) .inline-diff {
+html[data-cactuscode-mobile-tabs] :is(.session-diff-section, .tool-diff-frame) .inline-diff {
   line-height: calc(20px * var(--mx-content-scale, 1));
 }
 :is(.session-diff-section, .tool-diff-frame) .inline-diff-ln {
@@ -987,7 +987,7 @@ html[data-mixdog-mobile-tabs] :is(.session-diff-section, .tool-diff-frame) .inli
   font-size: var(--mx-font-meta);
 }
 /* A phone keeps the name and counts; the directory stays in the row title. */
-html[data-mixdog-mobile-tabs] .session-diff-row-dir {
+html[data-cactuscode-mobile-tabs] .session-diff-row-dir {
   display: none;
 }
 .session-diff-files::-webkit-scrollbar {

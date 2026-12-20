@@ -99,17 +99,17 @@
   padding: 10px 12px 12px;
   border-top: var(--mx-hairline) solid var(--mx-border-muted);
 }
-html[data-mixdog-mobile-tabs] .transcript-visualize-tiles {
+html[data-cactuscode-mobile-tabs] .transcript-visualize-tiles {
   grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
   gap: 6px;
   padding: 8px 10px 10px;
 }
 /* 96px tiles: the mark and the version chip share the top edge, so the
    chip keeps just the number ("Version 2" is in the tile's accessible name). */
-html[data-mixdog-mobile-tabs] .transcript-visualize-version-word {
+html[data-cactuscode-mobile-tabs] .transcript-visualize-version-word {
   display: none;
 }
-html[data-mixdog-mobile-tabs] .transcript-visualize-head {
+html[data-cactuscode-mobile-tabs] .transcript-visualize-head {
   padding-left: 10px;
 }
 /* An article card: ONE bordered frame per tile, the picture on top and the

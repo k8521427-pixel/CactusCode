@@ -1,4 +1,4 @@
-// The page-world functions of `select` and of the control-state reads (native/core/crates/mixdog-browser-engine/assets/page/:
+// The page-world functions of `select` and of the control-state reads (native/core/crates/cactuscode-browser-engine/assets/page/:
 // select-native.js, custom-control.js, open-custom.js, pick-custom.js, read-select-options.js, read-checked.js) run in JSDOM the
 // way the engine runs them: declared with the editability check (and the shared custom-control head) spliced in, applied to the
 // ref's element in the element's own realm. `selectRef` below is the engine's loop (refs/select.rs) over those functions.
@@ -13,9 +13,9 @@ const CUSTOM_CONTROL = asset('custom-control.js');
 
 function apply(element, name, args = []) {
   const source = asset(name)
-    .split('__MIXDOG_CUSTOM_CONTROL__')
+    .split('__CACTUSCODE_CUSTOM_CONTROL__')
     .join(CUSTOM_CONTROL)
-    .split('__MIXDOG_EDITABILITY__')
+    .split('__CACTUSCODE_EDITABILITY__')
     .join(EDITABILITY);
   return element.ownerDocument.defaultView.eval(`(${source})`).apply(element, args);
 }

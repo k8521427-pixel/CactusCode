@@ -295,7 +295,7 @@ async function splitSetup({ focused }) {
   const { useScreenSessions } = await import('./use-visible-sessions.ts');
   const { useUnreadViewedSession } = await import('./app-root/use-unread-viewed-session.ts');
   const reads = [];
-  window.mixdogDesktop = { markSessionRead: (...args) => void reads.push(args) };
+  window.cactuscodeDesktop = { markSessionRead: (...args) => void reads.push(args) };
   const api = {};
   const render = (props) =>
     act(async () =>
@@ -422,9 +422,9 @@ test('reading along follows a readWith chain of any length and stops at a cycle'
   assert.deepEqual(seen, ['a', 'b', 'c']);
 });
 
-const SEEN_KEY = 'mixdog.desktop.session-seen-counts';
+const SEEN_KEY = 'cactuscode.desktop.session-seen-counts';
 
-const SEEN_EPOCHS_KEY = 'mixdog.desktop.session-seen-epochs';
+const SEEN_EPOCHS_KEY = 'cactuscode.desktop.session-seen-epochs';
 
 /** Pushes each batch of catalog rows to the hook on an unfocused surface whose
  *  local seen counts (and the compaction counts they were recorded under) are

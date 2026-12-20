@@ -227,7 +227,7 @@ test('main ⋯ menu holds Reveal, Revert (dirty) and the extra actions; previews
   document.body.append(host);
   const root = createRoot(host);
   const picks = [];
-  window.mixdogDesktop = { revealFile: async (...args) => picks.push(['reveal', ...args]) };
+  window.cactuscodeDesktop = { revealFile: async (...args) => picks.push(['reveal', ...args]) };
   await act(async () =>
     root.render(
       React.createElement(EditorBreadcrumbs, {

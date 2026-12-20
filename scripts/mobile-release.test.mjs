@@ -58,7 +58,7 @@ test('auto releases only when mobile sources changed; force and skip override', 
 });
 
 test('change detection covers the app, its shared desktop import and the mobile workflows, not docs', () => {
-  const repo = mkdtempSync(join(tmpdir(), 'mixdog-mobile-plan-'));
+  const repo = mkdtempSync(join(tmpdir(), 'cactuscode-mobile-plan-'));
   const git = (...args) =>
     execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', ...args], {
       cwd: repo,
@@ -103,7 +103,7 @@ const release = (tag, { draft = false, apk = true } = {}) => ({
   tag_name: tag,
   draft,
   html_url: `https://github.com/o/r/releases/tag/${tag}`,
-  assets: apk ? [{ name: `Mixdog-${tag}.apk`, browser_download_url: `https://dl/${tag}.apk` }] : [],
+  assets: apk ? [{ name: `CactusCode-${tag}.apk`, browser_download_url: `https://dl/${tag}.apk` }] : [],
 });
 
 test('Android link candidates are published mobile releases with an APK, newest first', () => {
@@ -210,7 +210,7 @@ test('Release archives iOS beside the desktop and gates TestFlight upload and re
     assert.ok(publishIos.needs.includes(job), `nothing of iOS is uploaded before ${job}`);
   assert.equal(publishIos.if, "${{ !inputs.rehearsal && inputs.mobile_version != '' }}");
   const download = publishIos.steps.find((step) => step.uses?.startsWith('actions/download-artifact@'));
-  assert.equal(download.with.name, 'Mixdog-${{ inputs.mobile_version }}-ios-archive');
+  assert.equal(download.with.name, 'CactusCode-${{ inputs.mobile_version }}-ios-archive');
   assert.ok(publishIos.steps.some((step) => /xcodebuild -exportArchive/.test(step.run ?? '')));
 
   const submitIos = release.jobs['submit-mobile-ios-review'];
@@ -237,7 +237,7 @@ test('Release builds Android beside the desktop, publishes it after the desktop 
     assert.ok(publishAndroid.needs.includes(job), `nothing of Android is public before ${job}`);
   assert.equal(publishAndroid.if, "${{ !inputs.rehearsal && inputs.mobile_version != '' }}");
   const download = publishAndroid.steps.find((step) => step.uses?.startsWith('actions/download-artifact@'));
-  assert.equal(download.with.name, 'Mixdog-${{ inputs.mobile_version }}-apk');
+  assert.equal(download.with.name, 'CactusCode-${{ inputs.mobile_version }}-apk');
   assert.equal(androidJob.with.version, '${{ inputs.mobile_version }}');
   assert.equal(androidJob.with.ref, '${{ inputs.ref }}');
   assert.deepEqual(Object.keys(androidJob.secrets).sort(), [

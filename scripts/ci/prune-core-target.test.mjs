@@ -42,25 +42,25 @@ const KEPT = [
   `debug/build/ring-${H}/output`,
 ];
 const REMOVED = [
-  `debug/deps/libmixdog_core-${H}.rlib`,
-  `debug/deps/libmixdog_core-${H}.rmeta`,
-  `debug/deps/mixdog_core-${H}.d`,
+  `debug/deps/libcactuscode_core-${H}.rlib`,
+  `debug/deps/libcactuscode_core-${H}.rmeta`,
+  `debug/deps/cactuscode_core-${H}.d`,
   `debug/deps/stores-${H}`,
   `debug/deps/it-${H}.exe`,
   `debug/deps/it-${H}.pdb`,
-  `debug/.fingerprint/mixdog-core-${H}/lib-mixdog_core.json`,
-  `debug/build/mixdog-cli-${H}/output`,
-  `debug/incremental/mixdog_core-abc/x`,
-  `debug/mixdogd`,
-  `debug/mixdogd.exe`,
-  `debug/mixdogd.pdb`,
-  `debug/mixdogd.d`,
+  `debug/.fingerprint/cactuscode-core-${H}/lib-cactuscode_core.json`,
+  `debug/build/cactuscode-cli-${H}/output`,
+  `debug/incremental/cactuscode_core-abc/x`,
+  `debug/cactusd`,
+  `debug/cactusd.exe`,
+  `debug/cactusd.pdb`,
+  `debug/cactusd.d`,
   `nextest/ci/junit.xml`,
 ];
 
 test('only the third-party dependencies stay, and the removed bytes are counted', () => {
   for (const path of [...KEPT, ...REMOVED]) put(path);
-  const removed = pruneTarget({ target, cacheRoot: target, profile: 'debug', packages: ['mixdog-core', 'mixdog-cli'] });
+  const removed = pruneTarget({ target, cacheRoot: target, profile: 'debug', packages: ['cactuscode-core', 'cactuscode-cli'] });
   for (const path of KEPT) assert.ok(existsSync(join(target, path)), `${path} must stay`);
   for (const path of REMOVED) assert.ok(!existsSync(join(target, path)), `${path} must go`);
   assert.equal(removed.bytes, 10 * REMOVED.length - 0);
@@ -68,11 +68,11 @@ test('only the third-party dependencies stay, and the removed bytes are counted'
 });
 
 test('a target with nothing to remove, or no profile directory, is left alone', () => {
-  assert.deepEqual(pruneTarget({ target, cacheRoot: target, profile: 'debug', packages: ['mixdog-core'] }), {
+  assert.deepEqual(pruneTarget({ target, cacheRoot: target, profile: 'debug', packages: ['cactuscode-core'] }), {
     bytes: 0,
     entries: 0,
   });
-  assert.deepEqual(pruneTarget({ target, cacheRoot: target, profile: 'release', packages: ['mixdog-core'] }), {
+  assert.deepEqual(pruneTarget({ target, cacheRoot: target, profile: 'release', packages: ['cactuscode-core'] }), {
     bytes: 0,
     entries: 0,
   });
@@ -96,10 +96,10 @@ test('profile escape, unverified target, and junction descendants are rejected b
 });
 
 test('the CLI splits package names on whitespace, never on the letter s', () => {
-  assert.deepEqual(packageNames('mixdog-services  mixdog-spawn\nmixdog-core'), [
-    'mixdog-services',
-    'mixdog-spawn',
-    'mixdog-core',
+  assert.deepEqual(packageNames('cactuscode-services  cactuscode-spawn\ncactuscode-core'), [
+    'cactuscode-services',
+    'cactuscode-spawn',
+    'cactuscode-core',
   ]);
 });
 
@@ -107,8 +107,8 @@ test('resolveVerifiedCacheRoot allows only the reviewed CI checkout target roots
   const ws = join(tmpdir(), 'fake-ci-ws');
   assert.equal(resolveVerifiedCacheRoot(join(ws, 'native/core/target'), ws), join(ws, 'native/core/target'));
   assert.equal(
-    resolveVerifiedCacheRoot(join(ws, 'native/mixdog-spawn/target'), ws),
-    join(ws, 'native/mixdog-spawn/target')
+    resolveVerifiedCacheRoot(join(ws, 'native/cactuscode-spawn/target'), ws),
+    join(ws, 'native/cactuscode-spawn/target')
   );
   assert.throws(() => resolveVerifiedCacheRoot(join(ws, 'native/other/target'), ws), /only this CI checkout target/);
   assert.throws(() => resolveVerifiedCacheRoot(join(ws, '../escape/target'), ws), /only this CI checkout target/);

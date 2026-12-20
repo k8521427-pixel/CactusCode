@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "configFileName": "cactuscode-config.json",
+  "agentDefaults": {
+    "builtins": {}
+  },
+  "guardEnv": {
+    "CACTUSCODE_DISABLE_MCP": "1",
+    "CACTUSCODE_DISABLE_SKILLS": "1",
+    "CACTUSCODE_BOOT_CORE_MEMORY": "0",
+    "CACTUSCODE_BOOT_INSTRUCTION_FILES": "0",
+    "CACTUSCODE_DAEMON_SKIP_MEMORY": "1",
+    "CACTUSCODE_DISABLE_MEMORY_INGEST": "1",
+    "CACTUSCODE_DISABLE_CHANNEL_START": "1",
+    "CACTUSCODE_SKIP_USER_DATA_BACKUP": "1",
+    "CACTUSCODE_DISABLE_STAGED_INSTALL": "1",
+    "CACTUSCODE_DISABLE_STAGED_SWAP": "1",
+    "CACTUSCODE_FEATURE_WEB_SEARCH": "0",
+    "CACTUSCODE_FEATURE_MEMORY": "0",
+    "CACTUSCODE_MEMORY_DISABLE_CYCLES": "1",
+    "CACTUSCODE_MEMORY_CLIENT_GRACE_MS": "1"
+  },
+  "approvedExecutionEnv": [
+    "BASH_MAX_TIMEOUT_MS",
+    "STALL_TIMEOUT_S",
+    "CACTUSCODE_AGENT_TRACE_PATH",
+    "CACTUSCODE_ANTIGRAVITY_FC_MODE",
+    "CACTUSCODE_ANTIGRAVITY_DUMP_DIR",
+    "CACTUSCODE_XAI_CACHE_TRACE",
+    "CACTUSCODE_XAI_RESPONSES_CACHE_SCOPE",
+    "CACTUSCODE_ANTHROPIC_OAUTH_REFRESH_DISABLED",
+    "CACTUSCODE_DISABLE_PROVIDER_WARMUP",
+    "CACTUSCODE_DISABLE_MODEL_PREFETCH",
+    "CACTUSCODE_DISABLE_MODEL_CATALOG_WARMUP",
+    "CACTUSCODE_NONSTREAM_TOTAL_TIMEOUT_MS",
+    "CACTUSCODE_PROVIDER_FIRST_BYTE_TIMEOUT_MS",
+    "CACTUSCODE_STALL_FIRST_BYTE_ABORT_S",
+    "CACTUSCODE_CACHE_MESSAGES_TTL",
+    "CACTUSCODE_OAI_TRANSPORT",
+    "CACTUSCODE_OAI_WS_DUMP_DIR",
+    "CACTUSCODE_SESSION_TRANSCRIPT_LOG",
+    "CACTUSCODE_SEARCH_SERVER_BIN",
+    "CACTUSCODE_USAGE_LOG",
+    "CACTUSCODE_AUTO_EFFORT",
+    "CACTUSCODE_AUTO_EFFORT_STEPS",
+    "CACTUSCODE_EFFORT_JUDGE_DIR",
+    "CACTUSCODE_EFFORT_DECISIONS_LOG",
+    "CACTUSCODE_EFFORT_JUDGE_COLD_WAIT_MS",
+    "CACTUSCODE_EFFORT_JUDGE_TIMEOUT_MS"
+  ],
+  "oauthProviders": {
+    "anthropic-oauth": {
+      "credentialFile": "anthropic-oauth-credentials.json",
+      "credentialPathEnv": "ANTHROPIC_OAUTH_CREDENTIALS_PATH",
+      "modelCatalogFile": "anthropic-oauth-models.json"
+    },
+    "openai-oauth": {
+      "credentialFile": "openai-oauth.json",
+      "credentialPathEnv": "OPENAI_OAUTH_CREDENTIALS_PATH",
+      "modelCatalogFile": "openai-oauth-models.json"
+    },
+    "grok-oauth": {
+      "credentialFile": "grok-oauth.json",
+      "credentialPathEnv": "GROK_OAUTH_CREDENTIALS_PATH",
+      "modelCatalogFile": "grok-oauth-models.json"
+    },
+    "muse-code-oauth": {
+      "credentialFile": "muse-code-oauth.json",
+      "credentialPathEnv": "MUSE_CODE_OAUTH_CREDENTIALS_PATH",
+      "modelCatalogFile": "muse-code-oauth-models.json"
+    },
+    "command-code-oauth": {
+      "credentialFile": "command-code-oauth.json",
+      "credentialPathEnv": "COMMAND_CODE_OAUTH_CREDENTIALS_PATH",
+      "modelCatalogFile": "command-code-oauth-models.json"
+    },
+    "mimo-oauth": {
+      "credentialFile": "mimo-oauth.json",
+      "credentialPathEnv": "MIMO_OAUTH_CREDENTIALS_PATH",
+      "modelCatalogFile": "mimo-oauth-models.json"
+    },
+    "cursor-oauth": {
+      "credentialFile": "cursor-oauth.json",
+      "credentialPathEnv": "CURSOR_OAUTH_CREDENTIALS_PATH",
+      "modelCatalogFile": "cursor-oauth-models.json"
+    },
+    "antigravity-oauth": {
+      "credentialFile": "antigravity-oauth.json",
+      "credentialPathEnv": "ANTIGRAVITY_OAUTH_CREDENTIALS_PATH",
+      "modelCatalogFile": "antigravity-oauth-models.json"
+    },
+    "acp-antigravity": {
+      "credentialFile": "acp-antigravity.json",
+      "credentialPathEnv": "ACP_ANTIGRAVITY_CREDENTIALS_PATH",
+      "modelCatalogFile": "acp-antigravity-models.json"
+    },
+    "opencode-go-oauth": {
+      "credentialFile": "opencode-go-oauth.json",
+      "credentialPathEnv": "OPENCODE_GO_OAUTH_CREDENTIALS_PATH",
+      "modelCatalogFile": "opencode-go-oauth-models.json"
+    }
+  },
+  "apiKeyProviders": {
+    "openai": "OPENAI_API_KEY",
+    "anthropic": "ANTHROPIC_API_KEY",
+    "gemini": "GEMINI_API_KEY",
+    "deepseek": "DEEPSEEK_API_KEY",
+    "xai": "XAI_API_KEY",
+    "openrouter": "OPENROUTER_API_KEY",
+    "stepfun": "STEPFUN_API_KEY"
+  },
+  "personalStateCounters": [
+    "behavioralStateFilesCopied",
+    "memoryFilesCopied",
+    "sessionFilesCopied",
+    "userProfileFilesCopied",
+    "pluginStateFilesCopied",
+    "channelStateFilesCopied",
+    "otherPersonalStateFilesCopied"
+  ],
+  "disabledFeatures": [
+    "mcpSources",
+    "skills",
+    "bundledSkillSeeding",
+    "coreMemoryBoot",
+    "channelStart",
+    "plugins",
+    "userProfiles",
+    "priorSessions"
+  ]
+}

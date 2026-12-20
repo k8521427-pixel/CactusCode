@@ -1,0 +1,87 @@
+[package]
+name = "cactuscode-launch"
+version = "0.0.0"
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# The test-only core `fake_core` (src/bin/fake_core.rs): writes discovery as `cactusd serve` does and can crash. Never shipped.
+fake-core = []
+
+[[bin]]
+name = "fake_core"
+path = "src/bin/fake_core.rs"
+required-features = ["fake-core"]
+
+[dependencies]
+# Discovery (`Discovery::read`) and the client error a version refusal arrives as.
+cactuscode-app-server-client = { workspace = true }
+cactuscode-statefile = { workspace = true }
+cactuscode-store = { workspace = true }
+cactuscode-js = { workspace = true }
+cactuscode-rt = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+cactuscode-workspace-hack = { version = "0.1", path = "../cactuscode-workspace-hack" }
+
+[target.'cfg(unix)'.dependencies]
+libc = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+# The process table (src/process): processes and their start times, and the loopback sockets a process listens on.
+windows-sys = { workspace = true, features = [
+    "Wdk_System_Threading",
+    "Win32_Foundation",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_Networking_WinSock",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Pipes",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Threading",
+] }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+cactuscode-testkit = { workspace = true }
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "macros", "time"] }
+# Every workspace crate this crate's tests build, with its test-only features, so a test build has one feature set
+# whatever packages are selected (<build-tools>\unify-test-features.py).
+fancy-regex = { workspace = true, features = ["probe"] }
+cactuscode-acp = { workspace = true, features = ["test-support"] }
+cactuscode-agent = { workspace = true, features = ["test-support"] }
+cactuscode-ai = { workspace = true, features = ["count-work", "replay-bytes", "test-support", "virtual-clock"] }
+cactuscode-app-server = { workspace = true, features = ["replay-controls"] }
+cactuscode-app-server-daemon = { workspace = true, features = ["replay-controls", "test-hooks"] }
+cactuscode-browser-engine = { workspace = true, features = ["test-support"] }
+cactuscode-core = { workspace = true, features = ["count-work", "replay-bytes", "test-support"] }
+cactuscode-core-api = { workspace = true, features = ["mock"] }
+cactuscode-core-base = { workspace = true, features = ["test-support"] }
+cactuscode-core-config = { workspace = true, features = ["count-work"] }
+cactuscode-core-domains = { workspace = true, features = ["count-work"] }
+cactuscode-core-review = { workspace = true, features = ["test-support"] }
+cactuscode-core-rooms = { workspace = true, features = ["test-support"] }
+cactuscode-core-run = { workspace = true, features = ["replay-controls", "test-support"] }
+cactuscode-core-session = { workspace = true, features = ["crash-gates", "replay-settled", "test-support", "virtual-clock"] }
+cactuscode-exthost = { workspace = true, features = ["test-support"] }
+cactuscode-fsio = { workspace = true, features = ["elide-syncs"] }
+cactuscode-js = { workspace = true, features = ["prefilter-probe"] }
+cactuscode-launch = { path = ".", features = ["fake-core"] }
+cactuscode-mcp = { workspace = true, features = ["test-support"] }
+cactuscode-migrate = { workspace = true, features = ["crash-hook"] }
+cactuscode-rt = { workspace = true, features = ["test-support", "virtual-clock"] }
+cactuscode-scm = { workspace = true, features = ["write-queue-hook"] }
+cactuscode-secrets = { workspace = true, features = ["count-work", "test-support"] }
+cactuscode-services = { workspace = true, features = ["assigned-pg-port", "test-support"] }
+cactuscode-spawn = { workspace = true, features = ["core", "core-test", "lease-clock", "scripted-shell"] }
+cactuscode-store = { workspace = true, features = ["crash-hook", "test-support"] }
+cactuscode-tools = { workspace = true, features = ["policy-observer", "test-support"] }
+cactuscode-trace = { workspace = true, features = ["flush-probe"] }
+cactuscode-workspace = { workspace = true, features = ["count-jobs", "kill-points", "replay-controls", "test-support"] }
+cactuscode-app-server-client = { workspace = true, features = ["test-support"] }
+cactuscode-image-egress = { workspace = true, features = ["test-support"] }
+cactuscode-imaging = { workspace = true, features = ["test-support"] }
+cactuscode-graph-host = { workspace = true, features = ["test-support"] }
+cactuscode-daemon-lifecycle = { workspace = true, features = ["test-support"] }

@@ -12,10 +12,10 @@ export interface ComputerPermissions {
 const MACOS_GRANT_REQUIRED = new Set(['not-determined', 'denied', 'restricted']);
 
 export const SCREEN_RECORDING_GUIDANCE =
-  'macOS Screen Recording is not granted to Mixdog; allow Mixdog in System Settings > Privacy & Security > Screen & System Audio Recording, then quit and reopen Mixdog (a grant made while Mixdog runs applies only after it restarts)';
+  'macOS Screen Recording is not granted to CactusCode; allow CactusCode in System Settings > Privacy & Security > Screen & System Audio Recording, then quit and reopen CactusCode (a grant made while CactusCode runs applies only after it restarts)';
 
 export const ACCESSIBILITY_GUIDANCE =
-  'macOS Accessibility is not granted to Mixdog; allow Mixdog in System Settings > Privacy & Security > Accessibility';
+  'macOS Accessibility is not granted to CactusCode; allow CactusCode in System Settings > Privacy & Security > Accessibility';
 
 /** True when macOS reports that this process may not read screen pixels. */
 export function screenCaptureBlocked(permissions: ComputerPermissions): boolean {

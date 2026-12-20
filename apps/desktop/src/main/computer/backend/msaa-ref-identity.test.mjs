@@ -71,7 +71,7 @@ $result | ConvertTo-Json -Compress
 `;
 
 test('a plain ref action refuses an MSAA node whose role and name changed since the observation', windows, async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-msaa-ref-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-msaa-ref-'));
   try {
     await writeFile(join(directory, 'input-refs.ps1'), loadComputerSource('input-refs.ps1'));
     await writeFile(join(directory, 'test.ps1'), SCRIPT);

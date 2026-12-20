@@ -28,8 +28,8 @@ function secretDesktop(settings = {}) {
 }
 
 test('the phone never takes a secret: "PC에서 입력하세요" with Cancel, no field, nothing relayed', async () => {
-  const previous = dom.window.mixdogDesktop;
-  dom.window.mixdogDesktop = { resolveToolApprovalForSession: async () => true };
+  const previous = dom.window.cactuscodeDesktop;
+  dom.window.cactuscodeDesktop = { resolveToolApprovalForSession: async () => true };
   const c = card(secretRequest('p1', { origin: 'https://bank.example.com', form: 'password' }));
   const ui = await mount(c.element);
   try {
@@ -39,7 +39,7 @@ test('the phone never takes a secret: "PC에서 입력하세요" with Cancel, no
     await ui.click(ui.button('Cancel'));
     assert.deepEqual(c.decisions, [{ approved: false, response: 'skip' }], 'an explicit cancel, never a silent skip');
   } finally {
-    dom.window.mixdogDesktop = previous;
+    dom.window.cactuscodeDesktop = previous;
     await ui.done();
   }
 });
@@ -51,7 +51,7 @@ test('a decision that could not be recorded says so without naming the app, and 
     await ui.click(ui.button('Allow just once'));
     const text = ui.doc.querySelector('.error-notice, [role="alert"]')?.textContent || '';
     assert.equal(text, 'This decision could not be saved. Please try again.');
-    assert.doesNotMatch(text, /Mixdog/);
+    assert.doesNotMatch(text, /CactusCode/);
     assert.equal(ui.button('Allow just once').disabled, false, 'an unrecorded decision can be tried again');
   } finally {
     await ui.done();
@@ -59,9 +59,9 @@ test('a decision that could not be recorded says so without naming the app, and 
 });
 
 test('a failed desktop secret submission keeps the card open and sends no decision', async () => {
-  const previous = dom.window.mixdogDesktop;
+  const previous = dom.window.cactuscodeDesktop;
   const attempts = [];
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     provideSecretInput: async (requestId, value) => {
       attempts.push([requestId, value]);
       throw new Error('desktop core connection interrupted');
@@ -83,19 +83,19 @@ test('a failed desktop secret submission keeps the card open and sends no decisi
     );
     assert.equal(field.value, '', 'the value is not kept in the field');
   } finally {
-    dom.window.mixdogDesktop = previous;
+    dom.window.cactuscodeDesktop = previous;
     await ui.done();
   }
 });
 
 test('a sign-in secret asks 아이디 + 비밀번호 with the save box from saveChatLogins; values go only to the PC', async () => {
-  const previous = dom.window.mixdogDesktop;
+  const previous = dom.window.cactuscodeDesktop;
   for (const [settings, saves] of [
     [{}, true],
     [{ saveChatLogins: false }, false],
   ]) {
     const desktop = secretDesktop(settings);
-    dom.window.mixdogDesktop = desktop.api;
+    dom.window.cactuscodeDesktop = desktop.api;
     const request = secretRequest('s1', { origin: 'https://www.dart.fss.or.kr', form: 'login' });
     const c = card(request);
     const ui = await mount(c.element);
@@ -128,16 +128,16 @@ test('a sign-in secret asks 아이디 + 비밀번호 with the save box from save
       await ui.done();
     }
   }
-  dom.window.mixdogDesktop = previous;
+  dom.window.cactuscodeDesktop = previous;
 });
 
 /** Submit a sign-in on a card whose settings read is `readSettings`; resolves
  *  with what the PC took and the failures the renderer reported. */
 async function submitLoginWith(readSettings, beforeSubmit = async () => {}) {
-  const previous = dom.window.mixdogDesktop;
+  const previous = dom.window.cactuscodeDesktop;
   const desktop = secretDesktop();
   const diagnostics = [];
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     ...desktop.api,
     readSettings,
     rendererDiagnostic: (diagnostic) => diagnostics.push(diagnostic),
@@ -153,7 +153,7 @@ async function submitLoginWith(readSettings, beforeSubmit = async () => {}) {
     await beforeSubmit();
     return { provided: desktop.provided, diagnostics, id: request.secret.requestId };
   } finally {
-    dom.window.mixdogDesktop = previous;
+    dom.window.cactuscodeDesktop = previous;
     await ui.done();
   }
 }
@@ -184,13 +184,13 @@ test('a sign-in whose settings read fails never sends the save slot', async () =
 });
 
 test('a failed saveChatLogins read offers no save box (never an "off" one) until an announcement reads the setting', async () => {
-  const previous = dom.window.mixdogDesktop;
+  const previous = dom.window.cactuscodeDesktop;
   const desktop = secretDesktop();
   const listeners = new Set();
   let read = async () => {
     throw new Error('core not ready');
   };
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     ...desktop.api,
     readSettings: () => read(),
     subscribeSettingsChanged: (listener) => {
@@ -213,15 +213,15 @@ test('a failed saveChatLogins read offers no save box (never an "off" one) until
       'the stored default (on) once it arrives'
     );
   } finally {
-    dom.window.mixdogDesktop = previous;
+    dom.window.cactuscodeDesktop = previous;
     await ui.done();
   }
 });
 
 test('a six-digit one-time code: one field, a paste fills it and enters it', async () => {
-  const previous = dom.window.mixdogDesktop;
+  const previous = dom.window.cactuscodeDesktop;
   const desktop = secretDesktop();
-  dom.window.mixdogDesktop = desktop.api;
+  dom.window.cactuscodeDesktop = desktop.api;
   const request = secretRequest('o1', { origin: 'https://accounts.example.com', form: 'otp', length: 6 });
   const c = card(request);
   const ui = await mount(c.element);
@@ -240,14 +240,14 @@ test('a six-digit one-time code: one field, a paste fills it and enters it', asy
     assert.deepEqual(desktop.provided, [[request.secret.requestId, '482190']], 'full: entered at once');
     assert.deepEqual(c.decisions, [{ approved: true, response: 'provide-secret' }]);
   } finally {
-    dom.window.mixdogDesktop = previous;
+    dom.window.cactuscodeDesktop = previous;
     await ui.done();
   }
 });
 
 test('an eight-digit one-time code keeps one field; 직접 하기 answers a skip the agent can tell apart', async () => {
-  const previous = dom.window.mixdogDesktop;
-  dom.window.mixdogDesktop = secretDesktop().api;
+  const previous = dom.window.cactuscodeDesktop;
+  dom.window.cactuscodeDesktop = secretDesktop().api;
   const eight = card(secretRequest('o2', { form: 'otp', length: 8 }));
   const ui8 = await mount(eight.element);
   try {
@@ -256,7 +256,7 @@ test('an eight-digit one-time code keeps one field; 직접 하기 answers a skip
     await ui8.click(ui8.button('Do it yourself'));
     assert.deepEqual(eight.decisions, [{ approved: false, response: 'skip', reason: 'self' }]);
   } finally {
-    dom.window.mixdogDesktop = previous;
+    dom.window.cactuscodeDesktop = previous;
     await ui8.done();
   }
 });
@@ -291,7 +291,7 @@ function reactHeldStrings(node) {
 }
 
 test('a typed secret or code is never React state, props or markup; submit reads the fields and clears them', async () => {
-  const previous = dom.window.mixdogDesktop;
+  const previous = dom.window.cactuscodeDesktop;
   const PASSWORD = 'S3NT1NEL-pw-77';
   const USER = 'S3NT1NEL-user';
   const CODE = '918273';
@@ -319,7 +319,7 @@ test('a typed secret or code is never React state, props or markup; submit reads
     ],
   ]) {
     const desktop = secretDesktop();
-    dom.window.mixdogDesktop = desktop.api;
+    dom.window.cactuscodeDesktop = desktop.api;
     const c = card(secretRequest(`n${secret.form}`, secret));
     const ui = await mount(c.element);
     try {
@@ -341,12 +341,12 @@ test('a typed secret or code is never React state, props or markup; submit reads
       await ui.done();
     }
   }
-  dom.window.mixdogDesktop = previous;
+  dom.window.cactuscodeDesktop = previous;
 });
 
 test('a secret or sign-in card in the chat that delegated it names the asking session once; in its own chat, no who line', async () => {
-  const previous = dom.window.mixdogDesktop;
-  dom.window.mixdogDesktop = { ...loginDesktop().api, ...secretDesktop().api };
+  const previous = dom.window.cactuscodeDesktop;
+  dom.window.cactuscodeDesktop = { ...loginDesktop().api, ...secretDesktop().api };
   const copy = {
     sessionId: 'sess_task',
     surfaceSessionId: 'sess_home_mailer',
@@ -376,7 +376,7 @@ test('a secret or sign-in card in the chat that delegated it names the asking se
       }
     }
   } finally {
-    dom.window.mixdogDesktop = previous;
+    dom.window.cactuscodeDesktop = previous;
   }
 });
 
@@ -386,8 +386,8 @@ test('the top-left says how long a secret has left by its expiry; a takeover sho
   assert.equal(deadlineText(61_000), 'Within 2m');
   assert.equal(deadlineText(42_000), 'Within 42s');
   assert.equal(deadlineText(65 * 60_000 + 1), 'Within 1h 06m');
-  const previous = dom.window.mixdogDesktop;
-  dom.window.mixdogDesktop = { ...loginDesktop().api, ...secretDesktop().api };
+  const previous = dom.window.cactuscodeDesktop;
+  dom.window.cactuscodeDesktop = { ...loginDesktop().api, ...secretDesktop().api };
   let ui = await mount(card(secretRequest('t1', { form: 'password' }, { expiresAt: Date.now() + 120_000 })).element);
   try {
     assert.equal(ui.doc.querySelector('.approval-queue').textContent, 'Within 2m');
@@ -398,7 +398,7 @@ test('the top-left says how long a secret has left by its expiry; a takeover sho
   try {
     assert.equal(ui.doc.querySelector('.approval-queue').textContent, '');
   } finally {
-    dom.window.mixdogDesktop = previous;
+    dom.window.cactuscodeDesktop = previous;
     await ui.done();
   }
 });
@@ -410,8 +410,8 @@ const savedLoginAccounts = [
 const savedLoginFillId = 'secret_login-0123456789';
 
 test('saved logins without the page they may go into are not offered', async () => {
-  const previous = dom.window.mixdogDesktop;
-  dom.window.mixdogDesktop = loginDesktop().api;
+  const previous = dom.window.cactuscodeDesktop;
+  dom.window.cactuscodeDesktop = loginDesktop().api;
   const unbound = card(
     loginTakeover('a0', { takeover: { ...loginTakeover('a0').takeover, accounts: savedLoginAccounts } })
   );
@@ -420,13 +420,13 @@ test('saved logins without the page they may go into are not offered', async () 
     assert.equal(ui0.doc.querySelectorAll('.approval-account').length, 0);
     assert.ok(!ui0.rows().includes('Sign in with this account'));
   } finally {
-    dom.window.mixdogDesktop = previous;
+    dom.window.cactuscodeDesktop = previous;
     await ui0.done();
   }
 });
 
 test('saved logins for the page: masked radio rows, 지금 안 함 / 직접 로그인 / 이 계정으로 로그인 fills and settles', async () => {
-  const previous = dom.window.mixdogDesktop;
+  const previous = dom.window.cactuscodeDesktop;
   const desktop = loginDesktop();
   const fills = [];
   let fillResult = { usernameFilled: true, passwordFilled: true };
@@ -435,7 +435,7 @@ test('saved logins for the page: masked radio rows, 지금 안 함 / 직접 로�
     if (fillResult instanceof Error) throw fillResult;
     return fillResult;
   };
-  dom.window.mixdogDesktop = desktop.api;
+  dom.window.cactuscodeDesktop = desktop.api;
   const accounts = savedLoginAccounts;
   const fillId = savedLoginFillId;
   const c = card(loginTakeover('a1', { takeover: { ...loginTakeover('a1').takeover, accounts, fillId } }));
@@ -461,7 +461,7 @@ test('saved logins for the page: masked radio rows, 지금 안 함 / 직접 로�
     assert.match(notice(), /The sign-in page changed, so the saved login was not filled\./);
     // Any other failure is the card's own message, never the raw IPC error.
     const raw =
-      "Error invoking remote method 'mixdog:browser-credential-fill': Error: savedAccount is not a stored login for https://bank.example";
+      "Error invoking remote method 'cactuscode:browser-credential-fill': Error: savedAccount is not a stored login for https://bank.example";
     fillResult = new Error(raw);
     await ui.click(ui.button('Sign in with this account'));
     assert.match(notice(), /The saved login could not be filled on this page\./);
@@ -479,15 +479,15 @@ test('saved logins for the page: masked radio rows, 지금 안 함 / 직접 로�
     ]);
     assert.deepEqual(c.decisions, [{ approved: true, response: 'done', reason: 'saved_login' }]);
   } finally {
-    dom.window.mixdogDesktop = previous;
+    dom.window.cactuscodeDesktop = previous;
     await ui.done();
   }
 });
 
 test('choosing "Use another account" among saved logins falls back to the sign-in window', async () => {
-  const previous = dom.window.mixdogDesktop;
+  const previous = dom.window.cactuscodeDesktop;
   const desktop = loginDesktop();
-  dom.window.mixdogDesktop = desktop.api;
+  dom.window.cactuscodeDesktop = desktop.api;
   const other = card(
     loginTakeover('a2', {
       takeover: { ...loginTakeover('a2').takeover, accounts: savedLoginAccounts, fillId: savedLoginFillId },
@@ -500,7 +500,7 @@ test('choosing "Use another account" among saved logins falls back to the sign-i
     await ui2.click(ui2.button('Sign in yourself'));
     assert.deepEqual(desktop.calls, [['sess-login', 'a2']]);
   } finally {
-    dom.window.mixdogDesktop = previous;
+    dom.window.cactuscodeDesktop = previous;
     await ui2.done();
   }
 });

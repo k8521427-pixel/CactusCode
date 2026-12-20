@@ -13,9 +13,9 @@ export const tealPalette = {
   claude: 'rgb(138,190,183)', // accent #8abeb7
   logo: 'rgb(174,216,210)', // welcome banner — brighter than accent
   claudeShimmer: 'rgb(170,214,208)', // lighter accent
-  mixdogOrange: 'rgb(138,190,183)',
-  mixdogAmber: 'rgb(170,214,208)',
-  mixdogIvory: 'rgb(212,212,212)', // text #d4d4d4
+  cactuscodeOrange: 'rgb(138,190,183)',
+  cactuscodeAmber: 'rgb(170,214,208)',
+  cactuscodeIvory: 'rgb(212,212,212)', // text #d4d4d4
   spinnerGlyph: 'rgb(235,140,110)', // most-emphasized: warm coral (complementary to teal)
   spinnerText: 'rgb(235,140,110)',
   spinnerShimmer: 'rgb(245,170,145)',

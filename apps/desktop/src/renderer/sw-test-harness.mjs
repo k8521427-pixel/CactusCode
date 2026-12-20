@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const source = readFileSync(new URL('./public/sw.js', import.meta.url), 'utf8');
 
-export const WORKER_ORIGIN = 'https://relay.mixdog.test';
+export const WORKER_ORIGIN = 'https://relay.cactuscode.test';
 
 function cacheKeyUrl(request) {
   const raw = typeof request === 'string' ? request : request.url;

@@ -50,7 +50,7 @@ jobs:
         run: node apps/desktop/node_modules/electron/install.js
 
       # test:browser-login-popup:integration runs the real Browser Use URL policy,
-      # which lives in native/mixdog-main-native; the npm entry has no pretest, so
+      # which lives in native/cactuscode-main-native; the npm entry has no pretest, so
       # build it here (the repository's pinned toolchain, as release-gate does).
       - name: Read the repository Rust toolchain
         id: rust-pin
@@ -65,7 +65,7 @@ jobs:
         id: main-native-key
         shell: bash
         run: |
-          key=$(node scripts/cargo-cache-key.mjs native/core/Cargo.toml native/mixdog-main-native/Cargo.lock)
+          key=$(node scripts/cargo-cache-key.mjs native/core/Cargo.toml native/cactuscode-main-native/Cargo.lock)
           test -n "$key"
           echo "key=$key" >> "$GITHUB_OUTPUT"
 
@@ -76,9 +76,9 @@ jobs:
           path: |
             ~/.cargo/registry
             ~/.cargo/git
-            native/mixdog-main-native/target
-          key: main-native-cargo-${{ runner.os }}-${{ runner.arch }}-${{ steps.rust-pin.outputs.version }}-${{ steps.main-native-key.outputs.key }}-${{ hashFiles('native/mixdog-main-native/Cargo.toml', 'native/mixdog-main-native/.cargo/config.toml') }}-${{ hashFiles('native/mixdog-main-native/build.rs', 'native/mixdog-main-native/src/**', 'native/core/crates/mixdog-browser-rules/**', 'native/core/crates/mixdog-js/**', 'native/core/vendor/icu_collator/**') }}
-          restore-keys: main-native-cargo-${{ runner.os }}-${{ runner.arch }}-${{ steps.rust-pin.outputs.version }}-${{ steps.main-native-key.outputs.key }}-${{ hashFiles('native/mixdog-main-native/Cargo.toml', 'native/mixdog-main-native/.cargo/config.toml') }}-
+            native/cactuscode-main-native/target
+          key: main-native-cargo-${{ runner.os }}-${{ runner.arch }}-${{ steps.rust-pin.outputs.version }}-${{ steps.main-native-key.outputs.key }}-${{ hashFiles('native/cactuscode-main-native/Cargo.toml', 'native/cactuscode-main-native/.cargo/config.toml') }}-${{ hashFiles('native/cactuscode-main-native/build.rs', 'native/cactuscode-main-native/src/**', 'native/core/crates/cactuscode-browser-rules/**', 'native/core/crates/cactuscode-js/**', 'native/core/vendor/icu_collator/**') }}
+          restore-keys: main-native-cargo-${{ runner.os }}-${{ runner.arch }}-${{ steps.rust-pin.outputs.version }}-${{ steps.main-native-key.outputs.key }}-${{ hashFiles('native/cactuscode-main-native/Cargo.toml', 'native/cactuscode-main-native/.cargo/config.toml') }}-
 
       - name: Build the main native module
         run: node apps/desktop/scripts/build-test-native.mjs
@@ -90,7 +90,7 @@ jobs:
           path: |
             ~/.cargo/registry
             ~/.cargo/git
-            native/mixdog-main-native/target
+            native/cactuscode-main-native/target
           key: ${{ steps.main-native.outputs.cache-primary-key }}
 
       # The Electron integration entries run under xvfb-run (scripts/suite-health.mjs).

@@ -28,7 +28,7 @@
  * - Unique epochs, and an explicit revoke on every hold. The helper ends a
  *   grant on a declaration only when the epoch differs from its current one
  *   (re-declaring the same epoch changes nothing: `GrantBook::set_epoch` in
- *   native/mixdog-secure-desktop/src/security.rs), so a declaration alone
+ *   native/cactuscode-secure-desktop/src/security.rs), so a declaration alone
  *   guarantees nothing across sessions. Two things do:
  *   - every video run's epoch comes from one helper-wide counter that only
  *     rises (`mintVideoRun`), so no two sessions' runs share an epoch; the
@@ -116,7 +116,7 @@ export interface SecureDesktopHelper {
 }
 
 /** A latched decline's answer to a later request. */
-export const DECLINED_ON_PC = 'the helper install was refused on the PC; restart Mixdog on the PC before asking again';
+export const DECLINED_ON_PC = 'the helper install was refused on the PC; restart CactusCode on the PC before asking again';
 
 interface SecureDesktopHelperDeps {
   /** A fresh client and its adapter. */

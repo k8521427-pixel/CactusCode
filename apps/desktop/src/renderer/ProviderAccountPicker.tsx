@@ -34,7 +34,7 @@ export function ProviderAccountPicker({
       if (!rect) return;
       // On a phone the fixed popup's containing block is the body, which sits
       // at the visual viewport's origin: place in body-local coordinates.
-      const phone = document.documentElement.hasAttribute('data-mixdog-mobile-tabs');
+      const phone = document.documentElement.hasAttribute('data-cactuscode-mobile-tabs');
       const view = viewportRect();
       const frame = phone
         ? document.body.getBoundingClientRect()

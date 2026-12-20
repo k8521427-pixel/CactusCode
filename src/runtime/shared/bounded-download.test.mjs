@@ -8,13 +8,13 @@ import test from 'node:test';
 import { downloadToFileWithRetry, readResponseBuffer, streamResponseToFile } from './bounded-download.mjs';
 
 function downloadPath(t) {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-bounded-download-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-bounded-download-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   return join(root, 'payload.bin');
 }
 
 test('bounded downloads enforce declared and streamed byte limits', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-bounded-download-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-bounded-download-'));
   try {
     const good = join(root, 'good.bin');
     await streamResponseToFile(

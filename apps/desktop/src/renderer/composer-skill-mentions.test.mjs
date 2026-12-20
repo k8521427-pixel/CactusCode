@@ -284,7 +284,7 @@ async function mountSkillComposer(t, id, { status = STATUS, answer, ...overrides
   const reads = [];
   const settingsOpened = [];
   const catalog = { status };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async (request) => {
       if (request.capability === 'skillsStatus') {
         reads.push([request]);
@@ -503,7 +503,7 @@ test('composer: a skill toggled elsewhere updates palette, highlight and off not
   // A setup-tool (or host settings) change brings it back the same way.
   view.catalog.status = STATUS;
   await act(async () =>
-    window.dispatchEvent(new window.CustomEvent('mixdog:setup-changed', { detail: { action: 'x' } }))
+    window.dispatchEvent(new window.CustomEvent('cactuscode:setup-changed', { detail: { action: 'x' } }))
   );
   await flush();
   assert.deepEqual(rows(), ['$release-notes', '$api-review']);
@@ -512,7 +512,7 @@ test('composer: a skill toggled elsewhere updates palette, highlight and off not
 
   // So does a remote state gap.
   view.catalog.status = toggled('release-notes', false);
-  await act(async () => window.dispatchEvent(new window.Event('mixdog:remote-state-gap')));
+  await act(async () => window.dispatchEvent(new window.Event('cactuscode:remote-state-gap')));
   await flush();
   assert.deepEqual(rows(), ['$api-review']);
 });
@@ -578,7 +578,7 @@ test('composer: a draft with no Project offers the skill its task workspace will
 
 test('a deleted session releases its own catalog entries', async () => {
   resetSkillCatalogReadsForTests();
-  window.mixdogDesktop = { invokeCapability: async () => ({ value: STATUS }) };
+  window.cactuscodeDesktop = { invokeCapability: async () => ({ value: STATUS }) };
   await refreshSkillCatalog('lonely');
   assert.ok(cachedSkillCatalog('lonely'));
   releaseSessionSkillCatalog('lonely');
@@ -589,7 +589,7 @@ test('skill catalog reads are single-flight with a minimum age; focus never re-r
   resetSkillCatalogReadsForTests();
   let count = 0;
   let release;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async () => {
       count += 1;
       await new Promise((resolve) => {
@@ -637,7 +637,7 @@ test('skill catalog reads are single-flight with a minimum age; focus never re-r
 
 test('@ palette keeps the previous rows while the next query searches, and Enter never inserts them', async () => {
   const pending = new Map();
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async (request) =>
       request.capability === 'getVoiceStatus' ? { value: { installed: false } } : { value: STATUS },
     readCapabilities: async () => [{ ok: true, value: STATUS }],

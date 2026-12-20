@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 
 test('efficiency report separates unmet loads, command failures, and successful recovery trials', (t) => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-efficiency-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-efficiency-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const agent = join(root, 'date', 'task__trial', 'agent');
   mkdirSync(agent, { recursive: true });
@@ -16,7 +16,7 @@ test('efficiency report separates unmet loads, command failures, and successful 
     { id: 'python', name: 'shell', arguments: { command: 'python3 script.py' }, output: 'No interpreter' },
     { id: 'node', name: 'shell', arguments: { command: 'node script.js' }, output: 'done' },
   ].map((item) => ({ type: 'item.completed', item: { type: 'tool_call', status: 'completed', ...item } }));
-  writeFileSync(join(agent, 'mixdog.txt'), rows.map((row) => JSON.stringify(row)).join('\n'));
+  writeFileSync(join(agent, 'cactuscode.txt'), rows.map((row) => JSON.stringify(row)).join('\n'));
   writeFileSync(join(agent, 'agent-trace.jsonl'), JSON.stringify({
     kind: 'shell_output', payload: { tool_call_id: 'python', exit_code: 127 },
   }));

@@ -6,7 +6,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { restore } = installTestDom(null, {
   html: '<!doctype html><html><body><main id="root"></main></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['navigator', 'Element', 'HTMLElement', 'Node', 'window', 'KeyboardEvent', 'WheelEvent', 'MouseEvent'],
   actEnvironment: false,
 });
@@ -19,7 +19,7 @@ globalThis.ResizeObserver = class {
 window.HTMLElement.prototype.scrollIntoView = () => {};
 globalThis.requestAnimationFrame = (callback) => setTimeout(callback, 0);
 globalThis.cancelAnimationFrame = (handle) => clearTimeout(handle);
-window.mixdogDesktop = { visualizeCommand: async () => ({}) };
+window.cactuscodeDesktop = { visualizeCommand: async () => ({}) };
 
 const { VisualizePane, visualizePaneTitle, visualizeKeptTabs, VISUALIZE_KEPT_TABS } = await import(
   './VisualizePane.tsx'
@@ -70,8 +70,8 @@ test('the header keeps only Comment and the external open outside; Versions and 
   );
   const launched = [];
   const browsed = [];
-  window.mixdogDesktop.visualizeOpenFile = async (...args) => void launched.push(args);
-  window.mixdogDesktop.openExternal = async (url) => void browsed.push(url);
+  window.cactuscodeDesktop.visualizeOpenFile = async (...args) => void launched.push(args);
+  window.cactuscodeDesktop.openExternal = async (url) => void browsed.push(url);
   const root = await mount();
   try {
     const header = document.querySelector('.session-diff-header');
@@ -100,8 +100,8 @@ test('the header keeps only Comment and the external open outside; Versions and 
     );
   } finally {
     await act(async () => root.unmount());
-    delete window.mixdogDesktop.visualizeOpenFile;
-    delete window.mixdogDesktop.openExternal;
+    delete window.cactuscodeDesktop.visualizeOpenFile;
+    delete window.cactuscodeDesktop.openExternal;
   }
 });
 
@@ -429,8 +429,8 @@ test('Ctrl+wheel scales by the wheel delta and keeps the point under the pointer
 
 test('a PDF or Office viewer zooms itself: its frame is never scaled and the pill leaves it alone', async () => {
   setZoomBarVisible(true);
-  const pdf = { kind: 'pdf', label: 'a.pdf', target: 'a.pdf', url: 'mixdog-media://preview/tok/a.pdf' };
-  const office = { kind: 'document', label: 'b.docx', target: 'b.docx', url: 'mixdog-media://preview/tok/b.pdf' };
+  const pdf = { kind: 'pdf', label: 'a.pdf', target: 'a.pdf', url: 'cactuscode-media://preview/tok/a.pdf' };
+  const office = { kind: 'document', label: 'b.docx', target: 'b.docx', url: 'cactuscode-media://preview/tok/b.pdf' };
   putTab({ id: 't8', label: 'a.pdf', revision: 0, panes: [pdf] });
   let root = await mount();
   try {
@@ -479,7 +479,7 @@ test('a PDF or Office viewer zooms itself: its frame is never scaled and the pil
 async function withPageBesideViewer(run) {
   setZoomBarVisible(true);
   const page = { kind: 'html', label: 'a.html', target: 'a.html', url: 'http://127.0.0.1:1/tok/a.html' };
-  const pdf = { kind: 'pdf', label: 'b.pdf', target: 'b.pdf', url: 'mixdog-media://preview/tok/b.pdf' };
+  const pdf = { kind: 'pdf', label: 'b.pdf', target: 'b.pdf', url: 'cactuscode-media://preview/tok/b.pdf' };
   putTab({ id: 't8v', label: 'split', revision: 0, panes: [page, pdf] });
   const root = await mount();
   const [pageContent, viewerContent] = document.querySelectorAll('.visualize-pane-content');
@@ -543,7 +543,7 @@ test('a zoom key over a document viewer shown alone is not the window’s UI sca
     id: 't8a',
     label: 'a.pdf',
     revision: 0,
-    panes: [{ kind: 'pdf', label: 'a.pdf', target: 'a.pdf', url: 'mixdog-media://preview/tok/a.pdf' }],
+    panes: [{ kind: 'pdf', label: 'a.pdf', target: 'a.pdf', url: 'cactuscode-media://preview/tok/a.pdf' }],
   });
   const root = await mount();
   try {
@@ -662,15 +662,15 @@ const frames = () => [...document.querySelectorAll('.visualize-pane-cell iframe'
 const fromFrame = (frame, data) =>
   act(async () =>
     window.dispatchEvent(
-      new window.MessageEvent('message', { data: { __mixdogVisualize: 1, ...data }, source: frame.contentWindow })
+      new window.MessageEvent('message', { data: { __cactuscodeVisualize: 1, ...data }, source: frame.contentWindow })
     )
   );
 const wait = (ms) => act(async () => new Promise((resolve) => setTimeout(resolve, ms)));
 
 test('a reload loads into a hidden second frame and swaps in once loaded, with no remount', async () => {
   const sent = [];
-  const prevCommand = window.mixdogDesktop.visualizeCommand;
-  window.mixdogDesktop.visualizeCommand = async (command) => {
+  const prevCommand = window.cactuscodeDesktop.visualizeCommand;
+  window.cactuscodeDesktop.visualizeCommand = async (command) => {
     sent.push(command);
     return {};
   };
@@ -710,15 +710,15 @@ test('a reload loads into a hidden second frame and swaps in once loaded, with n
       ]
     );
   } finally {
-    window.mixdogDesktop.visualizeCommand = prevCommand;
+    window.cactuscodeDesktop.visualizeCommand = prevCommand;
     await act(async () => root.unmount());
   }
 });
 
 test('an endless-subresource page that never fires load still reports ready and swaps on page ready (finding 1)', async () => {
   const sent = [];
-  const prevCommand = window.mixdogDesktop.visualizeCommand;
-  window.mixdogDesktop.visualizeCommand = async (command) => {
+  const prevCommand = window.cactuscodeDesktop.visualizeCommand;
+  window.cactuscodeDesktop.visualizeCommand = async (command) => {
     sent.push(command);
     return {};
   };
@@ -748,7 +748,7 @@ test('an endless-subresource page that never fires load still reports ready and 
       ]
     );
   } finally {
-    window.mixdogDesktop.visualizeCommand = prevCommand;
+    window.cactuscodeDesktop.visualizeCommand = prevCommand;
     await act(async () => root.unmount());
   }
 });

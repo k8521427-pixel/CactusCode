@@ -5,14 +5,14 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { promisify } from 'node:util';
 import test from 'node:test';
-import { MIXDOG_HOST_CSHARP } from './native-source.ts';
+import { CACTUSCODE_HOST_CSHARP } from './native-source.ts';
 
 const windows = { skip: process.platform !== 'win32' && 'Windows only' };
 
 async function runNativeScript(body) {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-input-ledger-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-input-ledger-'));
   try {
-    await writeFile(join(directory, 'native.cs'), MIXDOG_HOST_CSHARP);
+    await writeFile(join(directory, 'native.cs'), CACTUSCODE_HOST_CSHARP);
     await writeFile(
       join(directory, 'test.ps1'),
       `

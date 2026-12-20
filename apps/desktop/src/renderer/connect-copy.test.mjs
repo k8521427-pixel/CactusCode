@@ -76,7 +76,7 @@ test('/connect: full-screen column, v4 copy, one centered primary button, footno
   assert.match(html, /<footer class="mxp-actions"><button[^>]*id="go"[^>]*><\/button><p class="mxp-fine" id="fine">/);
   assert.match(html, /<div class="mxp-screen mxp-code-step">/);
   assert.match(html, /heading: 'PC에 연결'/);
-  assert.match(html, /note: 'PC의 Mixdog에서 설정 > 연결 > 웹으로 이동해 코드를 확인하세요\.'/);
+  assert.match(html, /note: 'PC의 CactusCode에서 설정 > 연결 > 웹으로 이동해 코드를 확인하세요\.'/);
   assert.match(html, /fine: 'iPhone에서는 아직 알림을 받을 수 없습니다\.'/);
   assert.match(html, /<img class="mxp-logo" src="data:image\/svg\+xml,%3Csvg/);
   const copy = html.slice(html.indexOf('var T = ko'), html.indexOf('document.documentElement.lang'));
@@ -97,7 +97,7 @@ for (const [state, expected] of [
         runScripts: 'dangerously',
         beforeParse(window) {
           Object.defineProperty(window.navigator, 'language', { value: 'ko-KR' });
-          if (flag) window.localStorage.setItem('mixdog.debug.pairingPreview', '1');
+          if (flag) window.localStorage.setItem('cactuscode.debug.pairingPreview', '1');
           window.fetch = () => assert.fail('preview must not use the network');
         },
       });
@@ -126,7 +126,7 @@ test('web pairing layer: every preview state paints logo, title, subtitle region
       jsdom: { url: `https://relay.example/d/abc/?mxPairingPreview=${state}` },
       expose: ['localStorage', 'location', 'navigator'],
     });
-    window.localStorage.setItem('mixdog.debug.pairingPreview', '1');
+    window.localStorage.setItem('cactuscode.debug.pairingPreview', '1');
     createRemotePairingScreen({
       deviceId: 'abc',
       claimStorageKey: 'claim',
@@ -136,13 +136,13 @@ test('web pairing layer: every preview state paints logo, title, subtitle region
       verifyConnection: () => Promise.resolve(),
     })('', true);
     await new Promise((done) => setTimeout(done, 20));
-    const layer = document.getElementById('mixdog-remote-pairing');
+    const layer = document.getElementById('cactuscode-remote-pairing');
     assert.ok(layer, state);
     const visual = layer.querySelector('.mxp-vis');
     assert.ok(visual, `${state}: visual slot`);
     assert.equal(
       visual.querySelector('img.mxp-logo').getAttribute('src'),
-      '/mixdog-logo-titanium.svg',
+      '/cactuscode-logo-titanium.svg',
       `${state}: logo in every step`
     );
     assert.equal(visual.querySelector('.mxp-ring'), null, `${state}: no ring`);
@@ -161,7 +161,7 @@ test('web pairing layer: every preview state paints logo, title, subtitle region
     assert.equal(layer.querySelector('.mxp-title').textContent, title);
     assert.deepEqual(roles, actions, state);
     assert.equal(layer.querySelector('.mxp-step'), null, `${state}: no install steps`);
-    t.after(() => document.getElementById('mixdog-remote-pairing')?.remove());
+    t.after(() => document.getElementById('cactuscode-remote-pairing')?.remove());
   }
 });
 
@@ -177,7 +177,7 @@ test('web pairing layer ignores the preview switch without the debug flag', asyn
 test('web pairing layer copy has no developer wording and the revoked screen shows its reason once', () => {
   const source = read('./remote-pairing-screen.ts');
   for (const [, text] of source.matchAll(/earlyUiT\(\s*'([^']+)'/gu)) assert.doesNotMatch(text, BANNED, text);
-  assert.doesNotMatch(source, /Mixdog needs a one-time approval/u);
+  assert.doesNotMatch(source, /CactusCode needs a one-time approval/u);
   assert.match(
     read('../../../mobile/src/phone-boot.ts'),
     /resetApprovalAndAsk\(earlyUiT\('Your PC disconnected this device\.'\)\)/

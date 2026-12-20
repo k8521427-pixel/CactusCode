@@ -17,7 +17,7 @@ const LAUNCH = {
 };
 
 async function createPrivatePoolClient(t) {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-pool-test-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-pool-test-'));
   const pool = await startBrowserPool({ profileRoot: join(dir, 'profiles') });
   t.after(async () => {
     await pool.close();
@@ -243,7 +243,7 @@ test('pooled launch honours timeout and throws puppeteer TimeoutError', async (t
 });
 
 test('hard-killing the pool owner exits all pooled Chrome processes', async (t) => {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-hardkill-pool-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-hardkill-pool-'));
   const marker = dir.split(/[\\/]/).pop();
   t.after(async () => {
     for (const pid of chromePidsForProfile(marker)) {

@@ -40,6 +40,6 @@ export interface EngineContext {
   isEngineMode(): boolean;
   /** The page leases (createLeases): every page method runs as a call on its page, which the person's input ends. */
   leases?: Pick<Leases, 'beginCall'>;
-  /** Present only in a development or test build with MIXDOG_BROWSER_TRANSCRIPT set. */
+  /** Present only in a development or test build with CACTUSCODE_BROWSER_TRANSCRIPT set. */
   transcript?: TranscriptTap;
 }

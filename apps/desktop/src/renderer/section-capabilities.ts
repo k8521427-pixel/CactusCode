@@ -28,7 +28,7 @@ type Host = { readonly sections?: DesktopSectionsApi } | undefined;
 
 const CORE_OF_HOST = new WeakMap<object, Promise<boolean>>();
 
-/** The source of a bridge object (`window.mixdogDesktop`, or a stand-in). A phone's store is the relay's, always a
+/** The source of a bridge object (`window.cactuscodeDesktop`, or a stand-in). A phone's store is the relay's, always a
  *  core's; the desktop asks its main process once per bridge. */
 export function sectionSourceOf(host: Host): SectionSource {
   return {
@@ -49,7 +49,7 @@ export function sectionSourceOf(host: Host): SectionSource {
 }
 
 const windowSource = (): SectionSource =>
-  sectionSourceOf(typeof window === 'undefined' ? undefined : window.mixdogDesktop);
+  sectionSourceOf(typeof window === 'undefined' ? undefined : window.cactuscodeDesktop);
 
 /** The value of `ref` once the store holds it. A keyed `providerAccounts` entry the core did not publish while it
  *  published others is an unknown provider; a closed connection ends the wait. */

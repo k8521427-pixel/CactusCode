@@ -81,7 +81,7 @@ test('a chat card press is the user asking: it lifts the closed rule, selects an
   const sent = [];
   const revealed = [];
   const previous = globalThis.window;
-  globalThis.window = { mixdogDesktop: { visualizeCommand: async (command) => sent.push(command) } };
+  globalThis.window = { cactuscodeDesktop: { visualizeCommand: async (command) => sent.push(command) } };
   const stop = onVisualizeRevealRequested((sessionId) => revealed.push(sessionId));
   try {
     suppressVisualizeReveal('card-1');
@@ -255,7 +255,7 @@ test('open policy: every open and update reveals its tab, even after the user cl
   const restore = withLocalStorage();
   const sent = [];
   const previous = globalThis.window;
-  globalThis.window = { mixdogDesktop: { visualizeCommand: async (command) => sent.push(command) } };
+  globalThis.window = { cactuscodeDesktop: { visualizeCommand: async (command) => sent.push(command) } };
   const reveals = [];
   const stop = onVisualizeRevealRequested((sessionId) => reveals.push(sessionId));
   try {
@@ -289,7 +289,7 @@ function withPickHarness(run) {
   const restore = withLocalStorage();
   const sent = [];
   const previous = globalThis.window;
-  globalThis.window = { mixdogDesktop: { visualizeCommand: async (command) => sent.push(command) } };
+  globalThis.window = { cactuscodeDesktop: { visualizeCommand: async (command) => sent.push(command) } };
   const reveals = [];
   const stop = onVisualizeRevealRequested((sessionId) => reveals.push(sessionId));
   try {
@@ -349,7 +349,7 @@ test('a content update lands in place: no activation, no reveal, a dot on a back
   const restore = withLocalStorage();
   const sent = [];
   const previous = globalThis.window;
-  globalThis.window = { mixdogDesktop: { visualizeCommand: async (command) => sent.push(command) } };
+  globalThis.window = { cactuscodeDesktop: { visualizeCommand: async (command) => sent.push(command) } };
   const reveals = [];
   const stop = onVisualizeRevealRequested((sessionId) => reveals.push(sessionId));
   try {
@@ -387,7 +387,7 @@ test('resume: a remote client back from a gap restores an open panel and shows w
   const restore = withLocalStorage();
   const reveals = [];
   const previous = globalThis.window;
-  globalThis.window = { mixdogDesktop: { visualizeCommand: async () => undefined } };
+  globalThis.window = { cactuscodeDesktop: { visualizeCommand: async () => undefined } };
   try {
     applyVisualizeEvent({ sessionId: 'm1', state: { sessionId: 'm1', tabs: [versioned('v1', 1)], active: 'v1' } });
     applyVisualizeEvent({ sessionId: 'm2', state: { sessionId: 'm2', tabs: [versioned('v1', 1)], active: 'v1' } });
@@ -458,7 +458,7 @@ test('the version stepper walks kept versions; the newest is live', () => {
 
   const sent = [];
   const previous = globalThis.window;
-  globalThis.window = { mixdogDesktop: { visualizeCommand: async (command) => sent.push(command) } };
+  globalThis.window = { cactuscodeDesktop: { visualizeCommand: async (command) => sent.push(command) } };
   try {
     toggleVisualizeCompare('s1', { id: 'v1', versions, version: null, panes: [] });
     toggleVisualizeCompare('s1', { id: 'v1', versions: single, version: null, liveUnkept: true, panes: [] });
@@ -500,7 +500,7 @@ test('a link the user clicks in a pane opens like a chat web link; a script-post
   const previousWindow = globalThis.window;
   const activation = { isActive: false };
   Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { userActivation: activation } });
-  globalThis.window = { mixdogDesktop: { openExternal: async (url) => external.push(url) } };
+  globalThis.window = { cactuscodeDesktop: { openExternal: async (url) => external.push(url) } };
   t.after(() => {
     stop();
     if (navigatorDescriptor) Object.defineProperty(globalThis, 'navigator', navigatorDescriptor);
@@ -570,7 +570,7 @@ test('unread goneOnlyStates are evicted on idle reclaim and LRU cap, keep active
     { sessionId: 'gone-revisit', tabs: [], active: null, goneOpens: gone('revisit') },
   ];
   let reads = 0;
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     visualizeState: async () => {
       reads += 1;
       return hostSnapshot;
@@ -662,7 +662,7 @@ test('late gone-only rehydration reply after live event or release never overwri
   const oldGone = [{ tab: 'v1', call: 'c-old' }];
   const newGone = [{ tab: 'v1', call: 'c-new' }];
   const resolvers = [];
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     visualizeState: () =>
       new Promise((resolve) => {
         resolvers.push(resolve);
@@ -758,7 +758,7 @@ test('older gone-only rehydration reply for session A does not prevent session B
   const stateA = { sessionId: 'gone-a', tabs: [], active: null, goneOpens: goneA };
   const stateB = { sessionId: 'gone-b', tabs: [], active: null, goneOpens: goneB };
   const resolvers = [];
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     visualizeState: () =>
       new Promise((resolve) => {
         resolvers.push(resolve);
@@ -826,7 +826,7 @@ test('transient read failure recovers goneOpens for a currently mounted reader w
   const stateS = { sessionId: 'gone-retry', tabs: [], active: null, goneOpens: goneS };
   let calls = 0;
   let shouldFail = true;
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     visualizeState: () => {
       calls += 1;
       if (shouldFail) return Promise.reject(new Error(`transient gone-only failure ${calls}`));
@@ -910,7 +910,7 @@ test('startup hydration does not resurrect a tab closed by a live event while th
   resetVisualizePanelMemory();
   let pushEvent;
   let resolveStartup;
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     onVisualizeChanged: (listener) => {
       pushEvent = listener;
       return () => {
@@ -967,7 +967,7 @@ test('startup hydration does not resurrect a tab closed by a live event while th
 test('picking a list entry is a plain panel command that lifts the closed rule', async () => {
   const sent = [];
   const previous = globalThis.window;
-  globalThis.window = { mixdogDesktop: { visualizeCommand: async (command) => void sent.push(command) } };
+  globalThis.window = { cactuscodeDesktop: { visualizeCommand: async (command) => void sent.push(command) } };
   try {
     suppressVisualizeReveal('h-3');
     await openVisualizeHistory('h-3', 'abc');
@@ -982,7 +982,7 @@ test('export sends the pane and returns where the file went', async () => {
   const sent = [];
   const previous = globalThis.window;
   globalThis.window = {
-    mixdogDesktop: {
+    cactuscodeDesktop: {
       visualizeCommand: async (command) => {
         sent.push(command);
         return command.format === 'project' ? { path: 'design/mockups/a/a.svg', openable: true } : undefined;
@@ -1232,7 +1232,7 @@ test('a wake on a connection that stayed up and a reconnect both end in a read t
   const listeners = new Map();
   let reads = 0;
   globalThis.window = {
-    mixdogDesktop: {
+    cactuscodeDesktop: {
       onVisualizeChanged: () => () => undefined,
       visualizeState: async () => {
         reads++;
@@ -1246,7 +1246,7 @@ test('a wake on a connection that stayed up and a reconnect both end in a read t
     const stop = subscribe(() => undefined);
     stop();
     await new Promise((resolve) => setTimeout(resolve, 0));
-    for (const event of ['mixdog:remote-state-gap', 'mixdog:remote-reconnected']) {
+    for (const event of ['cactuscode:remote-state-gap', 'cactuscode:remote-reconnected']) {
       applyVisualizeEvent({ sessionId: 'wake', state: states[0], held: true, heldSince: 5 });
       assert.equal(visualizeHeldSince('wake'), 5);
       const before = reads;
@@ -1292,7 +1292,7 @@ async function asPhone(body) {
   globalThis.window = {
     innerWidth: 412,
     matchMedia: () => ({ matches: true }),
-    mixdogDesktop: {
+    cactuscodeDesktop: {
       visualizeCommand: async (command) => {
         sent.push(command);
         if (failNext) {
@@ -1479,7 +1479,7 @@ async function onDesktop(body, command = async () => ({})) {
   const reveals = [];
   const previous = globalThis.window;
   globalThis.window = {
-    mixdogDesktop: {
+    cactuscodeDesktop: {
       visualizeCommand: async (request) => {
         sent.push(request);
         return command(request);
@@ -1668,7 +1668,7 @@ test('off-screen visualize states count in the shared cache budget, release on t
     const shownState = makeState('vis-shown');
     const hiddenState = makeState('vis-hidden');
     let stateReads = 0;
-    window.mixdogDesktop.visualizeState = async () => {
+    window.cactuscodeDesktop.visualizeState = async () => {
       stateReads += 1;
       return [shownState, hiddenState];
     };
@@ -1715,7 +1715,7 @@ test('heldCalls stays clean across eviction rehydration, session release, reset,
       ],
     });
     const baseState = { sessionId: 'hc-1', active: 'v1', tabs: [makeTab('v1')] };
-    window.mixdogDesktop.visualizeState = async () => [
+    window.cactuscodeDesktop.visualizeState = async () => [
       { ...baseState, held: true, heldSince: 1_000, heldCalls: ['call-1'] },
     ];
     try {
@@ -1812,7 +1812,7 @@ test('rehydrateEvicted preserves goneOpens while rehydrating, restores held meta
     };
     let mode = 'fail';
     let calls = 0;
-    window.mixdogDesktop.visualizeState = async () => {
+    window.cactuscodeDesktop.visualizeState = async () => {
       calls += 1;
       if (mode === 'fail') throw new Error('ipc failed');
       return [{ ...baseState, held: true, heldSince: 4_200, heldCalls: ['call-a', 'call-b'] }];
@@ -1856,7 +1856,7 @@ test('bounded LRU retains recently active useVisualizeState sessions across tran
   const { installTestDom } = await import('./test-support/test-dom.mjs');
   const { SurfaceActiveContext } = await import('./surface-activity.ts');
   const { dom, root } = installTestDom(t, { rootId: 'root' });
-  dom.window.mixdogDesktop = {};
+  dom.window.cactuscodeDesktop = {};
   resetVisualizePanelMemory();
   const makeState = (sessionId) => ({
     sessionId,
@@ -1943,7 +1943,7 @@ test('switching from an evicted session to another while visualizeState rejects 
     const s2 = makeState('reh-sw-2');
     let calls = 0;
     let rejectFirst;
-    window.mixdogDesktop.visualizeState = () => {
+    window.cactuscodeDesktop.visualizeState = () => {
       calls += 1;
       if (calls === 1) {
         return new Promise((_, reject) => {
@@ -2037,7 +2037,7 @@ test('unmounting deleted or empty useVisualizeState readers does not pollute the
   const { installTestDom } = await import('./test-support/test-dom.mjs');
   const { SurfaceActiveContext } = await import('./surface-activity.ts');
   const { dom, root } = installTestDom(t, { rootId: 'root' });
-  dom.window.mixdogDesktop = {};
+  dom.window.cactuscodeDesktop = {};
   resetVisualizePanelMemory();
   const makeState = (sessionId) => ({
     sessionId,
@@ -2142,7 +2142,7 @@ test('exhausting rehydration retries keeps the evicted session recoverable on a 
     };
     let calls = 0;
     let hostSnapshot = [state];
-    window.mixdogDesktop.visualizeState = () => {
+    window.cactuscodeDesktop.visualizeState = () => {
       calls += 1;
       if (calls <= 3) return Promise.reject(new Error(`transient ipc failure ${calls}`));
       return Promise.resolve(hostSnapshot);
@@ -2224,7 +2224,7 @@ test('stale rehydration snapshot reconciles only targeted eviction entries and p
     const stateB = makeState('reh-stale-b', 'b.html');
     const stateA2 = makeState('reh-stale-a', 'a-v2.html');
     const resolvers = [];
-    window.mixdogDesktop.visualizeState = () =>
+    window.cactuscodeDesktop.visualizeState = () =>
       new Promise((resolve) => {
         resolvers.push(resolve);
       });
@@ -2293,7 +2293,7 @@ test('host-confirmed empty state notifies subscribers, availability, and emptied
   const { act } = React;
   const { installTestDom } = await import('./test-support/test-dom.mjs');
   const { dom, root } = installTestDom(t, { rootId: 'root' });
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     visualizeState: async () => [],
   };
   resetVisualizePanelMemory();
@@ -2534,7 +2534,7 @@ test('rehydration reply with zero tabs and retained history cleans up evicted st
     };
     const history = [{ id: 'h1', label: 'old.html', kind: 'html', versions: 1, at: 10, open: false }];
     let resolveRead;
-    window.mixdogDesktop.visualizeState = () =>
+    window.cactuscodeDesktop.visualizeState = () =>
       new Promise((resolve) => {
         resolveRead = resolve;
       });
@@ -2608,7 +2608,7 @@ test('leaving a transcript reader after a transient failure preserves remaining 
   let shouldFail = true;
   let rejectInFlight;
   let mode = 'immediate';
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     visualizeState: () => {
       calls += 1;
       if (mode === 'deferred') {
@@ -2720,7 +2720,7 @@ test('genuine panel visit during the last automatic retry resets the retry budge
   };
   let calls = 0;
   let rejectThird;
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     visualizeState: () => {
       calls += 1;
       if (calls <= 2) return Promise.reject(new Error(`ipc failure ${calls}`));
@@ -2788,7 +2788,7 @@ test('reconnect resync prunes absent resident sessions from the recent-reader LR
   const { installTestDom } = await import('./test-support/test-dom.mjs');
   const { SurfaceActiveContext } = await import('./surface-activity.ts');
   const { dom, root } = installTestDom(t, { rootId: 'root' });
-  dom.window.mixdogDesktop = {};
+  dom.window.cactuscodeDesktop = {};
   resetVisualizePanelMemory();
   const makeState = (sessionId) => ({
     sessionId,
@@ -2911,7 +2911,7 @@ test('shrinking a 2-pane compare tab while evicted prunes pane-1 tweaks and prop
       enforceRendererCacheBudget(0);
       assert.equal(isVisualizeStateRehydrating(sessionId), true);
     };
-    window.mixdogDesktop.visualizeState = async () => [makeCompareState(rehydrateId, 1)];
+    window.cactuscodeDesktop.visualizeState = async () => [makeCompareState(rehydrateId, 1)];
     try {
       // Case A: shrunk while evicted, then rehydrated on panel visit.
       seedAndEvict(rehydrateId);
@@ -3050,7 +3050,7 @@ test('switching away during rehydration still prunes stale pane tweaks and propo
       ],
     });
     let resolveRead;
-    window.mixdogDesktop.visualizeState = () =>
+    window.cactuscodeDesktop.visualizeState = () =>
       new Promise((resolve) => {
         resolveRead = resolve;
       });
@@ -3168,7 +3168,7 @@ test('phone: post-eviction live updates, reconnect, and rehydration preserve loc
   const rehydrateId = 'ph-evict-rehydrate';
   Object.defineProperty(dom.window, 'innerWidth', { configurable: true, value: 390 });
   dom.window.matchMedia = () => ({ matches: true });
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     visualizeState: async () => [
       { sessionId: rehydrateId, tabs: [heavyTab('v1', 1), heavyTab('v2', 2)], active: 'v2' },
     ],

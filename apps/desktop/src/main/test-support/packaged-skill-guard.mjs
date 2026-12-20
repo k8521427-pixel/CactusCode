@@ -4,7 +4,7 @@ import { registerHooks } from 'node:module';
 import { isAbsolute, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const { MIXDOG_ARTIFACT_SKILL_ENTRY: entry, MIXDOG_ARTIFACT_MODULES: modules } = process.env;
+const { CACTUSCODE_ARTIFACT_SKILL_ENTRY: entry, CACTUSCODE_ARTIFACT_MODULES: modules } = process.env;
 const driver = realpathSync.native(process.argv[2]);
 assert.equal(realpathSync.native(process.argv[1]), entry);
 
@@ -28,7 +28,7 @@ registerHooks({
         rejectResolution(`${specifier} resolved outside the packaged modules: ${target}`);
       }
     }
-    if (target === entry) globalThis[Symbol.for('mixdog.packaged-skill-entry')] = target;
+    if (target === entry) globalThis[Symbol.for('cactuscode.packaged-skill-entry')] = target;
     return resolved;
   },
 });

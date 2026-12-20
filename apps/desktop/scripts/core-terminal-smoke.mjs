@@ -10,7 +10,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { randomBytes } from 'node:crypto';
 
-// The client library imports TypeScript from the workspace package @mixdog/protocol, which Node's own type stripping refuses
+// The client library imports TypeScript from the workspace package @cactuscode/protocol, which Node's own type stripping refuses
 // under node_modules: tsx is loaded first, as scripts/test-tsx.mjs does for the tests.
 await import('tsx');
 const { connect } = await import('../../../packages/protocol-client/src/index.ts');
@@ -253,7 +253,7 @@ async function run() {
         const client = await connect({
           target: { id: 'core' },
           connector,
-          clientInfo: { name: 'mixdog-terminal-smoke', title: 'Terminal smoke', version, kind: 'cli' },
+          clientInfo: { name: 'cactuscode-terminal-smoke', title: 'Terminal smoke', version, kind: 'cli' },
           capabilities: {},
           clock: { sleep },
           random: Math.random,

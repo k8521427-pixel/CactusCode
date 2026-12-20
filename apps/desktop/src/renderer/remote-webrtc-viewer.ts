@@ -126,7 +126,7 @@ type ReceiverStats = NonNullable<ReturnType<typeof readRemoteWebrtcReceiverStats
 const receiverStatsLine = (stats: ReceiverStats): string => {
   const pair = stats.candidatePair;
   return (
-    `[mixdog-remote-webrtc] connection=${stats.connectionId} generation=${stats.generation}` +
+    `[cactuscode-remote-webrtc] connection=${stats.connectionId} generation=${stats.generation}` +
     ` codec=${stats.codec ?? '?'} decoder=${stats.decoderImplementation ?? '?'}` +
     ` decoded=${stats.frameWidth ?? '?'}x${stats.frameHeight ?? '?'}` +
     ` frames=${stats.framesDecoded}/${stats.framesReceived} dropped=${stats.framesDropped}` +
@@ -273,7 +273,7 @@ export function createRemoteWebrtcViewer(options: RemoteWebrtcViewerOptions) {
   });
   const send = (signal: RemoteWebrtcClientSignal): Promise<void> =>
     options.signal(signal).catch((error: unknown) => {
-      options.log(`[mixdog-remote-webrtc] ${signal.type} not delivered: ${String(error)}`);
+      options.log(`[cactuscode-remote-webrtc] ${signal.type} not delivered: ${String(error)}`);
     });
   const setState = (next: RemoteWebrtcTransportState): void => {
     if (state === next) return;
@@ -384,7 +384,7 @@ export function createRemoteWebrtcViewer(options: RemoteWebrtcViewerOptions) {
   /** A failure this side saw (or a refusal of what the desktop sent). */
   const fail = (attempt: Attempt, reason: RemoteWebrtcCloseReason, detail?: string): void => {
     if (current !== attempt || attempt.closed) return;
-    options.log(`[mixdog-remote-webrtc] closing ${attempt.connectionId}: ${reason}${detail ? ` (${detail})` : ''}`);
+    options.log(`[cactuscode-remote-webrtc] closing ${attempt.connectionId}: ${reason}${detail ? ` (${detail})` : ''}`);
     const closing = send({
       ...ref(attempt),
       type: 'close',
@@ -546,7 +546,7 @@ export function createRemoteWebrtcViewer(options: RemoteWebrtcViewerOptions) {
 
   const addCandidate = (attempt: Attempt, candidate: RTCIceCandidateInit | null): void => {
     addIceCandidate(attempt.peer, attempt, candidate, (error) => {
-      options.log(`[mixdog-remote-webrtc] candidate refused: ${String(error)}`);
+      options.log(`[cactuscode-remote-webrtc] candidate refused: ${String(error)}`);
     });
   };
 

@@ -34,7 +34,7 @@ subscribeDesktopStatus((key, value, previous) => {
 const REFRESH_THROTTLE_MS = 3000;
 let lastRefreshAt = Number.NEGATIVE_INFINITY;
 
-export function refreshOfficeAvailability(api: typeof window.mixdogDesktop): void {
+export function refreshOfficeAvailability(api: typeof window.cactuscodeDesktop): void {
   const now = Date.now();
   if (now - lastRefreshAt < REFRESH_THROTTLE_MS) return;
   lastRefreshAt = now;
@@ -42,7 +42,7 @@ export function refreshOfficeAvailability(api: typeof window.mixdogDesktop): voi
 }
 
 /** Runs the existing guided install once; a second click while it runs joins it. */
-export function installOfficeForPreview(api: typeof window.mixdogDesktop): Promise<void> {
+export function installOfficeForPreview(api: typeof window.cactuscodeDesktop): Promise<void> {
   if (running) return running;
   const install = api?.installLibreOffice;
   if (!install) return Promise.resolve();

@@ -1,7 +1,7 @@
 // Main dispatches this event only while the window is unfocused with no turn running, and the phone runs the same
 // drop as its page goes to the background (phone-boot.ts), so a registered task may drop only recomputable state:
 // never a scroll measurement, a draft, or a preview that cannot be rebuilt from what is on screen.
-export const IDLE_RECLAIM_EVENT = 'mixdog:idle-reclaim';
+export const IDLE_RECLAIM_EVENT = 'cactuscode:idle-reclaim';
 
 const tasks = new Set<() => void>();
 let listening = false;

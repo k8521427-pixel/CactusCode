@@ -426,12 +426,12 @@ export function subscribeProviderModelsSync(
   const unsubscribe = api?.subscribeProviderModelsChanged?.(invalidateProviderReferencesFromPeer) ?? (() => {});
   const events = typeof window === 'undefined' ? null : window;
   const reconnect = () => invalidateKeys(PROVIDER_KEYS, false);
-  events?.addEventListener?.('mixdog:remote-reconnected', reconnect);
-  events?.addEventListener?.('mixdog:remote-state-gap', reconnect);
+  events?.addEventListener?.('cactuscode:remote-reconnected', reconnect);
+  events?.addEventListener?.('cactuscode:remote-state-gap', reconnect);
   return () => {
     unsubscribe();
-    events?.removeEventListener?.('mixdog:remote-reconnected', reconnect);
-    events?.removeEventListener?.('mixdog:remote-state-gap', reconnect);
+    events?.removeEventListener?.('cactuscode:remote-reconnected', reconnect);
+    events?.removeEventListener?.('cactuscode:remote-state-gap', reconnect);
   };
 }
 
@@ -456,7 +456,7 @@ function invalidateKeys(keys: readonly SidebarReferenceKey[], notifyMain: boolea
   if (keys.some((key) => PROVIDER_KEYS.includes(key))) {
     invalidateSharedModelCatalogRequest();
     if (notifyMain) {
-      (boundApi ?? globalThis.window?.mixdogDesktop)?.notifyProviderModelsChanged?.(PROVIDER_MODELS_INSTANCE_ID);
+      (boundApi ?? globalThis.window?.cactuscodeDesktop)?.notifyProviderModelsChanged?.(PROVIDER_MODELS_INSTANCE_ID);
     }
   }
   if (keys.includes('workflows')) invalidateWorkflowOptions();

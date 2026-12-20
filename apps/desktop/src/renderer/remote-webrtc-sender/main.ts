@@ -14,14 +14,14 @@ import { remoteCertificate } from '../remote-webrtc-certificate';
 
 declare global {
   interface Window {
-    mixdogWebrtcSender: {
+    cactuscodeWebrtcSender: {
       onCommand(listener: (command: RemoteWebrtcSenderCommand) => void): void;
       emit(event: RemoteWebrtcSenderEvent): void;
     };
   }
 }
 
-const bridge = window.mixdogWebrtcSender;
+const bridge = window.cactuscodeWebrtcSender;
 const emit = (event: RemoteWebrtcSenderEvent): void => bridge.emit(event);
 
 interface Connection {

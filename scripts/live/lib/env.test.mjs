@@ -25,7 +25,7 @@ test('parseLiveArgs reads --a=b, --a b and bare flags', () => {
 
 test('resolveLivePaths: argument beats environment, environment beats the default', () => {
   const exists = () => true;
-  const env = { MIXDOG_LIVE_CORE_EXE: 'env-core', MIXDOG_LIVE_ISO_ROOT: 'env-iso', MIXDOG_LIVE_ORT_LIBRARY: 'ort' };
+  const env = { CACTUSCODE_LIVE_CORE_EXE: 'env-core', CACTUSCODE_LIVE_ISO_ROOT: 'env-iso', CACTUSCODE_LIVE_ORT_LIBRARY: 'ort' };
   const a = resolveLivePaths({ argv: ['--core=arg-core'], env, exists });
   assert.equal(a.coreExe, resolve('arg-core'));
   assert.equal(a.isoRoot, resolve('env-iso'));
@@ -39,7 +39,7 @@ test('resolveLivePaths: argument beats environment, environment beats the defaul
 test('resolveLivePaths refuses a missing or nonexistent core', () => {
   assert.throws(() => resolveLivePaths({ argv: [], env: {}, exists: () => true }), /no core binary/);
   assert.throws(
-    () => resolveLivePaths({ argv: ['--core=nope'], env: { MIXDOG_LIVE_ORT_LIBRARY: 'o' }, exists: () => false }),
+    () => resolveLivePaths({ argv: ['--core=nope'], env: { CACTUSCODE_LIVE_ORT_LIBRARY: 'o' }, exists: () => false }),
     /does not exist/
   );
 });
@@ -84,10 +84,10 @@ test('instanceConfig: scripted provider and Browser Use, with the caller overlay
 
 test('parseCimProcess reads ExecutablePath and tolerates no process', () => {
   assert.deepEqual(
-    parseCimProcess('{"ProcessId":7,"ExecutablePath":"C:\\\\x\\\\mixdogd.exe","CommandLine":"mixdogd serve"}\r\n'),
+    parseCimProcess('{"ProcessId":7,"ExecutablePath":"C:\\\\x\\\\cactusd.exe","CommandLine":"cactusd serve"}\r\n'),
     {
-      executablePath: 'C:\\x\\mixdogd.exe',
-      commandLine: 'mixdogd serve',
+      executablePath: 'C:\\x\\cactusd.exe',
+      commandLine: 'cactusd serve',
     }
   );
   assert.deepEqual(parseCimProcess('  \r\n'), { executablePath: '', commandLine: '' });
@@ -124,12 +124,12 @@ test('start arguments carry the overlay, inspector and env allowlist only when g
   const full = startArgs({
     overlayFile: 'o.json',
     inspectorPort: 9229,
-    passEnv: ['MIXDOG_DIAGNOSTICS', 'MIXDOG_AGENT_TRACE_TIMING'],
+    passEnv: ['CACTUSCODE_DIAGNOSTICS', 'CACTUSCODE_AGENT_TRACE_TIMING'],
   });
   assert.deepEqual(full.slice(-3), [
     '--config-overlay=o.json',
     '--inspect-main=9229',
-    '--pass-env=MIXDOG_DIAGNOSTICS,MIXDOG_AGENT_TRACE_TIMING',
+    '--pass-env=CACTUSCODE_DIAGNOSTICS,CACTUSCODE_AGENT_TRACE_TIMING',
   ]);
   assert.equal(
     startArgs({}).some((a) => a.startsWith('--inspect-main')),
@@ -139,7 +139,7 @@ test('start arguments carry the overlay, inspector and env allowlist only when g
 
 test('starterEnv names the core and the root, drops ELECTRON_RUN_AS_NODE, sets the dist only when given', () => {
   const env = starterEnv({ coreExe: 'c', isoRoot: 'r', parent: { ELECTRON_RUN_AS_NODE: '1', PATH: 'p' } });
-  assert.deepEqual(env, { PATH: 'p', MIXDOGD_BIN: 'c', MIXDOG_DEV_ISOLATED_ROOT: 'r' });
+  assert.deepEqual(env, { PATH: 'p', CACTUSD_BIN: 'c', CACTUSCODE_DEV_ISOLATED_ROOT: 'r' });
   assert.equal(
     starterEnv({ coreExe: 'c', isoRoot: 'r', electronDist: 'e', parent: {} }).ELECTRON_OVERRIDE_DIST_PATH,
     'e'

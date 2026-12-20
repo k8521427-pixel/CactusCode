@@ -4,7 +4,7 @@ import { dirname, extname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 
-import { runMixdogdExec } from './lib/mixdogd-exec.mjs';
+import { runCactusdExec } from './lib/cactusd-exec.mjs';
 
 const LIMITS = { sources: 8, questions: 20, pages: 24, textBytes: 512_000, imageBytes: 12_000_000 };
 const text = (value) => (typeof value === 'string' ? value.trim() : '');
@@ -137,7 +137,7 @@ export function validateReview(raw, packet) {
   return report;
 }
 
-export async function runReview({ input, output, provider, model, effort = 'high' }, { execute = runMixdogdExec } = {}) {
+export async function runReview({ input, output, provider, model, effort = 'high' }, { execute = runCactusdExec } = {}) {
   if (!text(provider) || !text(model)) throw new Error('explicit --provider and --model are required');
   const target = resolve(output);
   await mkdir(dirname(target), { recursive: true });
@@ -170,7 +170,7 @@ export async function runReview({ input, output, provider, model, effort = 'high
       cwd: directory,
       webSearch: false,
       usageLogPath: `${target}.usage.json`,
-      // Node's read-only runtime (its runtimeFactory with toolMode 'readonly') is `mixdogd exec --tool-mode readonly`.
+      // Node's read-only runtime (its runtimeFactory with toolMode 'readonly') is `cactusd exec --tool-mode readonly`.
       toolMode: 'readonly',
       write: (chunk) => {
         raw += chunk;

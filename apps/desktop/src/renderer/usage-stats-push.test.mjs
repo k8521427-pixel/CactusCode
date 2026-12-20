@@ -31,7 +31,7 @@ function snapshot(tokens) {
 test('a pushed usage/stats entry updates an open statistics dialog without a read', async (context) => {
   const { dom } = installTestDom(null, {
     html: '<!doctype html><html><body><main></main></body></html>',
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
     expose: ['HTMLElement', 'Node', 'history'],
     actEnvironment: false,
   });

@@ -8,8 +8,8 @@ import json
 import subprocess
 from pathlib import Path
 
-CACHE_TARGET = "/opt/mixdog-prebake-cache"
-ARTIFACTS = ("mixdog-core-prebake.tar.zst", "zstd-amd64")
+CACHE_TARGET = "/opt/cactuscode-prebake-cache"
+ARTIFACTS = ("cactuscode-core-prebake.tar.zst", "zstd-amd64")
 
 
 def cache_identity(directory: Path) -> str:
@@ -28,27 +28,27 @@ def compose_config(volume: str) -> dict:
             "main": {
                 "volumes": [{
                     "type": "volume",
-                    "source": "mixdog-prebake-cache",
+                    "source": "cactuscode-prebake-cache",
                     "target": CACHE_TARGET,
                     "read_only": True,
                     "volume": {"nocopy": True},
                 }],
             },
         },
-        "volumes": {"mixdog-prebake-cache": {"external": True, "name": volume}},
+        "volumes": {"cactuscode-prebake-cache": {"external": True, "name": volume}},
     }
 
 
 def prepare(directory: Path, output: Path) -> str:
     directory = directory.resolve(strict=True)
     identity = cache_identity(directory)
-    volume = f"mixdog-prebake-{identity}"
+    volume = f"cactuscode-prebake-{identity}"
     stamp = json.loads((directory / "prebake.json").read_text(encoding="utf-8-sig"))
     # The build image is used only to copy opaque archives, never to run a task.
     image = stamp["image"]
     script = (
         'set -eu; if [ "$(cat /cache/ready 2>/dev/null || true)" != "$1" ]; then '
-        'cp /source/mixdog-core-prebake.tar.zst /cache/mixdog-core-prebake.tar.zst; '
+        'cp /source/cactuscode-core-prebake.tar.zst /cache/cactuscode-core-prebake.tar.zst; '
         'cp /source/zstd-amd64 /cache/zstd-amd64; '
         'chmod 0555 /cache/zstd-amd64; '
         'printf "%s" "$1" > /cache/ready; fi'

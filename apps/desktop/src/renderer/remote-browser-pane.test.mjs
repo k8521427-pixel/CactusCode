@@ -8,7 +8,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'KeyboardEvent', 'CustomEvent', 'navigator'],
 });
 // React's IE input polyfill runs on focus in this jsdom setup and needs these.
@@ -87,7 +87,7 @@ function createTestClock() {
   // hooks `fakeApi` installs on the window.
   const saved = [
     ...[window, globalThis].flatMap((target) => timerNames.map((name) => [target, name])),
-    [window, 'mixdogDesktop'],
+    [window, 'cactuscodeDesktop'],
     [Date, 'now'],
   ].map(([target, name]) => [target, name, Object.getOwnPropertyDescriptor(target, name)]);
   for (const target of [window, globalThis]) {
@@ -157,7 +157,7 @@ function fakeApi() {
   window.clearInterval = () => {
     state.renew = null;
   };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     remoteBrowserStream: async (sessionId, options) => {
       state.streams.push([sessionId, options]);
     },
@@ -1204,7 +1204,7 @@ test('phone: Back or a swipe on the sheet holding the page’s slot goes back wh
     assert.equal(sheetWentBack(sheet), true, 'the sheet stays');
     await flush();
     assert.equal(backs().length, 1, 'the page went back');
-    window.mixdogDesktop.remoteBrowserStream = async () => {
+    window.cactuscodeDesktop.remoteBrowserStream = async () => {
       throw new Error('stream gone');
     };
     await act(async () => state.renew());
@@ -1481,7 +1481,7 @@ test('after a resize input is refused, not mis-mapped, until pixels at the new s
 
 test('a page-changed control error is not shown, and a reconnect restarts the stream', async () => {
   const state = fakeApi();
-  window.mixdogDesktop.remoteBrowserControl = async () => {
+  window.cactuscodeDesktop.remoteBrowserControl = async () => {
     throw new Error('Browser page changed; input was not sent.');
   };
   const pane = await mount();
@@ -1491,7 +1491,7 @@ test('a page-changed control error is not shown, and a reconnect restarts the st
     await flush();
     assert.equal(document.querySelector('.error-notice'), null);
     const count = state.streams.length;
-    await act(async () => window.dispatchEvent(new window.Event('mixdog:remote-connection-ready')));
+    await act(async () => window.dispatchEvent(new window.Event('cactuscode:remote-connection-ready')));
     assert.equal(state.streams.length, count + 1);
     assert.ok(state.streams.at(-1)[1]);
   } finally {
@@ -1506,7 +1506,7 @@ async function withTabStrip(body) {
     { id: 'main-browser-a', title: 'Alpha', url: 'https://a.test/', loading: false },
     { id: 'main-browser-b', title: 'Beta', url: 'https://b.test/', loading: false },
   ];
-  Object.assign(window.mixdogDesktop, {
+  Object.assign(window.cactuscodeDesktop, {
     remoteBrowserTabs: async (watch) => {
       tabsSeen.watch.push(watch);
       return list;
@@ -1584,7 +1584,7 @@ async function withPhoneTabs(sessionId, body) {
     { id: 'main-browser-a', title: 'A', url: 'https://a.test/', loading: false },
     { id: 'main-browser-b', title: 'B', url: 'https://b.test/', loading: false },
   ]);
-  Object.assign(window.mixdogDesktop, {
+  Object.assign(window.cactuscodeDesktop, {
     remoteBrowserOpenTab: async (url) => {
       opened.push(url);
       return { id: 'main-browser-new', title: 'New', url, loading: true };
@@ -1641,7 +1641,7 @@ const strip = (...tabs) =>
 async function withSessionTabs(body) {
   const state = fakeApi();
   const { PANE_DOCK_CLOSE_EVENT } = await import('./pane-dock-chrome.tsx');
-  window.mixdogDesktop.remoteBrowserSessionTabs = true;
+  window.cactuscodeDesktop.remoteBrowserSessionTabs = true;
   const closes = [];
   const onClose = (event) => closes.push(event.detail.surface);
   window.addEventListener(PANE_DOCK_CLOSE_EVENT, onClose);
@@ -1658,7 +1658,7 @@ async function withSessionTabs(body) {
     await body({ state, pane, closes, showTabs, sent, closeTab });
   } finally {
     window.removeEventListener(PANE_DOCK_CLOSE_EVENT, onClose);
-    delete window.mixdogDesktop.remoteBrowserSessionTabs;
+    delete window.cactuscodeDesktop.remoteBrowserSessionTabs;
     restoreAgent();
     await pane.unmount();
   }
@@ -1747,8 +1747,8 @@ for (const race of [
 
 function tabHost(list) {
   const seen = { watch: [], closed: [], log: [] };
-  const stream = window.mixdogDesktop.remoteBrowserStream;
-  Object.assign(window.mixdogDesktop, {
+  const stream = window.cactuscodeDesktop.remoteBrowserStream;
+  Object.assign(window.cactuscodeDesktop, {
     remoteBrowserStream: (sessionId, options) => {
       seen.log.push(`stream:${sessionId}:${options ? 'on' : 'off'}`);
       return stream(sessionId, options);
@@ -1818,7 +1818,7 @@ test('closing the only tab asks the side panel to close and keeps the host page;
   ]);
   const requests = [];
   const onClose = (event) => requests.push(event.detail.surface);
-  window.addEventListener('mixdog:pane-dock-close', onClose);
+  window.addEventListener('cactuscode:pane-dock-close', onClose);
   const pane = await mount({ sessionId: 'main-browser-a', active: true });
   try {
     await flush();
@@ -1831,7 +1831,7 @@ test('closing the only tab asks the side panel to close and keeps the host page;
     assert.deepEqual(requests, ['browser']);
     assert.deepEqual(seen.closed, ['main-browser-b']);
   } finally {
-    window.removeEventListener('mixdog:pane-dock-close', onClose);
+    window.removeEventListener('cactuscode:pane-dock-close', onClose);
     await pane.unmount();
   }
 });
@@ -1876,7 +1876,7 @@ test('off the phone the remote pane keeps its own layout: no header row, keyboar
 test('a chat link opened before and while the pane is mounted navigates the host page', async () => {
   const state = fakeApi();
   const { requestBrowserPage } = await import('./browser-page-request.ts');
-  const url = 'https://github.com/tribgames/mixdog/issues/new?title=x';
+  const url = 'https://github.com/k8521427-pixel/CactusCode/issues/new?title=x';
   // The tap reveals the pane in the same press: the address arrives first.
   requestBrowserPage('link-session', url);
   const pane = await mount({ sessionId: 'link-session', active: true });
@@ -1913,7 +1913,7 @@ test('the default layout never sends a viewport control: renewals carry only the
   const viewports = () => state.controls.filter(({ input }) => input.type === 'viewport');
   try {
     for (const drive of [false, true]) {
-      if (drive) window.mixdogDesktop.remoteBrowserDrive = true;
+      if (drive) window.cactuscodeDesktop.remoteBrowserDrive = true;
       const pane = await mount();
       await flush();
       box = { width: 700, height: 390 };
@@ -1999,7 +1999,7 @@ test('a leave confirmation on the page is shown over it and answered for its doc
 test('on a narrow screen the More menu always exists and carries Open in system browser', async () => {
   const state = fakeApi();
   const opened = [];
-  window.mixdogDesktop.openExternal = async (url) => opened.push(url);
+  window.cactuscodeDesktop.openExternal = async (url) => opened.push(url);
   window.matchMedia = (query) => ({
     matches: query.includes('max-width: 640px'),
     addEventListener() {},
@@ -2028,7 +2028,7 @@ test('on a narrow screen the More menu always exists and carries Open in system 
 test('stored-login suggestions come from the host and filling names only the credential id', async () => {
   const state = fakeApi();
   const filled = [];
-  Object.assign(window.mixdogDesktop, {
+  Object.assign(window.cactuscodeDesktop, {
     browserCredentialSuggestions: async () => [{ id: 'c'.repeat(24), label: 'alice@example.com' }],
     browserCredentialFill: async (sessionId, credentialId) => {
       filled.push([sessionId, credentialId]);

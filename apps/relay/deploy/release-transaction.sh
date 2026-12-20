@@ -15,7 +15,7 @@ DROPIN_PREVIOUS=""
 # is unset. A unit that already names the binary is left alone.
 ensure_exec_dropin() {
 	local shown
-	shown="$(systemctl show -p ExecStart mixdog-relay)"
+	shown="$(systemctl show -p ExecStart cactuscode-relay)"
 	if [[ "$shown" == *"path=$RELAY_BINARY "* ]]; then
 		return 0
 	fi
@@ -54,7 +54,7 @@ activate_release() {
 	mv "$INSTALL_DIR" "$BACKUP_DIR"
 	mv "$NEXT_DIR" "$INSTALL_DIR"
 	ensure_exec_dropin
-	systemctl restart mixdog-relay
+	systemctl restart cactuscode-relay
 }
 
 rollback() {
@@ -62,7 +62,7 @@ rollback() {
 	trap - ERR INT TERM
 	if [[ "$SWAP_STARTED" = 1 && -d "$BACKUP_DIR" ]]; then
 		# Never delete either release if the old process cannot be stopped.
-		if ! systemctl stop mixdog-relay; then
+		if ! systemctl stop cactuscode-relay; then
 			echo "[deploy] ROLLBACK FAILED: service could not stop; both releases preserved" >&2
 			exit 90
 		fi
@@ -74,8 +74,8 @@ rollback() {
 			echo "[deploy] ROLLBACK FAILED: the service unit override could not be restored; previous release is at $INSTALL_DIR" >&2
 			exit 90
 		fi
-		if ! systemctl restart mixdog-relay || ! systemctl is-active --quiet mixdog-relay; then
-			echo "[deploy] ROLLBACK FAILED: $INSTALL_DIR restored but mixdog-relay is not running" >&2
+		if ! systemctl restart cactuscode-relay || ! systemctl is-active --quiet cactuscode-relay; then
+			echo "[deploy] ROLLBACK FAILED: $INSTALL_DIR restored but cactuscode-relay is not running" >&2
 			exit 90
 		fi
 		echo "[deploy] rolled back to the previous release (deploy exited $status)" >&2

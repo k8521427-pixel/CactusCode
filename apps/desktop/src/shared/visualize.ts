@@ -69,7 +69,7 @@ export interface VisualizePaneView {
   label: string;
   /** The target as the agent named it. */
   target: string;
-  /** What the pane loads: a local page URL or a `mixdog-media:` preview URL. */
+  /** What the pane loads: a local page URL or a `cactuscode-media:` preview URL. */
   url: string;
   /** Set when the pane shows a kept version (read-only), not the live file. */
   version?: number;
@@ -387,7 +387,7 @@ export type DesktopVisualizeTabCommand =
 
 // ── Paired remote clients ────────────────────────────────────────────────
 // A paired phone or PC runs this renderer over the relay. It cannot load the
-// host's loopback page server or `mixdog-media:` URLs, so main hands the
+// host's loopback page server or `cactuscode-media:` URLs, so main hands the
 // daemon each pane's resolved file (never sent to a client) and the client
 // pulls pane bytes over the encrypted RPC lane by tab and pane index.
 
@@ -478,7 +478,7 @@ export const REMOTE_VISUALIZE_LANE = 'visualize';
 /** Page (window) event the visualize store raises whenever a session's panel
  *  comes on or leaves the screen; `detail`: every session whose panel is on
  *  screen. A paired device's shim reports it to the desktop. */
-export const VISUALIZE_PANELS_EVENT = 'mixdog:visualize-panels';
+export const VISUALIZE_PANELS_EVENT = 'cactuscode:visualize-panels';
 
 /** `visualizePaneFile`: what a remote pane loads (`rel` is relative to the
  *  pane's root; page assets resolve against it). */

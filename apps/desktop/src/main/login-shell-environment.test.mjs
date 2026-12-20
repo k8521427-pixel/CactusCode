@@ -8,7 +8,7 @@ import {
   withHomebrewPath,
 } from './login-shell-environment.ts';
 
-const MARK = '__MIXDOG_LOGIN_ENV__';
+const MARK = '__CACTUSCODE_LOGIN_ENV__';
 
 test('reads only the variables between the two marks', () => {
   const output = `rc banner\0${MARK}\0PATH=/opt/homebrew/bin:/usr/bin\0KEY=a=b\0\0${MARK}\0trailing noise`;
@@ -23,19 +23,19 @@ test('an unfinished dump is not an environment yet', () => {
   assert.equal(extractLoginShellEnvironment('no marks at all'), null);
 });
 
-test('the shell wins except for probe, Electron, and launcher-set MIXDOG values', () => {
+test('the shell wins except for probe, Electron, and launcher-set CACTUSCODE values', () => {
   const inherited = {
     PATH: '/usr/bin',
     HOME: '/Users/me',
-    MIXDOG_GRAPH_BIN: '/app/native-tools/mixdog-graph',
+    CACTUSCODE_GRAPH_BIN: '/app/native-tools/cactuscode-graph',
     ELECTRON_RUN_AS_NODE: '1',
   };
   const shell = {
     PATH: '/opt/homebrew/bin:/usr/bin',
     HOME: '/Users/me',
     OPENAI_API_KEY: 'sk-test',
-    MIXDOG_GRAPH_BIN: '/elsewhere/mixdog-graph',
-    MIXDOG_HOME: '/Users/me/.mixdog-alt',
+    CACTUSCODE_GRAPH_BIN: '/elsewhere/cactuscode-graph',
+    CACTUSCODE_HOME: '/Users/me/.cactuscode-alt',
     ELECTRON_RUN_AS_NODE: '0',
     SHLVL: '2',
     PWD: '/Users/me',
@@ -44,7 +44,7 @@ test('the shell wins except for probe, Electron, and launcher-set MIXDOG values'
   assert.deepEqual(loginShellOverrides(inherited, shell), {
     PATH: '/opt/homebrew/bin:/usr/bin',
     OPENAI_API_KEY: 'sk-test',
-    MIXDOG_HOME: '/Users/me/.mixdog-alt',
+    CACTUSCODE_HOME: '/Users/me/.cactuscode-alt',
   });
 });
 
@@ -84,7 +84,7 @@ test('Windows launches keep the inherited environment without spawning a shell',
 });
 
 test('a shell that cannot start is recorded and the next candidate is tried', async () => {
-  const missing = ['/nonexistent/mixdog-shell-a', '/nonexistent/mixdog-shell-b'];
+  const missing = ['/nonexistent/cactuscode-shell-a', '/nonexistent/cactuscode-shell-b'];
   const result = await readLoginShellEnvironment({ platform: 'linux', shells: missing });
   assert.equal(result.environment, null);
   assert.deepEqual(

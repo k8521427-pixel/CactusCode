@@ -51,7 +51,7 @@ export class PushEnableError extends Error {
 
 /** The relay key this browser last subscribed with, for a browser that does
  *  not report `PushSubscription.options.applicationServerKey`. */
-const PUSH_SERVER_KEY_STORAGE = 'mixdog.push-server-key';
+const PUSH_SERVER_KEY_STORAGE = 'cactuscode.push-server-key';
 const RELAY_KEY = /^[A-Za-z0-9_-]{87}$/u;
 
 function hostFetch(environment: PushHostEnvironment): typeof fetch {
@@ -202,7 +202,7 @@ async function postHost(
   });
 }
 
-const SEALED_CACHE_PREFIX = 'mixdog.push-sealed:';
+const SEALED_CACHE_PREFIX = 'cactuscode.push-sealed:';
 
 async function fingerprint(parts: readonly string[]): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(parts)));
@@ -451,7 +451,7 @@ export async function removePushSubscription(
 }
 
 export { APP_STATE_CACHE_NAME, publishUiLanguage, UI_LANGUAGE_ENTRY };
-export const NOTIFICATION_CLICK_ENTRY = '/__mixdog-app__/notification-click';
+export const NOTIFICATION_CLICK_ENTRY = '/__cactuscode-app__/notification-click';
 /** A tap the app never came back for stops meaning anything. */
 export const NOTIFICATION_CLICK_TTL_MS = 10 * 60 * 1000;
 
@@ -489,7 +489,7 @@ export async function syncPushSubscription(
 }
 
 /** Sent by the worker (public/sw.js) when the browser renewed the subscription. */
-export const PUSH_SUBSCRIPTION_CHANGED_MESSAGE = 'mixdog:push-subscription-changed';
+export const PUSH_SUBSCRIPTION_CHANGED_MESSAGE = 'cactuscode:push-subscription-changed';
 
 /** A statement already accepted is not repeated by connections this close. */
 export const PUSH_RESTATE_INTERVAL_MS = 60_000;

@@ -1,12 +1,12 @@
 # Live runner
 
-Runs the real desktop (Electron) against a real `mixdogd`, on an isolated profile, with a scripted model endpoint and
+Runs the real desktop (Electron) against a real `cactusd`, on an isolated profile, with a scripted model endpoint and
 local fixture pages. Nothing touches your own app, profile or credentials: every instance lives under one isolated
 root, and only processes this run started are stopped.
 
 ## Start an environment
 
-Set `MIXDOG_LIVE_CORE_EXE` to the built mixdogd (or pass `--core=` to a runner that calls `resolveLivePaths()`), then:
+Set `CACTUSCODE_LIVE_CORE_EXE` to the built cactusd (or pass `--core=` to a runner that calls `resolveLivePaths()`), then:
 
 ```
 node --input-type=module -e "import { openEnvironment } from './scripts/live/lib/env.mjs'; import { resolveLivePaths } from './scripts/live/lib/paths.mjs'; const env = await openEnvironment({ ...resolveLivePaths(), inspector: true }); console.log(env.info); await env.close()"
@@ -16,10 +16,10 @@ Paths come from the command line or the environment:
 
 | Option                  | Environment                 | Meaning                                                                        |
 | ----------------------- | --------------------------- | ------------------------------------------------------------------------------ |
-| `--core=<mixdogd>`      | `MIXDOG_LIVE_CORE_EXE`      | built core binary (required); copied to `<iso-root>/core/`, never run in place |
-| `--iso-root=<dir>`      | `MIXDOG_LIVE_ISO_ROOT`      | root of every instance of the run (default: `<tmp>/mixdog-live`)               |
-| `--electron-dist=<dir>` | `MIXDOG_LIVE_ELECTRON_DIST` | Electron dist folder to use as it is (default: this checkout's)                |
-| `--ort-library=<file>`  | `MIXDOG_LIVE_ORT_LIBRARY`   | ONNX Runtime library (default: found under `apps/desktop`)                     |
+| `--core=<cactusd>`      | `CACTUSCODE_LIVE_CORE_EXE`      | built core binary (required); copied to `<iso-root>/core/`, never run in place |
+| `--iso-root=<dir>`      | `CACTUSCODE_LIVE_ISO_ROOT`      | root of every instance of the run (default: `<tmp>/cactuscode-live`)               |
+| `--electron-dist=<dir>` | `CACTUSCODE_LIVE_ELECTRON_DIST` | Electron dist folder to use as it is (default: this checkout's)                |
+| `--ort-library=<file>`  | `CACTUSCODE_LIVE_ORT_LIBRARY`   | ONNX Runtime library (default: found under `apps/desktop`)                     |
 
 `openEnvironment({ coreExe, desktopDir, isoRoot, electronDist?, inspector?, configOverlay?, log })` returns
 `{ info, core, main, renderer(), provider { push, route, reset, requests }, fixtures { origin, url(path) }, close(outDir) }`.

@@ -9,7 +9,7 @@ import { DoctorBody, doctorReport } from './command-surface-doctor.tsx';
 const result = {
   summary: { ok: 1, warn: 1, fail: 1 },
   checks: [
-    { id: 'mixdog', label: 'mixdog', level: 'ok', detail: 'v1.0.0 · up to date' },
+    { id: 'cactuscode', label: 'cactuscode', level: 'ok', detail: 'v1.0.0 · up to date' },
     { id: 'mcp', label: 'mcp', level: 'warn', detail: '0/1 connected', fix: { command: '/mcp' } },
     { id: 'node', label: 'node', level: 'fail', detail: 'v20.0.0', fix: { hint: 'install Node.js ^22.19.0' } },
   ],
@@ -22,7 +22,7 @@ test('doctor report parsing puts problems first and rejects non-reports', () => 
     [
       ['node', 'fail'],
       ['mcp', 'warn'],
-      ['mixdog', 'ok'],
+      ['cactuscode', 'ok'],
     ]
   );
   assert.deepEqual(report.summary, { ok: 1, warn: 1, fail: 1, absent: 0, notApplicable: 0, notChecked: 0 });
@@ -34,7 +34,7 @@ test('doctor report parsing puts problems first and rejects non-reports', () => 
 test('doctor states beyond ok, warn and fail keep their own level, and an unknown one is never ok', () => {
   const report = doctorReport({
     checks: [
-      { id: 'mixdog', level: 'ok', evidence: 'live', detail: 'up to date' },
+      { id: 'cactuscode', level: 'ok', evidence: 'live', detail: 'up to date' },
       { id: 'voice', level: 'notApplicable', evidence: 'config', detail: 'disabled' },
       { id: 'providers', level: 'notChecked', evidence: 'none', detail: 'not checked' },
       { id: 'browser', level: 'absent', evidence: 'live', detail: 'no bridge' },
@@ -48,7 +48,7 @@ test('doctor states beyond ok, warn and fail keep their own level, and an unknow
       ['later', 'warn', 'live'],
       ['providers', 'notChecked', 'none'],
       ['voice', 'notApplicable', 'config'],
-      ['mixdog', 'ok', 'live'],
+      ['cactuscode', 'ok', 'live'],
     ]
   );
   assert.deepEqual(report.summary, { ok: 1, warn: 1, fail: 0, absent: 1, notApplicable: 1, notChecked: 1 });
@@ -59,7 +59,7 @@ test('a run whose only gaps are checks that did not run is not called healthy', 
   try {
     await render({
       checks: [
-        { id: 'mixdog', level: 'ok', evidence: 'live', detail: 'up to date' },
+        { id: 'cactuscode', level: 'ok', evidence: 'live', detail: 'up to date' },
         { id: 'voice', level: 'notApplicable', evidence: 'config', detail: 'disabled' },
         { id: 'providers', level: 'notChecked', evidence: 'none', detail: 'not checked' },
       ],
@@ -137,7 +137,7 @@ test('the local provider fix opens the built-in local model controls, not the pr
   const { container, opened, render, close } = await mountDoctor();
   const asked = [];
   const listen = () => asked.push('asked');
-  window.addEventListener('mixdog:open-built-in-feature', listen);
+  window.addEventListener('cactuscode:open-built-in-feature', listen);
   try {
     await render({
       checks: [
@@ -154,7 +154,7 @@ test('the local provider fix opens the built-in local model controls, not the pr
     assert.deepEqual(opened, ['plugins']);
     assert.deepEqual(asked, ['asked']);
   } finally {
-    window.removeEventListener('mixdog:open-built-in-feature', listen);
+    window.removeEventListener('cactuscode:open-built-in-feature', listen);
     await close();
   }
 });
@@ -212,7 +212,7 @@ test('a row without evidence names none', async () => {
   try {
     await render({
       checks: [
-        { id: 'mixdog', level: 'ok', detail: 'up to date' },
+        { id: 'cactuscode', level: 'ok', detail: 'up to date' },
         { id: 'providers', level: 'notChecked', evidence: 'none', detail: 'not checked' },
       ],
     });

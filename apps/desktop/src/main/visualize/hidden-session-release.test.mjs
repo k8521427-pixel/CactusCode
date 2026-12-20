@@ -25,7 +25,7 @@ import {
 } from './tab-state.ts';
 
 test('hidden session releases file watchers, inline sources and thumbnails, then restores from disk when shown', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-vis-park-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-vis-park-'));
   const filePath = join(root, 'page.html');
   writeFileSync(filePath, '<h1>v1</h1>', 'utf8');
   const versionsDir = join(root, 'versions');
@@ -148,7 +148,7 @@ test('hidden session releases file watchers, inline sources and thumbnails, then
 });
 
 test('rehydrating a parked file tab preserves selected past version and compare targets inside version.dir', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-vis-park-ver-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-vis-park-ver-'));
   const filePath = join(root, 'page.html');
   writeFileSync(filePath, '<h1>v1</h1>', 'utf8');
   const versionsDir = join(root, 'versions');
@@ -216,7 +216,7 @@ test('rehydrating a parked file tab preserves selected past version and compare 
 });
 
 test('MRU keeps recent switches warm, revokes inline virtual leases on park/replace/close, and respects remoteViewing', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-vis-mru-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-vis-mru-'));
   const filePath = join(root, 'a.html');
   writeFileSync(filePath, '<p>a</p>', 'utf8');
   const versionsDir = join(root, 'versions');
@@ -299,7 +299,7 @@ test('MRU keeps recent switches warm, revokes inline virtual leases on park/repl
 
 test('version store drops in-memory thumbnail after writing <dir>.png and reads it from disk', async () => {
   const { createVisualizeVersionStore } = await import('./versions.ts');
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-vis-ver-thumb-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-vis-ver-thumb-'));
   const filePath = join(root, 'pic.png');
   writeFileSync(filePath, 'PNG-BYTES');
   const store = createVisualizeVersionStore({ directory: join(root, 'versions') });
@@ -317,7 +317,7 @@ test('version store drops in-memory thumbnail after writing <dir>.png and reads 
 });
 
 test('failed park save preserves live tabs and watchers instead of dropping them', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-vis-park-fail-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-vis-park-fail-'));
   const filePath = join(root, 'page.html');
   writeFileSync(filePath, '<h1>live</h1>', 'utf8');
   const versionsDir = join(root, 'versions');
@@ -369,7 +369,7 @@ test('failed park save preserves live tabs and watchers instead of dropping them
 });
 
 test('concurrent wake during parkNow preserves live tabs and removes unused parked file', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-vis-park-wake-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-vis-park-wake-'));
   const filePath = join(root, 'page.html');
   writeFileSync(filePath, '<h1>live</h1>', 'utf8');
   const versionsDir = join(root, 'versions');
@@ -424,7 +424,7 @@ test('concurrent wake during parkNow preserves live tabs and removes unused park
 
 test('releaseSession and dispose mid-hydration do not resurrect sessions or leak watchers and inline leases', async () => {
   for (const mode of ['release', 'dispose']) {
-    const root = mkdtempSync(join(tmpdir(), `mixdog-vis-hydrate-${mode}-`));
+    const root = mkdtempSync(join(tmpdir(), `cactuscode-vis-hydrate-${mode}-`));
     const filePath = join(root, 'page.html');
     writeFileSync(filePath, '<h1>live</h1>', 'utf8');
     const versionsDir = join(root, 'versions');
@@ -502,7 +502,7 @@ test('releaseSession and dispose mid-hydration do not resurrect sessions or leak
 });
 
 test('park store clears stale crash files on startup and removes parked JSON files on dispose', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-vis-park-clean-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-vis-park-clean-'));
   const parkedDir = join(root, 'parked');
   mkdirSync(parkedDir, { recursive: true });
   const staleFile = join(parkedDir, 'stale-from-crash.json');
@@ -531,7 +531,7 @@ test('park store clears stale crash files on startup and removes parked JSON fil
 });
 
 test('fast commands mutating live state while parkStore.save is in flight are not overwritten on rehydration', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-vis-park-mutate-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-vis-park-mutate-'));
   const fileA = join(root, 'a.html');
   const fileB = join(root, 'b.html');
   writeFileSync(fileA, '<h1>A</h1>', 'utf8');
@@ -643,7 +643,7 @@ test('fast commands mutating live state while parkStore.save is in flight are no
 });
 
 test('hydrating a kept-version inline tab claims the live lease so Back to live keeps enforcing disabled network', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-vis-hydrate-lease-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-vis-hydrate-lease-'));
   const versionsDir = join(root, 'versions');
   let leaseSeq = 0;
 
@@ -743,7 +743,7 @@ test('lease-guard retains minimal policy metadata instead of TabState and syncs 
 });
 
 test('pre-park leases enforce network restrictions toggled off after park and rehydrate', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-vis-prepark-policy-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-vis-prepark-policy-'));
   writeFileSync(join(root, 'page.html'), '<h1>page</h1>', 'utf8');
   const versionsDir = join(root, 'versions');
   let leaseSeq = 0;
@@ -803,7 +803,7 @@ test('pre-park leases enforce network restrictions toggled off after park and re
 });
 
 test('turn starting while session is parked preserves previous tabs in snapshots and after mid-turn hydration', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-vis-park-turn-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-vis-park-turn-'));
   writeFileSync(join(root, 'a.html'), '<h1>A</h1>', 'utf8');
   writeFileSync(join(root, 'b.html'), '<h1>B</h1>', 'utf8');
   const versionsDir = join(root, 'versions');
@@ -891,7 +891,7 @@ test('turn starting while session is parked preserves previous tabs in snapshots
 });
 
 test('hiding window while parked session hydration is pending aborts hydration without leaking watchers or leases', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-vis-hide-mid-hydrate-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-vis-hide-mid-hydrate-'));
   writeFileSync(join(root, 'page.html'), '<h1>live</h1>', 'utf8');
   const versionsDir = join(root, 'versions');
   const activeWatchers = new Map();
@@ -980,7 +980,7 @@ test('hiding window while parked session hydration is pending aborts hydration w
 
 test('hydrating a tab whose parent directory disappeared while parked recovers when directory and file return', async () => {
   const { watchFile } = await import('./host-file-watch.ts');
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-vis-missing-dir-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-vis-missing-dir-'));
   const subDir = join(root, 'sub');
   mkdirSync(subDir, { recursive: true });
   const filePath = join(subDir, 'page.html');
@@ -1051,7 +1051,7 @@ test('hydrating a tab whose parent directory disappeared while parked recovers w
 });
 
 test('releaseSession during operation-driven hydration aborts pending operation without resurrecting session', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-vis-op-release-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-vis-op-release-'));
   writeFileSync(join(root, 'a.html'), '<h1>A</h1>', 'utf8');
   writeFileSync(join(root, 'b.html'), '<h1>B</h1>', 'utf8');
   const versionsDir = join(root, 'versions');
@@ -1116,7 +1116,7 @@ test('releaseSession during operation-driven hydration aborts pending operation 
 });
 
 test('hydration re-resolves original symlink targets and detects missing symlink even when old target remains', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-hydrate-symlink-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-hydrate-symlink-')));
   const dirV1 = join(root, 'dir-v1');
   const dirV2 = join(root, 'dir-v2');
   mkdirSync(dirV1, { recursive: true });
@@ -1252,7 +1252,7 @@ test('non-HTML tab churn does not evict tracked HTML policy boxes across park, h
 });
 
 test('releaseSession during await recordVersion aborts open without recreating or publishing deleted session', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-vis-release-record-ver-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-vis-release-record-ver-'));
   writeFileSync(join(root, 'page.html'), '<h1>hello</h1>', 'utf8');
   const versionsDir = join(root, 'versions');
   const activeWatchers = new Map();
@@ -1309,7 +1309,7 @@ test('releaseSession during await recordVersion aborts open without recreating o
 });
 
 test('missing symlink tab after hydration drops stale target paths and refuses source and read commands', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-missing-symlink-read-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-missing-symlink-read-')));
   const dirV1 = join(root, 'dir-v1');
   mkdirSync(dirV1, { recursive: true });
   const v1 = join(dirV1, 'page.html');
@@ -1399,7 +1399,7 @@ test('missing symlink tab after hydration drops stale target paths and refuses s
 });
 
 test('retargeted symlink recomputes hydrated tab key so reopening updates existing tab and version history', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-retarget-key-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-retarget-key-')));
   const dirV1 = join(root, 'dir-v1');
   const dirV2 = join(root, 'dir-v2');
   mkdirSync(dirV1, { recursive: true });
@@ -1471,7 +1471,7 @@ test('retargeted symlink recomputes hydrated tab key so reopening updates existi
 });
 
 test('setShownSessions queued behind non-publishing paneText hydration publishes restored pane URLs', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-vis-overlap-hydrate-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-vis-overlap-hydrate-'));
   writeFileSync(join(root, 'page.html'), '<h1>restored</h1>', 'utf8');
   const versionsDir = join(root, 'versions');
   const events = [];
@@ -1541,7 +1541,7 @@ test('setShownSessions queued behind non-publishing paneText hydration publishes
 });
 
 test('reopening a restored file before missing retry fires clears tab.missing so paneText succeeds', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-reopen-missing-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-reopen-missing-')));
   const dirV1 = join(root, 'dir-v1');
   mkdirSync(dirV1, { recursive: true });
   const v1 = join(dirV1, 'page.html');
@@ -1610,7 +1610,7 @@ test('reopening a restored file before missing retry fires clears tab.missing so
 });
 
 test('compare mode with missing live symlink refuses capture, annotate, inspect, check, and live paneText', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-compare-missing-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-compare-missing-')));
   const dirV1 = join(root, 'dir-v1');
   mkdirSync(dirV1, { recursive: true });
   const v1 = join(dirV1, 'page.html');
@@ -1705,7 +1705,7 @@ test('compare mode with missing live symlink refuses capture, annotate, inspect,
 });
 
 test('missing symlink restored to a new destination via retry rekeys tab and history for subsequent reopen', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-retry-retarget-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-retry-retarget-')));
   const dirV1 = join(root, 'dir-v1');
   const dirV2 = join(root, 'dir-v2');
   mkdirSync(dirV1, { recursive: true });
@@ -1795,7 +1795,7 @@ test('missing symlink restored to a new destination via retry rekeys tab and his
 });
 
 test('symlink retargeting onto another open file keeps distinct tab identities, version histories, and synced All visuals', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-retarget-collision-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-retarget-collision-')));
   const dirA = join(root, 'dir-a');
   const dirB = join(root, 'dir-b');
   mkdirSync(dirA, { recursive: true });
@@ -1901,7 +1901,7 @@ test('symlink retargeting onto another open file keeps distinct tab identities, 
 });
 
 test('All visuals history stays synced and open with no duplicates across symlink retarget hydration and reopen', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-retarget-history-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-retarget-history-')));
   const dirV1 = join(root, 'dir-v1');
   const dirV2 = join(root, 'dir-v2');
   mkdirSync(dirV1, { recursive: true });
@@ -1977,7 +1977,7 @@ test('All visuals history stays synced and open with no duplicates across symlin
 });
 
 test('reopening retargeted symlink after closing File B preserves File B in All visuals history', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-retarget-closed-history-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-retarget-closed-history-')));
   const dirA = join(root, 'dir-a');
   const dirB = join(root, 'dir-b');
   mkdirSync(dirA, { recursive: true });
@@ -2063,7 +2063,7 @@ test('reopening retargeted symlink after closing File B preserves File B in All 
 });
 
 test('opening old destination A does not take over a missing symlink tab before retry recovers it to B', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-missing-takeover-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-missing-takeover-')));
   const dirA = join(root, 'dir-a');
   const dirB = join(root, 'dir-b');
   mkdirSync(dirA, { recursive: true });
@@ -2157,7 +2157,7 @@ test('opening old destination A does not take over a missing symlink tab before 
 });
 
 test('held compare-mode paneText refuses missing live pane after lease refresh detects deleted symlink', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-held-compare-missing-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-held-compare-missing-')));
   const dirA = join(root, 'dir-a');
   mkdirSync(dirA, { recursive: true });
   const fileA = join(dirA, 'page.html');
@@ -2222,7 +2222,7 @@ test('held compare-mode paneText refuses missing live pane after lease refresh d
 });
 
 test('reopening a closed retargeted symlink after closing File B preserves File B history with zero duplicates', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-both-closed-reopen-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-both-closed-reopen-')));
   const dirA = join(root, 'dir-a');
   const dirB = join(root, 'dir-b');
   mkdirSync(dirA, { recursive: true });
@@ -2315,7 +2315,7 @@ test('reopening a closed retargeted symlink after closing File B preserves File 
 });
 
 test('older in-flight reload does not undo a newer missing-file decision from lease refresh', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-stale-reload-missing-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-stale-reload-missing-')));
   const dirA = join(root, 'dir-a');
   mkdirSync(dirA, { recursive: true });
   const fileA = join(dirA, 'page.html');
@@ -2481,7 +2481,7 @@ test('distinct canonical files A.html and a.html never collide in findFileTab or
 });
 
 test('closing dir1/report.html then opening report.html from dir2 keeps both in All visuals history', async () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-same-rel-cwd-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-same-rel-cwd-')));
   const dir1 = join(root, 'dir1');
   const dir2 = join(root, 'dir2');
   mkdirSync(dir1, { recursive: true });
@@ -2547,7 +2547,7 @@ test('closing dir1/report.html then opening report.html from dir2 keeps both in 
 });
 
 test('reopening closed retargeted symlink via All visuals while File B stays open preserves File B tab', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-closed-link-open-b-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-closed-link-open-b-')));
   const dirA = join(root, 'dir-a');
   const dirB = join(root, 'dir-b');
   mkdirSync(dirA, { recursive: true });
@@ -2778,7 +2778,7 @@ test('reopening closed symlink Current/page.html as current/page.html reuses his
 });
 
 test('held turn user reopen of symlink closed and retargeted during turn selects pre-turn picture', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-held-retarget-reopen-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-held-retarget-reopen-')));
   const dirA = join(root, 'dir-a');
   const dirB = join(root, 'dir-b');
   mkdirSync(dirA, { recursive: true });
@@ -2871,7 +2871,7 @@ test('held turn user reopen of symlink closed and retargeted during turn selects
 });
 
 test('verify open followed by visible open of closed retargeted symlink promotes cleanly with zero duplicate history', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-verify-promote-link-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-verify-promote-link-')));
   const dirA = join(root, 'dir-a');
   const dirB = join(root, 'dir-b');
   mkdirSync(dirA, { recursive: true });
@@ -2994,7 +2994,7 @@ test('verify open followed by visible open of closed retargeted symlink promotes
 });
 
 test('held card reopen selects the pre-turn tab by tabId even after the turn switches session cwd', async () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-held-card-cwd-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-held-card-cwd-')));
   const dir1 = join(root, 'dir1');
   const dir2 = join(root, 'dir2');
   mkdirSync(dir1, { recursive: true });
@@ -3192,7 +3192,7 @@ test('exact closed history owner beats a Windows case-folded open tab or newer f
 });
 
 test('hidden verify tab during a hold does not defeat selecting the pre-turn picture on user reopen', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-verify-held-picture-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-verify-held-picture-')));
   const dirA = join(root, 'dir-a');
   const dirB = join(root, 'dir-b');
   mkdirSync(dirA, { recursive: true });
@@ -3293,7 +3293,7 @@ test('hidden verify tab during a hold does not defeat selecting the pre-turn pic
 });
 
 test('held All visuals entry still selects the frozen pre-turn picture after live history rekeys mid-turn', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-held-history-rekey-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-held-history-rekey-')));
   const dirA = join(root, 'dir-a');
   const dirB = join(root, 'dir-b');
   mkdirSync(dirA, { recursive: true });
@@ -3380,7 +3380,7 @@ test('held All visuals entry still selects the frozen pre-turn picture after liv
 });
 
 test('case-only reopen recovers a missing tab on Windows without duplicating (including across park/hydrate)', async () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-missing-case-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-missing-case-')));
   const upperPath = join(root, 'A.html');
   writeFileSync(upperPath, '<h1>A</h1>', 'utf8');
 
@@ -3471,7 +3471,7 @@ test('case-only reopen recovers a missing tab on Windows without duplicating (in
 });
 
 test('clicking a closed All visuals row promotes an invisible verify tab instead of selecting it hidden', async () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-history-promote-verify-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-history-promote-verify-')));
   writeFileSync(join(root, 'a.html'), '<h1>A</h1>', 'utf8');
 
   let leaseSeq = 0;
@@ -3531,7 +3531,7 @@ test('clicking a closed All visuals row promotes an invisible verify tab instead
 });
 
 test('hidden verify tab does not mask an exact closed symlink history entry when retargeted onto open file B', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-verify-masks-closed-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-verify-masks-closed-')));
   const dirA = join(root, 'dir-a');
   const dirB = join(root, 'dir-b');
   mkdirSync(dirA, { recursive: true });
@@ -3617,7 +3617,7 @@ test('hidden verify tab does not mask an exact closed symlink history entry when
 });
 
 test('recycled live key during a hold does not hijack an unrelated pre-turn frozen picture', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-recycled-held-key-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-recycled-held-key-')));
   const dirA = join(root, 'dir-a');
   const dirC = join(root, 'dir-c');
   const dirD = join(root, 'dir-d');
@@ -3724,7 +3724,7 @@ test('recycled live key during a hold does not hijack an unrelated pre-turn froz
 });
 
 test('hydrating a parked held session preserves frozen history IDs even when a file goes missing while parked', async () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-parked-hold-missing-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-parked-hold-missing-')));
   const pageA = join(root, 'a.html');
   writeFileSync(pageA, '<h1>A</h1>', 'utf8');
   writeFileSync(join(root, 'other.html'), '<h1>Other</h1>', 'utf8');
@@ -3794,7 +3794,7 @@ test('hydrating a parked held session preserves frozen history IDs even when a f
 });
 
 test('missing tab recovery matches case-changed restored filename on Windows without duplicating', async () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-missing-case-recreate-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-missing-case-recreate-')));
   const upperPath = join(root, 'A.html');
   const lowerPath = join(root, 'a.html');
 
@@ -3881,7 +3881,7 @@ test('missing tab recovery matches case-changed restored filename on Windows wit
 });
 
 test('canonical fallback reuses a live symlink tab with a collision-safe key after file B closes', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-canonical-collision-key-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-canonical-collision-key-')));
   const dirA = join(root, 'dir-a');
   const dirB = join(root, 'dir-b');
   mkdirSync(dirA, { recursive: true });
@@ -3980,7 +3980,7 @@ test('parking strips inline history sources from memory and restores them from p
   assert.equal(stripped[0].content?.title, 'Big');
 
   // End-to-end: prove a closed inline history entry clicked under a parked hold loads its source from parkStore.
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-parked-inline-history-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-parked-inline-history-')));
   const backing = createVisualizeParkStore(join(root, 'parked'));
   const diskMarker = '<svg>restored-from-disk-store</svg>';
   let loadCalls = 0;
@@ -4056,7 +4056,7 @@ test('parking strips inline history sources from memory and restores them from p
 });
 
 test('clicking frozen T during a hold does not select unrelated pre-turn picture S when both links retarget to D', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-held-unrelated-past-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-held-unrelated-past-')));
   const dirA = join(root, 'dir-a');
   const dirC = join(root, 'dir-c');
   const dirD = join(root, 'dir-d');
@@ -4155,7 +4155,7 @@ test('clicking frozen T during a hold does not select unrelated pre-turn picture
 });
 
 test('held file history click does not short-circuit on recycled key from a newly joined direct tab', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-held-history-recycled-key-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-held-history-recycled-key-')));
   const dirC = join(root, 'dir-c');
   const dirD = join(root, 'dir-d');
   mkdirSync(dirC, { recursive: true });
@@ -4236,7 +4236,7 @@ test('held file history click does not short-circuit on recycled key from a newl
 });
 
 test('clicking closed T during a hold promotes its hidden verify tab instead of selecting turn-preview B', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-held-promote-verify-over-turn-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-held-promote-verify-over-turn-')));
   const dirA = join(root, 'dir-a');
   const dirB = join(root, 'dir-b');
   mkdirSync(dirA, { recursive: true });
@@ -4335,7 +4335,7 @@ test('clicking closed T during a hold promotes its hidden verify tab instead of 
 });
 
 test('newly joined tab with recycled key does not mask frozen closed history row or select stale past picture', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-recycled-mask-past-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-recycled-mask-past-')));
   const dirA = join(root, 'dir-a');
   const dirC = join(root, 'dir-c');
   mkdirSync(dirA, { recursive: true });
@@ -4433,7 +4433,7 @@ test('newly joined tab with recycled key does not mask frozen closed history row
 });
 
 test('transient park-store disk read failure preserves parked session and retries on next show', async () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-park-transient-read-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-park-transient-read-')));
   const parkDir = join(root, 'parked');
   const directStore = createVisualizeParkStore(parkDir);
   try {
@@ -4554,7 +4554,7 @@ test('transient park-store disk read failure preserves parked session and retrie
 });
 
 test('Windows case-folded verify tab is promoted on frozen history click without duplicating', async () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-folded-verify-promote-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-folded-verify-promote-')));
   const upperPath = join(root, 'A.html');
   const lowerPath = join(root, 'a.html');
   const otherPath = join(root, 'other.html');
@@ -4664,7 +4664,7 @@ test('Windows case-folded verify tab is promoted on frozen history click without
 });
 
 test('frozen closed history row T reopens T instead of selecting agent turn preview B after C recycles key', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-frozen-t-vs-turn-b-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-frozen-t-vs-turn-b-')));
   const dirB = join(root, 'dir-b');
   const dirC = join(root, 'dir-c');
   mkdirSync(dirB, { recursive: true });
@@ -4759,7 +4759,7 @@ test('frozen closed history row T reopens T instead of selecting agent turn prev
 });
 
 test('exact hidden verify tab T -> B is promoted ahead of stale pre-turn canonical picture B', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-verify-before-preturn-canonical-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-verify-before-preturn-canonical-')));
   const dirB = join(root, 'dir-b');
   mkdirSync(dirB, { recursive: true });
   writeFileSync(join(dirB, 'page.html'), '<h1>B</h1>', 'utf8');
@@ -4838,7 +4838,7 @@ test('exact hidden verify tab T -> B is promoted ahead of stale pre-turn canonic
 });
 
 test('hydrating a parked held session after symlink retarget updates held metadata so reopening A shows A not B', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-parked-hold-retarget-meta-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-parked-hold-retarget-meta-')));
   const dirA = join(root, 'dir-a');
   const dirB = join(root, 'dir-b');
   mkdirSync(dirA, { recursive: true });
@@ -4927,7 +4927,7 @@ test('hydrating a parked held session after symlink retarget updates held metada
 });
 
 test('editing a file while parked records a new version on hydrate so version 1 stays immutable in normal and compare views', async () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-parked-edit-version-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-parked-edit-version-')));
   const page = join(root, 'page.html');
   writeFileSync(page, '<h1>Version One</h1>', 'utf8');
 
@@ -4989,7 +4989,7 @@ test('editing a file while parked records a new version on hydrate so version 1 
 });
 
 test('park-store keeps file tracked after transient remove failure so dispose cleans it up once unlocked', async () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-park-transient-remove-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-park-transient-remove-')));
   const parkDir = join(root, 'parked');
   const store = createVisualizeParkStore(parkDir);
   try {
@@ -5030,7 +5030,7 @@ test('park-store keeps file tracked after transient remove failure so dispose cl
 });
 
 test('inline-only session parked before version-store init survives first file snapshot in another session', async () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-park-sibling-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-park-sibling-')));
   const versionsDir = join(root, 'versions');
   const page = join(root, 'page.html');
   writeFileSync(page, '<h1>File Session</h1>', 'utf8');
@@ -5099,7 +5099,7 @@ test('inline-only session parked before version-store init survives first file s
 });
 
 test('selected v1 stays pinned and is not evicted when hydration records v21', async () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-hydrate-pin-v1-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-hydrate-pin-v1-')));
   const versionsDir = join(root, 'versions');
   const page = join(root, 'page.html');
   writeFileSync(page, '<h1>v1</h1>', 'utf8');
@@ -5167,7 +5167,7 @@ test('selected v1 stays pinned and is not evicted when hydration records v21', a
 });
 
 test('retargeted closed symlink during hold does not select stale retained turn preview', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-retarget-turn-preview-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-retarget-turn-preview-')));
   const dirA = join(root, 'dir-a');
   const dirB = join(root, 'dir-b');
   const dirC = join(root, 'dir-c');
@@ -5271,7 +5271,7 @@ test('retargeted closed symlink during hold does not select stale retained turn 
 });
 
 test('replacing a parked file with an oversize file keeps v1 selectable instead of conflating too-large with unchanged', async () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-park-oversize-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-park-oversize-')));
   const versionsDir = join(root, 'versions');
   const page = join(root, 'page.html');
   const smallV1 = '<h1>Small V1</h1>';
@@ -5331,7 +5331,7 @@ test('replacing a parked file with an oversize file keeps v1 selectable instead 
 });
 
 test('tab dropped for escaping recorded root during hydration is purged from held state so reopening its target opens live panes', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-hydrate-drop-hold-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-hydrate-drop-hold-')));
   const projectDir = join(root, 'project');
   const dirA = join(projectDir, 'dir-a');
   const outsideDir = join(root, 'outside');
@@ -5418,7 +5418,7 @@ test('tab dropped for escaping recorded root during hydration is purged from hel
 });
 
 test('park-store keeps tracked path after failed overwrite save so dispose still removes it once unlocked', async () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-park-overwrite-fail-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-park-overwrite-fail-')));
   const parkDir = join(root, 'parked');
   const store = createVisualizeParkStore(parkDir);
   try {
@@ -5467,7 +5467,7 @@ test('park-store keeps tracked path after failed overwrite save so dispose still
 });
 
 test('cancelled hydration does not drop out-of-root tab versions before commit', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-cancel-hydrate-drop-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-cancel-hydrate-drop-')));
   const projectDir = join(root, 'project');
   const dirA = join(projectDir, 'dir-a');
   const outsideDir = join(root, 'outside');
@@ -5578,7 +5578,7 @@ test('cancelled hydration does not drop out-of-root tab versions before commit',
 });
 
 test('reopening an open retargeted symlink during a hold refreshes onto the new target instead of serving stale panes', async (t) => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-retarget-open-hold-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-retarget-open-hold-')));
   const dirA = join(root, 'dir-a');
   const dirB = join(root, 'dir-b');
   mkdirSync(dirA, { recursive: true });
@@ -5654,7 +5654,7 @@ test('reopening an open retargeted symlink during a hold refreshes onto the new 
 });
 
 test('turn-end thumbnail on liveUnkept does not overwrite the newest kept version thumbnail', async () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-unkept-thumb-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-unkept-thumb-')));
   const versionsDir = join(root, 'versions');
   const page = join(root, 'page.html');
   writeFileSync(page, '<h1>Kept A</h1>', 'utf8');
@@ -5730,7 +5730,7 @@ test('turn-end thumbnail on liveUnkept does not overwrite the newest kept versio
 
 test('park-store dispose racing with save mkdir or transient EBUSY on post-write rm leaves no orphaned json', async () => {
   const { mkdir: fsMkdir, rm: fsRm, writeFile: fsWriteFile } = await import('node:fs/promises');
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-park-dispose-race-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-park-dispose-race-')));
   const emptySession = { active: null, counter: 1, cwd: root, history: [], tabs: [] };
 
   // Case A: dispose() fires while save() awaits mkdir -> writeFile must never run.
@@ -5787,7 +5787,7 @@ test('park-store dispose racing with save mkdir or transient EBUSY on post-write
 });
 
 test('replacing an oversized parked file with different oversized content bumps revision and invalidates stale thumbnail', async () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-oversize-b-to-c-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-oversize-b-to-c-')));
   const versionsDir = join(root, 'versions');
   const page = join(root, 'page.html');
   writeFileSync(page, '<h1>Small V1</h1>', 'utf8');
@@ -5861,7 +5861,7 @@ test('replacing an oversized parked file with different oversized content bumps 
 });
 
 test('snapshot write error on hydrate marks liveUnkept so kept v1 still loads its immutable snapshot', async () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-hydrate-enospc-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-hydrate-enospc-')));
   const versionsDir = join(root, 'versions');
   const page = join(root, 'page.html');
   writeFileSync(page, '<h1>Version One</h1>', 'utf8');
@@ -5923,7 +5923,7 @@ test('snapshot write error on hydrate marks liveUnkept so kept v1 still loads it
 test('waking with kept v1 selected after oversized replacement computes restoreAssets without reading oversized live pane', async () => {
   const fsp = (await import('node:fs/promises')).default;
   const { syncBuiltinESMExports } = await import('node:module');
-  const root = realpathSync(mkdtempSync(join(tmpdir(), 'mixdog-vis-hydrate-no-oversize-read-')));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'cactuscode-vis-hydrate-no-oversize-read-')));
   const versionsDir = join(root, 'versions');
   const page = join(root, 'page.html');
   writeFileSync(page, '<h1>V1</h1>', 'utf8');

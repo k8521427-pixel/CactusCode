@@ -123,7 +123,7 @@ export function entryPoints(tree) {
   const add = (set, file) => {
     if (SOURCE.test(file)) set.add(file);
   };
-  for (const dir of ['apps/desktop', 'apps/mobile', 'apps/relay', 'apps/mixdogd-npm', 'scripts', 'bin'])
+  for (const dir of ['apps/desktop', 'apps/mobile', 'apps/relay', 'apps/cactusd-npm', 'scripts', 'bin'])
     walk(join(tree, dir), (f) => add(production, f));
   for (const pkg of safeDirs(join(tree, 'packages'))) walk(join(tree, 'packages', pkg), (f) => add(production, f));
   for (const rel of ['src/skill-script-entry.mjs', 'src/runtime/office/authoring/pptx-script-entry.mjs'])
@@ -247,8 +247,8 @@ function main(argv) {
       if (line.trim() && !line.startsWith('#')) deletes.push(line.trim().replace(/\\/g, '/'));
   }
   const result = check(tree, deletes);
-  // The two shipped pptx skill scripts are kept byte for byte (mixdog-skill-scripts shipped.rs pins their digests) and the
-  // core runs their native versions on the Rust Office engine (mixdogd skill-run installs SkillOfficeEngine), so the Node
+  // The two shipped pptx skill scripts are kept byte for byte (cactuscode-skill-scripts shipped.rs pins their digests) and the
+  // core runs their native versions on the Rust Office engine (cactusd skill-run installs SkillOfficeEngine), so the Node
   // Office engine they import is gone on purpose. They are named, not failed; any other missing import fails.
   const nativeScripts = new Set([
     'src/defaults/skills/pptx/scripts/source-extract.mjs',

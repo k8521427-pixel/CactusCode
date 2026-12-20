@@ -14,7 +14,7 @@ import {
   parseScreenDesktopLine,
 } from './screen-input-host.ts';
 
-/** A mixdog-computer --screen-input stand-in: says `ready`, then answers only when told to. */
+/** A cactuscode-computer --screen-input stand-in: says `ready`, then answers only when told to. */
 function fakeSpawn(greeting = ['ready']) {
   const children = [];
   const spawn = (command, args, options) => {
@@ -47,11 +47,11 @@ function fakeSpawn(greeting = ['ready']) {
 }
 
 test('a command the helper never acknowledges fails at the deadline and the helper is killed', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-screen-host-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-screen-host-'));
   try {
     const fake = fakeSpawn();
     const host = createScreenInputHost({
-      binary: () => 'C:/mixdog/mixdog-computer.exe',
+      binary: () => 'C:/cactuscode/cactuscode-computer.exe',
       spawn: fake.spawn,
       commandTimeoutMs: 20,
     });
@@ -78,11 +78,11 @@ test('a command the helper never acknowledges fails at the deadline and the help
 });
 
 test('an acknowledged command clears its deadline', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-screen-host-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-screen-host-'));
   try {
     const fake = fakeSpawn();
     const host = createScreenInputHost({
-      binary: () => 'C:/mixdog/mixdog-computer.exe',
+      binary: () => 'C:/cactuscode/cactuscode-computer.exe',
       spawn: fake.spawn,
       commandTimeoutMs: 20,
     });
@@ -99,10 +99,10 @@ test('an acknowledged command clears its deadline', async () => {
 });
 
 test('the first desktop and the Windows session are known when start resolves', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-screen-host-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-screen-host-'));
   try {
     const fake = fakeSpawn(['desktop Default 0 0', 'ready 3']);
-    const host = createScreenInputHost({ binary: () => 'C:/mixdog/mixdog-computer.exe', spawn: fake.spawn });
+    const host = createScreenInputHost({ binary: () => 'C:/cactuscode/cactuscode-computer.exe', spawn: fake.spawn });
     assert.equal(screenHostIdentity(host), null);
     await host.start();
     assert.equal(host.session(), 3);
@@ -119,11 +119,11 @@ test('the first desktop and the Windows session are known when start resolves', 
 });
 
 test('kill fails pending commands at once and skips the release-on-quit', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-screen-host-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-screen-host-'));
   try {
     const fake = fakeSpawn();
     const host = createScreenInputHost({
-      binary: () => 'C:/mixdog/mixdog-computer.exe',
+      binary: () => 'C:/cactuscode/cactuscode-computer.exe',
       spawn: fake.spawn,
       commandTimeoutMs: 60_000,
     });
@@ -173,14 +173,14 @@ test('desktop watcher line parses name and the consent / logon flags', () => {
 
 test('the input host is the native helper in its screen-input mode, with its own marker', async () => {
   const fake = fakeSpawn();
-  const host = createScreenInputHost({ binary: () => 'C:/mixdog/mixdog-computer.exe', spawn: fake.spawn, marker: 77 });
+  const host = createScreenInputHost({ binary: () => 'C:/cactuscode/cactuscode-computer.exe', spawn: fake.spawn, marker: 77 });
   await host.start();
   const { command, args, options } = fake.children[0].spawned;
-  assert.equal(command, 'C:/mixdog/mixdog-computer.exe');
+  assert.equal(command, 'C:/cactuscode/cactuscode-computer.exe');
   assert.deepEqual(args, [SCREEN_INPUT_MODE]);
   assert.equal(args[0], '--screen-input');
   assert.equal(options.windowsHide, true);
-  assert.equal(options.env.MIXDOG_SCREEN_INPUT_MARKER, '77');
+  assert.equal(options.env.CACTUSCODE_SCREEN_INPUT_MARKER, '77');
   assert.ok(!/powershell/iu.test(command));
   host.kill();
 });
@@ -216,13 +216,13 @@ function cleanupSpawn() {
 
 test('a killed helper is followed by --abort-cleanup with the same marker, and stop waits for it', async () => {
   const fake = cleanupSpawn();
-  const host = createScreenInputHost({ binary: () => 'C:/m/mixdog-computer.exe', spawn: fake.spawn, marker: 91 });
+  const host = createScreenInputHost({ binary: () => 'C:/m/cactuscode-computer.exe', spawn: fake.spawn, marker: 91 });
   await host.start();
   host.kill();
   await new Promise((resolve) => setTimeout(resolve, 20));
   assert.equal(fake.cleanups.length, 1);
   assert.deepEqual(fake.cleanups[0].spawned.args, ['--abort-cleanup']);
-  assert.equal(fake.cleanups[0].spawned.options.env.MIXDOG_COMPUTER_INPUT_MARKER, '91');
+  assert.equal(fake.cleanups[0].spawned.options.env.CACTUSCODE_COMPUTER_INPUT_MARKER, '91');
   let stopped = false;
   const stopping = host.stop().then(() => (stopped = true));
   await new Promise((resolve) => setTimeout(resolve, 20));
@@ -233,7 +233,7 @@ test('a killed helper is followed by --abort-cleanup with the same marker, and s
 
 test('a second kill of the same helper shares its one cleanup, and kill resolves only after it', async () => {
   const fake = cleanupSpawn();
-  const host = createScreenInputHost({ binary: () => 'C:/m/mixdog-computer.exe', spawn: fake.spawn, marker: 5 });
+  const host = createScreenInputHost({ binary: () => 'C:/m/cactuscode-computer.exe', spawn: fake.spawn, marker: 5 });
   await host.start();
   void host.kill();
   let done = false;
@@ -248,7 +248,7 @@ test('a second kill of the same helper shares its one cleanup, and kill resolves
 test('an unresponsive helper is cleaned up after its kill, and a hung cleanup is cut at its bound', async () => {
   const fake = cleanupSpawn();
   const host = createScreenInputHost({
-    binary: () => 'C:/m/mixdog-computer.exe',
+    binary: () => 'C:/m/cactuscode-computer.exe',
     spawn: fake.spawn,
     commandTimeoutMs: 20,
     abortCleanupTimeoutMs: 30,
@@ -262,7 +262,7 @@ test('an unresponsive helper is cleaned up after its kill, and a hung cleanup is
 });
 
 test('the retired PowerShell host files are swept once at the first start', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-screen-powershell-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-screen-powershell-'));
   try {
     const { writeFileSync, mkdirSync, existsSync } = await import('node:fs');
     writeFileSync(join(dir, 'remote-screen-host-1-abcd.ps1'), 'x');
@@ -283,12 +283,12 @@ test('the retired PowerShell host files are swept once at the first start', asyn
 
 test('a helper that exits without saying it released is cleaned up; one that released is not', async () => {
   const fake = cleanupSpawn();
-  const host = createScreenInputHost({ binary: () => 'C:/m/mixdog-computer.exe', spawn: fake.spawn, marker: 7 });
+  const host = createScreenInputHost({ binary: () => 'C:/m/cactuscode-computer.exe', spawn: fake.spawn, marker: 7 });
   await host.start();
   fake.children[0].emit('exit', 3, null);
   await new Promise((resolve) => setTimeout(resolve, 20));
   assert.equal(fake.cleanups.length, 1, 'a crashed helper gets the abort cleanup');
-  assert.equal(fake.cleanups[0].spawned.options.env.MIXDOG_COMPUTER_INPUT_MARKER, '7');
+  assert.equal(fake.cleanups[0].spawned.options.env.CACTUSCODE_COMPUTER_INPUT_MARKER, '7');
   fake.cleanups[0].emit('exit', 0);
   await new Promise((resolve) => setTimeout(resolve, 5));
   await host.start();
@@ -300,7 +300,7 @@ test('a helper that exits without saying it released is cleaned up; one that rel
 
 test('a restart waits for the cleanup of the helper before it', async () => {
   const fake = cleanupSpawn();
-  const host = createScreenInputHost({ binary: () => 'C:/m/mixdog-computer.exe', spawn: fake.spawn, marker: 8 });
+  const host = createScreenInputHost({ binary: () => 'C:/m/cactuscode-computer.exe', spawn: fake.spawn, marker: 8 });
   await host.start();
   void host.kill();
   await new Promise((resolve) => setTimeout(resolve, 20));

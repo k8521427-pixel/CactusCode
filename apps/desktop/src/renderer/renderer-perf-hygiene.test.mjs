@@ -170,7 +170,7 @@ test('mirrorTextareaBox reads geometry before style writes and caches static com
 
   currentFontSize = '18px';
   await act(async () => {
-    document.documentElement.setAttribute('data-mixdog-theme', 'dark');
+    document.documentElement.setAttribute('data-cactuscode-theme', 'dark');
     await Promise.resolve();
   });
   assert.equal(computedStyleCalls, 3, 'theme attribute change refreshes cached styles');
@@ -720,7 +720,7 @@ test('SettingsView defers non-active tab IPC warmups until idle time after first
 
 test('33-skin.css uses lightweight translucent surface styling without backdrop-filter on user message bubbles', () => {
   const css = fs.readFileSync(path.join(rendererDir, 'desktop', '33-skin.css'), 'utf8');
-  const userBubbleBlocks = [...css.matchAll(/html\[data-mixdog-skin\][^{]*\.message\.user[^{]*\{([^}]*)\}/g)];
+  const userBubbleBlocks = [...css.matchAll(/html\[data-cactuscode-skin\][^{]*\.message\.user[^{]*\{([^}]*)\}/g)];
   assert.ok(userBubbleBlocks.length > 0, 'user message bubble skin rules exist');
   for (const [, body] of userBubbleBlocks) {
     assert.doesNotMatch(body, /(?:-webkit-)?backdrop-filter\s*:/i, 'no backdrop-filter on per-message user bubble');
@@ -729,12 +729,12 @@ test('33-skin.css uses lightweight translucent surface styling without backdrop-
 
 test('33-skin.css: on the phone the message plates and the prompt card take no backdrop blur', () => {
   const css = fs.readFileSync(path.join(rendererDir, 'desktop', '33-skin.css'), 'utf8');
-  const phone = css.match(/:root\[data-mixdog-skin\]\[data-mixdog-mobile-tabs\]\s*\{([^}]*)\}/);
+  const phone = css.match(/:root\[data-cactuscode-skin\]\[data-cactuscode-mobile-tabs\]\s*\{([^}]*)\}/);
   assert.ok(phone, 'phone skin token block exists');
   assert.match(phone[1], /--mx-skin-plate-blur:\s*none;/);
   assert.match(phone[1], /--mx-skin-composer-blur:\s*none;/);
   assert.match(phone[1], /--mx-skin-card:[^;]*max\(var\(--mx-skin-card-amount\),\s*90%\)/, 'phone plate at 90% or more');
-  const desktop = css.match(/html\[data-mixdog-skin\]\s*\{([^}]*)\}/);
+  const desktop = css.match(/html\[data-cactuscode-skin\]\s*\{([^}]*)\}/);
   assert.match(desktop[1], /--mx-skin-plate-blur:\s*blur\(18px\);/, 'desktop plates keep their blur');
   assert.match(desktop[1], /--mx-skin-composer-blur:\s*blur\(18px\) saturate\(1\.2\);/, 'desktop prompt card keeps its blur');
   const blurred = [...css.matchAll(/([^{}]*)\{[^}]*?backdrop-filter:\s*([^;]+);/g)]
@@ -742,7 +742,7 @@ test('33-skin.css: on the phone the message plates and the prompt card take no b
     .filter(({ value }) => /blur\(/.test(value));
   assert.deepEqual(
     blurred.map(({ selector }) => selector),
-    ['html[data-mixdog-skin] .pane-surface-cover'],
+    ['html[data-cactuscode-skin] .pane-surface-cover'],
     'every plate blur goes through the phone-cleared tokens'
   );
 });

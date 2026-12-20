@@ -14,8 +14,8 @@ const key = `${process.platform}-${process.arch}`;
 test('the pptxgenjs authoring entry and the skill scripts pass on the trimmed bundle', {
   timeout: 1_800_000,
 }, async () => {
-  const work = process.env.MIXDOG_BUILD_SCRATCH
-    ? resolve(process.env.MIXDOG_BUILD_SCRATCH, `trimmed-${process.pid}`)
+  const work = process.env.CACTUSCODE_BUILD_SCRATCH
+    ? resolve(process.env.CACTUSCODE_BUILD_SCRATCH, `trimmed-${process.pid}`)
     : makeTempDirSync('trimmed-bundle');
   const payloadDir = join(work, 'payload');
   await buildJsPayload({
@@ -26,7 +26,7 @@ test('the pptxgenjs authoring entry and the skill scripts pass on the trimmed bu
     listPackageFiles: packedFiles,
   });
   const modules = join(payloadDir, 'js', 'pkg', 'node_modules');
-  const packageRoot = join(modules, 'mixdog');
+  const packageRoot = join(modules, 'cactuscode');
   // The payload's `node` is this machine's node.exe under an extensionless name, which Windows cannot run.
   const node = process.platform === 'win32' ? process.execPath : join(payloadDir, 'js', 'node');
 
@@ -71,7 +71,7 @@ test('the pptxgenjs authoring entry and the skill scripts pass on the trimmed bu
     }
   );
   assert.equal(authored.status, 0, `${authored.stdout}\n${authored.stderr}`.slice(-6000));
-  const marker = '\u0000mixdog-pptx-script-answer\u0000';
+  const marker = '\u0000cactuscode-pptx-script-answer\u0000';
   const answerLine = authored.stdout.split('\n').find((line) => line.startsWith(marker));
   assert.ok(answerLine, `no answer line: ${authored.stdout.slice(-3000)}`);
   assert.equal(JSON.parse(answerLine.slice(marker.length)).thrown, undefined, answerLine);

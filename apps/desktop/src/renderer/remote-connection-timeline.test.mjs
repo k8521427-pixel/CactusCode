@@ -4,7 +4,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://relay.mixdog.test/' },
+  jsdom: { url: 'https://relay.cactuscode.test/' },
   expose: ['navigator'],
 });
 
@@ -329,16 +329,16 @@ test('a subscriber that throws keeps no other subscriber from being told', async
 test('a second PC’s remote-host window, whose user agent drops Electron, has no recorder; a touch phone has one', () => {
   // A touch-screen PC: without the remote-window mark the surface counts as a touch device.
   const userAgent =
-    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 MixdogDesktop/1';
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 CactusCodeDesktop/1';
   Object.defineProperty(window.navigator, 'userAgent', { configurable: true, value: userAgent });
   Object.defineProperty(window.navigator, 'maxTouchPoints', { configurable: true, value: 10 });
   window.matchMedia = (query) => ({ matches: query === '(pointer: coarse)' });
-  window.mixdogRemoteWindow = { hostId: 'a', hostName: 'Home PC' };
+  window.cactuscodeRemoteWindow = { hostId: 'a', hostName: 'Home PC' };
   try {
     installConnectionTimeline();
     assert.equal(connectionTimeline(), null, 'nothing is made for the remote-host window');
   } finally {
-    delete window.mixdogRemoteWindow;
+    delete window.cactuscodeRemoteWindow;
   }
   installConnectionTimeline();
   assert.notEqual(connectionTimeline(), null, 'the same touch surface without the window’s mark records');

@@ -94,10 +94,10 @@ export function BrowserPermissionsGroup({ api, active }: { api: PermissionsApi; 
       {policy.sites.length > 0 && (
         <ul className="browser-permission-sites">
           {policy.sites.map((rule: BrowserPermissionSiteRule) => (
-            <li key={`${rule.embedder ?? ''}|${rule.origin}|${rule.permission}`} className="mixdog-settings__row">
-              <div className="mixdog-settings__copy">
-                <span className="mixdog-settings__row-title">{withoutScheme(rule.origin)}</span>
-                <span className="mixdog-settings__row-desc">
+            <li key={`${rule.embedder ?? ''}|${rule.origin}|${rule.permission}`} className="cactuscode-settings__row">
+              <div className="cactuscode-settings__copy">
+                <span className="cactuscode-settings__row-title">{withoutScheme(rule.origin)}</span>
+                <span className="cactuscode-settings__row-desc">
                   {browserPermissionKindLabel(rule.permission)}
                   {rule.embedder ? ` · ${t('embedded in {{site}}', { site: withoutScheme(rule.embedder) })}` : ''}
                 </span>

@@ -20,7 +20,7 @@ i18n.addResourceBundle(
 
 test('turn review shows an agent tag verbatim in every UI language', async (t) => {
   const { dom, restore } = installTestDom(null, { html: '<!doctype html><div id="root"></div>' });
-  dom.window.mixdogDesktop = {};
+  dom.window.cactuscodeDesktop = {};
   await i18n.changeLanguage('ko');
   const root = createRoot(dom.window.document.getElementById('root'));
   t.after(async () => {
@@ -52,7 +52,7 @@ test('turn review shows an agent tag verbatim in every UI language', async (t) =
 test('the files menu and its Delete history dialog read in Korean', async (t) => {
   const { dom, restore } = installTestDom(null, { html: '<!doctype html><div id="root"></div>' });
   const files = [{ path: 'a.ts', status: 'M', additions: 1, deletions: 0 }];
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     setTitleBarDimmed() {},
     invokeCapability: async ({ capability }) => ({
       value:

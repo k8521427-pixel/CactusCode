@@ -1,6 +1,6 @@
 // The renderer's desktop operations as core requests (desktop-operation-route.ts): the exact op and params each
 // converted operation sends, the operations that never leave the process, and the lane. Expectations are written from
-// the Rust params structs (`mixdog-app-protocol-params` `v2/params.rs`) and the spec map (`operations_map.json`), not from the router.
+// the Rust params structs (`cactuscode-app-protocol-params` `v2/params.rs`) and the spec map (`operations_map.json`), not from the router.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
@@ -18,7 +18,7 @@ import {
   routeDesktopOperation,
 } from './desktop-operation-route.ts';
 
-const schemaDir = new URL('../../../../../native/core/crates/mixdog-app-protocol/schema/', import.meta.url);
+const schemaDir = new URL('../../../../../native/core/crates/cactuscode-app-protocol/schema/', import.meta.url);
 const json = (name) => JSON.parse(readFileSync(new URL(name, schemaDir), 'utf8'));
 const operations = json('operations_map.json').inventory.filter((row) => row.list === 'operations');
 const clientMethods = json('client_methods.json');
@@ -947,7 +947,7 @@ test('setConversationNotification answers the stored overrides', async () => {
   );
 });
 
-// Rows as mixdog-remote's `ClientInfo` serializes them into the `remote` section (roster.rs): camelCase, `pendingRemoval` only
+// Rows as cactuscode-remote's `ClientInfo` serializes them into the `remote` section (roster.rs): camelCase, `pendingRemoval` only
 // while an unpair is queued.
 const client = (id, browser, createdAt, extra = {}) => ({
   id,
@@ -965,10 +965,10 @@ const REMOTE = {
   revision: 1,
   value: {
     clients: [
-      client('dev1', 'Mixdog App', 2_000),
+      client('dev1', 'CactusCode App', 2_000),
       client('web', 'Safari', 2_000),
-      client('old', 'Mixdog App', 100),
-      client('gone', 'Mixdog App', 5_000, { pendingRemoval: true }),
+      client('old', 'CactusCode App', 100),
+      client('gone', 'CactusCode App', 5_000, { pendingRemoval: true }),
     ],
   },
 };

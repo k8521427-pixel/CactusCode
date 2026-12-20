@@ -10,18 +10,18 @@ import { TEST_VIRTUAL_MODULES } from './test-virtual-modules.mjs';
 
 // A fixture must never write diagnostic history into the signed-in app's store.
 // Each test process owns its directory, including when the caller set a live path.
-const TEST_DATA_PREFIX = 'mixdog-desktop-tests-';
+const TEST_DATA_PREFIX = 'cactuscode-desktop-tests-';
 // Under run-node-tests, tmpdir() is a fresh per-run scratch dir already pruned by the parent.
-if (process.env.MIXDOG_TEST_FRESH_TMP !== '1') pruneStaleTempDirs([TEST_DATA_PREFIX]);
+if (process.env.CACTUSCODE_TEST_FRESH_TMP !== '1') pruneStaleTempDirs([TEST_DATA_PREFIX]);
 const testDataDir = mkdtempSync(join(tmpdir(), TEST_DATA_PREFIX));
-process.env.MIXDOG_DATA_DIR = testDataDir;
+process.env.CACTUSCODE_DATA_DIR = testDataDir;
 // One directory per test process; without this every run left one behind.
 process.on('exit', () => removeTempDirSync(testDataDir));
 
 // React exports `act` only from its development build.
 process.env.NODE_ENV = 'development';
 // Node 22's navigator.language reports the OS locale, which would switch the renderer's i18n.
-process.env.MIXDOG_UI_LANGUAGE ||= 'en';
+process.env.CACTUSCODE_UI_LANGUAGE ||= 'en';
 // Shared modules outside this package resolve `react` from the root node_modules; a second React copy gives
 // their hooks a null dispatcher, so every react/react-dom specifier is pinned to this package's copy.
 const reactRequire = createRequire(import.meta.url);

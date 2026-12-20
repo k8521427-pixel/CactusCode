@@ -100,7 +100,7 @@ export function useAppSettingsRouter({
         return;
       }
       if (!desktopFeatureEnabled('settings')) return;
-      (window as unknown as Record<string, unknown>).__mixdogSettingsOpenAt = performance.now();
+      (window as unknown as Record<string, unknown>).__cactuscodeSettingsOpenAt = performance.now();
       void loadSettingsViewModule().catch(() => undefined);
       setCommandSurface(null);
       setSettingsSection(section === 'memory' ? 'memory-enabled' : section);
@@ -125,7 +125,7 @@ export function useAppSettingsRouter({
   // Only a session this window shows may navigate it or claim a request.
   const subscribeSessionLanes = useCallback<SetupLaneSource>(
     (listener) =>
-      window.mixdogDesktop.subscribeSessionState?.((update) => {
+      window.cactuscodeDesktop.subscribeSessionState?.((update) => {
         if (defaultSessionLaneStore.subscribedSessionIds().includes(update.sessionId)) listener(update);
       }) ?? (() => {}),
     []
@@ -139,10 +139,10 @@ export function useAppSettingsRouter({
     subscribeSessionLanes,
   });
 
-  useSetupDesktopRequest(setupUiRequest, sessionId, window.mixdogDesktop, subscribeSessionLanes);
+  useSetupDesktopRequest(setupUiRequest, sessionId, window.cactuscodeDesktop, subscribeSessionLanes);
   useSetupChangeAnnouncer(setupChanged, sessionId, subscribeSessionLanes);
-  useProviderModelsSync(window.mixdogDesktop);
-  useSettingsChangeSync(window.mixdogDesktop);
+  useProviderModelsSync(window.cactuscodeDesktop);
+  useSettingsChangeSync(window.cactuscodeDesktop);
 
   return {
     openSettings,

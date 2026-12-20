@@ -142,7 +142,7 @@ test('fill respects readonly, disabled and disabled fieldset in AX and fallback 
     for (const input of dom.window.document.querySelectorAll('input')) {
       input.scrollIntoView = () => {};
       for (const ax of [true, false]) {
-        dom.window.__mixdogAgentSnapshot = { refs: new Map([['ref', input]]) };
+        dom.window.__cactuscodeAgentSnapshot = { refs: new Map([['ref', input]]) };
         const refs = createBrowserRefActions({
           callAccessibilityRef: async (_guest, _ref, source, args) =>
             ax

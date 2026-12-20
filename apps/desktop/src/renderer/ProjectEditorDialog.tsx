@@ -383,7 +383,7 @@ function ProjectUndoSnapshotsSection({
 /** Project / common-memory editor dialog. Owns its state and is opened by path. */
 export const ProjectEditorDialog = forwardRef<ProjectEditorDialogHandle, ProjectEditorDialogProps>(
   function ProjectEditorDialog(
-    { active = true, projects, onRename, onRemove, onMemoryControl, connectorApi = window.mixdogDesktop },
+    { active = true, projects, onRename, onRemove, onMemoryControl, connectorApi = window.cactuscodeDesktop },
     ref
   ) {
     // Common and project memory share one editor and one injection store.
@@ -721,7 +721,7 @@ export const ProjectEditorDialog = forwardRef<ProjectEditorDialogHandle, Project
         {editTarget.path !== null && (
           <ProjectUndoSnapshotsSection
             key={`${editTarget.openId}:${editTarget.path}`}
-            api={window.mixdogDesktop}
+            api={window.cactuscodeDesktop}
             projectPath={editTarget.path}
             active={active}
           />

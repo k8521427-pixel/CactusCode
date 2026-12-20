@@ -8,7 +8,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body><div id="root"></div></body></html>',
-  jsdom: { url: 'https://mixdog.test/', pretendToBeVisual: true },
+  jsdom: { url: 'https://cactuscode.test/', pretendToBeVisual: true },
   expose: ['Element', 'HTMLElement', 'Node', 'Event', 'CustomEvent', 'MutationObserver', 'navigator'],
 });
 window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
@@ -19,7 +19,7 @@ const { DockHeaderRow } = await import('./pane-dock-chrome.tsx');
 
 function setup(t) {
   const reports = [];
-  window.mixdogDesktop = { reportScreenSessions: (ids) => reports.push(ids) };
+  window.cactuscodeDesktop = { reportScreenSessions: (ids) => reports.push(ids) };
   const host = document.getElementById('root');
   const root = createRoot(host);
   t.after(async () => {

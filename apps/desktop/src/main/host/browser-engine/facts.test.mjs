@@ -134,8 +134,8 @@ test('the host console entries and refusals join the event stream while the lane
   state.for(guest).console.recordInternal('child frame unreachable');
   state.recordRefusedRequest(guest, 'https://x.example/', 'policy');
   assert.deepEqual(log, [
-    { push: 'Mixdog.internalConsole', pageId: 'p1' },
-    { push: 'Mixdog.requestRefused', pageId: 'p1' },
+    { push: 'CactusCode.internalConsole', pageId: 'p1' },
+    { push: 'CactusCode.requestRefused', pageId: 'p1' },
   ]);
 });
 

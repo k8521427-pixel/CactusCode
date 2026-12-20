@@ -1,5 +1,5 @@
 // The relay web app's half of native push (iOS APNs / Android FCM) inside the
-// Mixdog phone app (apps/mobile). The native shell owns the OS token and a
+// CactusCode phone app (apps/mobile). The native shell owns the OS token and a
 // per-install P-256 key pair (private key stays in the keystore/keychain); this
 // module reads both through the shell's small host object (shared/native-app)
 // and hands `{ platform, token, publicKey }` to the desktop over the existing
@@ -16,7 +16,7 @@
 import {
   NATIVE_PUSH_EVENT,
   nativeAppInfo,
-  type MixdogNativeInfo,
+  type CactusCodeNativeInfo,
   type NativeNotificationAction,
   type NativePushState,
 } from '../shared/native-app';
@@ -31,7 +31,7 @@ interface NativePushRegistration {
   sandbox?: boolean;
 }
 
-/** `window.mixdogRemoteNativePush`, published by the remote shim. */
+/** `window.cactuscodeRemoteNativePush`, published by the remote shim. */
 interface NativePushHost {
   /** The CURRENT host advertised `nativePush: 1`; re-read per use because a
    *  reconnect may land on another host. */
@@ -45,7 +45,7 @@ interface NativePushHost {
   answerApproval?(sessionId: string, approvalId: string, action: 'allow' | 'deny'): Promise<unknown>;
 }
 
-export const REMOTE_NATIVE_PUSH_GLOBAL = 'mixdogRemoteNativePush';
+export const REMOTE_NATIVE_PUSH_GLOBAL = 'cactuscodeRemoteNativePush';
 
 export function createNativePushHost(
   ctx: Pick<RemoteShimContext, 'peerNativePush' | 'call'> & Partial<Pick<RemoteShimContext, 'deviceId'>>
@@ -67,8 +67,8 @@ export function createNativePushHost(
   };
 }
 
-type NativeDeps = { native?: MixdogNativeInfo | null };
-const nativeOf = (deps: NativeDeps): MixdogNativeInfo | null =>
+type NativeDeps = { native?: CactusCodeNativeInfo | null };
+const nativeOf = (deps: NativeDeps): CactusCodeNativeInfo | null =>
   deps.native === undefined ? nativeAppInfo() : deps.native;
 
 function currentHost(): NativePushHost | undefined {
@@ -244,7 +244,7 @@ export async function drainNativeNotificationActions(
 /** Shells without peek/ack remove each action as they hand it over, so this is
  *  the only delivery it will ever get. */
 async function drainLegacyActions(
-  native: MixdogNativeInfo,
+  native: CactusCodeNativeInfo,
   host: NativePushHost | undefined,
   retryDelayMs: number
 ): Promise<number> {

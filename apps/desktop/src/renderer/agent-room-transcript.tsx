@@ -93,7 +93,7 @@ function ContinueButton({ blocked = false }: { blocked?: boolean }) {
       disabled={!roomId || pending || blocked || room?.running === true}
       onClick={() => {
         setPending(true);
-        void Promise.resolve(window.mixdogDesktop?.agentRoomAction?.('continue', [roomId]))
+        void Promise.resolve(window.cactuscodeDesktop?.agentRoomAction?.('continue', [roomId]))
           .catch((error) => showLocalizedErrorToast(error))
           .finally(() => setPending(false));
       }}

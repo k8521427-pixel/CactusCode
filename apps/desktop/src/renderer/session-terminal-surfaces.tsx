@@ -318,7 +318,7 @@ const SHELL_PREFETCH_DELAY_MS = 2_000;
 /** A shown terminal asks for the detected shells, so its shell picker opens on a ready list; no terminal, no probe. */
 function usePrefetchShellProfiles(): void {
   useEffect(() => {
-    if (cachedShellProfiles() || !window.mixdogDesktop?.termProfiles) return undefined;
+    if (cachedShellProfiles() || !window.cactuscodeDesktop?.termProfiles) return undefined;
     const timer = window.setTimeout(() => void loadShellProfiles(), SHELL_PREFETCH_DELAY_MS);
     return () => window.clearTimeout(timer);
   }, []);

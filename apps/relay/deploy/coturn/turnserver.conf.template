@@ -1,5 +1,5 @@
-# Mixdog STUN/TURN (coturn). provision-coturn.sh renders this into
-# /etc/mixdog-coturn/turnserver.conf (root:turnserver, 0640); @NAME@ markers are
+# CactusCode STUN/TURN (coturn). provision-coturn.sh renders this into
+# /etc/cactuscode-coturn/turnserver.conf (root:turnserver, 0640); @NAME@ markers are
 # filled there. The rendered file holds the shared secret and is never committed.
 #
 # Every option below exists in coturn 4.5.2 (Ubuntu 22.04) and in current
@@ -10,8 +10,8 @@
 # `listening-port`, `tls-listening-port`). Port 443 stays with the relay.
 listening-port=@TURN_PORT@
 tls-listening-port=@TURN_TLS_PORT@
-cert=/etc/mixdog-coturn/tls/fullchain.pem
-pkey=/etc/mixdog-coturn/tls/privkey.pem
+cert=/etc/cactuscode-coturn/tls/fullchain.pem
+pkey=/etc/cactuscode-coturn/tls/privkey.pem
 
 # --- relay port range --------------------------------------------------------
 # coturn's default UDP relay range (turnserver.conf `min-port`/`max-port`),
@@ -50,7 +50,7 @@ no-multicast-peers
 # the public address must stay a valid peer. But coturn's allowed-peer-ip /
 # denied-peer-ip are "ip addresses or ranges of ip addresses" (turnserver.conf)
 # with no port, so they cannot say "only the relay ports". That scoping is the
-# egress policy mixdog-coturn-egress.service installs (egress.nft.template):
+# egress policy cactuscode-coturn-egress.service installs (egress.nft.template):
 # the turnserver account may send to a local address only on the relay UDP
 # range above.
 # Loopback peers are refused explicitly (older releases allowed them by
@@ -85,8 +85,8 @@ no-cli
 no-software-attribute
 
 # --- runtime paths (writable via the unit's RuntimeDirectory/StateDirectory) --
-pidfile=/run/mixdog-coturn/turnserver.pid
-userdb=/var/lib/mixdog-coturn/turndb
+pidfile=/run/cactuscode-coturn/turnserver.pid
+userdb=/var/lib/cactuscode-coturn/turndb
 log-file=stdout
 simple-log
 

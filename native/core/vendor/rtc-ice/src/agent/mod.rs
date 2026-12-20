@@ -757,7 +757,7 @@ impl Agent {
         &self.remote_candidates
     }
 
-    /// mixdog: takes back a local candidate whose transport is gone (a relayed address whose
+    /// cactuscode: takes back a local candidate whose transport is gone (a relayed address whose
     /// allocation was lost), with every pair on it. Returns whether the candidate was known.
     ///
     /// A selected pair on it is deselected at once rather than left to run out its consent: the

@@ -9,7 +9,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 test('a resumed session re-requests no Studio thumbnail and probes nothing; a new session makes every URL again', async (t) => {
   const view = installTestDom(t, { rootId: 'root' });
-  view.window.mixdogRemoteServer = 'https://relay.test';
+  view.window.cactuscodeRemoteServer = 'https://relay.test';
   const probes = [];
   const realFetch = globalThis.fetch;
   globalThis.fetch = async (url) => {

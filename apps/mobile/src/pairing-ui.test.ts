@@ -38,7 +38,7 @@ test('every preview state renders the real logo, a title, a subtitle slot and at
     const visual = root.querySelector('.mxp-vis');
     assert.ok(visual, `${state}: visual slot`);
     assert.equal(root.querySelector('.mxp-ring, svg'), null, 'nothing decorative under the subtitle or in buttons');
-    assert.equal(visual.querySelector('img.mxp-logo')?.getAttribute('src'), './mixdog-logo-titanium.svg', state);
+    assert.equal(visual.querySelector('img.mxp-logo')?.getAttribute('src'), './cactuscode-logo-titanium.svg', state);
     assert.equal(visual.querySelector('.mxp-ring'), null, `${state}: no ring`);
     assert.equal(
       Boolean(root.querySelector('.mxp-extra .mxp-wait .mxp-spinner')),
@@ -55,7 +55,7 @@ test('every preview state renders the real logo, a title, a subtitle slot and at
 test('start: v4 copy, QR primary + keypad secondary, text-only buttons, no saved-PC list or link', () => {
   const empty = paint('start-empty');
   assert.equal(empty.querySelector('.mxp-title')?.textContent, 'PC에 연결');
-  assert.equal(empty.querySelector('.mxp-sub')?.textContent, 'PC의 Mixdog에서 설정 > 연결 > 휴대폰으로 이동하세요.');
+  assert.equal(empty.querySelector('.mxp-sub')?.textContent, 'PC의 CactusCode에서 설정 > 연결 > 휴대폰으로 이동하세요.');
   const buttons = [...empty.querySelectorAll<HTMLButtonElement>('.mxp-actions button')];
   assert.deepEqual(
     buttons.map((b) => [b.textContent, b.classList.contains('sec'), Boolean(b.querySelector('svg'))]),

@@ -13,7 +13,7 @@ const bash =
 
 test('install-nextest creates a fresh Cargo bin on macOS and only extracts a verified download', (t) => {
   const install = (download, installed) => {
-    const cwd = mkdtempSync(join(tmpdir(), 'mixdog-nextest-'));
+    const cwd = mkdtempSync(join(tmpdir(), 'cactuscode-nextest-'));
     t.after(() => rmSync(cwd, { recursive: true, force: true }));
     if (installed !== undefined) {
       mkdirSync(join(cwd, 'cargo home', 'bin'), { recursive: true });

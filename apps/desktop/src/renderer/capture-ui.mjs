@@ -14,10 +14,10 @@ import { killProcessTreesSync, spawnTreeKill } from '../../../../src/runtime/age
 
 const here = dirname(fileURLToPath(import.meta.url));
 const captureEntry = join(here, '../../out/main/capture-window.js');
-const windowOutput = join(here, '../../artifacts/mixdog-desktop-window-1113x687.png');
+const windowOutput = join(here, '../../artifacts/cactuscode-desktop-window-1113x687.png');
 const metadataOutput = windowOutput.replace(/\.png$/i, '.json');
 const errorOutput = `${windowOutput}.error.txt`;
-const timeoutMs = Number.parseInt(process.env.MIXDOG_CAPTURE_TIMEOUT_MS || '30000', 10);
+const timeoutMs = Number.parseInt(process.env.CACTUSCODE_CAPTURE_TIMEOUT_MS || '30000', 10);
 const captureOwnerFile = 'capture-owner.json';
 const captureHeartbeatMs = 5_000;
 const legacyCaptureStaleMs = 15 * 60 * 1000;
@@ -31,7 +31,7 @@ function pathIsInside(root, candidate) {
 
 function capturePostmasterPid(userDataRoot) {
   try {
-    const raw = readFileSync(join(userDataRoot, 'mixdog-home', 'data', 'pgdata', 'postmaster.pid'), 'utf8');
+    const raw = readFileSync(join(userDataRoot, 'cactuscode-home', 'data', 'pgdata', 'postmaster.pid'), 'utf8');
     const pid = Number.parseInt(raw.split(/\r?\n/, 1)[0], 10);
     return Number.isInteger(pid) && pid > 0 ? pid : null;
   } catch {
@@ -40,7 +40,7 @@ function capturePostmasterPid(userDataRoot) {
 }
 
 function capturePgCtl(userDataRoot) {
-  const runtimeBase = join(userDataRoot, 'mixdog-home', 'data', 'runtime');
+  const runtimeBase = join(userDataRoot, 'cactuscode-home', 'data', 'runtime');
   const executable = process.platform === 'win32' ? 'pg_ctl.exe' : 'pg_ctl';
   const candidates = [];
   try {
@@ -87,7 +87,7 @@ function stopCapturePostgresSync(userDataRoot) {
   const provenAt = Date.now();
   const pid = capturePostmasterPid(userDataRoot);
   if (!pid) return false;
-  const pgdata = join(userDataRoot, 'mixdog-home', 'data', 'pgdata');
+  const pgdata = join(userDataRoot, 'cactuscode-home', 'data', 'pgdata');
   const pgctl = capturePgCtl(userDataRoot);
   if (pgctl) {
     try {
@@ -128,7 +128,7 @@ async function sweepStaleCaptureProfiles(now = Date.now()) {
   }
   await Promise.all(
     entries.map(async (entry) => {
-      if (!entry.isDirectory() || !entry.name.startsWith('mixdog-capture-')) return;
+      if (!entry.isDirectory() || !entry.name.startsWith('cactuscode-capture-')) return;
       const profile = join(tmpdir(), entry.name);
       let owner = null;
       let ageMs = 0;
@@ -158,7 +158,7 @@ async function sweepStaleCaptureProfiles(now = Date.now()) {
 }
 
 await sweepStaleCaptureProfiles();
-const userData = await mkdtemp(join(tmpdir(), `mixdog-capture-${process.pid}-`));
+const userData = await mkdtemp(join(tmpdir(), `cactuscode-capture-${process.pid}-`));
 const ownerPath = join(userData, captureOwnerFile);
 const writeOwnerHeartbeat = () =>
   writeFile(ownerPath, `${JSON.stringify({ pid: process.pid, startedAt: new Date().toISOString() })}\n`, 'utf8').catch(
@@ -190,12 +190,12 @@ const hardExitWatchdog = setTimeout(() => {
   process.exit(3);
 }, timeoutMs + 30_000);
 if (typeof hardExitWatchdog.unref === 'function') hardExitWatchdog.unref();
-const isolatedHome = join(userData, 'mixdog-home');
-const isolatedRuntimeRoot = join(userData, 'mixdog-runtime');
+const isolatedHome = join(userData, 'cactuscode-home');
+const isolatedRuntimeRoot = join(userData, 'cactuscode-runtime');
 const captureId = randomUUID();
 await mkdir(join(isolatedHome, 'data'), { recursive: true });
 await writeFile(
-  join(isolatedHome, 'data', 'mixdog-config.json'),
+  join(isolatedHome, 'data', 'cactuscode-config.json'),
   `${JSON.stringify({ agent: { onboarding: { completed: true } } })}\n`,
   'utf8'
 );
@@ -205,13 +205,13 @@ await rm(metadataOutput, { force: true });
 await rm(errorOutput, { force: true });
 await stat(captureEntry);
 const captureCoreBinary = await (async () => {
-  const named = String(process.env.MIXDOGD_BIN || '').trim();
+  const named = String(process.env.CACTUSD_BIN || '').trim();
   if (!named) {
-    throw new Error('The capture needs MIXDOGD_BIN to name the built mixdogd (the capture window is a client of it).');
+    throw new Error('The capture needs CACTUSD_BIN to name the built cactusd (the capture window is a client of it).');
   }
   if (!/[\\/]/.test(named)) return named;
   const absolute = resolve(named);
-  if (!existsSync(absolute)) throw new Error(`MIXDOGD_BIN names a file that does not exist: ${absolute}`);
+  if (!existsSync(absolute)) throw new Error(`CACTUSD_BIN names a file that does not exist: ${absolute}`);
   const staged = await prepareCore({
     coreExe: absolute,
     desktopDir: DESKTOP_DIR,
@@ -251,11 +251,11 @@ try {
     const child = spawn(electronPath, [captureEntry, windowOutput, captureId], {
       env: {
         ...process.env,
-        MIXDOGD_BIN: captureCoreBinary,
-        MIXDOG_CAPTURE_USER_DATA: userData,
-        MIXDOG_HOME: isolatedHome,
-        MIXDOG_DATA_DIR: join(isolatedHome, 'data'),
-        MIXDOG_RUNTIME_ROOT: isolatedRuntimeRoot,
+        CACTUSD_BIN: captureCoreBinary,
+        CACTUSCODE_CAPTURE_USER_DATA: userData,
+        CACTUSCODE_HOME: isolatedHome,
+        CACTUSCODE_DATA_DIR: join(isolatedHome, 'data'),
+        CACTUSCODE_RUNTIME_ROOT: isolatedRuntimeRoot,
       },
       stdio: ['ignore', 'pipe', 'pipe'],
       windowsHide: false,
@@ -337,7 +337,7 @@ try {
   assert.deepEqual(metadata.captureEnvironment, {
     rendererAssets: 'built',
     packaged: false,
-    host: 'mixdogd',
+    host: 'cactusd',
     sessionMode: 'empty-session',
   });
   assert.deepEqual(metadata.sourceDimensions, { width: 1113, height: 687 });

@@ -1,4 +1,4 @@
-// The host adapter's own calls over a scripted `mixdogd` (remote-chat-host.ts): the three start calls (a blank snapshot, no thread),
+// The host adapter's own calls over a scripted `cactusd` (remote-chat-host.ts): the three start calls (a blank snapshot, no thread),
 // the remote-session fields every snapshot carries, transcript paging, the stale-view refusal, and the refusal texts.
 // Inputs and the scripted core replies are inline; each expectation follows the rule in remote-chat-host.ts.
 import assert from 'node:assert/strict';
@@ -19,7 +19,7 @@ const rpcError = (reason, extra = {}) =>
   });
 const domainError = (code, message) => rpcError('domainError', { ...(code ? { code } : {}), message });
 
-/** A Node transcript row as the item mixdogd holds it (the inverse of `rowOf` for the plain rows of these recordings). */
+/** A Node transcript row as the item cactusd holds it (the inverse of `rowOf` for the plain rows of these recordings). */
 const itemOf = (row) =>
   row.kind === 'user'
     ? {

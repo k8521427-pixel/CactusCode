@@ -135,7 +135,7 @@
 /* Usage dialog (/usage, ℹ️ in the usage flyout): what was SPENT and what is
    LEFT. Eight numeric columns need more room than the quota table, and the
    provider rows expand in place into their models. */
-.mixdog-settings-layer:has(> .command-surface[data-surface="stats"]) {
+.cactuscode-settings-layer:has(> .command-surface[data-surface="stats"]) {
   /* The layer's insets on every window size: the caption bar above stays
      clear and the margin below never closes. */
   padding-block: var(--settings-layer-safe-top) var(--settings-layer-safe-bottom);
@@ -149,7 +149,7 @@
   max-height: 100%;
   grid-template-rows: minmax(0, 1fr);
 }
-.command-surface[data-surface="stats"] .mixdog-settings__panel {
+.command-surface[data-surface="stats"] .cactuscode-settings__panel {
   max-height: 100%;
   /* Keep the lower inset outside the scroller, even with every model open. */
   padding-bottom: 24px;
@@ -159,7 +159,7 @@
    never overflowed its own box and never produced a scrollbar, while the body
    clipped whatever ran past the dialog. On a short viewport that silently ate
    the provider table. */
-.command-surface[data-surface="stats"] .mixdog-settings__body {
+.command-surface[data-surface="stats"] .cactuscode-settings__body {
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
@@ -264,29 +264,29 @@
 }
 /* Beside a leading control the period ends the row, so the editor hangs from
    the stepper's end edge and opens inward. */
-html:not([data-mixdog-mobile-tabs]) .stats-period[data-merged] {
+html:not([data-cactuscode-mobile-tabs]) .stats-period[data-merged] {
   position: relative;
 }
-html:not([data-mixdog-mobile-tabs]) .stats-period[data-merged] .stats-custom {
+html:not([data-cactuscode-mobile-tabs]) .stats-period[data-merged] .stats-custom {
   position: static;
 }
-html:not([data-mixdog-mobile-tabs]) .stats-period[data-merged] .stats-custom-range {
+html:not([data-cactuscode-mobile-tabs]) .stats-period[data-merged] .stats-custom-range {
   inset-inline: auto 0;
 }
 /* Phone: the finger-sized calendar is wider than the dropdown, so the editor
    hangs off the whole controls row instead and spans it edge to edge. */
-html[data-mixdog-mobile-tabs] .stats-controls {
+html[data-cactuscode-mobile-tabs] .stats-controls {
   position: relative;
 }
-html[data-mixdog-mobile-tabs] .stats-custom {
+html[data-cactuscode-mobile-tabs] .stats-custom {
   position: static;
 }
-html[data-mixdog-mobile-tabs] .stats-custom-range {
+html[data-cactuscode-mobile-tabs] .stats-custom-range {
   inset-inline: 0;
   width: auto;
   justify-items: center;
 }
-html[data-mixdog-mobile-tabs] .stats-custom-range > button {
+html[data-cactuscode-mobile-tabs] .stats-custom-range > button {
   height: var(--mx-touch-min);
 }
 /* Summary figures: one framed card each, every card in the grid one height so
@@ -742,7 +742,7 @@ html[data-mixdog-mobile-tabs] .stats-custom-range > button {
   background: transparent;
   cursor: pointer;
 }
-html[data-mixdog-mobile-tabs] .stats-trend-detail-heading button {
+html[data-cactuscode-mobile-tabs] .stats-trend-detail-heading button {
   width: var(--mx-touch, 44px);
   height: var(--mx-touch, 44px);
 }
@@ -841,7 +841,7 @@ html[data-mixdog-mobile-tabs] .stats-trend-detail-heading button {
 .stats-surface :is([data-usage-provider="opencode-go"], [data-usage-provider="opencode-go-oauth"]) {
   --stats-provider-color: var(--mx-chart-green);
 }
-.stats-surface [data-usage-provider="mixdog-local"] {
+.stats-surface [data-usage-provider="cactuscode-local"] {
   --stats-provider-color: var(--mx-chart-grey);
 }
 .stats-surface [data-usage-provider="openrouter"] {
@@ -911,7 +911,7 @@ html[data-mixdog-mobile-tabs] .stats-trend-detail-heading button {
 /* In the usage dialog the surface and its table claim the full body height
    from the first frame: rows arriving (or none at all) never resize the table
    and shift the layout; more rows than fit scroll the body. */
-.command-surface[data-surface="stats"] .mixdog-settings__body > .pane-surface-gate > .pane-surface-gate-content,
+.command-surface[data-surface="stats"] .cactuscode-settings__body > .pane-surface-gate > .pane-surface-gate-content,
 .command-surface[data-surface="stats"] .command-surface-content {
   display: flex;
   flex-direction: column;
@@ -1034,10 +1034,10 @@ html[data-mixdog-mobile-tabs] .stats-trend-detail-heading button {
 /* Usage dialog header: its two questions are tabs standing in for the title
    (the heading stays for assistive technology), and the header shares the
    body's left edge. */
-.command-surface[data-surface="stats"] .mixdog-settings__header {
+.command-surface[data-surface="stats"] .cactuscode-settings__header {
   padding-left: 20px;
 }
-.mixdog-settings__header h1.sr-only {
+.cactuscode-settings__header h1.sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -1107,7 +1107,7 @@ html[data-mixdog-mobile-tabs] .stats-trend-detail-heading button {
 }
 /* A light picture-colour plate sits close to the warning ink, and the card's
    raised fill took it under 4.5:1: a tenth of the plate's own ink holds it. */
-:root[data-mixdog-skin] .stats-card:is([data-tone="warning"], [data-tone="danger"]) em {
+:root[data-cactuscode-skin] .stats-card:is([data-tone="warning"], [data-tone="danger"]) em {
   color: color-mix(in srgb, var(--mx-warning) 90%, var(--mx-text));
 }
 
@@ -1567,7 +1567,7 @@ button.quota-chart-slot[aria-expanded="true"] {
   overflow-wrap: anywhere;
 }
 @media (max-width: 680px) {
-  .command-surface[data-surface="stats"] .mixdog-settings__body {
+  .command-surface[data-surface="stats"] .cactuscode-settings__body {
     padding: 10px;
   }
   .stats-controls {
@@ -1595,7 +1595,7 @@ button.quota-chart-slot[aria-expanded="true"] {
     width: 100%;
     max-width: 0;
   }
-  /* Only a model name truncates; a plain label (Outside Mixdog) wraps. */
+  /* Only a model name truncates; a plain label (Outside CactusCode) wraps. */
   .stats-model-cell[data-expanded] {
     white-space: nowrap;
   }
@@ -1972,7 +1972,7 @@ button.quota-chart-slot[aria-expanded="true"] {
   --mx-syntax-variable: var(--mx-tone-dark-syntax-variable);
   --mx-syntax-meta: var(--mx-tone-dark-syntax-meta);
 }
-:root[data-mixdog-theme="light"] {
+:root[data-cactuscode-theme="light"] {
   --mx-syntax-comment: var(--mx-tone-light-syntax-comment);
   --mx-syntax-keyword: var(--mx-tone-light-syntax-keyword);
   --mx-syntax-control: var(--mx-tone-light-syntax-control);
@@ -2210,6 +2210,6 @@ button.quota-chart-slot[aria-expanded="true"] {
    (#cbcb41 json/js) and 2.1:1 (#8dc149 sh/cs) on paper — invisible. Darkening
    the SAME hue keeps the language identity while clearing the 3:1 floor for
    non-text glyphs, instead of flattening the icons to one grey. */
-:root[data-mixdog-theme="light"] .seti-icon {
+:root[data-cactuscode-theme="light"] .seti-icon {
   color: color-mix(in srgb, var(--seti-color, var(--mx-icon-muted)) 65%, #000);
 }

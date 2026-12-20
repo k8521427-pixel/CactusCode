@@ -25,7 +25,7 @@ const HARNESS = `
   import { useStreamingTail, useTranscriptRows } from './use-conversation-rows';
   import { useTranscriptFollow } from './use-transcript-follow';
 
-  window.mixdogDesktop = {};
+  window.cactuscodeDesktop = {};
   const store = createSessionLaneStore();
   const root = createRoot(document.getElementById('root'));
   const noop = () => {};
@@ -190,7 +190,7 @@ const HARNESS = `
   };
   window.waitForMetricsRun = async () => {
     for (let tick = 0; tick < 200; tick += 1) {
-      const raw = window.__mixdogStreamMetrics.raw();
+      const raw = window.__cactuscodeStreamMetrics.raw();
       if (raw && raw.endedAt > 0) return true;
       await wait(50);
     }
@@ -259,7 +259,7 @@ async function streamOnce(browser, assets, { shrinkAtMs, seed = STREAM_SEED } = 
     await page.evaluate(VIRTUAL_CLOCK);
     await page.evaluate(() => {
       // The stream metrics run behind the scroll-diagnostics flag.
-      window.__mixdogTranscriptScroll = true;
+      window.__cactuscodeTranscriptScroll = true;
     });
     await page.addStyleTag({ content: assets.css });
     await page.addStyleTag({ content: '#root { position: fixed; inset: 0; display: flex; container-type: size; }' });
@@ -285,16 +285,16 @@ async function streamOnce(browser, assets, { shrinkAtMs, seed = STREAM_SEED } = 
       true,
       `the metrics run ended: ${JSON.stringify(
         await page.evaluate(() => {
-          const run = window.__mixdogStreamMetrics.raw();
+          const run = window.__cactuscodeStreamMetrics.raw();
           return run && { ...run, frames: run.frames.length, ipc: run.ipc.length, commits: run.commits.length };
         })
       )}`
     );
     const raw = await page.evaluate(() => {
-      const run = window.__mixdogStreamMetrics.raw();
+      const run = window.__cactuscodeStreamMetrics.raw();
       return { frames: run.frames, shrinks: run.shrinks, shrinkPx: run.shrinkPx };
     });
-    const summary = await page.evaluate(() => window.__mixdogStreamMetrics.summary());
+    const summary = await page.evaluate(() => window.__cactuscodeStreamMetrics.summary());
     assert.deepEqual(errors, []);
     return { stream, raw, summary, quiet };
   } finally {

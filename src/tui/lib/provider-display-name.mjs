@@ -22,7 +22,7 @@ const PROVIDER_DISPLAY_NAMES = new Map([
   ['opencode-go-oauth', 'OpenCode Go OAuth'],
   ['openrouter', 'OpenRouter'],
   ['stepfun', 'StepFun'],
-  ['mixdog-local', 'Local Provider'],
+  ['cactuscode-local', 'Local Provider'],
   ['default', 'Default'],
 ]);
 

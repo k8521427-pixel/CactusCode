@@ -31,7 +31,7 @@ import {
 
 const { dom } = installTestDom(null, {
   html: '<html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['sessionStorage', 'navigator'],
 });
 // The persistence tests below describe the desktop window; a phone browser
@@ -45,7 +45,7 @@ const desktopWindow = new Proxy(browserWindow, {
   },
 });
 globalThis.window = desktopWindow;
-window.mixdogDesktop = { rendererDiagnostic() {} };
+window.cactuscodeDesktop = { rendererDiagnostic() {} };
 dom.window.HTMLElement.prototype.attachEvent ??= () => {};
 dom.window.HTMLElement.prototype.detachEvent ??= () => {};
 
@@ -565,7 +565,7 @@ test('a failed storage write forgets the stored queue instead of resurrecting it
     assert.equal((await reload('stored')).visualizeFeedbackFor('s1').pins.length, 1, 'the first write landed');
     setVisualizeChoice('s2', choice(), true);
     removeVisualizePin('s1', pin.id);
-    assert.equal(sessionStorage.getItem('mixdog:visualize-feedback:v1'), null);
+    assert.equal(sessionStorage.getItem('cactuscode:visualize-feedback:v1'), null);
     const afterRemove = await reload('removed');
     assert.equal(afterRemove.visualizeFeedbackFor('s1').pins.length, 0, 'a removed pin never comes back');
     assert.equal(afterRemove.visualizeFeedbackFor('s2').choices.length, 0, 'nor anything else');
@@ -584,7 +584,7 @@ test('a failed storage write forgets the stored queue instead of resurrecting it
     const afterSend = await reload('sent');
     assert.equal(afterSend.visualizeFeedbackFor('s1').pins.length, 0, 'sent feedback never comes back');
     assert.equal(afterSend.visualizeFeedbackFor('s2').choices.length, 0);
-    assert.equal(sessionStorage.getItem('mixdog:visualize-feedback:v1'), null);
+    assert.equal(sessionStorage.getItem('cactuscode:visualize-feedback:v1'), null);
   } finally {
     storage.setItem = setItem;
     resetVisualizeFeedback();
@@ -638,7 +638,7 @@ test('queued feedback survives a renderer reload, crops dropped only when storag
   consumeVisualizeFeedback('s2', visualizeFeedbackFor('s2'));
   const empty = await import(`./visualize-feedback-store.ts?reload=${Date.now()}-3`);
   assert.equal(empty.visualizeFeedbackFor('s1').pins.length, 0);
-  assert.equal(sessionStorage.getItem('mixdog:visualize-feedback:v1'), null);
+  assert.equal(sessionStorage.getItem('cactuscode:visualize-feedback:v1'), null);
   resetVisualizeFeedback();
 });
 
@@ -740,7 +740,7 @@ test('on a reload stored pins are migrated, broken ones gone and an emptied sess
   const { legacyElement, legacyRegion } = legacyPins();
   const current = { ...elementPin(), id: 'p9' };
   sessionStorage.setItem(
-    'mixdog:visualize-feedback:v1',
+    'cactuscode:visualize-feedback:v1',
     JSON.stringify([
       ['s1', { pins: [legacyElement, { ...current, target: undefined }, legacyRegion], choices: [] }],
       ['s2', { pins: [{ junk: true }], choices: [] }],
@@ -958,7 +958,7 @@ test('a phone browser keeps visualize feedback in memory, never in storage', asy
   try {
     resetVisualizeFeedback();
     addVisualizePin('s1', elementPin());
-    assert.equal(sessionStorage.getItem('mixdog:visualize-feedback:v1'), null);
+    assert.equal(sessionStorage.getItem('cactuscode:visualize-feedback:v1'), null);
     assert.equal(visualizeFeedbackFor('s1').pins.length, 1);
   } finally {
     globalThis.window = desktopWindow;

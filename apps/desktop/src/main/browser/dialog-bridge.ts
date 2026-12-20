@@ -1,11 +1,11 @@
-const DIALOG_BRIDGE_HOST = 'mixdog-dialog-bridge.invalid';
-export const DIALOG_BRIDGE_PATH = '/.well-known/mixdog-dialog-bridge';
+const DIALOG_BRIDGE_HOST = 'cactuscode-dialog-bridge.invalid';
+export const DIALOG_BRIDGE_PATH = '/.well-known/cactuscode-dialog-bridge';
 export const DIALOG_BRIDGE_PATTERN = `*://*${DIALOG_BRIDGE_PATH}*`;
 /** The dialogs the bridge carries; a leave confirmation stays Chromium's own. */
 export const BRIDGED_DIALOG_TYPES: ReadonlySet<string> = new Set(['alert', 'confirm', 'prompt']);
 /** First argument of the console call the bridge makes for a dialog that
  *  never reached the host, so the host can say it was dismissed. */
-const DIALOG_DISMISSED_NOTICE = '__mixdogDialogDismissed';
+const DIALOG_DISMISSED_NOTICE = '__cactuscodeDialogDismissed';
 
 /** Runs in the page's own world before its scripts, and leaves nothing a page
  *  could tell apart from Chrome's own dialogs: no global of its own, and each

@@ -6,7 +6,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 const resizeCallbacks = new Set();
 const { restore } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['Node', 'HTMLElement', 'Event', 'MutationObserver', 'getComputedStyle', 'navigator'],
   globals: {
     ResizeObserver: class {
@@ -87,9 +87,9 @@ test('route label: on shows "workflow · mode", mode alone for one workflow, not
 
 test('composer style: the earlier route-label switch is cleared on the first save', () => {
   window.localStorage.clear();
-  window.localStorage.setItem('mixdog.desktop.route-label.v1', 'on');
+  window.localStorage.setItem('cactuscode.desktop.route-label.v1', 'on');
   setComposerStyle('simple');
-  assert.equal(window.localStorage.getItem('mixdog.desktop.route-label.v1'), null);
+  assert.equal(window.localStorage.getItem('cactuscode.desktop.route-label.v1'), null);
   assert.equal(getComposerStyle(), 'simple');
   setComposerStyle('basic');
 });

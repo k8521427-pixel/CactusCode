@@ -3,7 +3,7 @@ import test from 'node:test';
 import { appStyles } from './test-support/app-styles.mjs';
 import { freshPage } from './test-support/shared-chrome.mjs';
 
-test('a narrow chat-pane inside a wide mixdog-pane keeps the 12px conversation inset', async (t) => {
+test('a narrow chat-pane inside a wide cactuscode-pane keeps the 12px conversation inset', async (t) => {
   const page = await freshPage(t);
   await page.setViewport({ width: 1200, height: 800 });
   await page.setContent(`<!doctype html><html><head><style>${await appStyles()}</style></head><body></body></html>`);
@@ -31,11 +31,11 @@ test('a narrow chat-pane inside a wide mixdog-pane keeps the 12px conversation i
     }, chat);
   const [narrow, medium, wide] = [await pane(360), await pane(500), await pane(820)];
   for (const selector of ['.conversation', '.workspace > .session-header']) {
-    assert.equal(narrow[selector].inset, '12px', `${selector}: 360px chat-pane inside 1000px mixdog-pane keeps 12px`);
+    assert.equal(narrow[selector].inset, '12px', `${selector}: 360px chat-pane inside 1000px cactuscode-pane keeps 12px`);
     assert.equal(
       narrow[selector].column,
       narrow[selector].width,
-      `${selector}: narrow chat-pane does not inherit wide mixdog-pane column`
+      `${selector}: narrow chat-pane does not inherit wide cactuscode-pane column`
     );
     assert.equal(medium[selector].inset, '20px', `${selector}: 500px chat-pane keeps 20px inset`);
     assert.equal(medium[selector].column, medium[selector].width, `${selector}: 500px chat-pane keeps 100% column`);

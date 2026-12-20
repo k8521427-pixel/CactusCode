@@ -1,7 +1,7 @@
 // Which origins may load in the app's WebView and talk to the native bridge:
 // the bundled pairing screen and the relay origins of paired hosts — nothing
 // else. The same rules live in android `OriginPolicy.java` and the ios
-// `MixdogOriginPolicy` enum (MixdogNativeBridge.swift);
+// `CactusCodeOriginPolicy` enum (CactusCodeNativeBridge.swift);
 // test-vectors/origin-policy.json pins all three.
 import { type HostBook, LOOPBACK_HOSTS } from './hosts.ts';
 

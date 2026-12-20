@@ -43,7 +43,7 @@ export default function EditorSideMarkdownPreview({
       window.clearTimeout(typingTimer);
       typingTimer = 0;
     };
-    const api = window.mixdogDesktop;
+    const api = window.cactuscodeDesktop;
     // No open model: show the file as saved, and keep following the disk.
     // Bumped whenever the disk-following session ends, so late responses are ignored.
     let epoch = 0;

@@ -150,7 +150,7 @@ test('project row context menu edits, and Remove opens the editor with confirmat
 });
 
 test('Alt+Arrow moves a project one place into the saved order and keeps its menu key', async (t) => {
-  const storageKey = 'mixdog.sidebar-order.projects.v1';
+  const storageKey = 'cactuscode.sidebar-order.projects.v1';
   window.localStorage.removeItem(storageKey);
   const host = document.createElement('main');
   document.body.append(host);

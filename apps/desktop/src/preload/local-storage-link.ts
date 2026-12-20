@@ -6,10 +6,10 @@ import type { IpcRenderer } from 'electron';
 import { DESKTOP_IPC } from '../shared/contract-ipc';
 
 /** The probe written to Local Storage: its `storage` event is raised by the backend's acknowledgement alone. */
-const LINK_KEY = 'mixdog.local-storage-link';
+const LINK_KEY = 'cactuscode.local-storage-link';
 /** The probe written to session storage at the same moment: its `storage` event needs no backend, so hearing it shows
  *  that the frame hears at all and that the page's tasks ran. */
-const PAGE_KEY = 'mixdog.local-storage-link.page';
+const PAGE_KEY = 'cactuscode.local-storage-link.page';
 /** How often the link is probed: a lost link is noticed within two periods. */
 const PROBE_PERIOD_MS = 30_000;
 

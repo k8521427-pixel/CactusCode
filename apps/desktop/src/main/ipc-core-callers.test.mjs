@@ -139,11 +139,11 @@ function sourceControlIpc(core, openPath = async () => '') {
 test('an attachment is written by the core (the data URL as a blob) and opened or staged from the path it answers', async () => {
   const core = fakeCore({
     ...blobAnswers,
-    'desktop/attachment/write': { path: '/tmp/mixdog-attachments/report-1.pdf' },
+    'desktop/attachment/write': { path: '/tmp/cactuscode-attachments/report-1.pdf' },
   });
   const { invoke, opened } = sourceControlIpc(core);
   await invoke(DESKTOP_IPC.openAttachmentFile, 'data:application/pdf;base64,JVBERg==', 'report.pdf');
-  assert.deepEqual(opened, ['/tmp/mixdog-attachments/report-1.pdf']);
+  assert.deepEqual(opened, ['/tmp/cactuscode-attachments/report-1.pdf']);
   const put = core.calls.find(([method]) => method === 'blob/put')[1];
   assert.equal(Buffer.from(put.bytesB64, 'base64').toString(), 'data:application/pdf;base64,JVBERg==');
   assert.deepEqual(core.calls.at(-1), [
@@ -153,7 +153,7 @@ test('an attachment is written by the core (the data URL as a blob) and opened o
   assert.deepEqual(
     await invoke(DESKTOP_IPC.stageAttachmentFile, 'data:application/pdf;base64,JVBERg==', 'report.pdf'),
     {
-      absolutePath: '/tmp/mixdog-attachments/report-1.pdf',
+      absolutePath: '/tmp/cactuscode-attachments/report-1.pdf',
     }
   );
   assert.equal(opened.length, 1, 'staging opens nothing');

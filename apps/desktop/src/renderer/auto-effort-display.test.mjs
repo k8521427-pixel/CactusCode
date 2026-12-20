@@ -6,7 +6,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'Event', 'CustomEvent'],
   actEnvironment: false,
 });
@@ -16,7 +16,7 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 window.HTMLElement.prototype.attachEvent = () => {};
 window.HTMLElement.prototype.detachEvent = () => {};
 window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
-window.mixdogDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {} };
+window.cactuscodeDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {} };
 
 const { WorkflowsPane } = await import('./WorkflowsView.tsx');
 const { ModelRouteLabel } = await import('./provider-display.tsx');
@@ -277,7 +277,7 @@ test('ModelRouteLabel follows explicit effortAuto and judge availability, respec
 test('a shown Auto label re-reads judge availability when a setting changes elsewhere', async (t) => {
   const { announceSetupChange } = await import('./setup-change-refresh.ts');
   let judgeInstalled = true;
-  window.mixdogDesktop.invokeCapability = async ({ capability }) => {
+  window.cactuscodeDesktop.invokeCapability = async ({ capability }) => {
     assert.equal(capability, 'getToolModuleSettings');
     return { value: { autoEffort: { installed: judgeInstalled, enabled: true, supported: true } } };
   };
@@ -287,7 +287,7 @@ test('a shown Auto label re-reads judge availability when a setting changes else
   t.after(async () => {
     await act(async () => root.unmount());
     host.remove();
-    delete window.mixdogDesktop.invokeCapability;
+    delete window.cactuscodeDesktop.invokeCapability;
     await setSwitch(false);
   });
   await setSwitch(true, true);
@@ -309,7 +309,7 @@ test('a shown Auto label re-reads judge availability when a setting changes else
 test('a change announced while the judge state is being read is read again after it', async (t) => {
   const { announceSetupChange } = await import('./setup-change-refresh.ts');
   const answers = [];
-  window.mixdogDesktop.invokeCapability = () => {
+  window.cactuscodeDesktop.invokeCapability = () => {
     const answer = Promise.withResolvers();
     answers.push(answer);
     return answer.promise;
@@ -321,7 +321,7 @@ test('a change announced while the judge state is being read is read again after
   t.after(async () => {
     await act(async () => root.unmount());
     host.remove();
-    delete window.mixdogDesktop.invokeCapability;
+    delete window.cactuscodeDesktop.invokeCapability;
     await setSwitch(false);
   });
   await setSwitch(true, true);

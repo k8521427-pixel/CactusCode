@@ -11,7 +11,7 @@ async function mountF2() {
   });
   window.HTMLElement.prototype.attachEvent ??= () => {};
   window.HTMLElement.prototype.detachEvent ??= () => {};
-  window.mixdogDesktop = {};
+  window.cactuscodeDesktop = {};
   window.matchMedia = () => ({ matches: false });
   document.hasFocus = () => true;
   const { createRoot } = await import('react-dom/client');

@@ -1,0 +1,114 @@
+[
+  {
+    "name": "./LibMath.sol",
+    "symbolType": "module",
+    "isImport": true,
+    "isExported": false,
+    "cactuscodeKind": "import"
+  },
+  {
+    "name": "forge-std/Test.sol",
+    "symbolType": "module",
+    "isImport": true,
+    "isExported": false,
+    "cactuscodeKind": "import"
+  },
+  {
+    "name": "Point",
+    "symbolType": "struct",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "struct"
+  },
+  {
+    "name": "Kind",
+    "symbolType": "enum",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "enum"
+  },
+  {
+    "name": "freeAdd",
+    "symbolType": "function",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "function"
+  },
+  {
+    "name": "IVault",
+    "symbolType": "interface",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "interface"
+  },
+  {
+    "name": "Deposited",
+    "symbolType": "event",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "event"
+  },
+  {
+    "name": "deposit",
+    "symbolType": "method",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "function"
+  },
+  {
+    "name": "LibMath",
+    "symbolType": "class",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "library"
+  },
+  {
+    "name": "add",
+    "symbolType": "method",
+    "isImport": false,
+    "isExported": false,
+    "cactuscodeKind": "function"
+  },
+  {
+    "name": "Vault",
+    "symbolType": "class",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "contract"
+  },
+  {
+    "name": "Status",
+    "symbolType": "enum",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "enum"
+  },
+  {
+    "name": "Position",
+    "symbolType": "struct",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "struct"
+  },
+  {
+    "name": "Deposited",
+    "symbolType": "event",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "event"
+  },
+  {
+    "name": "deposit",
+    "symbolType": "method",
+    "isImport": false,
+    "isExported": true,
+    "cactuscodeKind": "function"
+  },
+  {
+    "name": "_hidden",
+    "symbolType": "method",
+    "isImport": false,
+    "isExported": false,
+    "cactuscodeKind": "function"
+  }
+]

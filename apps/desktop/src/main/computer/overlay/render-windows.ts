@@ -11,7 +11,7 @@ export async function renderComputerOverlayWindows(
 ): Promise<void> {
   if (!presentation.visible) return;
   const serialized = JSON.stringify(presentation).replaceAll('<', '\\u003c');
-  const script = `window.mixdogComputerOverlay?.(${JSON.stringify({
+  const script = `window.cactuscodeComputerOverlay?.(${JSON.stringify({
     ...presentation,
     renderRevision,
   }).replaceAll('<', '\\u003c')})`;

@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import test from 'node:test';
-import { MIXDOG_HOST_CSHARP } from './native-source.ts';
+import { CACTUSCODE_HOST_CSHARP } from './native-source.ts';
 import { PS_INPUT } from './ps-input.ts';
 import { PS_RUNTIME } from './ps-runtime.ts';
 import { PS_SEQUENCE } from './ps-sequence.ts';
@@ -14,7 +14,7 @@ const exec = promisify(execFile);
 const windowsOnly = { skip: process.platform !== 'win32' && 'Windows only', timeout: 40_000 };
 
 async function runFixture(script, files = {}, inspect) {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-inactive-hold-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-inactive-hold-'));
   try {
     for (const [name, content] of Object.entries({ ...files, 'test.ps1': script })) {
       await writeFile(join(directory, name), content);
@@ -28,7 +28,7 @@ async function runFixture(script, files = {}, inspect) {
         env: {
           ...process.env,
           FIXTURE_DIRECTORY: directory,
-          MIXDOG_COMPUTER_INACTIVE_LEDGER: join(directory, 'ledger.txt'),
+          CACTUSCODE_COMPUTER_INACTIVE_LEDGER: join(directory, 'ledger.txt'),
         },
       }
     );
@@ -71,7 +71,7 @@ Add-Type -ReferencedAssemblies @('System.dll','System.Core.dll','System.Drawing.
 `,
       {
         'native.cs':
-          MIXDOG_HOST_CSHARP +
+          CACTUSCODE_HOST_CSHARP +
           `
 public static class InactiveFixture {
   [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
@@ -118,8 +118,8 @@ public static class InactiveFixture {
       Check(!Bit(h), "the scope's end clears the bit");
       MixWin32.EndInactive(scope);
       // A bit the ledger cannot record is never written: delivery goes on unprotected.
-      string ledger = System.Environment.GetEnvironmentVariable("MIXDOG_COMPUTER_INACTIVE_LEDGER");
-      System.Environment.SetEnvironmentVariable("MIXDOG_COMPUTER_INACTIVE_LEDGER",
+      string ledger = System.Environment.GetEnvironmentVariable("CACTUSCODE_COMPUTER_INACTIVE_LEDGER");
+      System.Environment.SetEnvironmentVariable("CACTUSCODE_COMPUTER_INACTIVE_LEDGER",
         System.IO.Path.Combine(ledger + ".missing", "ledger.txt"));
       try {
         MixWin32.ActivationUnprotected = false;
@@ -128,18 +128,18 @@ public static class InactiveFixture {
           "an unrecordable hold leaves the bit unwritten and reports the target unprotected");
         MixWin32.ReleaseInactive(unrecorded);
       } finally {
-        System.Environment.SetEnvironmentVariable("MIXDOG_COMPUTER_INACTIVE_LEDGER", ledger);
+        System.Environment.SetEnvironmentVariable("CACTUSCODE_COMPUTER_INACTIVE_LEDGER", ledger);
         MixWin32.ActivationUnprotected = false;
       }
       // Without a configured ledger nothing could clear a killed worker's bit.
-      System.Environment.SetEnvironmentVariable("MIXDOG_COMPUTER_INACTIVE_LEDGER", null);
+      System.Environment.SetEnvironmentVariable("CACTUSCODE_COMPUTER_INACTIVE_LEDGER", null);
       try {
         Check(!MixWin32.LedgerConfigured, "an unset ledger is not configured");
         System.IntPtr unledgered = MixWin32.HoldInactive(h);
         Check(unledgered == System.IntPtr.Zero && !Bit(h) && MixWin32.ActivationUnprotected,
           "an unconfigured ledger leaves the bit unwritten and reports the target unprotected");
       } finally {
-        System.Environment.SetEnvironmentVariable("MIXDOG_COMPUTER_INACTIVE_LEDGER", ledger);
+        System.Environment.SetEnvironmentVariable("CACTUSCODE_COMPUTER_INACTIVE_LEDGER", ledger);
         MixWin32.ActivationUnprotected = false;
       }
       Check(MixWin32.LedgerConfigured, "the fixture ledger is configured");
@@ -230,7 +230,7 @@ catch { $rows += 'held_input=' + $_.Exception.Message }
 `,
       {
         'native.cs':
-          MIXDOG_HOST_CSHARP +
+          CACTUSCODE_HOST_CSHARP +
           `
 public static class ReleaseFixture {
   static string Outcome(System.Action action) {

@@ -6,7 +6,7 @@ import { installTestDom } from '../test-support/test-dom.mjs';
 
 const { dom, restore } = installTestDom(null, {
   html: '<!doctype html><html><body><main></main></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: [
     'HTMLElement',
     'HTMLInputElement',
@@ -25,7 +25,7 @@ test.after(restore);
 globalThis.React = React;
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 window.matchMedia ??= () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
-window.mixdogDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {} };
+window.cactuscodeDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {} };
 
 const { createRoot } = await import('react-dom/client');
 const { HarnessSystemPanel } = await import('./harness-system-panel.tsx');
@@ -1654,7 +1654,7 @@ test('HarnessSystemPanel guards tool-gated toggles while loading/failing and dis
   // Setup change invalidates the cached tool list on the same api; a failing fetch keeps the tool-gated rule disabled.
   mode = 'fail';
   await act(async () => {
-    window.dispatchEvent(new Event('mixdog:setup-changed'));
+    window.dispatchEvent(new Event('cactuscode:setup-changed'));
   });
   assert.equal(switchFor('Research').disabled, true, 'tool-gated rule stays disabled when tool list fails');
   assert.equal(calls.length, 0);

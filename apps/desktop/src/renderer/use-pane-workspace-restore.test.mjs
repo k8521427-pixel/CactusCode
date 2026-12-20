@@ -7,7 +7,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { window: testWindow } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['navigator'],
 });
 
@@ -24,10 +24,10 @@ const { agentRoomName } = await import('./agent-room-store.ts');
 const { writeCachedSessionCatalog } = await import('./session-catalog-cache.ts');
 
 const ELECTRON_UA =
-  'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko) Mixdog/1.0 Chrome/130.0.0.0 Electron/41.0.0 Safari/537.36';
+  'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko) CactusCode/1.0 Chrome/130.0.0.0 Electron/41.0.0 Safari/537.36';
 const PHONE_UA =
   'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36';
-const PANE_LAYOUT_KEY = 'mixdog.desktop.pane-layout.v1';
+const PANE_LAYOUT_KEY = 'cactuscode.desktop.pane-layout.v1';
 
 const session = (id) => ({ kind: 'session', id });
 const fileTab = { kind: 'file', project: '/p', rel: 'a.ts' };
@@ -203,7 +203,7 @@ async function mount(t, { ua = ELECTRON_UA, local = null, desktop, lifecycle = f
   Object.defineProperty(testWindow.navigator, 'userAgent', { configurable: true, get: () => ua });
   testWindow.localStorage.clear();
   if (local !== null) testWindow.localStorage.setItem(PANE_LAYOUT_KEY, local);
-  testWindow.mixdogDesktop = desktop;
+  testWindow.cactuscodeDesktop = desktop;
   const renders = [];
   function Harness() {
     const workspace = usePaneWorkspaceState(null);
@@ -223,7 +223,7 @@ async function mount(t, { ua = ELECTRON_UA, local = null, desktop, lifecycle = f
     mounted = false;
     await act(async () => root.unmount());
     host.remove();
-    delete testWindow.mixdogDesktop;
+    delete testWindow.cactuscodeDesktop;
   };
   t.after(unmount);
   const current = () => renders.at(-1);

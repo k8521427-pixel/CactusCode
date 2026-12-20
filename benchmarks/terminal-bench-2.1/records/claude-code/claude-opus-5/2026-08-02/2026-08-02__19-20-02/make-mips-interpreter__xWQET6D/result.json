@@ -2,7 +2,7 @@
     "id": "56596cab-2cb8-413d-8f4a-2c67f65d7c56",
     "task_name": "terminal-bench/make-mips-interpreter",
     "trial_name": "make-mips-interpreter__xWQET6D",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/make-mips-interpreter__xWQET6D",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/make-mips-interpreter__xWQET6D",
     "task_id": {
         "org": "terminal-bench",
         "name": "make-mips-interpreter",

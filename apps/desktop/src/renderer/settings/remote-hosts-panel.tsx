@@ -35,7 +35,7 @@ export function useRemoteHosts(api: CapabilityApi): { hosts: DesktopRemoteHost[]
       true
     );
     recoveryRef.current = recovery.replace;
-    const stopLink = followSettingsReadConnection(window.mixdogDesktop, recovery);
+    const stopLink = followSettingsReadConnection(window.cactuscodeDesktop, recovery);
     const unsubscribe = api.subscribeHostListsChanged?.(refresh);
     window.addEventListener('focus', refresh);
     return () => {

@@ -298,7 +298,7 @@ export function toolOutputCut(item: TranscriptItem): boolean {
 
 /** Reads one row's uncut output from the host and holds the answer. */
 function startRead(key: string, sessionId: string, id: string, prefetch: boolean, projectedToken?: string): void {
-  const read = typeof window === 'undefined' ? undefined : window.mixdogDesktop?.readTranscriptItem;
+  const read = typeof window === 'undefined' ? undefined : window.cactuscodeDesktop?.readTranscriptItem;
   if (!read) return;
   const receipt = readKeys.get(key);
   const replayToken = receipt?.replayToken ?? projectedToken;
@@ -516,7 +516,7 @@ export function useFullToolOutput(sessionId: string, item: TranscriptItem, wante
   const status =
     (state?.status === 'loading' && !state.background) || state?.status === 'failed' ? state.status : 'idle';
   const loaded = (outputCut || diffCut) && state?.status === 'done' ? state.output : undefined;
-  const read = typeof window === 'undefined' ? undefined : window.mixdogDesktop?.readTranscriptItem;
+  const read = typeof window === 'undefined' ? undefined : window.cactuscodeDesktop?.readTranscriptItem;
   const merged = useMemo(() => (loaded ? mergeFullOutput(item, loaded, memberRead) : item), [item, loaded, memberRead]);
   const load =
     (outputCut || diffCut) && !loaded && read && sessionId && id

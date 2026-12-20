@@ -84,7 +84,7 @@ export function ProjectListSection({
   }, [active, projectPathsKey, memoriesSupported, editor.ref]);
   // No search field: the project list is expected to be short.
   const projectOrder = usePersistedListOrder(
-    'mixdog.sidebar-order.projects.v1',
+    'cactuscode.sidebar-order.projects.v1',
     projects.map((project) => project.path)
   );
   const visible = projectOrder.orderedIds

@@ -130,13 +130,13 @@ test('a toast the OS cannot show is reported as suppressed, and one that cannot 
 
 test("the test notification is worded in this PC's language and an unsupported host shows nothing", () => {
   const words = build({ translate: (key) => `de:${key}` });
-  words.show({ title: 'Mixdog', body: TEST_NOTIFICATION_BODY });
-  assert.deepEqual(words.calls.toasts[0].content, { title: 'Mixdog', body: `de:${TEST_NOTIFICATION_BODY}` });
+  words.show({ title: 'CactusCode', body: TEST_NOTIFICATION_BODY });
+  assert.deepEqual(words.calls.toasts[0].content, { title: 'CactusCode', body: `de:${TEST_NOTIFICATION_BODY}` });
   const other = build({ translate: (key) => `de:${key}` });
   other.show({ title: 'T', body: 'Some other body' });
   assert.equal(other.calls.toasts[0].content.body, 'Some other body');
   const none = build({ translate: (key) => `de:${key}`, isSupported: () => false });
-  none.show({ title: 'Mixdog', body: TEST_NOTIFICATION_BODY });
+  none.show({ title: 'CactusCode', body: TEST_NOTIFICATION_BODY });
   assert.equal(none.calls.toasts.length, 0);
 });
 

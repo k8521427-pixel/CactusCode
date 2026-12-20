@@ -2,7 +2,7 @@
     "id": "b78c2c97-a5b7-4c48-bb20-0d01811a123d",
     "task_name": "terminal-bench/sqlite-db-truncate",
     "trial_name": "sqlite-db-truncate__A5m7D5D",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/sqlite-db-truncate__A5m7D5D",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/sqlite-db-truncate__A5m7D5D",
     "task_id": {
         "org": "terminal-bench",
         "name": "sqlite-db-truncate",

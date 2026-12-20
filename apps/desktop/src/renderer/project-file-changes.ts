@@ -1,7 +1,7 @@
 import { createProjectWatchRegistry, type ProjectWatchTarget } from '../shared/project-watch-registry';
 
 type ProjectFileChangeListener = () => void;
-type Bridge = NonNullable<typeof window.mixdogDesktop>;
+type Bridge = NonNullable<typeof window.cactuscodeDesktop>;
 
 let unsubscribeBridge: (() => void) | null = null;
 // A window on a core connection watches through the core's `fs/watch` (the
@@ -31,7 +31,7 @@ function isCoreWindow(sections: NonNullable<Bridge['sections']>): Promise<boolea
 }
 
 function ensureBridge(): boolean {
-  const subscribe = window.mixdogDesktop?.subscribeFolderChanges;
+  const subscribe = window.cactuscodeDesktop?.subscribeFolderChanges;
   if (typeof subscribe !== 'function') return false;
   if (!unsubscribeBridge) {
     unsubscribeBridge = subscribe((changedPath) => registry.changed(changedPath));
@@ -122,7 +122,7 @@ async function startWatch(api: Bridge, target: ProjectWatchTarget): Promise<(() 
 
 const registry = createProjectWatchRegistry({
   keyOf: projectWatchKey,
-  start: (target) => startWatch(window.mixdogDesktop!, target),
+  start: (target) => startWatch(window.cactuscodeDesktop!, target),
   idle() {
     unsubscribeBridge?.();
     unsubscribeBridge = null;
@@ -133,7 +133,7 @@ const registry = createProjectWatchRegistry({
 });
 
 export function subscribeProjectFileChanges(projectPath: string, listener: ProjectFileChangeListener): () => void {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   if (!api || !projectPath || (!api.sections && (typeof api.folderWatch !== 'function' || !ensureBridge()))) {
     return () => {};
   }

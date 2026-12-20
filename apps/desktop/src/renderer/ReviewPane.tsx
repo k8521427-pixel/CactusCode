@@ -339,7 +339,7 @@ function ReviewFileMenu({
             onClick={() => {
               onClose();
               if (isSshConnectionWindow()) void downloadAndOpenServerFile(cwd, menu.file.path);
-              else void window.mixdogDesktop.openFilePath?.(cwd, menu.file.path).catch(() => {});
+              else void window.cactuscodeDesktop.openFilePath?.(cwd, menu.file.path).catch(() => {});
             }}
           >
             {t('Open file')}
@@ -428,14 +428,14 @@ export function ReviewPane({ cwd }: { cwd: string | null }) {
       setStatus(null);
       return;
     }
-    if (!window.mixdogDesktop.gitStatus || !window.mixdogDesktop.gitReview) {
+    if (!window.cactuscodeDesktop.gitStatus || !window.cactuscodeDesktop.gitReview) {
       setReadError(t('Review needs an app restart to finish updating.'));
       return;
     }
     try {
       const [next, nextReview] = await Promise.all([
-        window.mixdogDesktop.gitStatus(cwd),
-        window.mixdogDesktop.gitReview(cwd),
+        window.cactuscodeDesktop.gitStatus(cwd),
+        window.cactuscodeDesktop.gitReview(cwd),
       ]);
       setStatus(next ?? null);
       setReview(nextReview ?? null);
@@ -472,7 +472,7 @@ export function ReviewPane({ cwd }: { cwd: string | null }) {
     for (const file of review.files) {
       if (file.path !== openFile || diffs[file.path] !== undefined) continue;
       setDiffs((current) => ({ ...current, [file.path]: null }));
-      void window.mixdogDesktop
+      void window.cactuscodeDesktop
         .gitReviewDiff?.(cwd, file.path, file.untracked)
         .then((patch) => setDiffs((current) => ({ ...current, [file.path]: patch || '' })))
         .catch((reason) =>
@@ -542,7 +542,7 @@ export function ReviewPane({ cwd }: { cwd: string | null }) {
                   ? t('Push {{count}} commit', { count: status.ahead })
                   : t('Push {{count}} commits', { count: status.ahead })
               }
-              onClick={() => void act(() => window.mixdogDesktop.gitPush?.(cwd))}
+              onClick={() => void act(() => window.cactuscodeDesktop.gitPush?.(cwd))}
             >
               ↑{status.ahead}
             </button>
@@ -573,7 +573,7 @@ export function ReviewPane({ cwd }: { cwd: string | null }) {
                 type="button"
                 className="dock-git-clean-push"
                 disabled={busy}
-                onClick={() => void act(() => window.mixdogDesktop.gitPush?.(cwd))}
+                onClick={() => void act(() => window.cactuscodeDesktop.gitPush?.(cwd))}
               >
                 {pushLabel(status.upstream, status.ahead)}
               </button>
@@ -606,7 +606,7 @@ export function ReviewPane({ cwd }: { cwd: string | null }) {
           onClose={() => setMenu(null)}
           onRevert={(target) => {
             if (openFile === target.path) setOpenFile('');
-            return act(() => window.mixdogDesktop.gitRevert?.(cwd, target.path, target.untracked, 'all'));
+            return act(() => window.cactuscodeDesktop.gitRevert?.(cwd, target.path, target.untracked, 'all'));
           }}
         />
       )}

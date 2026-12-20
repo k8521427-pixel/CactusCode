@@ -2,7 +2,7 @@
     "id": "ebeaa7ba-4d59-452e-980f-2509ce8812c5",
     "task_name": "terminal-bench/mteb-leaderboard",
     "trial_name": "mteb-leaderboard__ykqmGjB",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/mteb-leaderboard__ykqmGjB",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/mteb-leaderboard__ykqmGjB",
     "task_id": {
         "org": "terminal-bench",
         "name": "mteb-leaderboard",

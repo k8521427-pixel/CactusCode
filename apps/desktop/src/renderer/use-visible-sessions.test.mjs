@@ -19,7 +19,7 @@ test('the next tab registers before a slow old tab settles and retired failures 
     return sequence;
   };
   dom.window.clearTimeout = (id) => timers.delete(id);
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     setVisibleSessions: (ids) => {
       calls.push(ids);
       return ids[0] === 'old' ? old.promise : Promise.resolve(true);
@@ -51,7 +51,7 @@ test('a removed instance withdraws only its own registration, never its replacem
     jsdom: { url: 'about:blank' },
   });
   const calls = [];
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     setVisibleSessions: (ids) => {
       calls.push(ids);
       return Promise.resolve(true);

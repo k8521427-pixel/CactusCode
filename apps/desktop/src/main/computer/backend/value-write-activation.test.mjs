@@ -8,7 +8,7 @@ import test from 'node:test';
 import { PS_INPUT } from './ps-input.ts';
 import { PS_RUNTIME } from './ps-runtime.ts';
 import { PS_SESSION } from './ps-session.ts';
-import { MIXDOG_HOST_CSHARP } from './native-source.ts';
+import { CACTUSCODE_HOST_CSHARP } from './native-source.ts';
 
 const windows = { skip: process.platform !== 'win32' && 'Windows only', timeout: 30000 };
 
@@ -31,12 +31,12 @@ function Get-CurrentSession { return $script:CurrentSession }
 `;
 
 async function runFixture(script) {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-value-write-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-value-write-'));
   try {
     await writeFile(join(directory, 'input.ps1'), PS_INPUT);
     await writeFile(join(directory, 'runtime.ps1'), PS_RUNTIME);
     await writeFile(join(directory, 'session.ps1'), PS_SESSION);
-    await writeFile(join(directory, 'native.cs'), MIXDOG_HOST_CSHARP);
+    await writeFile(join(directory, 'native.cs'), CACTUSCODE_HOST_CSHARP);
     await writeFile(join(directory, 'test.ps1'), IMPORT + script);
     const { stdout } = await promisify(execFile)(
       'powershell.exe',

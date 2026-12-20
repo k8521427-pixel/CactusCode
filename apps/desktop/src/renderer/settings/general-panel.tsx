@@ -392,10 +392,10 @@ function ImportConversationsRow({ pending }: Pick<PanelContext, 'pending'>) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <div className="mixdog-settings__row">
-        <div className="mixdog-settings__copy">
-          <span className="mixdog-settings__row-title">{t('Import conversations from other apps')}</span>
-          <span className="mixdog-settings__row-desc">{t('Continue Codex, Claude Code, or Cowork chats here.')}</span>
+      <div className="cactuscode-settings__row">
+        <div className="cactuscode-settings__copy">
+          <span className="cactuscode-settings__row-title">{t('Import conversations from other apps')}</span>
+          <span className="cactuscode-settings__row-desc">{t('Continue Codex, Claude Code, or Cowork chats here.')}</span>
         </div>
         <div className="settings-row-control">
           <ActionButton disabled={Boolean(pending)} onClick={() => setOpen(true)}>

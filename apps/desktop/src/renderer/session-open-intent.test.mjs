@@ -30,7 +30,7 @@ let hold = null;
 
 function install(items) {
   const reads = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     prefetchSession: async (sessionId) => {
       defaultSessionLaneStore.apply({ sessionId, snapshot: { sessionId, items } });
       return true;
@@ -67,7 +67,7 @@ test('core-direct open intent skips redundant preview reads and still prepares t
   const sessionId = 'direct-intent';
   const calls = [];
   const items = turns(2);
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     previewSession: async (id) => {
       calls.push(['preview', id]);
       return { sessionId: id, items };
@@ -87,7 +87,7 @@ test('core-direct open intent skips redundant preview reads and still prepares t
     defaultSessionLaneStore.clear();
     defaultSessionLaneStore.setShownSessionIds([]);
     resetTurnChangesCache();
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   });
   // Abandoned intent sends no preview read and unsubscribes without running capability prefetches.
   const abandoned = prepareSessionOpen('abandoned-direct');
@@ -151,7 +151,7 @@ test('core-direct speculative hover without finalize never leaves a dangling sto
       stop();
     };
   };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     previewSession: async (id) => {
       calls.push(['preview', id]);
       return { sessionId: id, items };
@@ -172,7 +172,7 @@ test('core-direct speculative hover without finalize never leaves a dangling sto
     finalizeSessionOpen(currentOpenToken('clicked-agent'));
     defaultSessionLaneStore.clear();
     resetTurnChangesCache();
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   });
 
   // Hovering an uncached agent row (no confirm, no finalize) attaches zero store listeners.
@@ -235,7 +235,7 @@ test('closing a confirmed uncached session before first delivery releases its st
       stop();
     };
   };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     previewSession: async () => null,
     setVisibleSessions: async () => true,
     invokeCapability: async (request) => {
@@ -259,7 +259,7 @@ test('closing a confirmed uncached session before first delivery releases its st
     finalizeSessionOpen(currentOpenToken('closed-cold'));
     defaultSessionLaneStore.clear();
     resetTurnChangesCache();
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   });
 
   await act(async () => root.render(React.createElement(Visible, { ids: ['prev'] })));
@@ -299,7 +299,7 @@ test('same-frame navigation after confirmSessionOpen preserves warmup when the t
       stop();
     };
   };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     previewSession: async () => null,
     setVisibleSessions: async () => true,
     invokeCapability: async (request) => {
@@ -323,7 +323,7 @@ test('same-frame navigation after confirmSessionOpen preserves warmup when the t
     finalizeSessionOpen(currentOpenToken('same-frame'));
     defaultSessionLaneStore.clear();
     resetTurnChangesCache();
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   });
 
   await act(async () => root.render(React.createElement(Visible, { ids: ['prev'] })));
@@ -355,7 +355,7 @@ test('the intent to open a session reads its rows changed-files cards once, befo
   resetTurnChangesCache();
   const reads = install(turns(3));
   t.after(() => {
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
     resetTurnChangesCache();
   });
   assert.equal(
@@ -388,7 +388,7 @@ test('a card mounting while the intent read is in flight joins it under the card
   });
   t.after(() => {
     hold = null;
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
     resetTurnChangesCache();
   });
   await prepareSessionOpen('s-flight');
@@ -418,7 +418,7 @@ test('deleting a session forgets both settled and outstanding changes card reads
   hold = gate.promise;
   t.after(() => {
     hold = null;
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
     resetTurnChangesCache();
   });
   const card = ['s-deleted', 'cp0', 't0'];
@@ -437,7 +437,7 @@ test('deleting a session forgets both settled and outstanding changes card reads
 test('the intent also reads the island entry review once, caching it so the island mounts undecided no more', async (t) => {
   const reads = install(turns(3));
   t.after(() => {
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
   });
   const scopeKey = 's-review:u2';
   assert.equal(leadReviewSnapshotKindCache.has(scopeKey), false);
@@ -471,13 +471,13 @@ test('the rows prepared are the rows the list mounts at its end: the viewport pl
 test('the lane landing a moment after the read answers still gets its content prepared', async (t) => {
   resetTurnChangesCache();
   const reads = install(turns(2));
-  const lateLane = window.mixdogDesktop.prefetchSession;
-  window.mixdogDesktop.prefetchSession = async (sessionId) => {
+  const lateLane = window.cactuscodeDesktop.prefetchSession;
+  window.cactuscodeDesktop.prefetchSession = async (sessionId) => {
     setTimeout(() => lateLane(sessionId), 5);
     return true;
   };
   t.after(() => {
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
     resetTurnChangesCache();
   });
   assert.equal(await prepareSessionOpen('s-late'), true);
@@ -497,7 +497,7 @@ function ackFirst(items) {
   defaultSessionLaneStore.clear();
   const reads = install(items);
   const calls = [];
-  window.mixdogDesktop.prefetchSession = async (sessionId) => {
+  window.cactuscodeDesktop.prefetchSession = async (sessionId) => {
     calls.push(sessionId);
     return true;
   };
@@ -518,7 +518,7 @@ function ackFirst(items) {
   const restore = () => {
     defaultSessionLaneStore.subscribe = subscribe;
     for (const id of ['w-1', 'w-2', 'w-3']) finalizeSessionOpen(currentOpenToken(id));
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
     resetTurnChangesCache();
   };
   const cardReads = () => reads.filter((read) => read[0] === 'getTurnChanges').length;
@@ -582,7 +582,7 @@ test('abandoning the intent, or starting another, ends the wait; the late lane p
 test('a failed lane read ends the intent: no wait, and the next press reads again', async (t) => {
   const w = ackFirst(turns(2));
   t.after(w.restore);
-  window.mixdogDesktop.prefetchSession = async (sessionId) => {
+  window.cactuscodeDesktop.prefetchSession = async (sessionId) => {
     w.calls.push(sessionId);
     return false;
   };
@@ -601,8 +601,8 @@ test('a preparation that failed, or went out of date, is made again by the next 
   resetTurnChangesCache();
   const reads = install(turns(1));
   let failing = true;
-  const answer = window.mixdogDesktop.invokeCapability;
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  const answer = window.cactuscodeDesktop.invokeCapability;
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     if (failing) {
       reads.push([request.capability, 'failed']);
       throw new Error('offline');
@@ -610,7 +610,7 @@ test('a preparation that failed, or went out of date, is made again by the next 
     return answer(request);
   };
   t.after(() => {
-    delete window.mixdogDesktop;
+    delete window.cactuscodeDesktop;
     resetTurnChangesCache();
   });
   const asked = (capability) => reads.filter((read) => read[0] === capability).length;

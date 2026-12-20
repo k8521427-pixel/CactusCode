@@ -479,8 +479,8 @@ impl<'a>
                 };
                 let before = dc.outstanding_bytes;
                 dc.outstanding_bytes = before.saturating_sub(n_bytes);
-                // mixdog: the low event follows the count the channel reports, every byte handed to `send` (W3C
-                // `bufferedAmount`), not the SCTP stream's, which leaves out what is still on its way to it (../../MIXDOG.md).
+                // cactuscode: the low event follows the count the channel reports, every byte handed to `send` (W3C
+                // `bufferedAmount`), not the SCTP stream's, which leaves out what is still on its way to it (../../CACTUSCODE.md).
                 let low = dc.buffered_amount_low_threshold as usize;
                 if before > low
                     && dc.outstanding_bytes <= low
@@ -496,7 +496,7 @@ impl<'a>
                     });
                 }
             }
-            // mixdog: the stream's own low event is left unforwarded; the channel's follows its released bytes above.
+            // cactuscode: the stream's own low event is left unforwarded; the channel's follows its released bytes above.
             RTCEventInternal::SCTPBufferedAmountLow(..) => {}
 
             RTCEventInternal::SCTPBufferedAmountHigh(_association_handle, stream_id) => {

@@ -13,7 +13,7 @@ const ROOM = `sess_room_${ROOM_ID}`;
 
 function mockApi(window, { overrides = [], scope = 'all' } = {}) {
   const state = { overrides, scope, writes: [], lists: 0 };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listConversationNotifications: async () => {
       state.lists += 1;
       return state.overrides;
@@ -74,7 +74,7 @@ test('menu wording follows the state; none without host support', async (t) => {
   await store.refreshConversationNotifications();
   assert.deepEqual(labels(controls.notificationMenuItems({ kind: 'agent', id: 'marketer' })), ['Mute notifications']);
 
-  window.mixdogDesktop = {};
+  window.cactuscodeDesktop = {};
   assert.deepEqual(controls.notificationMenuItems(session), []);
 });
 
@@ -82,15 +82,15 @@ test('an SSH window does not read or write notification settings, including on a
   const { root, window } = installTestDom(t, { rootId: 'root', expose: ['HTMLElement', 'CustomEvent'] });
   mockApi(window);
   const { withServerGates } = await import('./core-direct/server-gates.ts');
-  window.mixdogDesktop = withServerGates({
-    ...window.mixdogDesktop,
+  window.cactuscodeDesktop = withServerGates({
+    ...window.cactuscodeDesktop,
     connection: { id: 'server', kind: 'ssh', name: 'Server' },
   });
   const calls = ['listConversationNotifications', 'getNotificationPreferences', 'setConversationNotification'].map(
-    (method) => [method, t.mock.method(window.mixdogDesktop, method)]
+    (method) => [method, t.mock.method(window.cactuscodeDesktop, method)]
   );
   const toasts = [];
-  window.addEventListener('mixdog:desktop-toast', (event) => toasts.push(event.detail));
+  window.addEventListener('cactuscode:desktop-toast', (event) => toasts.push(event.detail));
   const { createElement } = await import('react');
   const controls = await import('./notification-controls.tsx');
   const store = await import('./notification-overrides.ts');
@@ -112,7 +112,7 @@ test('an SSH window does not read or write notification settings, including on a
 
 test('a paired remote device keeps its conversation notification controls', async (t) => {
   const { api, controls, store, window } = await setup(t, {});
-  window.mixdogRemoteServer = 'relay';
+  window.cactuscodeRemoteServer = 'relay';
   const before = api.lists;
   await store.refreshConversationNotifications();
   assert.ok(api.lists > before);
@@ -361,11 +361,11 @@ test('a failed settings read keeps the cached values and tells the user', async 
   api.overrides = [muted('agent', 'marketer', null)];
   await store.refreshConversationNotifications();
   const toasts = [];
-  window.addEventListener('mixdog:desktop-toast', (event) => toasts.push(event.detail));
-  window.mixdogDesktop.listConversationNotifications = async () => {
+  window.addEventListener('cactuscode:desktop-toast', (event) => toasts.push(event.detail));
+  window.cactuscodeDesktop.listConversationNotifications = async () => {
     throw new Error('config unreadable');
   };
-  window.mixdogDesktop.getNotificationPreferences = async () => {
+  window.cactuscodeDesktop.getNotificationPreferences = async () => {
     throw new Error('preferences unreadable');
   };
   await store.refreshConversationNotifications();

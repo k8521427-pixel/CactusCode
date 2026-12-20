@@ -17,10 +17,10 @@ import { isNativeAppRequest, sendUpdatePcPage } from './update-pc-page.mjs';
 // to an icon-less shortcut.
 export const PUBLIC_APP_ASSETS = new Set([
   '/manifest.webmanifest',
-  '/mixdog.svg',
-  '/mixdog-logo-titanium.svg',
-  '/mixdog-192.png',
-  '/mixdog-512.png',
+  '/cactuscode.svg',
+  '/cactuscode-logo-titanium.svg',
+  '/cactuscode-192.png',
+  '/cactuscode-512.png',
 ]);
 
 const WORKER_SCRIPTS = new Set(['/sw.js', '/sw-shell.js', '/sw-media.js', '/ui-language.js']);
@@ -169,7 +169,7 @@ export function serveStatic(renderer, store, unauthorizedLimiter, request, respo
   const selected = rendererRoot(renderer, store, access.releaseDevice);
   const rendererDir = selected ?? renderer.rendererDir;
   if (selected !== null && !rendererDir) {
-    endText(response, 404, 'Mixdog relay: no RENDERER_DIR configured; this relay only forwards WebSocket traffic.');
+    endText(response, 404, 'CactusCode relay: no RENDERER_DIR configured; this relay only forwards WebSocket traffic.');
     return;
   }
   const rest = access.route?.rest ?? pathname;

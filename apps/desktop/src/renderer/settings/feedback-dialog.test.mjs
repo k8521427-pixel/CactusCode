@@ -6,7 +6,7 @@ import { installTestDom } from '../test-support/test-dom.mjs';
 
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'HTMLTextAreaElement', 'HTMLInputElement', 'File', 'FileReader'],
   actEnvironment: false,
 });
@@ -16,14 +16,14 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 window.HTMLElement.prototype.attachEvent = () => {};
 window.HTMLElement.prototype.detachEvent = () => {};
 window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
-window.mixdogDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {} };
+window.cactuscodeDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {} };
 
 const { createRoot } = await import('react-dom/client');
 const { AboutPanel } = await import('./about-panel.tsx');
 
 async function setup(t, submitFeedback) {
-  const previous = window.mixdogDesktop;
-  window.mixdogDesktop = { ...previous, ...(submitFeedback ? { submitFeedback } : {}) };
+  const previous = window.cactuscodeDesktop;
+  window.cactuscodeDesktop = { ...previous, ...(submitFeedback ? { submitFeedback } : {}) };
   const host = document.createElement('main');
   document.body.append(host);
   const root = createRoot(host);
@@ -31,7 +31,7 @@ async function setup(t, submitFeedback) {
   t.after(async () => {
     await act(async () => root.unmount());
     host.remove();
-    window.mixdogDesktop = previous;
+    window.cactuscodeDesktop = previous;
   });
   const opener = [...host.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Give feedback');
   opener.focus();
@@ -60,7 +60,7 @@ async function openDialog(opener) {
 test('Feedback row replaces email support and opens an accessible popup without submitting', async (t) => {
   const calls = [];
   const opened = [];
-  window.mixdogDesktop.openExternal = async (url) => opened.push(url);
+  window.cactuscodeDesktop.openExternal = async (url) => opened.push(url);
   const { host, opener } = await setup(t, async (input) => calls.push(input));
   assert.doesNotMatch(host.textContent, /Contact support|Email|Copy/);
   assert.equal(dialog(), null);
@@ -70,7 +70,7 @@ test('Feedback row replaces email support and opens an accessible popup without 
   assert.equal(d.getAttribute('aria-modal'), 'true');
   assert.equal(document.getElementById(d.getAttribute('aria-labelledby')).textContent, 'Feedback');
   assert.equal(d.getAttribute('aria-describedby'), null);
-  assert.doesNotMatch(d.textContent, /optional|sent to the Mixdog server|MB total/);
+  assert.doesNotMatch(d.textContent, /optional|sent to the CactusCode server|MB total/);
   assert.ok(d.closest('.settings-confirm-layer'));
   assert.ok(field('[data-settings-nested-close]'));
   assert.equal(document.activeElement, field('textarea'));

@@ -280,7 +280,7 @@ test('inbox drains large bursts in exact order across budget yields and compacti
 });
 
 test('failure-text subpath export matches client.ts and index.ts exports and controls ClientFailure messages', async () => {
-  const subpath = await import('@mixdog/protocol-client/failure-text');
+  const subpath = await import('@cactuscode/protocol-client/failure-text');
   assert.equal(subpath.setClientFailureText, setFailureTextFromLeaf);
   assert.equal(setFailureTextFromClient, setFailureTextFromLeaf);
   assert.equal(setFailureTextFromIndex, setFailureTextFromLeaf);

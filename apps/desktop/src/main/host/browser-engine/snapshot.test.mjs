@@ -383,7 +383,7 @@ test('a ref of a DOM-fallback snapshot is called through the page; a page-side f
       args: [1],
     });
   assert.equal((await call()).value, 42);
-  assert.match(h.evaluations[0], /__mixdogAgentSnapshot/);
+  assert.match(h.evaluations[0], /__cactuscodeAgentSnapshot/);
   assert.match(h.evaluations[0], /\.apply\(element, \[1\]\)/);
   answer = { ok: false, text: 'x is not a function' };
   assert.deepEqual((await call()).exception, { text: 'x is not a function' });

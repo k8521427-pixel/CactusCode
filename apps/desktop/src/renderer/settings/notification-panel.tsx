@@ -31,10 +31,10 @@ type NotificationsApi = Partial<DesktopApi>;
 
 function Row({ title, description, children }: { title: string; description?: string; children: ReactNode }) {
   return (
-    <div className="mixdog-settings__row">
-      <div className="mixdog-settings__copy">
-        <span className="mixdog-settings__row-title">{title}</span>
-        {description && <span className="mixdog-settings__row-desc">{description}</span>}
+    <div className="cactuscode-settings__row">
+      <div className="cactuscode-settings__copy">
+        <span className="cactuscode-settings__row-title">{title}</span>
+        {description && <span className="cactuscode-settings__row-desc">{description}</span>}
       </div>
       <div className="settings-row-control">{children}</div>
     </div>
@@ -239,9 +239,9 @@ function SoundVolumeRow({ api }: { api: NotificationsApi }) {
   };
   if (volume === null) return null;
   return (
-    <div className="mixdog-settings__row">
-      <div className="mixdog-settings__copy">
-        <span className="mixdog-settings__row-title">{t('Notification volume')}</span>
+    <div className="cactuscode-settings__row">
+      <div className="cactuscode-settings__copy">
+        <span className="cactuscode-settings__row-title">{t('Notification volume')}</span>
       </div>
       <div className="settings-row-control notification-volume-control">
         <input

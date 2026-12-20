@@ -1,5 +1,5 @@
 // Structured reasons a voice transcription call failed, mirroring the core's
-// `mixdog-services/src/voice/pipeline.rs` `VoiceErrorCode`. A display surface
+// `cactuscode-services/src/voice/pipeline.rs` `VoiceErrorCode`. A display surface
 // decides on the `code` the error carries (coded-error.ts), never on the
 // English message, which is diagnostic detail for logs only.
 import { carriedErrorCode } from './error-trailer';

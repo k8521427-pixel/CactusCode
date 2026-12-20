@@ -6,7 +6,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'Element', 'Node'],
 });
 const { TooltipLayer } = await import('./TooltipLayer.tsx');
@@ -73,12 +73,12 @@ test('icon-only buttons and links receive hover hints from their accessible name
 test('controls that already show text, form fields and other labelled widgets stay silent unless a screen opts in', async (t) => {
   const host = await mount(
     `
-    <button aria-label="Edit mixdog"><b>mixdog</b><small>C:/Project/sample</small></button>
+    <button aria-label="Edit cactuscode"><b>cactuscode</b><small>C:/Project/sample</small></button>
     <a href="#settings" aria-label="Settings">Settings</a>
     <div role="button" aria-label="Open panel">Panel</div>
     <input aria-label="Search files">
     <textarea aria-label="Message"></textarea>
-    <select aria-label="Project"><option>mixdog</option></select>
+    <select aria-label="Project"><option>cactuscode</option></select>
     <div role="combobox" aria-label="Workflow"></div>
     <div role="switch" aria-label="Notifications"></div>
     <div role="tab" aria-label="Terminal">Terminal</div>

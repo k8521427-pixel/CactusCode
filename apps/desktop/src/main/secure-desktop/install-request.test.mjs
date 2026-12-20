@@ -268,7 +268,7 @@ test('an elevated image refusal reports failed with a clear detail', async () =>
   const { port } = fakePort({ states: ['not-installed'], elevations: [SECURE_DESKTOP_UNTRUSTED_IMAGE_EXIT] });
   const result = await createSecureDesktopInstaller(port).request(KEY);
   assert.equal(result.outcome, 'failed');
-  assert.match(result.detail, /not a signed, unrevoked Mixdog release build/);
+  assert.match(result.detail, /not a signed, unrevoked CactusCode release build/);
 });
 
 test('an undeterminable revocation status reports failed, never installed', async () => {

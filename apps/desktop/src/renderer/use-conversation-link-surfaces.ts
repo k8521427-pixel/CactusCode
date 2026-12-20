@@ -91,11 +91,11 @@ export function useConversationLinkSurfaces(
   useEffect(() => {
     if (!turnChangesSessionId) return undefined;
     const forget = () => forgetTurnPreviewMarks(turnChangesSessionId);
-    window.addEventListener('mixdog:remote-reconnected', forget);
-    window.addEventListener('mixdog:remote-state-gap', forget);
+    window.addEventListener('cactuscode:remote-reconnected', forget);
+    window.addEventListener('cactuscode:remote-state-gap', forget);
     return () => {
-      window.removeEventListener('mixdog:remote-reconnected', forget);
-      window.removeEventListener('mixdog:remote-state-gap', forget);
+      window.removeEventListener('cactuscode:remote-reconnected', forget);
+      window.removeEventListener('cactuscode:remote-state-gap', forget);
       forget();
     };
   }, [turnChangesSessionId]);

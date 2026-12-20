@@ -50,6 +50,6 @@ test('comparablePath folds case only on Windows', () => {
 
 test('a drive or filesystem root accepts entries under it', () => {
   const root = parse(resolve(tmpdir())).root;
-  const entry = 'mixdog-entry-path-missing/file.txt';
+  const entry = 'cactuscode-entry-path-missing/file.txt';
   assert.equal(projectEntryPathIn(root, entry), resolve(root, entry));
 });

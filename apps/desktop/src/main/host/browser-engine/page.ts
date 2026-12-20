@@ -49,7 +49,7 @@ const EVAL_MIN_TIMEOUT_MS = 500;
 const EVAL_MAX_TIMEOUT_MS = 30_000;
 const DOM_QUIET_MAX_MS = 30_000;
 const CHECKPOINT_MAX_MS = 10_000;
-const UTILITY_WORLD = 'mixdog-observation';
+const UTILITY_WORLD = 'cactuscode-observation';
 
 type Documents = ReturnType<typeof createBrowserDocuments>;
 

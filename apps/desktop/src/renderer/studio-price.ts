@@ -43,7 +43,7 @@ const CORE_PRICE_QUOTE_TIMEOUT_MS = 25_000;
 const PRICE_IPC_MARGIN_MS = 5_000;
 export const PRICE_TIMEOUT_MS = CORE_PRICE_RESOLVE_TIMEOUT_MS + CORE_PRICE_QUOTE_TIMEOUT_MS + PRICE_IPC_MARGIN_MS;
 
-const NAMED_PRICES_KEY = 'mixdog.studio-prices.v1';
+const NAMED_PRICES_KEY = 'cactuscode.studio-prices.v1';
 
 let namedPrices: Map<string, number> | null = null;
 

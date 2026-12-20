@@ -17,7 +17,7 @@ async function mountLoading(t, build) {
     expose: ['navigator', 'HTMLElement', 'Node', 'Event', 'MouseEvent'],
     rootId: 'root',
   });
-  dom.window.mixdogDesktop = { gitDiff: () => new Promise(() => {}) };
+  dom.window.cactuscodeDesktop = { gitDiff: () => new Promise(() => {}) };
   await act(async () => root.render(build()));
   return dom.window.document.getElementById('root');
 }
@@ -60,7 +60,7 @@ test('an oversized diff collapses behind Show anyway and resets when another fil
   });
   const longLinePatch = `diff --git a/big.js b/big.js\n--- a/big.js\n+++ b/big.js\n@@ -1,1 +1,1 @@\n-old\n+${'x'.repeat(1_048_577)}\n`;
   const manyLinesPatch = `diff --git a/many.js b/many.js\n--- a/many.js\n+++ b/many.js\n@@ -0,0 +1,15001 @@\n${'+line\n'.repeat(15_001)}`;
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     gitDiff: async (_cwd, rel) => (rel === 'many.js' ? manyLinesPatch : longLinePatch),
   };
   const firstSelection = { kind: 'diff', project: 'C:/proj', source: 'unstaged', rel: 'big.js' };

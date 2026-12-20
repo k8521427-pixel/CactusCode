@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-export const NEW_SCHEDULE_REQUEST_EVENT = 'mixdog:new-schedule-request';
+export const NEW_SCHEDULE_REQUEST_EVENT = 'cactuscode:new-schedule-request';
 
 let pendingAgentId: string | null = null;
 

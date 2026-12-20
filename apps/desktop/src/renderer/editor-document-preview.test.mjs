@@ -10,7 +10,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 installTestDom(null, {
   html: '<!doctype html><html><body><main></main></body></html>',
   jsdom: {
-    url: 'https://mixdog.test/',
+    url: 'https://cactuscode.test/',
   },
   actEnvironment: false,
 });
@@ -28,7 +28,7 @@ const { resetOfficeInstall } = await import('./editor-office-install.ts');
 const { recordDesktopStatus } = await import('./settings/desktop-status-cache.ts');
 
 async function mountSession(api, relPath) {
-  window.mixdogDesktop = api;
+  window.cactuscodeDesktop = api;
   const session = { current: null };
   function Harness() {
     const editorRef = useRef(null);
@@ -344,7 +344,7 @@ test('a failed batch keeps the pages that arrived and Retry re-requests just tha
 
 // ---- Office preview: "Install LibreOffice" in the failure note ----
 async function mountFallback(api, relPath, { active = true } = {}) {
-  window.mixdogDesktop = api;
+  window.cactuscodeDesktop = api;
   let setActive = () => {};
   function Harness() {
     const [paneActive, setPaneActive] = React.useState(active);
@@ -414,7 +414,7 @@ function officeApi({ failure, install }) {
     readProjectFile: async () => ({ content: '', mtimeMs: 11, binary: true, tooLarge: false, encoding: 'utf8' }),
     readEditorBackup: async () => null,
   };
-  // An install done outside Mixdog: only the backend changes, nothing is stored.
+  // An install done outside CactusCode: only the backend changes, nothing is stored.
   const installOutside = () => {
     installed = true;
   };
@@ -520,8 +520,8 @@ test('the phone surface hides the install button', async (t) => {
     install: async () => ({ installed: true }),
   });
   const desktop = await mountFallback(api, 'docs/a.docx');
-  document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
-  t.after(() => document.documentElement.removeAttribute('data-mixdog-mobile-tabs'));
+  document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
+  t.after(() => document.documentElement.removeAttribute('data-cactuscode-mobile-tabs'));
   const phone = await mountFallback(api, 'docs/b.docx');
   try {
     assert.ok(installButton(desktop.host), 'the same failure offers the button without the phone marker');
@@ -533,7 +533,7 @@ test('the phone surface hides the install button', async (t) => {
   }
 });
 
-test('an install outside Mixdog retries the failed preview when the window regains focus', async (t) => {
+test('an install outside CactusCode retries the failed preview when the window regains focus', async (t) => {
   surface(t, true);
   resetOfficeInstall();
   const advance = fakeClock(t);
@@ -554,13 +554,13 @@ test('an install outside Mixdog retries the failed preview when the window regai
     assert.equal(calls.statusReads, 2, 'the focus re-read the engine status');
     assert.deepEqual(calls.refreshes, [true, true], 'both reads asked the host to re-probe');
     assert.ok(host.querySelector('#pages'), 'the failed preview retried and renders');
-    assert.equal(calls.installs, 0, 'nothing was installed from Mixdog');
+    assert.equal(calls.installs, 0, 'nothing was installed from CactusCode');
   } finally {
     await act(async () => root.unmount());
   }
 });
 
-test('an install outside Mixdog retries the failed preview when its pane is activated', async (t) => {
+test('an install outside CactusCode retries the failed preview when its pane is activated', async (t) => {
   surface(t, true);
   resetOfficeInstall();
   const advance = fakeClock(t);
@@ -626,12 +626,12 @@ function protectedApi(password) {
       // As the IPC rejection arrives: Electron's prefix, then the runtime's coded text.
       if (!options.password) {
         throw new Error(
-          "Error invoking remote method 'mixdog:preview-document-pages': Error: This file is password-protected and can't be previewed. (OFFICE_PREVIEW_PASSWORD_PROTECTED)"
+          "Error invoking remote method 'cactuscode:preview-document-pages': Error: This file is password-protected and can't be previewed. (OFFICE_PREVIEW_PASSWORD_PROTECTED)"
         );
       }
       if (options.password !== password) {
         throw new Error(
-          "Error invoking remote method 'mixdog:preview-document-pages': Error: That password didn't work. (OFFICE_PREVIEW_WRONG_PASSWORD)"
+          "Error invoking remote method 'cactuscode:preview-document-pages': Error: That password didn't work. (OFFICE_PREVIEW_WRONG_PASSWORD)"
         );
       }
       return { format: 'docx', mtimeMs: 1, size: 1, pageCount: 1, pages: options.pages.map(renderedPage) };

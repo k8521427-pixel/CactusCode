@@ -17,7 +17,7 @@ export const MEMORY_RUNTIME_RECOVERING = 'MEMORY_RUNTIME_RECOVERING';
 export const MEMORY_RUNTIME_PREPARING = 'MEMORY_RUNTIME_PREPARING';
 /** The opening ended without the database; another opening may succeed (the message names the cause). */
 export const MEMORY_RUNTIME_FAILED = 'MEMORY_RUNTIME_FAILED';
-/** The database cannot use the folder Mixdog keeps it in, which only the user can change (the message says how). */
+/** The database cannot use the folder CactusCode keeps it in, which only the user can change (the message says how). */
 export const MEMORY_RUNTIME_UNSUPPORTED_PATH = 'MEMORY_RUNTIME_UNSUPPORTED_PATH';
 
 /** The step each code of an opening that still runs names. */

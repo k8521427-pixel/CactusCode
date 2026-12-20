@@ -1,4 +1,4 @@
-//   1. $env:MIXDOG_ELECTRON_BUILD_TARGETS='renderer'
+//   1. $env:CACTUSCODE_ELECTRON_BUILD_TARGETS='renderer'
 //      node node_modules/electron-vite/dist/cli.js build --outDir <tmp>/bundle
 //   2. node scripts/phone-local-bundle.mjs --bundle=<tmp>/bundle/renderer [--serial=emulator-5554] [--no-reload]
 //      (Ctrl+C stops it)

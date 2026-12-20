@@ -39,7 +39,7 @@ function refPointHarness() {
       return this;
     },
   });
-  window.__mixdogAgentSnapshot = {
+  window.__cactuscodeAgentSnapshot = {
     id: 'p1-s1',
     refs: new Map([['p1-s1-e1', { element: target, frames: [] }]]),
   };
@@ -54,7 +54,7 @@ test('browser ref clicks accept the target tree, reject overlays, and never alia
     assert.equal(point.x, 60);
     assert.equal(point.y, 40);
 
-    harness.window.__mixdogAgentSnapshot = {
+    harness.window.__cactuscodeAgentSnapshot = {
       id: 'p1-s1',
       refs: new Map([['p1-s1-e1', { element: harness.nested, frames: [] }]]),
     };
@@ -64,7 +64,7 @@ test('browser ref clicks accept the target tree, reject overlays, and never alia
     const arbitraryAncestor = await harness.window.eval(browserRefPointExpression('p1-s1-e1'));
     assert.equal(arbitraryAncestor.error, 'covered');
 
-    harness.window.__mixdogAgentSnapshot = {
+    harness.window.__cactuscodeAgentSnapshot = {
       id: 'p1-s1',
       refs: new Map([['p1-s1-e1', { element: harness.link, frames: [] }]]),
     };
@@ -75,7 +75,7 @@ test('browser ref clicks accept the target tree, reject overlays, and never alia
     assert.equal(equivalent.x, 60);
     assert.equal(equivalent.y, 40);
 
-    harness.window.__mixdogAgentSnapshot = {
+    harness.window.__cactuscodeAgentSnapshot = {
       id: 'p1-s1',
       refs: new Map([['p1-s1-e1', { element: harness.target, frames: [] }]]),
     };
@@ -84,7 +84,7 @@ test('browser ref clicks accept the target tree, reject overlays, and never alia
     assert.equal(covered.error, 'covered');
     assert.match(covered.covering, /Blocking dialog/);
 
-    harness.window.__mixdogAgentSnapshot = {
+    harness.window.__cactuscodeAgentSnapshot = {
       id: 'p1-s2',
       refs: new Map([['p1-s2-e1', { element: harness.overlay, frames: [] }]]),
     };
@@ -235,7 +235,7 @@ test('semantic snapshots include shadow controls, omit password values, and bind
     assert.doesNotMatch(JSON.stringify(payload), /do-not-leak/);
     const custom = payload.elements.find((entry) => entry.name === 'Custom');
     assert.ok(custom.states.every((state) => state.length <= 89));
-    assert.ok(window.__mixdogAgentSnapshot.refs.has(payload.elements[0].ref));
+    assert.ok(window.__cactuscodeAgentSnapshot.refs.has(payload.elements[0].ref));
   } finally {
     dom.window.close();
   }
@@ -314,7 +314,7 @@ test('a hidden checkbox resolves through its label, and the label can still be c
     input.getBoundingClientRect = rect(0, 0, 0, 0);
     lonely.getBoundingClientRect = rect(0, 0, 0, 0);
     label.getBoundingClientRect = rect(10, 20, 100, 40);
-    window.__mixdogAgentSnapshot = {
+    window.__cactuscodeAgentSnapshot = {
       id: 'p6-s1',
       refs: new Map([
         ['p6-s1-e1', { element: input, frames: [] }],

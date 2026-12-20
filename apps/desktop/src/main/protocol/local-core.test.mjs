@@ -17,7 +17,7 @@ import {
   forceEndCore,
   requestCoreStop,
   DESKTOP_CORE_READY_TIMEOUT_MS,
-  packagedMixdogRoot,
+  packagedCactusCodeRoot,
   readCoreState,
   resolveCoreBlock,
   resolveLocalCore,
@@ -32,21 +32,21 @@ test('a packaged app tells the core where its unpacked resources and its profile
   const userData = join('r', 'profile');
   assert.deepEqual(coreEnvironment(true, resources, userData, base), {
     PATH: 'p',
-    MIXDOG_ROOT: join(resources, 'runtime.asar.unpacked', 'node_modules', 'mixdog', 'src'),
-    MIXDOG_DESKTOP_USER_DATA: userData,
+    CACTUSCODE_ROOT: join(resources, 'runtime.asar.unpacked', 'node_modules', 'cactuscode', 'src'),
+    CACTUSCODE_DESKTOP_USER_DATA: userData,
   });
-  assert.equal(packagedMixdogRoot(resources), coreEnvironment(true, resources, userData, {}).MIXDOG_ROOT);
+  assert.equal(packagedCactusCodeRoot(resources), coreEnvironment(true, resources, userData, {}).CACTUSCODE_ROOT);
   assert.equal(coreEnvironment(false, resources, userData, base), base);
 });
 
 test('the packaged core binary sits beside the resources', () => {
-  assert.equal(coreBinaryPath(true, 'res', 'win32'), join('res', 'core', 'mixdogd.exe'));
-  assert.equal(coreBinaryPath(true, 'res', 'linux'), join('res', 'core', 'mixdogd'));
+  assert.equal(coreBinaryPath(true, 'res', 'win32'), join('res', 'core', 'cactusd.exe'));
+  assert.equal(coreBinaryPath(true, 'res', 'linux'), join('res', 'core', 'cactusd'));
 });
 
 test('on Windows the core is started under the name of the app through a hard link the app keeps current', () => {
-  const bin = join('res', 'core', 'mixdogd.exe');
-  const named = join('res', 'core', 'Mixdog.exe');
+  const bin = join('res', 'core', 'cactusd.exe');
+  const named = join('res', 'core', 'CactusCode.exe');
   const world = (files) => {
     const calls = [];
     return {
@@ -82,8 +82,8 @@ test('on Windows the core is started under the name of the app through a hard li
   assert.equal(coreLaunchPath(true, 'res', 'win32', w.fs), bin);
   assert.equal(coreLaunchPath(true, 'res', 'win32', world({}).fs), bin);
   // Elsewhere there is no second name.
-  assert.equal(coreLaunchPath(true, 'res', 'linux', world({}).fs), join('res', 'core', 'mixdogd'));
-  assert.equal(coreLaunchPath(false, 'res', 'win32', world({}).fs), process.env.MIXDOGD_BIN || 'mixdogd');
+  assert.equal(coreLaunchPath(true, 'res', 'linux', world({}).fs), join('res', 'core', 'cactusd'));
+  assert.equal(coreLaunchPath(false, 'res', 'win32', world({}).fs), process.env.CACTUSD_BIN || 'cactusd');
 });
 
 test('a quit waits for the core this app started, and no longer than it is given', async () => {
@@ -113,7 +113,7 @@ test('a quit asks only the core this app started to stop, and does not wait past
   const ask = (overrides) =>
     requestCoreStop({
       child: ours,
-      bin: 'mixdogd',
+      bin: 'cactusd',
       runtimeRoot: 'rt',
       env: { A: '1' },
       timeoutMs: 50,
@@ -125,9 +125,9 @@ test('a quit asks only the core this app started to stop, and does not wait past
   // A quit's stop is forced: the app has detached, so nothing could confirm an abort, and a stop that waits for idle never ends a busy core.
   assert.equal(await kind(), 'sent');
   assert.deepEqual(runs.pop(), {
-    bin: 'mixdogd',
+    bin: 'cactusd',
     args: ['ctl', 'stop', '--force', '--reason', 'userStop', '--json'],
-    env: { A: '1', MIXDOG_RUNTIME_ROOT: 'rt' },
+    env: { A: '1', CACTUSCODE_RUNTIME_ROOT: 'rt' },
   });
   // The discovery file names another core: it is not ours to stop.
   assert.equal(await kind({ readDiscovery: named(8) }), 'not-ours');
@@ -157,7 +157,7 @@ test('the app is told the core process it starts', async () => {
   const told = [];
   const resolve = resolveLocalCore({
     runtimeRoot: 'unused',
-    bin: 'mixdogd',
+    bin: 'cactusd',
     environmentReady: async () => {},
     onLaunched: (started) => told.push(started),
     spawnImpl: (_bin, args, options) => {
@@ -186,8 +186,8 @@ test('the core is started on the runtime root the app selected', async () => {
   const child = Object.assign(new EventEmitter(), { pid: 1, unref() {} });
   let spawnedEnv;
   const resolve = resolveLocalCore({
-    runtimeRoot: join('tmp', 'mixdog'),
-    bin: 'mixdogd',
+    runtimeRoot: join('tmp', 'cactuscode'),
+    bin: 'cactusd',
     env: () => ({ PATH: 'p' }),
     environmentReady: async () => {},
     spawnImpl: (_bin, _args, options) => {
@@ -201,7 +201,7 @@ test('the core is started on the runtime root the app selected', async () => {
     },
   });
   await assert.rejects(resolve(), /stop here/);
-  assert.deepEqual(spawnedEnv, { PATH: 'p', MIXDOG_RUNTIME_ROOT: join('tmp', 'mixdog') });
+  assert.deepEqual(spawnedEnv, { PATH: 'p', CACTUSCODE_RUNTIME_ROOT: join('tmp', 'cactuscode') });
 });
 
 test('launching the core spawns it detached with the given environment', async (context) => {
@@ -217,9 +217,9 @@ test('launching the core spawns it detached with the given environment', async (
       unref() {},
     };
   };
-  const env = { MIXDOG_ROOT: 'x' };
+  const env = { CACTUSCODE_ROOT: 'x' };
   await launchCore({
-    bin: 'mixdogd',
+    bin: 'cactusd',
     env,
     spawnImpl,
     beginCapture: (options) => beginDaemonSpawnCapture({ ...options, dataDir, prune: false }),
@@ -243,7 +243,7 @@ test('a launcher that owns its core starts it as an ordinary child', async (cont
     };
   };
   await launchCore({
-    bin: 'mixdogd',
+    bin: 'cactusd',
     detached: false,
     spawnImpl,
     beginCapture: (options) => beginDaemonSpawnCapture({ ...options, dataDir, prune: false }),
@@ -256,7 +256,7 @@ test('the launched core writes fd 2 into its boot capture, which records its rea
   const spawned = [];
   const child = Object.assign(new EventEmitter(), { pid: 5150, unref: () => {} });
   const capture = await launchCore({
-    bin: 'mixdogd',
+    bin: 'cactusd',
     spawnImpl: (bin, args, options) => {
       spawned.push({ bin, args, options });
       setImmediate(() => child.emit('spawn'));
@@ -266,7 +266,7 @@ test('the launched core writes fd 2 into its boot capture, which records its rea
   });
   assert.deepEqual(
     spawned.map(({ bin, args }) => [bin, ...args]),
-    [['mixdogd', 'serve']]
+    [['cactusd', 'serve']]
   );
   assert.equal(spawned[0].options.detached, true);
   assert.equal(typeof spawned[0].options.stdio[2], 'number', 'fd 2 is the capture file');
@@ -308,7 +308,7 @@ test('the desktop waits for a core that takes 20 s to serve, as a large profile 
   let asked;
   const endpoint = resolveLocalCore({
     runtimeRoot: 'unused',
-    bin: 'mixdogd',
+    bin: 'cactusd',
     environmentReady: async () => {},
     ensure: async (options) => {
       asked = options;
@@ -612,7 +612,7 @@ test('a teardown timeout firing after the root core exits still awaits the in-fl
 });
 
 test('forceEndCore writes who killed the core and why before the kill, and waitForExit waits on the child exit event so the capture is recorded before quit exits', async (t) => {
-  const dataDir = mkdtempSync(join(tmpdir(), 'mixdog-force-end-record-'));
+  const dataDir = mkdtempSync(join(tmpdir(), 'cactuscode-force-end-record-'));
   t.after(() => rmSync(dataDir, { recursive: true, force: true }));
   const capture = beginDaemonSpawnCapture({ launcher: 'core', dataDir, log: () => {}, prune: false });
   const child = Object.assign(new EventEmitter(), { pid: 54321, exitCode: null, signalCode: null });
@@ -675,7 +675,7 @@ test('forceEndCore writes who killed the core and why before the kill, and waitF
 });
 
 test('forceEndCore with waitForExit records a real child exit and stderr size before resolving', async (t) => {
-  const dataDir = mkdtempSync(join(tmpdir(), 'mixdog-force-end-real-'));
+  const dataDir = mkdtempSync(join(tmpdir(), 'cactuscode-force-end-real-'));
   const capture = beginDaemonSpawnCapture({ launcher: 'core', dataDir, log: () => {}, prune: false });
   const child = spawn(
     process.execPath,
@@ -975,14 +975,14 @@ test('a core whose binary cannot be started is a confirmed failure at the first 
   let spawns = 0;
   const resolve = resolveLocalCore({
     runtimeRoot: 'unused',
-    bin: join('res', 'core', 'mixdogd.exe'),
+    bin: join('res', 'core', 'cactusd.exe'),
     environmentReady: async () => {},
     reports,
     beginCapture: (options) => beginDaemonSpawnCapture({ ...options, dataDir, prune: false }),
     spawnImpl: () => {
       spawns += 1;
       const child = Object.assign(new EventEmitter(), { unref() {} });
-      queueMicrotask(() => child.emit('error', Object.assign(new Error('spawn mixdogd ENOENT'), { code: 'ENOENT' })));
+      queueMicrotask(() => child.emit('error', Object.assign(new Error('spawn cactusd ENOENT'), { code: 'ENOENT' })));
       return child;
     },
     ensure: (options) =>
@@ -995,7 +995,7 @@ test('a core whose binary cannot be started is a confirmed failure at the first 
       }),
   });
   const first = await resolve().catch((error) => error);
-  assert.match(first.message, /cannot start .*mixdogd\.exe: spawn mixdogd ENOENT/);
+  assert.match(first.message, /cannot start .*cactusd\.exe: spawn cactusd ENOENT/);
   assert.ok(first.coreLaunchFailed, 'the window is answered launchFailed, not an error to redial on');
   assert.equal(first.coreLaunchFailed, reports.confirmed());
   assert.deepEqual(heard, [{ message: first.message, exitCode: null, stderrPath: null, blocked: null }]);
@@ -1015,7 +1015,7 @@ test("a wait for the core that ends with none serving (never published, stalled,
     let clock = 0;
     const resolve = resolveLocalCore({
       runtimeRoot: 'unused',
-      bin: 'mixdogd',
+      bin: 'cactusd',
       environmentReady: async () => {},
       reports,
       ensure: (options) =>
@@ -1081,7 +1081,7 @@ test('a confirmed failure stays until the user chooses Try again: other attempts
   let retried = false;
   const resolve = resolveLocalCore({
     runtimeRoot: 'unused',
-    bin: 'mixdogd',
+    bin: 'cactusd',
     environmentReady: async () => {},
     reports,
     ensure: async (options) => {
@@ -1119,7 +1119,7 @@ test('the latch governs attempts already in flight: one that waited on the core 
   let paths = 0;
   const inFlight = resolveLocalCore({
     runtimeRoot: 'unused',
-    bin: 'mixdogd',
+    bin: 'cactusd',
     environmentReady: async () => {},
     reports,
     ensure: async (options) => {
@@ -1130,7 +1130,7 @@ test('the latch governs attempts already in flight: one that waited on the core 
   })().catch((error) => error);
   const other = resolveLocalCore({
     runtimeRoot: 'unused',
-    bin: 'mixdogd',
+    bin: 'cactusd',
     environmentReady: async () => {},
     reports,
     ensure: async () => {
@@ -1167,7 +1167,7 @@ test('a confirmed failure does not keep a working core behind the card: an attem
   const serving = { state: 'serving', rpcPort: 4242, blocked: null };
   const resolve = resolveLocalCore({
     runtimeRoot: 'unused',
-    bin: 'mixdogd',
+    bin: 'cactusd',
     environmentReady: async () => {},
     reports,
     ensure: async () => serving,
@@ -1183,7 +1183,7 @@ test('an attempt that attaches to a core this app did not start names its pid to
   const attached = [];
   const found = resolveLocalCore({
     runtimeRoot: 'unused',
-    bin: 'mixdogd',
+    bin: 'cactusd',
     environmentReady: async () => {},
     onAttached: (pid) => attached.push(pid),
     ensure: async () => ({ state: 'serving', rpcPort: 4242, pid: 77 }),
@@ -1194,7 +1194,7 @@ test('an attempt that attaches to a core this app did not start names its pid to
   const child = Object.assign(new EventEmitter(), { pid: 5, exitCode: null, signalCode: null, unref() {} });
   const own = resolveLocalCore({
     runtimeRoot: 'unused',
-    bin: 'mixdogd',
+    bin: 'cactusd',
     environmentReady: async () => {},
     onAttached: (pid) => attached.push(pid),
     spawnImpl: () => child,
@@ -1234,7 +1234,7 @@ test('resolveLocalCore reports each call as one attempt and rethrows what the la
   let step = 0;
   const resolve = resolveLocalCore({
     runtimeRoot: 'unused',
-    bin: 'mixdogd',
+    bin: 'cactusd',
     environmentReady: async () => {},
     reports,
     ensure: async (options) => {
@@ -1271,7 +1271,7 @@ function launcherWorld({ reports, hold = false, ...options } = {}) {
   };
   world.resolve = resolveLocalCore({
     runtimeRoot: 'unused',
-    bin: 'mixdogd',
+    bin: 'cactusd',
     environmentReady: async () => {},
     reports,
     now: () => world.clock,
@@ -1512,7 +1512,7 @@ test('a block that clears by itself does not skip the relaunch delay', async () 
   assert.equal(world.children.length, 2);
 });
 test("the discovery file's rebuild counts are read only when they count something", async () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-core-state-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-core-state-'));
   try {
     const read = async (core) => {
       writeFileSync(
@@ -1712,7 +1712,7 @@ test('the action past a block releases an owner the core could not prove through
     requests.map(({ url, method, body }) => [url, method, body]),
     [['http://127.0.0.1:4242/stop', 'POST', { force: true }]]
   );
-  assert.equal(requests[0].headers['X-Mixdog-Daemon-Token'], 'legacy-token');
+  assert.equal(requests[0].headers['X-CactusCode-Daemon-Token'], 'legacy-token');
   assert.deepEqual(ended, [], 'it stops itself');
   await resolveCoreBlock(daemon, reachable, {
     fetchImpl: answering({ '/stop': [401, { error: 'unauthorized' }] }),
@@ -1796,7 +1796,7 @@ test('attempts made while the core this app started still runs wait on it instea
   const spawned = [];
   const resolve = resolveLocalCore({
     runtimeRoot: 'unused',
-    bin: 'mixdogd',
+    bin: 'cactusd',
     environmentReady: async () => {},
     reports,
     beginCapture: () => ({ stderrStdio: 'ignore', track() {}, noteSpawnError() {} }),
@@ -1825,7 +1825,7 @@ test('no core is started while an update holds launches shut: the refusal is no 
   let spawns = 0;
   const resolve = resolveLocalCore({
     runtimeRoot: 'unused',
-    bin: 'mixdogd',
+    bin: 'cactusd',
     environmentReady: async () => {},
     reports,
     launches,
@@ -1833,7 +1833,7 @@ test('no core is started while an update holds launches shut: the refusal is no 
     spawnImpl: () => {
       spawns += 1;
       const child = Object.assign(new EventEmitter(), { unref() {} });
-      queueMicrotask(() => child.emit('error', Object.assign(new Error('spawn mixdogd ENOENT'), { code: 'ENOENT' })));
+      queueMicrotask(() => child.emit('error', Object.assign(new Error('spawn cactusd ENOENT'), { code: 'ENOENT' })));
       return child;
     },
     ensure: (options) => options.launch(),
@@ -1872,7 +1872,7 @@ test('a core seen serving restarts what gave up on it before it served: every se
 });
 
 // The core writes an owner it could not prove as `{kind: 'undecidable', pid, image, commandLine, startTime}`, with no `releasable`
-// field: the card offered "Stop it and continue", and its action ended a process that may not be Mixdog's instead of releasing it.
+// field: the card offered "Stop it and continue", and its action ended a process that may not be CactusCode's instead of releasing it.
 test('an owner the core could not prove, as the core writes it, is released through the core and never ended', async (context) => {
   const root = mkdtempSync(join(tmpdir(), 'local-core-'));
   context.after(() => rmSync(root, { recursive: true, force: true }));
@@ -1913,7 +1913,7 @@ test('an owner the core could not prove, as the core writes it, is released thro
   });
   const error = await resolveLocalCore({
     runtimeRoot: root,
-    bin: 'mixdogd',
+    bin: 'cactusd',
     environmentReady: async () => {},
     reports,
     ensure: (options) => ensureCore({ ...options, sleep: async () => {} }),
@@ -1927,7 +1927,7 @@ test('an owner the core could not prove, as the core writes it, is released thro
     ['/mgmt/status', 'GET', 'Bearer core-token'],
     ['/mgmt/release', 'POST', 'Bearer core-token'],
   ]);
-  assert.deepEqual(ended, [], 'a process that may not be Mixdog is never ended');
+  assert.deepEqual(ended, [], 'a process that may not be CactusCode is never ended');
 });
 
 // On the first start after 1.4.5 main's link asked the earlier daemon to step aside and started the core; a window's attempt that
@@ -1966,7 +1966,7 @@ test("every attempt shares what the earlier daemon answered: it is asked once, a
     let launched = false;
     const resolve = resolveLocalCore({
       runtimeRoot: 'unused',
-      bin: 'mixdogd',
+      bin: 'cactusd',
       environmentReady: async () => {},
       reports,
       retireLegacy: (discovery) => {

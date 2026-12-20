@@ -23,32 +23,32 @@ const scratch = () => mkdtempSync(join(import.meta.dirname, '.capture-core-test-
 test('the capture profile lives inside the user data directory', () => {
   const profile = captureProfile(join(import.meta.dirname, 'userdata'));
   for (const path of Object.values(profile)) assert.ok(path.startsWith(profile.root), path);
-  assert.equal(profile.config, join(profile.data, 'mixdog-config.json'));
+  assert.equal(profile.config, join(profile.data, 'cactuscode-config.json'));
 });
 
-test('the core environment moves every store into the profile and drops the parent MIXDOG names', () => {
+test('the core environment moves every store into the profile and drops the parent CACTUSCODE names', () => {
   const profile = captureProfile(join(import.meta.dirname, 'userdata'));
   const env = captureCoreEnvironment(profile, {
     PATH: 'p',
-    MIXDOGD_BIN: 'mixdogd',
-    MIXDOG_HOME: 'C:\\installed',
-    MIXDOG_DATA_DIR: 'C:\\installed\\data',
-    MIXDOG_RELAY_URL: 'wss://relay.example',
-    MIXDOG_SOMETHING_ELSE: '1',
+    CACTUSD_BIN: 'cactusd',
+    CACTUSCODE_HOME: 'C:\\installed',
+    CACTUSCODE_DATA_DIR: 'C:\\installed\\data',
+    CACTUSCODE_RELAY_URL: 'wss://relay.example',
+    CACTUSCODE_SOMETHING_ELSE: '1',
   });
   assert.equal(env.PATH, 'p');
-  assert.equal(env.MIXDOGD_BIN, 'mixdogd');
-  assert.equal(env.MIXDOG_SOMETHING_ELSE, undefined);
-  assert.equal(env.MIXDOG_RELAY_URL, 'off');
+  assert.equal(env.CACTUSD_BIN, 'cactusd');
+  assert.equal(env.CACTUSCODE_SOMETHING_ELSE, undefined);
+  assert.equal(env.CACTUSCODE_RELAY_URL, 'off');
   for (const key of [
-    'MIXDOG_HOME',
-    'MIXDOG_CONFIG_DIR',
-    'MIXDOG_DATA_DIR',
-    'MIXDOG_RUNTIME_ROOT',
-    'MIXDOG_BRIDGE_DISCOVERY_DIR',
-    'MIXDOG_PROJECTS_FILE',
-    'MIXDOG_USER_DATA_BACKUP_ROOT',
-    'MIXDOG_DESKTOP_USER_DATA',
+    'CACTUSCODE_HOME',
+    'CACTUSCODE_CONFIG_DIR',
+    'CACTUSCODE_DATA_DIR',
+    'CACTUSCODE_RUNTIME_ROOT',
+    'CACTUSCODE_BRIDGE_DISCOVERY_DIR',
+    'CACTUSCODE_PROJECTS_FILE',
+    'CACTUSCODE_USER_DATA_BACKUP_ROOT',
+    'CACTUSCODE_DESKTOP_USER_DATA',
   ]) {
     assert.ok(env[key].startsWith(profile.root), `${key} = ${env[key]}`);
   }
@@ -99,8 +99,8 @@ function fakeDependencies(events) {
   return {
     queue,
     dependencies: {
-      bin: 'mixdogd-test',
-      baseEnv: { MIXDOGD_BIN: 'mixdogd-test' },
+      bin: 'cactusd-test',
+      baseEnv: { CACTUSD_BIN: 'cactusd-test' },
       loadProvider: async () => ({
         startProvider: async () => ({
           baseURL: 'http://127.0.0.1:1',
@@ -165,7 +165,7 @@ test('startCaptureCore closes the provider when the core does not come up', asyn
 });
 
 test('startCaptureCore refuses to start without a core binary', async () => {
-  await assert.rejects(startCaptureCore({ userData: 'unused' }, { baseEnv: {} }), /MIXDOGD_BIN/);
+  await assert.rejects(startCaptureCore({ userData: 'unused' }, { baseEnv: {} }), /CACTUSD_BIN/);
 });
 
 test('the capture relay opens the window port to the capture core under the main role', async () => {
@@ -196,7 +196,7 @@ test('the capture relay opens the window port to the capture core under the main
   const { generation } = await relay.open(webContents);
   assert.equal(opened[0].url, 'ws://127.0.0.1:9/rpc');
   assert.equal(opened[0].headers.Authorization, 'Bearer tok');
-  assert.equal(opened[0].headers['Mixdog-Window-Role'], 'main');
+  assert.equal(opened[0].headers['CactusCode-Window-Role'], 'main');
   assert.deepEqual(posted.at(-1).message, { generation, slot: 'primary', role: 'main', target: 'local' });
   relay.dispose();
 });

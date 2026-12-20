@@ -12,13 +12,13 @@ const user = 'tem' + 'pe';
 const driveD = 'D:';
 const driveC = 'C:';
 const samples = [
-  `${driveD}\\mixdog-build\\tools\\x.ps1`,
-  `${driveD}/mixdog-build/tmp/w1`,
+  `${driveD}\\cactuscode-build\\tools\\x.ps1`,
+  `${driveD}/cactuscode-build/tmp/w1`,
   `${driveD}\\\\Project\\\\app`,
-  `C:\\Users\\${user}\\.mixdog`,
+  `C:\\Users\\${user}\\.cactuscode`,
   `C:/Users/${user}/AppData`,
-  `${driveC}\\Project\\mixdog\\src`,
-  `${driveC.toLowerCase()}/project/mixdog/`,
+  `${driveC}\\Project\\cactuscode\\src`,
+  `${driveC.toLowerCase()}/project/cactuscode/`,
   `/Users/${user}/work`,
   `/home/${user}/work`,
 ];
@@ -108,8 +108,8 @@ test('production files beside allow-listed material are still scanned', () => {
     'apps/desktop/src/renderer/remote-protocol-chat-history.node.ts',
     'apps/desktop/src/main/protocol/service-route.ts',
     'packages/protocol-client/test/live-turn-other.json',
-    'native/core/crates/mixdog-entry/src/main.rs',
-    'native/mixdog-browser-import/dist/other.exe',
+    'native/core/crates/cactuscode-entry/src/main.rs',
+    'native/cactuscode-browser-import/dist/other.exe',
     'benchmarks/terminal-bench-2.1/records-extra/a.json',
   ];
   assert.equal(scan(beside, () => samples[5]).length, beside.length);

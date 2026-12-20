@@ -63,7 +63,7 @@ async function setup(t) {
     expose: ['navigator', 'Element', 'HTMLElement', 'Node', 'Event', 'CustomEvent', 'MutationObserver'],
   });
   const noop = () => {};
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     rendererDiagnostic: noop,
     listProviderModels: async () => [MODEL, PERSISTENT_MODEL],
     sessionStreamPosition: async () => ({ epoch: 'unfed', seq: 1, order: 1 }),
@@ -538,11 +538,11 @@ test('/persistent in a composer whose panel holds the model picker: it turns Per
 async function sessionPane(t, { model, effort, served }) {
   const view = await setup(t);
   await import('./SessionRail.tsx');
-  window.mixdogDesktop.listProviderModels = async () => served();
+  window.cactuscodeDesktop.listProviderModels = async () => served();
   const asked = [];
   const held = [];
-  const invoke = window.mixdogDesktop.invokeCapability;
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  const invoke = window.cactuscodeDesktop.invokeCapability;
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     if (request.capability !== 'setEffort') return invoke(request);
     asked.push(request.args[0]);
     await new Promise((resolve) => held.push(resolve));
@@ -692,8 +692,8 @@ test('rail session handover aligns sessionId and reviewSessionId when sessionAdd
     frameSource: 'live',
   });
   const requestedContextSessions = [];
-  const origInvoke = window.mixdogDesktop.invokeCapability;
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  const origInvoke = window.cactuscodeDesktop.invokeCapability;
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     if (request.capability === 'contextStatus') requestedContextSessions.push(request.sessionId);
     return origInvoke(request);
   };

@@ -2,7 +2,7 @@ import { monaco } from './monaco-setup';
 
 let monoRemeasureArmed = false;
 
-export const MIXDOG_EDITOR_SCROLLBAR = {
+export const CACTUSCODE_EDITOR_SCROLLBAR = {
   arrowSize: 0,
   verticalScrollbarSize: 14,
   horizontalScrollbarSize: 12,

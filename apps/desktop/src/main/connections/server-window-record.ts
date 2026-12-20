@@ -95,7 +95,7 @@ export function createServerWindows(deps: ServerWindowsDeps): ServerWindows {
   };
 }
 
-/** `MIXDOG_SSH_TARGET` (development and tests): the core connects the target as a server that is not saved and asks this
+/** `CACTUSCODE_SSH_TARGET` (development and tests): the core connects the target as a server that is not saved and asks this
  *  desktop for its window (`host/window/open`). Called once the host role has claimed. A refusal rejects with the
  *  failure code. */
 export async function openEnvSshTarget(core: CoreCaller, target: string): Promise<void> {

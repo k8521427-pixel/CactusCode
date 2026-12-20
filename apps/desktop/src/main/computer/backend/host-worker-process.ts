@@ -6,7 +6,7 @@ import { computerNativeBinary, computerNativeEnvironment } from './native-host';
 import type { WorkerLedgers } from './worker-ledgers';
 import { createComputerLineDecoder } from '../../../shared/core-src/runtime/computer-bridge/limits.mjs';
 
-const POINTER_LINE_PREFIX = '@@MIXDOG_POINTER@@';
+const POINTER_LINE_PREFIX = '@@CACTUSCODE_POINTER@@';
 
 export function launchHostProcess(options: {
   ledgers: WorkerLedgers;
@@ -23,8 +23,8 @@ export function launchHostProcess(options: {
     windowsHide: true,
     env: computerNativeEnvironment(inputMarker, {
       ...options.nativeEnvironment(),
-      ...(ledgerPath ? { MIXDOG_COMPUTER_INACTIVE_LEDGER: ledgerPath } : {}),
-      ...(windows && options.hostForegroundLock ? { MIXDOG_COMPUTER_HOST_FOREGROUND_LOCK: '1' } : {}),
+      ...(ledgerPath ? { CACTUSCODE_COMPUTER_INACTIVE_LEDGER: ledgerPath } : {}),
+      ...(windows && options.hostForegroundLock ? { CACTUSCODE_COMPUTER_HOST_FOREGROUND_LOCK: '1' } : {}),
     }),
   });
   if (ledgerPath) ledgers.assign(child, ledgerPath);

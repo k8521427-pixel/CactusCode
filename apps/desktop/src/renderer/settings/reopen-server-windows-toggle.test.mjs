@@ -25,7 +25,7 @@ const isOn = (el) => (el.type === 'checkbox' ? el.checked : el.getAttribute('ari
 test('the toggle shows the stored setting and nothing until it is read', async (t) => {
   const pending = Promise.withResolvers();
   const dom = await mount(t, { getReopenServerWindows: () => pending.promise });
-  assert.equal(dom.document.querySelector('.mixdog-settings__row'), null);
+  assert.equal(dom.document.querySelector('.cactuscode-settings__row'), null);
   await act(async () => pending.resolve(true));
   assert.match(dom.document.body.textContent, /Reopen server windows when the app starts/);
   assert.equal(isOn(checkbox(dom.document)), true);
@@ -36,7 +36,7 @@ test('a setting that cannot be read leaves no toggle until a settings announceme
   useConnectionsCore({ getReopenServerWindows: () => read() });
   const dom = installTestDom(t, DOM);
   const listeners = new Set();
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     subscribeSettingsChanged: (listener) => {
       listeners.add(listener);
       return () => listeners.delete(listener);
@@ -44,7 +44,7 @@ test('a setting that cannot be read leaves no toggle until a settings announceme
   };
   await act(async () => dom.root.render(React.createElement(ReopenServerWindowsToggle)));
   await settle();
-  assert.equal(dom.document.querySelector('.mixdog-settings__row'), null);
+  assert.equal(dom.document.querySelector('.cactuscode-settings__row'), null);
   read = () => Promise.resolve(true);
   await act(async () => {
     for (const listener of [...listeners]) listener({ scope: 'desktop' });

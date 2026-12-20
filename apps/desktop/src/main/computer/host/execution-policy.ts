@@ -136,7 +136,7 @@ export function createComputerExecutionPolicy(raw?: unknown, now = Date.now) {
 }
 
 /** Only trusted host launch configuration can select a policy; tool arguments cannot. */
-export function loadComputerExecutionPolicy(path = process.env.MIXDOG_COMPUTER_POLICY_FILE) {
+export function loadComputerExecutionPolicy(path = process.env.CACTUSCODE_COMPUTER_POLICY_FILE) {
   if (path === undefined) return createComputerExecutionPolicy();
   if (!path.trim()) invalid();
   try {

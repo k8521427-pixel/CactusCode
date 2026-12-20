@@ -2,9 +2,9 @@
 // The native runtime archives of a release and what the npm package carries about them (scripts/npm-platforms.mjs says why):
 //   node scripts/npm-runtime-assets.mjs --artifacts <folder> --out <folder> --package <folder> --build-id <id>
 //       [--repository <owner/name>] [--tag <tag>]
-//     writes <out>/mixdog-runtime-<key>.tar.gz for every platform, from the artifacts of mixdogd-build.yml downloaded side by
-//     side (<artifacts>/mixdogd-<target>/{mixdogd,mixdog-askpass} and <artifacts>/mixdog-entry-<target>/mixdog): the three
-//     programs and the Office templates the core reads beside mixdogd, as they sit in the runtime folder. Then, into the
+//     writes <out>/cactuscode-runtime-<key>.tar.gz for every platform, from the artifacts of cactusd-build.yml downloaded side by
+//     side (<artifacts>/cactusd-<target>/{cactusd,cactuscode-askpass} and <artifacts>/cactuscode-entry-<target>/cactuscode): the three
+//     programs and the Office templates the core reads beside cactusd, as they sit in the runtime folder. Then, into the
 //     package folder, bin/runtime-manifest.json, made from the archives as written, and src/cli.mjs, the command an install
 //     made by 1.4.5 links to. The tree carries neither: both are written for the pack (the desktop's package, made from the
 //     same tree, refuses src/cli.mjs, a path K1 removed).
@@ -24,12 +24,12 @@ import { NATIVE_PROGRAMS, PLATFORMS, platformOf, programFile, runtimeAssetName }
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 
-/** The command 1.4.5 linked `mixdog` to, which its staged updater requires of a package before it swaps it in. */
+/** The command 1.4.5 linked `cactuscode` to, which its staged updater requires of a package before it swaps it in. */
 export const LEGACY_ENTRY = 'src/cli.mjs';
 export const LEGACY_ENTRY_SOURCE = `#!/usr/bin/env node
-// The command of an install that 1.4.5 made: npm linked its \`mixdog\` to this file, and its staged updater accepts only a
+// The command of an install that 1.4.5 made: npm linked its \`cactuscode\` to this file, and its staged updater accepts only a
 // package that has it, swaps it in and starts this file again. A swap never rewrites that link: this file is the launcher.
-import { main } from '../bin/mixdog.mjs';
+import { main } from '../bin/cactuscode.mjs';
 
 await main();
 `;
@@ -146,7 +146,7 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
     const artifacts = resolve(one('--artifacts'));
     const archives = await Promise.all(
       PLATFORMS.map(({ key, target }) =>
-        writeRuntimeArchive({ key, from: [join(artifacts, `mixdogd-${target}`), join(artifacts, `mixdog-entry-${target}`)], out: resolve(out) })
+        writeRuntimeArchive({ key, from: [join(artifacts, `cactusd-${target}`), join(artifacts, `cactuscode-entry-${target}`)], out: resolve(out) })
       )
     );
     const manifest = runtimeManifest({

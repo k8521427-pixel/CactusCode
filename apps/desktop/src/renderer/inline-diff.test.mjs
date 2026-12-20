@@ -83,7 +83,7 @@ test('long unchanged runs fold into an "N unmodified lines" item', () => {
 
 test('the pane stacks every changed file with its diff in one scroll: no list level, no back button', async () => {
   const view = await mount(h(SessionDiffPane, { sessionId: 'sd-stack', active: true, onClose() {} }), (win) => {
-    win.mixdogDesktop = {
+    win.cactuscodeDesktop = {
       invokeCapability: async () => ({
         value: {
           supported: true,
@@ -121,7 +121,7 @@ test('the pane stacks every changed file with its diff in one scroll: no list le
 });
 test('a recorded file without a diff explains why instead of showing an empty diff', async () => {
   const view = await mount(h(SessionDiffPane, { sessionId: 'sd-reason', active: true, onClose() {} }), (win) => {
-    win.mixdogDesktop = {
+    win.cactuscodeDesktop = {
       invokeCapability: async () => ({
         value: {
           supported: true,
@@ -152,7 +152,7 @@ test('revert sends the turn checkpoint and is disabled while the session is busy
   const calls = [];
   const view = await mount(h(SessionDiffPane, { sessionId, active: true, onClose() {} }), (win) => {
     overrideConfirmAction(() => true);
-    win.mixdogDesktop = {
+    win.cactuscodeDesktop = {
       invokeCapability: async (request) => {
         calls.push(request);
         if (request.capability === 'getTurnReviewDiff') {
@@ -199,7 +199,7 @@ test('a revert the core left untouched shows its reason instead of passing as do
   const sessionId = 'sd-revert-left-alone';
   const view = await mount(h(SessionDiffPane, { sessionId, active: true, onClose() {} }), (win) => {
     overrideConfirmAction(() => true);
-    win.mixdogDesktop = {
+    win.cactuscodeDesktop = {
       invokeCapability: async (request) => {
         if (request.capability === 'getTurnReviewDiff') {
           return { value: { checkpointId: 'cp-1', files: [{ path: 'src/cart.js' }] } };
@@ -251,7 +251,7 @@ test('an idle lane republish does not re-read the turn review; a new turn does',
   const sessionId = 'sd-revert-idle';
   const calls = [];
   const view = await mount(h(SessionDiffPane, { sessionId, active: true, onClose() {} }), (win) => {
-    win.mixdogDesktop = {
+    win.cactuscodeDesktop = {
       invokeCapability: async (request) => {
         calls.push(request);
         if (request.capability === 'getTurnReviewDiff') {
@@ -309,7 +309,7 @@ test('a revert re-reads the turn review without a new checkpoint', async () => {
   let reviewed = ['src/cart.js', 'src/util.js'];
   const view = await mount(h(SessionDiffPane, { sessionId, active: true, onClose() {} }), (win) => {
     overrideConfirmAction(() => true);
-    win.mixdogDesktop = {
+    win.cactuscodeDesktop = {
       invokeCapability: async (request) => {
         calls.push(request);
         if (request.capability === 'getTurnReviewDiff') {
@@ -496,7 +496,7 @@ for (const [state, sessionId, invoke, expectCount, expectRefreshDisabled] of [
 ]) {
   test(`SessionDiffPane renders the one header row with close in the ${state} state`, async () => {
     const view = await mount(h(SessionDiffPane, { sessionId, active: Boolean(sessionId), onClose() {} }), (win) => {
-      win.mixdogDesktop = { invokeCapability: invoke };
+      win.cactuscodeDesktop = { invokeCapability: invoke };
     });
     try {
       await act(async () => new Promise((resolve) => setTimeout(resolve, 20)));
@@ -521,7 +521,7 @@ test('file-count changes grow or shrink the stack in place', async () => {
   const files = (...paths) => paths.map((path) => ({ path, status: 'M', additions: 2, deletions: 1, binary: false }));
   let current = files('src/cart.js');
   const view = await mount(h(SessionDiffPane, { sessionId: 'sd-count', active: true, onClose() {} }), (win) => {
-    win.mixdogDesktop = {
+    win.cactuscodeDesktop = {
       invokeCapability: async () => ({ value: { supported: true, files: current, patch: PATCH } }),
     };
   });

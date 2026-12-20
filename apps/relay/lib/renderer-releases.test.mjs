@@ -102,7 +102,7 @@ test('an invalid registry is rejected', () => {
 });
 
 test('the device store persists the reported version across restarts and rejects junk', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-relay-version-store-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-relay-version-store-'));
   try {
     const store = new DeviceStore(dir);
     const id = randomUUID();
@@ -125,8 +125,8 @@ test('the device store persists the reported version across restarts and rejects
 function shellDocument(label, shell) {
   return (
     '<!doctype html><head>' +
-    `<meta name="mixdog-shell-version" content="${shell}">` +
-    '<meta name="mixdog-shell-assets" content="assets/main-12345678.js">' +
+    `<meta name="cactuscode-shell-version" content="${shell}">` +
+    '<meta name="cactuscode-shell-assets" content="assets/main-12345678.js">' +
     '<script type="module" src="./assets/main-12345678.js"></script>' +
     `</head><body>${label}</body>`
   );
@@ -152,7 +152,7 @@ async function writeRegistry(releasesDir, releases) {
 }
 
 async function releaseFixture() {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-relay-releases-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-relay-releases-'));
   const releasesDir = join(root, 'renderer-releases');
   const shells = {
     legacy: await writeRelease(join(releasesDir, 'legacy'), 'legacy'),
@@ -232,10 +232,10 @@ test('root asset requests follow the device cookie to the same release', () =>
   withRelay(async ({ connect, origin }) => {
     const modern = await connect({ appVersion: '2.0.0' });
     const silent = await connect(null);
-    const root = await fetch(`${origin()}/sw.js`, { headers: { cookie: `mixdog_device=${modern}` } });
+    const root = await fetch(`${origin()}/sw.js`, { headers: { cookie: `cactuscode_device=${modern}` } });
     assert.match(await root.text(), /worker new/);
     assert.match(root.headers.get('vary'), /Cookie/);
-    const legacyRoot = await fetch(`${origin()}/sw.js`, { headers: { cookie: `mixdog_device=${silent}` } });
+    const legacyRoot = await fetch(`${origin()}/sw.js`, { headers: { cookie: `cactuscode_device=${silent}` } });
     assert.match(await legacyRoot.text(), /worker legacy/);
   }));
 
@@ -243,7 +243,7 @@ test('hashed assets are content-addressed and stay cacheable across releases', (
   withRelay(async ({ connect, origin }) => {
     const modern = await connect({ appVersion: '2.0.0' });
     const hashed = await fetch(`${origin()}/assets/main-12345678.js`, {
-      headers: { cookie: `mixdog_device=${modern}` },
+      headers: { cookie: `cactuscode_device=${modern}` },
     });
     assert.doesNotMatch(hashed.headers.get('vary'), /Cookie/);
     assert.match(hashed.headers.get('cache-control'), /immutable/);
@@ -270,7 +270,7 @@ test('a restarted relay routes by the persisted version before the desktop redia
 test('a device version is learned again when its desktop upgrades', () =>
   withRelay(async ({ fixture, connect, origin }) => {
     const upgraded = await connect({ appVersion: '2.0.1', rendererRelease: fixture.shells.new });
-    const pending = await fetch(`${origin()}/d/${upgraded}/`, { headers: { 'user-agent': 'MixdogApp/1.4.0' } });
+    const pending = await fetch(`${origin()}/d/${upgraded}/`, { headers: { 'user-agent': 'CactusCodeApp/1.4.0' } });
     assert.equal(pending.status, 200);
     assert.equal(pending.headers.get('cache-control'), 'no-store');
     assert.match(await pending.text(), /web client for this PC version is unavailable/);
@@ -285,7 +285,7 @@ test('readiness reports every retained release', () =>
     );
   }));
 
-const appUa = { 'user-agent': 'Mozilla/5.0 (iPhone) MixdogApp/1.4.0' };
+const appUa = { 'user-agent': 'Mozilla/5.0 (iPhone) CactusCodeApp/1.4.0' };
 const browserUa = { 'user-agent': 'Mozilla/5.0 (iPhone) Safari/605.1.15' };
 
 test('the phone app gets the update-PC page instead of the legacy renderer for an unsupported desktop', () =>
@@ -296,7 +296,7 @@ test('the phone app gets the update-PC page instead of the legacy renderer for a
     assert.equal(update.status, 200);
     assert.equal(update.headers.get('cache-control'), 'no-store');
     assert.match(update.headers.get('content-security-policy'), /script-src 'unsafe-inline'/);
-    assert.match(html, /Update Mixdog on your PC/);
+    assert.match(html, /Update CactusCode on your PC/);
     assert.match(html, /data-current="1\.0\.0" data-min="2\.0\.0"/);
     assert.doesNotMatch(html, /<body>legacy<\/body>/);
     assert.match(html, /openHostPicker/);
@@ -317,7 +317,7 @@ test('an extension-less deep link is the SPA index document too', () =>
     const stale = await connect({ appVersion: '1.0.0' });
     assert.match(
       await (await fetch(`${origin()}/d/${stale}/some/deep/link`, { headers: appUa })).text(),
-      /Update Mixdog on your PC/
+      /Update CactusCode on your PC/
     );
     assert.match(
       await (await fetch(`${origin()}/d/${stale}/some/deep/link`, { headers: browserUa })).text(),
@@ -332,7 +332,7 @@ test('the update page is only for a top-level document', () =>
     for (const dest of ['empty', 'iframe']) {
       assert.match(await (await get({ 'sec-fetch-dest': dest })).text(), /Web client unavailable/, dest);
     }
-    assert.match(await (await get({ 'sec-fetch-dest': 'document' })).text(), /Update Mixdog on your PC/);
+    assert.match(await (await get({ 'sec-fetch-dest': 'document' })).text(), /Update CactusCode on your PC/);
   }));
 
 test('a supported or unidentified old PC still loads its shell, an unmatched one gets no private assets', () =>
@@ -361,7 +361,7 @@ test('oldest supported version is the lowest retained non-legacy desktop version
 });
 
 test('only an absent registry enables single-renderer mode', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-relay-single-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-relay-single-'));
   try {
     await writeRelease(join(root, 'renderer'), 'only');
     const catalog = createRendererCatalog({

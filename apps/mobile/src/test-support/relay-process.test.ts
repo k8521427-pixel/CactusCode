@@ -13,11 +13,11 @@ function writeAt(file: string, content: string, epochSeconds: number): string {
 }
 
 function makeFixture(): { dir: string; repoRoot: string; gatePoolRoot: string; cleanup(): void } {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-relay-bin-test-'));
-  const repoRoot = join(dir, 'mixdog');
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-relay-bin-test-'));
+  const repoRoot = join(dir, 'cactuscode');
   const gatePoolRoot = join(dir, 'pool');
   writeAt(join(repoRoot, 'native', 'core', 'Cargo.toml'), '[workspace]\n', 1_700_000_000);
-  writeAt(join(repoRoot, 'native', 'core', 'crates', 'mixdog-relay', 'src', 'main.rs'), 'fn main() {}\n', 1_700_000_100);
+  writeAt(join(repoRoot, 'native', 'core', 'crates', 'cactuscode-relay', 'src', 'main.rs'), 'fn main() {}\n', 1_700_000_100);
   return {
     dir,
     repoRoot,
@@ -29,7 +29,7 @@ function makeFixture(): { dir: string; repoRoot: string; gatePoolRoot: string; c
 test('rustRelayBinary rejects a stale release binary when sources are newer', () => {
   const fx = makeFixture();
   try {
-    writeAt(join(fx.repoRoot, 'native', 'core', 'target', 'release', 'mixdog-relay.exe'), 'old', 1_700_000_050);
+    writeAt(join(fx.repoRoot, 'native', 'core', 'target', 'release', 'cactuscode-relay.exe'), 'old', 1_700_000_050);
     assert.throws(
       () => rustRelayBinary({ repoRoot: fx.repoRoot, env: {}, platform: 'win32', gatePoolRoot: fx.gatePoolRoot }),
       /older than the sources/
@@ -42,9 +42,9 @@ test('rustRelayBinary rejects a stale release binary when sources are newer', ()
 test('rustRelayBinary prefers a fresh dev build over a release build and finds the Windows cargo-gate pools', () => {
   const fx = makeFixture();
   try {
-    writeAt(join(fx.repoRoot, 'native', 'core', 'target', 'release', 'mixdog-relay.exe'), 'old-rel', 1_700_000_050);
+    writeAt(join(fx.repoRoot, 'native', 'core', 'target', 'release', 'cactuscode-relay.exe'), 'old-rel', 1_700_000_050);
     const gateDebug = writeAt(
-      join(fx.gatePoolRoot, 'mixdog-light-target', 'debug', 'mixdog-relay.exe'),
+      join(fx.gatePoolRoot, 'cactuscode-light-target', 'debug', 'cactuscode-relay.exe'),
       'fresh-dev',
       1_700_000_200
     );
@@ -54,7 +54,7 @@ test('rustRelayBinary prefers a fresh dev build over a release build and finds t
     );
 
     // Even when a release binary is fresh and newer, a fresh dev build still wins.
-    writeAt(join(fx.repoRoot, 'native', 'core', 'target', 'release', 'mixdog-relay.exe'), 'fresh-rel', 1_700_000_300);
+    writeAt(join(fx.repoRoot, 'native', 'core', 'target', 'release', 'cactuscode-relay.exe'), 'fresh-rel', 1_700_000_300);
     assert.equal(
       rustRelayBinary({ repoRoot: fx.repoRoot, env: {}, platform: 'win32', gatePoolRoot: fx.gatePoolRoot }),
       gateDebug
@@ -68,19 +68,19 @@ test('rustRelayBinary rejects a stale dev build and ignores Rust integration tes
   const fx = makeFixture();
   try {
     const debugBin = writeAt(
-      join(fx.repoRoot, 'native', 'core', 'target', 'debug', 'mixdog-relay'),
+      join(fx.repoRoot, 'native', 'core', 'target', 'debug', 'cactuscode-relay'),
       'dev',
       1_700_000_200
     );
     // Editing an integration test file under tests/ does not invalidate the relay binary.
-    writeAt(join(fx.repoRoot, 'native', 'core', 'crates', 'mixdog-relay', 'tests', 'legs_phone.rs'), '// test\n', 1_700_000_500);
+    writeAt(join(fx.repoRoot, 'native', 'core', 'crates', 'cactuscode-relay', 'tests', 'legs_phone.rs'), '// test\n', 1_700_000_500);
     assert.equal(
       rustRelayBinary({ repoRoot: fx.repoRoot, env: {}, platform: 'linux', gatePoolRoot: fx.gatePoolRoot }),
       debugBin
     );
 
     // Editing a crate asset or dependency source marks the binary stale.
-    writeAt(join(fx.repoRoot, 'native', 'core', 'crates', 'mixdog-relay', 'assets', 'pages', 'app.html'), '<html/>\n', 1_700_000_600);
+    writeAt(join(fx.repoRoot, 'native', 'core', 'crates', 'cactuscode-relay', 'assets', 'pages', 'app.html'), '<html/>\n', 1_700_000_600);
     assert.throws(
       () => rustRelayBinary({ repoRoot: fx.repoRoot, env: {}, platform: 'linux', gatePoolRoot: fx.gatePoolRoot }),
       /older than the sources.*assets\/pages\/app\.html/
@@ -94,7 +94,7 @@ test('rustRelayBinary accepts a fresh release binary when no dev build exists an
   const fx = makeFixture();
   try {
     const releaseBin = writeAt(
-      join(fx.repoRoot, 'native', 'core', 'target', 'release', 'mixdog-relay'),
+      join(fx.repoRoot, 'native', 'core', 'target', 'release', 'cactuscode-relay'),
       'fresh-rel',
       1_700_000_200
     );
@@ -105,8 +105,8 @@ test('rustRelayBinary accepts a fresh release binary when no dev build exists an
 
     // A binary whose dep-info points at another checkout is refused.
     writeAt(
-      join(fx.repoRoot, 'native', 'core', 'target', 'release', 'mixdog-relay.d'),
-      `${releaseBin}: /other/checkout/native/core/crates/mixdog-relay/src/main.rs\n`,
+      join(fx.repoRoot, 'native', 'core', 'target', 'release', 'cactuscode-relay.d'),
+      `${releaseBin}: /other/checkout/native/core/crates/cactuscode-relay/src/main.rs\n`,
       1_700_000_200
     );
     assert.throws(

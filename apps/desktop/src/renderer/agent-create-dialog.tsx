@@ -291,7 +291,7 @@ export function AgentCreateDialog({
   /** 대표 에이전트 mode (mixy-first.tsx): creates Mixy. */
   representative?: boolean;
 }) {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   const { values, completeMutation } = useSidebarReferences(api, WORKFLOW_REFERENCE_KEYS, true);
   const models = useMemo(
     () => filterConfiguredModels(normalizeModelOptions(values.quickProviderModels), values.providerSetup),

@@ -2,12 +2,12 @@
 // stages (stage-core, stage-js-bundle, prepare-runtime) or checks (verify-staged-package, the packaging
 // tests) a package reads it from here, so the three views of the layout cannot drift:
 //
-//   desktop   resources/core/mixdogd + js-runtime.json
-//             resources/runtime.asar.unpacked/node_modules/mixdog/             package root (real files)
+//   desktop   resources/core/cactusd + js-runtime.json
+//             resources/runtime.asar.unpacked/node_modules/cactuscode/             package root (real files)
 //             resources/runtime.asar.unpacked/node_modules/<closure>/          what the pptxgenjs authoring script and the skill launchers load
 //             resources/runtime.asar.unpacked/node_modules/onnxruntime-node/bin/napi-v6/<platform>/<arch>/
-//   remote    payload/js-runtime.json (beside mixdogd once the bundle is unpacked)
-//             payload/js/pkg/node_modules/mixdog/, .../<closure>/, .../onnxruntime-node/bin/napi-v6/<platform>/<arch>/
+//   remote    payload/js-runtime.json (beside cactusd once the bundle is unpacked)
+//             payload/js/pkg/node_modules/cactuscode/, .../<closure>/, .../onnxruntime-node/bin/napi-v6/<platform>/<arch>/
 //
 // The core reads `<package root>/src/<dir>` and `<package root>/package.json` with plain fs, so the package
 // root is never inside an `.asar`: Electron's archive fs patch exists only in Electron's own processes.
@@ -24,19 +24,19 @@ import { deriveRemoteRoots, installedClosure } from './remote-js-roots.mjs';
 export const JS_RUNTIME_MANIFEST = 'js-runtime.json';
 /** Where the desktop's real-file modules live, relative to `resources/`. */
 export const UNPACKED_NODE_MODULES = 'runtime.asar.unpacked/node_modules';
-export const PACKAGE_DIR = 'mixdog';
-/** The Office engine reads `assets/templates` beside the running executable (mixdog-office-design `Environment::process`),
- *  and `mixdogd ext-worker` is that executable, so the folder sits beside `mixdogd` in every layout. */
+export const PACKAGE_DIR = 'cactuscode';
+/** The Office engine reads `assets/templates` beside the running executable (cactuscode-office-design `Environment::process`),
+ *  and `cactusd ext-worker` is that executable, so the folder sits beside `cactusd` in every layout. */
 export const OFFICE_TEMPLATES_DIR = 'assets/templates';
 export const OFFICE_TEMPLATES_SOURCE = resolve(
   dirname(fileURLToPath(import.meta.url)),
-  '../../../native/core/crates/mixdog-office-design',
+  '../../../native/core/crates/cactuscode-office-design',
   OFFICE_TEMPLATES_DIR
 );
 export const OFFICE_TEMPLATE_FILES = Object.freeze([
-  'mixdog-executive.pptx',
-  'mixdog-executive.pptx.mixdog.json',
-  'mixdog-executive.mixdog-edit.pptx',
+  'cactuscode-executive.pptx',
+  'cactuscode-executive.pptx.cactuscode.json',
+  'cactuscode-executive.cactuscode-edit.pptx',
 ]);
 
 /** Copies the packaged templates into `<executableDir>/assets/templates`; throws when the source lacks one. */
@@ -61,21 +61,21 @@ export const ORT_PACKAGE = 'onnxruntime-node';
  *  sharp's native addon so it loads `@img/sharp-wasm32` by name (`sharp-electron-linux.mjs`, `capture-image-worker.ts`). */
 export const desktopExtraRoots = (platform) => (platform === 'linux' ? ['sharp', '@img/sharp-wasm32'] : ['sharp']);
 
-/** What `mixdogd` reads from the package root as plain files. Directories must hold at least one file. The
+/** What `cactusd` reads from the package root as plain files. Directories must hold at least one file. The
  *  k1-assets slice owns the contents of the shipped directories; this is the one list the packaging checks.
- *  Derived from the core's reads of `<package root>/src` (`resource_root()`, mixdog-store paths.rs):
+ *  Derived from the core's reads of `<package root>/src` (`resource_root()`, cactuscode-store paths.rs):
  *   package.json                  compose_domains/rows.rs `package_version`
- *   src/skill-script-entry.mjs    compose.rs, mixdog-cli main.rs (and the office worker's script runtime reads src/runtime/office/authoring/pptx-script-entry.mjs)
+ *   src/skill-script-entry.mjs    compose.rs, cactuscode-cli main.rs (and the office worker's script runtime reads src/runtime/office/authoring/pptx-script-entry.mjs)
  *   src/runtime/channels/data/voice-runtime-manifest.json   compose_flip.rs
  *   src/rules          run_host/rules.rs (shared, routes, lead, bot-mode, agent)
  *   src/output-styles  run_host/rules_lead.rs; compose_domains.rs; compose_mcp.rs
- *   src/agents         compose_flip.rs / compose_mcp.rs `build_agents`; mixdog-core-prompt real_sources.rs
+ *   src/agents         compose_flip.rs / compose_mcp.rs `build_agents`; cactuscode-core-prompt real_sources.rs
  *   src/defaults       compose_mcp.rs `skill_roots` (the built-in skills);
- *                      src/defaults/shipped-history.json: read from MIXDOG_ROOT by the retirement pass of old
- *                      default-file copies (`Paths::plugin_root_of` in mixdog-store paths.rs, used by
+ *                      src/defaults/shipped-history.json: read from CACTUSCODE_ROOT by the retirement pass of old
+ *                      default-file copies (`Paths::plugin_root_of` in cactuscode-store paths.rs, used by
  *                      `retirement_paths` in compose_flip.rs; branch seeds-retire, not merged yet)
  *   src/orchestration  compose_domains/rows.rs `shipped_orchestration`
- *   src/workflows      mixdog-core-config workflow/pack.rs `load_pack` / `list_packs` (WorkflowPaths.root = src) */
+ *   src/workflows      cactuscode-core-config workflow/pack.rs `load_pack` / `list_packs` (WorkflowPaths.root = src) */
 export const CORE_READS = Object.freeze({
   files: [
     'package.json',
@@ -93,9 +93,9 @@ export const CORE_READS = Object.freeze({
   dirs: ['src/rules', 'src/output-styles', 'src/agents', 'src/defaults', 'src/orchestration', 'src/workflows'],
 });
 
-/** The `MIXDOG_ROOT` the packaged desktop must give the core (`resource_root()` in mixdog-store paths.rs):
+/** The `CACTUSCODE_ROOT` the packaged desktop must give the core (`resource_root()` in cactuscode-store paths.rs):
  *  the unpacked `src/` of the package, real files outside runtime.asar. `resources` is the app's resources dir. */
-export const desktopMixdogRoot = (resources) => join(resources, UNPACKED_NODE_MODULES, PACKAGE_DIR, 'src');
+export const desktopCactusCodeRoot = (resources) => join(resources, UNPACKED_NODE_MODULES, PACKAGE_DIR, 'src');
 
 /** onnxruntime-node ships no macOS Intel binding (1.23 on), so such an install carries no ONNX Runtime. */
 export const onnxRuntimeSupported = (platform, arch) => !(platform === 'darwin' && arch === 'x64');
@@ -135,9 +135,9 @@ function ortLibraryIn(modulesPrefix, platform, arch) {
 export const desktopOrtLibraryPath = (platform, arch) => ortLibraryIn(`../${UNPACKED_NODE_MODULES}`, platform, arch);
 
 const APP_EXECUTABLE = Object.freeze({
-  win32: '../../Mixdog.exe',
-  darwin: '../../MacOS/Mixdog',
-  linux: '../../mixdog-desktop',
+  win32: '../../CactusCode.exe',
+  darwin: '../../MacOS/CactusCode',
+  linux: '../../cactuscode-desktop',
 });
 
 /** js-runtime.json of the desktop: the app in node mode runs the JS; the package root is real files. */
@@ -233,7 +233,7 @@ export function verifyCoreInstall({ manifestDir, kind, platform, arch, checkProg
 }
 
 /**
- * Copies what the core needs as real files from an installed production tree (`modulesDir`, whose `mixdog`
+ * Copies what the core needs as real files from an installed production tree (`modulesDir`, whose `cactuscode`
  * package holds the pack manifest's files) into `destination`: the package, every package its extension host
  * and skill launchers reach (and what those need), and the ONNX Runtime binary directory (`ortBinarySource`,
  * null where the target has none). The result is checked as `verifyCoreTree` checks an install.
@@ -261,7 +261,7 @@ export async function mirrorCoreRuntime({ modulesDir, destination, platform, arc
   verifyCoreTree({ modulesDir: destination, platform, arch, kind: 'desktop' });
 }
 
-/** The closure the extension host and the skill launchers need in the installed tree `modulesDir` (its `mixdog`
+/** The closure the extension host and the skill launchers need in the installed tree `modulesDir` (its `cactuscode`
  *  package holds the entry points). Throws on a required package that is not installed; an optional one
  *  the installer left out is `skipped`. */
 function closureOf(modulesDir, extraRoots = []) {
@@ -277,7 +277,7 @@ function closureOf(modulesDir, extraRoots = []) {
 
 /** What the staging found installed: the optional packages of the closure that were not (npm skips those
  *  that are not for the platform). The check of the staged tree accepts exactly these as absent. */
-export const CLOSURE_RECORD = 'mixdog-core-closure.json';
+export const CLOSURE_RECORD = 'cactuscode-core-closure.json';
 const writeClosureRecord = (modulesDir, skipped) =>
   writeFileSync(
     join(modulesDir, CLOSURE_RECORD),
@@ -289,7 +289,7 @@ export function recordCoreClosure(modulesDir) {
   writeClosureRecord(modulesDir, closureOf(modulesDir).skipped);
 }
 
-/** Throws unless `modulesDir` (a `node_modules` holding the `mixdog` package) is a complete core tree. */
+/** Throws unless `modulesDir` (a `node_modules` holding the `cactuscode` package) is a complete core tree. */
 export function verifyCoreTree(options) {
   const problems = coreTreeProblems(options);
   if (problems.length) throw new Error(`core tree ${options.modulesDir} is incomplete:\n- ${problems.join('\n- ')}`);

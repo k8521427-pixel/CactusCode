@@ -8,7 +8,7 @@ name: dependency-audit
 # installer. npm audit reads package-lock.json, so no install is needed. The
 # Rust job audits every Cargo.lock in the tree against the RustSec database:
 # cargo audit fails on any vulnerability (unmaintained and yanked notices are
-# warnings), which is the stricter gate for the code that ships as mixdogd. A
+# warnings), which is the stricter gate for the code that ships as cactusd. A
 # copy of a registry crate in the tree (those in native/core/vendor, patched in
 # by the core and by the standalone workspaces) has no registry source in its
 # lock entry and cargo audit passes over it, so the releases those copies were
@@ -140,7 +140,7 @@ jobs:
 
           ROOT = pathlib.Path(subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip())
           BASES = "native/core/vendor/audit-bases.lock"
-          # Mixdog's own packages whose names do not start with `mixdog`. Any other tracked package is a copy of a
+          # CactusCode's own packages whose names do not start with `cactuscode`. Any other tracked package is a copy of a
           # third-party crate, wherever it lives, and must be listed in the file.
           OWN = {
               "fancy-regex-differential": "native/core/vendor/fancy-regex-differential, the test of the fancy-regex copy",
@@ -166,7 +166,7 @@ jobs:
 
 
           def own(name):
-              return name.startswith("mixdog") or name in OWN
+              return name.startswith("cactuscode") or name in OWN
 
 
           manifests = {path: read(path) for path in tracked("*Cargo.toml")}

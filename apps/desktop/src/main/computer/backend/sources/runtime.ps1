@@ -43,7 +43,7 @@ function Do-ReleaseCursorTheme {
 # A sequence step followed by a ref step of the same sequence keeps the refs;
 # Get-RefRecord re-proves each one's identity before that later step uses it.
 function Invalidate-RefsForRequest($req) {
-    $readActions = @@MIXDOG_RETAIN_REFS_ACTIONS@@
+    $readActions = @@CACTUSCODE_RETAIN_REFS_ACTIONS@@
     if ($null -ne $req -and $req.retain_refs -ne $true -and -not ($readActions -contains [string]$req.action)) {
         $state = Get-CurrentSession
         $state.Map.Clear()
@@ -69,7 +69,7 @@ function Handle($req) {
     $script:CurrentSession = Get-SessionState $req.session_id
     $script:CurrentRequest = $req
     Assert-ExecutionAuthorization $req
-    $readActions = @@MIXDOG_NATIVE_READ_ACTIONS@@
+    $readActions = @@CACTUSCODE_NATIVE_READ_ACTIONS@@
     if ($req.read_only -and -not ($readActions -contains [string]$req.action)) {
         throw "read_only run: '$($req.action)' is a mutation"
     }
@@ -219,7 +219,7 @@ while ($true) {
             [MixWin32]::PointerProgress = [Action[int, int, bool, string]] {
                 param($x, $y, $held, $phase)
                 $progress = @{ id = $id; x = $x; y = $y; held = $held; phase = $phase } | ConvertTo-Json -Compress
-                [Console]::Out.WriteLine('@@MIXDOG_POINTER@@' + $progress)
+                [Console]::Out.WriteLine('@@CACTUSCODE_POINTER@@' + $progress)
             }
         }
         [MixWin32]::ActivationUnprotected = $false
@@ -260,6 +260,6 @@ while ($true) {
         }
         $out = $envelope | ConvertTo-Json -Compress -Depth 6
     }
-    [Console]::Out.WriteLine('@@MIXDOG_RESPONSE_MARKER@@' + $out)
+    [Console]::Out.WriteLine('@@CACTUSCODE_RESPONSE_MARKER@@' + $out)
     if ($retireAfterReply) { break }
 }

@@ -8,7 +8,7 @@ export function paintDrawerIntent(open: boolean): void {
  *  state, while a gesture's inline end-state paint may still be on it
  *  (session-sidebar-drawer-inert.ts). The gesture hands a stationary paint to
  *  the committed class on it (touch-gestures.ts). */
-export const DRAWER_COMMITTED_EVENT = 'mixdog-drawer-committed';
+export const DRAWER_COMMITTED_EVENT = 'cactuscode-drawer-committed';
 
 /** On the sheet while a gesture paints it inline (touch-gestures.ts): `drag`
  *  under the finger, then `open` or `closed` for the release's glide and hold. */

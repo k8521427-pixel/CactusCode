@@ -28,7 +28,7 @@ export function GithubPanel({
   repositoryUrl: string;
   section: GithubSection;
 }) {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   const active = useSurfaceActive();
   const target = repositoryFromUrl(repositoryUrl);
   const [repo, setRepo] = useState(target?.repo || '');

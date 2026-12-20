@@ -26,7 +26,7 @@ test('text typed while the incoming lane is still loading survives the lane land
     expose: ['navigator', 'Element', 'HTMLElement', 'Node', 'Event', 'CustomEvent', 'MutationObserver', 'localStorage'],
   });
   const noop = () => {};
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     rendererDiagnostic: noop,
     listProviderModels: async () => [MODEL],
     sessionStreamPosition: async () => ({ epoch: 'unfed', seq: 1, order: 1 }),

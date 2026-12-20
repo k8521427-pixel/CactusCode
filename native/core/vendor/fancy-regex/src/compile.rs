@@ -1321,7 +1321,7 @@ pub fn compile(info: &Info<'_>, options: CompileOptions) -> Result<Prog> {
     Ok(c.b.build(bytes_mode, seek_pattern, info.max_size))
 }
 
-/// The lazy DFA the VM steps through a delegated search itself (mixdog, [`crate::interrupt`]): the pattern (or its
+/// The lazy DFA the VM steps through a delegated search itself (cactuscode, [`crate::interrupt`]): the pattern (or its
 /// `Hir`) under the syntax its meta engine has, leftmost-first as that engine is, and never giving up on its cache.
 /// `None` where regex-automata cannot build one (the meta engine then searches whole, as before).
 pub(crate) fn stepped_dfa(

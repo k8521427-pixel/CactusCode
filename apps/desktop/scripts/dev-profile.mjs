@@ -12,10 +12,10 @@ import { electronBinary } from './electron-binary.mjs';
 export const DEV_DEBUG_PORT = 9342;
 const desktopDir = fileURLToPath(new URL('..', import.meta.url));
 const PROFILE_NAME = /^[a-z0-9][a-z0-9-]{0,63}$/i;
-// The only MIXDOG_* variables an isolated profile inherits: Mixdog's own
+// The only CACTUSCODE_* variables an isolated profile inherits: CactusCode's own
 // Google OAuth client, which Google treats as public for a desktop app. It
 // names no store or connection, and lets a dev app test the built-in sign-in.
-const INHERITED_ENV = new Set(['MIXDOG_GOOGLE_OAUTH_CLIENT_ID', 'MIXDOG_GOOGLE_OAUTH_CLIENT_SECRET']);
+const INHERITED_ENV = new Set(['CACTUSCODE_GOOGLE_OAUTH_CLIENT_ID', 'CACTUSCODE_GOOGLE_OAUTH_CLIENT_SECRET']);
 
 // Kept dev profiles live outside the repository and the installed app's data,
 // so settings, sign-ins and sessions survive restarts of the dev app only.
@@ -23,7 +23,7 @@ export function persistentDevProfileDir(name = 'default', parent = process.env) 
   if (!PROFILE_NAME.test(name)) {
     throw new Error('Profile name must use letters, digits and hyphens (at most 64).');
   }
-  const root = parent.LOCALAPPDATA ? join(parent.LOCALAPPDATA, 'mixdog-dev') : join(homedir(), '.mixdog-dev');
+  const root = parent.LOCALAPPDATA ? join(parent.LOCALAPPDATA, 'cactuscode-dev') : join(homedir(), '.cactuscode-dev');
   return join(root, name);
 }
 
@@ -55,7 +55,7 @@ export async function assertDebugPortAvailable(port) {
 }
 
 export async function createIsolatedDevEnv(parent = process.env, profileParent = tmpdir()) {
-  return isolatedEnvFor(await mkdtemp(join(profileParent, 'mixdog-desktop-test-')), parent);
+  return isolatedEnvFor(await mkdtemp(join(profileParent, 'cactuscode-desktop-test-')), parent);
 }
 
 export async function createPersistentDevEnv(
@@ -70,20 +70,20 @@ async function isolatedEnvFor(profile, parent) {
   // A shell launched by the installed daemon inherits its live data, bridge
   // and runtime paths. Overriding userData alone does not isolate that shell.
   for (const key of Object.keys(env)) {
-    if (/^(MIXDOG_|ELECTRON_)/i.test(key) && !INHERITED_ENV.has(key)) delete env[key];
+    if (/^(CACTUSCODE_|ELECTRON_)/i.test(key) && !INHERITED_ENV.has(key)) delete env[key];
   }
   Object.assign(env, {
-    MIXDOG_DESKTOP_USER_DATA: profile,
-    MIXDOG_HOME: join(profile, 'home'),
-    // Stores that default to ~/.mixdog without reading MIXDOG_HOME, and the
+    CACTUSCODE_DESKTOP_USER_DATA: profile,
+    CACTUSCODE_HOME: join(profile, 'home'),
+    // Stores that default to ~/.cactuscode without reading CACTUSCODE_HOME, and the
     // user-data backups, stay inside the profile too.
-    MIXDOG_CONFIG_DIR: join(profile, 'home'),
-    MIXDOG_USER_DATA_BACKUP_ROOT: join(profile, 'home', 'backups', 'user-data'),
-    MIXDOG_DATA_DIR: join(profile, 'data'),
-    MIXDOG_RUNTIME_ROOT: join(profile, 'runtime'),
-    MIXDOG_BRIDGE_DISCOVERY_DIR: join(profile, 'bridges'),
-    MIXDOG_PROJECTS_FILE: join(profile, 'projects.json'),
-    MIXDOG_DISABLE_PROJECT_MARKERS: '1',
+    CACTUSCODE_CONFIG_DIR: join(profile, 'home'),
+    CACTUSCODE_USER_DATA_BACKUP_ROOT: join(profile, 'home', 'backups', 'user-data'),
+    CACTUSCODE_DATA_DIR: join(profile, 'data'),
+    CACTUSCODE_RUNTIME_ROOT: join(profile, 'runtime'),
+    CACTUSCODE_BRIDGE_DISCOVERY_DIR: join(profile, 'bridges'),
+    CACTUSCODE_PROJECTS_FILE: join(profile, 'projects.json'),
+    CACTUSCODE_DISABLE_PROJECT_MARKERS: '1',
   });
   await Promise.all(
     ['home', 'data', 'runtime', 'bridges'].map((directory) => mkdir(join(profile, directory), { recursive: true }))
@@ -105,7 +105,7 @@ const nativeCrateDir = (name) => join(desktopDir, '..', '..', 'native', name);
 async function buildComputerBackend() {
   if (process.platform === 'win32') return;
   await cargoBuildRelease(
-    ['--manifest-path', join(nativeCrateDir('mixdog-computer'), 'Cargo.toml')],
+    ['--manifest-path', join(nativeCrateDir('cactuscode-computer'), 'Cargo.toml')],
     {},
     'Computer Use backend was not built; it stays unavailable'
   );
@@ -114,7 +114,7 @@ async function buildComputerBackend() {
 export async function buildMainNativeModule() {
   await cargoBuildRelease(
     [],
-    { cwd: nativeCrateDir('mixdog-main-native') },
+    { cwd: nativeCrateDir('cactuscode-main-native') },
     'The main-process native module was not built; Browser Use stops at its first call'
   );
 }
@@ -123,7 +123,7 @@ export async function buildWindowLibrary() {
   if (process.platform !== 'win32') return;
   await cargoBuildRelease(
     [],
-    { cwd: nativeCrateDir('mixdog-window') },
+    { cwd: nativeCrateDir('cactuscode-window') },
     'Mica window library was not built; the frame is painted inactive while another window has the focus'
   );
 }
@@ -136,7 +136,7 @@ async function main() {
       preview: { type: 'boolean', default: false },
       profile: { type: 'string' },
       port: { type: 'string', default: String(DEV_DEBUG_PORT) },
-      // An inherited MIXDOG_RELAY_URL is stripped with every other live
+      // An inherited CACTUSCODE_RELAY_URL is stripped with every other live
       // override; a local test relay is named explicitly instead.
       'relay-url': { type: 'string' },
     },
@@ -148,8 +148,8 @@ async function main() {
   const port = Number(values.port);
   await assertDebugPortAvailable(port);
   const env = profile ? await createPersistentDevEnv(process.env, profile) : await createIsolatedDevEnv();
-  if (values['relay-url']) env.MIXDOG_RELAY_URL = values['relay-url'];
-  env.MIXDOG_DEV_RENDERER_PORT = String(devRendererPortFor(port));
+  if (values['relay-url']) env.CACTUSCODE_RELAY_URL = values['relay-url'];
+  env.CACTUSCODE_DEV_RENDERER_PORT = String(devRendererPortFor(port));
   // electron-vite's preview CLI has no --remoteDebuggingPort option. Supply
   // only our own Electron args after stripping any inherited app overrides.
   if (values.preview) {
@@ -159,9 +159,9 @@ async function main() {
     console.log(JSON.stringify(env));
     return;
   }
-  console.log(`${profile ? 'Dev profile (kept)' : 'Test profile (fresh)'}: ${env.MIXDOG_DESKTOP_USER_DATA}`);
+  console.log(`${profile ? 'Dev profile (kept)' : 'Test profile (fresh)'}: ${env.CACTUSCODE_DESKTOP_USER_DATA}`);
   console.log(`Test debug port: ${port}`);
-  if (!values.preview) console.log(`Renderer dev server port: ${env.MIXDOG_DEV_RENDERER_PORT}`);
+  if (!values.preview) console.log(`Renderer dev server port: ${env.CACTUSCODE_DEV_RENDERER_PORT}`);
   await buildComputerBackend();
   await buildWindowLibrary();
   await buildMainNativeModule();

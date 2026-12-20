@@ -48,7 +48,7 @@ jobs:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
         with:
           ref: ${{ inputs.sha }}
-          sparse-checkout: native/mixdog-graph
+          sparse-checkout: native/cactuscode-graph
           persist-credentials: false
 
       # The tag is made here and never moved: an existing tag
@@ -93,7 +93,7 @@ jobs:
           test "$SOURCE_SHA" = "$GATED_SHA"
 
           CARGO_VERSION=$(node - <<'NODE'
-          const text = require('fs').readFileSync('native/mixdog-graph/Cargo.toml', 'utf8');
+          const text = require('fs').readFileSync('native/cactuscode-graph/Cargo.toml', 'utf8');
           const packageBlock = text.match(/^\[package\]\s*$([\s\S]*?)(?=^\[|(?![\s\S]))/m)?.[1] ?? '';
           const version = packageBlock.match(/^version\s*=\s*"([^"]+)"\s*$/m)?.[1];
           if (!version) process.exit(1);
@@ -110,8 +110,8 @@ jobs:
           if (matches.length > 1) throw new Error('Duplicate releases for graph tag');
           if (matches.length === 0) process.exit(0);
           const release = matches[0];
-          const title = `mixdog-graph ${process.env.GRAPH_VERSION}`;
-          const body = `Immutable mixdog-graph ${process.env.GRAPH_VERSION} assets.`;
+          const title = `cactuscode-graph ${process.env.GRAPH_VERSION}`;
+          const body = `Immutable cactuscode-graph ${process.env.GRAPH_VERSION} assets.`;
           if (!release.draft) throw new Error('Published graph release is immutable');
           if (release.target_commitish !== process.env.SOURCE_SHA
               || release.name !== title || release.body !== body || release.prerelease) {
@@ -151,7 +151,7 @@ jobs:
       - name: Resolve the version-neutral Cargo.lock key
         id: cargo-lock
         shell: bash
-        run: echo "key=$(node scripts/cargo-cache-key.mjs native/mixdog-graph/Cargo.lock)" >> "$GITHUB_OUTPUT"
+        run: echo "key=$(node scripts/cargo-cache-key.mjs native/cactuscode-graph/Cargo.lock)" >> "$GITHUB_OUTPUT"
 
       - name: Restore the cargo registry
         id: cargo-cache
@@ -168,7 +168,7 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "${{ needs.gate.outputs.source_sha }}"
           rustc --version | grep -q "^rustc ${RUST_VERSION} "
-          cargo test --locked --manifest-path native/mixdog-graph/Cargo.toml
+          cargo test --locked --manifest-path native/cactuscode-graph/Cargo.toml
 
       - name: Save the cargo registry
         if: steps.cargo-cache.outputs.cache-hit != 'true'
@@ -211,8 +211,8 @@ jobs:
             /.gitattributes
             /rust-toolchain.toml
             /scripts/cargo-cache-key.mjs
-            /native/mixdog-graph/
-            /apps/desktop/build/mixdog.ico
+            /native/cactuscode-graph/
+            /apps/desktop/build/cactuscode.ico
 
       # The repository's one toolchain pin: rustup reads the same file for every
       # cargo call below, so the version installed here cannot drift from it.
@@ -232,18 +232,18 @@ jobs:
       - name: Resolve the version-neutral Cargo.lock key
         id: cargo-lock
         shell: bash
-        run: echo "key=$(node scripts/cargo-cache-key.mjs native/mixdog-graph/Cargo.lock)" >> "$GITHUB_OUTPUT"
+        run: echo "key=$(node scripts/cargo-cache-key.mjs native/cactuscode-graph/Cargo.lock)" >> "$GITHUB_OUTPUT"
 
       # One version-neutral target+registry cache per platform/toolchain/Cargo.lock instead of sccache:
       # sccache keyed on per-commit SOURCE_DATE_EPOCH and wrote hundreds of small entries that the shared 10 GB repo
-      # cache evicted (0% hit rate in run 48357130516). Only third-party deps are cached; mixdog-graph itself is cleaned
+      # cache evicted (0% hit rate in run 48357130516). Only third-party deps are cached; cactuscode-graph itself is cleaned
       # before build and before save, and `rebuild` still verifies byte-for-byte reproducibility from a clean target dir.
       - name: Restore compiled dependencies and cargo registry
         id: deps-cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
-            native/mixdog-graph/target
+            native/cactuscode-graph/target
             ~/.cargo/registry
             ~/.cargo/git
           key: graph-deps-v1-${{ matrix.pkey }}-${{ env.RUST_VERSION }}-${{ steps.cargo-lock.outputs.key }}
@@ -260,13 +260,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          BIN="native/mixdog-graph/target/${{ matrix.target }}/release/mixdog-graph${{ matrix.ext }}"
-          ASSET="mixdog-graph-${{ matrix.pkey }}${{ matrix.ext }}"
+          BIN="native/cactuscode-graph/target/${{ matrix.target }}/release/cactuscode-graph${{ matrix.ext }}"
+          ASSET="cactuscode-graph-${{ matrix.pkey }}${{ matrix.ext }}"
           sha256() {
             node -e "const {createHash}=require('node:crypto');const {readFileSync}=require('node:fs');process.stdout.write(createHash('sha256').update(readFileSync(process.argv[1])).digest('hex'))" "$1"
           }
-          cargo clean --manifest-path native/mixdog-graph/Cargo.toml --target "${{ matrix.target }}" -p mixdog-graph
-          cargo build --locked --release --target "${{ matrix.target }}" --manifest-path native/mixdog-graph/Cargo.toml
+          cargo clean --manifest-path native/cactuscode-graph/Cargo.toml --target "${{ matrix.target }}" -p cactuscode-graph
+          cargo build --locked --release --target "${{ matrix.target }}" --manifest-path native/cactuscode-graph/Cargo.toml
           mkdir _asset
           cp "$BIN" "_asset/$ASSET"
           ASSET_DIGEST=$(sha256 "_asset/$ASSET")
@@ -298,14 +298,14 @@ jobs:
       - name: Remove workspace binary before saving dependency cache
         if: steps.deps-cache.outputs.cache-hit != 'true'
         shell: bash
-        run: cargo clean --manifest-path native/mixdog-graph/Cargo.toml --target "${{ matrix.target }}" -p mixdog-graph
+        run: cargo clean --manifest-path native/cactuscode-graph/Cargo.toml --target "${{ matrix.target }}" -p cactuscode-graph
 
       - name: Save compiled dependencies and cargo registry
         if: steps.deps-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
-            native/mixdog-graph/target
+            native/cactuscode-graph/target
             ~/.cargo/registry
             ~/.cargo/git
           key: ${{ steps.deps-cache.outputs.cache-primary-key }}
@@ -314,8 +314,8 @@ jobs:
         with:
           name: graph-${{ matrix.pkey }}-${{ github.run_attempt }}
           path: |
-            _asset/mixdog-graph-${{ matrix.pkey }}${{ matrix.ext }}
-            _asset/mixdog-graph-${{ matrix.pkey }}${{ matrix.ext }}.provenance.json
+            _asset/cactuscode-graph-${{ matrix.pkey }}${{ matrix.ext }}
+            _asset/cactuscode-graph-${{ matrix.pkey }}${{ matrix.ext }}.provenance.json
           if-no-files-found: error
           retention-days: 1
 
@@ -359,7 +359,7 @@ jobs:
       - name: Resolve the version-neutral Cargo.lock key
         id: cargo-lock
         shell: bash
-        run: echo "key=$(node scripts/cargo-cache-key.mjs native/mixdog-graph/Cargo.lock)" >> "$GITHUB_OUTPUT"
+        run: echo "key=$(node scripts/cargo-cache-key.mjs native/cactuscode-graph/Cargo.lock)" >> "$GITHUB_OUTPUT"
 
       - name: Restore the cargo registry
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -376,17 +376,17 @@ jobs:
           test "$(git rev-parse HEAD)" = "${{ needs.gate.outputs.source_sha }}"
           rustc --version | grep -q "^rustc ${RUST_VERSION} "
           export SOURCE_DATE_EPOCH="$(git show -s --format=%ct HEAD)"
-          BIN="native/mixdog-graph/target/${{ matrix.target }}/release/mixdog-graph${{ matrix.ext }}"
-          ASSET="mixdog-graph-${{ matrix.pkey }}${{ matrix.ext }}"
-          cargo clean --manifest-path native/mixdog-graph/Cargo.toml
-          cargo build --locked --release --target "${{ matrix.target }}" --manifest-path native/mixdog-graph/Cargo.toml
+          BIN="native/cactuscode-graph/target/${{ matrix.target }}/release/cactuscode-graph${{ matrix.ext }}"
+          ASSET="cactuscode-graph-${{ matrix.pkey }}${{ matrix.ext }}"
+          cargo clean --manifest-path native/cactuscode-graph/Cargo.toml
+          cargo build --locked --release --target "${{ matrix.target }}" --manifest-path native/cactuscode-graph/Cargo.toml
           mkdir _repro
           cp "$BIN" "_repro/$ASSET"
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: rebuild-graph-${{ matrix.pkey }}-${{ github.run_attempt }}
-          path: _repro/mixdog-graph-${{ matrix.pkey }}${{ matrix.ext }}
+          path: _repro/cactuscode-graph-${{ matrix.pkey }}${{ matrix.ext }}
           if-no-files-found: error
           retention-days: 1
 
@@ -400,7 +400,7 @@ jobs:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
         with:
           ref: ${{ inputs.sha }}
-          sparse-checkout: native/mixdog-graph
+          sparse-checkout: native/cactuscode-graph
           persist-credentials: false
 
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
@@ -425,12 +425,12 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
           expected=(
-            mixdog-graph-darwin-arm64
-            mixdog-graph-darwin-x64
-            mixdog-graph-linux-arm64
-            mixdog-graph-linux-x64
-            mixdog-graph-win32-arm64.exe
-            mixdog-graph-win32-x64.exe
+            cactuscode-graph-darwin-arm64
+            cactuscode-graph-darwin-x64
+            cactuscode-graph-linux-arm64
+            cactuscode-graph-linux-x64
+            cactuscode-graph-win32-arm64.exe
+            cactuscode-graph-win32-x64.exe
           )
           expected_inputs=()
           for asset in "${expected[@]}"; do
@@ -438,7 +438,7 @@ jobs:
           done
           mapfile -t actual < <(find _release -maxdepth 1 -type f -printf '%f\n' | sort)
           diff -u <(printf '%s\n' "${expected_inputs[@]}" | sort) <(printf '%s\n' "${actual[@]}")
-          reproducible=(mixdog-graph-linux-x64)
+          reproducible=(cactuscode-graph-linux-x64)
           mapfile -t actual_repro < <(find _repro -maxdepth 1 -type f -printf '%f\n' | sort)
           diff -u <(printf '%s\n' "${reproducible[@]}" | sort) <(printf '%s\n' "${actual_repro[@]}")
           for asset in "${reproducible[@]}"; do
@@ -449,12 +449,12 @@ jobs:
           const { readFileSync, writeFileSync } = require('node:fs');
           const { createHash } = require('node:crypto');
           const files = {
-            'darwin-arm64': 'mixdog-graph-darwin-arm64',
-            'darwin-x64': 'mixdog-graph-darwin-x64',
-            'linux-arm64': 'mixdog-graph-linux-arm64',
-            'linux-x64': 'mixdog-graph-linux-x64',
-            'win32-arm64': 'mixdog-graph-win32-arm64.exe',
-            'win32-x64': 'mixdog-graph-win32-x64.exe',
+            'darwin-arm64': 'cactuscode-graph-darwin-arm64',
+            'darwin-x64': 'cactuscode-graph-darwin-x64',
+            'linux-arm64': 'cactuscode-graph-linux-arm64',
+            'linux-x64': 'cactuscode-graph-linux-x64',
+            'win32-arm64': 'cactuscode-graph-win32-arm64.exe',
+            'win32-x64': 'cactuscode-graph-win32-x64.exe',
           };
           const targets = {
             'darwin-arm64': 'aarch64-apple-darwin',
@@ -475,7 +475,7 @@ jobs:
             }
             return record;
           });
-          writeFileSync('_release/mixdog-graph-provenance.json', JSON.stringify({
+          writeFileSync('_release/cactuscode-graph-provenance.json', JSON.stringify({
             graphVersion: process.env.GRAPH_VERSION,
             tag: process.env.GRAPH_TAG,
             sourceSha: process.env.SOURCE_SHA,
@@ -500,7 +500,7 @@ jobs:
             assets,
           }, null, 2) + '\n');
           NODE
-          (cd _release && sha256sum "${expected[@]}" mixdog-graph-provenance.json > SHA256SUMS)
+          (cd _release && sha256sum "${expected[@]}" cactuscode-graph-provenance.json > SHA256SUMS)
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
@@ -509,7 +509,7 @@ jobs:
           path: |
             _release/graph-manifest.json
             _release/SHA256SUMS
-            _release/mixdog-graph-provenance.json
+            _release/cactuscode-graph-provenance.json
           if-no-files-found: error
           retention-days: 1
 
@@ -540,8 +540,8 @@ jobs:
             gh api --method POST "repos/${GITHUB_REPOSITORY}/releases" \
               -f tag_name="$GRAPH_TAG" \
               -f target_commitish="$SOURCE_SHA" \
-              -f name="mixdog-graph ${GRAPH_VERSION}" \
-              -f body="Immutable mixdog-graph ${GRAPH_VERSION} assets." \
+              -f name="cactuscode-graph ${GRAPH_VERSION}" \
+              -f body="Immutable cactuscode-graph ${GRAPH_VERSION} assets." \
               -F draft=true \
               -F prerelease=false \
               -F generate_release_notes=false > /tmp/release.json
@@ -549,8 +549,8 @@ jobs:
           node <<'NODE'
           const { readFileSync, writeFileSync } = require('fs');
           const release = JSON.parse(readFileSync('/tmp/release.json', 'utf8'));
-          const title = `mixdog-graph ${process.env.GRAPH_VERSION}`;
-          const body = `Immutable mixdog-graph ${process.env.GRAPH_VERSION} assets.`;
+          const title = `cactuscode-graph ${process.env.GRAPH_VERSION}`;
+          const body = `Immutable cactuscode-graph ${process.env.GRAPH_VERSION} assets.`;
           if (!release.draft) throw new Error('Published graph release is immutable');
           if (release.tag_name !== process.env.GRAPH_TAG
               || release.target_commitish !== process.env.SOURCE_SHA
@@ -584,14 +584,14 @@ jobs:
           RELEASE_ID=$(cat /tmp/release-id)
           UPLOAD_URL=$(cat /tmp/release-upload-url)
           expected=(
-            mixdog-graph-darwin-arm64
-            mixdog-graph-darwin-x64
-            mixdog-graph-linux-arm64
-            mixdog-graph-linux-x64
-            mixdog-graph-win32-arm64.exe
-            mixdog-graph-win32-x64.exe
+            cactuscode-graph-darwin-arm64
+            cactuscode-graph-darwin-x64
+            cactuscode-graph-linux-arm64
+            cactuscode-graph-linux-x64
+            cactuscode-graph-win32-arm64.exe
+            cactuscode-graph-win32-x64.exe
             SHA256SUMS
-            mixdog-graph-provenance.json
+            cactuscode-graph-provenance.json
           )
           gh api --paginate --slurp \
             "repos/${GITHUB_REPOSITORY}/releases/${RELEASE_ID}/assets?per_page=100" > /tmp/assets.json
@@ -725,13 +725,13 @@ jobs:
         run: |
           set -euo pipefail
           mkdir _expected
-          cp _builds/mixdog-graph-darwin-arm64 _expected/
-          cp _builds/mixdog-graph-darwin-x64 _expected/
-          cp _builds/mixdog-graph-linux-arm64 _expected/
-          cp _builds/mixdog-graph-linux-x64 _expected/
-          cp _builds/mixdog-graph-win32-arm64.exe _expected/
-          cp _builds/mixdog-graph-win32-x64.exe _expected/
-          cp _generated/SHA256SUMS _generated/mixdog-graph-provenance.json _expected/
+          cp _builds/cactuscode-graph-darwin-arm64 _expected/
+          cp _builds/cactuscode-graph-darwin-x64 _expected/
+          cp _builds/cactuscode-graph-linux-arm64 _expected/
+          cp _builds/cactuscode-graph-linux-x64 _expected/
+          cp _builds/cactuscode-graph-win32-arm64.exe _expected/
+          cp _builds/cactuscode-graph-win32-x64.exe _expected/
+          cp _generated/SHA256SUMS _generated/cactuscode-graph-provenance.json _expected/
 
           gh api --paginate --slurp \
             "repos/${GITHUB_REPOSITORY}/releases?per_page=100" > /tmp/releases.json
@@ -740,8 +740,8 @@ jobs:
           const matches = pages.flat().filter(release => release.tag_name === process.env.GRAPH_TAG);
           if (matches.length !== 1) throw new Error('Matching draft is not unique');
           const release = matches[0];
-          const title = `mixdog-graph ${process.env.GRAPH_VERSION}`;
-          const body = `Immutable mixdog-graph ${process.env.GRAPH_VERSION} assets.`;
+          const title = `cactuscode-graph ${process.env.GRAPH_VERSION}`;
+          const body = `Immutable cactuscode-graph ${process.env.GRAPH_VERSION} assets.`;
           if (!release.draft) throw new Error('Published graph release is immutable');
           if (release.target_commitish !== process.env.SOURCE_SHA
               || release.name !== title || release.body !== body || release.prerelease) {
@@ -751,14 +751,14 @@ jobs:
           NODE
           )
           expected=(
-            mixdog-graph-darwin-arm64
-            mixdog-graph-darwin-x64
-            mixdog-graph-linux-arm64
-            mixdog-graph-linux-x64
-            mixdog-graph-win32-arm64.exe
-            mixdog-graph-win32-x64.exe
+            cactuscode-graph-darwin-arm64
+            cactuscode-graph-darwin-x64
+            cactuscode-graph-linux-arm64
+            cactuscode-graph-linux-x64
+            cactuscode-graph-win32-arm64.exe
+            cactuscode-graph-win32-x64.exe
             SHA256SUMS
-            mixdog-graph-provenance.json
+            cactuscode-graph-provenance.json
           )
           gh api --paginate --slurp \
             "repos/${GITHUB_REPOSITORY}/releases/${RELEASE_ID}/assets?per_page=100" > /tmp/assets.json

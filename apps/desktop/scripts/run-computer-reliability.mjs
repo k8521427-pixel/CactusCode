@@ -20,12 +20,12 @@ const only = optionValue('only');
 const code = await withComputerCore(
   async ({ env: coreEnv, dataDir }) => {
     const env = electronProcessEnv({
-      MIXDOG_RELIABILITY_DIRECTORY: directory,
-      MIXDOG_DATA_DIR: dataDir,
+      CACTUSCODE_RELIABILITY_DIRECTORY: directory,
+      CACTUSCODE_DATA_DIR: dataDir,
       ...coreEnv,
     });
-    if (only) env.MIXDOG_RELIABILITY_ONLY = only;
-    delete env.MIXDOG_COMPUTER_POLICY_FILE;
+    if (only) env.CACTUSCODE_RELIABILITY_ONLY = only;
+    delete env.CACTUSCODE_COMPUTER_POLICY_FILE;
     const child = spawnElectron(entry, { env });
     return waitForChildExit(child, { rejectOnSignal: false });
   },

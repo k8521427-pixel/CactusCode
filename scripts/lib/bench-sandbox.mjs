@@ -10,12 +10,12 @@ export const AUTH_ARTIFACT_BY_PROVIDER = {
 };
 
 export function defaultUserDataDir() {
-  return process.env.MIXDOG_DATA_DIR || join(process.env.MIXDOG_HOME || join(homedir(), '.mixdog'), 'data');
+  return process.env.CACTUSCODE_DATA_DIR || join(process.env.CACTUSCODE_HOME || join(homedir(), '.cactuscode'), 'data');
 }
 
 export function readUnifiedConfig(dataDir) {
   try {
-    const unified = JSON.parse(readFileSync(join(dataDir, 'mixdog-config.json'), 'utf8'));
+    const unified = JSON.parse(readFileSync(join(dataDir, 'cactuscode-config.json'), 'utf8'));
     return unified && typeof unified === 'object' ? unified : {};
   } catch {
     return {};

@@ -11,9 +11,9 @@ import {
   type StudioOptions,
 } from './studio-support';
 
-const DRAFT_METADATA_KEY = 'mixdog.studio-draft.v1';
-const ROUTE_PREFERENCE_KEY = 'mixdog.studio-route.v1';
-const DATABASE_NAME = 'mixdog-studio-cache';
+const DRAFT_METADATA_KEY = 'cactuscode.studio-draft.v1';
+const ROUTE_PREFERENCE_KEY = 'cactuscode.studio-route.v1';
+const DATABASE_NAME = 'cactuscode-studio-cache';
 const DATABASE_VERSION = 1;
 const REFERENCE_STORE = 'references';
 const DRAFT_REFERENCES_KEY = 'draft:latest';

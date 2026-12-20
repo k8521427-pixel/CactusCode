@@ -40,7 +40,7 @@ const SHA_B = 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb';
 const SHA_C = 'cccccccccccccccccccccccccccccccccccccccc';
 
 test('gate-pass-record writes, reads, prunes, and ignores malformed files', async (t) => {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-gate-pass-test-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-gate-pass-test-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const passFile = gatePassFilePath(dir);
 
@@ -119,7 +119,7 @@ test('defaultWorktreePath places the worktree beside the repo root, not under tm
   const repoRoot = resolve('C:/work/repo');
   const wt = defaultWorktreePath({ repoRoot, commitSha: SHA_A, pid: 4242, suffix: 'abc123' });
   assert.equal(dirname(wt), dirname(repoRoot));
-  assert.ok(wt.endsWith('.mixdog-gate-worktree-aaaaaaa-4242-abc123'));
+  assert.ok(wt.endsWith('.cactuscode-gate-worktree-aaaaaaa-4242-abc123'));
   assert.equal(resolveMainCheckoutRoot(join(repoRoot, '.git'), repoRoot), repoRoot);
   assert.deepEqual(parseArgs(['origin/main', '--test-concurrency=4', '--dry-run']), {
     commit: 'origin/main',
@@ -160,7 +160,7 @@ test('runParallelInstalls starts all three npm ci installs concurrently', async 
 });
 
 test('runCleanLocalGate orchestrates setup, parallel installs, DLL copy, gate, pass recording, and teardown', async (t) => {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-gate-clean-test-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-gate-clean-test-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const gitCommonDir = join(dir, 'repo', '.git');
   const repoRoot = join(dir, 'repo');
@@ -223,8 +223,8 @@ test('runCleanLocalGate orchestrates setup, parallel installs, DLL copy, gate, p
   assert.equal(copied.length, 1);
   assert.ok(copied[0].dest.endsWith(NATIVE_DLL_REL));
   assert.equal(cleaned.length, 1);
-  assert.equal(seenGateEnv.MIXDOG_TEST_TSX_CACHE_DIR, defaultTsxCacheDir(repoRoot));
-  assert.ok(!seenGateEnv.MIXDOG_TEST_TSX_CACHE_DIR.startsWith(join(dir, 'wt-pass')));
+  assert.equal(seenGateEnv.CACTUSCODE_TEST_TSX_CACHE_DIR, defaultTsxCacheDir(repoRoot));
+  assert.ok(!seenGateEnv.CACTUSCODE_TEST_TSX_CACHE_DIR.startsWith(join(dir, 'wt-pass')));
   assert.ok(events.some((e) => e[0] === 'gate' && e.includes('--test-concurrency=4')));
   assert.ok(findGatePass(gatePassFilePath(gitCommonDir), SHA_A));
 
@@ -257,7 +257,7 @@ test('runCleanLocalGate orchestrates setup, parallel installs, DLL copy, gate, p
 });
 
 test('runCleanLocalGate stops child process trees and waits for their exit before removing the worktree on abort', async (t) => {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-gate-clean-abort-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-gate-clean-abort-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const gitCommonDir = join(dir, 'repo', '.git');
   const repoRoot = join(dir, 'repo');
@@ -369,7 +369,7 @@ test('runCleanLocalGate stops child process trees and waits for their exit befor
 });
 
 test('gate-local-clean skips already-passed commits and allows --force to rerun', async (t) => {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-gate-skip-exact-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-gate-skip-exact-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const repoRoot = join(dir, 'repo');
   const gitCommonDir = join(repoRoot, '.git');
@@ -485,7 +485,7 @@ test('gate-local-clean skips already-passed commits and allows --force to rerun'
 });
 
 test('a failed run of a commit withdraws its earlier pass, so the next run does not skip on it', async (t) => {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-gate-fail-after-pass-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-gate-fail-after-pass-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const repoRoot = join(dir, 'repo');
   const gitCommonDir = join(repoRoot, '.git');
@@ -542,7 +542,7 @@ test('a failed run of a commit withdraws its earlier pass, so the next run does 
 });
 
 test('overlapping runs of one commit: a pass on file never predates a failed run that ended after it', async (t) => {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-gate-overlap-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-gate-overlap-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const repoRoot = join(dir, 'repo');
   const gitCommonDir = join(repoRoot, '.git');
@@ -615,7 +615,7 @@ test('overlapping runs of one commit: a pass on file never predates a failed run
 });
 
 test('a lock left empty or cut short by an ended writer does not block the next run', async (t) => {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-gate-lock-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-gate-lock-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const repoRoot = join(dir, 'repo');
   const gitCommonDir = join(repoRoot, '.git');
@@ -658,7 +658,7 @@ test('a lock left empty or cut short by an ended writer does not block the next 
 });
 
 test('a pass record that cannot be read stops the run; one that is not a record is replaced', async (t) => {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-gate-unreadable-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-gate-unreadable-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const repoRoot = join(dir, 'repo');
   const gitCommonDir = join(repoRoot, '.git');
@@ -699,7 +699,7 @@ test('a pass record that cannot be read stops the run; one that is not a record 
 });
 
 test('gate-local-clean skips full suite for docs/changelog-only commits over a passed ancestor and enforces fast pre-checks', async (t) => {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-gate-docs-only-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-gate-docs-only-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const repoRoot = join(dir, 'repo');
   const gitCommonDir = join(repoRoot, '.git');
@@ -876,7 +876,7 @@ test('checkCiFullGatePassed avoids gh calls for unpushed commits and requires co
     commitSha: SHA_A,
     repoRoot: '/fake',
     gitRunner: (args) => {
-      if (args[0] === 'remote') return 'https://github.com/tribgames/mixdog.git\n';
+      if (args[0] === 'remote') return 'https://github.com/k8521427-pixel/CactusCode.git\n';
       if (args[0] === 'branch') return '\n';
       throw new Error(`unexpected git: ${args.join(' ')}`);
     },
@@ -892,7 +892,7 @@ test('checkCiFullGatePassed avoids gh calls for unpushed commits and requires co
     commitSha: SHA_A,
     repoRoot: '/fake',
     gitRunner: (args) => {
-      if (args[0] === 'remote') return 'git@github.com:tribgames/mixdog.git\n';
+      if (args[0] === 'remote') return 'git@github.com:k8521427-pixel/CactusCode.git\n';
       if (args[0] === 'branch') return '  origin/main\n';
       throw new Error(`unexpected git: ${args.join(' ')}`);
     },
@@ -906,7 +906,7 @@ test('checkCiFullGatePassed avoids gh calls for unpushed commits and requires co
               status: 'completed',
               conclusion: 'success',
               event: 'push',
-              html_url: 'https://github.com/tribgames/mixdog/actions/runs/77',
+              html_url: 'https://github.com/k8521427-pixel/CactusCode/actions/runs/77',
             },
           ],
         });
@@ -932,7 +932,7 @@ test('checkCiFullGatePassed avoids gh calls for unpushed commits and requires co
   assert.deepEqual(proven, {
     source: 'ci',
     runId: 77,
-    htmlUrl: 'https://github.com/tribgames/mixdog/actions/runs/77',
+    htmlUrl: 'https://github.com/k8521427-pixel/CactusCode/actions/runs/77',
   });
 
   // A gh/API failure falls back cleanly to null (and therefore a full run).
@@ -940,7 +940,7 @@ test('checkCiFullGatePassed avoids gh calls for unpushed commits and requires co
     commitSha: SHA_A,
     repoRoot: '/fake',
     gitRunner: (args) => {
-      if (args[0] === 'remote') return 'https://github.com/tribgames/mixdog.git\n';
+      if (args[0] === 'remote') return 'https://github.com/k8521427-pixel/CactusCode.git\n';
       if (args[0] === 'branch') return '  origin/main\n';
       throw new Error(`unexpected git: ${args.join(' ')}`);
     },
@@ -957,7 +957,7 @@ test('checkCiFullGatePassed avoids gh calls for unpushed commits and requires co
     gitRunner: (args) => {
       if (args[0] === 'rev-list') return `${SHA_B}\n${SHA_A}\n`;
       if (args[0] === 'diff') return 'docs/testing.md\n';
-      if (args[0] === 'remote') return 'https://github.com/tribgames/mixdog.git\n';
+      if (args[0] === 'remote') return 'https://github.com/k8521427-pixel/CactusCode.git\n';
       if (args[0] === 'branch') return '  origin/main\n';
       throw new Error(`unexpected git: ${args.join(' ')}`);
     },
@@ -966,7 +966,7 @@ test('checkCiFullGatePassed avoids gh calls for unpushed commits and requires co
         commitSha: sha,
         repoRoot: '/fake',
         gitRunner: (args) => {
-          if (args[0] === 'remote') return 'https://github.com/tribgames/mixdog.git\n';
+          if (args[0] === 'remote') return 'https://github.com/k8521427-pixel/CactusCode.git\n';
           if (args[0] === 'branch') return '  origin/main\n';
           return '';
         },
@@ -986,11 +986,11 @@ test('pruneStaleGateWorktrees removes only a clean, unlocked worktree an ended g
   assert.equal(isProcessAlive(process.pid), true);
   assert.equal(isProcessAlive(deadChild.pid), false);
 
-  assert.deepEqual(parseGateWorktreeName('.mixdog-gate-worktree-d4df4f3-12345-a1b2c3'), { pid: 12345 });
-  assert.equal(parseGateWorktreeName('.mixdog-gate-worktree-manual'), null);
-  assert.equal(parseGateWorktreeName('mixdog-feature'), null);
+  assert.deepEqual(parseGateWorktreeName('.cactuscode-gate-worktree-d4df4f3-12345-a1b2c3'), { pid: 12345 });
+  assert.equal(parseGateWorktreeName('.cactuscode-gate-worktree-manual'), null);
+  assert.equal(parseGateWorktreeName('cactuscode-feature'), null);
 
-  const parent = await mkdtemp(join(tmpdir(), 'mixdog-gate-prune-test-'));
+  const parent = await mkdtemp(join(tmpdir(), 'cactuscode-gate-prune-test-'));
   t.after(() => rm(parent, { recursive: true, force: true }));
   const git = (args, cwd) =>
     execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...args], {
@@ -1008,7 +1008,7 @@ test('pruneStaleGateWorktrees removes only a clean, unlocked worktree an ended g
     git(['commit', '-qm', 'base'], root);
     return root;
   };
-  const mainCheckoutRoot = await repo('mixdog');
+  const mainCheckoutRoot = await repo('cactuscode');
   const otherRepo = await repo('other');
   const deadPid = 999_991;
   const livePid = 999_992;
@@ -1019,17 +1019,17 @@ test('pruneStaleGateWorktrees removes only a clean, unlocked worktree an ended g
     return path;
   };
 
-  const stale = worktree(`.mixdog-gate-worktree-aaaaaaa-${deadPid}-111111`);
-  const live = worktree(`.mixdog-gate-worktree-bbbbbbb-${livePid}-222222`, { pid: livePid });
-  const locked = worktree(`.mixdog-gate-worktree-ccccccc-${deadPid}-333333`);
+  const stale = worktree(`.cactuscode-gate-worktree-aaaaaaa-${deadPid}-111111`);
+  const live = worktree(`.cactuscode-gate-worktree-bbbbbbb-${livePid}-222222`, { pid: livePid });
+  const locked = worktree(`.cactuscode-gate-worktree-ccccccc-${deadPid}-333333`);
   git(['worktree', 'lock', locked], mainCheckoutRoot);
-  const changed = worktree(`.mixdog-gate-worktree-ddddddd-${deadPid}-444444`);
+  const changed = worktree(`.cactuscode-gate-worktree-ddddddd-${deadPid}-444444`);
   await writeFile(join(changed, 'kept-for-investigation.log'), 'why it failed');
-  const unmarked = worktree(`.mixdog-gate-worktree-eeeeeee-${deadPid}-555555`, { mark: false });
-  const refused = worktree(`.mixdog-gate-worktree-fffffff-${deadPid}-666666`);
-  const current = worktree(`.mixdog-gate-worktree-1111111-${deadPid}-777777`);
-  const otherRepos = worktree(`.mixdog-gate-worktree-2222222-${deadPid}-888888`, { root: otherRepo });
-  const unregistered = join(parent, `.mixdog-gate-worktree-3333333-${deadPid}-999999`);
+  const unmarked = worktree(`.cactuscode-gate-worktree-eeeeeee-${deadPid}-555555`, { mark: false });
+  const refused = worktree(`.cactuscode-gate-worktree-fffffff-${deadPid}-666666`);
+  const current = worktree(`.cactuscode-gate-worktree-1111111-${deadPid}-777777`);
+  const otherRepos = worktree(`.cactuscode-gate-worktree-2222222-${deadPid}-888888`, { root: otherRepo });
+  const unregistered = join(parent, `.cactuscode-gate-worktree-3333333-${deadPid}-999999`);
   await mkdir(unregistered);
   await writeFile(join(unregistered, 'notes.txt'), 'not a worktree');
 
@@ -1082,7 +1082,7 @@ test('pruneStaleGateWorktrees removes only a clean, unlocked worktree an ended g
   }
 
   // A gate run marks the worktree it makes; once that run has ended, the next run's sweep removes it.
-  const madePath = join(parent, `.mixdog-gate-worktree-4444444-${process.pid}-aaaaaa`);
+  const madePath = join(parent, `.cactuscode-gate-worktree-4444444-${process.pid}-aaaaaa`);
   const commitSha = git(['rev-parse', 'HEAD'], mainCheckoutRoot).trim();
   const made = await runCleanLocalGate({
     commit: 'HEAD',

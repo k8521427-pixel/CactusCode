@@ -98,7 +98,7 @@ export function createApnsSender({ config, now, origins }) {
     const origin = useSandbox ? origins.sandbox : origins.production;
     const payload = {
       aps: {
-        alert: { title: 'Mixdog', body: '\u{1F514}' },
+        alert: { title: 'CactusCode', body: '\u{1F514}' },
         'mutable-content': 1,
         sound: 'default',
       },

@@ -1,5 +1,5 @@
 // Navigation that arrives from OUTSIDE the running app: a tapped push
-// notification, or a `mixdog://session/<id>` link. The service worker focuses
+// notification, or a `cactuscode://session/<id>` link. The service worker focuses
 // an existing window and names the session over postMessage, launches one at <scope>?session=… when nothing was
 // running, and parks the tap either way. All three land here, and each is
 // consumed exactly once.
@@ -20,11 +20,11 @@ const pushBridge = () => import('./push-notification-bridge');
 /** What opened a session from outside the page (logged, view-change-log.ts); null for a link clicked in the page. */
 type OutsideOpen = 'notification-open' | 'link-open' | null;
 
-const PUSH_OPEN_SESSION_MESSAGE = 'mixdog:open-session';
+const PUSH_OPEN_SESSION_MESSAGE = 'cactuscode:open-session';
 /** A tapped notification is about the newest reply: the pane showing that
  *  session returns to its latest row even when it was already open and the
  *  reader had scrolled up (a fresh entry anchors at the end on its own). */
-export const NOTIFICATION_JUMP_LATEST_EVENT = 'mixdog:notification-jump-latest';
+export const NOTIFICATION_JUMP_LATEST_EVENT = 'cactuscode:notification-jump-latest';
 
 function requestJumpToLatest(sessionId: string): void {
   if (typeof window === 'undefined' || !sessionId) return;
@@ -150,12 +150,12 @@ export function usePushNotificationNavigation({
   // session otherwise; it never takes the phone's host-routing path.
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
-    return window.mixdogDesktop?.onNotificationOpenSession?.((sessionId) => {
+    return window.cactuscodeDesktop?.onNotificationOpenSession?.((sessionId) => {
       if (sessionId) focusDesktopRef.current(sessionId, false, 'notification-open');
     });
   }, []);
 
-  // A `mixdog://session/<id>` link, handed over by the OS or clicked in a
+  // A `cactuscode://session/<id>` link, handed over by the OS or clicked in a
   // transcript, takes the same path. It only navigates: nothing is created,
   // sent or resumed.
   useEffect(() => {
@@ -166,7 +166,7 @@ export function usePushNotificationNavigation({
     const followClicked = (event: Event) =>
       follow(String((event as CustomEvent<{ sessionId?: unknown }>).detail?.sessionId || ''), null);
     window.addEventListener(OPEN_SESSION_LINK_EVENT, followClicked);
-    const unsubscribe = window.mixdogDesktop?.onSessionLinkOpen?.((sessionId) => follow(sessionId, 'link-open'));
+    const unsubscribe = window.cactuscodeDesktop?.onSessionLinkOpen?.((sessionId) => follow(sessionId, 'link-open'));
     return () => {
       window.removeEventListener(OPEN_SESSION_LINK_EVENT, followClicked);
       unsubscribe?.();

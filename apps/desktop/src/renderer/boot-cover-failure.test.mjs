@@ -10,7 +10,7 @@ test('the boot cover says what the start waits on, and a start that ended or is 
   const { root, document } = installTestDom(t, { rootId: 'root', globals: {} });
   let report;
   const retries = [];
-  window.mixdogCorePort = {
+  window.cactuscodeCorePort = {
     open: async () => ({ generation: 1 }),
     onBootReport: (listener) => {
       report = listener;
@@ -20,7 +20,7 @@ test('the boot cover says what the start waits on, and a start that ended or is 
       retries.push('retry');
     },
   };
-  window.__mixdogWindowShown = true;
+  window.__cactuscodeWindowShown = true;
   const { DesktopBootGate } = await import('./PaneSurfaceGate.tsx');
   const { watchLocalCoreLink } = await import('./local-core-link.ts');
   const cover = () => document.querySelector('.desktop-boot-cover');
@@ -35,14 +35,14 @@ test('the boot cover says what the start waits on, and a start that ended or is 
   await act(async () =>
     report({ progress: { stage: 'migration', done: 0, total: 0, boot: 7 }, failure: null, updating: false })
   );
-  assert.equal(caption(), 'Updating your data from the earlier version of Mixdog…');
+  assert.equal(caption(), 'Updating your data from the earlier version of CactusCode…');
   assert.equal(document.querySelector('.desktop-loading-progress'), null, 'no bar while it counts nothing');
   await act(async () =>
     report({ progress: { stage: 'migration', done: 120, total: 600, boot: 7 }, failure: null, updating: false })
   );
   const bar = document.querySelector('.desktop-loading-progress');
   assert.equal(bar?.getAttribute('aria-valuenow'), '120');
-  assert.equal(bar?.getAttribute('aria-label'), 'Updating your data from the earlier version of Mixdog…');
+  assert.equal(bar?.getAttribute('aria-label'), 'Updating your data from the earlier version of CactusCode…');
 
   await act(async () => report({ progress: null, failure: null, updating: true }));
   assert.equal(caption(), 'Installing the update…');
@@ -93,7 +93,7 @@ test('the boot cover says what the start waits on, and a start that ended or is 
       },
     })
   );
-  assert.equal(card().querySelector('h2').textContent, 'An earlier Mixdog is still running');
+  assert.equal(card().querySelector('h2').textContent, 'An earlier CactusCode is still running');
   assert.ok(
     [...card().querySelectorAll('p')].some((p) => p.textContent === 'C:\\old\\node.exe · process 41'),
     'the process is named'
@@ -125,8 +125,8 @@ test('the boot cover says what the start waits on, and a start that ended or is 
     },
   });
   await act(async () => report(undecided(false)));
-  assert.equal(card().querySelector('h2').textContent, 'Another program holds your Mixdog data');
-  assert.equal(card().querySelector('button').textContent, 'It is not Mixdog: continue');
+  assert.equal(card().querySelector('h2').textContent, 'Another program holds your CactusCode data');
+  assert.equal(card().querySelector('button').textContent, 'It is not CactusCode: continue');
   await act(async () => report(undecided(true)));
   assert.equal(card().querySelector('button').textContent, 'Releasing…');
   assert.equal(card().querySelector('button').disabled, true);

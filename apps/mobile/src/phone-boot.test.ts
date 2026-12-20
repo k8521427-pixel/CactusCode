@@ -52,10 +52,10 @@ test('before the first connection the boot hands out the link being dialed, and 
     assert.ok(boot.link, 'the link of the dial in progress');
     await new Promise((r) => setTimeout(r, 5));
     // The page's connection line counts down to that redial.
-    assert.ok(Number(data.mixdogRemoteRedialAt) > Date.now(), 'the next redial time is published');
+    assert.ok(Number(data.cactuscodeRemoteRedialAt) > Date.now(), 'the next redial time is published');
     boot.link.wake();
     await dial(3);
-    assert.equal(data.mixdogRemoteRedialAt, undefined, 'a dial under way has no countdown');
+    assert.equal(data.cactuscodeRemoteRedialAt, undefined, 'a dial under way has no countdown');
   } finally {
     boot.resetPairing();
     resetPage();
@@ -254,8 +254,8 @@ test('going to background or screen lock suspends cleanly at once without a 30 s
     assert.equal(sockets[0].pings, 0, 'suspended socket is not probed on return');
     assert.equal(ctx.backgroundSuspended, false);
 
-    // Page visibility hidden in an installed app (MixdogApp/ UA) also suspends at once without waiting 30 s.
-    page.navigator = { userAgent: 'Mozilla/5.0 (Linux; Android 14) MixdogApp/1.5.0' };
+    // Page visibility hidden in an installed app (CactusCodeApp/ UA) also suspends at once without waiting 30 s.
+    page.navigator = { userAgent: 'Mozilla/5.0 (Linux; Android 14) CactusCodeApp/1.5.0' };
     doc.visibilityState = 'hidden';
     emit(documentListeners, 'visibilitychange');
     await new Promise((r) => setTimeout(r, 15));
@@ -559,14 +559,14 @@ test('call-deadline wakeProbe does not reset offline backoff while user, foregro
     // First retry leaves at once; second waits in backoff (~750 ms).
     await dial(2);
     await new Promise((r) => setTimeout(r, 15));
-    const scheduledBefore = Number(data.mixdogRemoteRedialAt);
+    const scheduledBefore = Number(data.cactuscodeRemoteRedialAt);
     assert.ok(scheduledBefore > Date.now(), 'backoff timer is armed');
 
     // A call deadline probe must neither cut the backoff wait nor reset it.
     boot.wakeProbe();
     await new Promise((r) => setTimeout(r, 15));
     assert.equal(dials, 2, 'wakeProbe did not cut the backoff short');
-    assert.equal(Number(data.mixdogRemoteRedialAt), scheduledBefore, 'backoff deadline is unchanged');
+    assert.equal(Number(data.cactuscodeRemoteRedialAt), scheduledBefore, 'backoff deadline is unchanged');
 
     // A plain already-foreground focus must also not cut the offline backoff short.
     emit(windowListeners, 'focus');
@@ -669,7 +669,7 @@ test('bootPhone shows PC offline as soon as a parked socket receives desktop-gon
     await opened;
     await new Promise((r) => setTimeout(r, 10));
     assert.ok(openedWs);
-    assert.equal(doc.documentElement.dataset.mixdogRemoteDesktop, 'offline');
+    assert.equal(doc.documentElement.dataset.cactuscodeRemoteDesktop, 'offline');
   } finally {
     boot.resetPairing();
     await starting;
@@ -714,14 +714,14 @@ test('new phone dialing with hold=1 against an old relay that ignores it still m
     const observedWaits: number[] = [];
     for (let step = 0; step < 9; step++) {
       await settle();
-      const redialAt = Number(doc.documentElement.dataset.mixdogRemoteRedialAt || 0);
+      const redialAt = Number(doc.documentElement.dataset.cactuscodeRemoteRedialAt || 0);
       if (redialAt > 0) observedWaits.push(redialAt - Date.now());
       t.mock.timers.tick(60_000);
     }
     await settle();
     assert.ok(dialedUrls.length >= 8, `expected repeated redials, got ${dialedUrls.length}`);
     assert.ok(dialedUrls.every((url) => url.endsWith('&hold=1')));
-    assert.equal(doc.documentElement.dataset.mixdogRemoteDesktop, 'offline');
+    assert.equal(doc.documentElement.dataset.cactuscodeRemoteDesktop, 'offline');
     assert.ok(
       observedWaits.includes(60_000),
       `old relay 4002 keeps the 60 s offline ladder (waits: ${observedWaits.join(', ')})`

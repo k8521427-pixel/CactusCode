@@ -20,7 +20,7 @@ const MAX_READ_TRACES = 64;
 
 /** A transcript read's record, kept in the desktop diagnostics file. */
 export function emitReadDiagnostic(diagnostic: TranscriptReadDiagnostic): void {
-  window.mixdogDesktop?.rendererDiagnostic?.(diagnostic);
+  window.cactuscodeDesktop?.rendererDiagnostic?.(diagnostic);
 }
 
 type Stage = TranscriptReadDiagnostic['stage'];

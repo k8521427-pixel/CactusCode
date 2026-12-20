@@ -17,7 +17,7 @@ const lazyChunkBoundary = {
 };
 
 const IOS_UA =
-  'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MixdogApp/1';
+  'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 CactusCodeApp/1';
 
 // Chromium has no safe-area emulation in headless runs: the insets an iPhone
 // reports are substituted for env() before the stylesheet loads.
@@ -26,7 +26,7 @@ const withInsets = (css) =>
   css.replace(/env\(safe-area-inset-(top|right|bottom|left)\s*,\s*([^)]*)\)/g, (_, side) => INSETS[side]);
 
 const resolveDir = fileURLToPath(new URL('.', import.meta.url));
-const shots = process.env.MIXDOG_QA_DIR || '';
+const shots = process.env.CACTUSCODE_QA_DIR || '';
 if (shots) mkdirSync(shots, { recursive: true });
 
 async function buildAssets() {
@@ -70,7 +70,7 @@ async function buildAssets() {
       outfile: 'usage-stats-phone-dismiss.js',
       format: 'iife',
       jsx: 'automatic',
-      define: { 'process.env.NODE_ENV': '"production"', 'import.meta.url': '"http://mixdog.test/assets/index.js"' },
+      define: { 'process.env.NODE_ENV': '"production"', 'import.meta.url': '"http://cactuscode.test/assets/index.js"' },
       plugins: [lazyChunkBoundary],
     }),
     build({
@@ -113,10 +113,10 @@ async function runPhone(t, body) {
     page.on('request', (request) =>
       request.respond({
         contentType: 'text/html',
-        body: '<!doctype html><html data-mixdog-mobile-tabs data-mixdog-ios-web><head><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"></head><body><div id="root"></div></body></html>',
+        body: '<!doctype html><html data-cactuscode-mobile-tabs data-cactuscode-ios-web><head><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"></head><body><div id="root"></div></body></html>',
       })
     );
-    await page.goto('http://mixdog.test/');
+    await page.goto('http://cactuscode.test/');
     // The origin's storage outlives a page: every viewport opens on its default tab.
     await page.evaluate(() => window.localStorage.clear());
     // The shell tracks the visual viewport through these (shell-viewport.ts).
@@ -165,13 +165,13 @@ phoneTest(
         const box = document.querySelector(selector)?.getBoundingClientRect();
         return box && { left: box.left, top: box.top, right: box.right, bottom: box.bottom };
       };
-      const close = document.querySelector('.mixdog-settings__close');
+      const close = document.querySelector('.cactuscode-settings__close');
       const box = close.getBoundingClientRect();
       const hit = document.elementFromPoint((box.left + box.right) / 2, (box.top + box.bottom) / 2);
       return {
-        close: rect('.mixdog-settings__close'),
+        close: rect('.cactuscode-settings__close'),
         dialog: rect('.command-surface'),
-        panel: rect('.command-surface > .mixdog-settings__panel'),
+        panel: rect('.command-surface > .cactuscode-settings__panel'),
         closeHit: close === hit || close.contains(hit),
         vh: window.innerHeight,
         vw: window.innerWidth,
@@ -193,7 +193,7 @@ phoneTest(
 
 phoneTest('the usage dialog closes by its close button on a phone', async ({ page, label, open, isOpen }) => {
   await open();
-  await page.tap('.mixdog-settings__close');
+  await page.tap('.cactuscode-settings__close');
   await page.waitForFunction(() => !document.querySelector('.command-surface'));
   assert.equal(await isOpen(), false, `close button dismisses: ${label}`);
 });
@@ -201,14 +201,14 @@ phoneTest('the usage dialog closes by its close button on a phone', async ({ pag
 phoneTest(
   'the usage dialog restores the last tab whole, with its close button reachable',
   async ({ page, label, open }) => {
-    await page.evaluate(() => window.localStorage.setItem('mixdog.desktop.usage-surface-mode.v1', 'requests'));
+    await page.evaluate(() => window.localStorage.setItem('cactuscode.desktop.usage-surface-mode.v1', 'requests'));
     await open('.command-surface-tab.is-active');
     await shot(page, 'requests', label);
     const restored = await page.evaluate(() => {
       const row = document.querySelector('.command-surface-tabs').getBoundingClientRect();
       const tab = document.querySelector('.command-surface-tab.is-active');
       const box = tab.getBoundingClientRect();
-      const close = document.querySelector('.mixdog-settings__close');
+      const close = document.querySelector('.cactuscode-settings__close');
       const closeBox = close.getBoundingClientRect();
       const hit = document.elementFromPoint((closeBox.left + closeBox.right) / 2, (closeBox.top + closeBox.bottom) / 2);
       return {
@@ -220,7 +220,7 @@ phoneTest(
     assert.equal(restored.tab, 'Request log', `the stored tab is restored: ${label}`);
     assert.ok(restored.clipped < 1, `the restored tab is not clipped: ${label} by ${restored.clipped}px`);
     assert.ok(restored.closeHit, `close button is hit-testable over the restored tab row: ${label}`);
-    await page.tap('.mixdog-settings__close');
+    await page.tap('.cactuscode-settings__close');
     await page.waitForFunction(() => !document.querySelector('.command-surface'));
     await shot(page, 'closed', label);
   }

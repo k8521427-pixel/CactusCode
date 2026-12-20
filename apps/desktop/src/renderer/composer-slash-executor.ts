@@ -160,7 +160,7 @@ async function runSlashCommand(
   // Desktop /quit leaves THIS task, not the app: it rides the same
   // close path as Ctrl+W, so unsaved-close guards and group collapse apply.
   // Explicit app quit stays in the File menu.
-  else if (command.action === 'close-task') window.dispatchEvent(new CustomEvent('mixdog:close-active-tab'));
+  else if (command.action === 'close-task') window.dispatchEvent(new CustomEvent('cactuscode:close-active-tab'));
   else if (name === 'autoclear' && argument) await runAutoClear(run, argument);
   else if (name === 'outputstyle' && argument) await runOutputStyle(run, argument);
   else if (name === 'theme' && argument) await runTheme(run, argument);
@@ -508,13 +508,13 @@ async function runFast(run: SlashRun, argument: string): Promise<boolean | undef
     deps.onDraftModelSelection(selection);
   } else if (offersTier && deps.provider && deps.model) {
     const next = await deps.invokeResult(() =>
-      window.mixdogDesktop.setModelRoute(selection, deps.sessionId || undefined)
+      window.cactuscodeDesktop.setModelRoute(selection, deps.sessionId || undefined)
     );
     if (next === undefined) return false;
     if (!deps.sessionId) deps.applySnapshot(next);
     deps.onRoutePreferenceApplied?.(selection);
   } else {
-    const next = await deps.invokeResult(() => window.mixdogDesktop.setFast(nextFast, deps.sessionId || undefined));
+    const next = await deps.invokeResult(() => window.cactuscodeDesktop.setFast(nextFast, deps.sessionId || undefined));
     if (next === undefined) return false;
     if (!deps.sessionId) deps.applySnapshot(next);
     if (deps.provider && deps.model) deps.onRoutePreferenceApplied?.(selection);
@@ -579,7 +579,7 @@ async function findPreset(run: SlashRun, argument: string) {
 async function runModel(run: SlashRun, argument: string): Promise<boolean | undefined> {
   const { deps } = run;
   if (argument.toLowerCase() === 'refresh') {
-    const models = await deps.invokeResult(() => window.mixdogDesktop.listProviderModels({ quick: false }));
+    const models = await deps.invokeResult(() => window.cactuscodeDesktop.listProviderModels({ quick: false }));
     if (models === undefined) return false;
     deps.onOpenSettings('model');
     return true;
@@ -589,7 +589,7 @@ async function runModel(run: SlashRun, argument: string): Promise<boolean | unde
     await commandCapability(run, 'setModel', [preset.id || preset.name]);
     return !run.failed;
   }
-  const models = (await deps.invokeResult(() => window.mixdogDesktop.listProviderModels({ quick: false }))) || [];
+  const models = (await deps.invokeResult(() => window.cactuscodeDesktop.listProviderModels({ quick: false }))) || [];
   const normalized = argument.toLowerCase();
   const match = models.find(
     (entry) =>
@@ -608,7 +608,7 @@ async function runModel(run: SlashRun, argument: string): Promise<boolean | unde
   }
   const sessionId = deps.sessionId;
   if (!sessionId) return false;
-  const next = await deps.invokeResult(() => window.mixdogDesktop.setModelRoute(selection, sessionId));
+  const next = await deps.invokeResult(() => window.cactuscodeDesktop.setModelRoute(selection, sessionId));
   if (next === undefined) return false;
   deps.applySnapshot(next);
   const sameModel = match.provider === deps.provider && match.model === deps.model;

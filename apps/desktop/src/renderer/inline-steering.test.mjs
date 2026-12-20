@@ -179,7 +179,7 @@ async function mountSendPane(t, { queuedAtSubmit = false } = {}) {
 test('continuing a failed response follows the live tail without an optimistic prompt', async (t) => {
   const pane = await mountSendPane(t);
   await pane.show({ settledItems: [] });
-  window.mixdogDesktop = { invokeCapability: async () => ({ value: true }) };
+  window.cactuscodeDesktop = { invokeCapability: async () => ({ value: true }) };
   await act(async () => {
     await pane.view.actions.composerResumeTurn('attempt:failed');
   });
@@ -590,13 +590,13 @@ test('✕ on a coarse pointer is always shown beside Send now as a 28px target, 
 
 test('✕ on the phone client shows without a coarse pointer report', async (t) => {
   const { document, pending, render, shown } = mountSteerStatus(t);
-  document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+  document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
   try {
     await render({ ...pending, steer: 'failed' });
     assert.equal(document.querySelector('.message-steer').hasAttribute('data-touch'), true);
     assert.equal(shown(), '1');
   } finally {
-    document.documentElement.removeAttribute('data-mixdog-mobile-tabs');
+    document.documentElement.removeAttribute('data-cactuscode-mobile-tabs');
   }
 });
 
@@ -726,7 +726,7 @@ async function mountSteer(
   const { root } = mount(t);
   const calls = [];
   const view = { steer: null, taken: [], restored: [], values: [], takeovers: [], submits: [] };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async (request) => {
       calls.push([request.capability, ...request.args]);
       return { value: capability(request.capability, request.args) };
@@ -806,7 +806,7 @@ test('Send now is one command: the takeover of the turn the user saw, naming the
   const [sessionId, sent] = view.takeovers[0];
   assert.equal(sessionId, 's1');
   assert.deepEqual({ ...sent, opId: '' }, { opId: '', turnId: 'turn-a', queuedId: 'q1' });
-  // The core's op gate takes a lowercase UUIDv7 and nothing else (mixdog-core-base ops/uuid7.rs `op_time_ms`).
+  // The core's op gate takes a lowercase UUIDv7 and nothing else (cactuscode-core-base ops/uuid7.rs `op_time_ms`).
   assert.match(
     sent.opId,
     /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
@@ -863,7 +863,7 @@ test('Send now with no turn running sends nothing: the queue starts the message 
  *  rows give the messages shown; `host` answers the capabilities. */
 function mountShownSteer(t, { host = () => null, takeover = acceptedTakeover, answer = null }) {
   const { root } = mount(t);
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async (request) => ({ value: await host(request.capability, request.args) }),
     takeOverTurn: async (sessionId, sent) => takeover(sessionId, sent),
   };
@@ -1000,7 +1000,7 @@ test('a takeover refused as consumed keeps the bubble until its durable row land
 
 test('a consumed takeover keeps its optimistic twin across a dequeue frame ahead of the durable row', async (t) => {
   const { root } = mount(t);
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async () => ({ value: null }),
     takeOverTurn: async (sessionId, sent) => refusedTakeover('tooLate', 'consumed')(sessionId, sent),
   };
@@ -1155,7 +1155,7 @@ test('a cancel or failed retry that completes after a session switch restores in
   // The pane is reused across sessions: the same hook instance, the same
   // composer, only the session (and the composer's scope) change.
   let releaseRestore;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async (request) => {
       await new Promise((resolve) => {
         releaseRestore = resolve;
@@ -1442,7 +1442,7 @@ test('a cancel or refused retry after a session switch parks the whole message, 
     pastedImages: { 1: { id: 1, content: PNG_B64, mediaType: 'image/png', filename: 'shot.png' } },
     pastedTexts: { 2: { id: 2, text: 'pasted body', source: 'paste' } },
   };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async () => {
       await new Promise((resolve) => {
         release = resolve;

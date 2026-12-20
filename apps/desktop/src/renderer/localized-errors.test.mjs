@@ -221,7 +221,7 @@ test('connector login failure localizes once in Korean and keeps raw diagnostic 
       const linear = connectorById('linear');
       const serverRow = { name: 'linear', connector: 'linear', enabled: true, connected: false, authRequired: true };
       const rawTimeout = 'MCP OAuth sign-in timed out';
-      window.mixdogDesktop = {
+      window.cactuscodeDesktop = {
         setTitleBarDimmed() {},
         rendererDiagnostic() {},
         async invokeCapability({ capability }) {

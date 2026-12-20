@@ -38,11 +38,11 @@ const trackFavicons = (pageUrl) => {
 };
 
 test('the icon a page declares is read on any origin, with the page it came from', async () => {
-  const { store, guest, fetched } = trackFavicons('https://github.com/mixdog/mixdog');
+  const { store, guest, fetched } = trackFavicons('https://github.com/cactuscode/cactuscode');
   guest.emit('page-favicon-updated', {}, ['https://github.githubassets.com/favicons/favicon.svg']);
   await settle();
   assert.deepEqual(fetched, [
-    ['https://github.githubassets.com/favicons/favicon.svg', 'https://github.com/mixdog/mixdog'],
+    ['https://github.githubassets.com/favicons/favicon.svg', 'https://github.com/cactuscode/cactuscode'],
   ]);
   assert.equal(store.lookup('https://github.com/other').favicon, 'data:icon');
 });
@@ -563,7 +563,7 @@ test('page-identity.bin is loaded on first lookup, not at startup, and thumbnail
   const token = loadedUrl.searchParams.get('t') ?? '';
   assert.ok(token.length >= 32, 'thumbnail URL includes a runtime capability token');
   const resolved = resolveBrowserPageThumbnail(fileName);
-  assert.ok(resolved, 'disk thumbnail resolves for mixdog-media://page-thumb/');
+  assert.ok(resolved, 'disk thumbnail resolves for cactuscode-media://page-thumb/');
   assert.equal(resolved.mime, 'image/jpeg');
   const rawMigrated = await readFile(resolved.path);
   assert.equal(rawMigrated.equals(jpgBytes), false, 'thumbnail file on disk must be encrypted, not plaintext');

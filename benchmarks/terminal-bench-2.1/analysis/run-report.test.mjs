@@ -147,12 +147,12 @@ function fixture(root, name, fingerprint, start, agentSeconds, options = {}) {
 }
 
 test('uses normalized prompt tokens without double-counting cached input', () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-tb-context-report-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-tb-context-report-'));
   try {
     const jobsDir = fixture(root, 'jobs-current', 'sha256:context', '2026-08-15T00:00:00.000Z', [10, 20]);
     const agentDir = join(jobsDir, '2026-08-15__00-00-00', 'a__fixture', 'agent');
     mkdirSync(agentDir, { recursive: true });
-    writeFileSync(join(agentDir, 'mixdog.txt'), `${JSON.stringify({
+    writeFileSync(join(agentDir, 'cactuscode.txt'), `${JSON.stringify({
       type: 'model.request.completed',
       usage: {
         input_tokens: 107,
@@ -177,7 +177,7 @@ test('uses normalized prompt tokens without double-counting cached input', () =>
 });
 
 test('ranks only clean equal-score runs with the same preset fingerprint', () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-tb-report-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-tb-report-'));
   try {
     const fingerprint = 'sha256:same';
     const olderDir = fixture(root, 'jobs-old', fingerprint, '2026-08-15T00:00:00.000Z', [10, 20]);
@@ -209,7 +209,7 @@ test('ranks only clean equal-score runs with the same preset fingerprint', () =>
 });
 
 test('keeps completed runs with missing verifier scores out of clean comparisons', () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-tb-missing-score-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-tb-missing-score-'));
   try {
     const jobsDir = fixture(root, 'jobs-current', 'sha256:missing-score', '2026-08-15T00:00:00.000Z', [10, 20], {
       rewards: [null, 1],
@@ -225,7 +225,7 @@ test('keeps completed runs with missing verifier scores out of clean comparisons
 });
 
 test('diagnoses dirty runs and compares them provisionally with the latest clean run', () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-tb-dirty-report-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-tb-dirty-report-'));
   try {
     const fingerprint = 'sha256:dirty';
     const olderDir = fixture(root, 'jobs-old', fingerprint, '2026-08-15T00:00:00.000Z', [10, 20]);
@@ -282,7 +282,7 @@ test('diagnoses dirty runs and compares them provisionally with the latest clean
 });
 
 test('loads explicitly registered legacy runs without mutating their artifacts', () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-tb-history-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-tb-history-'));
   try {
     const fingerprint = 'sha256:registered';
     const legacyDir = fixture(root, 'jobs-legacy', fingerprint, '2026-08-15T00:00:00.000Z', [10, 20]);
@@ -306,7 +306,7 @@ test('loads explicitly registered legacy runs without mutating their artifacts',
 });
 
 test('historical runs missing a prompt surface hash do not enter the cohort', () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-tb-contractless-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-tb-contractless-'));
   try {
     const fingerprint = 'sha256:contract';
     const olderDir = fixture(root, 'jobs-old', fingerprint, '2026-08-15T00:00:00.000Z', [10, 20], {
@@ -326,7 +326,7 @@ test('historical runs missing a prompt surface hash do not enter the cohort', ()
 });
 
 test('historical runs with a different prompt surface hash do not enter the cohort', () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-tb-prompt-hash-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-tb-prompt-hash-'));
   try {
     const fingerprint = 'sha256:prompt-surface';
     const olderDir = fixture(root, 'jobs-old', fingerprint, '2026-08-15T00:00:00.000Z', [10, 20], {
@@ -363,7 +363,7 @@ test('unknown claude identifiers report unsupported cost instead of Opus rates',
 });
 
 test('pairs a full preset with its pinned baseline on settled shared tasks', () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-tb-pair-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-tb-pair-'));
   try {
     fixture(root, 'jobs-baseline', 'sha256:baseline', '2026-08-15T00:00:00.000Z', [20, 40], {
       rewards: [1, 0],
@@ -405,7 +405,7 @@ test('pairs a full preset with its pinned baseline on settled shared tasks', () 
 });
 
 test('pair cost ratio uses only tasks priced on both sides and reports partial coverage', () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-tb-pair-cost-coverage-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-tb-pair-cost-coverage-'));
   try {
     fixture(root, 'jobs-baseline', 'sha256:baseline', '2026-08-15T00:00:00.000Z', [20, 40], {
       costs: [2, 100],
@@ -441,7 +441,7 @@ test('pair cost ratio uses only tasks priced on both sides and reports partial c
 });
 
 test('pair speed is the full trial wall clock, not the agent phase alone', () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-tb-pair-wall-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-tb-pair-wall-'));
   try {
     fixture(root, 'jobs-baseline', 'sha256:baseline', '2026-08-15T00:00:00.000Z', [20, 40], {
       wallSeconds: [30, 50],
@@ -468,7 +468,7 @@ test('pair speed is the full trial wall clock, not the agent phase alone', () =>
 });
 
 test('pairs k>1 runs trial for trial and cycles a shorter baseline', () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-tb-pair-k-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-tb-pair-k-'));
   try {
     fixture(root, 'jobs-baseline-k2', 'sha256:base-k2', '2026-08-15T00:00:00.000Z', [], {
       trials: [
@@ -521,7 +521,7 @@ const skippedRow = { chosen: 'xhigh', base: 'medium', skipped: 'default-outside-
 const judgedRow = { chosen: 'xhigh', base: 'medium', effort: 'high', step: 1 };
 
 test('effort judge on with every decision skipped marks the run not clean', () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-tb-effort-skipped-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-tb-effort-skipped-'));
   try {
     const jobsDir = fixture(root, 'jobs-skipped', 'sha256:effort', '2026-08-15T00:00:00.000Z', [10, 20], {
       effortJudge: 'steps',
@@ -546,7 +546,7 @@ test('effort judge on with every decision skipped marks the run not clean', () =
 });
 
 test('effort judge with some judged decisions only adds a summary', () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-tb-effort-mixed-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-tb-effort-mixed-'));
   try {
     const jobsDir = fixture(root, 'jobs-mixed', 'sha256:effort', '2026-08-15T00:00:00.000Z', [10, 20], {
       effortJudge: 'steps',
@@ -571,7 +571,7 @@ test('effort judge with some judged decisions only adds a summary', () => {
 });
 
 test('effort judge mode off leaves the report unchanged', () => {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-tb-effort-off-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-tb-effort-off-'));
   try {
     const jobsDir = fixture(root, 'jobs-off', 'sha256:effort', '2026-08-15T00:00:00.000Z', [10, 20], {
       effortJudge: 'off',

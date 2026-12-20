@@ -27,7 +27,7 @@ async function mountPane(t, sessionId, paths) {
     rootId: 'root',
   });
   const reads = [];
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     invokeCapability: async (request) => {
       if (request.capability === 'getSessionReviewDiff') reads.push(request);
       if (request.capability !== 'getSessionReviewDiff') return { value: null };
@@ -102,7 +102,7 @@ test('opening the pane by a file request joins the one initial read instead of q
     rootId: 'root',
   });
   const gates = [];
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     invokeCapability: (request) => {
       if (request.capability !== 'getSessionReviewDiff') return Promise.resolve({ value: null });
       const gate = Promise.withResolvers();
@@ -144,7 +144,7 @@ test('a pane opened by one file shows only that file tab; View changes moves to 
     expose: ['navigator', 'HTMLElement', 'Node', 'Event', 'MouseEvent'],
     rootId: 'root',
   });
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     invokeCapability: async (request) =>
       request.capability === 'getSessionReviewDiff'
         ? {
@@ -185,7 +185,7 @@ test('Changes closes like any tab; closing the last tab closes the side panel', 
     expose: ['navigator', 'HTMLElement', 'Node', 'Event', 'MouseEvent'],
     rootId: 'root',
   });
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     invokeCapability: async (request) =>
       request.capability === 'getSessionReviewDiff'
         ? {
@@ -280,8 +280,8 @@ test('a file already on screen opens at once; a hidden document still waits for 
 test('a file request whose own refresh was superseded resolves on the adopted read', async (t) => {
   const view = await mountPane(t, 'sd-superseded', ['src/a.ts', 'src/b.ts']);
   const gate = Promise.withResolvers();
-  const original = view.dom.window.mixdogDesktop.invokeCapability;
-  view.dom.window.mixdogDesktop.invokeCapability = async (request) => {
+  const original = view.dom.window.cactuscodeDesktop.invokeCapability;
+  view.dom.window.cactuscodeDesktop.invokeCapability = async (request) => {
     if (request.capability === 'getSessionReviewDiff') {
       view.reads.push(request);
       await gate.promise;
@@ -313,8 +313,8 @@ test('the pane completes an old record with the transcript edit: same counts, di
     expose: ['navigator', 'HTMLElement', 'Node', 'Event', 'MouseEvent'],
     rootId: 'root',
   });
-  const outside = 'C:/Users/me/AppData/Local/Temp/mixdog-dl-outside/outside-note.txt';
-  dom.window.mixdogDesktop = {
+  const outside = 'C:/Users/me/AppData/Local/Temp/cactuscode-dl-outside/outside-note.txt';
+  dom.window.cactuscodeDesktop = {
     invokeCapability: async (request) =>
       request.capability === 'getSessionReviewDiff'
         ? {
@@ -369,7 +369,7 @@ test('a complete runtime set is final: transcript edits never resurrect an undon
     rootId: 'root',
   });
   const outside = 'C:/Users/me/Temp/outside/outside-note.txt';
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     invokeCapability: async (request) =>
       request.capability === 'getSessionReviewDiff'
         ? {

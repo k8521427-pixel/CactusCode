@@ -54,10 +54,10 @@ export function parseExclusionLog(text) {
 }
 
 export function defaultLogPath(env = process.env) {
-  if (env.MIXDOG_DEFENDER_LOG) return env.MIXDOG_DEFENDER_LOG;
-  if (env.MIXDOG_BUILD_ROOT) {
-    const root = env.MIXDOG_BUILD_ROOT.replaceAll('/', '\\').replace(/\\+$/, '');
-    if (/^[A-Za-z]:$/.test(root)) return win32.join(`${root}\\`, 'mixdog-build', 'tmp', 'defender-exclusions.log');
+  if (env.CACTUSCODE_DEFENDER_LOG) return env.CACTUSCODE_DEFENDER_LOG;
+  if (env.CACTUSCODE_BUILD_ROOT) {
+    const root = env.CACTUSCODE_BUILD_ROOT.replaceAll('/', '\\').replace(/\\+$/, '');
+    if (/^[A-Za-z]:$/.test(root)) return win32.join(`${root}\\`, 'cactuscode-build', 'tmp', 'defender-exclusions.log');
     const parent = /\\runner$/i.test(root) ? win32.dirname(root) : root;
     return win32.join(parent, 'tmp', 'defender-exclusions.log');
   }
@@ -69,7 +69,7 @@ export function evaluatePaths({ logPath, entries, read = (p) => readFileSync(p, 
   if (!logPath) {
     return {
       ok: false,
-      warnings: ['No Defender exclusion log to read: set MIXDOG_BUILD_ROOT or MIXDOG_DEFENDER_LOG, or pass --log <path>'],
+      warnings: ['No Defender exclusion log to read: set CACTUSCODE_BUILD_ROOT or CACTUSCODE_DEFENDER_LOG, or pass --log <path>'],
     };
   }
   if (!exists(logPath)) {

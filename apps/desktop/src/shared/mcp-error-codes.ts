@@ -1,5 +1,5 @@
 // Structured reasons an MCP or connector call failed, mirroring the core's
-// `native/core/crates/mixdog-mcp/src/mcp_error_codes.rs` `McpErrorCode`.
+// `native/core/crates/cactuscode-mcp/src/mcp_error_codes.rs` `McpErrorCode`.
 // A display surface decides on the `code` the error carries (coded-error.ts),
 // never on the English message, which is diagnostic detail for logs only.
 import { carriedErrorCode } from './error-trailer';

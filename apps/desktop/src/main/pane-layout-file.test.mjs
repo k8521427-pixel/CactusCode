@@ -12,7 +12,7 @@ import { createPaneLayoutFile, flushPaneLayoutFiles, PANE_LAYOUT_FILE } from './
 const unexpectedFailure = (stage, error) => assert.fail(`unexpected ${stage} failure: ${error}`);
 
 async function withProfile(run) {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-pane-layout-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-pane-layout-'));
   try {
     await run(join(dir, PANE_LAYOUT_FILE), dir);
   } finally {

@@ -10,7 +10,7 @@ import { PS_INPUT } from './ps-input.ts';
 let output;
 function runOrderFixture() {
   output ??= (async () => {
-    const directory = await mkdtemp(join(tmpdir(), 'mixdog-foreground-order-'));
+    const directory = await mkdtemp(join(tmpdir(), 'cactuscode-foreground-order-'));
     try {
       await writeFile(join(directory, 'input.ps1'), PS_INPUT);
       await writeFile(

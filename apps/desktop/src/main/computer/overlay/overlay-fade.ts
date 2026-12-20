@@ -39,7 +39,7 @@ export function createOverlayFade(host: OverlayFadeHost) {
       if (host.visible()) return;
       shownAt = 0;
       for (const entry of fading) {
-        void entry.window.webContents.executeJavaScript('window.mixdogComputerOverlayHide?.()').catch(() => {});
+        void entry.window.webContents.executeJavaScript('window.cactuscodeComputerOverlayHide?.()').catch(() => {});
       }
       hideTimer = setTimeout(() => {
         hideTimer = null;

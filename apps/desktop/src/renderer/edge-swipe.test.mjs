@@ -12,7 +12,7 @@ function setup(edgeInset = 0) {
   );
   const win = dom.window;
   const doc = win.document;
-  doc.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+  doc.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
   const code = doc.getElementById('code');
   Object.defineProperty(code, 'scrollWidth', { value: 900 });
   Object.defineProperty(code, 'clientWidth', { value: 300 });
@@ -330,7 +330,7 @@ function flickSetup({ phone = true, composerField = true } = {}) {
   );
   const win = dom.window;
   const doc = win.document;
-  if (phone) doc.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+  if (phone) doc.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
   let clock = 0;
   const dispose = installKeyboardFlick(win, () => clock);
   const composer = doc.getElementById('field');

@@ -133,7 +133,7 @@ export async function uploadFilesToServer(
   const errors: string[] = [];
   let api: ServerUploadApi;
   try {
-    api = uploadApi(window.mixdogDesktop);
+    api = uploadApi(window.cactuscodeDesktop);
   } catch (error) {
     const message = errorMessageText(error);
     callbacks.onError?.(message);
@@ -178,7 +178,7 @@ export async function downloadAndOpenServerFile(
   /** Launching asks first whatever the file's type. */
   alwaysConfirm = false
 ): Promise<void> {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   const name = relPath.replace(/\\/g, '/').split('/').at(-1) || relPath;
   if (
     !(await confirmAction(t('Download {{name}} from the server to this PC and open it?', { name }), {
@@ -213,7 +213,7 @@ export async function downloadAndOpenServerFile(
   }
 }
 
-export const SERVER_FILE_REVEAL_EVENT = 'mixdog:reveal-in-files';
+export const SERVER_FILE_REVEAL_EVENT = 'cactuscode:reveal-in-files';
 
 /** Reveal in the window's own file tree: a server window has no file manager
  *  on this PC to show a server path in. */
@@ -230,7 +230,7 @@ export function revealFileFromWindow(projectPath: string, relPath: string, acces
     requestServerFileReveal(projectPath, relPath);
     return Promise.resolve();
   }
-  return window.mixdogDesktop?.revealFile?.(projectPath, relPath, accessToken) ?? Promise.resolve();
+  return window.cactuscodeDesktop?.revealFile?.(projectPath, relPath, accessToken) ?? Promise.resolve();
 }
 
 /** The app root answers reveal requests by opening its Files tree on the entry. */

@@ -81,7 +81,7 @@ export const SLASH_COMMANDS = [
     description: 'Open runtime settings',
   },
   { name: 'profile', usage: '/profile', description: 'Set your title, development experience, and response language' },
-  { name: 'update', usage: '/update', description: 'Check version and update mixdog' },
+  { name: 'update', usage: '/update', description: 'Check version and update cactuscode' },
   { name: 'doctor', usage: '/doctor', description: 'Diagnose installation health' },
   { name: 'quit', usage: '/quit', aliases: ['exit', 'q'], aliasUsage: ['exit', 'q'], description: 'Quit the TUI' },
 ];

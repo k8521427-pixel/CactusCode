@@ -28,7 +28,7 @@ turn reviews and Undo/Reapply operations that depend on those snapshots may
 no longer work. It leaves current files, conversations, Git history and the
 separate file recovery records below intact. New turns can create snapshots
 again. Do not delete `index.lock` or snapshot directories by hand while
-Mixdog is using them.
+CactusCode is using them.
 
 ## Finding and inspecting records
 

@@ -18,11 +18,11 @@ const SHA256 = /^[a-f0-9]{64}$/i;
 const MAX_ASSET_BYTES = 256 * 1024 * 1024;
 const MAX_DOWNLOAD_TIMEOUT_MS = 300_000;
 const PATCH_MANIFEST_PATH = 'src/runtime/agent/orchestrator/tools/patch-manifest.json';
-const PATCH_CARGO_PATH = 'native/mixdog-patch/Cargo.toml';
+const PATCH_CARGO_PATH = 'native/cactuscode-patch/Cargo.toml';
 const RUNTIME_MANIFEST_PATH = 'src/runtime/memory/data/runtime-manifest.json';
 const GRAPH_MANIFEST_PATH = 'src/runtime/agent/orchestrator/tools/graph-manifest.json';
 const SPAWN_MANIFEST_PATH = 'src/runtime/agent/orchestrator/tools/spawn-manifest.json';
-const SPAWN_CARGO_PATH = 'native/mixdog-spawn/Cargo.toml';
+const SPAWN_CARGO_PATH = 'native/cactuscode-spawn/Cargo.toml';
 const PACKAGE_PATH = 'package.json';
 
 function assertPlainObject(value, label) {
@@ -112,7 +112,7 @@ export function validatePatchManifest(manifest, cargoToml) {
       }
     }
   }
-  if (!cargoVersion) throw new Error('Could not read [package] version from native/mixdog-patch/Cargo.toml');
+  if (!cargoVersion) throw new Error('Could not read [package] version from native/cactuscode-patch/Cargo.toml');
   if (cargoVersion !== manifest.version) {
     throw new Error(`Patch Cargo version ${cargoVersion} does not match manifest version ${manifest.version}`);
   }
@@ -121,7 +121,7 @@ export function validatePatchManifest(manifest, cargoToml) {
     const asset = manifest.assets[platform];
     assertPlainObject(asset, `Patch asset ${platform}`);
     assertExactKeys(asset, ['url', 'sha256'], `Patch asset ${platform}`);
-    const expectedPath = `/tribgames/mixdog/releases/download/patch-v${manifest.version}/${filename}`;
+    const expectedPath = `/k8521427-pixel/CactusCode/releases/download/patch-v${manifest.version}/${filename}`;
     assertParsedGithubAssetUrl(asset.url, platform, 'patch', expectedPath);
     assertAssetSha256(asset.sha256, platform, 'patch');
   }
@@ -163,8 +163,8 @@ export function validateRuntimeManifest(manifest) {
     const asset = manifest.assets[platform];
     assertPlainObject(asset, `Runtime asset ${platform}`);
     assertExactKeys(asset, ['url', 'sha256', 'size'], `Runtime asset ${platform}`);
-    const filename = `mixdog-runtime-${platform}-pg${manifest.pg.major}.${manifest.pg.minor}-pgvector${manifest.pgvector.version}.tar.gz`;
-    const expected = `https://github.com/tribgames/mixdog/releases/download/${manifest.release_tag}/${filename}`;
+    const filename = `cactuscode-runtime-${platform}-pg${manifest.pg.major}.${manifest.pg.minor}-pgvector${manifest.pgvector.version}.tar.gz`;
+    const expected = `https://github.com/k8521427-pixel/CactusCode/releases/download/${manifest.release_tag}/${filename}`;
     if (asset.url !== expected) {
       throw new Error(`${platform}: runtime asset URL must be ${expected}`);
     }
@@ -191,7 +191,7 @@ export function validateGraphManifest(manifest, packageJson) {
     const asset = manifest.assets[platform];
     assertPlainObject(asset, `Graph asset ${platform}`);
     assertExactKeys(asset, ['url', 'sha256'], `Graph asset ${platform}`);
-    const expectedPath = `/tribgames/mixdog/releases/download/graph-v${manifest.version}/${filename}`;
+    const expectedPath = `/k8521427-pixel/CactusCode/releases/download/graph-v${manifest.version}/${filename}`;
     assertParsedGithubAssetUrl(asset.url, platform, 'graph', expectedPath);
     assertAssetSha256(asset.sha256, platform, 'graph');
   }
@@ -214,7 +214,7 @@ function validateCargoPinnedManifest(kind, label, platforms, manifest, cargoToml
     const asset = manifest.assets[platform];
     assertPlainObject(asset, `${label} asset ${platform}`);
     assertExactKeys(asset, ['url', 'sha256'], `${label} asset ${platform}`);
-    const expected = `https://github.com/tribgames/mixdog/releases/download/${kind}-v${manifest.version}/${filename}`;
+    const expected = `https://github.com/k8521427-pixel/CactusCode/releases/download/${kind}-v${manifest.version}/${filename}`;
     if (asset.url !== expected) throw new Error(`${platform}: ${kind} asset URL must be ${expected}`);
     assertAssetSha256(asset.sha256, platform, kind);
   }
@@ -230,7 +230,7 @@ async function downloadAndVerify(label, asset, fetchImpl, timeoutMs, maxAssetByt
   const controller = new AbortController();
   const response = await fetchImpl(asset.url, {
     redirect: 'follow',
-    headers: { 'User-Agent': 'mixdog-release-asset-guard' },
+    headers: { 'User-Agent': 'cactuscode-release-asset-guard' },
     signal: AbortSignal.any([controller.signal, AbortSignal.timeout(timeoutMs)]),
   });
   if (!response.ok || !response.body) {

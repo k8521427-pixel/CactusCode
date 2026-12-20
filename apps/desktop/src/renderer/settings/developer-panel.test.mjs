@@ -7,7 +7,7 @@ import { installTestDom } from '../test-support/test-dom.mjs';
 
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'Event'],
   actEnvironment: false,
 });
@@ -15,7 +15,7 @@ globalThis.React = React;
 Object.defineProperty(globalThis, 'navigator', { configurable: true, value: dom.window.navigator });
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
-window.mixdogDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {} };
+window.cactuscodeDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {} };
 
 const { DeveloperPanel } = await import('./developer-panel.tsx');
 
@@ -89,10 +89,10 @@ test('Allow all actions is turned on without an in-app confirmation: the desktop
 });
 
 test('a server window can turn off Allow all actions but cannot turn it on', async (t) => {
-  const desktop = window.mixdogDesktop;
-  window.mixdogDesktop = { ...desktop, connection: { kind: 'ssh' } };
+  const desktop = window.cactuscodeDesktop;
+  window.cactuscodeDesktop = { ...desktop, connection: { kind: 'ssh' } };
   t.after(() => {
-    window.mixdogDesktop = desktop;
+    window.cactuscodeDesktop = desktop;
   });
 
   const off = await toggle('Allow all actions');

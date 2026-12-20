@@ -56,14 +56,14 @@ test('Lead-only display hides agent rows without removing them from the supplied
   assert.ok(all);
   await act(async () => all.click());
   assert.ok(document.querySelector('[data-session-id="worker"]'));
-  assert.equal(document.defaultView.localStorage.getItem('mixdog:session-sidebar-show-agents'), 'true');
+  assert.equal(document.defaultView.localStorage.getItem('cactuscode:session-sidebar-show-agents'), 'true');
   await act(async () => document.querySelector('button[aria-label="Session order"]').click());
   const leadOnly = [...document.querySelectorAll('[role^="menuitem"]')].find(
     (item) => item.textContent === 'Show Lead sessions only'
   );
   await act(async () => leadOnly.click());
   assert.equal(document.querySelector('[data-session-id="worker"]'), null);
-  assert.equal(document.defaultView.localStorage.getItem('mixdog:session-sidebar-show-agents'), 'false');
+  assert.equal(document.defaultView.localStorage.getItem('cactuscode:session-sidebar-show-agents'), 'false');
   assert.equal(sessions.length, 2);
 });
 
@@ -109,7 +109,7 @@ test('the ⋯ menu Show sections submenu toggles section visibility and persists
       .getAttribute('aria-checked'),
     'false'
   );
-  assert.deepEqual(JSON.parse(document.defaultView.localStorage.getItem('mixdog:session-sidebar-hidden-sections')), [
+  assert.deepEqual(JSON.parse(document.defaultView.localStorage.getItem('cactuscode:session-sidebar-hidden-sections')), [
     'recent',
   ]);
   await act(async () =>
@@ -153,7 +153,7 @@ test('each order choice in the ⋯ menu is described by the order it sets, and n
 
 test('hidden sections persist across a remount', async (t) => {
   const { root, document } = installTestDom(t, { rootId: 'root', expose: ['HTMLElement', 'CustomEvent'] });
-  document.defaultView.localStorage.setItem('mixdog:session-sidebar-hidden-sections', '["recent","bogus"]');
+  document.defaultView.localStorage.setItem('cactuscode:session-sidebar-hidden-sections', '["recent","bogus"]');
   const { useSidebarHiddenSections } = await import('./session-sidebar-state.ts');
   function Probe() {
     return React.createElement('i', { id: 'probe' }, [...useSidebarHiddenSections().hiddenSections].join(','));

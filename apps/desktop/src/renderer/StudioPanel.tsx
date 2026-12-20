@@ -35,7 +35,7 @@ function RowEnd({ count, working, name }: { count: number; working: boolean; nam
  *  Sessions-sized row each. Nothing is fetched while it is not shown. */
 export function StudioPanel({
   active,
-  api = window.mixdogDesktop,
+  api = window.cactuscodeDesktop,
   onShowStudio,
 }: {
   active: boolean;

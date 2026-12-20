@@ -47,7 +47,7 @@ export function useRelayedQuestion(
         const resolve = async (decision: ToolApprovalDecision) => {
           const sessionId = routeSessionIdRef.current;
           if (!sessionId) return false;
-          return window.mixdogDesktop.resolveToolApprovalForSession(sessionId, id, decision);
+          return window.cactuscodeDesktop.resolveToolApprovalForSession(sessionId, id, decision);
         };
         const picks = relayDraftsId.current === id ? relayDrafts.current : [];
         return questionAwareSubmit(

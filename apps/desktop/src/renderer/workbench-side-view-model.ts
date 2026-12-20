@@ -34,11 +34,11 @@ export type WorkbenchSideTitleDragProps = {
 export type WorkbenchSideViewPlacement = 'before' | 'after' | 'inside' | 'inside-before' | 'inside-after';
 type WorkbenchSideViewLayout = Readonly<Record<WorkbenchSide, readonly WorkbenchSideViewGroup[]>>;
 
-const WORKBENCH_SIDE_LAYOUT_KEY = 'mixdog.desktop.workbench-side-view-layout.v1';
+const WORKBENCH_SIDE_LAYOUT_KEY = 'cactuscode.desktop.workbench-side-view-layout.v1';
 /** The rail order and the pane-scoped right side replace every earlier
  *  placement rule, so one shot drops the stored arrangement instead of
  *  patching it. */
-const PANE_BOUND_RIGHT_MIGRATION_KEY = 'mixdog.desktop.workbench-side-view-layout.pane-bound-right.v1';
+const PANE_BOUND_RIGHT_MIGRATION_KEY = 'cactuscode.desktop.workbench-side-view-layout.pane-bound-right.v1';
 const ALL_VIEW_IDS: readonly WorkbenchSideViewId[] = [
   'sessions',
   'studio',

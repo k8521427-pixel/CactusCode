@@ -11,7 +11,7 @@ import { loadComputerSource } from './native-assets.ts';
 // data. It loads only the wait source and the Do-Wait function: no host, no
 // window, no input.
 async function runWaits(body) {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-quiet-wait-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-quiet-wait-'));
   const path = join(directory, 'quiet-wait.ps1');
   try {
     await writeFile(path, `${loadComputerSource('quiet-wait.ps1')}\n${body}`);

@@ -2,8 +2,8 @@
 
 Matched-model solo runs, 2026-08-26.
 
-- **opus5**: mixdog · Claude Opus 5 high — `jobs-full-opus5-solo-20260825-155233` — `k=1` — **79/89**
-- **sol-xhigh**: mixdog · GPT-5.6 Sol xhigh — `jobs-full-sol-xhigh-k5-20260825-182921` — `k=5` — **385/445**
+- **opus5**: cactuscode · Claude Opus 5 high — `jobs-full-opus5-solo-20260825-155233` — `k=1` — **79/89**
+- **sol-xhigh**: cactuscode · GPT-5.6 Sol xhigh — `jobs-full-sol-xhigh-k5-20260825-182921` — `k=5` — **385/445**
 
 A `k>1` cell shows how many of that task's trials passed.
 
@@ -99,13 +99,13 @@ A `k>1` cell shows how many of that task's trials passed.
 | winning-avg-corewars | pass | 5/5 |
 | write-compressor | pass | 5/5 |
 
-## GPT-5.6 Sol xhigh — mixdog vs Codex CLI, per task
+## GPT-5.6 Sol xhigh — cactuscode vs Codex CLI, per task
 
 Each row sums the paired trials of one task. Tokens are input (cached
 included) plus output; requests are model requests per trial. Sorted by
 token change, largest saving first.
 
-| task | mixdog pass | Codex CLI pass | mixdog tokens | Codex CLI tokens | change | requests per trial |
+| task | cactuscode pass | Codex CLI pass | cactuscode tokens | Codex CLI tokens | change | requests per trial |
 |---|---|---|---|---|---|---|
 | torch-pipeline-parallelism | 3/5 | 3/5 | 0.25M | 5.19M | 95% fewer | 4 vs 21 |
 | extract-moves-from-video | 0/5 | 5/5 | 1.33M | 26.82M | 95% fewer | 18 vs 95 |

@@ -81,7 +81,7 @@ function useSessionContentSearch(query: string) {
   useEffect(() => {
     const text = query.trim();
     setContentHits([]);
-    const search = window.mixdogDesktop?.searchSessionContent;
+    const search = window.cactuscodeDesktop?.searchSessionContent;
     if (!text || !search) {
       setContentPending(false);
       return undefined;

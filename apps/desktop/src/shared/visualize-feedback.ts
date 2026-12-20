@@ -3,7 +3,7 @@
  * and `data-choice` picks. The page half is plain ES5 text run inside the
  * pane (injected by main on the desktop, inlined into the srcdoc on a paired
  * remote client); it talks to the renderer only by `postMessage` with the
- * `__mixdogVisualize` tag, and redacts secret-looking values (password/token
+ * `__cactuscodeVisualize` tag, and redacts secret-looking values (password/token
  * fields, long tokens) before anything leaves the page.
  *
  * Trust: the page script shares its world with the page's own scripts, so
@@ -30,7 +30,7 @@ import { withHeadScript } from './sandbox-storage-shim';
 import { MAX_VISUALIZE_TWEAKS_CHARS, type VisualizeTweakOp } from './visualize-tweaks';
 import { type VisualizeFeedbackRect, visualizeUnitRect } from './visualize-rect';
 
-export const VISUALIZE_FEEDBACK_TAG = '__mixdogVisualize';
+export const VISUALIZE_FEEDBACK_TAG = '__cactuscodeVisualize';
 /** Hover, selection and pins share this one pink (panel CSS: --mx-visualize-pin). */
 export const VISUALIZE_PIN_COLOR = '#ff3b6b';
 
@@ -341,8 +341,8 @@ function maskList(raw: Record<string, unknown>): { masks: VisualizeFeedbackRect[
 // Plain ES5 (no bundler helpers may leak into the page). `target` is the
 // window feedback goes to: the panel's renderer.
 const FEEDBACK_SOURCE = String.raw`(function (target) {
-  var KEY = '__mixdogVisualizeFeedback';
-  var TAG = '__mixdogVisualize';
+  var KEY = '__cactuscodeVisualizeFeedback';
+  var TAG = '__cactuscodeVisualize';
   var MAX_MASKS = ${MAX_VISUALIZE_MASKS};
   var MAX_PATH = ${MAX_VISUALIZE_PATH};
   var MAX_WALK = 4000;
@@ -372,7 +372,7 @@ const FEEDBACK_SOURCE = String.raw`(function (target) {
   }
   function htmlOf(node) {
     var clone = node.cloneNode(true);
-    var own = clone.querySelectorAll ? clone.querySelectorAll('mixdog-visualize-feedback, mixdog-visualize-marks') : [];
+    var own = clone.querySelectorAll ? clone.querySelectorAll('cactuscode-visualize-feedback, cactuscode-visualize-marks') : [];
     for (var d = 0; d < own.length; d++) own[d].parentNode.removeChild(own[d]);
     var fields = secretFieldsIn(clone);
     for (var i = 0; i < fields.length; i++) {
@@ -436,7 +436,7 @@ const FEEDBACK_SOURCE = String.raw`(function (target) {
       if (current.nodeType === 3) { out += current.nodeValue; continue; }
       if (current.nodeType !== 1 || current === host || secretField(current)) continue;
       var tag = current.tagName.toLowerCase();
-      if (tag === 'mixdog-visualize-feedback' || tag === 'mixdog-visualize-marks') continue;
+      if (tag === 'cactuscode-visualize-feedback' || tag === 'cactuscode-visualize-marks') continue;
       for (var child = current.lastChild; child; child = child.previousSibling) stack.push(child);
     }
     return out;
@@ -661,7 +661,7 @@ const FEEDBACK_SOURCE = String.raw`(function (target) {
       }
       for (var child = node.lastElementChild; child; child = child.previousElementSibling) {
         var tag = child.tagName.toLowerCase();
-        if (child !== host && tag !== 'mixdog-visualize-feedback' && tag !== 'mixdog-visualize-marks') stack.push(child);
+        if (child !== host && tag !== 'cactuscode-visualize-feedback' && tag !== 'cactuscode-visualize-marks') stack.push(child);
       }
     }
     if (!best) return null;
@@ -684,7 +684,7 @@ const FEEDBACK_SOURCE = String.raw`(function (target) {
     try { target.postMessage(message, '*'); } catch (error) {}
   }
 
-  var host = document.createElement('mixdog-visualize-feedback');
+  var host = document.createElement('cactuscode-visualize-feedback');
   host.style.cssText = 'all:initial;position:fixed;left:0;top:0;width:0;height:0;overflow:visible;z-index:2147483647;pointer-events:none;';
   var root = host.attachShadow({ mode: 'closed' });
   // Constructed sheets first: a page CSP without 'unsafe-inline' styles
@@ -700,7 +700,7 @@ const FEEDBACK_SOURCE = String.raw`(function (target) {
       } catch (error) {}
     }
     var element = document.createElement('style');
-    element.setAttribute('data-mixdog-visualize', '');
+    element.setAttribute('data-cactuscode-visualize', '');
     element.textContent = css;
     var parent = owner === document ? (document.head || document.documentElement) : owner;
     parent.insertBefore(element, before ? parent.firstChild : null);
@@ -1077,7 +1077,7 @@ const FEEDBACK_SOURCE = String.raw`(function (target) {
     // with overscroll-behavior contain/none (common in app-style mockups) kept
     // the gesture even when it had nothing to scroll. A layered !important
     // outranks the page's own, unlayered !important.
-    addSheet(document, '@layer mixdog-visualize-scroll{body *{overscroll-behavior:auto!important}}', false);
+    addSheet(document, '@layer cactuscode-visualize-scroll{body *{overscroll-behavior:auto!important}}', false);
     addEventListener('scroll', schedule, true);
     addEventListener('resize', schedule);
     // What covers a mark can change with no DOM change: a :target or checkbox

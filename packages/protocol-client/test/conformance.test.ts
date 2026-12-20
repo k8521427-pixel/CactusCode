@@ -1,5 +1,5 @@
 // Runs every conformance/*.json scenario against the TS engine over the mock transport.
-// The Rust runner (native/core/crates/mixdog-app-server-client/tests/conformance.rs) interprets the same files.
+// The Rust runner (native/core/crates/cactuscode-app-server-client/tests/conformance.rs) interprets the same files.
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';

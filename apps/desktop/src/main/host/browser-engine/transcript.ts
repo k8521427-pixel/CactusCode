@@ -1,5 +1,5 @@
 /**
- * The engine transcript tap: with MIXDOG_BROWSER_TRANSCRIPT naming a
+ * The engine transcript tap: with CACTUSCODE_BROWSER_TRANSCRIPT naming a
  * directory, every engine host call is appended to `engine-<pid>.jsonl` there
  * as `{dir, method, params, result | error, t}` (`push` rows are what the host volunteered: `events`, `page/facts`, `userInput`, with
  * `params`). It exists only in a
@@ -37,7 +37,7 @@ export interface TranscriptTap {
 }
 
 export function createTranscriptTap(options: {
-  /** The value of MIXDOG_BROWSER_TRANSCRIPT. */
+  /** The value of CACTUSCODE_BROWSER_TRANSCRIPT. */
   dir: string | undefined;
   devBuild: boolean;
   now?: () => number;

@@ -187,11 +187,11 @@ function RoutineFailure({ routine }: { routine: { summary: string; reason: strin
   );
 }
 
-type RoutineCapabilityRequest = Parameters<NonNullable<NonNullable<Window['mixdogDesktop']>['invokeCapability']>>[0];
+type RoutineCapabilityRequest = Parameters<NonNullable<NonNullable<Window['cactuscodeDesktop']>['invokeCapability']>>[0];
 
 function invokeRoutineCapability(capability: string, args: unknown[]): void {
   void Promise.resolve(
-    window.mixdogDesktop?.invokeCapability?.({ capability, args } as RoutineCapabilityRequest)
+    window.cactuscodeDesktop?.invokeCapability?.({ capability, args } as RoutineCapabilityRequest)
   ).catch((error: unknown) => showLocalizedErrorToast(error));
 }
 

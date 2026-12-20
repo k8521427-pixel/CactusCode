@@ -35,7 +35,7 @@ import { normalizeWorkbenchSideViewLayout } from './workbench-side-view-model';
 const ACTIVITY_RAIL_WIDTH = 48;
 const PANE_SPLIT_HANDLE_WIDTH = 4;
 const NARROW_SHELL_MAX_WIDTH = 760;
-const SIDEBAR_WIDTH_KEY = 'mixdog:session-sidebar-width';
+const SIDEBAR_WIDTH_KEY = 'cactuscode:session-sidebar-width';
 const SIDEBAR_MAX_WIDTH = 420;
 
 function readStoredPaneDocks(storage: Storage | null): Record<string, unknown> {

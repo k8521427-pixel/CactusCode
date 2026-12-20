@@ -7,17 +7,17 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import test, { after } from 'node:test';
 import { configTimers } from './config-timers.fixture.mjs';
 
-const root = fs.mkdtempSync(path.join(os.tmpdir(), 'mixdog-config-change-watch-'));
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'cactuscode-config-change-watch-'));
 const dirs = {};
 for (const name of ['data', 'home', 'config', 'backups', 'bin']) {
   dirs[name] = path.join(root, name);
   fs.mkdirSync(dirs[name]);
 }
 const env = {
-  MIXDOG_DATA_DIR: dirs.data,
-  MIXDOG_HOME: dirs.home,
-  MIXDOG_CONFIG_DIR: dirs.config,
-  MIXDOG_USER_DATA_BACKUP_ROOT: dirs.backups,
+  CACTUSCODE_DATA_DIR: dirs.data,
+  CACTUSCODE_HOME: dirs.home,
+  CACTUSCODE_CONFIG_DIR: dirs.config,
+  CACTUSCODE_USER_DATA_BACKUP_ROOT: dirs.backups,
   HOME: dirs.home,
   USERPROFILE: dirs.home,
   PATH: dirs.bin,
@@ -27,7 +27,7 @@ for (const [key, value] of Object.entries(env)) {
   saved.set(key, process.env[key]);
   process.env[key] = value;
 }
-for (const key of ['OPENAI_API_KEY', 'MIXDOG_AGENT_OPENAI_APIKEY']) {
+for (const key of ['OPENAI_API_KEY', 'CACTUSCODE_AGENT_OPENAI_APIKEY']) {
   saved.set(key, process.env[key]);
   delete process.env[key];
 }
@@ -77,14 +77,14 @@ test('a failed directory watch waits on its parent, is re-established on its nam
     const watch = of(dirs.data)[1];
     // A rewrite of identical bytes (another process re-saving a marker) is no change.
     pass = fired();
-    watch.onChange('rename', 'mixdog-secrets-changed.json');
+    watch.onChange('rename', 'cactuscode-secrets-changed.json');
     await pass;
     assert.equal(notified, 1, 'identical content announces nothing');
     const configFile = config.configPath();
     const before = fs.existsSync(configFile) ? JSON.parse(fs.readFileSync(configFile, 'utf8')) : {};
     fs.writeFileSync(configFile, JSON.stringify({ ...before, watchProbe: 1 }));
     pass = fired();
-    watch.onChange('rename', 'mixdog-config.json');
+    watch.onChange('rename', 'cactuscode-config.json');
     await pass;
     assert.equal(notified, 2, 'the new watch delivers changes');
   } finally {
@@ -108,14 +108,14 @@ test('a half-written hand edit is never quarantined by the watch: the change is 
     const { delays, fired } = configTimers(t, config);
     fs.writeFileSync(configFile, '{"ui": {"theme": "aft');
     let pass = fired();
-    watcher.onChange('change', 'mixdog-config.json');
+    watcher.onChange('change', 'cactuscode-config.json');
     await pass;
     assert.deepEqual(seen, [], 'no pass ran a listener on the torn content');
     assert.deepEqual(delays, [100], 'nothing re-reads it while it stays torn');
     // The completing write fires its own event; that pass reads it.
     fs.writeFileSync(configFile, JSON.stringify({ ui: { theme: 'after' } }));
     pass = fired();
-    watcher.onChange('change', 'mixdog-config.json');
+    watcher.onChange('change', 'cactuscode-config.json');
     await pass;
     assert.deepEqual(seen, ['after'], 'the torn content was never read');
     const corrupt = fs.readdirSync(path.dirname(configFile)).filter((name) => name.includes('.corrupt-'));
@@ -155,13 +155,13 @@ test('a partial save landing while a pass runs is never quarantined by the passâ
     const { fired } = configTimers(t, config);
     fs.writeFileSync(configFile, JSON.stringify({ ui: { theme: 'two' } }));
     let pass = fired();
-    watcher.onChange('change', 'mixdog-config.json');
+    watcher.onChange('change', 'cactuscode-config.json');
     await pass;
     assert.deepEqual(seen, ['ECONFIG_MID_WRITE'], 'the read kept the current config');
     // The save completes and fires its own event; that pass reads it.
     fs.writeFileSync(configFile, JSON.stringify({ ui: { theme: 'three' } }));
     pass = fired();
-    watcher.onChange('change', 'mixdog-config.json');
+    watcher.onChange('change', 'cactuscode-config.json');
     await pass;
     assert.deepEqual(seen, ['ECONFIG_MID_WRITE', 'three']);
     const corrupt = fs.readdirSync(path.dirname(configFile)).filter((name) => name.includes('.corrupt-'));
@@ -222,7 +222,7 @@ test('a key saved by another process reaches this process although the config fi
     await reached;
     assert.equal(config.getAgentApiKey('openai'), 'sk-new-key');
     const configAfter = fs.existsSync(config.configPath()) ? fs.readFileSync(config.configPath(), 'utf8') : null;
-    assert.equal(configAfter, configBefore, 'the key never went through mixdog-config.json');
+    assert.equal(configAfter, configBefore, 'the key never went through cactuscode-config.json');
   } finally {
     unsubscribe();
   }

@@ -68,7 +68,7 @@ import { isSecureDesktopControllerKey } from '../../shared/secure-desktop-grant'
 
 /** How long a request waits for the elevated install before answering
  *  `in-progress`; covers the user reading and approving the UAC prompt. The
- *  existing Mixdog bound for waiting on a modal OS dialog the user must answer
+ *  existing CactusCode bound for waiting on a modal OS dialog the user must answer
  *  (`NATIVE_FILE_SAVE_INTERACTIVE_TIMEOUT_MS`), reused rather than tuned. */
 const DEFAULT_REPORT_AFTER_MS = NATIVE_FILE_SAVE_INTERACTIVE_TIMEOUT_MS;
 
@@ -113,7 +113,7 @@ export interface SecureDesktopInstallResult {
   /** The install state after the request. */
   state: SecureDesktopInstallState;
   /** Short diagnostic for `failed` / `in-progress` (no secrets; the bridge logs
-   *  details to `%ProgramData%\Mixdog\SecureDesktop\secure-desktop.log`). */
+   *  details to `%ProgramData%\CactusCode\SecureDesktop\secure-desktop.log`). */
   detail?: string;
 }
 
@@ -195,7 +195,7 @@ export interface SecureDesktopInstaller {
   ensureRunning(): Promise<SecureDesktopStatus>;
 }
 
-const IMAGE_REFUSED_DETAIL = 'the helper image was refused: not a signed, unrevoked Mixdog release build';
+const IMAGE_REFUSED_DETAIL = 'the helper image was refused: not a signed, unrevoked CactusCode release build';
 const REVOCATION_UNKNOWN_DETAIL = 'could not check certificate revocation (offline?)';
 
 /** Why an elevated install that exited without installing failed. */

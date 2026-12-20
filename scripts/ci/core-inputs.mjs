@@ -1,7 +1,7 @@
 // The paths whose change can change what a job of the Rust core builds or tests (core-build, core-tests, core-pg, core-entry,
 // core-lint, core-real). A change that reaches none of them runs none of those jobs (core-select.mjs). Outside native/core they
 // were found, not guessed: `outsideReads` lists every path a tracked core source names beyond native/core (include_str!,
-// include_bytes!, include!, #[path], mixdog-testkit's fixture!/fixture_bytes!/fixture_const! (relative to the calling crate),
+// include_bytes!, include!, #[path], cactuscode-testkit's fixture!/fixture_bytes!/fixture_const! (relative to the calling crate),
 // and the `..` joins of CARGO_MANIFEST_DIR in sources and build scripts), and
 // scripts/ci/release-gate-wiring.slow.test.mjs fails on one this list does not cover, on a reach to the repository root or to a base
 // it cannot resolve that REVIEWED does not explain, and on a REVIEWED site that no longer reaches out.
@@ -14,11 +14,11 @@ const NODE_RUNTIME = ['src/', 'packages/', 'bin/', 'package.json', 'package-lock
 
 export const CORE_INPUTS = [
   /^native\/core\//,
-  // The libraries the core builds from these trees; mixdog-testkit native_mirrors reads their manifests and build scripts.
-  /^native\/(mixdog-spawn|mixdog-patch|mixdog-graph|mixdog-secure-desktop)\//,
-  // mixdog-tools desktop/computer_recovery.rs reads the helper's sources; computer_gnome_extension.rs looks for
+  // The libraries the core builds from these trees; cactuscode-testkit native_mirrors reads their manifests and build scripts.
+  /^native\/(cactuscode-spawn|cactuscode-patch|cactuscode-graph|cactuscode-secure-desktop)\//,
+  // cactuscode-tools desktop/computer_recovery.rs reads the helper's sources; computer_gnome_extension.rs looks for
   // native/gnome-extension above the executable, which in a test run is the checkout's.
-  /^native\/mixdog-computer\/src\//,
+  /^native\/cactuscode-computer\/src\//,
   /^native\/gnome-extension\//,
   // core-real's tree-helper unit tests run with native/.config/nextest-standalone.toml; core-lint formats with native/rustfmt.toml.
   /^native\/\.config\//,
@@ -33,7 +33,7 @@ export const CORE_INPUTS = [
   // core-lint's notice check (scripts/rust-crates-notice.mjs --check) reads these with the lockfile and the crates.
   /^scripts\/rust-crates-notice\.mjs$/,
   /^LICENSES\/(rust-crates-NOTICE|MIT)\.txt$/,
-  // core-real's suites and the effort judge's request fixture (mixdog-services effort_judge/host_tests.rs).
+  // core-real's suites and the effort judge's request fixture (cactuscode-services effort_judge/host_tests.rs).
   /^benchmarks\/token-lang\//,
   /^benchmarks\/terminal-bench-2\.1\/harness\//,
   // The Node runtime and what the core embeds from it (manifests, defaults, rules, skills), and the protocol packages.
@@ -41,13 +41,13 @@ export const CORE_INPUTS = [
   /^packages\//,
   /^bin\//,
   /^package(-lock)?\.json$/,
-  // mixdog-cli build.rs (the Windows icon), mixdog-relay tests/tool_coturn.rs and tests/pages.rs.
-  /^apps\/desktop\/build\/mixdog\.ico$/,
+  // cactuscode-cli build.rs (the Windows icon), cactuscode-relay tests/tool_coturn.rs and tests/pages.rs.
+  /^apps\/desktop\/build\/cactuscode\.ico$/,
   /^apps\/relay\/deploy\/coturn\//,
   /^apps\/mobile\/src\/index\.html$/,
   /^apps\/desktop\/src\/renderer\/remote-pairing-screen\.ts$/,
-  // mixdog-app-server-daemon compose_connections_language.rs embeds the catalogs; mixdog-imaging tests/features.rs reads the
-  // generated image types; mixdog-browser-engine approval/{classify,payment}.rs embed the approval classification corpus.
+  // cactuscode-app-server-daemon compose_connections_language.rs embeds the catalogs; cactuscode-imaging tests/features.rs reads the
+  // generated image types; cactuscode-browser-engine approval/{classify,payment}.rs embed the approval classification corpus.
   /^apps\/desktop\/src\/shared\/native-ui-catalogs\.json$/,
   /^apps\/desktop\/src\/shared\/image-types\.generated\.ts$/,
   /^apps\/desktop\/src\/main\/browser\/fixtures\/approval-classification\.json$/,
@@ -59,56 +59,56 @@ export const isCoreInput = (path) => CORE_INPUTS.some((re) => re.test(path) || r
 // The sites whose reach the scan cannot resolve to a path (the repository root, or a `..` join of a base other than the
 // crate's own directory), each with what it reads, reviewed by reading the code.
 export const REVIEWED = {
-  'native/core/crates/mixdog-entry/tests/node_free.rs': {
+  'native/core/crates/cactuscode-entry/tests/node_free.rs': {
     reads: NODE_RUNTIME,
     why: 'the Node runtime from the package root',
   },
-  'native/core/crates/mixdog-tui/tests/support/daemon.rs': {
+  'native/core/crates/cactuscode-tui/tests/support/daemon.rs': {
     reads: NODE_RUNTIME,
     why: 'the Node runtime from the package root',
   },
-  'native/core/crates/mixdog-office/tests/live_com/other.rs': {
+  'native/core/crates/cactuscode-office/tests/live_com/other.rs': {
     reads: NODE_RUNTIME,
     why: 'the script runtime from the package root',
   },
-  'native/core/crates/mixdog-office/tests/pptx_script.rs': {
+  'native/core/crates/cactuscode-office/tests/pptx_script.rs': {
     reads: NODE_RUNTIME,
     why: 'the pptx script entry and node_modules/pptxgenjs (installed from package-lock.json)',
   },
-  'native/core/crates/mixdog-mcp/build.rs': {
+  'native/core/crates/cactuscode-mcp/build.rs': {
     reads: ['src/runtime/shared/google-oauth-client.generated.json'],
     why: 'the gitignored OAuth client file it embeds, watched through its nearest existing folder',
   },
-  'native/core/crates/mixdog-relay/tests/pages.rs': {
+  'native/core/crates/cactuscode-relay/tests/pages.rs': {
     reads: ['apps/mobile/src/index.html', 'apps/desktop/src/renderer/remote-pairing-screen.ts'],
     why: 'repo_file() of the two pages that carry the pairing CSS',
   },
-  'native/core/crates/mixdog-skill-scripts/tests/launch.rs': {
+  'native/core/crates/cactuscode-skill-scripts/tests/launch.rs': {
     reads: ['src/'],
     why: 'repo_file() of the shipped skill scripts',
   },
-  'native/core/crates/mixdog-core-replays/tests/workflow/context.rs': {
+  'native/core/crates/cactuscode-core-replays/tests/workflow/context.rs': {
     reads: ['src/'],
     why: 'the shipped workflow packs under src',
   },
-  'native/core/crates/mixdog-daemon-lifecycle/src/discovery/tests.rs': {
+  'native/core/crates/cactuscode-daemon-lifecycle/src/discovery/tests.rs': {
     reads: ['packages/protocol-client/src/launch/ensure-core.mjs'],
     why: 'the Node client launcher the same-PID attach test imports',
   },
-  'native/core/crates/mixdog-cli/src/exec/tests/acp_tests.rs': {
+  'native/core/crates/cactuscode-cli/src/exec/tests/acp_tests.rs': {
     reads: ['src/', 'package.json'],
-    why: 'the package root its mixdogd exec install names: the composition reads the shipped prompt files and the version',
+    why: 'the package root its cactusd exec install names: the composition reads the shipped prompt files and the version',
   },
-  'native/core/crates/mixdog-tools/src/code_graph/tests.rs': {
+  'native/core/crates/cactuscode-tools/src/code_graph/tests.rs': {
     reads: [],
     why: 'measure_the_heap_of_this_repositorys_graph walks the whole checkout, but is #[ignore] ("a measurement, not a check") and run by no profile',
   },
-  'native/core/crates/mixdog-testkit/tests/native_mirrors.rs': {
+  'native/core/crates/cactuscode-testkit/tests/native_mirrors.rs': {
     reads: [
-      'native/mixdog-spawn/Cargo.toml',
-      'native/mixdog-patch/Cargo.toml',
-      'native/mixdog-graph/Cargo.toml',
-      'native/mixdog-secure-desktop/Cargo.toml',
+      'native/cactuscode-spawn/Cargo.toml',
+      'native/cactuscode-patch/Cargo.toml',
+      'native/cactuscode-graph/Cargo.toml',
+      'native/cactuscode-secure-desktop/Cargo.toml',
     ],
     why: 'the manifests, library sources and build scripts of the four mirrored tools (MIRRORED), from crates/../../<name>',
   },

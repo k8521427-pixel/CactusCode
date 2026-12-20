@@ -71,7 +71,7 @@ test('cancel while an approved answer is in flight stores no credential and stay
     },
   })('', true);
   await until(() => pollStarted);
-  const layer = document.getElementById('mixdog-remote-pairing');
+  const layer = document.getElementById('cactuscode-remote-pairing');
   layer.querySelector('[data-role="cancel"]').click();
   assert.equal(pollSignal.aborted, true, 'cancel aborts the in-flight poll');
   await releasePoll();
@@ -122,7 +122,7 @@ test('a claim refused because its id is already paired is made again under a fre
     },
     verifyConnection: () => Promise.resolve(),
   })('', true);
-  const layer = () => document.getElementById('mixdog-remote-pairing');
+  const layer = () => document.getElementById('cactuscode-remote-pairing');
   const title = () => layer()?.querySelector('.mxp-title')?.textContent;
   await until(() => accepted === 1 || title() === 'Connection failed');
   t.after(() => layer()?.remove());
@@ -169,7 +169,7 @@ test('pairing completes on engines without AbortSignal.any (Chrome < 116, Safari
     verifyConnection: () => Promise.resolve(),
   })('', true);
   await until(() => accepted === 1);
-  const layer = document.getElementById('mixdog-remote-pairing');
+  const layer = document.getElementById('cactuscode-remote-pairing');
   assert.notEqual(layer?.querySelector('.mxp-title')?.textContent, 'Connection failed');
   t.after(() => layer?.remove());
 });

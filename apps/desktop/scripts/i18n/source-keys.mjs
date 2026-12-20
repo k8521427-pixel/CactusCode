@@ -61,7 +61,7 @@ function isUiPhrase(key) {
     key.length < 2 ||
     languageNames.has(key) ||
     /^https?:\/\//.test(key) ||
-    /^mixdog:/.test(key) ||
+    /^cactuscode:/.test(key) ||
     /^[-\w.]+\.(?:md|tsx?|jsx?|json|css)$/.test(key) ||
     !hasLatinText(key)
   );

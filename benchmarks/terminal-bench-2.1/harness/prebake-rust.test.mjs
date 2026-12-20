@@ -29,7 +29,7 @@ async function stage(root) {
   const targetDir = join(root, 'target');
   for (const target of Object.values(SERVER_PLATFORM_TARGETS)) {
     mkdirSync(join(targetDir, target, 'release'), { recursive: true });
-    writeFileSync(join(targetDir, target, 'release', 'mixdogd'), `mixdogd for ${target}`);
+    writeFileSync(join(targetDir, target, 'release', 'cactusd'), `cactusd for ${target}`);
   }
   const runtimeDir = join(root, 'runtime');
   const manifest = await stageCore({
@@ -48,16 +48,16 @@ async function stage(root) {
   return { serverCores, bundle: join(serverCores, manifest.binaries['linux-x64'].bundle.asset) };
 }
 const run = (serverCores, out, version = '9.9.9') =>
-  runTree(powershell, ['-NoProfile', '-File', script, '-ServerCores', serverCores, '-MixdogVersion', version, '-OutDir', out], { label: 'prebake-rust.ps1', deadlineMs: DEADLINE_MS });
+  runTree(powershell, ['-NoProfile', '-File', script, '-ServerCores', serverCores, '-CactusCodeVersion', version, '-OutDir', out], { label: 'prebake-rust.ps1', deadlineMs: DEADLINE_MS });
 
-test('the prebake copies the staged mixdogd bundle once its digest and version match the server manifest', { skip: !powershell }, async () => {
+test('the prebake copies the staged cactusd bundle once its digest and version match the server manifest', { skip: !powershell }, async () => {
   const root = mkdtempSync(join(tmpdir(), 'prebake-rust-'));
   try {
     const out = join(root, 'out');
     const { serverCores, bundle } = await stage(root);
     const result = await run(serverCores, out);
     assert.equal(result.status, 0, result.stderr);
-    assert.deepEqual(readFileSync(join(out, 'mixdogd-linux-x64.tgz')), readFileSync(bundle));
+    assert.deepEqual(readFileSync(join(out, 'cactusd-linux-x64.tgz')), readFileSync(bundle));
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
@@ -71,7 +71,7 @@ test('a bundle that is not the manifest\'s, or another version, is refused and n
     assert.notEqual((await run(serverCores, out, '1.0.0')).status, 0);
     writeFileSync(bundle, 'other bytes');
     assert.notEqual((await run(serverCores, out)).status, 0);
-    assert.equal(existsSync(join(out, 'mixdogd-linux-x64.tgz')), false);
+    assert.equal(existsSync(join(out, 'cactusd-linux-x64.tgz')), false);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

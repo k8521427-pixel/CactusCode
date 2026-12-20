@@ -37,7 +37,7 @@ test('iOS Safari outside a Home Screen install is told to install; the other sur
   withBrowser(t, { isSecureContext: false }, { serviceWorker: {} });
   assert.equal(pushUnavailableReason(api), 'secure');
   // The phone app's shell (a WebView, also `standalone: false`) owns its notifications.
-  withBrowser(t, { isSecureContext: true, mixdogNative: { platform: 'ios', call() {} } }, { standalone: false });
+  withBrowser(t, { isSecureContext: true, cactuscodeNative: { platform: 'ios', call() {} } }, { standalone: false });
   assert.equal(pushUnavailableReason(api), null);
   // The desktop window has no pushPublicKey: no switch, no note.
   withBrowser(t, { isSecureContext: true }, { serviceWorker: {}, standalone: false });
@@ -47,7 +47,7 @@ test('iOS Safari outside a Home Screen install is told to install; the other sur
 test('a failed turn-on names what failed instead of always blaming the connection', () => {
   assert.match(pushEnableFailureNote(new PushEnableError('push-service')), /no push service/u);
   assert.match(pushEnableFailureNote(new PushEnableError('blocked')), /site settings/u);
-  assert.match(pushEnableFailureNote(new PushEnableError('outdated')), /^Update Mixdog on this PC/u);
+  assert.match(pushEnableFailureNote(new PushEnableError('outdated')), /^Update CactusCode on this PC/u);
   assert.match(pushEnableFailureNote(new PushEnableError('unreachable')), /Check the connection to your desktop/u);
   assert.equal(pushEnableFailureNote(new Error('boom')), 'Could not turn notifications on. Try again.');
 });
@@ -68,6 +68,6 @@ test('the switch is offered in a browser with Web Push, never in the Electron re
   assert.equal(pushSupported(api), true);
   // "Connect to another PC" runs the same shim in Electron, which has no push
   // service: subscribe() could only ever fail there.
-  browser.mixdogRemoteWindow = { hostId: 'a', hostName: 'Home PC' };
+  browser.cactuscodeRemoteWindow = { hostId: 'a', hostName: 'Home PC' };
   assert.equal(pushSupported(api), false);
 });

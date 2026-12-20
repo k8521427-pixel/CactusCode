@@ -5,10 +5,10 @@ import { MAX_COMPUTER_FOREGROUND_TEXT_CHARS } from '../shared/core-src/runtime/c
 export const DEFAULT_CAPTURE_AFTER_DELAY_MS = 150;
 
 export function computerNativeBinary(): string {
-  const binary = process.env.MIXDOG_COMPUTER_BIN;
+  const binary = process.env.CACTUSCODE_COMPUTER_BIN;
   if (!binary) {
     throw new Error(
-      `computer_backend_unavailable: this build ships no mixdog-computer backend for ${process.platform}-${process.arch}`
+      `computer_backend_unavailable: this build ships no cactuscode-computer backend for ${process.platform}-${process.arch}`
     );
   }
   return binary;
@@ -20,11 +20,11 @@ export function computerNativeEnvironment(
 ): NodeJS.ProcessEnv {
   return {
     ...process.env,
-    MIXDOG_COMPUTER_INPUT_MARKER: inputMarker,
-    MIXDOG_COMPUTER_READ_ACTIONS: computerActionsWith('nativeRead').join(','),
-    MIXDOG_COMPUTER_RETAIN_REF_ACTIONS: computerActionsWith('retainNativeRefs').join(','),
-    MIXDOG_COMPUTER_SEQUENCE_SETTLE_MS: String(DEFAULT_CAPTURE_AFTER_DELAY_MS),
-    MIXDOG_COMPUTER_MAX_FOREGROUND_TEXT: String(MAX_COMPUTER_FOREGROUND_TEXT_CHARS),
+    CACTUSCODE_COMPUTER_INPUT_MARKER: inputMarker,
+    CACTUSCODE_COMPUTER_READ_ACTIONS: computerActionsWith('nativeRead').join(','),
+    CACTUSCODE_COMPUTER_RETAIN_REF_ACTIONS: computerActionsWith('retainNativeRefs').join(','),
+    CACTUSCODE_COMPUTER_SEQUENCE_SETTLE_MS: String(DEFAULT_CAPTURE_AFTER_DELAY_MS),
+    CACTUSCODE_COMPUTER_MAX_FOREGROUND_TEXT: String(MAX_COMPUTER_FOREGROUND_TEXT_CHARS),
     ...extra,
   };
 }

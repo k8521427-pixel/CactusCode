@@ -1,6 +1,6 @@
 // The app must run with a debugging port:
-//   installed app (Windows):  & "$env:LOCALAPPDATA\Programs\Mixdog\Mixdog.exe" --remote-debugging-port=9333
-//   installed app (macOS):    open -a Mixdog --args --remote-debugging-port=9333
+//   installed app (Windows):  & "$env:LOCALAPPDATA\Programs\CactusCode\CactusCode.exe" --remote-debugging-port=9333
+//   installed app (macOS):    open -a CactusCode --args --remote-debugging-port=9333
 //   from source:              npm run dev            (apps/desktop; port 9342, or --port=<n>)
 // Quit any running instance first: a second launch hands over to the first and the flag is lost.
 //   node apps/desktop/scripts/renderer-profile.mjs --port=9333 [--seconds=20] [--out=<dir>] [--target=<url part>]

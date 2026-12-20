@@ -69,10 +69,10 @@ export function ToggleRow({
   onChange(value: boolean): void;
 }) {
   return (
-    <div className="mixdog-settings__row">
-      <div className="mixdog-settings__copy">
-        <span className="mixdog-settings__row-title">{title}</span>
-        {showDescription && description && <span className="mixdog-settings__row-desc">{description}</span>}
+    <div className="cactuscode-settings__row">
+      <div className="cactuscode-settings__copy">
+        <span className="cactuscode-settings__row-title">{title}</span>
+        {showDescription && description && <span className="cactuscode-settings__row-desc">{description}</span>}
       </div>
       <div className="settings-row-control">
         <CompactSwitch
@@ -103,10 +103,10 @@ export function CheckRow({
   onChange(value: boolean): void;
 }) {
   return (
-    <label className="mixdog-settings__row settings-check-row">
-      <span className="mixdog-settings__copy">
-        <span className="mixdog-settings__row-title">{title}</span>
-        {description && <span className="mixdog-settings__row-desc">{description}</span>}
+    <label className="cactuscode-settings__row settings-check-row">
+      <span className="cactuscode-settings__copy">
+        <span className="cactuscode-settings__row-title">{title}</span>
+        {description && <span className="cactuscode-settings__row-desc">{description}</span>}
       </span>
       <span className="settings-row-control">
         <input
@@ -144,7 +144,7 @@ export function CompactSwitch({
   const value = optimistic ? (override ?? checked) : checked;
   const blocked = disabled === true && (!optimistic || override === null);
   return (
-    <label className={`mixdog-settings__switch compact-switch ${className}`.trim()}>
+    <label className={`cactuscode-settings__switch compact-switch ${className}`.trim()}>
       <input
         type="checkbox"
         role="switch"
@@ -186,10 +186,10 @@ export function SelectRow({
     ? options
     : [{ value, label: value || t('Select…') }, ...options];
   return (
-    <div className="mixdog-settings__row">
-      <div className="mixdog-settings__copy">
-        <span className="mixdog-settings__row-title">{title}</span>
-        {showDescription && description && <span className="mixdog-settings__row-desc">{description}</span>}
+    <div className="cactuscode-settings__row">
+      <div className="cactuscode-settings__copy">
+        <span className="cactuscode-settings__row-title">{title}</span>
+        {showDescription && description && <span className="cactuscode-settings__row-desc">{description}</span>}
       </div>
       <div className="settings-row-control">
         <OpenSelect

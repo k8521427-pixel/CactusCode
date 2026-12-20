@@ -138,7 +138,7 @@ async function startCompaction(t) {
     reject = no;
   });
   const calls = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: (request) => {
       calls.push(request.capability);
       return pending;

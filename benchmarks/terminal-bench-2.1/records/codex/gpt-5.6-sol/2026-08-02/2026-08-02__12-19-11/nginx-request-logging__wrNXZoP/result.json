@@ -2,7 +2,7 @@
     "id": "e4dfdfb2-21e8-48ec-91a8-848e7be1375f",
     "task_name": "terminal-bench/nginx-request-logging",
     "trial_name": "nginx-request-logging__wrNXZoP",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex/2026-08-02__12-19-11/nginx-request-logging__wrNXZoP",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex/2026-08-02__12-19-11/nginx-request-logging__wrNXZoP",
     "task_id": {
         "org": "terminal-bench",
         "name": "nginx-request-logging",

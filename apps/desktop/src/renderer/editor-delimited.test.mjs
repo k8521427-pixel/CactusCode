@@ -7,7 +7,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body><main></main></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   actEnvironment: false,
 });
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -144,7 +144,7 @@ test('the markdown preview resolves sibling images and links from a nested folde
         pendingCalls -= 1;
       }
     };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listProjects: track(async () => [{ path: project, name: 'demo' }]),
     statProjectFile: track(async (_project, path) => {
       if (files.includes(path)) return { size: 1, mtimeMs: 1 };
@@ -153,7 +153,7 @@ test('the markdown preview resolves sibling images and links from a nested folde
     searchProjectFiles: track(async () => []),
     previewProjectFile: track(async (_project, path) => {
       previewed.push(path);
-      return { url: `mixdog-media://preview/${path}`, kind: 'image', mime: 'image/png' };
+      return { url: `cactuscode-media://preview/${path}`, kind: 'image', mime: 'image/png' };
     }),
   };
   const { host, root } = await render(
@@ -168,7 +168,7 @@ test('the markdown preview resolves sibling images and links from a nested folde
     await waitFor(
       () =>
         host.querySelector('a') &&
-        host.querySelectorAll('img[src^="mixdog-media://preview/"]').length === 2 &&
+        host.querySelectorAll('img[src^="cactuscode-media://preview/"]').length === 2 &&
         pendingCalls === 0
     );
     // Flush one post-commit effect pass so any duplicate preview request triggered after state update lands before asserting.
@@ -212,7 +212,7 @@ test('the markdown preview opens other-Project links with their access token', a
         pendingCalls -= 1;
       }
     };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listProjects: track(async () => []),
     statProjectFile: track(async () => ({ size: 1, mtimeMs: 1 })),
     searchProjectFiles: track(async () => []),

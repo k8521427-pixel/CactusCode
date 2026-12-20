@@ -1,6 +1,6 @@
 # Browser Use 입력 격리 진단
 
-실제 Electron과 프로덕션 Browser Use 브리지를 사용합니다. 설치된 Mixdog를
+실제 Electron과 프로덕션 Browser Use 브리지를 사용합니다. 설치된 CactusCode를
 종료하거나 재시작하지 않으며, 테스트용 프로필과 숨겨진 창을 생성합니다.
 
 ```powershell
@@ -37,13 +37,13 @@ WebContents 전용 키보드 API로 바꾸는 부분 실험은 일반 입력 간
 로컬 `C:\Project\refs`의 Playwright, agent-browser, browser-harness를 먼저
 확인했습니다. Playwright는 페이지 단위 CDP 클라이언트와
 `Emulation.setFocusEmulationEnabled`를 사용합니다. 다른 두 구현도 대상
-페이지/세션의 CDP 입력을 사용하지만, Mixdog의 Electron 내장 `webview`가
+페이지/세션의 CDP 입력을 사용하지만, CactusCode의 Electron 내장 `webview`가
 컴포저와 포커스 경로를 공유하는 조건까지 보장하는 근거는 아니었습니다.
 레퍼런스 코드는 복사하지 않았습니다.
 
 ## 네이티브 표시 시험판
 
-`MIXDOG_BROWSER_NATIVE_VIEW=1`로 실행하면 패널이 화면 캡처 대신 페이지 창 자체를
+`CACTUSCODE_BROWSER_NATIVE_VIEW=1`로 실행하면 패널이 화면 캡처 대신 페이지 창 자체를
 패널 위에 표시합니다. 페이지마다 테두리 없는 숨은 창이 있고, 패널이 보여줄 때만 그 창이
 앱 창에 딸린 창으로 패널 위치에 활성화 없이 나타납니다. 그 밖에는 숨겨진 채로 계속
 그려져 에이전트와 픽셀 표시가 그대로 씁니다. 페이지의 뷰를 앱 창 안으로 옮기는 방식은

@@ -8,7 +8,7 @@ import { waitFor } from './test-support/wait-for.mjs';
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
   jsdom: {
-    url: 'https://mixdog.test/',
+    url: 'https://cactuscode.test/',
   },
   expose: ['navigator'],
   actEnvironment: false,
@@ -78,7 +78,7 @@ for (const failure of ['rejected read', 'empty read', 'stalled read', 'failed de
     let finishRead;
     const reads = [];
     const api = {
-      mediaUrl: (id) => `https://mixdog.test/media/${id}`,
+      mediaUrl: (id) => `https://cactuscode.test/media/${id}`,
       invokeCapability: async ({ capability, args = [] }) => {
         let value = null;
         if (capability === 'listMediaLanes') value = [];
@@ -158,11 +158,11 @@ test('thumbnail hydration cancels active work on unmount and skips already-cance
 for (const interruption of ['direct load', 'deactivation', 'unmount']) {
   test(`late Studio thumbnail fallback is ignored after ${interruption}`, async () => {
     window.localStorage.clear();
-    window.localStorage.setItem('mixdog.studio-draft.v1', JSON.stringify({ kind: 'video' }));
+    window.localStorage.setItem('cactuscode.studio-draft.v1', JSON.stringify({ kind: 'video' }));
     let finishRead;
     const cached = [];
     const api = {
-      mediaUrl: (id) => `https://mixdog.test/media/${id}`,
+      mediaUrl: (id) => `https://cactuscode.test/media/${id}`,
       invokeCapability: async ({ capability, args = [] }) => {
         let value = null;
         if (capability === 'listMediaLanes') value = [];
@@ -187,7 +187,7 @@ for (const interruption of ['direct load', 'deactivation', 'unmount']) {
     try {
       await act(async () => root.render(React.createElement(StudioPane, { api, referenceStore })));
       const image = host.querySelector('[data-studio-asset-id="first"] img');
-      assert.equal(image?.getAttribute('src'), 'https://mixdog.test/media/first');
+      assert.equal(image?.getAttribute('src'), 'https://cactuscode.test/media/first');
       // Video tiles retain their direct URL while the 120ms stall timer starts fallback.
       await act(async () => {
         await new Promise((resolve) => setTimeout(resolve, 150));
@@ -207,7 +207,7 @@ for (const interruption of ['direct load', 'deactivation', 'unmount']) {
       if (mounted) {
         assert.equal(
           host.querySelector('[data-studio-asset-id="first"] img')?.getAttribute('src'),
-          'https://mixdog.test/media/first'
+          'https://cactuscode.test/media/first'
         );
       } else {
         assert.equal(host.childElementCount, 0);
@@ -221,7 +221,7 @@ for (const interruption of ['direct load', 'deactivation', 'unmount']) {
 
 test('a video without a core-built poster captures its tile poster and length from the media URL, never RPC original', async () => {
   window.localStorage.clear();
-  window.localStorage.setItem('mixdog.studio-draft.v1', JSON.stringify({ kind: 'video' }));
+  window.localStorage.setItem('cactuscode.studio-draft.v1', JSON.stringify({ kind: 'video' }));
   const reads = [];
   const cached = [];
   const captured = [];
@@ -237,7 +237,7 @@ test('a video without a core-built poster captures its tile poster and length fr
     createdAt: 10,
   };
   const api = {
-    mediaUrl: (id, variant) => `mixdog-media://asset/${id}?variant=${variant}`,
+    mediaUrl: (id, variant) => `cactuscode-media://asset/${id}?variant=${variant}`,
     invokeCapability: async ({ capability, args = [] }) => {
       let value = null;
       if (capability === 'listMediaLanes') value = [];
@@ -278,7 +278,7 @@ test('a video without a core-built poster captures its tile poster and length fr
     });
     const tile = () => host.querySelector('[data-studio-asset-id="clip-2k-upscale"]');
     const initialImage = tile()?.querySelector('img');
-    assert.equal(initialImage?.getAttribute('src'), 'mixdog-media://asset/clip-2k-upscale?variant=thumb');
+    assert.equal(initialImage?.getAttribute('src'), 'cactuscode-media://asset/clip-2k-upscale?variant=thumb');
     assert.deepEqual(reads, [], 'the direct thumb URL is tried first');
     // Core has no cached poster on disk, so the direct thumb URL returns 404.
     await act(async () => {
@@ -291,7 +291,7 @@ test('a video without a core-built poster captures its tile poster and length fr
     assert.equal(reads[0][0], 'clip-2k-upscale');
     assert.notEqual(reads[0][1]?.allowOriginal, true, 'video tile fallback must never request original bytes over RPC');
     assert.deepEqual(captured, [
-      { sourceUrl: 'mixdog-media://asset/clip-2k-upscale?variant=original', aborted: false },
+      { sourceUrl: 'cactuscode-media://asset/clip-2k-upscale?variant=original', aborted: false },
     ]);
     assert.equal(tile()?.querySelector('img')?.getAttribute('src'), 'data:image/jpeg;base64,cG9zdGVy');
     assert.equal(tile()?.querySelector('.studio-tile-badge')?.textContent, '10s');
@@ -320,7 +320,7 @@ test('posterFromVideo aborts cleanly and releases its video element when cancell
     return element;
   };
   try {
-    const pending = posterFromVideo('mixdog-media://asset/clip-1?variant=original', 420, controller.signal);
+    const pending = posterFromVideo('cactuscode-media://asset/clip-1?variant=original', 420, controller.signal);
     assert.ok(createdVideo);
     assert.equal(createdVideo.crossOrigin, 'anonymous');
     controller.abort();

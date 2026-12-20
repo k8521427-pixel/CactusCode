@@ -152,7 +152,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-html[data-mixdog-mobile-tabs] .schedules-search {
+html[data-cactuscode-mobile-tabs] .schedules-search {
   height: var(--mx-touch);
   min-height: var(--mx-touch);
 }

@@ -41,7 +41,7 @@ const READ_WINDOW_CHARS = 400_000;
 // At this size even the base64 reply plus its envelope fits in a 256 KiB control frame.
 const DOWNLOAD_RPC_PAGE_BYTES = 180 * 1024;
 // A 1 MiB save range in one round trip. With FILE_DOWNLOAD_RANGES_IN_FLIGHT ranges that is 18 pages, about 4.2 MiB of
-// base64 frames toward the phone: under the relay's 8 MiB per-phone queue (mixdog-relay legs/policy.rs PHONE_QUEUE_LIMIT_BYTES).
+// base64 frames toward the phone: under the relay's 8 MiB per-phone queue (cactuscode-relay legs/policy.rs PHONE_QUEUE_LIMIT_BYTES).
 const DOWNLOAD_RPC_PAGES_IN_FLIGHT = 6;
 const FILE_CHANGED = 'File changed on disk. Reload or keep your edits before saving.';
 

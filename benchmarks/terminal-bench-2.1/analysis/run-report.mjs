@@ -235,11 +235,11 @@ function codexBaselineMetrics(trialDir) {
   };
 }
 
-function readMixdogLog(trialDir) {
+function readCactusCodeLog(trialDir) {
   let resultEvent = null;
   let lastRequestUsage = null;
   try {
-    for (const line of readFileSync(join(trialDir, 'agent', 'mixdog.txt'), 'utf8').split(/\r?\n/)) {
+    for (const line of readFileSync(join(trialDir, 'agent', 'cactuscode.txt'), 'utf8').split(/\r?\n/)) {
       if (!line.includes('"type":"result"') && !line.includes('"type":"model.request.completed"')) continue;
       try {
         const row = JSON.parse(line);
@@ -247,7 +247,7 @@ function readMixdogLog(trialDir) {
         if (row?.type === 'model.request.completed' && row?.usage) lastRequestUsage = row.usage;
       } catch { /* retain the last valid result row */ }
     }
-  } catch { /* non-mixdog baselines have other logs */ }
+  } catch { /* non-cactuscode baselines have other logs */ }
   return { resultEvent, lastRequestUsage };
 }
 
@@ -313,7 +313,7 @@ function collectTrials(runDir, costDetails = {}) {
     let costSource = usage.costSource ?? null;
     if (detailCost != null) costSource = 'cost-details';
     else if (directCost != null) costSource = 'harbor-result';
-    const { resultEvent, lastRequestUsage } = readMixdogLog(trialDir);
+    const { resultEvent, lastRequestUsage } = readCactusCodeLog(trialDir);
     let finalContextTokens = lastRequestUsage ? lastRequestContextTokens(lastRequestUsage, resultEvent) : null;
     if (finalContextTokens == null) finalContextTokens = claudeCodeFinalContext(trialDir);
     const totalSeconds = seconds(result?.started_at, result?.finished_at);
@@ -992,7 +992,7 @@ export function formatRunReport(report) {
     const dirty = runtime.sourceDirty === null || runtime.sourceDirty === undefined
       ? 'unknown'
       : String(runtime.sourceDirty);
-    lines.push(`- Source: commit ${shortHash(runtime.sourceCommit)} (dirty ${dirty}), bundle ${shortHash(runtime.bundleSha256)} (${runtime.bundleFileCount ?? 'n/a'} files), mixdog ${runtime.mixdogVersion || 'n/a'}`);
+    lines.push(`- Source: commit ${shortHash(runtime.sourceCommit)} (dirty ${dirty}), bundle ${shortHash(runtime.bundleSha256)} (${runtime.bundleFileCount ?? 'n/a'} files), cactuscode ${runtime.cactuscodeVersion || 'n/a'}`);
   }
   if (previous) {
     lines.push(`- Previous delta: agent ${number(previous.deltas.agentTotalSeconds)}s, wall ${number(previous.deltas.wallSeconds)}s, input ${previous.deltas.inputTokens}, output ${previous.deltas.outputTokens}`);

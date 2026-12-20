@@ -19,7 +19,7 @@ import {
 } from './core-layout.mjs';
 import { deriveRemoteRoots, pruneInapplicable, trimManifest, verifyInstalledTree } from './remote-js-roots.mjs';
 
-/** The entry every `mixdog-skill-node` launcher runs (relative to the package root). */
+/** The entry every `cactuscode-skill-node` launcher runs (relative to the package root). */
 export const SKILL_LAUNCHER_ENTRY = 'src/skill-script-entry.mjs';
 /** Where the pptxgenjs files sit, relative to the package root: plain data the core reads, not a package. */
 export const PPTXGENJS_DATA_DIR = 'data/pptxgenjs';
@@ -216,7 +216,7 @@ export async function installProductionModules(
   {
     packageRootDir = rootDir,
     extraRoots = [],
-    dependencyCacheDir = String(process.env.MIXDOG_RUNTIME_DEPENDENCY_CACHE ?? '').trim(),
+    dependencyCacheDir = String(process.env.CACTUSCODE_RUNTIME_DEPENDENCY_CACHE ?? '').trim(),
     runNpm = npm,
   } = {}
 ) {
@@ -379,7 +379,7 @@ export async function buildJsPayload({
   await chmod(join(js, 'node'), 0o755);
   await cp(node.license, join(js, 'LICENSE-node'));
   await installModules(pkgDir, key);
-  const packageDir = join(pkgDir, 'node_modules', 'mixdog');
+  const packageDir = join(pkgDir, 'node_modules', 'cactuscode');
   for (const file of await listPackageFiles()) {
     await mkdir(dirname(join(packageDir, file)), { recursive: true });
     await cp(join(packageRootDir, file), join(packageDir, file));
@@ -396,7 +396,7 @@ export async function buildJsPayload({
     join(payloadDir, JS_RUNTIME_MANIFEST),
     `${JSON.stringify(remoteJsRuntimeManifest(platform, arch), null, 2)}\n`
   );
-  // The Office engine reads its templates beside the executable; the payload's entries move beside `mixdogd`.
+  // The Office engine reads its templates beside the executable; the payload's entries move beside `cactusd`.
   await stageOfficeTemplates(payloadDir);
   return { nodeVersion: node.version };
 }
@@ -436,19 +436,19 @@ export async function treeDigest(dir) {
   return hash.digest('hex');
 }
 
-/** `mixdog-server-<os>-<arch>.tgz`: `mixdogd` and `payload/` — what the bootstrap unpacks on the server. `content`
+/** `cactuscode-server-<os>-<arch>.tgz`: `cactusd` and `payload/` — what the bootstrap unpacks on the server. `content`
  *  identifies what is inside (the binary and the payload tree), whatever the archive's timestamps. */
 export async function createBundleArchive({ binary, payloadDir, out }) {
   const assembly = `${payloadDir}.assembly`; // beside the payload, so moving it in is a rename
   await rm(assembly, { recursive: true, force: true });
   await mkdir(assembly, { recursive: true });
-  await cp(binary, join(assembly, 'mixdogd'));
+  await cp(binary, join(assembly, 'cactusd'));
   // The payload is moved in and back, not copied: copying the tree file by file doubles the time of the
   // build for nothing, and the move is a rename on the same volume.
   const moved = join(assembly, 'payload');
   await rename(payloadDir, moved);
   try {
-    await tarThrough(out, ['-czf', '-', 'mixdogd', 'payload'], { cwd: assembly, create: true });
+    await tarThrough(out, ['-czf', '-', 'cactusd', 'payload'], { cwd: assembly, create: true });
   } finally {
     await rename(moved, payloadDir);
     await rm(assembly, { recursive: true, force: true });

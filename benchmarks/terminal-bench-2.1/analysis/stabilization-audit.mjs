@@ -52,7 +52,7 @@ for (const name of args) {
     });
     append(`TASK ${trial.name}`);
     let edits = 0;
-    const trace = readFileSync(join(report.paths.runDir, trial.name, 'agent', 'mixdog.txt'), 'utf8');
+    const trace = readFileSync(join(report.paths.runDir, trial.name, 'agent', 'cactuscode.txt'), 'utf8');
     for (const line of trace.split('\n').filter((value) => value.trim())) {
       const event = JSON.parse(line);
       if (event.type !== 'item.completed') continue;

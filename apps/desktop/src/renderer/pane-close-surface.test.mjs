@@ -423,9 +423,9 @@ test('switching from a terminal to a preparing conversation keeps the real termi
     expose: ['navigator', 'Element', 'HTMLElement', 'MutationObserver'],
     rootId: 'root',
   });
-  dom.window.__mixdogWindowShown = true;
+  dom.window.__cactuscodeWindowShown = true;
   // The window always has its api; a Studio pane registers with the api's media-job host when it mounts.
-  dom.window.mixdogDesktop = {};
+  dom.window.cactuscodeDesktop = {};
   dom.window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
   let nextFrame = 1;
   const pendingFrames = new Map();

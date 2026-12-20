@@ -4,7 +4,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { dom } = installTestDom(null, {
   html: '<html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['Node', 'navigator', 'MutationObserver'],
   actEnvironment: false,
 });
@@ -32,7 +32,7 @@ async function mountSkillMenu() {
   const selected = [];
   const goals = [];
   const attached = { count: 0 };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async (request) => {
       assert.deepEqual(request, { capability: 'skillsStatus', sessionId: 'menu-session', args: [{ scoped: true }] });
       return {
@@ -150,7 +150,7 @@ test('add menu hands the /goal command over and closes without opening a dialog'
 });
 
 test("a group room's add menu attaches files and calls a member", async () => {
-  window.mixdogDesktop = { invokeCapability: async () => ({ value: { skills: [] } }) };
+  window.cactuscodeDesktop = { invokeCapability: async () => ({ value: { skills: [] } }) };
   let attached = 0;
   const asked = [];
   function Harness() {
@@ -200,7 +200,7 @@ test("a group room's add menu attaches files and calls a member", async () => {
 
 test("a new-task draft's add menu lists the skills its selected Project sees", async () => {
   const reads = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readCapabilities: async (requests) => {
       reads.push(requests);
       return [

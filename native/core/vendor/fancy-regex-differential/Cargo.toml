@@ -1,4 +1,4 @@
-# Proof that the vendored, hand-edited fancy-regex (native/core/vendor/fancy-regex, MIXDOG.md) matches exactly what the
+# Proof that the vendored, hand-edited fancy-regex (native/core/vendor/fancy-regex, CACTUSCODE.md) matches exactly what the
 # crates.io 0.19.2 matches: the same patterns and texts run through both, spans and every capture compared.
 #
 # Its own package, outside the core's workspace and without its [patch]: `upstream` resolves to crates.io's unmodified

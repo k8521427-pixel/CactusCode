@@ -45,7 +45,7 @@ test('the markdown table card keeps its bottom hairline inside a transcript row'
   const rows = ['작업', '검토', '수정', '테스트', '배포'].map((name) => `<tr><td>${name}</td><td>완료</td></tr>`);
   for (const width of [900, 375]) {
     await page.setViewport({ width, height: 600, deviceScaleFactor: 1 });
-    await page.setContent(`<!doctype html><html data-mixdog-theme="dark"><body>
+    await page.setContent(`<!doctype html><html data-cactuscode-theme="dark"><body>
       <main class="workspace" style="width:${width}px;height:600px"><section class="conversation" style="height:600px">
         <div class="transcript-virtual-space" style="height:400px"><div class="transcript-virtual-row">
           <div class="transcript-virtual-row-content" data-tag="AssistantPart" style="padding-left:24px;padding-right:24px">

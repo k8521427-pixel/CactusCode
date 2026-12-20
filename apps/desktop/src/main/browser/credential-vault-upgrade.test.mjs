@@ -23,7 +23,7 @@ const seal = (plaintext) => Buffer.from(plaintext, 'utf8').reverse();
 const unseal = (sealed) => Buffer.from(sealed).reverse().toString('utf8');
 
 function makeVault(t, options = {}) {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-cred-upgrade-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-cred-upgrade-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const file = join(dir, VAULT_FILE_NAME);
   return {

@@ -142,7 +142,7 @@ function mount(t, pool, props = {}, { ordinary = false } = {}) {
   });
   dom.window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
   resetDismissedShellJobsCache();
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     listAgentPool: async () => pool,
     subscribeAgentPool: () => () => {},
   };

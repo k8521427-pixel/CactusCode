@@ -38,7 +38,7 @@ test('a mention whose lookup failed once heals on the retry backoff', async (t) 
   const { dom, root } = installTestDom(t, { rootId: 'root' });
   t.mock.timers.enable({ apis: ['setTimeout', 'Date'] });
   let calls = 0;
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     statProjectFile: async () => {
       calls += 1;
       if (calls === 1) throw new Error('file service busy');
@@ -72,7 +72,7 @@ test('a mention whose lookup failed once heals on the retry backoff', async (t) 
 for (const [pipeline, render] of Object.entries(renderers)) {
   test(`${pipeline}: every transcript link carries the icon of its kind before an unchanged label`, async (t) => {
     const { dom, root } = installTestDom(t, { rootId: 'root' });
-    dom.window.mixdogDesktop = { statProjectFile: async () => ({}), searchProjectFiles: async () => [] };
+    dom.window.cactuscodeDesktop = { statProjectFile: async () => ({}), searchProjectFiles: async () => [] };
     for (const [label, markdown, expected] of CASES) {
       await act(async () => {
         root.render(React.createElement(MarkdownProjectContext.Provider, { value: 'C:/Project/p' }, render(markdown)));
@@ -96,7 +96,7 @@ for (const [pipeline, render] of Object.entries(renderers)) {
 
   test(`${pipeline}: an automatic file mention carries no icon, only its text`, async (t) => {
     const { dom, root } = installTestDom(t, { rootId: 'root' });
-    dom.window.mixdogDesktop = { statProjectFile: async () => ({}), searchProjectFiles: async () => [] };
+    dom.window.cactuscodeDesktop = { statProjectFile: async () => ({}), searchProjectFiles: async () => [] };
     await act(async () => {
       root.render(
         React.createElement(MarkdownProjectContext.Provider, { value: 'C:/Project/p' }, render('`src/app.ts`'))

@@ -57,7 +57,7 @@
    `.route-editor` rule (shell-overrides.css) outranks the plain selector and
    would shrink the lane — and the open menu — to the chip. */
 .route-chain-row > .route-editor,
-html[data-mixdog-mobile-tabs] .route-chain-row > .route-editor {
+html[data-cactuscode-mobile-tabs] .route-chain-row > .route-editor {
   min-width: 0;
   width: auto;
   flex: 1 1 auto;
@@ -156,26 +156,26 @@ html[data-mixdog-mobile-tabs] .route-chain-row > .route-editor {
 }
 /* Phone: the +, grip and × are the row-tier icon buttons (36dp face, 40dp hit) on the chip's line, and the chip is the
    row's field, running up to its ×. */
-html[data-mixdog-mobile-tabs] .route-chain-heading > .route-chain-add,
-html[data-mixdog-mobile-tabs] .route-chain-handle,
-html[data-mixdog-mobile-tabs] .route-chain-remove {
+html[data-cactuscode-mobile-tabs] .route-chain-heading > .route-chain-add,
+html[data-cactuscode-mobile-tabs] .route-chain-handle,
+html[data-cactuscode-mobile-tabs] .route-chain-remove {
   position: relative;
   width: var(--mx-touch-row);
   height: var(--mx-touch-row);
   min-width: var(--mx-touch-row);
   min-height: var(--mx-touch-row);
 }
-html[data-mixdog-mobile-tabs] :is(.route-chain-add, .route-chain-handle, .route-chain-remove)::after {
+html[data-cactuscode-mobile-tabs] :is(.route-chain-add, .route-chain-handle, .route-chain-remove)::after {
   content: "";
   position: absolute;
   inset: calc((var(--mx-touch-row) - var(--mx-touch-min)) / 2);
 }
-html[data-mixdog-mobile-tabs] .route-chain-row {
+html[data-cactuscode-mobile-tabs] .route-chain-row {
   gap: 8px;
 }
-html[data-mixdog-mobile-tabs] .route-chain-row > .route-editor > .model-trigger {
+html[data-cactuscode-mobile-tabs] .route-chain-row > .route-editor > .model-trigger {
   width: 100%;
 }
-html[data-mixdog-mobile-tabs] .route-chain-row .route-trigger-copy {
+html[data-cactuscode-mobile-tabs] .route-chain-row .route-trigger-copy {
   flex: 1 1 auto;
 }

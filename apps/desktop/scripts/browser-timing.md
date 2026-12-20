@@ -1,7 +1,7 @@
 # Browser Use latency diagnostics
 
-The core (`mixdogd`) records the timings in its agent trace when
-`MIXDOG_AGENT_TRACE_TIMING=1` (or `MIXDOG_AGENT_TRACE_VERBOSE=1`) is in its
+The core (`cactusd`) records the timings in its agent trace when
+`CACTUSCODE_AGENT_TRACE_TIMING=1` (or `CACTUSCODE_AGENT_TRACE_VERBOSE=1`) is in its
 environment. This records timings only; it does not change browser actions,
 wait policy, or model prompts. Do not restart a user's app without approval.
 
@@ -11,10 +11,10 @@ wait policy, or model prompts. Do not restart a user's app without approval.
   starts inherits the desktop's environment; a core that is already running
   keeps its own.
 - The file is `<data dir>/history/agent-trace.jsonl`, where the data dir is
-  `MIXDOG_DATA_DIR`, else `<MIXDOG_HOME or ~/.mixdog>/data`. The core writes
-  it only with diagnostic I/O on (`MIXDOG_DIAGNOSTICS=1`, `MIXDOG_MODE=dev`,
-  or `MIXDOG_DEBUG=1`); otherwise name a file with `MIXDOG_AGENT_TRACE_PATH`.
-  `MIXDOG_AGENT_TRACE_DISABLE=1` or `MIXDOG_AGENT_TRACE_LOCAL_DISABLE=1`
+  `CACTUSCODE_DATA_DIR`, else `<CACTUSCODE_HOME or ~/.cactuscode>/data`. The core writes
+  it only with diagnostic I/O on (`CACTUSCODE_DIAGNOSTICS=1`, `CACTUSCODE_MODE=dev`,
+  or `CACTUSCODE_DEBUG=1`); otherwise name a file with `CACTUSCODE_AGENT_TRACE_PATH`.
+  `CACTUSCODE_AGENT_TRACE_DISABLE=1` or `CACTUSCODE_AGENT_TRACE_LOCAL_DISABLE=1`
   turns it off. Without a file to write, the core times nothing and builds
   no rows.
 - Rows are buffered: written at 100 rows, about a second after a row is

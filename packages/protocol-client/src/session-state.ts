@@ -1126,14 +1126,14 @@ function caughtUp(own: unknown, resolved: Obj): boolean {
   return result.id === resolved.id && (toldAnswer(result) || !toldAnswer(resolved));
 }
 
-// The texts an `ask_user` call returns (mixdog-tools state/ask_user.rs).
+// The texts an `ask_user` call returns (cactuscode-tools state/ask_user.rs).
 const ASK_USER_DISMISSED =
   'User closed the questions without answering. Proceed with your best judgment; ask again only if something new depends on it.';
 const ASK_USER_NO_USER =
   'No user is available to answer in this session. Proceed with your best judgment and state the choices you made.';
 const ASK_USER_CONTINUE = 'You can now continue with these answers in mind.';
 const ASK_USER_MAX_TEXT = 4000;
-/** The result of a call its turn's Stop closed (mixdog-agent interrupt.rs `INTERRUPTED_TOOL_RESULT`). */
+/** The result of a call its turn's Stop closed (cactuscode-agent interrupt.rs `INTERRUPTED_TOOL_RESULT`). */
 const STOPPED_RESULT = 'Cancelled';
 
 type AskUserAnswer = { readonly selected: readonly string[]; readonly text: string } | null;

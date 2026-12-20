@@ -299,7 +299,7 @@ export function createBrowserTargetResolver(host: BrowserTargetResolverHost) {
     }>(
       guest,
       `(() => {
-      const snapshot = window.__mixdogAgentSnapshot;
+      const snapshot = window.__cactuscodeAgentSnapshot;
       if (!snapshot || snapshot.id !== ${JSON.stringify(payload.snapshotId)}) return { error: 'stale' };
       let nodes;
       try { nodes = document.querySelectorAll(${JSON.stringify(selector)}); } catch (error) { return { error: 'invalid:' + String(error && error.message || error) }; }

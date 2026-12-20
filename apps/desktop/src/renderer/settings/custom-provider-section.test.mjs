@@ -6,7 +6,7 @@ import { installTestDom } from '../test-support/test-dom.mjs';
 // react-dom reads the DOM at load time (input-event support), so the window must exist first.
 const { restore } = installTestDom(null, {
   html: '<!doctype html><html><body><main></main></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'HTMLInputElement', 'HTMLTextAreaElement', 'Event', 'MouseEvent', 'Node', 'Element'],
   actEnvironment: false,
 });
@@ -1045,11 +1045,11 @@ test('IPC envelopes are stripped and known failures are localized', async (t) =>
     calls,
     handlers: {
       testCustomProvider: () => {
-        throw new Error(`Error invoking remote method 'mixdog:invoke-capability': Error: ${message}`);
+        throw new Error(`Error invoking remote method 'cactuscode:invoke-capability': Error: ${message}`);
       },
       saveCustomProvider: () => {
         throw new Error(
-          "Error invoking remote method 'mixdog:invoke-capability': TypeError: custom provider name is invalid."
+          "Error invoking remote method 'cactuscode:invoke-capability': TypeError: custom provider name is invalid."
         );
       },
       discoverCustomProviderModels: () => ({ models: [{ id: 'm' }] }),
@@ -1306,8 +1306,8 @@ test('model editor: no raw checkbox or stray inherit lines; reset only on overri
   await click(button('Edit'));
   await click(button('Edit model acme-1'));
   const editor = document.querySelector('.settings-model-editor');
-  assert.equal(editor.querySelector('input[type=checkbox]:not(.mixdog-settings__switch input)') !== null, false);
-  assert.equal(editor.querySelectorAll('.mixdog-settings__switch').length, 2);
+  assert.equal(editor.querySelector('input[type=checkbox]:not(.cactuscode-settings__switch input)') !== null, false);
+  assert.equal(editor.querySelectorAll('.cactuscode-settings__switch').length, 2);
   assert.doesNotMatch(editor.textContent, /Inherited|Override/);
   const resets = [...editor.querySelectorAll('.settings-model-reset')].map((b) => b.getAttribute('aria-label'));
   assert.deepEqual(resets, ['Reset Max output tokens to inherited']);

@@ -140,7 +140,7 @@ test('a re-sort by activity during a phone fling holds until the list rests, the
   page.on('request', (request) =>
     request.respond({
       contentType: 'text/html',
-      body: '<!doctype html><html data-mixdog-mobile-tabs><head></head><body><div id="root"></div></body></html>',
+      body: '<!doctype html><html data-cactuscode-mobile-tabs><head></head><body><div id="root"></div></body></html>',
     })
   );
   await page.goto('http://sidebar.test/');

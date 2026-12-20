@@ -39,7 +39,7 @@ test('the committed Windows and macOS icons are what the generator draws', () =>
   mkdirSync(join(root, 'apps', 'desktop', 'src', 'renderer', 'public'), { recursive: true });
   copyFileSync(join(desktopDir, 'scripts', 'generate-brand-icons.mjs'), join(scripts, 'generate-brand-icons.mjs'));
   execFileSync(process.execPath, [join(scripts, 'generate-brand-icons.mjs')], { stdio: 'pipe' });
-  for (const file of ['mixdog.ico', 'mixdog.png', 'icon.icns']) {
+  for (const file of ['cactuscode.ico', 'cactuscode.png', 'icon.icns']) {
     const committed = pngPixels(readFileSync(join(desktopDir, 'build', file)));
     assert.ok(committed.length > 0, `${file} holds no image`);
     assert.deepEqual(committed, pngPixels(readFileSync(join(root, 'apps', 'desktop', 'build', file))), file);

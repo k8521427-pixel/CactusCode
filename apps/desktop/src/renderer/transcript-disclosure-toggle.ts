@@ -3,7 +3,7 @@ import { type RefObject, useCallback, useEffect, useLayoutEffect, useRef, useSta
 /** Sent from a disclosure the reader opens or closes inside a transcript, before its size changes: the transcript keeps
  *  the toggled row where it is on screen while the change lands. The transcript sets `release`; the disclosure calls it
  *  once its change has landed. */
-export const TRANSCRIPT_DISCLOSURE_TOGGLE_EVENT = 'mixdog:transcript-disclosure-toggle';
+export const TRANSCRIPT_DISCLOSURE_TOGGLE_EVENT = 'cactuscode:transcript-disclosure-toggle';
 
 export type TranscriptDisclosureToggle = { opening: boolean; release?: () => void };
 

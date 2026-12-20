@@ -9,7 +9,7 @@ import { windowIdByTitle } from './window-listing';
 import type { ScenarioContext, ScenarioGroup } from './scenario-context';
 
 async function findNativeDialogParent(command: ScenarioContext['command']): Promise<string> {
-  const parentTitle = 'Mixdog Native Dialog Fixture';
+  const parentTitle = 'CactusCode Native Dialog Fixture';
   const listed = await eventually(
     async () => (await command({ action: 'list_windows' }, 'popup-transition')).text,
     (text) => Boolean(windowIdByTitle(text, parentTitle)),
@@ -34,7 +34,7 @@ async function warmUpOpenDialog(command: ScenarioContext['command'], parentWindo
   // outlast any settle budget the transition is sampled at. Paying it here
   // keeps the measured open about the host's transition report, not about
   // how busy Windows was when the dialog first painted.
-  const dialogTitle = 'Mixdog Native Open Dialog';
+  const dialogTitle = 'CactusCode Native Open Dialog';
   const warmup = actionPayload(
     await command(
       {
@@ -123,7 +123,7 @@ async function openDialogForMeasurement(command: ScenarioContext['command'], par
     | undefined;
   const popupWindowId =
     openedTransition?.next_target?.id ||
-    openedTransition?.opened_windows?.find((window) => window.title === 'Mixdog Native Open Dialog')?.id ||
+    openedTransition?.opened_windows?.find((window) => window.title === 'CactusCode Native Open Dialog')?.id ||
     '';
   assert.ok(popupWindowId, JSON.stringify(opened));
   const popupCapture = capturePayload(
@@ -277,7 +277,7 @@ export const recoveryScenarios: ScenarioGroup = {
         try {
           const home = await turnEndHome();
           const clickCountBefore = Number(
-            await fixture.webContents.executeJavaScript('globalThis.mixdogMotorState().clickCount')
+            await fixture.webContents.executeJavaScript('globalThis.cactuscodeMotorState().clickCount')
           );
           const capture = capturePayload(
             await command(
@@ -333,7 +333,7 @@ export const recoveryScenarios: ScenarioGroup = {
           );
           progress('S17 fixture keeps focus after the click');
           assert.ok(
-            Number(await fixture.webContents.executeJavaScript('globalThis.mixdogMotorState().clickCount')) >
+            Number(await fixture.webContents.executeJavaScript('globalThis.cactuscodeMotorState().clickCount')) >
               clickCountBefore,
             JSON.stringify(action)
           );
@@ -402,7 +402,7 @@ export const recoveryScenarios: ScenarioGroup = {
       ctx.denseFixture = await createDenseFixture();
       windows.push(ctx.denseFixture);
       const listed = (await command({ action: 'list_windows' }, 'closed-target')).text;
-      ctx.denseWindowId = windowIdByTitle(listed, 'Mixdog Dense Accessibility Fixture');
+      ctx.denseWindowId = windowIdByTitle(listed, 'CactusCode Dense Accessibility Fixture');
       assert.ok(ctx.denseWindowId);
     });
   },
@@ -510,16 +510,16 @@ export const recoveryScenarios: ScenarioGroup = {
         width: 320,
         height: 180,
         show: true,
-        title: 'Mixdog Failed Capture Fixture',
+        title: 'CactusCode Failed Capture Fixture',
       });
       windows.push(disposable);
       try {
         await disposable.loadURL(
-          'data:text/html,<meta charset="utf-8"><title>Mixdog Failed Capture Fixture</title><body>FAILED CAPTURE</body>'
+          'data:text/html,<meta charset="utf-8"><title>CactusCode Failed Capture Fixture</title><body>FAILED CAPTURE</body>'
         );
         disposable.showInactive();
         const listed = await command({ action: 'list_windows' }, sessionId);
-        const closedWindowId = windowIdByTitle(listed.text, 'Mixdog Failed Capture Fixture');
+        const closedWindowId = windowIdByTitle(listed.text, 'CactusCode Failed Capture Fixture');
         assert.ok(closedWindowId, listed.text);
         await command(
           {
@@ -569,16 +569,16 @@ export const recoveryScenarios: ScenarioGroup = {
         width: 320,
         height: 180,
         show: true,
-        title: 'Mixdog Closed Scope Fixture',
+        title: 'CactusCode Closed Scope Fixture',
       });
       windows.push(disposable);
       try {
         await disposable.loadURL(
-          'data:text/html,<meta charset="utf-8"><title>Mixdog Closed Scope Fixture</title><body>CLOSE SCOPE</body>'
+          'data:text/html,<meta charset="utf-8"><title>CactusCode Closed Scope Fixture</title><body>CLOSE SCOPE</body>'
         );
         disposable.showInactive();
         const listed = await command({ action: 'list_windows' }, sessionId);
-        const windowId = windowIdByTitle(listed.text, 'Mixdog Closed Scope Fixture');
+        const windowId = windowIdByTitle(listed.text, 'CactusCode Closed Scope Fixture');
         assert.ok(windowId, listed.text);
         await command(
           {
@@ -690,15 +690,15 @@ export const recoveryScenarios: ScenarioGroup = {
             width: 360,
             height: 220,
             show: true,
-            title: 'Mixdog Turn End Peer',
+            title: 'CactusCode Turn End Peer',
           });
           windows.push(peer);
-          await peer.loadURL('data:text/html,<title>Mixdog Turn End Peer</title><body>PEER</body>');
+          await peer.loadURL('data:text/html,<title>CactusCode Turn End Peer</title><body>PEER</body>');
           const listed = await eventually(
             async () => (await command({ action: 'list_windows' }, sessionB)).text,
-            (text) => Boolean(windowIdByTitle(text, 'Mixdog Turn End Peer'))
+            (text) => Boolean(windowIdByTitle(text, 'CactusCode Turn End Peer'))
           );
-          const peerWindowId = windowIdByTitle(listed, 'Mixdog Turn End Peer');
+          const peerWindowId = windowIdByTitle(listed, 'CactusCode Turn End Peer');
           assert.ok(peerWindowId, listed);
           // Both targets are observed first; the home window is settled right before the clicks.
           const captureOf = async (windowId: string, sessionId: string) =>

@@ -2,7 +2,7 @@
     "id": "7d3f8209-fd82-461a-a6b4-8a8852e51421",
     "task_name": "terminal-bench/db-wal-recovery",
     "trial_name": "db-wal-recovery__waSy8rj",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/db-wal-recovery__waSy8rj",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-cc-n8/2026-08-02__19-20-02/db-wal-recovery__waSy8rj",
     "task_id": {
         "org": "terminal-bench",
         "name": "db-wal-recovery",

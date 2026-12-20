@@ -32,7 +32,7 @@ function targeting(windows, installed = null) {
 test('an app label resolves when it names exactly one window', async () => {
   const { resolveAppWindowId } = targeting([
     windowRecord('hwnd:0x1', { app: 'notepad', title: 'report.txt' }),
-    windowRecord('hwnd:0x2', { app: 'chrome', title: 'Mixdog' }),
+    windowRecord('hwnd:0x2', { app: 'chrome', title: 'CactusCode' }),
   ]);
   assert.equal(await resolveAppWindowId({ app: 'Notepad' }), 'hwnd:0x1');
   // Title and class are searched only when no app name matches exactly.
@@ -131,7 +131,7 @@ test('app listing groups windows per process and puts the focused app first', as
   const { listComputerApps } = targeting([
     windowRecord('hwnd:0x1', { app: 'notepad', title: 'a.txt', minimized: true }),
     windowRecord('hwnd:0x2', { app: 'notepad', title: 'b.txt' }),
-    windowRecord('hwnd:0x3', { app: 'chrome', title: 'Mixdog', pid: 200, focused: true }),
+    windowRecord('hwnd:0x3', { app: 'chrome', title: 'CactusCode', pid: 200, focused: true }),
   ]);
   const { apps } = JSON.parse((await listComputerApps({})).text);
   assert.deepEqual(

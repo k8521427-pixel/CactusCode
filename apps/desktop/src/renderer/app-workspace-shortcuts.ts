@@ -78,7 +78,7 @@ function cycleTab(actionsRef: ActionsRef, offset: number, crossPaneBoundary = fa
 }
 function closeActiveTab() {
   // The workspace handles keyboard and pointer close through one path.
-  window.dispatchEvent(new window.CustomEvent('mixdog:close-active-tab'));
+  window.dispatchEvent(new window.CustomEvent('cactuscode:close-active-tab'));
 }
 
 /** The live workbench keymap table: both `resolveShortcut` and Settings read this list,
@@ -374,33 +374,33 @@ export function useWorkspaceShortcuts(actions: WorkspaceShortcutActions) {
       const offset = Number((event as CustomEvent).detail) || 1;
       cycleTab(actionsRef, offset);
     };
-    window.addEventListener('mixdog:cycle-tab', onCycle);
+    window.addEventListener('cactuscode:cycle-tab', onCycle);
     const onSwitcher = (event: Event) => {
       const offset = Number((event as CustomEvent).detail) || 1;
       actionsRef.current.openTabSwitcher(offset);
     };
-    window.addEventListener('mixdog:tab-switcher', onSwitcher);
+    window.addEventListener('cactuscode:tab-switcher', onSwitcher);
     const onNavigateHistory = (event: Event) => {
       const offset = Number((event as CustomEvent).detail) || -1;
       if (offset < 0) actionsRef.current.navigateBack();
       else actionsRef.current.navigateForward();
     };
-    window.addEventListener('mixdog:navigate-history', onNavigateHistory);
+    window.addEventListener('cactuscode:navigate-history', onNavigateHistory);
     // Electron's `app-command` misses presses over page content and cannot be cancelled.
     const onMouseNavigate = (event: globalThis.MouseEvent) => {
       if (event.button !== 3 && event.button !== 4) return;
       const target = event.target as Partial<Element> | null;
       if (target?.closest?.(OWN_HISTORY_SURFACES) || modalDialogPresented()) return;
       event.preventDefault();
-      window.dispatchEvent(new window.CustomEvent('mixdog:navigate-history', { detail: event.button === 3 ? -1 : 1 }));
+      window.dispatchEvent(new window.CustomEvent('cactuscode:navigate-history', { detail: event.button === 3 ? -1 : 1 }));
     };
     window.addEventListener('mouseup', onMouseNavigate, true);
     return () => {
       window.removeEventListener('mouseup', onMouseNavigate, true);
       window.removeEventListener('keydown', onShortcutCapture, true);
-      window.removeEventListener('mixdog:cycle-tab', onCycle);
-      window.removeEventListener('mixdog:tab-switcher', onSwitcher);
-      window.removeEventListener('mixdog:navigate-history', onNavigateHistory);
+      window.removeEventListener('cactuscode:cycle-tab', onCycle);
+      window.removeEventListener('cactuscode:tab-switcher', onSwitcher);
+      window.removeEventListener('cactuscode:navigate-history', onNavigateHistory);
     };
   }, []);
 }

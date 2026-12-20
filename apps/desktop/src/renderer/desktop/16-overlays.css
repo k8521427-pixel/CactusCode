@@ -125,7 +125,7 @@
   gap: 6px;
   padding: 0 3px 0 8px;
 }
-html[data-mixdog-mobile-tabs] .reply-selection-menu > button {
+html[data-cactuscode-mobile-tabs] .reply-selection-menu > button {
   height: 34px;
   padding: 0 12px;
 }
@@ -178,7 +178,7 @@ html[data-mixdog-mobile-tabs] .reply-selection-menu > button {
   animation: mx-toast-in var(--mx-motion-chrome);
 }
 /* The phone lane spans the screen (measureToastLane), and its toasts fill it. */
-html[data-mixdog-mobile-tabs] .mx-toast-region > .mx-toast {
+html[data-cactuscode-mobile-tabs] .mx-toast-region > .mx-toast {
   width: auto;
 }
 /* A remote device is waiting for approval while Settings → Connection is
@@ -235,13 +235,13 @@ html[data-mixdog-mobile-tabs] .mx-toast-region > .mx-toast {
   background: var(--mx-hover);
 }
 /* Phones: hang from the tab strip like the app-update banner. */
-html[data-mixdog-mobile-tabs] .remote-claim-notice {
+html[data-cactuscode-mobile-tabs] .remote-claim-notice {
   top: calc(max(8px, env(safe-area-inset-top, 0px)) + 60px);
   left: calc(12px + env(safe-area-inset-left, 0px));
   right: calc(12px + env(safe-area-inset-right, 0px));
   max-width: none;
 }
-html[data-mixdog-mobile-tabs] .remote-claim-notice button {
+html[data-cactuscode-mobile-tabs] .remote-claim-notice button {
   min-height: var(--mx-touch, 44px);
 }
 @keyframes mx-toast-in {
@@ -304,7 +304,7 @@ html[data-mixdog-mobile-tabs] .remote-claim-notice button {
   flex: none;
   align-self: center;
 }
-html[data-mixdog-mobile-tabs] .mx-toast-action {
+html[data-cactuscode-mobile-tabs] .mx-toast-action {
   min-height: var(--mx-touch, 44px);
 }
 

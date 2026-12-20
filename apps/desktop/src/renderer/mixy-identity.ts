@@ -136,7 +136,7 @@ export function useMixyDialogOpen(): boolean {
 }
 
 /** Window event: show the Agents view (where the representative bot is made). */
-export const OPEN_AGENTS_VIEW_EVENT = 'mixdog:open-agents-view';
+export const OPEN_AGENTS_VIEW_EVENT = 'cactuscode:open-agents-view';
 
 // The automation picker (a routine view with no bot) asks the Agents pane to
 // open the dialog; a pane not mounted yet takes the request on mount.

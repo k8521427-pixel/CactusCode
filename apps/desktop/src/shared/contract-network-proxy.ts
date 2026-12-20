@@ -1,4 +1,4 @@
-// Settings → System → Network proxy: how Mixdog reaches AI services. The
+// Settings → System → Network proxy: how CactusCode reaches AI services. The
 // setting lives in the PC's runtime config; every surface (this window, a
 // paired phone) reads and edits it through these capabilities.
 

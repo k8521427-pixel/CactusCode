@@ -18,7 +18,7 @@ test('only the external graph program is staged; patch and spawn are core librar
   const staged = await stageNativeTools({ root, platform: 'linux', arch: 'arm64', download: fakeDownload });
   assert.deepEqual(
     staged.map((file) => file.slice(root.length + 1).replaceAll('\\', '/')),
-    ['native-tools/mixdog-graph']
+    ['native-tools/cactuscode-graph']
   );
   assert.equal(await readFile(staged[0], 'utf8'), 'graph for linux-arm64');
   if (process.platform !== 'win32') assert.equal((await stat(staged[0])).mode & 0o777, 0o755);

@@ -49,7 +49,7 @@ async function mount(t, sessions, pool) {
   });
   const { window } = dom;
   window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listAgentPool: async () => pool,
     subscribeAgentPool: () => () => {},
     invokeCapability: async ({ capability }) => {

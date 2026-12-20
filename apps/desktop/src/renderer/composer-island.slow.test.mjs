@@ -48,7 +48,7 @@ function mount(t) {
   // The island lists agents from the same pool feed as the Agents window: the core's `agentPool` section.
   const pushes = new Set();
   let poolEntry = { section: 'agentPool', key: null, revision: 1, value: [] };
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     sections: {
       core: async () => false,
       snapshot: async () => ({ status: 'ready', entries: [poolEntry] }),
@@ -590,11 +590,11 @@ test('a shell whose termination is unconfirmed reads so and is released only aft
   const { root, document, window } = mount(t);
   const releases = [];
   const stops = [];
-  window.mixdogDesktop.releaseShellJob = async (...args) => {
+  window.cactuscodeDesktop.releaseShellJob = async (...args) => {
     releases.push(args);
     return { released: true };
   };
-  window.mixdogDesktop.stopShellJob = async (...args) => {
+  window.cactuscodeDesktop.stopShellJob = async (...args) => {
     stops.push(args);
     return { stopped: true };
   };
@@ -641,7 +641,7 @@ test('Stop calls stopShellJob once; a refused stop keeps the row running with a 
   const { root, document, window } = mount(t);
   const calls = [];
   let result = { stopped: false, error: 'busy' };
-  window.mixdogDesktop.stopShellJob = async (...args) => {
+  window.cactuscodeDesktop.stopShellJob = async (...args) => {
     calls.push(args);
     return result;
   };
@@ -687,7 +687,7 @@ test('Stop calls stopShellJob once; a refused stop keeps the row running with a 
 test('a stop the runtime could not confirm shows the unconfirmed state at once, not a failure', async (t) => {
   const { root, document, window } = mount(t);
   const calls = [];
-  window.mixdogDesktop.stopShellJob = async (...args) => {
+  window.cactuscodeDesktop.stopShellJob = async (...args) => {
     calls.push(args);
     return { stopped: false, unconfirmed: true, error: 'cancellation not confirmed: j1' };
   };
@@ -714,11 +714,11 @@ test('a stop that ends termination-unconfirmed offers release, and the release w
   const { root, document, window } = mount(t);
   const stops = [];
   const releases = [];
-  window.mixdogDesktop.stopShellJob = async (...args) => {
+  window.cactuscodeDesktop.stopShellJob = async (...args) => {
     stops.push(args);
     return { stopped: true };
   };
-  window.mixdogDesktop.releaseShellJob = async (...args) => {
+  window.cactuscodeDesktop.releaseShellJob = async (...args) => {
     releases.push(args);
     return { released: true };
   };
@@ -752,11 +752,11 @@ test('a shell whose termination is unconfirmed offers Stop beside Release anyway
   const stops = [];
   const releases = [];
   let stopResult = { stopped: false, unconfirmed: true };
-  window.mixdogDesktop.stopShellJob = async (...args) => {
+  window.cactuscodeDesktop.stopShellJob = async (...args) => {
     stops.push(args);
     return stopResult;
   };
-  window.mixdogDesktop.releaseShellJob = async (...args) => {
+  window.cactuscodeDesktop.releaseShellJob = async (...args) => {
     releases.push(args);
     return { released: true };
   };
@@ -937,7 +937,7 @@ async function usagePanel(t, answer) {
   const read = new Promise((resolve) => {
     onRead = resolve;
   });
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     if (request.capability !== 'getSessionUsage') return { value: null };
     reads.push(request);
     onRead?.();
@@ -1074,7 +1074,7 @@ test('while getSessionUsage is pending the foot is empty; the answer adds the us
   const done = new Promise((resolve) => {
     answered = resolve;
   });
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     if (request.capability !== 'getSessionUsage') return { value: null };
     asked();
     await gate;
@@ -1116,7 +1116,7 @@ test('an open agents panel reads when the ledger records a response for the Lead
   const ledger = { agentTokens: 100_000, unmeasured: 0 };
   const reads = [];
   const gates = [];
-  window.mixdogDesktop.invokeCapability = (request) => {
+  window.cactuscodeDesktop.invokeCapability = (request) => {
     if (request.capability !== 'getSessionUsage') return Promise.resolve({ value: null });
     reads.push(request);
     return new Promise((resolve) =>
@@ -1657,7 +1657,7 @@ function islandPage(t) {
         import { flushSync } from 'react-dom';
         import { createRoot } from 'react-dom/client';
         import { ComposerIsland } from './ComposerIsland.tsx';
-        window.mixdogDesktop = { sections: { core: async () => false, snapshot: async () => ({ status: 'ready', entries: [{ section: 'agentPool', key: null, revision: 1, value: [] }] }), subscribe: () => () => {} } };
+        window.cactuscodeDesktop = { sections: { core: async () => false, snapshot: async () => ({ status: 'ready', entries: [{ section: 'agentPool', key: null, revision: 1, value: [] }] }), subscribe: () => () => {} } };
         const root = createRoot(document.getElementById('root'));
         // Keyed by session like ComposerDock: a switch remounts the island.
         window.__render = (session, { approval = false, segment = false } = {}) =>
@@ -1710,7 +1710,7 @@ function crowdedIslandPage(t) {
           status: index < 2 ? 'running' : 'done',
           startedAt: Date.now() - 5000,
         }));
-        window.mixdogDesktop = { sections: { core: async () => false, snapshot: async () => ({ status: 'ready', entries: [{ section: 'agentPool', key: null, revision: 1, value: rows }] }), subscribe: () => () => {} } };
+        window.cactuscodeDesktop = { sections: { core: async () => false, snapshot: async () => ({ status: 'ready', entries: [{ section: 'agentPool', key: null, revision: 1, value: rows }] }), subscribe: () => () => {} } };
         const root = createRoot(document.getElementById('root'));
         const h = React.createElement;
         window.__render = () =>
@@ -1740,7 +1740,7 @@ for (const width of [900, 412, 360, 300]) {
   test(`a crowded island fits its room and never clips at ${width}px`, async (t) => {
     const page = await crowdedIslandPage(t);
     await page.setViewport({ width, height: 800 });
-    if (width < 500) await page.evaluate(() => document.documentElement.setAttribute('data-mixdog-mobile-tabs', ''));
+    if (width < 500) await page.evaluate(() => document.documentElement.setAttribute('data-cactuscode-mobile-tabs', ''));
     // The island is measured at small type first (a web font still loading, a
     // fallback face), then the real type lands with no content or room change.
     await page.addStyleTag({ content: '.composer-island, .composer-island * { font-size: 3px !important; }' });
@@ -1780,7 +1780,7 @@ test("the overlay bot pinned above the message box takes its width from the isla
         import { createRoot } from 'react-dom/client';
         import { ComposerIsland, IslandSegLabel } from './ComposerIsland.tsx';
         import { setPetIslandReserve } from './composer-island-state.ts';
-        window.mixdogDesktop = { sections: { core: async () => false, snapshot: async () => ({ status: 'ready', entries: [{ section: 'agentPool', key: null, revision: 1, value: [] }] }), subscribe: () => () => {} } };
+        window.cactuscodeDesktop = { sections: { core: async () => false, snapshot: async () => ({ status: 'ready', entries: [{ section: 'agentPool', key: null, revision: 1, value: [] }] }), subscribe: () => () => {} } };
         const region = document.getElementById('root');
         const elsewhere = document.body.appendChild(document.createElement('div'));
         window.__reserve = (width, here = true) => setPetIslandReserve(here ? region : elsewhere, width);
@@ -1853,7 +1853,7 @@ test('labels that change beside an open side panel still give way under the pinn
         import { createRoot } from 'react-dom/client';
         import { ComposerIsland, IslandSegLabel } from './ComposerIsland.tsx';
         import { setPetIslandReserve } from './composer-island-state.ts';
-        window.mixdogDesktop = { sections: { core: async () => false, snapshot: async () => ({ status: 'ready', entries: [{ section: 'agentPool', key: null, revision: 1, value: [] }] }), subscribe: () => () => {} } };
+        window.cactuscodeDesktop = { sections: { core: async () => false, snapshot: async () => ({ status: 'ready', entries: [{ section: 'agentPool', key: null, revision: 1, value: [] }] }), subscribe: () => () => {} } };
         const region = document.getElementById('root');
         window.__reserve = (width) => setPetIslandReserve(region, width);
         const h = React.createElement;
@@ -1928,7 +1928,7 @@ function dockPage(t) {
         import { flushSync } from 'react-dom';
         import { createRoot } from 'react-dom/client';
         import { ComposerDock } from './ComposerDock.tsx';
-        window.mixdogDesktop = new Proxy({
+        window.cactuscodeDesktop = new Proxy({
           sections: { core: async () => false, snapshot: async () => ({ status: 'ready', entries: [] }), subscribe: () => () => {} },
         }, {
           get: (target, name) => (name in target ? target[name] : String(name).startsWith('subscribe') ? () => () => {} : async () => []),
@@ -2046,7 +2046,7 @@ for (const { size, viewport, mobile, rest } of [
   test(`a draft’s first submit swaps context bar for island without changing the dock height (${size})`, async (t) => {
     const page = await dockPage(t);
     await page.setViewport(viewport);
-    if (mobile) await page.evaluate(() => document.documentElement.setAttribute('data-mixdog-mobile-tabs', ''));
+    if (mobile) await page.evaluate(() => document.documentElement.setAttribute('data-cactuscode-mobile-tabs', ''));
     await assertDraftSwapKeepsDockHeight(page, rest);
   });
 }
@@ -2200,10 +2200,10 @@ test('the shared poll runs once for all subscribers, pauses while hidden and ref
 
 async function mountFilesMenu(t) {
   const { root, document, window } = mount(t);
-  window.mixdogDesktop.setTitleBarDimmed = () => {};
+  window.cactuscodeDesktop.setTitleBarDimmed = () => {};
   await import('./TurnReview');
   const state = { calls: [], cleared: false, refuse: '', opened: 0 };
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     state.calls.push(request);
     if (request.capability === 'clearSessionChangeHistory') {
       if (state.refuse) throw new Error(state.refuse);
@@ -2389,15 +2389,15 @@ test("confirming Delete history clears this session's history and the segment le
 test('a Git root picks its Changes source in the files menu; an empty source keeps the open menu', async (t) => {
   const { root, document, window } = mount(t);
   await import('./TurnReview');
-  window.localStorage.removeItem('mixdog.session-changes-source.v1');
-  window.mixdogDesktop.gitStatus = async () => ({ repository: true, root: 'C:/git-files', files: [] });
-  window.mixdogDesktop.gitReview = async () => ({
+  window.localStorage.removeItem('cactuscode.session-changes-source.v1');
+  window.cactuscodeDesktop.gitStatus = async () => ({ repository: true, root: 'C:/git-files', files: [] });
+  window.cactuscodeDesktop.gitReview = async () => ({
     repository: true,
     root: 'C:/git-files',
     base: 'HEAD',
     files: [{ path: 'left-over.ts', status: 'M', additions: 4, deletions: 1, untracked: false }],
   });
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     if (request.capability === 'getTurnReviewDiff') {
       return { value: { supported: true, authoritative: true, files: [], patch: '', historyTurns: 1 } };
     }
@@ -2466,7 +2466,7 @@ test('a Git root picks its Changes source in the files menu; an empty source kee
   assert.ok(panel(), 'the files menu stays open');
 
   await pick('Current session');
-  assert.equal(window.localStorage.getItem('mixdog.session-changes-source.v1'), 'session');
+  assert.equal(window.localStorage.getItem('cactuscode.session-changes-source.v1'), 'session');
   assert.ok(panel(), 'an empty source keeps the open menu');
   assert.equal(sourceName(), 'Current session');
   assert.equal(panel().querySelector('.turn-review-files-empty').textContent, 'No changes from this session.');
@@ -2486,7 +2486,7 @@ test('a Git root picks its Changes source in the files menu; an empty source kee
   await act(async () => panel().querySelector('.composer-island-close').click());
   await flush();
   assert.equal(segment(), null);
-  window.localStorage.removeItem('mixdog.session-changes-source.v1');
+  window.localStorage.removeItem('cactuscode.session-changes-source.v1');
 });
 
 const worktreeWorkspace = (overrides = {}) => ({
@@ -2494,7 +2494,7 @@ const worktreeWorkspace = (overrides = {}) => ({
   repoCommonDir: '/repo/.git',
   cwd: '/data/worktrees/fix-login',
   worktreeId: 'wt-1',
-  branch: 'mixdog/fix-login',
+  branch: 'cactuscode/fix-login',
   baseCommit: 'abc123',
   mergeTarget: 'main',
   revision: 4,
@@ -2517,17 +2517,17 @@ const projectMenu = () => ({
 });
 const worktreeMenu = () => ({
   workspace: worktreeWorkspace(),
-  branches: [islandBranch('main', true), islandBranch('mixdog/fix-login')],
+  branches: [islandBranch('main', true), islandBranch('cactuscode/fix-login')],
   occupancy: [
     { branch: 'main', kind: 'current' },
-    { branch: 'mixdog/fix-login', kind: 'session', sessionId: 'island-session' },
+    { branch: 'cactuscode/fix-login', kind: 'session', sessionId: 'island-session' },
   ],
   retainedWorktree: null,
 });
 
 test('the branch segment shows for every git session: branch, detached commit, worktree', async (t) => {
   const { root, document, window } = mount(t);
-  window.mixdogDesktop.gitStatus = async () => ({ branch: 'HEAD (0123abcd)', detached: true });
+  window.cactuscodeDesktop.gitStatus = async () => ({ branch: 'HEAD (0123abcd)', detached: true });
   const segment = () => document.querySelector('.composer-island-seg-branch');
   const render = (workspace) =>
     act(async () => root.render(React.createElement(ComposerDock, dockProps({ workspace }))));
@@ -2549,8 +2549,8 @@ test('the branch segment shows for every git session: branch, detached commit, w
   await render(worktreeWorkspace());
   assert.ok(segment().classList.contains('composer-island-seg-worktree'));
   assert.ok(segment().querySelector('svg.lucide-git-fork'));
-  assert.equal(segment().querySelector('.composer-island-seg-prefix').textContent, 'mixdog/');
-  assert.equal(segment().querySelector('.composer-island-seg-text').textContent, 'mixdog/fix-login');
+  assert.equal(segment().querySelector('.composer-island-seg-prefix').textContent, 'cactuscode/');
+  assert.equal(segment().querySelector('.composer-island-seg-text').textContent, 'cactuscode/fix-login');
   assert.equal(segment().querySelector('.composer-island-seg-sub').textContent, 'main');
   assert.equal(segment().getAttribute('aria-expanded'), 'false');
   // A worktree folder that went missing names itself instead.
@@ -2563,14 +2563,14 @@ test('the branch segment shows for every git session: branch, detached commit, w
   await render(worktreeWorkspace());
   await act(async () => root.render(null));
   await render(null);
-  assert.equal(segment().querySelector('.composer-island-seg-text').textContent, 'mixdog/fix-login');
+  assert.equal(segment().querySelector('.composer-island-seg-text').textContent, 'cactuscode/fix-login');
   assert.equal(segment().querySelector('.composer-island-seg-sub').textContent, 'main');
   await act(async () => root.render(null));
   _runIdleReclaimForTest();
   await render(null);
   assert.equal(segment(), null, 'an idle window drops the old fallback until live data returns');
   await render(worktreeWorkspace());
-  assert.equal(segment().querySelector('.composer-island-seg-text').textContent, 'mixdog/fix-login');
+  assert.equal(segment().querySelector('.composer-island-seg-text').textContent, 'cactuscode/fix-login');
 });
 
 async function mountWorktreeMerge(t, reply) {
@@ -2579,7 +2579,7 @@ async function mountWorktreeMerge(t, reply) {
   const { root, document, window } = mount(t);
   const calls = [];
   const state = { reply };
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     if (request.capability === 'getBranchMenu') return { value: worktreeMenu() };
     // The git action's change read is not a worktree call.
     if (request.capability === 'getSessionReviewDiff') return { value: null };
@@ -2652,7 +2652,7 @@ test('the worktree menu is an island tab with search, branches and the Merge and
       Boolean(row.querySelector('.branch-menu-check')),
     ]),
     [
-      ['mixdog/fix-login', '', true],
+      ['cactuscode/fix-login', '', true],
       ['main', '', false],
     ]
   );
@@ -2666,7 +2666,7 @@ test('Merge asks in the confirm popup before running; a conflicting preflight na
   await act(async () => item('merge').click());
   assert.equal(menu(), null);
   assert.equal(calls.length, 0);
-  assert.equal(popup().querySelector('h3').textContent, 'Merge mixdog/fix-login into main?');
+  assert.equal(popup().querySelector('h3').textContent, 'Merge cactuscode/fix-login into main?');
   assert.deepEqual(
     footer().map((node) => node.textContent),
     ['Cancel', 'Merge']
@@ -2694,7 +2694,7 @@ test('a clean merge flashes the result on the island', async (t) => {
   const { popup, flash, runMerge } = await mountWorktreeMerge(t, { merged: true, target: 'main', commit: 'def456' });
   await runMerge();
   assert.equal(popup(), null);
-  assert.equal(flash().textContent, 'Merged mixdog/fix-login into main');
+  assert.equal(flash().textContent, 'Merged cactuscode/fix-login into main');
 });
 
 test('a refused cleanup keeps the worktree but the merge still reads as done', async (t) => {
@@ -2706,7 +2706,7 @@ test('a refused cleanup keeps the worktree but the merge still reads as done', a
   });
   await runMerge();
   assert.equal(popup(), null, 'never "Couldn\'t merge"');
-  assert.equal(flash().textContent, 'Merged mixdog/fix-login into main; the worktree was kept');
+  assert.equal(flash().textContent, 'Merged cactuscode/fix-login into main; the worktree was kept');
 });
 
 test('the merge notice belongs to the merging session: another session never shows it and a return after expiry does not replay it', async (t) => {
@@ -2723,7 +2723,7 @@ test('the merge notice belongs to the merging session: another session never sho
 test('removing the worktree asks in a danger popup and a refusal shows in a popup', async (t) => {
   const { root, document, window } = mount(t);
   const calls = [];
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     if (request.capability === 'getBranchMenu') return { value: worktreeMenu() };
     // The git action's change read is not a worktree call.
     if (request.capability === 'getSessionReviewDiff') return { value: null };
@@ -2768,7 +2768,7 @@ test('a worktree on an existing branch (no merge target of its own) merges into 
     branch: 'dev',
     mergeTarget: null,
   });
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     if (request.capability === 'getBranchMenu') {
       return {
         value: {
@@ -2815,7 +2815,7 @@ test('a merge whose route changes mid-flight still flashes on the merging sessio
   t.mock.timers.enable({ apis: ['setTimeout', 'Date'], now: 5_000_000 });
   const { root, document, window } = mount(t);
   let release = () => {};
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     if (request.capability === 'getBranchMenu') return { value: worktreeMenu() };
     if (request.capability !== 'mergeWorkspace') return { value: null };
     // Gate the merge: it settles only when the test says so.
@@ -2838,7 +2838,7 @@ test('a merge whose route changes mid-flight still flashes on the merging sessio
   await render({ reviewSessionId: 'island-session-route-2' });
   await act(async () => release());
   await act(async () => t.mock.timers.tick(0));
-  assert.equal(flash()?.textContent, 'Merged mixdog/fix-login into main');
+  assert.equal(flash()?.textContent, 'Merged cactuscode/fix-login into main');
   // Another session never shows it, and after it expired a return does not replay it.
   await render({ sessionId: 'other-session', reviewSessionId: 'other-session' });
   assert.equal(flash(), null);
@@ -2849,7 +2849,7 @@ test('a merge whose route changes mid-flight still flashes on the merging sessio
 
 test('the uncommitted-files choice closes the island branch menu; Cancel leaves it closed', async (t) => {
   const { root, document, window } = mount(t);
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     if (request.capability === 'getBranchMenu') return { value: projectMenu() };
     throw new Error('WORKTREE_DIRTY_CHOICE: dirty\n[worktree-details] {"count":2,"paths":["a.ts","b.ts"]}');
   };
@@ -2871,7 +2871,7 @@ test('the uncommitted-files choice closes the island branch menu; Cancel leaves 
 test('the branch segment keeps the last branch while a refused move re-reads the workspace', async (t) => {
   const { root, document, window } = mount(t);
   let menuRead = 0;
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     if (request.capability === 'getBranchMenu') {
       menuRead += 1;
       // The first read names the branch; later reads fail mid-transition.
@@ -2913,7 +2913,7 @@ test('the branch segment keeps the last branch while a refused move re-reads the
 test('on main the segment opens the New Task branch menu; Worktree provisions now', async (t) => {
   const { root, document, window } = mount(t);
   const calls = [];
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     calls.push(request);
     if (request.capability === 'getBranchMenu') return { value: projectMenu() };
     return { value: { revision: 5, workspace: worktreeWorkspace({ revision: 5 }) } };
@@ -2966,7 +2966,7 @@ function mountBranchLock(t) {
   const mounted = mount(t);
   const { root, document, window } = mounted;
   const calls = [];
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     calls.push(request);
     return { value: projectMenu() };
   };
@@ -3045,7 +3045,7 @@ test('the branch segment paints at once from the last known workspace when a ses
   const { root, document, window } = mount(t);
   const gate = Promise.withResolvers();
   let gated = false;
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     if (request.capability !== 'getBranchMenu') return { value: null };
     if (gated) await gate.promise;
     return { value: projectMenu() };
@@ -3076,7 +3076,7 @@ test('the branch menu opens with its cached list and a fresh list updates in pla
     branches: [islandBranch('aaa-new'), ...projectMenu().branches],
     occupancy: [...projectMenu().occupancy, { branch: 'aaa-new', kind: 'free' }],
   });
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     if (request.capability !== 'getBranchMenu') return { value: null };
     if (gate) await gate.promise;
     return { value: gate ? fresh() : projectMenu() };
@@ -3107,7 +3107,7 @@ test('the branch menu opens with its cached list and a fresh list updates in pla
 test('without a cached list the branch menu shows a loading line until the first list arrives', async (t) => {
   const { root, document, window } = mount(t);
   const gate = Promise.withResolvers();
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     if (request.capability !== 'getBranchMenu') return { value: null };
     await gate.promise;
     return { value: projectMenu() };
@@ -3126,7 +3126,7 @@ test('without a cached list the branch menu shows a loading line until the first
 test('a chosen branch shows a spinner on its row and a pending mark on the segment until a refusal arrives', async (t) => {
   const { root, document, window } = mount(t);
   const gate = Promise.withResolvers();
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     if (request.capability === 'getBranchMenu') return { value: projectMenu() };
     await gate.promise;
     throw new Error(
@@ -3159,7 +3159,7 @@ test('a chosen branch shows a spinner on its row and a pending mark on the segme
 test('moving into a worktree with carried changes shows a pending line on the segment until it settles', async (t) => {
   const { root, document, window } = mount(t);
   const gate = Promise.withResolvers();
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     if (request.capability === 'getBranchMenu') return { value: projectMenu() };
     if (!request.args[0].carryChanges) {
       throw new Error('WORKTREE_DIRTY_CHOICE: dirty\n[worktree-details] {"count":2,"paths":["a.ts","b.ts"]}');
@@ -3232,7 +3232,7 @@ test('a shell whose finished record never comes leaves the segment after the gra
 async function mountBranchTab(t) {
   const { root, document, window } = mount(t);
   const calls = [];
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     calls.push(request);
     if (request.capability === 'getBranchMenu') return { value: projectMenu() };
     return { value: { revision: 5, workspace: projectWorkspace({ branch: 'pr-67', revision: 5 }) } };
@@ -3332,7 +3332,7 @@ test('an in-use branch row sits under Worktrees, names its holder even before it
     branches: [...base.branches, { name: 'held', remote: false }],
     occupancy: [...base.occupancy, { branch: 'held', kind: 'session', sessionId: 'holder-1' }],
   };
-  window.mixdogDesktop.invokeCapability = async (request) => ({
+  window.cactuscodeDesktop.invokeCapability = async (request) => ({
     value: request.capability === 'getBranchMenu' ? menuWithHolder : null,
   });
   await act(async () => root.render(React.createElement(ComposerDock, dockProps({ workspace: worktreeWorkspace() }))));
@@ -3349,7 +3349,7 @@ test('an in-use branch row sits under Worktrees, names its holder even before it
 test('first frame: a snapshot workspace paints the branch segment at once and the menu is not read until used', async (t) => {
   const { root, document, window } = mount(t);
   const reads = [];
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     if (request.capability === 'getBranchMenu') reads.push(request.capability);
     return new Promise(() => {});
   };
@@ -3364,7 +3364,7 @@ test('first frame: a snapshot workspace paints the branch segment at once and th
 test('a turn transition re-reads the menu while the tab is open, and not while it is closed', async (t) => {
   const { root, document, window } = mount(t);
   let reads = 0;
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     if (request.capability !== 'getBranchMenu') return { value: null };
     reads += 1;
     return { value: projectMenu() };
@@ -3394,7 +3394,7 @@ test('the branch list is ready before the tab opens: its rows render in the firs
   const { root, document, window } = mount(t);
   let reads = 0;
   let gate = null;
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     if (request.capability !== 'getBranchMenu') return { value: null };
     reads += 1;
     if (gate) await gate.promise;
@@ -3437,7 +3437,7 @@ test('the branch list is ready before the tab opens: its rows render in the firs
 test('a stub snapshot workspace falls back to the menu read, which also brings the segment', async (t) => {
   const { root, document, window } = mount(t);
   let reads = 0;
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     if (request.capability !== 'getBranchMenu') return { value: null };
     reads += 1;
     return { value: projectMenu() };
@@ -3453,7 +3453,7 @@ test('a failed read keeps the last good menu and is retried with backoff', async
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const { root, document, window } = mount(t);
   let reads = 0;
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     if (request.capability !== 'getBranchMenu') return { value: null };
     reads += 1;
     if (reads === 2) throw new Error('WORKTREE_BUSY_JOBS: busy');
@@ -3511,7 +3511,7 @@ async function gitDock(t, { cwd, files = [], ahead = 0, repository = true, pool 
   const mounted = mount(t);
   const { root, window, publishPool } = mounted;
   await import('./TurnReview');
-  window.localStorage.removeItem('mixdog.session-changes-source.v1');
+  window.localStorage.removeItem('cactuscode.session-changes-source.v1');
   const status = {
     repository,
     root: cwd,
@@ -3527,18 +3527,18 @@ async function gitDock(t, { cwd, files = [], ahead = 0, repository = true, pool 
     files: files.map((path) => ({ path, status: 'M', additions: 1, deletions: 0 })),
   };
   const sent = [];
-  window.mixdogDesktop.gitStatus = async () => status;
-  window.mixdogDesktop.gitReview = async () => ({
+  window.cactuscodeDesktop.gitStatus = async () => status;
+  window.cactuscodeDesktop.gitReview = async () => ({
     repository,
     root: cwd,
     base: 'HEAD',
     files: files.map((path) => ({ path, status: 'M', additions: 1, deletions: 0, untracked: false })),
   });
-  window.mixdogDesktop.submitToSession = async (sessionId, _content, options) => {
+  window.cactuscodeDesktop.submitToSession = async (sessionId, _content, options) => {
     sent.push({ sessionId, action: parseIslandGitRequestText(options.displayText)?.action });
     return true;
   };
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     if (request.capability === 'getBranchMenu')
       return { value: { ...projectMenu(), workspace: projectWorkspace({ cwd }) } };
     if (request.capability === 'getTurnReviewDiff') {
@@ -3721,19 +3721,19 @@ test('the worktree menu prefetches Changes on open and on pressing or focusing V
           };
         });
   // Opening and pressing fail; focusing succeeds: three signals, three reads.
-  window.mixdogDesktop.gitReview = async () => ({
+  window.cactuscodeDesktop.gitReview = async () => ({
     repository: true,
     root: cwd,
     base: 'HEAD',
     files: [{ path: 'a.ts', status: 'M', additions: 1, deletions: 1, untracked: false }],
   });
-  window.mixdogDesktop.gitReviewDiffs = async (_cwd, requested) => {
+  window.cactuscodeDesktop.gitReviewDiffs = async (_cwd, requested) => {
     batches += 1;
     onBatch?.();
     if (batches <= 2) throw new Error('read failed');
     return { patches: requested.map(({ path }) => ({ path, patch: `@@ -1 +1 @@\n-a\n+b\n` })), omitted: [] };
   };
-  window.mixdogDesktop.invokeCapability = async (request) => {
+  window.cactuscodeDesktop.invokeCapability = async (request) => {
     if (request.capability === 'getBranchMenu') return { value: worktreeMenu() };
     return { value: null };
   };
@@ -3769,7 +3769,7 @@ test('the worktree menu prefetches Changes on open and on pressing or focusing V
   await act(async () => viewChanges().focus());
   await flush(3);
   assert.equal(batches, 3, 'focusing View changes asks again');
-  window.localStorage.removeItem('mixdog.session-changes-source.v1');
+  window.localStorage.removeItem('cactuscode.session-changes-source.v1');
 });
 
 function petSwitchPage(t) {
@@ -3799,7 +3799,7 @@ function petSwitchPage(t) {
         const loop = () => { window.__tick += 1; requestAnimationFrame(loop); };
         requestAnimationFrame(loop);
         const rec = (kind) => (value) => window.__sent.push({ kind, tick: window.__tick, t: Math.round(performance.now()), value: JSON.parse(JSON.stringify(value)) });
-        window.mixdogDesktop = new Proxy({
+        window.cactuscodeDesktop = new Proxy({
           sections: { core: async () => false, snapshot: async () => ({ status: 'ready', entries: [{ section: 'agentPool', key: null, revision: 1, value: rows }] }), subscribe: () => () => {} },
           gitStatus: async (cwd) => status(cwd),
           gitReview: async (cwd) => ({ repository: true, root: cwd, base: 'HEAD', files: status(cwd).files.map((f) => ({ ...f, untracked: false })) }),
@@ -3935,7 +3935,7 @@ function fitStabilityPage(t) {
         import { flushSync } from 'react-dom';
         import { createRoot } from 'react-dom/client';
         import { ComposerIsland, IslandSegLabel } from './ComposerIsland.tsx';
-        window.mixdogDesktop = { sections: { core: async () => false, snapshot: async () => ({ status: 'ready', entries: [{ section: 'agentPool', key: null, revision: 1, value: [] }] }), subscribe: () => () => {} } };
+        window.cactuscodeDesktop = { sections: { core: async () => false, snapshot: async () => ({ status: 'ready', entries: [{ section: 'agentPool', key: null, revision: 1, value: [] }] }), subscribe: () => () => {} } };
         const root = createRoot(document.getElementById('root'));
         const h = React.createElement;
         window.__render = (count) =>
@@ -4018,7 +4018,7 @@ function fullPillPage({ dock = false, t } = {}) {
           tag: 'agent-' + index, agent: 'worker', ownerSessionId: 'full',
           stage: index < 2 ? 'running' : 'done', status: index < 2 ? 'running' : 'done', startedAt: Date.now() - 5000,
         }));
-        window.mixdogDesktop = new Proxy({
+        window.cactuscodeDesktop = new Proxy({
           sections: { core: async () => false, snapshot: async () => ({ status: 'ready', entries: [{ section: 'agentPool', key: null, revision: 1, value: rows }] }), subscribe: () => () => {} },
         }, { get: (target, name) => (name in target ? target[name] : String(name).startsWith('subscribe') ? () => () => {} : async () => []) });
         window.__shells = (count) => defaultSessionLaneStore.apply({ sessionId: 'full', snapshot: { sessionId: 'full', shellJobs: { count,
@@ -4532,9 +4532,9 @@ test('an opened panel is as wide as the pill at rest, between its floor and the 
   assert.equal(narrow.opened, 440, "never narrower than every panel's content needs");
   assert.equal(narrow.grown.width, narrow.opened);
   // A phone held sideways or a tablet on the mobile layout.
-  await page.evaluate(() => document.documentElement.setAttribute('data-mixdog-mobile-tabs', ''));
+  await page.evaluate(() => document.documentElement.setAttribute('data-cactuscode-mobile-tabs', ''));
   const mobile = await open(1200, true);
-  await page.evaluate(() => document.documentElement.removeAttribute('data-mixdog-mobile-tabs'));
+  await page.evaluate(() => document.documentElement.removeAttribute('data-cactuscode-mobile-tabs'));
   assert.equal(mobile.opened, 560, 'the mobile layout keeps its panel width');
 });
 
@@ -4547,11 +4547,11 @@ function shellPanelPage(t) {
         import { createRoot } from 'react-dom/client';
         import { ComposerIsland } from './ComposerIsland.tsx';
         import { defaultSessionLaneStore } from './session-lane-store.ts';
-        window.mixdogDesktop = new Proxy({
+        window.cactuscodeDesktop = new Proxy({
           sections: { core: async () => false, snapshot: async () => ({ status: 'ready', entries: [{ section: 'agentPool', key: null, revision: 1, value: [] }] }), subscribe: () => () => {} },
         }, { get: (target, name) => (name in target ? target[name] : String(name).startsWith('subscribe') ? () => () => {} : async () => []) });
         defaultSessionLaneStore.apply({ sessionId: 'sh', snapshot: { sessionId: 'sh', shellJobs: { count: 1, jobs: [
-          { taskId: 'job-1', command: 'gh run watch 45497374141 --repo mixdog/mixdog --exit-status', startedAt: Date.now() - 436000 },
+          { taskId: 'job-1', command: 'gh run watch 45497374141 --repo cactuscode/cactuscode --exit-status', startedAt: Date.now() - 436000 },
         ] } } });
         const root = createRoot(document.getElementById('root'));
         window.__render = () => flushSync(() => root.render(React.createElement(ComposerIsland, { sessionId: 'sh' })));
@@ -4568,7 +4568,7 @@ for (const [surface, width, phone] of [
   test(`a running shell's Stop stands under the panel head's close mark, inside the panel's inset (${surface})`, async (t) => {
     const page = await shellPanelPage(t);
     await page.setViewport({ width, height: 800 });
-    if (phone) await page.evaluate(() => document.documentElement.setAttribute('data-mixdog-mobile-tabs', ''));
+    if (phone) await page.evaluate(() => document.documentElement.setAttribute('data-cactuscode-mobile-tabs', ''));
     const read = await page.evaluate(async () => {
       window.__render();
       for (let i = 0; i < 4; i += 1) await window.__frame();
@@ -4717,7 +4717,7 @@ for (const phone of [false, true]) {
   test(`an undecided files segment's reserve lays the pill out as the segment does at every width (${phone ? 'phone' : 'desktop'})`, async (t) => {
     const page = await fullPillPage({ dock: true, t });
     const sweeps = await page.evaluate(async (phone) => {
-      if (phone) document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+      if (phone) document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
       const widths = [];
       for (let width = 1160; width >= 200; width -= 10) widths.push(width);
       const sweep = async () => {
@@ -4759,7 +4759,7 @@ for (const phone of [false, true]) {
 test('clicking a background shell row opens its output inside the island panel and back returns to the list', async (t) => {
   const { root, document, window } = mount(t);
   const reads = [];
-  window.mixdogDesktop.readShellJobOutput = async (sessionId, taskId, offset, waitMs) => {
+  window.cactuscodeDesktop.readShellJobOutput = async (sessionId, taskId, offset, waitMs) => {
     reads.push([sessionId, taskId, offset, waitMs]);
     return {
       found: true,
@@ -4809,7 +4809,7 @@ test('clicking a background shell row opens its output inside the island panel a
 
 test('a shell output closed by the pill, by Escape or by a session switch reopens on the list, not the output', async (t) => {
   const { root, document, window } = mount(t);
-  window.mixdogDesktop.readShellJobOutput = async () => ({
+  window.cactuscodeDesktop.readShellJobOutput = async () => ({
     found: true,
     running: false,
     status: 'failed',

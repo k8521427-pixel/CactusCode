@@ -52,7 +52,7 @@ function mount(t, { pool = [] } = {}) {
   const { window } = dom;
   window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
   const host = { pool, push: () => {} };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     listAgentPool: async () => host.pool,
     subscribeAgentPool(listener) {
       host.push = (rows) => {

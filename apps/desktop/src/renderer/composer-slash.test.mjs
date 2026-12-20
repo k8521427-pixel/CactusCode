@@ -48,9 +48,9 @@ async function mountComposer() {
   const { desktopComposerSlashCommands, resolveDesktopSlashCommand } = await import('./slash-commands.ts');
   const calls = [];
   const toasts = [];
-  window.addEventListener('mixdog:desktop-toast', (event) => toasts.push(event.detail.text));
+  window.addEventListener('cactuscode:desktop-toast', (event) => toasts.push(event.detail.text));
   const toastText = () => toasts.join('\n');
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async (request) => {
       if (request.capability === 'getVoiceStatus') return { value: { installed: false } };
       // The composer reads its session's skills on its own; not a command.

@@ -92,7 +92,7 @@ test('the default light look paints the changed-line counts with the inks and wa
   const scoped = (tag) =>
     declarations(
       'desktop/13-tool-cards.css',
-      `:root[data-mixdog-theme="light"]:not([data-mixdog-user-theme]):not([data-mixdog-skin]) .tool-diff-counts > ${tag}`
+      `:root[data-cactuscode-theme="light"]:not([data-cactuscode-user-theme]):not([data-cactuscode-skin]) .tool-diff-counts > ${tag}`
     );
   assert.ok(scoped('i').includes(`--mx-diff-added-fill: ${derived['--mx-diff-added-fill']}`));
   assert.ok(scoped('i').includes(`color: ${colors.success}`));
@@ -101,7 +101,7 @@ test('the default light look paints the changed-line counts with the inks and wa
 });
 
 test('the default look paints the destructive button and the drop label with the danger ink and wash the guard fits', () => {
-  const buttons = (mode) => `:root[data-mixdog-theme="${mode}"]:not([data-mixdog-user-theme]):not([data-mixdog-skin])
+  const buttons = (mode) => `:root[data-cactuscode-theme="${mode}"]:not([data-cactuscode-user-theme]):not([data-cactuscode-skin])
   :is(
     .schedules-dialog footer button.danger,
     .settings-confirm-dialog > footer button.danger,
@@ -121,7 +121,7 @@ test('the default look paints the destructive button and the drop label with the
     if (mode !== 'light') continue;
     const label = declarations(
       'desktop/19-studio.css',
-      ':root[data-mixdog-theme="light"]:not([data-mixdog-user-theme]):not([data-mixdog-skin]) .studio-drag-say'
+      ':root[data-cactuscode-theme="light"]:not([data-cactuscode-user-theme]):not([data-cactuscode-skin]) .studio-drag-say'
     );
     for (const line of expected) assert.ok(label.includes(line), `drop label ${line}`);
   }

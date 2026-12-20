@@ -107,7 +107,7 @@ function mountIsland(t, first) {
   window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
   window.requestAnimationFrame = (callback) => window.setTimeout(() => callback(Date.now()), 16);
   window.cancelAnimationFrame = (id) => window.clearTimeout(id);
-  window.mixdogDesktop = { ...toolModulesSource(), viewerDevice: async () => 'DESKTOP-7' };
+  window.cactuscodeDesktop = { ...toolModulesSource(), viewerDevice: async () => 'DESKTOP-7' };
   const routeSessionIdRef = { current: 'lead' };
   function Island({ snapshot }) {
     const approvals = useConversationApprovals(snapshot, routeSessionIdRef);

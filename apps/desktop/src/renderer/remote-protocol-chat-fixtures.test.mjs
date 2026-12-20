@@ -58,13 +58,13 @@ const goodRecording = () => ({
     harness: harnessHashes(),
     binarySha256: hex,
     builtFrom: { sources: 1, sourceSha256: hex },
-    binary: 'mixdogd.exe',
-    source: 'running mixdogd serve',
+    binary: 'cactusd.exe',
+    source: 'running cactusd serve',
     // A release behind this tree's: the release that gates a version bump replays recordings made before it.
     clientVersion: '1.0.0',
   },
-  projects: { a: 'C:\\mixdog-chat-record\\live-x1\\ws\\a' },
-  steps: [{ listed: { data: [{ cwd: '\\\\?\\C:\\mixdog-chat-record\\live-x1\\ws\\a' }] } }],
+  projects: { a: 'C:\\cactuscode-chat-record\\live-x1\\ws\\a' },
+  steps: [{ listed: { data: [{ cwd: '\\\\?\\C:\\cactuscode-chat-record\\live-x1\\ws\\a' }] } }],
 });
 
 test('a core recording of this recorder and harness, binding a core build, naming no private path, is accepted', () => {
@@ -93,7 +93,7 @@ test('a core recording of this recorder and harness, binding a core build, namin
     ],
     'a path as the binary': [
       (m) => {
-        m.manifest.binary = 'C:/x/mixdogd.exe';
+        m.manifest.binary = 'C:/x/cactusd.exe';
       },
       /bare file name/,
     ],

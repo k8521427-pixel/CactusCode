@@ -33,7 +33,7 @@ const HARNESS = `
   const control = { sealed: true };
   // The pane's steer actions (steer-actions.ts): the line under a queued message draws its controls.
   const steer = { actions: { sendNow() {}, cancel() {}, retry() {} }, draft: { current: null }, canSendNow: true };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     invokeCapability: async (request) => {
       if (request.capability !== 'getTurnChanges') return { value: null };
       const checkpointId = request.args[0].checkpointId;
@@ -380,7 +380,7 @@ async function openPage(t, { phone = false, touch = false } = {}) {
     await page.setViewport({ width: 900, height: 700, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
   else await page.setViewport({ width: 900, height: 700 });
   await page.setContent(
-    `<!doctype html><html ${phone ? 'data-mixdog-mobile-tabs' : ''}><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><div id="root"></div></body></html>`
+    `<!doctype html><html ${phone ? 'data-cactuscode-mobile-tabs' : ''}><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><div id="root"></div></body></html>`
   );
   await installAssets(page, '#root { position: fixed; inset: 0; display: flex; container-type: size; }');
   return { page, errors };

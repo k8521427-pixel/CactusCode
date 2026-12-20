@@ -237,11 +237,11 @@ test('a quit asks the core to stop, waits for its exit within the remaining time
 });
 
 test('a core that does not leave within the wait is recorded as not exited, with the refusal that explains it', async () => {
-  const stop = stopHarness({ request: 'refused', error: 'mixdogd: the core refused', exits: false });
+  const stop = stopHarness({ request: 'refused', error: 'cactusd: the core refused', exits: false });
   const outcome = await stop.run();
   assert.equal(outcome.exited, false);
   assert.equal(outcome.request, 'refused');
-  assert.equal(outcome.error, 'mixdogd: the core refused');
+  assert.equal(outcome.error, 'cactusd: the core refused');
   assert.equal(
     outcome.elapsedMs,
     DESKTOP_DAEMON_STOP_TIMEOUT_MS,

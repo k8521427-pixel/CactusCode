@@ -8,7 +8,7 @@ const used = { provider: 'anthropic-oauth', model: 'claude-opus-5' };
 test('send with no model opens the picker, keeps the draft and does not submit', async () => {
   const { restore, document } = installTestDom(null, {
     html: '<!doctype html><html><body><div id="root"></div></body></html>',
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
     expose: ['Element', 'HTMLElement', 'Node', 'Event', 'CustomEvent'],
   });
   try {

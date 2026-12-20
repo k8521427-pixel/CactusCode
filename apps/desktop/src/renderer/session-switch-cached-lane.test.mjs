@@ -29,14 +29,14 @@ async function switchToKept(t, { revision = 3, positioned = false } = {}) {
   await (await import('./markdown-body-loader.ts')).preloadMarkdownBody();
   const store = pane.defaultSessionLaneStore;
   const calls = [];
-  pane.dom.window.mixdogDesktop = {
+  pane.dom.window.cactuscodeDesktop = {
     previewSession: async () => null,
     prefetchSession: () => new Promise(() => {}),
     resyncSessionState: (id, options) => calls.push([id, options]),
     // The dock's reads (the session's changes, its branch): answered, with nothing changed.
     invokeCapability: async () => ({ value: NO_CHANGES }),
   };
-  t.after(() => delete pane.dom.window.mixdogDesktop);
+  t.after(() => delete pane.dom.window.cactuscodeDesktop);
   const { snapshot } = laneSnapshot(ID);
   const heldFrame = {
     sessionId: ID,

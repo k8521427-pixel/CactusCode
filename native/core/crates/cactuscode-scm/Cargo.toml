@@ -1,0 +1,65 @@
+[package]
+name = "cactuscode-scm"
+version = "0.0.0"
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# Development only: `GhClient::on_write_queued`, told when a write waits behind another write of its repository.
+write-queue-hook = []
+
+[dependencies]
+cactuscode-protocol = { workspace = true }
+cactuscode-app-protocol = { workspace = true }
+cactuscode-core-api = { workspace = true }
+cactuscode-rt = { workspace = true }
+cactuscode-js = { workspace = true }
+cactuscode-workspace = { workspace = true }
+async-trait = { workspace = true }
+bytes = { workspace = true }
+futures = { workspace = true, features = ["alloc"] }
+gix = { workspace = true, features = ["revision", "index", "status", "blob-diff", "dirwalk"] }
+serde = { workspace = true }
+indexmap = { workspace = true, features = ["serde"] }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true, features = ["sync", "time", "rt"] }
+tokio-util = { workspace = true }
+tracing = { workspace = true }
+unicode-normalization = { workspace = true }
+url = { workspace = true }
+cactuscode-workspace-hack = { version = "0.1", path = "../cactuscode-workspace-hack" }
+
+[dev-dependencies]
+cactuscode-testkit = { workspace = true }
+cactuscode-core-api = { workspace = true, features = ["mock"] }
+cactuscode-rt = { workspace = true, features = ["test-support", "virtual-clock"] }
+tempfile = { workspace = true }
+cactuscode-spawn = { workspace = true, features = ["core", "core-test", "lease-clock", "scripted-shell"] }
+tokio = { workspace = true, features = ["rt", "macros", "io-util", "fs", "test-util"] }
+# Every workspace crate this crate's tests build, with its test-only features, so a test build has one feature set
+# whatever packages are selected (<build-tools>\unify-test-features.py).
+cactuscode-app-protocol = { workspace = true }
+cactuscode-js = { workspace = true, features = ["prefilter-probe"] }
+cactuscode-store = { workspace = true, features = ["crash-hook", "test-support"] }
+cactuscode-workspace = { workspace = true, features = ["count-jobs", "kill-points", "replay-controls", "test-support"] }
+# Every workspace crate this crate's tests build, with its test-only features, so a test build has one feature set
+# whatever packages are selected (<build-tools>\unify-test-features.py).
+cactuscode-protocol = { workspace = true }
+# Every workspace crate this crate's tests build, with its test-only features, so a test build has one feature set
+# whatever packages are selected (<build-tools>\unify-test-features.py).
+cactuscode-scm = { path = ".", features = ["write-queue-hook"] }
+cactuscode-fsio = { workspace = true, features = ["elide-syncs"] }
+cactuscode-core-base = { workspace = true, features = ["test-support"] }
+cactuscode-image-egress = { workspace = true, features = ["test-support"] }
+cactuscode-imaging = { workspace = true, features = ["test-support"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = ["Win32_Foundation", "Win32_System_Threading", "Win32_Storage_FileSystem"] }

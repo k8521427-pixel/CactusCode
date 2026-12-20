@@ -127,7 +127,7 @@ export function toolActivityCodeLanguage(pathText: string): string {
   return extension ? TOOL_ACTIVITY_CODE_LANGUAGES.get(extension[1].toLowerCase()) || '' : '';
 }
 
-// `resultOf`: the earlier call a late result belongs to (mixdog-acp), named by the row's verb instead.
+// `resultOf`: the earlier call a late result belongs to (cactuscode-acp), named by the row's verb instead.
 export const TOOL_ACTIVITY_INTERNAL_ARGS = new Set([
   'categoryOrder',
   'loadingTargets',

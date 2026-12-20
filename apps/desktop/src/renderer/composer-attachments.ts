@@ -344,7 +344,7 @@ export function awaitWhileAttached<T>(
  *  returns its message instead of being dropped silently. */
 async function stageOriginalImage(raw: string, file: File, displayName: string): Promise<PendingOriginalResult> {
   if (remoteAttachmentSizeError(displayName, file.size)) return {};
-  const invoke = window.mixdogDesktop?.invokeCapability;
+  const invoke = window.cactuscodeDesktop?.invokeCapability;
   if (typeof invoke !== 'function') return {};
   try {
     const result = await invoke<RecordValue>({
@@ -374,7 +374,7 @@ async function resizedImage(
   // this process. Resize them here, so the model's copy is the small one; the
   // original uploads beside this resize and settles into the chip (or before send).
   if (isRemoteBrowserRenderer()) return browserResizedImage(file, displayName);
-  const invokeResize = window.mixdogDesktop?.invokeCapability;
+  const invokeResize = window.cactuscodeDesktop?.invokeCapability;
   if (typeof invokeResize !== 'function') return { data, mimeType, metadataText: '' };
   try {
     const result = await invokeResize<RecordValue>({

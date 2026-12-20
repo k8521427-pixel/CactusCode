@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  MANIFEST: native/core/crates/mixdog-services/data/tidy-engines-manifest.json
+  MANIFEST: native/core/crates/cactuscode-services/data/tidy-engines-manifest.json
 
 jobs:
   # The mirror publishes GitHub release assets, so it is reachable only through the full-release gate for the one commit this
@@ -61,7 +61,7 @@ jobs:
           mkdirSync('_mirror', { recursive: true });
 
           const headers = {
-            'User-Agent': 'mixdog-tidy-engines-mirror',
+            'User-Agent': 'cactuscode-tidy-engines-mirror',
             Authorization: `Bearer ${process.env.GH_TOKEN}`,
           };
 
@@ -137,7 +137,7 @@ jobs:
           else
             gh release create "$TAG" --latest=false --target "$GITHUB_SHA" \
               --title "Tidy engines ${TAG}" \
-              --notes "Mirrored non-GPL tidy engine binaries from native/core/crates/mixdog-services/data/tidy-engines-manifest.json. GPL assets (shellcheck) stay upstream and are not attached."
+              --notes "Mirrored non-GPL tidy engine binaries from native/core/crates/cactuscode-services/data/tidy-engines-manifest.json. GPL assets (shellcheck) stay upstream and are not attached."
           fi
           gh release upload "$TAG" "${FILES[@]}" _mirror/engines-manifest.json --clobber
 

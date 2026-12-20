@@ -119,7 +119,7 @@ function namesProject(key: string | null, project: string): boolean {
 
 /** Drives a scheduler from evidence about `projectPath` only: changes under the project folder (the core's folder
  *  watch, which also follows the checkout's git dirs), a pushed `gitStatus` entry of the project's repository, and
- *  the window's own `mixdog:git-changed` after a Git action; a hidden document pauses it. The `reviewDiff` tell names
+ *  the window's own `cactuscode:git-changed` after a Git action; a hidden document pauses it. The `reviewDiff` tell names
  *  no project or session (the core publishes it with no key and an empty body), so it is no evidence for a watcher,
  *  and neither is window focus. The returned teardown disposes the scheduler. */
 export function watchGitRefreshEvidence(projectPath: string, scheduler: GitRefreshScheduler): () => void {
@@ -129,7 +129,7 @@ export function watchGitRefreshEvidence(projectPath: string, scheduler: GitRefre
     else scheduler.resume();
   };
   const project = projectWatchKey(projectPath);
-  const sections = sectionStoreFor(typeof window === 'undefined' ? undefined : window.mixdogDesktop);
+  const sections = sectionStoreFor(typeof window === 'undefined' ? undefined : window.cactuscodeDesktop);
   // The revision of each of the project's `gitStatus` entries last seen: a push for another repository leaves them as
   // they were.
   const seen = new Map<string, number>();
@@ -148,14 +148,14 @@ export function watchGitRefreshEvidence(projectPath: string, scheduler: GitRefre
     if (ownStatus()) signal();
   });
   const stopProject = subscribeProjectFileChanges(projectPath, signal);
-  window.addEventListener('mixdog:git-changed', signal);
+  window.addEventListener('cactuscode:git-changed', signal);
   document.addEventListener('visibilitychange', visibilityChanged);
   if (document.visibilityState !== 'hidden') scheduler.resume();
   return () => {
     scheduler.dispose();
     stopStatus?.();
     stopProject();
-    window.removeEventListener('mixdog:git-changed', signal);
+    window.removeEventListener('cactuscode:git-changed', signal);
     document.removeEventListener('visibilitychange', visibilityChanged);
   };
 }

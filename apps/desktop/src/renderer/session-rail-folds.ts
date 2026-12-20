@@ -21,7 +21,7 @@ export type SessionRailCategory = (typeof SESSION_RAIL_CATEGORIES)[number];
 /** The categories a session's panel shows folded until the user opens them; the others start open. */
 const FOLDED_BY_DEFAULT: readonly SessionRailCategory[] = ['agents', 'shells', 'changes', 'git'];
 
-const SESSION_RAIL_ORDER_KEY = 'mixdog.desktop.session-rail-order.v1';
+const SESSION_RAIL_ORDER_KEY = 'cactuscode.desktop.session-rail-order.v1';
 
 /** The stored arrangement, completed with the categories it does not name (a
  *  category added since it was written): each takes its default place, right
@@ -104,7 +104,7 @@ export function useSessionRailOrder(): readonly SessionRailCategory[] {
   );
 }
 
-export const SESSION_RAIL_FOLDS_KEY = 'mixdog.desktop.session-rail-folds.v2';
+export const SESSION_RAIL_FOLDS_KEY = 'cactuscode.desktop.session-rail-folds.v2';
 /** The folds every New Task draft's panel shares (no session id starts with a NUL). */
 export const SESSION_RAIL_DRAFT_FOLDS = '\u0000new-task';
 /** Sessions remembered, the most recently changed kept. */

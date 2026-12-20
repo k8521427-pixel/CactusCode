@@ -8,9 +8,9 @@ const source = { kind: 'pdf', name: 'spec.pdf', stored };
 
 async function setup(t, { remote = false, api = {} } = {}) {
   const { window } = installTestDom(t, { globals: { navigator: { userAgent: 'Mozilla/5.0' } } });
-  if (remote) window.mixdogRemoteServer = 'wss://relay.example';
+  if (remote) window.cactuscodeRemoteServer = 'wss://relay.example';
   const calls = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     openAttachmentImage: async () => void calls.push(['openAttachmentImage']),
     openAttachmentFile: async () => void calls.push(['openAttachmentFile']),
     openFilePath: async () => void calls.push(['openFilePath']),
@@ -32,14 +32,14 @@ test('desktop: a previewable attachment opens the host file in the side panel', 
       },
       stageAttachmentFile: async (dataUrl, name) => {
         log.push(['stage', dataUrl, name]);
-        return { projectPath: '/tmp/mixdog-attachments', relPath: 'x-spec.pdf', accessToken: 'tok' };
+        return { projectPath: '/tmp/cactuscode-attachments', relPath: 'x-spec.pdf', accessToken: 'tok' };
       },
     }),
   });
   const opened = [];
   openAttachmentSource(source, (...args) => opened.push(args));
   await settle();
-  assert.deepEqual(opened, [['/tmp/mixdog-attachments', 'x-spec.pdf', undefined, 'tok']]);
+  assert.deepEqual(opened, [['/tmp/cactuscode-attachments', 'x-spec.pdf', undefined, 'tok']]);
   assert.deepEqual(
     calls.map(([name]) => name),
     ['readSessionAttachment', 'stage'],
@@ -73,14 +73,14 @@ test('remote: the same file opens through the session-scoped preview grant, not 
     api: (log) => ({
       openSessionAttachment: async (...args) => {
         log.push(['openSessionAttachment', ...args]);
-        return { projectPath: '/tmp/mixdog-attachments', relPath: 'x-spec.pdf', accessToken: 'grant-1' };
+        return { projectPath: '/tmp/cactuscode-attachments', relPath: 'x-spec.pdf', accessToken: 'grant-1' };
       },
     }),
   });
   const opened = [];
   openAttachmentSource(source, (...args) => opened.push(args));
   await settle();
-  assert.deepEqual(opened, [['/tmp/mixdog-attachments', 'x-spec.pdf', undefined, 'grant-1']]);
+  assert.deepEqual(opened, [['/tmp/cactuscode-attachments', 'x-spec.pdf', undefined, 'grant-1']]);
   assert.deepEqual(calls, [['openSessionAttachment', 's1', stored.id]]);
 });
 

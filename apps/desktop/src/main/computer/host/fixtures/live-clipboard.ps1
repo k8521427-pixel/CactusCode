@@ -4,7 +4,7 @@ $clipboardOk = $false
 $clipboardError = ''
 try {
     $originalClipboard = [System.Windows.Forms.Clipboard]::GetDataObject()
-    $clipboardMarker = 'mixdog-clipboard-probe-' + $PID
+    $clipboardMarker = 'cactuscode-clipboard-probe-' + $PID
     $clipboardResult = Do-ClipboardWrite $clipboardMarker
     $clipboardOk = $clipboardResult.verified -eq $true -and [System.Windows.Forms.Clipboard]::GetText() -eq $clipboardMarker
 }

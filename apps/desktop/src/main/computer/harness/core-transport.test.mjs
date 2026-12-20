@@ -73,5 +73,5 @@ test('a core without the hook says how to start one', async () => {
   const run = createCommandTransport(async () => {
     throw Object.assign(new Error('x'), { detail: { data: { reason: 'methodNotFound' } } });
   });
-  await assert.rejects(run.runCommand({ action: 'wait' }, 's'), /MIXDOGD_TEST_HOOKS=1/);
+  await assert.rejects(run.runCommand({ action: 'wait' }, 's'), /CACTUSD_TEST_HOOKS=1/);
 });

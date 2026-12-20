@@ -1,6 +1,6 @@
-# @mixdog/protocol-client
+# @cactuscode/protocol-client
 
-Mixdog protocol 2 client: handshake, typed calls, reconnect ladder, op reconciliation, blobs, the feed store and the `DesktopSessionState` fold.
+CactusCode protocol 2 client: handshake, typed calls, reconnect ladder, op reconciliation, blobs, the feed store and the `DesktopSessionState` fold.
 
 ## Folding in budgeted turns
 

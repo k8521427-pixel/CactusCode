@@ -1,0 +1,416 @@
+{
+  "name": "computer",
+  "title": "CactusCode Computer Use",
+  "description": "Operate local desktop apps (Windows/macOS/Linux), OS dialogs, and user-viewed or handed-over browser tabs (go straight here for those). Otherwise use only when no built-in, mcp__* (incl. deferred), shell/CLI, or browser tool covers the step; never to bypass a refused browser action. Load computer-use skill first. At most one computer call per turn (other tools may run alongside). Chain same-window steps in one act. Window actions need one exact target (window_id, or app matching one window); zoom inherits target from frame_id. Input needs a fresh capture or prior result; use only refs/marks/frames from that window's latest observation (refs 5 min, frames/marks 60 s; invalidated by UI mutation; post-action observation replaces prior state). Never guess IDs. Read-only, safe to repeat: list, diagnose, capture, verify, wait_for_user; others can alter the desktop.",
+  "annotations": {},
+  "inputSchema": {
+    "type": "object",
+    "description": "One Computer Use call; act.actions runs 1-6 steps with one fresh observation.",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "list",
+          "diagnose",
+          "capture",
+          "verify",
+          "wait_for_user",
+          "act",
+          "window",
+          "menu",
+          "clipboard",
+          "launch",
+          "saved_login"
+        ],
+        "description": "capture observes; act runs input steps; other actions are for their named capability."
+      },
+      "input": {
+        "type": "object",
+        "properties": {
+          "timeout_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 120000,
+            "description": "wait_for_user: manual/idle-resume wait in ms (default 60000, max 120000). verify: condition wait in ms (default 5000, max 30000)."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "windows",
+              "apps",
+              "history"
+            ],
+            "description": "history returns this session's executed commands and verdicts."
+          },
+          "query": {
+            "type": "string",
+            "maxLength": 4096,
+            "description": "list (windows/apps): filter results (with kind=\"apps\", also matches installed non-running apps by name/id). capture: element name/value and OCR text substring filter.",
+            "minLength": 1
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60,
+            "description": "kind=\"history\" or kind=\"windows\": maximum records or windows to return (history defaults to 60)."
+          },
+          "window_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "description": "Exact id from list(kind=\"windows\"), e.g. hwnd:0x123ABC."
+          },
+          "ocr_language": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 64,
+            "pattern": "^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$",
+            "description": "OS OCR language tag, e.g. ko or en-US (diagnose: verify; capture: installed tag)."
+          },
+          "app": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "description": "Window actions: app name matching one exact window. launch: executable name, exact path, file, or URL."
+          },
+          "screen": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Display index for a plain vision capture."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "state",
+              "som",
+              "vision",
+              "ax",
+              "zoom"
+            ],
+            "description": "state (default): UI+image; som: +marks; vision: image only; ax: accessibility only; zoom: frame_id+region only (omit window_id/app/screen). Element line: #mark [ref] Role \"name\" [value= state= source=(non-UIA) disabled focused] @x,y,width,height actions. OCR: \"text\" @x,y,width,height line=N."
+          },
+          "frame_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "description": "Latest unexpired frame id; required for mode=\"zoom\" (supplies target window) and act coordinate actions."
+          },
+          "region": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "mode=\"zoom\": [x0,y0,x1,y1] in frame coordinates."
+          },
+          "include_ocr": {
+            "type": "boolean",
+            "description": "state/som auto-run offline OS OCR when semantic targets are absent; true always runs it. Shares max_elements. zoom OCRs the crop directly."
+          },
+          "image_output": {
+            "type": "string",
+            "enum": [
+              "inline",
+              "file"
+            ],
+            "description": "inline (default) returns the frame; file saves it beside the run and returns its path."
+          },
+          "role": {
+            "type": "string",
+            "maxLength": 4096,
+            "description": "Control type filter, e.g. Button, Edit."
+          },
+          "visible_only": {
+            "type": "boolean",
+            "description": "On-screen elements only; default true."
+          },
+          "include_noninteractive": {
+            "type": "boolean",
+            "description": "Also static text, panes, groups; default false."
+          },
+          "max_elements": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "description": "Total returned accessibility + OCR element budget. state defaults to 80; som and ax default to 200."
+          },
+          "continuation": {
+            "type": "string",
+            "maxLength": 4096,
+            "description": "Next-page token from a capture cut at max_elements."
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "One step; see act.actions for ordering and target reuse.",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "click",
+                    "double_click",
+                    "triple_click",
+                    "mouse_down",
+                    "mouse_up",
+                    "move",
+                    "drag",
+                    "scroll",
+                    "type",
+                    "set_value",
+                    "key",
+                    "key_down",
+                    "key_up",
+                    "wait"
+                  ]
+                },
+                "ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096,
+                  "description": "Fresh semantic ref from capture."
+                },
+                "element": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Fresh SOM/OCR mark from capture."
+                },
+                "x": {
+                  "type": "integer",
+                  "description": "Frame-relative X; act.input.frame_id owns the frame."
+                },
+                "y": {
+                  "type": "integer",
+                  "description": "Frame-relative Y; act.input.frame_id owns the frame."
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096,
+                  "description": "Drag destination semantic ref."
+                },
+                "to_element": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "to_x": {
+                  "type": "integer"
+                },
+                "to_y": {
+                  "type": "integer"
+                },
+                "waypoints": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 32,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "x": {
+                        "type": "integer"
+                      },
+                      "y": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "description": "Non-straight drag points in act.input.frame_id; replaces x/y and to_x/to_y."
+                },
+                "button": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right",
+                    "middle"
+                  ]
+                },
+                "modifiers": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 32,
+                  "pattern": "^(?:ctrl|shift|alt)(?:\\+(?:ctrl|shift|alt))*$",
+                  "description": "Optional pointer modifiers joined by +. Background supports ctrl/shift; alt requires foreground delivery."
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "up",
+                    "down",
+                    "left",
+                    "right"
+                  ]
+                },
+                "amount": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 30000,
+                  "description": "Literal text (foreground cap 4000 UTF-16 units/action). Never a password or SMS/authenticator/passkey code, even if shown on screen: use saved_login or handoff_user. Exception: an e-mailed one-time code for a sign-up/sign-in you started, read from a connected mailbox—type it yourself, never echo it."
+                },
+                "value": {
+                  "type": "string",
+                  "maxLength": 30000,
+                  "description": "set_value replacement (only if element advertises set_value); writes directly without focus/keystrokes. Never a password or code; type e-mailed codes via text with delivery=foreground (set_value fills only one box of segmented inputs)."
+                },
+                "keys": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "description": "Key name or chord. Keyboard chords with ctrl/shift/alt require explicit foreground delivery; background supports plain keys.",
+                  "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F]+$"
+                },
+                "duration": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 5,
+                  "description": "wait: cap in seconds (use only for a known async delay; act already settles each step)."
+                },
+                "quiet": {
+                  "type": "boolean",
+                  "description": "wait: default false (fixed pause). true stops early once window set, foreground, focus, title, and bounds stay unchanged (3 samples, 200 ms apart)—for windows/dialogs opening, closing, or moving. Does not watch in-window content (canvas/text): use verify."
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 6,
+            "description": "First: an input action; then type/key/wait reusing focus, or click/double_click/triple_click/scroll/set_value/type/key on a ref from the same observation (no marks/coords). wait totals ≤10s (see duration/quiet); use verify for a real condition. Transition, failure, or a changed/disabled/off-screen ref stops remaining steps."
+          },
+          "observe": {
+            "type": "string",
+            "enum": [
+              "state",
+              "ax"
+            ],
+            "description": "Default state (with frame for coords/visuals); ax skips screenshot (keeps idle proof for foreground ref/key; coords need state/som/vision). Repeat same-window observations may return elements_delta (unchanged \"old=live\" ranges, added rows, removed refs); old refs retire—use only the live ref right of \"=\" or added rows. New window/dialog, large change, or capture returns full elements."
+          },
+          "delivery": {
+            "type": "string",
+            "enum": [
+              "background",
+              "foreground"
+            ],
+            "description": "Default background for supported semantic/message input. Explicit foreground for unsupported routes, real pointer/focus needs, or demos. Never replay uncertain input in another mode."
+          },
+          "operation": {
+            "type": "string",
+            "enum": [
+              "focus",
+              "move",
+              "minimize",
+              "maximize",
+              "restore",
+              "close",
+              "terminate",
+              "read",
+              "write"
+            ]
+          },
+          "confirm": {
+            "type": "string",
+            "enum": [
+              "terminate"
+            ],
+            "description": "Required for terminate only: kills the window's process, losing unsaved work. Ask the user first."
+          },
+          "x": {
+            "type": "integer",
+            "description": "move only: new left edge; y the top; width/height an optional new size."
+          },
+          "y": {
+            "type": "integer"
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "path": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "minItems": 1,
+            "maxItems": 8,
+            "description": "Exact bar-down labels, e.g. [\"File\",\"Save As\"]. Missing, ambiguous, or disabled entries fail closed."
+          },
+          "expect": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "description": "AND-combined predicates. Read-only (no pixels; prior refs stay valid).",
+            "items": {
+              "type": "object",
+              "properties": {
+                "present": {
+                  "type": "string",
+                  "maxLength": 4096,
+                  "description": "Text an element name or value must contain."
+                },
+                "absent": {
+                  "type": "string",
+                  "maxLength": 4096
+                },
+                "title_contains": {
+                  "type": "string",
+                  "maxLength": 4096
+                },
+                "window_exists": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "stable_samples": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Consecutive satisfied samples required. Default 2."
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 50000,
+            "description": "Required for operation=\"write\"."
+          },
+          "savedAccount": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Fallback sign-in in the user's browser (prefer existing session/SSO or browser savedAccount). Saved login (username or masked label; miss lists labels) written after host checks into the focused field of a Chrome/Edge HTTPS page; the site receives it. Passwords stay hidden from you and that browser's pixels are withheld this turn, though a page that redisplays it can expose it and other processes of the same Windows user are outside this protection; usernames are not hidden. On refusal use handoff_user (secret, surface=computer)."
+          },
+          "field": {
+            "type": "string",
+            "enum": [
+              "username",
+              "password"
+            ],
+            "description": "username (text field) or password (password field). SMS/authenticator codes, passkeys, security keys, and app approvals belong to the user (handoff_user takeover). E-mailed codes readable from a connected mailbox: type them yourself."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Fields for the selected action. Allowed input by action (* required): wait_for_user(timeout_ms>=0<=120000); list(kind*,query,limit); diagnose(window_id,ocr_language); capture(window_id,app,screen,mode,frame_id,region,include_ocr,ocr_language,image_output,query,role,visible_only,include_noninteractive,max_elements,continuation); act(window_id,app,frame_id,actions*,observe,delivery); window(window_id,app,operation*=focus|move|minimize|maximize|restore|close|terminate,confirm,x,y,width,height); menu(window_id,app,path*); verify(window_id,app,expect*,timeout_ms>=0<=30000,stable_samples); clipboard(operation*=read|write,text); launch(app*); saved_login(window_id,app,savedAccount*,field*)."
+      }
+    },
+    "required": [
+      "action"
+    ],
+    "additionalProperties": false
+  }
+}

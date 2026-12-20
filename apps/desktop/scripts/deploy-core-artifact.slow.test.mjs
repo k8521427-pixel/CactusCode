@@ -20,7 +20,7 @@ import {
 
 const git = (cwd, ...args) => execFileSync('git', ['-C', cwd, ...args], { encoding: 'utf8' }).trim();
 const CLIENT = 'src/runtime/shared/google-oauth-client.generated.json';
-const env = { CARGO_HOME: join(tmpdir(), 'mixdog-no-cargo-home') };
+const env = { CARGO_HOME: join(tmpdir(), 'cactuscode-no-cargo-home') };
 // What `rustc -vV` answered for the fixture's pin (the pin names a toolchain this PC does not have).
 const toolchain = 'rustc 1.99.1 (aaaaaaaaa 2099-01-01)\nhost: x86_64-pc-windows-msvc';
 
@@ -32,7 +32,7 @@ async function put(root, rel, text) {
 
 /** A repository with a workspace, a vendored crate, a crate beside it, an include_str! target and renderer code. */
 async function fixture(t) {
-  const base = await mkdtemp(join(tmpdir(), 'mixdog-core-artifact-'));
+  const base = await mkdtemp(join(tmpdir(), 'cactuscode-core-artifact-'));
   t.after(() => rm(base, { recursive: true, force: true }));
   const repo = join(base, 'repo');
   await mkdir(repo);
@@ -45,7 +45,7 @@ async function fixture(t) {
   await put(repo, 'native/core/Cargo.toml', '[workspace]\n');
   await put(repo, 'native/core/crates/cli/src/main.rs', 'fn main() {}\n');
   await put(repo, 'native/core/vendor/regress/src/lib.rs', '// vendored\n');
-  await put(repo, 'native/mixdog-spawn/src/lib.rs', '// beside the workspace\n');
+  await put(repo, 'native/cactuscode-spawn/src/lib.rs', '// beside the workspace\n');
   await put(repo, 'src/defaults/agents.json', '{}\n');
   await put(repo, 'apps/desktop/src/renderer/view.tsx', 'export {};\n');
   git(repo, 'add', '-A');
@@ -79,23 +79,23 @@ function commitWith(repo, files) {
 
 /** What cargo leaves after building the worktree: the two programs, their dep-info, a build script's declared variable,
  *  and the JSON artifact messages naming the programs (returned). */
-async function fakeBuild({ target, worktree }, bytes = 'mixdogd-bytes', { triple = '' } = {}) {
+async function fakeBuild({ target, worktree }, bytes = 'cactusd-bytes', { triple = '' } = {}) {
   const dir = triple ? join(target, triple, 'release-local') : join(target, 'release-local');
   await mkdir(join(dir, 'build', 'cc-1'), { recursive: true });
   await writeFile(join(dir, 'build', 'cc-1', 'output'), 'cargo:rerun-if-env-changed=CFLAGS\n');
-  await writeFile(join(dir, exeName('mixdogd')), bytes);
-  await writeFile(join(dir, exeName('mixdog-askpass')), 'askpass-bytes');
+  await writeFile(join(dir, exeName('cactusd')), bytes);
+  await writeFile(join(dir, exeName('cactuscode-askpass')), 'askpass-bytes');
   const read = [
     join(worktree, 'native', 'core', 'crates', 'cli', 'src', 'main.rs'),
-    [worktree, 'native', 'core', 'crates', 'cli', '..', '..', '..', 'mixdog-spawn', 'src', 'lib.rs'].join(sep),
+    [worktree, 'native', 'core', 'crates', 'cli', '..', '..', '..', 'cactuscode-spawn', 'src', 'lib.rs'].join(sep),
     [worktree, 'native', 'core', 'crates', 'cli', '..', '..', '..', '..', 'src', 'defaults', 'agents.json'].join(sep),
     join(target, 'release-local', 'build', 'out', 'generated.rs'),
   ];
   await writeFile(
-    join(dir, 'mixdogd.d'),
-    `${join(dir, exeName('mixdogd'))}: ${read.map((p) => p.replaceAll(' ', '\\ ')).join(' ')}\n`
+    join(dir, 'cactusd.d'),
+    `${join(dir, exeName('cactusd'))}: ${read.map((p) => p.replaceAll(' ', '\\ ')).join(' ')}\n`
   );
-  await writeFile(join(dir, 'mixdog-askpass.d'), `${join(dir, exeName('mixdog-askpass'))}: ${read[0]}\n`);
+  await writeFile(join(dir, 'cactuscode-askpass.d'), `${join(dir, exeName('cactuscode-askpass'))}: ${read[0]}\n`);
   return CORE_BINARIES.map((name) =>
     JSON.stringify({
       reason: 'compiler-artifact',
@@ -133,7 +133,7 @@ test('the stored core is keyed on the OAuth build environment, the target triple
   assert.equal(await readFile(copy, 'utf8'), client, 'the build reads the ignored client');
   assert.equal((await lookup(f, commit))?.dir, stored.dir);
   for (const [what, options] of [
-    ['a rotated OAuth client', { env: { ...env, MIXDOG_GOOGLE_OAUTH_CLIENT_ID: 'other.apps.googleusercontent.com' } }],
+    ['a rotated OAuth client', { env: { ...env, CACTUSCODE_GOOGLE_OAUTH_CLIENT_ID: 'other.apps.googleusercontent.com' } }],
     ['an explicit target triple', { env: { ...env, CARGO_BUILD_TARGET: 'aarch64-pc-windows-msvc' } }],
     ['a profile override', { env: { ...env, CARGO_PROFILE_RELEASE_LOCAL_LTO: 'fat' } }],
     ['a variable a build script declared', { env: { ...env, CFLAGS: '-O0' } }],
@@ -222,10 +222,10 @@ test('the stored programs are the ones cargo reported writing, never an older on
     env,
     toolchain,
   });
-  assert.equal(await readFile(join(stored.dir, exeName('mixdogd')), 'utf8'), 'this-build');
+  assert.equal(await readFile(join(stored.dir, exeName('cactusd')), 'utf8'), 'this-build');
   await assert.rejects(
     storeArtifact({ worktree: f.worktree, commit, targetDir: f.target, messages: '', store: f.store, env, toolchain }),
-    /reported no mixdogd, mixdog-askpass/
+    /reported no cactusd, cactuscode-askpass/
   );
 });
 
@@ -233,7 +233,7 @@ test('a stored core is reused for a later snapshot whose edits are outside what 
   const f = await fixture(t);
   const first = commitWith(f.repo, { 'native/core/crates/cli/src/main.rs': 'fn main() { /* 1 */ }\n' });
   const stored = await buildAndStore(f, first);
-  assert.deepEqual(stored.external, ['native/mixdog-spawn/src/lib.rs', 'src/defaults/agents.json']);
+  assert.deepEqual(stored.external, ['native/cactuscode-spawn/src/lib.rs', 'src/defaults/agents.json']);
   const rendererOnly = commitWith(f.repo, {
     'native/core/crates/cli/src/main.rs': 'fn main() { /* 1 */ }\n',
     'apps/desktop/src/renderer/view.tsx': 'export const changed = 1;\n',
@@ -248,7 +248,7 @@ test('a change to a vendored crate, a crate beside the workspace or an include_s
   const noCompiler = { ...env, RUSTC: join(f.base, 'not-installed') };
   for (const [rel, text] of [
     ['native/core/vendor/regress/src/lib.rs', '// patched\n'],
-    ['native/mixdog-spawn/src/lib.rs', '// edited\n'],
+    ['native/cactuscode-spawn/src/lib.rs', '// edited\n'],
     ['src/defaults/agents.json', '{"a":1}\n'],
     ['rust-toolchain.toml', '[toolchain]\nchannel = "1.99.2"\n'],
   ]) {
@@ -262,7 +262,7 @@ test('the build worktree rewrites only the files that changed, and a worktree th
   const f = await fixture(t);
   const first = git(f.repo, 'rev-parse', 'HEAD');
   await prepareWorktree({ repo: f.repo, worktree: f.worktree, commit: first });
-  const kept = join(f.worktree, 'native', 'mixdog-spawn', 'src', 'lib.rs');
+  const kept = join(f.worktree, 'native', 'cactuscode-spawn', 'src', 'lib.rs');
   const before = (await stat(kept)).mtimeMs;
   const second = commitWith(f.repo, { 'native/core/crates/cli/src/main.rs': 'fn main() { /* 2 */ }\n' });
   await prepareWorktree({ repo: f.repo, worktree: f.worktree, commit: second });
@@ -303,7 +303,7 @@ test('a stored core whose bytes changed afterwards is refused, not installed', a
   const f = await fixture(t);
   const commit = git(f.repo, 'rev-parse', 'HEAD');
   const stored = await buildAndStore(f, commit);
-  await writeFile(join(stored.dir, exeName('mixdogd')), 'replaced');
+  await writeFile(join(stored.dir, exeName('cactusd')), 'replaced');
   await assert.rejects(lookup(f, commit), /not the file its artifact recorded/);
 });
 
@@ -311,7 +311,7 @@ test('a deploy run outside a snapshot refuses uncommitted edits the core reads a
   const f = await fixture(t);
   await put(f.repo, 'apps/desktop/src/renderer/view.tsx', 'export const draft = 1;\n');
   assert.equal(await assertCoreInputsCommitted({ repo: f.repo, store: f.store }), git(f.repo, 'rev-parse', 'HEAD'));
-  await put(f.repo, 'native/mixdog-spawn/src/lib.rs', '// uncommitted\n');
+  await put(f.repo, 'native/cactuscode-spawn/src/lib.rs', '// uncommitted\n');
   await assert.rejects(
     assertCoreInputsCommitted({ repo: f.repo, store: f.store }),
     /uncommitted changes the core reads/
@@ -321,9 +321,9 @@ test('a deploy run outside a snapshot refuses uncommitted edits the core reads a
 test('dep-info paths keep escaped spaces, resolve `..`, and only repository files outside the workspace are inputs', () => {
   const root = join(tmpdir(), 'with space');
   // As rustc writes an include_str! target: the crate's own folder, then `..` out of the workspace.
-  const viaWorkspace = [root, 'native', 'core', 'crates', 'x', '..', '..', '..', 'mixdog-spawn', 'b.rs'].join(sep);
+  const viaWorkspace = [root, 'native', 'core', 'crates', 'x', '..', '..', '..', 'cactuscode-spawn', 'b.rs'].join(sep);
   const text = `${join(root, 'out.exe')}: ${join(root, 'native', 'core', 'a.rs').replaceAll(' ', '\\ ')} ${viaWorkspace.replaceAll(' ', '\\ ')} ${join(tmpdir(), 'elsewhere.rs')}\n\n${join(root, 'native', 'core', 'a.rs')}:\n`;
   const files = parseDepInfo(text);
   assert.equal(files.length, 3);
-  assert.deepEqual(externalInputs(files, root), ['native/mixdog-spawn/b.rs']);
+  assert.deepEqual(externalInputs(files, root), ['native/cactuscode-spawn/b.rs']);
 });

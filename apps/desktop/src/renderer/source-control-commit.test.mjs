@@ -57,7 +57,7 @@ async function mount(t, commit, overrides = {}) {
   window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
   window.HTMLElement.prototype.attachEvent = () => {};
   window.HTMLElement.prototype.detachEvent = () => {};
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     rendererDiagnostic() {},
     gitStatus: async () => renderedStatus,
     gitCommitPaths: commit,

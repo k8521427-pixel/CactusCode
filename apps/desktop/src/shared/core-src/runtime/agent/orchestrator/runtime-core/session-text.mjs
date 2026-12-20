@@ -42,7 +42,7 @@ function messageContextText(message) {
 }
 
 const SYNTHETIC_SESSION_TEXT_PATTERNS = Object.freeze([
-  /^\[mixdog-runtime\]/i,
+  /^\[cactuscode-runtime\]/i,
   // User-cancel + process-restart control rows must never title/preview a session.
   CONTROL_MARKER_RE,
   /^a previous model worked on this task and produced the compacted handoff summary below\b/i,

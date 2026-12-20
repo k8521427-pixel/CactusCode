@@ -72,7 +72,7 @@ export function RemotePhoneHeader({
       actions={moreActions}
       external={{
         label: t('Open in system browser'),
-        onOpen: externalUrl ? () => void window.mixdogDesktop?.openExternal(externalUrl) : undefined,
+        onOpen: externalUrl ? () => void window.cactuscodeDesktop?.openExternal(externalUrl) : undefined,
       }}
       left={
         <BrowserTabStrip
@@ -212,7 +212,7 @@ export function RemoteToolbarActions({
   externalUrl,
   moreActions,
 }: {
-  api: typeof window.mixdogDesktop;
+  api: typeof window.cactuscodeDesktop;
   keyboardOpen: boolean;
   setKeyboardOpen: Dispatch<SetStateAction<boolean>>;
   narrow: boolean;

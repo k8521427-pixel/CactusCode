@@ -17,26 +17,26 @@ const ignoredSource =
 
 export const PRODUCTION_RELAY_DOMAIN = '192-255-139-161.sslip.io';
 export const PRODUCTION_RELAY_PORT = 443;
-export const PRODUCTION_RELAY_INSTALL_DIR = '/opt/mixdog-relay';
-export const PRODUCTION_RELAY_DATA_DIR = '/var/lib/mixdog-relay';
+export const PRODUCTION_RELAY_INSTALL_DIR = '/opt/cactuscode-relay';
+export const PRODUCTION_RELAY_DATA_DIR = '/var/lib/cactuscode-relay';
 export const PRODUCTION_RELAY_TLS_ROOT = '/etc/letsencrypt';
-export const PRODUCTION_RELAY_SERVICE = 'mixdog-relay';
-export const PRODUCTION_RELAY_LOCK_FILE = '/run/mixdog-relay-deploy.lock';
+export const PRODUCTION_RELAY_SERVICE = 'cactuscode-relay';
+export const PRODUCTION_RELAY_LOCK_FILE = '/run/cactuscode-relay-deploy.lock';
 
 export const DEV_RELAY_TARGET = Object.freeze({
   domain: `dev.${PRODUCTION_RELAY_DOMAIN}`,
   port: 8443,
   origin: `https://dev.${PRODUCTION_RELAY_DOMAIN}:8443`,
   wsUrl: `wss://dev.${PRODUCTION_RELAY_DOMAIN}:8443`,
-  installDir: '/opt/mixdog-relay-dev',
-  dataDir: '/var/lib/mixdog-relay-dev',
-  tlsDir: '/etc/mixdog-relay-dev/tls',
-  serviceName: 'mixdog-relay-dev',
-  serviceUser: 'mixdog-relay-dev',
-  lockFile: '/run/mixdog-relay-dev-deploy.lock',
+  installDir: '/opt/cactuscode-relay-dev',
+  dataDir: '/var/lib/cactuscode-relay-dev',
+  tlsDir: '/etc/cactuscode-relay-dev/tls',
+  serviceName: 'cactuscode-relay-dev',
+  serviceUser: 'cactuscode-relay-dev',
+  lockFile: '/run/cactuscode-relay-dev-deploy.lock',
   uploadDir: '/root/relay-dev-upload',
   uploadArchive: '/root/relay-dev-upload.tgz',
-  remoteTool: '/root/mixdog-relay-dev-tool',
+  remoteTool: '/root/cactuscode-relay-dev-tool',
   deployScript: 'deploy/deploy-dev-release.sh',
 });
 
@@ -141,7 +141,7 @@ export function resolveDevRelayTarget({
   if (
     sameOrInsidePosixPath(resolvedUploadDir, '/root/relay-upload') ||
     sameOrInsidePosixPath(resolvedUploadArchive, '/root/relay-upload.tgz') ||
-    sameOrInsidePosixPath(resolvedRemoteTool, '/root/mixdog-relay-tool') ||
+    sameOrInsidePosixPath(resolvedRemoteTool, '/root/cactuscode-relay-tool') ||
     sameOrInsidePosixPath(resolvedUploadDir, PRODUCTION_RELAY_INSTALL_DIR) ||
     sameOrInsidePosixPath(resolvedUploadDir, PRODUCTION_RELAY_DATA_DIR) ||
     sameOrInsidePosixPath(resolvedUploadArchive, PRODUCTION_RELAY_INSTALL_DIR) ||
@@ -207,7 +207,7 @@ export const rendererInputs = [
 
 // What the relay binary is built from; scripts/deploy-remote.ps1 matches a CI build against the same list.
 export const relayInputs = [
-  ...['mixdog-relay', 'mixdog-js', 'mixdog-fsio', 'mixdog-rt', 'mixdog-workspace-hack'].map((crate) =>
+  ...['cactuscode-relay', 'cactuscode-js', 'cactuscode-fsio', 'cactuscode-rt', 'cactuscode-workspace-hack'].map((crate) =>
     join(repoRoot, 'native', 'core', 'crates', crate)
   ),
   join(repoRoot, 'native', 'core', 'vendor', 'regress'),
@@ -359,7 +359,7 @@ export function planRelayManualSteps({
     if (cleanDirty.length > 0 || !headPushed) {
       steps.push(`Push the commit: git push ${pushTarget}`);
     }
-    steps.push('Install/authenticate GitHub CLI (`gh auth login`) or trigger mixdogd-build.yml in GitHub Actions');
+    steps.push('Install/authenticate GitHub CLI (`gh auth login`) or trigger cactusd-build.yml in GitHub Actions');
     steps.push(`Re-run the deploy once the workflow succeeds: ${deployCommand}`);
   } else if (cleanDirty.length > 0) {
     reason = 'uncommitted-relay-changes';
@@ -368,7 +368,7 @@ export function planRelayManualSteps({
     steps.push(`Commit the relay source changes:\n     git add -- ${quotedFiles}\n     git commit -m "update relay"`);
     steps.push(`Push the branch:\n     git push ${pushTarget}`);
     steps.push(
-      'Dispatch the Linux relay CI build for the pushed commit:\n     gh workflow run mixdogd-build.yml -f ref=$(git rev-parse HEAD)'
+      'Dispatch the Linux relay CI build for the pushed commit:\n     gh workflow run cactusd-build.yml -f ref=$(git rev-parse HEAD)'
     );
     steps.push('Wait for the workflow run to finish:\n     gh run watch');
     steps.push(`Re-run the deploy:\n     ${deployCommand}`);
@@ -376,13 +376,13 @@ export function planRelayManualSteps({
     reason = 'unpushed-relay-commit';
     summary = `Relay changes are committed in ${shortSha} but not pushed to origin; CI cannot build an unpushed commit.`;
     steps.push(`Push the commit:\n     git push ${pushTarget}`);
-    steps.push(`Dispatch the Linux relay CI build:\n     gh workflow run mixdogd-build.yml -f ref=${refArg}`);
+    steps.push(`Dispatch the Linux relay CI build:\n     gh workflow run cactusd-build.yml -f ref=${refArg}`);
     steps.push('Wait for the workflow run to finish:\n     gh run watch');
     steps.push(`Re-run the deploy:\n     ${deployCommand}`);
   } else {
     reason = 'missing-ci-artifact';
-    summary = `No successful CI run (mixdogd-build, deploy, or linux-desktop-verify) has a live relay artifact (2-day retention) matching ${shortSha}.`;
-    steps.push(`Dispatch the Linux relay CI build:\n     gh workflow run mixdogd-build.yml -f ref=${refArg}`);
+    summary = `No successful CI run (cactusd-build, deploy, or linux-desktop-verify) has a live relay artifact (2-day retention) matching ${shortSha}.`;
+    steps.push(`Dispatch the Linux relay CI build:\n     gh workflow run cactusd-build.yml -f ref=${refArg}`);
     steps.push('Wait for the workflow run to finish:\n     gh run watch');
     steps.push(`Re-run the deploy:\n     ${deployCommand}`);
   }

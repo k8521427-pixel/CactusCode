@@ -5,7 +5,7 @@
 // ignored test it matched, so each run first lists what the filter selects (`-- --list`, less `-- --list --ignored`)
 // and fails on zero; k1-lanes.test.mjs checks, without cargo, that every filter still has an ungated test to select.
 // Usage: node scripts/rust-core/k1-lanes.mjs [--list] [--dry-run] [--runner "cargo test"] [lane...]   (no lane: all;
-// --dry-run prints each lane, filter and command without running cargo). MIXDOG_CARGO, when set, is the command run in
+// --dry-run prints each lane, filter and command without running cargo). CACTUSCODE_CARGO, when set, is the command run in
 // place of cargo (a local build gate, e.g. `powershell -NoProfile -File <build-tools>\cargo-gate.ps1`); CI runs
 // plain cargo.
 import { dirname, relative as relativePath, resolve, sep } from 'node:path';
@@ -23,33 +23,33 @@ const CORE = resolve(dirname(fileURLToPath(import.meta.url)), '../../native/core
 export const LANES = {
   'shell-direct-exe': {
     replaces: 'scripts/suite-shell-direct-exe-test.mjs',
-    pkg: 'mixdog-tools',
+    pkg: 'cactuscode-tools',
     filters: ['exec::direct::tests'],
   },
   'advisory-lock': {
     replaces: 'advisory-lock.slow.test.mjs (release-gate runtime-slow)',
-    pkg: 'mixdog-tools',
+    pkg: 'cactuscode-tools',
     filters: ['the_advisory_lock_waits_for_a_live_holder', 'edit_and_apply_patch_wait_for_the_advisory_lock'],
   },
   'patch-bytes': {
     replaces: 'scripts/native-edit-wire-test.mjs, scripts/patch-replay.mjs',
-    pkg: 'mixdog-tools',
+    pkg: 'cactuscode-tools',
     filters: ['fs::tests'],
   },
   'provider-contract': {
     replaces:
       'scripts/provider-contract-test.mjs, provider-stream-outcome-test.mjs, cursor-provider-test.mjs, openai-codex-identity.test.mjs, openai-ws-delta-parity.test.mjs',
-    pkg: 'mixdog-ai',
+    pkg: 'cactuscode-ai',
     filters: [],
   },
   'daemon-bootstrap': {
     replaces: 'scripts/daemon-bootstrap-test.mjs, src/standalone/session-runtime-inline-host.test.mjs',
-    pkg: 'mixdog-app-server-daemon',
+    pkg: 'cactuscode-app-server-daemon',
     filters: ['boot_coordinator'],
   },
   'daemon-server-ensure': {
     replaces: 'scripts/daemon-bootstrap-test.mjs (server-ensure lifecycle)',
-    pkg: 'mixdog-daemon-lifecycle',
+    pkg: 'cactuscode-daemon-lifecycle',
     filters: [
       'server_ensure::tests::a_run_that_meets_a_live_install_before_its_core_is_published',
       'server_ensure::tests::a_published_core_that_does_not_answer',
@@ -63,15 +63,15 @@ export const LANES = {
   'native-assets': {
     replaces:
       'scripts/prepare-native-assets.mjs, scripts/prepare-native-assets-test.mjs (fetch + verify of the native tool binaries)',
-    pkg: 'mixdog-services',
+    pkg: 'cactuscode-services',
     filters: ['native_asset::tests'],
     unproven:
-      "the npm postinstall's all-or-nothing staging of graph, patch, spawn and supervisor into the package's tools directory: the Rust product has no such step (the desktop stages mixdogd; the graph binary is fetched on first use, and a failed fetch leaves no file: download-fails, bad-checksum)",
+      "the npm postinstall's all-or-nothing staging of graph, patch, spawn and supervisor into the package's tools directory: the Rust product has no such step (the desktop stages cactusd; the graph binary is fetched on first use, and a failed fetch leaves no file: download-fails, bad-checksum)",
   },
   compact: {
     replaces:
       'scripts/compact-smoke.mjs (a fresh session compacts, the commit and marker rows are written, pressure and images are handled)',
-    pkg: 'mixdog-agent',
+    pkg: 'cactuscode-agent',
     filters: [
       'compact_fresh',
       'compact_commit',
@@ -85,12 +85,12 @@ export const LANES = {
   },
   'turn-contract': {
     replaces: 'scripts/run-advisory-spec.mjs (runtime-turn-contract-test.mjs)',
-    pkg: 'mixdog-agent',
+    pkg: 'cactuscode-agent',
     filters: ['run_loop', 'turns::'],
   },
   'request-snapshot': {
     replaces: 'benchmarks/terminal-bench-2.1/analysis/contract-hash.mjs',
-    pkg: 'mixdog-core',
+    pkg: 'cactuscode-core',
     filters: ['run_host::request_snapshot'],
   },
 };
@@ -109,8 +109,8 @@ export function commandOf(lane, runner = 'cargo test', filter = null) {
 const DEADLINE_MS = 3_600_000;
 // The test children skip the user-data backup guard, as Node's own tests do: without it every config open and write in
 // a test makes two backup snapshots (one test: 35.3 s without, 4.6 s with). The one test that asserts on the guard's
-// jobs pins its own environment (mixdog-core-config tests/config_lanes.rs).
-const CHILD_ENV = { ...process.env, MIXDOG_SKIP_USER_DATA_BACKUP: '1' };
+// jobs pins its own environment (cactuscode-core-config tests/config_lanes.rs).
+const CHILD_ENV = { ...process.env, CACTUSCODE_SKIP_USER_DATA_BACKUP: '1' };
 
 /** One cargo command of a lane, to its exit, under the deadline; `label` names the lane and the step in a failure. */
 export function runChild(
@@ -118,8 +118,8 @@ export function runChild(
   args,
   { label = `${program} ${args.join(' ')}`, cwd = CORE, deadlineMs = DEADLINE_MS, inherit = false } = {}
 ) {
-  // MIXDOG_CARGO is a command line (a program with its own arguments), which only a shell splits.
-  const gate = program === 'cargo' ? process.env.MIXDOG_CARGO : undefined;
+  // CACTUSCODE_CARGO is a command line (a program with its own arguments), which only a shell splits.
+  const gate = program === 'cargo' ? process.env.CACTUSCODE_CARGO : undefined;
   return runTree(gate || program, args, {
     label,
     cwd,
@@ -199,41 +199,41 @@ export async function selectedTests(lane, filter = null, { pkg = LANES[lane].pkg
   return selected;
 }
 
-// Test files that install an executor backend of their own (`mixdog_rt::install` / `exec::boot` / `boot_executors`): the
+// Test files that install an executor backend of their own (`cactuscode_rt::install` / `exec::boot` / `boot_executors`): the
 // backend is once per process, so such a test only passes in a process of its own (nextest, or one invocation per
 // test). A lane whose filter selects one of them next to any other test must run under nextest; k1-lanes.test.mjs
 // checks that no lane selects a file of this list, and that no file a lane selects calls an installer (this list may
 // lag the sources; that check reads them).
 export const BACKEND_PROCESS_ENTRIES = [
-  'native/core/crates/mixdog-app-server-daemon/src/lib.rs',
-  'native/core/crates/mixdog-cli/src/main.rs',
-  'native/core/crates/mixdog-cli/src/exec/mod.rs',
-  'native/core/crates/mixdog-exthost-worker/src/methods/document_engine.rs',
-  'native/core/crates/mixdog-office-com/src/host/mod.rs',
-  'native/core/crates/mixdog-relay/src/server/mod.rs',
+  'native/core/crates/cactuscode-app-server-daemon/src/lib.rs',
+  'native/core/crates/cactuscode-cli/src/main.rs',
+  'native/core/crates/cactuscode-cli/src/exec/mod.rs',
+  'native/core/crates/cactuscode-exthost-worker/src/methods/document_engine.rs',
+  'native/core/crates/cactuscode-office-com/src/host/mod.rs',
+  'native/core/crates/cactuscode-relay/src/server/mod.rs',
 ];
 
 export const BACKEND_INSTALLERS = [
-  'native/core/crates/mixdog-app-server-daemon/src/effort_judge_host.rs',
-  'native/core/crates/mixdog-app-server-daemon/src/embedding_host.rs',
-  'native/core/crates/mixdog-app-server-daemon/tests/it/real_executors.rs',
-  'native/core/crates/mixdog-core-config/tests/config_lanes.rs',
-  'native/core/crates/mixdog-core-session/src/session/sensitive_carry_tests.rs',
-  'native/core/crates/mixdog-core-session/tests/never_ran_reads.rs',
-  'native/core/crates/mixdog-ledger/tests/sums_lanes.rs',
-  'native/core/crates/mixdog-mcp/tests/it/skill_catalog_suite.rs',
-  'native/core/crates/mixdog-mcp/tests/output_schema_lane.rs',
-  'native/core/crates/mixdog-rt/tests/clock_control.rs',
-  'native/core/crates/mixdog-rt/tests/elastic.rs',
-  'native/core/crates/mixdog-rt/tests/executors.rs',
-  'native/core/crates/mixdog-rt/tests/lane_wedged.rs',
-  'native/core/crates/mixdog-rt/tests/submit_wait.rs',
-  'native/core/crates/mixdog-rt/tests/ticker.rs',
-  'native/core/crates/mixdog-services/src/effort_judge/worker_tests.rs',
-  'native/core/crates/mixdog-services/src/tidy/process.rs',
-  'native/core/crates/mixdog-store/src/store_tests.rs',
-  'native/core/crates/mixdog-tools/src/exec/shell_choice.rs',
-  'native/core/crates/mixdog-tools/src/exec/tests.rs',
+  'native/core/crates/cactuscode-app-server-daemon/src/effort_judge_host.rs',
+  'native/core/crates/cactuscode-app-server-daemon/src/embedding_host.rs',
+  'native/core/crates/cactuscode-app-server-daemon/tests/it/real_executors.rs',
+  'native/core/crates/cactuscode-core-config/tests/config_lanes.rs',
+  'native/core/crates/cactuscode-core-session/src/session/sensitive_carry_tests.rs',
+  'native/core/crates/cactuscode-core-session/tests/never_ran_reads.rs',
+  'native/core/crates/cactuscode-ledger/tests/sums_lanes.rs',
+  'native/core/crates/cactuscode-mcp/tests/it/skill_catalog_suite.rs',
+  'native/core/crates/cactuscode-mcp/tests/output_schema_lane.rs',
+  'native/core/crates/cactuscode-rt/tests/clock_control.rs',
+  'native/core/crates/cactuscode-rt/tests/elastic.rs',
+  'native/core/crates/cactuscode-rt/tests/executors.rs',
+  'native/core/crates/cactuscode-rt/tests/lane_wedged.rs',
+  'native/core/crates/cactuscode-rt/tests/submit_wait.rs',
+  'native/core/crates/cactuscode-rt/tests/ticker.rs',
+  'native/core/crates/cactuscode-services/src/effort_judge/worker_tests.rs',
+  'native/core/crates/cactuscode-services/src/tidy/process.rs',
+  'native/core/crates/cactuscode-store/src/store_tests.rs',
+  'native/core/crates/cactuscode-tools/src/exec/shell_choice.rs',
+  'native/core/crates/cactuscode-tools/src/exec/tests.rs',
 ];
 
 const REPO = resolve(CORE, '../..');

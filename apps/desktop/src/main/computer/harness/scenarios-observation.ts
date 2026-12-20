@@ -15,12 +15,12 @@ export const observationScenarios: ScenarioGroup = {
     await runScenario('S01', 'exact window discovery', 'observation', async () => {
       const listed = (await command({ action: 'list_windows' })).text;
       for (const [title, expectedId] of [
-        ['Mixdog Scenario Renderer', fixtureWindowId],
-        ['Mixdog Korean OCR Fixture', koreanWindowId],
-        ['Mixdog OCR Clutter Fixture', clutterWindowId],
-        ['Mixdog Black Frame Fixture', blackWindowId],
-        ['Mixdog White Frame Fixture', whiteWindowId],
-        ...(ctx.denseFixture ? [['Mixdog Dense Accessibility Fixture', denseWindowId]] : []),
+        ['CactusCode Scenario Renderer', fixtureWindowId],
+        ['CactusCode Korean OCR Fixture', koreanWindowId],
+        ['CactusCode OCR Clutter Fixture', clutterWindowId],
+        ['CactusCode Black Frame Fixture', blackWindowId],
+        ['CactusCode White Frame Fixture', whiteWindowId],
+        ...(ctx.denseFixture ? [['CactusCode Dense Accessibility Fixture', denseWindowId]] : []),
       ]) {
         assert.ok(
           listed.split(/\r?\n/).some((line) => line.startsWith(`${expectedId} `) && line.includes(`"${title}"`)),
@@ -367,12 +367,12 @@ export const observationScenarios: ScenarioGroup = {
           width: 360,
           height: 220,
           show: true,
-          title: 'Mixdog Verify Closed Fixture',
+          title: 'CactusCode Verify Closed Fixture',
         });
         windows.push(disposable);
         try {
           await disposable.loadURL(
-            'data:text/html,<meta charset="utf-8"><title>Mixdog Verify Closed Fixture</title><body>VERIFY</body>'
+            'data:text/html,<meta charset="utf-8"><title>CactusCode Verify Closed Fixture</title><body>VERIFY</body>'
           );
           disposable.showInactive();
           const title = actionPayload(
@@ -392,7 +392,7 @@ export const observationScenarios: ScenarioGroup = {
           assert.equal(title.observed_elements, 0, JSON.stringify(title));
 
           const listed = await command({ action: 'list_windows' }, sessionId);
-          const closedWindowId = windowIdByTitle(listed.text, 'Mixdog Verify Closed Fixture');
+          const closedWindowId = windowIdByTitle(listed.text, 'CactusCode Verify Closed Fixture');
           assert.ok(closedWindowId, listed.text);
           disposable.destroy();
           const closed = actionPayload(
@@ -420,7 +420,7 @@ export const observationScenarios: ScenarioGroup = {
     await runScenario('S44', 'post-action vision capture preserves pixel failure', 'pixel-quality', async () => {
       const sessionId = 'post-action-pixel-failure';
       const blackFixture = windows.find(
-        (window) => !window.isDestroyed() && window.getTitle() === 'Mixdog Black Frame Fixture'
+        (window) => !window.isDestroyed() && window.getTitle() === 'CactusCode Black Frame Fixture'
       );
       assert.ok(blackFixture);
       const originalBounds = blackFixture.getBounds();

@@ -45,13 +45,13 @@ function Get-ContractDigestArgs($Core, [string[]]$DigestArgs) {
     # The digest runs on the trials' own core: the bundle unpacked in a Linux
     # container the way install() unpacks it, its own node running the digest.
     $repoRoot = (Resolve-Path (Join-Path $benchRoot "..\..")).Path
-    $authDir = if ($env:MIXDOG_DATA_DIR) { $env:MIXDOG_DATA_DIR } else {
-        Join-Path $(if ($env:MIXDOG_HOME) { $env:MIXDOG_HOME } else { Join-Path $HOME ".mixdog" }) "data"
+    $authDir = if ($env:CACTUSCODE_DATA_DIR) { $env:CACTUSCODE_DATA_DIR } else {
+        Join-Path $(if ($env:CACTUSCODE_HOME) { $env:CACTUSCODE_HOME } else { Join-Path $HOME ".cactuscode" }) "data"
     }
-    $script = 'set -eu; mkdir -p /opt/mixdog-core; tar -xzf /core/bundle.tgz -C /opt/mixdog-core; ' +
-        'find /opt/mixdog-core/payload -mindepth 1 -maxdepth 1 -exec mv -t /opt/mixdog-core {} +; rmdir /opt/mixdog-core/payload; ' +
-        'exec /opt/mixdog-core/js/node /repo/benchmarks/terminal-bench-2.1/analysis/contract-hash-rust.mjs ' +
-        '--mixdogd /opt/mixdog-core/mixdogd --auth-dir /auth --repo-root /repo "$@"'
+    $script = 'set -eu; mkdir -p /opt/cactuscode-core; tar -xzf /core/bundle.tgz -C /opt/cactuscode-core; ' +
+        'find /opt/cactuscode-core/payload -mindepth 1 -maxdepth 1 -exec mv -t /opt/cactuscode-core {} +; rmdir /opt/cactuscode-core/payload; ' +
+        'exec /opt/cactuscode-core/js/node /repo/benchmarks/terminal-bench-2.1/analysis/contract-hash-rust.mjs ' +
+        '--cactusd /opt/cactuscode-core/cactusd --auth-dir /auth --repo-root /repo "$@"'
     return @(
         "run", "--rm", "--platform", "linux/amd64",
         "-v", "$([IO.Path]::GetFullPath([string]$Core.bundle)):/core/bundle.tgz:ro",
@@ -75,15 +75,15 @@ function Assert-PrebakeCurrent {
     # thing here, in seconds, before any container starts.
     $repoRoot = (Resolve-Path (Join-Path $benchRoot "..\..")).Path
     $pinned = [string]((Get-Content -Raw -LiteralPath (Join-Path $repoRoot "package.json") | ConvertFrom-Json).version)
-    $tarPath = [string]$env:MIXDOG_TB_PREBAKE_TAR
+    $tarPath = [string]$env:CACTUSCODE_TB_PREBAKE_TAR
     if ([string]::IsNullOrWhiteSpace($tarPath)) {
-        $tarPath = Join-Path $benchRoot "mixdog-prebake/mixdog-core-prebake.tar.gz"
+        $tarPath = Join-Path $benchRoot "cactuscode-prebake/cactuscode-core-prebake.tar.gz"
     }
     if (-not (Test-Path -LiteralPath $tarPath -PathType Leaf)) {
         # No cache: install() installs the staged core bundle itself. Slower, valid.
-        $bundlePath = [string]$env:MIXDOG_TB_CORE_BUNDLE
+        $bundlePath = [string]$env:CACTUSCODE_TB_CORE_BUNDLE
         if ([string]::IsNullOrWhiteSpace($bundlePath)) {
-            $bundlePath = Join-Path $benchRoot "mixdog-prebake/mixdogd-linux-x64.tgz"
+            $bundlePath = Join-Path $benchRoot "cactuscode-prebake/cactusd-linux-x64.tgz"
         }
         if (-not (Test-Path -LiteralPath $bundlePath -PathType Leaf)) {
             throw "no core to install: neither the prebake ($tarPath) nor the core bundle ($bundlePath) exists; build them with harness/prebake.ps1 -ServerCores <server-cores> (or harness/prebake-rust.ps1 for the bundle alone)"
@@ -99,20 +99,20 @@ function Assert-PrebakeCurrent {
     }
     $baked = ""
     try {
-        $baked = [string]((Get-Content -Raw -LiteralPath $stampPath | ConvertFrom-Json).mixdogVersion)
+        $baked = [string]((Get-Content -Raw -LiteralPath $stampPath | ConvertFrom-Json).cactuscodeVersion)
     }
     catch {
         throw "prebake stamp unreadable ($stampPath); $rebuildHint"
     }
     if ([string]::IsNullOrWhiteSpace($baked)) {
-        throw "prebake stamp has no mixdogVersion ($stampPath); $rebuildHint"
+        throw "prebake stamp has no cactuscodeVersion ($stampPath); $rebuildHint"
     }
     if ($baked -ne $pinned) {
-        throw "prebake mixdog version $baked != pinned $pinned — every trial would fail at install; $rebuildHint"
+        throw "prebake cactuscode version $baked != pinned $pinned — every trial would fail at install; $rebuildHint"
     }
     $stampTime = (Get-Item -LiteralPath $stampPath).LastWriteTimeUtc
     $newer = Get-ChildItem -LiteralPath $prebakeDir -File |
-        Where-Object { $_.Name -like 'mixdog-core-prebake.*' -and $_.LastWriteTimeUtc -gt $stampTime } |
+        Where-Object { $_.Name -like 'cactuscode-core-prebake.*' -and $_.LastWriteTimeUtc -gt $stampTime } |
         Select-Object -ExpandProperty Name
     if ($newer) {
         throw "prebake artifacts newer than stamp ($($newer -join ', ')); $rebuildHint"
@@ -151,9 +151,9 @@ function Assert-EffortJudgeBundle([string]$Mode) {
     # run builds a missing or stale bundle; a dry run never does.
     $repoRoot = (Resolve-Path (Join-Path $benchRoot "..\..")).Path
     $release = [string]((Get-Content -Raw -LiteralPath (Join-Path $repoRoot "src/runtime/effort-judge/model-manifest.json") | ConvertFrom-Json).release)
-    $tarPath = [string]$env:MIXDOG_TB_EFFORT_JUDGE_BUNDLE
+    $tarPath = [string]$env:CACTUSCODE_TB_EFFORT_JUDGE_BUNDLE
     if ([string]::IsNullOrWhiteSpace($tarPath)) {
-        $tarPath = Join-Path $benchRoot "mixdog-prebake/effort-judge-bundle.tar"
+        $tarPath = Join-Path $benchRoot "cactuscode-prebake/effort-judge-bundle.tar"
     }
     $rebuildHint = "rebuild with: pwsh -NoLogo -NoProfile -File harness/build-effort-judge-bundle.ps1 (or run with -EffortJudge off)"
     $problem = Get-EffortJudgeBundleProblem $Mode $tarPath $release
@@ -305,7 +305,7 @@ $definition = [ordered]@{
     concurrent   = $concurrent
     attempts     = $attempts
     maxRetries   = $maxRetries
-    # harness/mixdog_agent.py passes --web-search; runs from before it was
+    # harness/cactuscode_agent.py passes --web-search; runs from before it was
     # unblocked must not share a fingerprint with runs after it.
     webSearch    = $true
 }
@@ -394,7 +394,7 @@ if ($null -ne $leadFallback) {
         "--fallback-model", [string]$leadFallback.model
     )
 }
-$docker = if ($env:MIXDOG_TB_DOCKER) { $env:MIXDOG_TB_DOCKER } else { "docker" }
+$docker = if ($env:CACTUSCODE_TB_DOCKER) { $env:CACTUSCODE_TB_DOCKER } else { "docker" }
 $contractJson = & $docker @(Get-ContractDigestArgs $trialCore $contractArgs)
 if ($LASTEXITCODE -ne 0) {
     throw "contract digest failed (exit $LASTEXITCODE)"
@@ -434,12 +434,12 @@ $manifest = [ordered]@{
     core          = [ordered]@{ bundleSha256 = [string]$trialCore.bundleSha256; prebake = [bool]$trialCore.prebake }
     startedAt     = (Get-Date).ToUniversalTime().ToString("o")
     definition    = $definition
-    # Provenance for env-switch A/B runs. Only MIXDOG_* switches are recorded
+    # Provenance for env-switch A/B runs. Only CACTUSCODE_* switches are recorded
     # verbatim; anything else could carry a credential, so its value is masked.
     agentEnv      = @(
         foreach ($entry in $agentEnvEntries) {
             $name = $entry.Split("=", 2)[0]
-            if ($name -like "MIXDOG_*") { $entry } else { "$name=***" }
+            if ($name -like "CACTUSCODE_*") { $entry } else { "$name=***" }
         }
     )
     comparison    = $comparison

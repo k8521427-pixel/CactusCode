@@ -43,7 +43,7 @@ export interface AcpAgentStatus {
   /** The install or update that failed last; the agent may still work. */
   lastError: { action: 'install' | 'update'; message: string } | null;
   canInstall: boolean;
-  /** The version Mixdog holds the agent at instead of the registry's newest; empty for one it keeps current. */
+  /** The version CactusCode holds the agent at instead of the registry's newest; empty for one it keeps current. */
   heldAt: string;
   canSignIn: boolean;
   /** The plan the agent reports for the signed-in account: the agent names no one. */
@@ -54,7 +54,7 @@ export interface AcpAgentStatus {
   loginOpensBrowser: boolean;
   /** A browser on another machine pastes the address the sign-in page ended on, not a code the page showed. */
   loginTakesRedirect: boolean;
-  /** The agent's sign-in is the one its CLI uses outside Mixdog. */
+  /** The agent's sign-in is the one its CLI uses outside CactusCode. */
   sharesExternalSignIn: boolean;
 }
 

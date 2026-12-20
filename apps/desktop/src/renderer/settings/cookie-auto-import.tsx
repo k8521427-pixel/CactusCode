@@ -167,9 +167,9 @@ export function CookieAutoImportGroup({
         </p>
       )}
       {status.keySaved && (
-        <div className="mixdog-settings__row">
-          <div className="mixdog-settings__copy">
-            <span className="mixdog-settings__row-desc">{t('Chrome key saved on this PC (encrypted).')}</span>
+        <div className="cactuscode-settings__row">
+          <div className="cactuscode-settings__copy">
+            <span className="cactuscode-settings__row-desc">{t('Chrome key saved on this PC (encrypted).')}</span>
           </div>
           <div className="settings-row-control">
             <ActionButton disabled={busy} onClick={() => run(() => api.browserCookieAutoImportForgetKey?.())}>

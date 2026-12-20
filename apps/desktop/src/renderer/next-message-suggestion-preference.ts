@@ -1,5 +1,5 @@
-const NEXT_MESSAGE_SUGGESTION_KEY = 'mixdog.desktop.next-message-suggestion.v1';
-const CHANGE_EVENT = 'mixdog:next-message-suggestion-changed';
+const NEXT_MESSAGE_SUGGESTION_KEY = 'cactuscode.desktop.next-message-suggestion.v1';
+const CHANGE_EVENT = 'cactuscode:next-message-suggestion-changed';
 let fallbackEnabled = false;
 
 export function getNextMessageSuggestion(): boolean {

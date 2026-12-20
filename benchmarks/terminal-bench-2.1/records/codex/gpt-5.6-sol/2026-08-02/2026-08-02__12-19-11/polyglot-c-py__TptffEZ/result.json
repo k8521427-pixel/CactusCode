@@ -2,7 +2,7 @@
     "id": "b512c3c7-92c9-4f67-af5c-8de4c871bba4",
     "task_name": "terminal-bench/polyglot-c-py",
     "trial_name": "polyglot-c-py__TptffEZ",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex/2026-08-02__12-19-11/polyglot-c-py__TptffEZ",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex/2026-08-02__12-19-11/polyglot-c-py__TptffEZ",
     "task_id": {
         "org": "terminal-bench",
         "name": "polyglot-c-py",

@@ -377,7 +377,7 @@ function useBottomFade(ref: { current: HTMLElement | null }) {
   });
 }
 
-/** Presence diagnostics (MIXDOG_DESKTOP_PERF=1): a flip within one session
+/** Presence diagnostics (CACTUSCODE_DESKTOP_PERF=1): a flip within one session
  *  names its cause — a lane frame that carried no goal, or the post-submit
  *  mask — so a "goal blinked" report is attributable. */
 function useGoalPresenceDiagnostics(sessionId: string, rawGoal: GoalSnapshot | null, visible: boolean) {
@@ -389,7 +389,7 @@ function useGoalPresenceDiagnostics(sessionId: string, rawGoal: GoalSnapshot | n
     if (!previous || !sessionId || previous === key) return;
     if (!previous.startsWith(`${sessionId}\u0000`)) return;
     try {
-      window.mixdogDesktop?.perfLog?.(
+      window.cactuscodeDesktop?.perfLog?.(
         `goal-island ${visible ? 'shown' : 'hidden'} session=${sessionId}` +
           ` frame=${rawGoal ? `${String(rawGoal.id || '')}:${String(rawGoal.status || '')}` : 'null'}` +
           ` masked=${rawGoal && !visible ? 1 : 0}`
@@ -475,7 +475,7 @@ export function useSessionGoal(snapshot: Snapshot) {
     setPending(true);
     setError('');
     try {
-      const result = await window.mixdogDesktop.invokeCapability<{ ok?: boolean }>({
+      const result = await window.cactuscodeDesktop.invokeCapability<{ ok?: boolean }>({
         sessionId,
         capability: 'goalControl',
         args: [{ action, expectedGoalId: goal.id, ...values }],

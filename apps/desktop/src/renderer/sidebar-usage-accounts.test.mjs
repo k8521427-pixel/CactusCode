@@ -372,7 +372,7 @@ async function mountRail(t, { stored = {}, railHeight = 2000, api = usageApi } =
     disconnect() {}
   };
   const settings = { usagePinned: true, usageRailShortLong: false, ...stored };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readActivityRailPins: async () => null,
     subscribeActivityRailPins: () => () => {},
     readSettings: async () => ({ ...settings }),
@@ -649,7 +649,7 @@ test('the usage menu lists Expand all accounts under Pin to rail and persists it
   await press(slots()[2]);
   await waitFor(() => settings.usageRailSlotsAll === true);
   assert.equal(settings.usageRailSlotsThree, false);
-  assert.equal(window.localStorage.getItem('mixdog.desktop.usage-rail-prefs.v2').includes('"slots":"all"'), true);
+  assert.equal(window.localStorage.getItem('cactuscode.desktop.usage-rail-prefs.v2').includes('"slots":"all"'), true);
 });
 
 test('no connected subscription: the panel says there is nothing to show and offers to connect one', async (t) => {
@@ -747,13 +747,13 @@ test('acp-antigravity loads multi-account roster in SidebarUsage (collapsed, exp
             {
               id: 'ag-1',
               label: 'Work',
-              email: 'work@mixdog.test',
+              email: 'work@cactuscode.test',
               usage: { windows: [{ label: '7D', usedPct: 35 }] },
             },
             {
               id: 'ag-2',
               label: 'Personal',
-              email: 'personal@mixdog.test',
+              email: 'personal@cactuscode.test',
               usage: { windows: [{ label: '7D', usedPct: 75 }] },
             },
           ]),
@@ -799,7 +799,7 @@ test('acp-antigravity loads multi-account roster in SidebarUsage (collapsed, exp
     usageRailShortLong: false,
     usageRailSlotsAll: true,
   };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readActivityRailPins: async () => null,
     subscribeActivityRailPins: () => () => {},
     readSettings: async () => ({ ...settings }),

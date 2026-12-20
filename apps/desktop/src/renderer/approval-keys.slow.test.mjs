@@ -538,7 +538,7 @@ test('two undecided cards in one pane: one key makes one decision, by the newest
 
 test('phone: a card arriving while the composer holds no draft closes the keyboard (also right after Send); unsent text keeps the caret', async () => {
   const doc = dom.window.document;
-  doc.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+  doc.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
   const row = doc.createElement('div');
   row.className = 'composer-input-row';
   const input = doc.createElement('textarea');
@@ -575,7 +575,7 @@ test('phone: a card arriving while the composer holds no draft closes the keyboa
     }
     input.value = '';
   } finally {
-    doc.documentElement.removeAttribute('data-mixdog-mobile-tabs');
+    doc.documentElement.removeAttribute('data-cactuscode-mobile-tabs');
     row.remove();
   }
 });

@@ -31,7 +31,7 @@ function useOtherAccountOffer(provider: string) {
     if (!provider) return undefined;
     let current = true;
     void Promise.resolve()
-      .then(() => invokeOrHeld(window.mixdogDesktop, { capability: 'getProviderAccounts', args: [provider] }))
+      .then(() => invokeOrHeld(window.cactuscodeDesktop, { capability: 'getProviderAccounts', args: [provider] }))
       .then(
         (response) => {
           if (current) setOtherAccount({ provider, offered: rosterOffersOtherAccount(response?.value) });
@@ -113,8 +113,8 @@ export function useConversationQuotaCard({
     const toggleResume = () =>
       whileToggling(() =>
         waiting
-          ? window.mixdogDesktop.cancelQuotaResume(sessionId)
-          : window.mixdogDesktop.scheduleQuotaResume(sessionId)
+          ? window.cactuscodeDesktop.cancelQuotaResume(sessionId)
+          : window.cactuscodeDesktop.scheduleQuotaResume(sessionId)
       );
     // Only an exhausted quota resets; a plan or billing stop has nothing to resume at.
     const resettable = stopped.kind === 'quota_exhausted';
@@ -143,7 +143,7 @@ export function useConversationQuotaCard({
       // the banner does not reopen.
       onCancel: () => {
         const dismissKey = quotaDismissKey(sessionId, resumeTurnKey);
-        void invokeResult(() => window.mixdogDesktop.cancelQuotaResume(sessionId)).then((cancelled) => {
+        void invokeResult(() => window.cactuscodeDesktop.cancelQuotaResume(sessionId)).then((cancelled) => {
           if (cancelled === true) setDismissedQuotaTurn(dismissKey);
         });
       },

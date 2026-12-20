@@ -6,9 +6,9 @@ import { createRoot } from 'react-dom/client';
 import { JSDOM } from 'jsdom';
 
 const dom = new JSDOM('<!doctype html><html><body><div id="root"></div></body></html>', {
-  url: 'https://mixdog.test/',
+  url: 'https://cactuscode.test/',
 });
-dom.window.document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+dom.window.document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
 globalThis.window = dom.window;
 globalThis.document = dom.window.document;
 globalThis.history = dom.window.history;
@@ -123,17 +123,17 @@ test('a layer that closes itself over an open parent does not traverse history',
   const closed = [];
   registerMobileBack(() => closed.push('dialog'));
   const releaseMenu = registerMobileBack(() => closed.push('menu'));
-  assert.equal(dom.window.history.state?.mixdogBack, 2);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 2);
 
   // The select inside the dialog closed through the UI while dialog stays open:
   // single shared sentinel stays armed with zero history.back() traversals.
   assert.equal(await quietWindow(() => releaseMenu()), 0);
   assert.deepEqual(closed, []);
-  assert.equal(dom.window.history.state?.mixdogBack, 1);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 1);
 
   await afterPopState(() => dom.window.history.back());
   assert.deepEqual(closed, ['dialog']);
-  assert.equal(dom.window.history.state?.mixdogBack, undefined);
+  assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 });
 
 test('a synchronous replacement layer reuses the single sentinel without history traversal', async () => {
@@ -148,11 +148,11 @@ test('a synchronous replacement layer reuses the single sentinel without history
     0
   );
   assert.deepEqual(closed, []);
-  assert.equal(dom.window.history.state?.mixdogBack, 1);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 1);
 
   await afterPopState(() => dom.window.history.back());
   assert.deepEqual(closed, ['settings']);
-  assert.equal(dom.window.history.state?.mixdogBack, undefined);
+  assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 });
 
 test('next-microtask replacement makes zero history.back() calls and stays armed', async () => {
@@ -172,10 +172,10 @@ test('next-microtask replacement makes zero history.back() calls and stays armed
   try {
     const releaseMenu = registerMobileBack(() => closed.push('menu'));
     assert.equal(pushCalls, 1);
-    assert.equal(dom.window.history.state?.mixdogBack, 1);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 1);
 
     releaseMenu();
-    assert.equal(dom.window.history.state?.mixdogBack, undefined, '1 -> 0 disarms mixdogBack synchronously in place');
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined, '1 -> 0 disarms cactuscodeBack synchronously in place');
     assert.equal(backCalls, 0, '1 -> 0 must never call history.back()');
 
     await Promise.resolve().then(() => {
@@ -185,7 +185,7 @@ test('next-microtask replacement makes zero history.back() calls and stays armed
     assert.equal(backCalls, 0, 'next-microtask replacement must see zero history.back() calls');
     assert.equal(pushCalls, 1, 'next-microtask replacement reuses disarmed sentinel in place');
     assert.deepEqual(closed, []);
-    assert.equal(dom.window.history.state?.mixdogBack, 1);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 1);
   } finally {
     dom.window.history.back = originalBack;
     dom.window.history.pushState = originalPush;
@@ -193,7 +193,7 @@ test('next-microtask replacement makes zero history.back() calls and stays armed
 
   await afterPopState(() => dom.window.history.back());
   assert.deepEqual(closed, ['settings']);
-  assert.equal(dom.window.history.state?.mixdogBack, undefined);
+  assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 });
 
 test('releasing an entry the back button already consumed is a no-op', async () => {
@@ -300,7 +300,7 @@ test('CloseWatcher works without transient user activation and never touches his
     releaseSheet();
     assert.equal(live().length, 0);
     assert.equal(dom.window.history.length, lengthBefore);
-    assert.equal(dom.window.history.state?.mixdogBack, undefined);
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
   } finally {
     releaseDock();
     releaseSheet();
@@ -343,16 +343,16 @@ test('a replacement layer opened after UI close of a sentinel layer reuses the d
 
     releaseOld();
     assert.equal(backCalls, 0, 'closing sentinel layer never calls history.back()');
-    assert.equal(dom.window.history.state?.mixdogBack, undefined);
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 
     registerMobileBack(() => closed.push('replacement'));
     assert.equal(pushCalls, 1, 'reusing the disarmed sentinel does not push a second history entry');
-    assert.equal(dom.window.history.state?.mixdogBack, 1);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 1);
 
     dom.window.history.back = originalBack;
     await afterPopState(() => dom.window.history.back());
     assert.deepEqual(closed, ['replacement']);
-    assert.equal(dom.window.history.state?.mixdogBack, undefined);
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
   } finally {
     dom.window.history.pushState = originalPush;
     dom.window.history.back = originalBack;
@@ -361,7 +361,7 @@ test('a replacement layer opened after UI close of a sentinel layer reuses the d
 
 test('desktop surfaces never arm a sentinel', () => {
   const root = dom.window.document.documentElement;
-  root.removeAttribute('data-mixdog-mobile-tabs');
+  root.removeAttribute('data-cactuscode-mobile-tabs');
   try {
     const length = dom.window.history.length;
     const release = registerMobileBack(() => {
@@ -370,7 +370,7 @@ test('desktop surfaces never arm a sentinel', () => {
     assert.equal(dom.window.history.length, length);
     release();
   } finally {
-    root.setAttribute('data-mixdog-mobile-tabs', '');
+    root.setAttribute('data-cactuscode-mobile-tabs', '');
   }
 });
 
@@ -378,7 +378,7 @@ test('simultaneous UI close of parent and child with synchronous replacement kee
   const closed = [];
   const releaseParent = registerMobileBack(() => closed.push('parent'));
   const releaseChild = registerMobileBack(() => closed.push('child'));
-  assert.equal(dom.window.history.state?.mixdogBack, 2);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 2);
 
   assert.equal(
     await quietWindow(() => {
@@ -389,27 +389,27 @@ test('simultaneous UI close of parent and child with synchronous replacement kee
     0
   );
   assert.deepEqual(closed, []);
-  assert.equal(dom.window.history.state?.mixdogBack, 1);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 1);
 
   await afterPopState(() => dom.window.history.back());
   assert.deepEqual(closed, ['next']);
-  assert.equal(dom.window.history.state?.mixdogBack, undefined);
+  assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 });
 
 test('releasing a lower layer keeps the upper layer armed for Back without history traversal', async () => {
   const closed = [];
   const releaseLower = registerMobileBack(() => closed.push('lower'));
   const releaseUpper = registerMobileBack(() => closed.push('upper'));
-  assert.equal(dom.window.history.state?.mixdogBack, 2);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 2);
 
   assert.equal(await quietWindow(() => releaseLower()), 0);
   assert.deepEqual(closed, []);
-  assert.equal(dom.window.history.state?.mixdogBack, 1);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 1);
 
   await afterPopState(() => dom.window.history.back());
   assert.deepEqual(closed, ['upper']);
   releaseUpper();
-  assert.equal(dom.window.history.state?.mixdogBack, undefined);
+  assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 });
 
 test('useMobileBack ignores inactive retained surfaces and re-arms when active', async () => {
@@ -438,11 +438,11 @@ test('useMobileBack ignores inactive retained surfaces and re-arms when active',
         )
       );
     });
-    assert.equal(dom.window.history.state?.mixdogBack, 1, 'inactive surface must not push a sentinel');
+    assert.equal(dom.window.history.state?.cactuscodeBack, 1, 'inactive surface must not push a sentinel');
 
     await afterPopState(() => dom.window.history.back());
     assert.deepEqual(closed, ['active-overlay']);
-    assert.equal(dom.window.history.state?.mixdogBack, undefined);
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 
     // Becoming active again arms the previously parked layer (same mounted component).
     await act(async () => {
@@ -463,7 +463,7 @@ test('useMobileBack ignores inactive retained surfaces and re-arms when active',
         )
       );
     });
-    assert.equal(dom.window.history.state?.mixdogBack, 1, 're-activated parked surface should arm its sentinel');
+    assert.equal(dom.window.history.state?.cactuscodeBack, 1, 're-activated parked surface should arm its sentinel');
 
     await afterPopState(() => dom.window.history.back());
     assert.deepEqual(closed, ['active-overlay', 'parked-overlay']);
@@ -478,7 +478,7 @@ test('shell + UI-closed overlay + immediate replacement never dismisses replacem
   const closed = [];
   const releaseShell = registerMobileBack(() => closed.push('shell'), 'shell');
   const releaseOverlay = registerMobileBack(() => closed.push('overlay'), 'overlay');
-  assert.equal(dom.window.history.state?.mixdogBack, 2);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 2);
 
   let backCalls = 0;
   const originalBack = dom.window.history.back.bind(dom.window.history);
@@ -496,16 +496,16 @@ test('shell + UI-closed overlay + immediate replacement never dismisses replacem
 
   assert.equal(backCalls, 0, 'shrinking a non-empty stack must never call history.back()');
   assert.deepEqual(closed, [], 'replacement must stay open with zero user Back presses');
-  assert.equal(dom.window.history.state?.mixdogBack, 2);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 2);
 
   await afterPopState(() => dom.window.history.back());
   assert.deepEqual(closed, ['replacement']);
-  assert.equal(dom.window.history.state?.mixdogBack, 1);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 1);
 
   await afterPopState(() => dom.window.history.back());
   assert.deepEqual(closed, ['replacement', 'shell']);
   releaseShell();
-  assert.equal(dom.window.history.state?.mixdogBack, undefined);
+  assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 });
 
 test('1 -> 0 + replacement triggers zero late cleanup traversal over 410 ms', async () => {
@@ -530,18 +530,18 @@ test('1 -> 0 + replacement triggers zero late cleanup traversal over 410 ms', as
 
   assert.equal(backCalls, 0, 'programmatic 1 -> 0 must never schedule history.back()');
   assert.deepEqual(closed, [], 'no late cleanup traversal may dismiss replacement without user Back');
-  assert.equal(dom.window.history.state?.mixdogBack, 1);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 1);
 
   await afterPopState(() => dom.window.history.back());
   assert.deepEqual(closed, ['replacement']);
-  assert.equal(dom.window.history.state?.mixdogBack, undefined);
+  assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 });
 
 test('shell + UI-closed overlay closes shell on the first physical Back even when iframes swallow history.back()', async () => {
   const closed = [];
   const releaseShell = registerMobileBack(() => closed.push('shell'), 'shell');
   const releaseOverlay = registerMobileBack(() => closed.push('overlay'), 'overlay');
-  assert.equal(dom.window.history.state?.mixdogBack, 2);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 2);
 
   const originalBack = dom.window.history.back.bind(dom.window.history);
   dom.window.history.back = () => {};
@@ -553,13 +553,13 @@ test('shell + UI-closed overlay closes shell on the first physical Back even whe
   }
 
   assert.deepEqual(closed, []);
-  assert.equal(dom.window.history.state?.mixdogBack, 1);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 1);
 
   // Next physical Back closes shell immediately on the very first press.
   await afterPopState(() => dom.window.history.back());
   assert.deepEqual(closed, ['shell']);
   releaseShell();
-  assert.equal(dom.window.history.state?.mixdogBack, undefined);
+  assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 });
 
 test('iframe activity + programmatic 1 -> 0 close + replacement closes replacement on first real Back', async () => {
@@ -568,7 +568,7 @@ test('iframe activity + programmatic 1 -> 0 close + replacement closes replaceme
 
   const closed = [];
   const releaseVisualize = registerMobileBack(() => closed.push('visualize'));
-  assert.equal(dom.window.history.state?.mixdogBack, 1);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 1);
 
   // Even if history.back() were swallowed by an embedded iframe during UI close,
   // programmatic 1 -> 0 never calls history.back() and disarms in place.
@@ -580,18 +580,18 @@ test('iframe activity + programmatic 1 -> 0 close + replacement closes replaceme
   try {
     releaseVisualize();
     assert.equal(backCalls, 0);
-    assert.equal(dom.window.history.state?.mixdogBack, undefined);
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
     registerMobileBack(() => closed.push('replacement'));
   } finally {
     dom.window.history.back = originalBack;
   }
 
-  assert.equal(dom.window.history.state?.mixdogBack, 1);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 1);
   // Real Back closes replacement (never swallowed as a cleanup echo).
   await afterPopState(() => dom.window.history.back());
   assert.deepEqual(closed, ['replacement']);
   assert.equal(dom.window.location.pathname, '/app');
-  assert.equal(dom.window.history.state?.mixdogBack, undefined);
+  assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 
   // Next Back leaves /app for /previous.
   await waitForPath('/previous', () => dom.window.history.back());
@@ -604,7 +604,7 @@ test('programmatic 1 -> 0 close with no replacement forwards browser Back direct
 
   const closed = [];
   const releaseLayer = registerMobileBack(() => closed.push('layer'));
-  assert.equal(dom.window.history.state?.mixdogBack, 1);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 1);
 
   let backCalls = 0;
   const originalBack = dom.window.history.back.bind(dom.window.history);
@@ -615,7 +615,7 @@ test('programmatic 1 -> 0 close with no replacement forwards browser Back direct
   try {
     releaseLayer();
     assert.equal(backCalls, 0, 'programmatic close disarms in place without calling history.back()');
-    assert.equal(dom.window.history.state?.mixdogBack, undefined);
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
   } finally {
     dom.window.history.back = originalBack;
   }
@@ -626,20 +626,20 @@ test('programmatic 1 -> 0 close with no replacement forwards browser Back direct
   assert.deepEqual(closed, []);
 });
 
-test('reload immediately strips stale mixdogBack and Back with no open layer lands on /previous', async () => {
+test('reload immediately strips stale cactuscodeBack and Back with no open layer lands on /previous', async () => {
   dom.window.history.pushState({ page: 'previous' }, '', '/previous');
   dom.window.history.pushState({ page: 'app' }, '', '/app');
 
   const preReloadRelease = registerMobileBack(() => {});
-  const staleToken = dom.window.history.state?.mixdogBackToken;
-  assert.equal(dom.window.history.state?.mixdogBack, 1);
+  const staleToken = dom.window.history.state?.cactuscodeBackToken;
+  assert.equal(dom.window.history.state?.cactuscodeBack, 1);
   assert.equal(typeof staleToken, 'string');
 
   // Simulate renderer reload while browser preserves window.history.state.
   __resetMobileBackForTest();
   void preReloadRelease;
-  assert.equal(dom.window.history.state?.mixdogBack, undefined, 'reload immediately strips stale mixdogBack');
-  assert.notEqual(dom.window.history.state?.mixdogBackToken, staleToken);
+  assert.equal(dom.window.history.state?.cactuscodeBack, undefined, 'reload immediately strips stale cactuscodeBack');
+  assert.notEqual(dom.window.history.state?.cactuscodeBackToken, staleToken);
 
   // With no layer open after reload, a single Back lands directly on /previous.
   await waitForPath('/previous', () => dom.window.history.back());
@@ -651,12 +651,12 @@ test('reload pushes a fresh sentinel for a new layer to truncate forward entries
   dom.window.history.pushState({ page: 'app' }, '', '/app');
 
   const preReloadRelease = registerMobileBack(() => {});
-  const staleToken = dom.window.history.state?.mixdogBackToken;
-  assert.equal(dom.window.history.state?.mixdogBack, 1);
+  const staleToken = dom.window.history.state?.cactuscodeBackToken;
+  assert.equal(dom.window.history.state?.cactuscodeBack, 1);
 
   __resetMobileBackForTest();
   void preReloadRelease;
-  assert.equal(dom.window.history.state?.mixdogBack, undefined);
+  assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 
   let pushCalls = 0;
   const originalPush = dom.window.history.pushState.bind(dom.window.history);
@@ -672,14 +672,14 @@ test('reload pushes a fresh sentinel for a new layer to truncate forward entries
   }
 
   assert.equal(pushCalls, 1, 'opening a layer after reload pushes a fresh sentinel to truncate stale forward entries');
-  assert.equal(dom.window.history.state?.mixdogBack, 1);
-  assert.notEqual(dom.window.history.state?.mixdogBackToken, staleToken);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 1);
+  assert.notEqual(dom.window.history.state?.cactuscodeBackToken, staleToken);
 
   // Back #1 closes the layer and lands on /app with clean state.
   await afterPopState(() => dom.window.history.back());
   assert.deepEqual(closed, ['after-reload']);
   assert.equal(dom.window.location.pathname, '/app');
-  assert.equal(dom.window.history.state?.mixdogBack, undefined);
+  assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 
   // Back #2 steps past the prior-boot disarmed sentinel and /app directly to /previous.
   await waitForPath('/previous', () => dom.window.history.back());
@@ -694,25 +694,25 @@ test('returning false from Back handler re-arms layer so busy dialogs absorb rep
     closed.push(busy ? 'child-veto' : 'child-close');
     if (busy) return false;
   }, 'modal');
-  assert.equal(dom.window.history.state?.mixdogBack, 2);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 2);
 
   // Two Back presses while busy must both be absorbed by the child without reaching parent.
   await afterPopState(() => dom.window.history.back());
   assert.deepEqual(closed, ['child-veto']);
-  assert.equal(dom.window.history.state?.mixdogBack, 2);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 2);
 
   await afterPopState(() => dom.window.history.back());
   assert.deepEqual(closed, ['child-veto', 'child-veto']);
-  assert.equal(dom.window.history.state?.mixdogBack, 2);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 2);
 
   // UI-side close after veto leaves the shared sentinel cleanly armed for parent without history traversal.
   assert.equal(await quietWindow(() => releaseChild()), 0);
-  assert.equal(dom.window.history.state?.mixdogBack, 1);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 1);
 
   await afterPopState(() => dom.window.history.back());
   assert.deepEqual(closed, ['child-veto', 'child-veto', 'parent']);
   releaseParent();
-  assert.equal(dom.window.history.state?.mixdogBack, undefined);
+  assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 });
 
 test('single CloseWatcher ensures prompt veto in same activation never closes parent dock', async () => {
@@ -765,13 +765,13 @@ test('priority tiers close higher tiers first regardless of registration order, 
   registerMobileBack(() => closed.push('tab'), 'tab');
   registerMobileBack(() => closed.push('overlay-2'), 'overlay');
   registerMobileBack(() => closed.push('shell-sub'), 'shell-sub');
-  assert.equal(dom.window.history.state?.mixdogBack, 5);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 5);
 
   for (let i = 0; i < 5; i += 1) {
     await afterPopState(() => dom.window.history.back());
   }
   assert.deepEqual(closed, ['overlay-2', 'overlay-1', 'shell-sub', 'shell', 'tab']);
-  assert.equal(dom.window.history.state?.mixdogBack, undefined);
+  assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 });
 
 test('2-layer history fallback closes layer 2 onto layer 1 sentinel with zero pushState in popstate', async () => {
@@ -789,18 +789,18 @@ test('2-layer history fallback closes layer 2 onto layer 1 sentinel with zero pu
     registerMobileBack(() => closed.push('layer-1'), 'shell');
     registerMobileBack(() => closed.push('layer-2'), 'overlay');
     assert.equal(pushCalls, 2, 'each stacked layer pushes its sentinel during open');
-    assert.equal(dom.window.history.state?.mixdogBack, 2);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 2);
 
     const pushesBeforeBack = pushCalls;
     await afterPopState(() => dom.window.history.back());
     assert.deepEqual(closed, ['layer-2']);
-    assert.equal(dom.window.history.state?.mixdogBack, 1);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 1);
     assert.equal(pushCalls, pushesBeforeBack, 'popstate for layer 2 must make zero pushState calls');
 
     await afterPopState(() => dom.window.history.back());
     assert.deepEqual(closed, ['layer-2', 'layer-1']);
     assert.equal(dom.window.location.pathname, '/app');
-    assert.equal(dom.window.history.state?.mixdogBack, undefined);
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
     assert.equal(pushCalls, pushesBeforeBack, 'popstate for layer 1 must make zero pushState calls');
 
     await waitForPath('/previous', () => dom.window.history.back());
@@ -884,29 +884,29 @@ test('retained iframe push buries parent sentinel so replacement pushes fresh se
     const closed = [];
     const releaseVisualize = registerMobileBack(() => closed.push('visualize'));
     assert.equal(jointHistory.length, 3);
-    assert.equal(jointHistory.state?.mixdogBack, 1);
+    assert.equal(jointHistory.state?.cactuscodeBack, 1);
 
     // Retained iframe navigates after the parent sentinel: joint history grows
     // to 4 while parent `history.state` still points at the buried sentinel.
     iframePush('/iframe-step-2');
     assert.equal(jointHistory.length, 4);
-    assert.equal(jointHistory.state?.mixdogBack, 1);
+    assert.equal(jointHistory.state?.cactuscodeBack, 1);
 
     // Programmatic close disarms in place without history.back().
     releaseVisualize();
-    assert.equal(jointHistory.state?.mixdogBack, undefined);
+    assert.equal(jointHistory.state?.cactuscodeBack, undefined);
 
     // Replacement layer MUST push a fresh sentinel on top of the iframe entry
     // instead of reusing the buried parent sentinel via replaceState.
     registerMobileBack(() => closed.push('replacement'));
     assert.equal(jointHistory.length, 5, 'replacement pushes a fresh sentinel above the iframe entry');
-    assert.equal(jointHistory.state?.mixdogBack, 1);
+    assert.equal(jointHistory.state?.cactuscodeBack, 1);
 
     // First Back closes replacement immediately rather than only traversing the iframe.
     await afterPopState(() => jointHistory.back());
     assert.deepEqual(closed, ['replacement']);
     assert.equal(iframeTraversals, 0, 'first Back must close replacement instead of traversing the iframe');
-    assert.equal(jointHistory.state?.mixdogBack, undefined);
+    assert.equal(jointHistory.state?.cactuscodeBack, undefined);
   } finally {
     if (origGlobalHistory) Object.defineProperty(globalThis, 'history', origGlobalHistory);
     if (origWindowHistory) Object.defineProperty(dom.window, 'history', origWindowHistory);
@@ -921,7 +921,7 @@ test('reload over sequenced 2-sentinel stack steps through both sentinels and /a
   registerMobileBack(() => {}, 'overlay');
 
   __resetMobileBackForTest();
-  assert.equal(dom.window.history.state?.mixdogBack, undefined, 'reload adopts top sentinel as disarmed');
+  assert.equal(dom.window.history.state?.cactuscodeBack, undefined, 'reload adopts top sentinel as disarmed');
 
   // With no open layer, a single Back steps past sentinel 1 and /app directly onto /previous.
   await waitForPath('/previous', () => dom.window.history.back());
@@ -934,18 +934,18 @@ test('Forward onto a previously popped sentinel adopts it disarmed and Back land
 
   const closed = [];
   registerMobileBack(() => closed.push('layer'));
-  assert.equal(dom.window.history.state?.mixdogBack, 1);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 1);
 
   // Close last layer with Back -> lands on /app.
   await afterPopState(() => dom.window.history.back());
   assert.deepEqual(closed, ['layer']);
   assert.equal(dom.window.location.pathname, '/app');
-  assert.equal(dom.window.history.state?.mixdogBack, undefined);
+  assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 
   // Press Forward onto the previously popped sentinel.
   await afterPopState(() => dom.window.history.forward());
-  assert.equal(dom.window.history.state?.mixdogBack, undefined, 'forwarded sentinel must stay disarmed');
-  assert.equal(typeof dom.window.history.state?.mixdogBackToken, 'string');
+  assert.equal(dom.window.history.state?.cactuscodeBack, undefined, 'forwarded sentinel must stay disarmed');
+  assert.equal(typeof dom.window.history.state?.cactuscodeBackToken, 'string');
 
   // Pressing Back now forwards past /app directly onto /previous.
   await waitForPath('/previous', () => dom.window.history.back());
@@ -1028,23 +1028,23 @@ test('Back then retained iframe replacing forward entry (length 4 -> 4) pushes f
     const releaseLower = registerMobileBack(() => closed.push('lower'), 'shell');
     registerMobileBack(() => closed.push('upper'), 'overlay');
     assert.equal(jointHistory.length, 4);
-    assert.equal(jointHistory.state?.mixdogBack, 2);
+    assert.equal(jointHistory.state?.cactuscodeBack, 2);
 
     // Back closes upper layer, leaving 1 forward entry (cursor = 2, length = 4).
     await afterPopState(() => jointHistory.back());
     assert.deepEqual(closed, ['upper']);
     assert.equal(jointHistory.length, 4);
-    assert.equal(jointHistory.state?.mixdogBack, 1);
+    assert.equal(jointHistory.state?.cactuscodeBack, 1);
 
     // Retained iframe navigates: replaces forward entry so length stays 4 -> 4
     // while parent `history.state` still holds lower's sentinel token.
     iframePush('/iframe-step-2');
     assert.equal(jointHistory.length, 4);
-    assert.equal(jointHistory.state?.mixdogBack, 1);
+    assert.equal(jointHistory.state?.cactuscodeBack, 1);
 
     // Close lower via UI (1 -> 0), then open replacement (0 -> 1).
     releaseLower();
-    assert.equal(jointHistory.state?.mixdogBack, undefined);
+    assert.equal(jointHistory.state?.cactuscodeBack, undefined);
 
     registerMobileBack(() => closed.push('replacement'), 'overlay');
     assert.equal(
@@ -1052,7 +1052,7 @@ test('Back then retained iframe replacing forward entry (length 4 -> 4) pushes f
       5,
       'replacement must push above the iframe entry instead of reusing buried sentinel'
     );
-    assert.equal(jointHistory.state?.mixdogBack, 1);
+    assert.equal(jointHistory.state?.cactuscodeBack, 1);
 
     // First Back closes replacement instead of traversing the iframe.
     await afterPopState(() => jointHistory.back());
@@ -1085,18 +1085,18 @@ test('dock + vetoing prompt pressed Back twice performs zero pushState inside po
       if (busy) return false;
     }, 'modal');
     assert.equal(pushCalls, 2);
-    assert.equal(dom.window.history.state?.mixdogBack, 2);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 2);
 
     const pushesBeforeBack = pushCalls;
     await afterPopState(() => dom.window.history.back());
     assert.deepEqual(closed, ['prompt-veto']);
     assert.equal(pushCalls, pushesBeforeBack, 'veto #1 must make zero pushState calls inside popstate');
-    assert.equal(dom.window.history.state?.mixdogBack, 2);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 2);
 
     await afterPopState(() => dom.window.history.back());
     assert.deepEqual(closed, ['prompt-veto', 'prompt-veto']);
     assert.equal(pushCalls, pushesBeforeBack, 'veto #2 must make zero pushState calls inside popstate');
-    assert.equal(dom.window.history.state?.mixdogBack, 2);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 2);
 
     // Once unblocked, Back closes prompt onto dock's pre-pushed sentinel, then dock onto /app.
     busy = false;
@@ -1104,14 +1104,14 @@ test('dock + vetoing prompt pressed Back twice performs zero pushState inside po
     releasePrompt();
     assert.deepEqual(closed, ['prompt-veto', 'prompt-veto', 'prompt-close']);
     assert.equal(pushCalls, pushesBeforeBack);
-    assert.equal(dom.window.history.state?.mixdogBack, 1);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 1);
 
     await afterPopState(() => dom.window.history.back());
     releaseDock();
     assert.deepEqual(closed, ['prompt-veto', 'prompt-veto', 'prompt-close', 'dock']);
     assert.equal(pushCalls, pushesBeforeBack);
     assert.equal(dom.window.location.pathname, '/app');
-    assert.equal(dom.window.history.state?.mixdogBack, undefined);
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
   } finally {
     dom.window.history.pushState = originalPush;
   }
@@ -1124,13 +1124,13 @@ test('2 layers -> Back x2 -> Forward x2 stays on /app without calling history.ba
   const closed = [];
   registerMobileBack(() => closed.push('layer-1'), 'shell');
   registerMobileBack(() => closed.push('layer-2'), 'overlay');
-  assert.equal(dom.window.history.state?.mixdogBack, 2);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 2);
 
   await afterPopState(() => dom.window.history.back());
   await afterPopState(() => dom.window.history.back());
   assert.deepEqual(closed, ['layer-2', 'layer-1']);
   assert.equal(dom.window.location.pathname, '/app');
-  assert.equal(dom.window.history.state?.mixdogBack, undefined);
+  assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 
   let backCalls = 0;
   const originalBack = dom.window.history.back.bind(dom.window.history);
@@ -1143,13 +1143,13 @@ test('2 layers -> Back x2 -> Forward x2 stays on /app without calling history.ba
     await afterPopState(() => dom.window.history.forward());
     assert.equal(backCalls, 0, 'Forward #1 must not trigger history.back()');
     assert.equal(dom.window.location.pathname, '/app');
-    assert.equal(dom.window.history.state?.mixdogBack, undefined);
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 
     // Forward #2 lands on sentinel 2 (higher same-boot seq) -> recognized as Forward, zero history.back().
     await afterPopState(() => dom.window.history.forward());
     assert.equal(backCalls, 0, 'Forward #2 must not be mistaken for Back');
     assert.equal(dom.window.location.pathname, '/app');
-    assert.equal(dom.window.history.state?.mixdogBack, undefined);
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
   } finally {
     dom.window.history.back = originalBack;
   }
@@ -1165,7 +1165,7 @@ test('non-native CloseWatcher browser reload over legacy sentinel leaves history
   let replaceCalls = 0;
   let release = () => {};
   try {
-    originalReplace({ mixdogBack: 1 }, '', '/app');
+    originalReplace({ cactuscodeBack: 1 }, '', '/app');
     dom.window.history.replaceState = (...args) => {
       replaceCalls += 1;
       return originalReplace(...args);
@@ -1174,7 +1174,7 @@ test('non-native CloseWatcher browser reload over legacy sentinel leaves history
     // Simulate reload on a non-native CloseWatcher browser.
     __resetMobileBackForTest();
     assert.equal(replaceCalls, 0, 'CloseWatcher boot must never rewrite history.state');
-    assert.deepEqual(dom.window.history.state, { mixdogBack: 1 });
+    assert.deepEqual(dom.window.history.state, { cactuscodeBack: 1 });
 
     // Opening and closing a layer via CloseWatcher also never touches history.state.
     const closed = [];
@@ -1183,7 +1183,7 @@ test('non-native CloseWatcher browser reload over legacy sentinel leaves history
     assert.deepEqual(closed, ['sheet']);
     release();
     assert.equal(replaceCalls, 0, 'CloseWatcher layer lifecycle must never call replaceState');
-    assert.deepEqual(dom.window.history.state, { mixdogBack: 1 });
+    assert.deepEqual(dom.window.history.state, { cactuscodeBack: 1 });
   } finally {
     release();
     dom.window.history.replaceState = originalReplace;
@@ -1198,30 +1198,30 @@ test('reload on upper sentinel -> open 1 layer -> Back -> Forward stays on /app 
   // Boot #1: open two layers pushing lower (seq 1) and upper (seq 2) sentinels.
   registerMobileBack(() => {}, 'shell');
   registerMobileBack(() => {}, 'overlay');
-  assert.equal(dom.window.history.state?.mixdogBack, 2);
-  const upperSeqBeforeReload = dom.window.history.state?.mixdogBackSeq;
+  assert.equal(dom.window.history.state?.cactuscodeBack, 2);
+  const upperSeqBeforeReload = dom.window.history.state?.cactuscodeBackSeq;
   assert.equal(typeof upperSeqBeforeReload, 'number');
 
   // Reload on the upper sentinel: adopts it disarmed while preserving seq.
   __resetMobileBackForTest();
-  assert.equal(dom.window.history.state?.mixdogBack, undefined);
-  assert.equal(dom.window.history.state?.mixdogBackSeq, upperSeqBeforeReload);
+  assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
+  assert.equal(dom.window.history.state?.cactuscodeBackSeq, upperSeqBeforeReload);
 
   // Open one layer (pushes seq 3 above seq 2), then press Back to close it (lands on seq 2).
   const closed = [];
   registerMobileBack(() => closed.push('post-reload-layer'), 'overlay');
-  assert.equal(dom.window.history.state?.mixdogBack, 1);
-  const postReloadSeq = dom.window.history.state?.mixdogBackSeq;
+  assert.equal(dom.window.history.state?.cactuscodeBack, 1);
+  const postReloadSeq = dom.window.history.state?.cactuscodeBackSeq;
   assert.ok(postReloadSeq > upperSeqBeforeReload);
 
   await afterPopState(() => dom.window.history.back());
   assert.deepEqual(closed, ['post-reload-layer']);
   assert.equal(dom.window.location.pathname, '/app');
-  assert.equal(dom.window.history.state?.mixdogBack, undefined);
+  assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
   assert.equal(
-    dom.window.history.state?.mixdogBackSeq,
+    dom.window.history.state?.cactuscodeBackSeq,
     upperSeqBeforeReload,
-    'prior-boot sentinel must preserve its original mixdogBackSeq strictly below the post-reload sentinel'
+    'prior-boot sentinel must preserve its original cactuscodeBackSeq strictly below the post-reload sentinel'
   );
 
   // Press Forward onto the upper sentinel: must recognize Forward, zero history.back(), stay on /app.
@@ -1235,7 +1235,7 @@ test('reload on upper sentinel -> open 1 layer -> Back -> Forward stays on /app 
     await afterPopState(() => dom.window.history.forward());
     assert.equal(backCalls, 0, 'Forward onto upper sentinel after reload must never call history.back()');
     assert.equal(dom.window.location.pathname, '/app');
-    assert.equal(dom.window.history.state?.mixdogBack, undefined);
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
   } finally {
     dom.window.history.back = originalBack;
   }
@@ -1248,19 +1248,19 @@ test('reload on upper sentinel -> open 1 layer -> Back -> Forward stays on /app 
 test('reopening a child over a persistent parent keeps history.length constant across repeated cycles', async () => {
   const closed = [];
   const releaseParent = registerMobileBack(() => closed.push('parent'), 'shell');
-  assert.equal(dom.window.history.state?.mixdogBack, 1);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 1);
 
   registerMobileBack(() => closed.push('child-0'), 'overlay');
-  assert.equal(dom.window.history.state?.mixdogBack, 2);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 2);
   const steadyLength = dom.window.history.length;
 
   for (let cycle = 1; cycle <= 4; cycle += 1) {
     await afterPopState(() => dom.window.history.back());
     assert.equal(closed.at(-1), `child-${cycle - 1}`);
-    assert.equal(dom.window.history.state?.mixdogBack, 1, `parent stays armed on cycle ${cycle}`);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 1, `parent stays armed on cycle ${cycle}`);
 
     registerMobileBack(() => closed.push(`child-${cycle}`), 'overlay');
-    assert.equal(dom.window.history.state?.mixdogBack, 2);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 2);
     assert.equal(dom.window.history.length, steadyLength, `history.length must stay constant on reopen cycle ${cycle}`);
   }
 
@@ -1269,7 +1269,7 @@ test('reopening a child over a persistent parent keeps history.length constant a
   await afterPopState(() => dom.window.history.back());
   releaseParent();
   assert.deepEqual(closed, ['child-0', 'child-1', 'child-2', 'child-3', 'child-4', 'parent']);
-  assert.equal(dom.window.history.state?.mixdogBack, undefined);
+  assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 });
 
 test('at Chromium 50-entry history cap, UI close + replacement pushes fresh sentinel above iframe entry', async () => {
@@ -1352,20 +1352,20 @@ test('at Chromium 50-entry history cap, UI close + replacement pushes fresh sent
     const closed = [];
     const releaseLayer = registerMobileBack(() => closed.push('visualize'), 'overlay');
     assert.equal(cappedHistory.length, MAX_CAP);
-    assert.equal(cappedHistory.state?.mixdogBack, 1);
+    assert.equal(cappedHistory.state?.cactuscodeBack, 1);
 
     // Retained iframe pushes at the 50-entry cap: length stays 50 and no parent popstate fires.
     appendCapped({ kind: 'iframe', url: '/iframe-2', state: null });
     assert.equal(cappedHistory.length, MAX_CAP);
-    assert.equal(cappedHistory.state?.mixdogBack, 1);
+    assert.equal(cappedHistory.state?.cactuscodeBack, 1);
 
     // Close layer via UI (1 -> 0) and open replacement (0 -> 1).
     releaseLayer();
-    assert.equal(cappedHistory.state?.mixdogBack, undefined);
+    assert.equal(cappedHistory.state?.cactuscodeBack, undefined);
 
     registerMobileBack(() => closed.push('replacement'), 'overlay');
     assert.equal(entries[cursor].kind, 'parent', 'replacement must push a fresh sentinel on top of the iframe entry');
-    assert.equal(cappedHistory.state?.mixdogBack, 1);
+    assert.equal(cappedHistory.state?.cactuscodeBack, 1);
 
     // First Back closes replacement instead of traversing the iframe.
     await afterPopState(() => cappedHistory.back());
@@ -1395,11 +1395,11 @@ test('presence of an iframe in DOM prevents reusing a disarmed sentinel in place
     assert.equal(pushCalls, 1);
 
     releaseFirst();
-    assert.equal(dom.window.history.state?.mixdogBack, undefined);
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 
     registerMobileBack(() => closed.push('replacement'), 'overlay');
     assert.equal(pushCalls, 2, 'subframe presence must push a fresh sentinel instead of reusing disarmed entry');
-    assert.equal(dom.window.history.state?.mixdogBack, 1);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 1);
 
     await afterPopState(() => dom.window.history.back());
     assert.deepEqual(closed, ['replacement']);
@@ -1412,14 +1412,14 @@ test('presence of an iframe in DOM prevents reusing a disarmed sentinel in place
 test('reload on lower legacy sequenceless sentinel -> Forward onto upper legacy sentinel stays on /app without history.back()', async () => {
   dom.window.history.pushState({ page: 'prev' }, '', '/prev');
   dom.window.history.pushState({ page: 'app' }, '', '/app');
-  dom.window.history.pushState({ mixdogBack: 1 }, '', '/app');
-  dom.window.history.pushState({ mixdogBack: 2 }, '', '/app');
+  dom.window.history.pushState({ cactuscodeBack: 1 }, '', '/app');
+  dom.window.history.pushState({ cactuscodeBack: 2 }, '', '/app');
 
   // Go Back to the lower legacy sentinel, then reload (no push in new boot).
   await afterPopState(() => dom.window.history.back());
   __resetMobileBackForTest();
-  assert.equal(dom.window.history.state?.mixdogBack, undefined);
-  assert.equal(dom.window.history.state?.mixdogBackSeq, undefined);
+  assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
+  assert.equal(dom.window.history.state?.cactuscodeBackSeq, undefined);
 
   let backCalls = 0;
   const originalBack = dom.window.history.back.bind(dom.window.history);
@@ -1433,7 +1433,7 @@ test('reload on lower legacy sequenceless sentinel -> Forward onto upper legacy 
     await afterPopState(() => dom.window.history.forward());
     assert.equal(backCalls, 0, 'Forward onto sequenceless legacy sentinel must never call history.back()');
     assert.equal(dom.window.location.pathname, '/app');
-    assert.equal(dom.window.history.state?.mixdogBack, undefined);
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
   } finally {
     dom.window.history.back = originalBack;
   }
@@ -1449,9 +1449,9 @@ test('reload on lower legacy sequenceless sentinel -> Forward onto upper legacy 
 test('forwardingDisarmed hitting oldest entry at history cap does not hijack a later Forward', async () => {
   // Simulate 50-entry cap where `/app` was evicted so index 0 is a disarmed sentinel.
   const entries = [
-    { url: '/app', state: { mixdogBackToken: 'old:48', mixdogBackSeq: 48 } },
-    { url: '/app', state: { mixdogBackToken: 'old:49', mixdogBackSeq: 49 } },
-    { url: '/app', state: { mixdogBackToken: 'old:50', mixdogBackSeq: 50 } },
+    { url: '/app', state: { cactuscodeBackToken: 'old:48', cactuscodeBackSeq: 48 } },
+    { url: '/app', state: { cactuscodeBackToken: 'old:49', cactuscodeBackSeq: 49 } },
+    { url: '/app', state: { cactuscodeBackToken: 'old:50', cactuscodeBackSeq: 50 } },
   ];
   let cursor = 2;
   let backCalls = 0;
@@ -1508,7 +1508,7 @@ test('forwardingDisarmed hitting oldest entry at history cap does not hijack a l
     await new Promise((resolve) => setTimeout(resolve, 20));
     assert.equal(cursor, 1, 'Forward must stay on user-selected entry index 1');
     assert.equal(backCalls, backCallsBeforeForward, 'Forward must not be hijacked by stuck forwardingDisarmed');
-    assert.equal(cappedHistory.state?.mixdogBack, undefined);
+    assert.equal(cappedHistory.state?.cactuscodeBack, undefined);
   } finally {
     if (origGlobalHistory) Object.defineProperty(globalThis, 'history', origGlobalHistory);
     if (origWindowHistory) Object.defineProperty(dom.window, 'history', origWindowHistory);
@@ -1524,11 +1524,11 @@ test('reload on lower sentinel pushes fresh sentinel when opening a layer, trunc
   registerMobileBack(() => {}, 'overlay');
   // Go Back to parent sentinel, leaving child sentinel in forward history.
   await afterPopState(() => dom.window.history.back());
-  assert.equal(dom.window.history.state?.mixdogBack, 1);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 1);
 
   // Reload on lower sentinel.
   __resetMobileBackForTest();
-  assert.equal(dom.window.history.state?.mixdogBack, undefined);
+  assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 
   let pushCalls = 0;
   const originalPush = dom.window.history.pushState.bind(dom.window.history);
@@ -1561,16 +1561,16 @@ test('closing grandchild via UI then Back out of child keeps history.length cons
   const releaseParent = registerMobileBack(() => closed.push('parent'), 'shell');
   registerMobileBack(() => closed.push('child-1'), 'overlay');
   const releaseGrandchild = registerMobileBack(() => closed.push('grandchild'), 'modal');
-  assert.equal(dom.window.history.state?.mixdogBack, 3);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 3);
   const lengthAfterGrandchild = dom.window.history.length;
 
   // Close grandchild via UI (3 -> 2), then press Back out of child (2 -> 1, landing on armed parent).
   releaseGrandchild();
-  assert.equal(dom.window.history.state?.mixdogBack, 2);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 2);
 
   await afterPopState(() => dom.window.history.back());
   assert.deepEqual(closed, ['child-1']);
-  assert.equal(dom.window.history.state?.mixdogBack, 1);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 1);
 
   // Reopening child (1 -> 2) must push ONLY 1 fresh sentinel replacing the forward slot,
   // keeping history.length constant instead of rebuilding both parent and child.
@@ -1588,16 +1588,16 @@ test('closing grandchild via UI then Back out of child keeps history.length cons
 
   assert.equal(pushCalls, 1, 'reopening child over armed parent must push only 1 delta sentinel');
   assert.equal(dom.window.history.length, lengthAfterGrandchild, 'history.length must stay constant');
-  assert.equal(dom.window.history.state?.mixdogBack, 2);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 2);
 
   await afterPopState(() => dom.window.history.back());
   assert.deepEqual(closed, ['child-1', 'child-2']);
-  assert.equal(dom.window.history.state?.mixdogBack, 1);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 1);
 
   await afterPopState(() => dom.window.history.back());
   releaseParent();
   assert.deepEqual(closed, ['child-1', 'child-2', 'parent']);
-  assert.equal(dom.window.history.state?.mixdogBack, undefined);
+  assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 
   await waitForPath('/prev', () => dom.window.history.back());
   assert.equal(dom.window.location.pathname, '/prev');
@@ -1614,7 +1614,7 @@ test('multi-step history jump across a vetoing top layer runs the veto callback 
     closed.push(busy ? 'prompt-veto' : 'prompt-close');
     if (busy) return false;
   }, 'modal');
-  assert.equal(dom.window.history.state?.mixdogBack, 2);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 2);
 
   let pushCalls = 0;
   const originalPush = dom.window.history.pushState.bind(dom.window.history);
@@ -1628,19 +1628,19 @@ test('multi-step history jump across a vetoing top layer runs the veto callback 
     await afterPopState(() => dom.window.history.go(-2));
     assert.deepEqual(closed, ['prompt-veto'], 'multi-step jump across vetoing layer must invoke veto callback once');
     assert.equal(pushCalls, 0, 'multi-step veto restoration must make zero pushState calls');
-    assert.equal(dom.window.history.state?.mixdogBack, 2);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 2);
 
     // Unblock and verify both layers still close cleanly one per Back.
     busy = false;
     await afterPopState(() => dom.window.history.back());
     releasePrompt();
     assert.deepEqual(closed, ['prompt-veto', 'prompt-close']);
-    assert.equal(dom.window.history.state?.mixdogBack, 1);
+    assert.equal(dom.window.history.state?.cactuscodeBack, 1);
 
     await afterPopState(() => dom.window.history.back());
     releaseDock();
     assert.deepEqual(closed, ['prompt-veto', 'prompt-close', 'dock']);
-    assert.equal(dom.window.history.state?.mixdogBack, undefined);
+    assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
   } finally {
     dom.window.history.pushState = originalPush;
   }
@@ -1650,8 +1650,8 @@ test('legacy Forward after reload + push + Back to /app + Forward twice stays pu
   // Start at `/app` as the oldest entry (no `/prev`), with two legacy sentinels L1, L2.
   const entries = [
     { url: '/app', state: { page: 'app' } },
-    { url: '/app', state: { mixdogBack: 1 } },
-    { url: '/app', state: { mixdogBack: 2 } },
+    { url: '/app', state: { cactuscodeBack: 1 } },
+    { url: '/app', state: { cactuscodeBack: 2 } },
   ];
   let cursor = 2;
   let backCalls = 0;
@@ -1715,7 +1715,7 @@ test('legacy Forward after reload + push + Back to /app + Forward twice stays pu
     await new Promise((resolve) => setTimeout(resolve, 20));
     assert.equal(cursor, 2, 'Forward #2 onto L2 must stay on L2 instead of reversing to /app');
     assert.equal(backCalls, backCallsBeforeForward, 'Forward #2 onto L2 must not call history.back()');
-    assert.equal(mockHistory.state?.mixdogBack, undefined);
+    assert.equal(mockHistory.state?.cactuscodeBack, undefined);
   } finally {
     if (origGlobalHistory) Object.defineProperty(globalThis, 'history', origGlobalHistory);
     if (origWindowHistory) Object.defineProperty(dom.window, 'history', origWindowHistory);
@@ -1806,18 +1806,18 @@ test('veto restoration after history jump before iframe jumps atomically over if
       if (busy) return false;
     }, 'modal');
     const topCursor = cursor;
-    assert.equal(jointHistory.state?.mixdogBack, 2);
+    assert.equal(jointHistory.state?.cactuscodeBack, 2);
 
     // History menu jumps straight to S1 (before F1).
     await afterPopState(() => jointHistory.go(s1Cursor - topCursor));
     assert.deepEqual(closed, ['prompt-veto'], 'veto callback runs once');
     assert.equal(iframeStalls, 0, 'atomic history.go(delta) must skip over intermediate iframe entry');
     assert.equal(cursor, topCursor, 'restoration lands directly back on top sentinel');
-    assert.equal(jointHistory.state?.mixdogBack, 2);
+    assert.equal(jointHistory.state?.cactuscodeBack, 2);
 
     // Opening another layer afterward arms normally and closes on Back.
     registerMobileBack(() => closed.push('new-modal'), 'modal');
-    assert.equal(jointHistory.state?.mixdogBack, 3);
+    assert.equal(jointHistory.state?.cactuscodeBack, 3);
     await afterPopState(() => jointHistory.back());
     assert.deepEqual(closed, ['prompt-veto', 'new-modal']);
 
@@ -1922,7 +1922,7 @@ test('stalled veto restoration on iframe never blocks future layers from arming'
 
     // Opening a new layer MUST clear the stalled restoration and arm normally.
     registerMobileBack(() => closed.push('later-layer'), 'modal');
-    assert.equal(cappedHistory.state?.mixdogBack, 3);
+    assert.equal(cappedHistory.state?.cactuscodeBack, 3);
     assert.equal(entries[cursor].kind, 'parent');
 
     await afterPopState(() => cappedHistory.back());
@@ -2009,7 +2009,7 @@ test('reopening child when retained iframe navigated into vacated forward slot r
     // Back closes child-1, landing on parent's sentinel with 1 forward slot.
     await afterPopState(() => jointHistory.back());
     assert.deepEqual(closed, ['child-1']);
-    assert.equal(jointHistory.state?.mixdogBack, 1);
+    assert.equal(jointHistory.state?.cactuscodeBack, 1);
 
     // Retained iframe navigates into the vacated forward slot (length stays 4).
     entries.length = cursor + 1;
@@ -2019,12 +2019,12 @@ test('reopening child when retained iframe navigated into vacated forward slot r
 
     // Reopening child must rebuild fresh sentinels for BOTH parent and child above F1.
     registerMobileBack(() => closed.push('child-2'), 'overlay');
-    assert.equal(jointHistory.state?.mixdogBack, 2);
+    assert.equal(jointHistory.state?.cactuscodeBack, 2);
 
     // Back #1 closes child-2, Back #2 closes parent with ZERO iframe traversals.
     await afterPopState(() => jointHistory.back());
     assert.deepEqual(closed, ['child-1', 'child-2']);
-    assert.equal(jointHistory.state?.mixdogBack, 1);
+    assert.equal(jointHistory.state?.cactuscodeBack, 1);
 
     await afterPopState(() => jointHistory.back());
     releaseParent();
@@ -2092,9 +2092,9 @@ test('at 50-entry cap with NO iframe, repeated UI open/close reuses sentinel wit
     // Open and UI-close a single layer 50 times at the 50-entry cap with no iframe.
     for (let i = 0; i < 50; i += 1) {
       const release = registerMobileBack(() => {}, 'overlay');
-      assert.equal(cappedHistory.state?.mixdogBack, 1);
+      assert.equal(cappedHistory.state?.cactuscodeBack, 1);
       release();
-      assert.equal(cappedHistory.state?.mixdogBack, undefined);
+      assert.equal(cappedHistory.state?.cactuscodeBack, undefined);
     }
 
     assert.equal(pushCalls, 1, 'repeated UI open/close with no iframe reuses the single sentinel in place');
@@ -2192,7 +2192,7 @@ test('vetoed dialog after iframe navigation + UI close restores via +1 without g
     assert.equal(jointHistory.length, 3);
 
     releaseFirst();
-    assert.equal(jointHistory.state?.mixdogBack, undefined);
+    assert.equal(jointHistory.state?.cactuscodeBack, undefined);
 
     let busy = true;
     const releaseVeto = registerMobileBack(() => {
@@ -2200,24 +2200,24 @@ test('vetoed dialog after iframe navigation + UI close restores via +1 without g
       if (busy) return false;
     }, 'modal');
     assert.equal(jointHistory.length, 4);
-    assert.equal(jointHistory.state?.mixdogBack, 1);
+    assert.equal(jointHistory.state?.cactuscodeBack, 1);
 
     // Pressing Back lands on F1 (pos 3); restoration must step +1 (never out-of-range go(+2)).
     await afterPopState(() => jointHistory.back());
     assert.equal(outOfRangeGo, 0, 'restoration must never issue out-of-range go(+2)');
     assert.deepEqual(closed, ['veto']);
     assert.equal(cursor, 3, 'restoration must land back on S2');
-    assert.equal(jointHistory.state?.mixdogBack, 1, 'dialog must stay armed after veto');
+    assert.equal(jointHistory.state?.cactuscodeBack, 1, 'dialog must stay armed after veto');
 
     // Second Back while still busy also restores cleanly.
     await afterPopState(() => jointHistory.back());
     assert.equal(outOfRangeGo, 0);
     assert.deepEqual(closed, ['veto', 'veto']);
-    assert.equal(jointHistory.state?.mixdogBack, 1);
+    assert.equal(jointHistory.state?.cactuscodeBack, 1);
 
     busy = false;
     releaseVeto();
-    assert.equal(jointHistory.state?.mixdogBack, undefined);
+    assert.equal(jointHistory.state?.cactuscodeBack, undefined);
   } finally {
     if (origGlobalHistory) Object.defineProperty(globalThis, 'history', origGlobalHistory);
     if (origWindowHistory) Object.defineProperty(dom.window, 'history', origWindowHistory);
@@ -2226,7 +2226,7 @@ test('vetoed dialog after iframe navigation + UI close restores via +1 without g
   }
 });
 
-test('closing all layers after stalled restore at 50-entry cap disarms mixdogBack', async () => {
+test('closing all layers after stalled restore at 50-entry cap disarms cactuscodeBack', async () => {
   const entries = [];
   for (let i = 0; i < 49; i += 1) {
     entries.push({ kind: 'parent', url: `/p-${i}`, state: { page: i } });
@@ -2302,19 +2302,19 @@ test('closing all layers after stalled restore at 50-entry cap disarms mixdogBac
     appendCapped({ kind: 'iframe', url: '/iframe-cap', state: null });
     const releasePrompt = registerMobileBack(() => false, 'modal');
 
-    // Jump back 3 entries onto dock's older sentinel (mixdogBack === 1);
+    // Jump back 3 entries onto dock's older sentinel (cactuscodeBack === 1);
     // restoration forward() lands on the iframe entry and stalls.
     cappedHistory.go(-3);
     await new Promise((resolve) => setTimeout(resolve, 25));
-    assert.equal(cappedHistory.state?.mixdogBack, 1);
+    assert.equal(cappedHistory.state?.cactuscodeBack, 1);
 
-    // UI-close both prompt and dock (0 open layers): mixdogBack MUST be disarmed.
+    // UI-close both prompt and dock (0 open layers): cactuscodeBack MUST be disarmed.
     releasePrompt();
     releaseDock();
     assert.equal(
-      cappedHistory.state?.mixdogBack,
+      cappedHistory.state?.cactuscodeBack,
       undefined,
-      'closing all layers after stalled restore must disarm mixdogBack'
+      'closing all layers after stalled restore must disarm cactuscodeBack'
     );
   } finally {
     if (origGlobalHistory) Object.defineProperty(globalThis, 'history', origGlobalHistory);
@@ -2327,8 +2327,8 @@ test('closing all layers after stalled restore at 50-entry cap disarms mixdogBac
 test('Forward from oldest sequenceless legacy entry stays on L2 without history.back()', async () => {
   // `/app` evicted: only two legacy sequenceless sentinels remain.
   const entries = [
-    { url: '/app', state: { mixdogBack: 1 } },
-    { url: '/app', state: { mixdogBack: 2 } },
+    { url: '/app', state: { cactuscodeBack: 1 } },
+    { url: '/app', state: { cactuscodeBack: 2 } },
   ];
   let cursor = 1;
   let backCalls = 0;
@@ -2388,7 +2388,7 @@ test('Forward from oldest sequenceless legacy entry stays on L2 without history.
     await new Promise((resolve) => setTimeout(resolve, 20));
     assert.equal(cursor, 1, 'Forward must stay on L2 instead of reversing to L1');
     assert.equal(backCalls, backCallsBeforeForward, 'Forward to L2 must not call history.back()');
-    assert.equal(mockHistory.state?.mixdogBack, undefined);
+    assert.equal(mockHistory.state?.cactuscodeBack, undefined);
   } finally {
     if (origGlobalHistory) Object.defineProperty(globalThis, 'history', origGlobalHistory);
     if (origWindowHistory) Object.defineProperty(dom.window, 'history', origWindowHistory);
@@ -2401,9 +2401,9 @@ test('disarmed sentinel lets normal fragment navigation (/app -> /app#details) s
   dom.window.history.pushState({ page: 'app' }, '', '/app');
 
   const release = registerMobileBack(() => {}, 'overlay');
-  assert.equal(dom.window.history.state?.mixdogBack, 1);
+  assert.equal(dom.window.history.state?.cactuscodeBack, 1);
   release();
-  assert.equal(dom.window.history.state?.mixdogBack, undefined);
+  assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 
   // Fragment link navigation appends `/app#details` with unmarked state and fires popstate.
   let backCalls = 0;
@@ -2428,7 +2428,7 @@ test('disarmed sentinel lets normal fragment navigation (/app -> /app#details) s
   await afterPopState(() => dom.window.history.back());
   assert.equal(dom.window.location.pathname, '/app');
   assert.equal(dom.window.location.hash, '');
-  assert.equal(dom.window.history.state?.mixdogBack, undefined);
+  assert.equal(dom.window.history.state?.cactuscodeBack, undefined);
 
   // Back #2 leaves `/app` directly onto `/prev`.
   await waitForPath('/prev', () => dom.window.history.back());

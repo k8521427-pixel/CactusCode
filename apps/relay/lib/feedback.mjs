@@ -21,7 +21,7 @@ export const MAX_FEEDBACK_BODY_BYTES =
   MAX_FEEDBACK_TEXT_BODY_BYTES + Math.ceil(FEEDBACK_ATTACHMENT_MAX_TOTAL_BYTES / 3) * 4 + 4096;
 const MAX_FEEDBACK_MESSAGE_CHARS = 8000;
 const MAX_FEEDBACK_EMAIL_CHARS = 254;
-const DEFAULT_FEEDBACK_TO = 'support@mixdog.ai';
+const DEFAULT_FEEDBACK_TO = 'support@cactuscode.local';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const EMAIL = /^[^\s@<>(),;:\\"]+@[^\s@<>(),;:\\"]+\.[^\s@<>(),;:\\"]+$/;
@@ -142,7 +142,7 @@ function mailOf(record, from, to) {
     from,
     to,
     ...(replyTo ? { replyTo } : {}),
-    subject: `[Mixdog feedback] ${kind} ${record.id}`,
+    subject: `[CactusCode feedback] ${kind} ${record.id}`,
     text: message,
     ...(attachments?.length
       ? {
@@ -154,7 +154,7 @@ function mailOf(record, from, to) {
           })),
         }
       : {}),
-    messageId: `<${record.id}@feedback.mixdog>`,
+    messageId: `<${record.id}@feedback.cactuscode>`,
   };
 }
 

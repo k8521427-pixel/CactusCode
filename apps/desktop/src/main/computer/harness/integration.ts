@@ -9,26 +9,26 @@ import { actionPayload, capturePayload, ocrMark, ocrText } from './scenario-ocr'
 import type { CommandResult } from './scenario-types';
 import { windowIdByTitle, windowIdWhere } from './window-listing';
 
-const progressPath = process.env.MIXDOG_COMPUTER_INTEGRATION_LOG || '';
+const progressPath = process.env.CACTUSCODE_COMPUTER_INTEGRATION_LOG || '';
 function progress(message: string): void {
   if (progressPath) appendFileSync(progressPath, `${message}\n`);
 }
 
 // The launcher owns this workspace and removes it only after Chromium exits.
-const configuredProfile = process.env.MIXDOG_COMPUTER_INTEGRATION_PROFILE;
-if (!configuredProfile) throw new Error('MIXDOG_COMPUTER_INTEGRATION_PROFILE is required');
+const configuredProfile = process.env.CACTUSCODE_COMPUTER_INTEGRATION_PROFILE;
+if (!configuredProfile) throw new Error('CACTUSCODE_COMPUTER_INTEGRATION_PROFILE is required');
 const profile = configuredProfile;
 let closingFixtures = false;
 const dataDirectory = join(profile, 'data');
 mkdirSync(dataDirectory, { recursive: true });
-process.env.MIXDOG_DATA_DIR = dataDirectory;
+process.env.CACTUSCODE_DATA_DIR = dataDirectory;
 app.setPath('userData', join(profile, 'user-data'));
 
 const { eventually } = createPolling({ timeoutMs: 30_000, intervalMs: 100 });
 
 const fixtureHtml = `<!doctype html>
 <meta charset="utf-8">
-<title>Mixdog Computer Custom Fixture</title>
+<title>CactusCode Computer Custom Fixture</title>
 <style>
   html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f5f7fb}
   canvas{display:block;width:100%;height:100%;outline:none}
@@ -100,7 +100,7 @@ const fixtureHtml = `<!doctype html>
 
 const blankFixtureHtml = `<!doctype html>
 <meta charset="utf-8">
-<title>Mixdog Computer Blank Fixture</title>
+<title>CactusCode Computer Blank Fixture</title>
 <style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}</style>
 <button aria-label="semantic black fixture" style="opacity:0">hidden</button>
 <input id="parallel-sink" aria-label="parallel input fixture"
@@ -429,23 +429,23 @@ async function verifyParallelSessions(ctx: IntegrationContext): Promise<void> {
 
 async function verifyRealAppSmoke(command: IntegrationCommand): Promise<void> {
   const liveWindows = (await command({ action: 'list_windows' }, 'computer-real-app-smoke')).text;
-  const mixdogWindowId = windowIdWhere(
+  const cactuscodeWindowId = windowIdWhere(
     liveWindows,
-    (line) => /\|\s+app=Mixdog\b/i.test(line) && line.includes('"Mixdog"')
+    (line) => /\|\s+app=CactusCode\b/i.test(line) && line.includes('"CactusCode"')
   );
-  assert.ok(mixdogWindowId, 'running Mixdog window was not found for real-app smoke');
-  const mixdogCapture = await command(
+  assert.ok(cactuscodeWindowId, 'running CactusCode window was not found for real-app smoke');
+  const cactuscodeCapture = await command(
     {
       action: 'capture',
-      window_id: mixdogWindowId,
+      window_id: cactuscodeWindowId,
       max_elements: 40,
     },
     'computer-real-app-smoke'
   );
-  const mixdogPayload = capturePayload(mixdogCapture);
-  assert.equal(mixdogPayload.pixel_status, 'available');
-  assert.ok(mixdogPayload.frame_id);
-  assert.ok(Number(mixdogPayload.returned_elements) <= 40);
+  const cactuscodePayload = capturePayload(cactuscodeCapture);
+  assert.equal(cactuscodePayload.pixel_status, 'available');
+  assert.ok(cactuscodePayload.frame_id);
+  assert.ok(Number(cactuscodePayload.returned_elements) <= 40);
 
   const chromeWindowId = windowIdWhere(liveWindows, (line) => /\|\s+app=(?:chrome|msedge)\b/i.test(line));
   assert.ok(chromeWindowId, 'running Chrome/Edge window was not found for real-app smoke');
@@ -466,8 +466,8 @@ async function verifyRealAppSmoke(command: IntegrationCommand): Promise<void> {
     assert.equal(chromeCapture.image, undefined);
   }
 
-  const nativeSmokePath = join(profile, 'mixdog-computer-native-smoke.txt');
-  writeFileSync(nativeSmokePath, 'Mixdog Computer Use native smoke fixture.\n', 'utf8');
+  const nativeSmokePath = join(profile, 'cactuscode-computer-native-smoke.txt');
+  writeFileSync(nativeSmokePath, 'CactusCode Computer Use native smoke fixture.\n', 'utf8');
   await command(
     {
       action: 'launch',
@@ -478,7 +478,7 @@ async function verifyRealAppSmoke(command: IntegrationCommand): Promise<void> {
   const nativeWindowId = await eventually(
     async () =>
       windowIdWhere((await command({ action: 'list_windows' }, 'computer-real-app-smoke')).text, (line) =>
-        line.toLocaleLowerCase().includes('mixdog-computer-native-smoke')
+        line.toLocaleLowerCase().includes('cactuscode-computer-native-smoke')
       ),
     Boolean
   );
@@ -503,7 +503,7 @@ async function verifyRealAppSmoke(command: IntegrationCommand): Promise<void> {
     'computer-real-app-smoke'
   );
   await command({ action: 'session_release' }, 'computer-real-app-smoke');
-  progress('real app smoke verified: native text app, Mixdog Electron, Chrome/Edge capture');
+  progress('real app smoke verified: native text app, CactusCode Electron, Chrome/Edge capture');
 }
 
 async function run(): Promise<void> {
@@ -515,7 +515,7 @@ async function run(): Promise<void> {
       width: 820,
       height: 560,
       show: true,
-      title: 'Mixdog Computer Custom Fixture',
+      title: 'CactusCode Computer Custom Fixture',
       backgroundColor: '#f5f7fb',
       webPreferences: {
         backgroundThrottling: false,
@@ -554,7 +554,7 @@ async function run(): Promise<void> {
       height: 320,
       show: true,
       frame: false,
-      title: 'Mixdog Computer Blank Fixture',
+      title: 'CactusCode Computer Blank Fixture',
       backgroundColor: '#000000',
       webPreferences: {
         backgroundThrottling: false,
@@ -573,9 +573,9 @@ async function run(): Promise<void> {
     const command = createCommand(core);
 
     const windows = await command({ action: 'list_windows' });
-    const windowId = windowIdByTitle(windows.text, 'Mixdog Computer Custom Fixture');
+    const windowId = windowIdByTitle(windows.text, 'CactusCode Computer Custom Fixture');
     assert.ok(windowId, `fixture window was not listed:\n${windows.text}`);
-    const blankWindowId = windowIdByTitle(windows.text, 'Mixdog Computer Blank Fixture');
+    const blankWindowId = windowIdByTitle(windows.text, 'CactusCode Computer Blank Fixture');
     assert.ok(blankWindowId, `blank fixture window was not listed:\n${windows.text}`);
 
     const context: IntegrationContext = { fixture, blankFixture, command, windowId, blankWindowId };
@@ -583,7 +583,7 @@ async function run(): Promise<void> {
     await verifyOcrPointerAndText(context);
     await verifySequenceAndHeldButton(context);
     await verifyParallelSessions(context);
-    if (process.env.MIXDOG_COMPUTER_REAL_APP_SMOKE === '1') await verifyRealAppSmoke(command);
+    if (process.env.CACTUSCODE_COMPUTER_REAL_APP_SMOKE === '1') await verifyRealAppSmoke(command);
 
     progress('integration passed');
     console.log(

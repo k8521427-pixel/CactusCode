@@ -7,7 +7,7 @@ import { parseStreamingMarkdownAst, readCachedStreamingMarkdownAst } from './mar
 import { rememberAgentReviews, leadReviewCache, agentReviewCache, leadReviewFilesCache } from './turn-review-cache.ts';
 
 test('shared pressure releases snapshots, diffs, markdown and complete review groups', async () => {
-  globalThis.window = { mixdogDesktop: {} };
+  globalThis.window = { cactuscodeDesktop: {} };
   const cache = createSessionSnapshotCache();
   try {
     cache.remember({ sessionId: 's', transcript: [{ text: 'snapshot' }] });

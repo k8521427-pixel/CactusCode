@@ -18,7 +18,7 @@ import { AppShellOverlays } from './AppShellOverlays.tsx';
 function mountShell(t, desktop = false) {
   return installTestDom(t, {
     html: '<!doctype html><html><body><div id="root"></div></body></html>',
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
     ...(desktop ? { globals: { navigator: { userAgent: 'Electron/43.0.0' } } } : {}),
     rootId: 'root',
     expose: [
@@ -142,8 +142,8 @@ test('AppShellOverlays unmounts a closed command surface instead of retaining hi
 
   const openDoctorSurface = document.querySelector('[data-surface="doctor"]');
   assert.notEqual(openDoctorSurface, null, 'Doctor surface should be mounted in the DOM');
-  assert.equal(openDoctorSurface.closest('.mixdog-settings-layer')?.getAttribute('data-surface-active'), 'true');
-  assert.equal(openDoctorSurface.closest('.mixdog-settings-layer')?.hasAttribute('inert'), false);
+  assert.equal(openDoctorSurface.closest('.cactuscode-settings-layer')?.getAttribute('data-surface-active'), 'true');
+  assert.equal(openDoctorSurface.closest('.cactuscode-settings-layer')?.hasAttribute('inert'), false);
 
   await render({ commandSurface: null, commandSurfaceSessionId: '' });
   assert.equal(document.querySelector('[data-surface="doctor"]'), null, 'Closing must unmount the command surface');
@@ -160,7 +160,7 @@ test('AppShellOverlays renders a session-scoped command surface as the active vi
   await settleLazy(20);
   const contextSurface = document.querySelector('[data-surface="context"]');
   assert.notEqual(contextSurface, null, 'Context surface should be mounted');
-  assert.equal(contextSurface.closest('.mixdog-settings-layer')?.getAttribute('data-surface-active'), 'true');
+  assert.equal(contextSurface.closest('.cactuscode-settings-layer')?.getAttribute('data-surface-active'), 'true');
 });
 const noop = () => {};
 const emptyWorkspace = { focusedLeafId: '', leaves: [] };
@@ -227,8 +227,8 @@ function SettingsShell() {
 
 test('a starter guide closed for good loads no guide chunk at launch', async (t) => {
   const { window, root } = mountShell(t, true);
-  window.localStorage.setItem('mixdog.desktop.starter-guide.v1', JSON.stringify({ closed: true, welcomed: true }));
-  window.mixdogDesktop = {
+  window.localStorage.setItem('cactuscode.desktop.starter-guide.v1', JSON.stringify({ closed: true, welcomed: true }));
+  window.cactuscodeDesktop = {
     readActivityRailPins: async () => null,
     subscribeActivityRailPins: () => noop,
     readCapabilities: async (requests) => requests.map(() => ({ ok: true, value: null })),
@@ -263,14 +263,14 @@ test('desktop Settings and rail panes wait for a request, the rail panes downloa
     reads.mock.calls
       .flatMap(({ arguments: [requests] }) => requests)
       .filter(({ capability }) => capability === 'getCompactionSettings').length;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     getSnapshot: async () => ({}),
     readActivityRailPins: async () => null,
     subscribeActivityRailPins: () => noop,
     readCapabilities: reads,
   };
   const panelLoads = [];
-  window.__mixdogSidebarPanelLoader = (panel) => panelLoads.push(panel);
+  window.__cactuscodeSidebarPanelLoader = (panel) => panelLoads.push(panel);
   const built = Object.fromEntries(
     ['utility-dock', 'usage-flyout', 'sidebar:extensions', 'sidebar:skills'].map((name) => [
       name,
@@ -300,7 +300,7 @@ test('desktop Settings and rail panes wait for a request, the rail panes downloa
 
   await act(async () => root.render(React.createElement(SettingsShell)));
   await act(async () => {
-    while (!window.__mixdogBootWarmupDrained) {
+    while (!window.__cactuscodeBootWarmupDrained) {
       landPreloads();
       if (!idle.length) {
         await new Promise((resolve) => {
@@ -330,7 +330,7 @@ test('desktop Settings and rail panes wait for a request, the rail panes downloa
   assert.equal(document.querySelector('.skills-pane'), null, 'no hidden Skills page is mounted');
   assert.equal(studioViewModule.peek(), null, 'an unopened Studio tab stays cold after desktop idle');
   assert.equal(projectAddDialogModule.peek(), null, 'an unopened Add Project dialog stays cold after desktop idle');
-  const dialog = () => document.querySelector('.mixdog-settings-layer:has(.mixdog-settings-v2)');
+  const dialog = () => document.querySelector('.cactuscode-settings-layer:has(.cactuscode-settings-v2)');
   const gear = document.querySelector('.sidebar-settings-button');
   await act(async () => gear.focus());
   assert.equal(loads.mock.callCount(), 0, 'closed startup must not request the Settings chunk');

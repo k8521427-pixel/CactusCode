@@ -403,15 +403,15 @@ async function placement(
   const state = (await deps.onScreen?.(sessionId, view(tab))) ?? 'visible';
   if (state === 'visible') return `Showing ${what} in the side panel as tab ${tabRef(tab)}.`;
   if (state === 'background') {
-    return `Opened ${what} in the side panel as tab ${tabRef(tab)}, but the Mixdog window is in the background (another app has the focus); tell the user it is waiting in the Mixdog window.`;
+    return `Opened ${what} in the side panel as tab ${tabRef(tab)}, but the CactusCode window is in the background (another app has the focus); tell the user it is waiting in the CactusCode window.`;
   }
   if (state === 'covered') {
-    return `Opened ${what} in the side panel as tab ${tabRef(tab)}, but something in the Mixdog window covers the panel (a dialog, Settings or another overlay); the user must close it to see the tab.`;
+    return `Opened ${what} in the side panel as tab ${tabRef(tab)}, but something in the CactusCode window covers the panel (a dialog, Settings or another overlay); the user must close it to see the tab.`;
   }
   if (state === 'other-tab') {
     return `Opened ${what} in the side panel as tab ${tabRef(tab)}, but the panel keeps showing another tab the user picked; the new tab is only marked updated in the panel's tab strip, so tell the user it is there.`;
   }
-  return `Opened ${what} as tab ${tabRef(tab)}, but it is not on screen (the window is minimized or hidden, or the session is not shown); the user must bring the Mixdog window and this session's visualize panel up to see it.`;
+  return `Opened ${what} as tab ${tabRef(tab)}, but it is not on screen (the window is minimized or hidden, or the session is not shown); the user must bring the CactusCode window and this session's visualize panel up to see it.`;
 }
 
 /** An open during an agent turn (turn-hold.ts): kept, shown when the turn
@@ -427,14 +427,14 @@ async function heldPlacement(
   const prepared = `Prepared ${what} as tab ${tabRef(tab)}`;
   const offscreen = 'check, inspect, act, capture and export work on the tab now, off screen.';
   if (reach === 'not-open') {
-    return `${prepared}, but this session is not open in the Mixdog window, so the user will not see it when this turn ends; tell the user to open this conversation to see it. ${offscreen}`;
+    return `${prepared}, but this session is not open in the CactusCode window, so the user will not see it when this turn ends; tell the user to open this conversation to see it. ${offscreen}`;
   }
   const ends = `${prepared}; the side panel shows it when this turn ends`;
   if (reach === 'background') {
-    return `${ends}, but the Mixdog window is in the background (another app has the focus); tell the user it is waiting in the Mixdog window. ${offscreen}`;
+    return `${ends}, but the CactusCode window is in the background (another app has the focus); tell the user it is waiting in the CactusCode window. ${offscreen}`;
   }
   if (reach === 'hidden') {
-    return `${ends}, but the Mixdog window is minimized or hidden; tell the user to bring the Mixdog window up to see it. ${offscreen}`;
+    return `${ends}, but the CactusCode window is minimized or hidden; tell the user to bring the CactusCode window up to see it. ${offscreen}`;
   }
   return `${ends} (edits reload the tab: do not re-open it this turn; after a later turn's edits, open it once again). ${offscreen}`;
 }
@@ -662,7 +662,7 @@ export function createOpenActions(ctx: OpenContext) {
   /** `user`: the user's own open (a chat card, a turn's previews), never a running turn's work: it shows at once,
    *  and during a turn joins what the session shows. */
   async function open(request: OpenRequest, user = false): Promise<VisualizeResult> {
-    if (!deps.windowAvailable()) throw new Error('the Mixdog desktop window is not open');
+    if (!deps.windowAvailable()) throw new Error('the CactusCode desktop window is not open');
     if (request.content) return openInline(ctx, request, request.content, user);
     const { sessionId, cwd } = request;
     const releaseEpoch = ctx.sessionReleaseEpoch?.(sessionId) ?? 0;

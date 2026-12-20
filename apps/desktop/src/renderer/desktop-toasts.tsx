@@ -30,8 +30,8 @@ function toastTitle(tone: string): string {
   return tone === 'warn' || tone === 'warning' ? t('Attention') : t('Notice');
 }
 
-export const DESKTOP_TOAST_EVENT = 'mixdog:desktop-toast';
-export const DESKTOP_TOAST_DISMISS_EVENT = 'mixdog:desktop-toast-dismiss';
+export const DESKTOP_TOAST_EVENT = 'cactuscode:desktop-toast';
+export const DESKTOP_TOAST_DISMISS_EVENT = 'cactuscode:desktop-toast-dismiss';
 type DesktopToastTone = 'info' | 'success' | 'warn' | 'error';
 let sequence = 0;
 type DesktopToastOptions = {
@@ -246,7 +246,7 @@ function measureToastLane(): LanePlacement | null {
   const width = isPhoneSurfaceMarked() ? room : Math.min(320, room);
   let top = Math.max(16, (strip?.height ? strip.bottom : sheet.top) + 16);
   const header = presentedModalDialog()
-    ?.querySelector(':scope > header, .mixdog-settings__header')
+    ?.querySelector(':scope > header, .cactuscode-settings__header')
     ?.getBoundingClientRect();
   const banner = document.querySelector('.app-update-banner')?.getBoundingClientRect();
   if (banner?.height) top = Math.max(top, Math.round(banner.bottom + 8));
@@ -351,7 +351,7 @@ export function DesktopToastRegion({
       dispatch({ type: 'dismiss', ids: [`renderer:${String((event as CustomEvent).detail)}`] });
     window.addEventListener(DESKTOP_TOAST_EVENT, receive);
     window.addEventListener(DESKTOP_TOAST_DISMISS_EVENT, dismiss);
-    const unsubscribe = window.mixdogDesktop?.subscribeRelayPayloadRefused?.((detail) => {
+    const unsubscribe = window.cactuscodeDesktop?.subscribeRelayPayloadRefused?.((detail) => {
       showErrorToast(
         t('This message or file is too large to send over the relay.'),
         relayPayloadTooLargeMessage({
@@ -363,7 +363,7 @@ export function DesktopToastRegion({
         { scope: 'relay' }
       );
     });
-    const unsubscribeNotices = window.mixdogDesktop?.subscribeDesktopNotices?.((notice) => {
+    const unsubscribeNotices = window.cactuscodeDesktop?.subscribeDesktopNotices?.((notice) => {
       const { text, tone } = desktopNoticeToast(notice);
       showDesktopToast(text, tone, { groupKey: notice.key, headline: true });
     });

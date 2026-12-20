@@ -18,7 +18,7 @@ import { hookProjectSwap } from './project-swap-hook.mjs';
 // Only leaf IO is paused/faulted. Public operations, path guards, mutation
 // ownership, compare checks and the in-place writes all run unchanged.
 async function fixture(t, files = { 'a.txt': 'initial' }) {
-  const root = await fs.mkdtemp(join(tmpdir(), 'mixdog-file-mutations-'));
+  const root = await fs.mkdtemp(join(tmpdir(), 'cactuscode-file-mutations-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   for (const [name, content] of Object.entries(files)) {
     await fs.mkdir(join(root, name, '..'), { recursive: true });
@@ -61,7 +61,7 @@ function pauseRead(t, file) {
 
 async function assertClean(root) {
   assert.deepEqual(
-    (await fs.readdir(root)).filter((name) => name.includes('.mixdog-save-')),
+    (await fs.readdir(root)).filter((name) => name.includes('.cactuscode-save-')),
     []
   );
 }

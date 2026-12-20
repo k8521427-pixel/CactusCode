@@ -65,7 +65,7 @@ function streamOptions(
  *  call that throws is a rejection, never a throw (a throw in a cleanup takes
  *  down the whole page). */
 function requestStream(
-  api: typeof window.mixdogDesktop,
+  api: typeof window.cactuscodeDesktop,
   sessionId: string,
   options: DesktopRemoteBrowserStreamOptions | null
 ): Promise<unknown> {
@@ -112,7 +112,7 @@ export function useRemoteBrowserStream({
   onFrame?: (documentChanged: boolean) => void;
   /** A frame's image is now shown. */
   onPresented?: () => void;
-  api: typeof window.mixdogDesktop;
+  api: typeof window.cactuscodeDesktop;
   active: boolean;
   ownerSessionId: string;
   /** Take the page over from the start: a phone lays the page out at its own

@@ -50,7 +50,7 @@ Add-Type @'
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
-public static class MixdogBrowserWindowClose {
+public static class CactusCodeBrowserWindowClose {
   private delegate bool EnumWindowsProc(IntPtr hwnd, IntPtr lParam);
   [DllImport("user32.dll")] private static extern bool EnumWindows(EnumWindowsProc callback, IntPtr lParam);
   [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(IntPtr hwnd, out uint processId);
@@ -70,8 +70,8 @@ public static class MixdogBrowserWindowClose {
   }
 }
 '@
-$processIds = [uint32[]](ConvertFrom-Json -InputObject $env:MIXDOG_BROWSER_IMPORT_PROCESS_IDS)
-[MixdogBrowserWindowClose]::Close($processIds) | Out-Null
+$processIds = [uint32[]](ConvertFrom-Json -InputObject $env:CACTUSCODE_BROWSER_IMPORT_PROCESS_IDS)
+[CactusCodeBrowserWindowClose]::Close($processIds) | Out-Null
 `;
   let closeRequestFailed = false;
   try {
@@ -84,7 +84,7 @@ $processIds = [uint32[]](ConvertFrom-Json -InputObject $env:MIXDOG_BROWSER_IMPOR
         maxBuffer: 256 * 1024,
         env: {
           ...process.env,
-          MIXDOG_BROWSER_IMPORT_PROCESS_IDS: JSON.stringify(initialProcessIds),
+          CACTUSCODE_BROWSER_IMPORT_PROCESS_IDS: JSON.stringify(initialProcessIds),
         },
       }
     );

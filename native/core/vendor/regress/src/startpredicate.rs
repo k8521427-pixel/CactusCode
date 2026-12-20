@@ -24,7 +24,7 @@ fn is_start_anchored(n: &Node) -> bool {
         Node::CaptureGroup(child, ..) | Node::NamedCaptureGroup(child, ..) => {
             is_start_anchored(child)
         }
-        // mixdog: an alternation is anchored when each of its branches is (`^a|^b`).
+        // cactuscode: an alternation is anchored when each of its branches is (`^a|^b`).
         Node::Alt(left, right) => is_start_anchored(left) && is_start_anchored(right),
         // Other nodes are not anchored
         _ => false,

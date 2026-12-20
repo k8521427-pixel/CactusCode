@@ -1,5 +1,5 @@
 /**
- * Main-process entry point for the Mixdog secure-desktop bridge: the remote
+ * Main-process entry point for the CactusCode secure-desktop bridge: the remote
  * screen wiring imports from here to obtain frames of, and send input to, the
  * current input desktop — including the secure desktop (UAC consent, lock /
  * sign-in screen) — through the LocalSystem helper.

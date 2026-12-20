@@ -9,7 +9,7 @@ import { adoptedCore, adoptServingCore, handOffCore } from './core-handoff.ts';
 import { coreExit, forceEndCore, requestCoreStop } from './protocol/local-core.ts';
 
 function runtimeRoot(t) {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-core-handoff-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-core-handoff-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   return root;
 }
@@ -83,7 +83,7 @@ test('an adopted core is stopped at the quit like a started one and its end is r
   const runs = [];
   const asked = await requestCoreStop({
     child: core,
-    bin: 'mixdogd',
+    bin: 'cactusd',
     runtimeRoot: root,
     timeoutMs: 1_000,
     spawnImpl: (bin, args) => {
@@ -94,7 +94,7 @@ test('an adopted core is stopped at the quit like a started one and its end is r
     },
   });
   assert.equal(asked.request, 'sent');
-  assert.deepEqual(runs, ['mixdogd ctl stop --force --reason userStop --json']);
+  assert.deepEqual(runs, ['cactusd ctl stop --force --reason userStop --json']);
   const exit = coreExit(core, 5_000);
   ended();
   assert.equal(await exit, true);

@@ -10,7 +10,7 @@ function fixture(t, locale = 'ko') {
   t.after(() => dom.window.close());
   const calls = [];
   const presses = [];
-  dom.window.mixdogComputerControl = async (request) => {
+  dom.window.cactuscodeComputerControl = async (request) => {
     const copy = JSON.parse(JSON.stringify(request));
     (copy.action === 'press' ? presses : calls).push(copy);
     return { accepted: true };
@@ -22,7 +22,7 @@ function fixture(t, locale = 'ko') {
     document,
     calls,
     presses,
-    publish: dom.window.mixdogComputerOverlay,
+    publish: dom.window.cactuscodeComputerOverlay,
     stop: document.getElementById('stop'),
     title: () => document.getElementById('title').textContent,
   };
@@ -82,7 +82,7 @@ test('a pause that starts while the user reaches for Stop never changes what Sto
 test('an undelivered Stop says so without private detail, stays pressable, and clears once the host moves on', async (t) => {
   const f = fixture(t);
   f.publish({ paused: false, generation: 1, renderRevision: 1 });
-  f.window.mixdogComputerControl = async () => {
+  f.window.cactuscodeComputerControl = async () => {
     throw new Error('private channel error');
   };
   f.stop.click();
@@ -112,7 +112,7 @@ test('the page starts with, and falls back to, the working title in each languag
 
 test('a rejected Stop remains visible even though Stop moves the generation', async (t) => {
   const f = fixture(t);
-  f.window.mixdogComputerControl = async (request) => {
+  f.window.cactuscodeComputerControl = async (request) => {
     assert.equal(request.action, 'stop');
     f.publish({ paused: true, generation: 4, renderRevision: 2 });
     return { accepted: true, error: 'cleanup' };
@@ -135,7 +135,7 @@ test('Resume sends the generation the user saw, and a refusal says so while the 
   resume.click();
   await settle();
   assert.deepEqual(f.calls, [{ action: 'resume', generation: 5 }]);
-  f.window.mixdogComputerControl = async () => ({ accepted: true, error: 'failed' });
+  f.window.cactuscodeComputerControl = async () => ({ accepted: true, error: 'failed' });
   resume.click();
   await settle();
   assert.equal(f.title(), '실패');
@@ -156,7 +156,7 @@ test('the pill carries the desktop face inline, and its policy admits no other f
   const html = overlayHtml('ko');
   assert.match(html, /content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'none'"/);
   const face =
-    /@font-face\{font-family:"Mixdog Overlay";font-weight:500;[^}]*src:url\(data:font\/woff2;base64,([A-Za-z0-9+/]+=*)\)/.exec(
+    /@font-face\{font-family:"CactusCode Overlay";font-weight:500;[^}]*src:url\(data:font\/woff2;base64,([A-Za-z0-9+/]+=*)\)/.exec(
       html
     );
   assert.ok(face, 'the pill declares its own face');
@@ -164,5 +164,5 @@ test('the pill carries the desktop face inline, and its policy admits no other f
     'pretendard/dist/web/static/woff2-subset/Pretendard-Medium.subset.woff2'
   );
   assert.equal(face[1], readFileSync(shipped).toString('base64'));
-  assert.match(html, /:root \{[^}]*font-family:"Mixdog Overlay"/);
+  assert.match(html, /:root \{[^}]*font-family:"CactusCode Overlay"/);
 });

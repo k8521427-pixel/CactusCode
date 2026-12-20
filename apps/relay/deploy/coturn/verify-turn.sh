@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # Checks a provisioned coturn ON the VPS (as root):
-#   bash /opt/mixdog-relay/deploy/coturn/verify-turn.sh <public-ipv4>
+#   bash /opt/cactuscode-relay/deploy/coturn/verify-turn.sh <public-ipv4>
 # Reads the secret only inside the relay binary; the credentials it hands the
 # test client are short-lived ones minted for this run, not the secret.
 set -Eeuo pipefail
 
 PUBLIC_IP="${1:?usage: verify-turn.sh <public-ipv4>}"
 DEPLOY_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-RELAY_BIN="$DEPLOY_DIR/../mixdog-relay"
-CONF=/etc/mixdog-coturn/turnserver.conf
-ENV_FILE=/etc/mixdog-relay/turn.env
+RELAY_BIN="$DEPLOY_DIR/../cactuscode-relay"
+CONF=/etc/cactuscode-coturn/turnserver.conf
+ENV_FILE=/etc/cactuscode-relay/turn.env
 # turnutils_uclient has no deadline of its own for a peer that never answers.
 # The bound is the one RFC 8489 §6.2.1 gives a UDP STUN transaction: failed
 # 39500 ms after its first request.
@@ -21,14 +21,14 @@ fail() {
 ok() { echo "[verify-turn] ok: $1"; }
 conf_value() { sed -n "s/^$1=//p" "$CONF"; }
 
-systemctl is-active --quiet mixdog-coturn || fail "mixdog-coturn is not active"
-systemctl is-active --quiet mixdog-coturn-egress || fail "mixdog-coturn-egress (the relay-range policy) is not active"
+systemctl is-active --quiet cactuscode-coturn || fail "cactuscode-coturn is not active"
+systemctl is-active --quiet cactuscode-coturn-egress || fail "cactuscode-coturn-egress (the relay-range policy) is not active"
 ! systemctl is-active --quiet coturn.service || fail "the package's coturn.service is running (stock config, anonymous relaying)"
-ok "mixdog-coturn and its egress policy active, package unit not running"
+ok "cactuscode-coturn and its egress policy active, package unit not running"
 
 [[ "$(stat -c '%a %U:%G' "$ENV_FILE")" = "600 root:root" ]] || fail "$ENV_FILE must be 0600 root:root"
 [[ "$(stat -c '%a %U:%G' "$CONF")" = "640 root:turnserver" ]] || fail "$CONF must be 0640 root:turnserver"
-[[ "$(stat -c '%a' /etc/mixdog-coturn/tls/privkey.pem)" = "640" ]] || fail "TLS key must be 0640"
+[[ "$(stat -c '%a' /etc/cactuscode-coturn/tls/privkey.pem)" = "640" ]] || fail "TLS key must be 0640"
 ok "secret-bearing files are root-owned and not world-readable"
 
 for key in use-auth-secret no-tcp-relay no-cli no-multicast-peers fingerprint; do
@@ -53,7 +53,7 @@ ok "listening on udp/$TURN_PORT, tcp/$TURN_PORT, tcp/$TLS_PORT"
 
 # The egress policy: this host's own addresses are reachable by the coturn
 # account only on the relay range, and nothing else listens inside that range.
-RULES="$(nft list table inet mixdog_coturn)"
+RULES="$(nft list table inet cactuscode_coturn)"
 grep -q "meta skuid != $(id -u turnserver) accept" <<<"$RULES" || fail "the egress policy does not name the turnserver account"
 grep -q "ip daddr $PUBLIC_IP udp dport $MIN_PORT-$MAX_PORT accept" <<<"$RULES" || fail "the egress policy lacks the relay-range allowance for the public address"
 grep -q "ip daddr $PUBLIC_IP .*drop" <<<"$RULES" || fail "the egress policy lacks the public-address drop"
@@ -114,7 +114,7 @@ sink_stop() { # <name>: stops the sink; RECEIVED is how many datagrams it got
 	RECEIVED="$(sed -n 's/^received=//p' "$WORK/$1")"
 }
 dropped_packets() { # packets the egress policy's drop rules have counted so far
-	nft list table inet mixdog_coturn | awk '$NF == "drop" { for (i = 1; i < NF; i++) if ($i == "packets") total += $(i + 1) } END { print total + 0 }'
+	nft list table inet cactuscode_coturn | awk '$NF == "drop" { for (i = 1; i < NF; i++) if ($i == "packets") total += $(i + 1) } END { print total + 0 }'
 }
 
 # -y relays each client's media to the other client's relay address: the same

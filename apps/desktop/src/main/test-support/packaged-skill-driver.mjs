@@ -14,8 +14,8 @@ assert.equal(process.env.ELECTRON_RUN_AS_NODE, undefined, 'node mode must not le
 
 // The shipped entry rewrites process.argv. The native diagnostic report keeps
 // the original command line of this Electron child, including its real entry.
-const expectedEntry = process.env.MIXDOG_ARTIFACT_SKILL_ENTRY;
-const guardUrl = process.env.MIXDOG_ARTIFACT_SKILL_GUARD;
+const expectedEntry = process.env.CACTUSCODE_ARTIFACT_SKILL_ENTRY;
+const guardUrl = process.env.CACTUSCODE_ARTIFACT_SKILL_GUARD;
 const { commandLine } = process.report.getReport().header;
 const [executable, ...originalArgs] = commandLine;
 assert.equal(realpathSync.native(executable), program, 'the original command must name packaged Electron');
@@ -32,7 +32,7 @@ assert.deepEqual(args, process.argv.slice(2), 'the packaged entry must preserve 
 
 if (guardUrl) {
   assert.equal(
-    globalThis[Symbol.for('mixdog.packaged-skill-entry')],
+    globalThis[Symbol.for('cactuscode.packaged-skill-entry')],
     expectedEntry,
     'the preload must observe the packaged entry resolution'
   );

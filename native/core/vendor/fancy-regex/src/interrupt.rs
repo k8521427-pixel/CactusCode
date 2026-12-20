@@ -1,4 +1,4 @@
-//! A stop the matcher reads while it runs (not in fancy-regex upstream; added for mixdog, see `MIXDOG.md` beside this
+//! A stop the matcher reads while it runs (not in fancy-regex upstream; added for cactuscode, see `CACTUSCODE.md` beside this
 //! crate).
 //!
 //! A caller that runs matches under a large `backtrack_limit` sets a stop on its thread with [`checking`]. A match on
@@ -27,10 +27,10 @@
 //!   to the end of the haystack: `L` is that rest;
 //! - `is_match` of a wrapped pattern the stepped DFA cannot search: `L` is the searched range.
 //!
-//! The one user of a stop, the output-schema check of `mixdog-mcp`, passes a string of a tool's structured result as
+//! The one user of a stop, the output-schema check of `cactuscode-mcp`, passes a string of a tool's structured result as
 //! the haystack and a `pattern` of the tool's schema; the stdio and HTTP transports read a message to its end with no
 //! size cap (`stdio.rs` `read_loop`), so `L` is the size of one result string. The meta engine's pass is linear in `L`
-//! (its cost per byte is measured in `MIXDOG.md`); nothing in the core bounds `L` further.
+//! (its cost per byte is measured in `CACTUSCODE.md`); nothing in the core bounds `L` further.
 
 #[cfg(feature = "std")]
 pub use self::thread::checking;

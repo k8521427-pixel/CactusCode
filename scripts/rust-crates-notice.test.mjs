@@ -86,12 +86,12 @@ test('registry crates and vendored copies ship; workspace and other path crates 
     packages: [
       pkg('serde', 'registry+https://github.com/rust-lang/crates.io-index', '../registry/serde'),
       pkg('rtc', null, 'vendor/rtc'),
-      pkg('mixdog-cli', null, 'crates/mixdog-cli'),
-      pkg('mixdog-spawn', null, '../mixdog-spawn'),
+      pkg('cactuscode-cli', null, 'crates/cactuscode-cli'),
+      pkg('cactuscode-spawn', null, '../cactuscode-spawn'),
       pkg('dev-only', 'registry+x', '../registry/dev-only'),
     ],
   };
-  const names = new Set(['serde 1.0.0', 'rtc 1.0.0', 'mixdog-cli 1.0.0', 'mixdog-spawn 1.0.0']);
+  const names = new Set(['serde 1.0.0', 'rtc 1.0.0', 'cactuscode-cli 1.0.0', 'cactuscode-spawn 1.0.0']);
   assert.deepEqual(
     shippedPackages(metadata, names).map((p) => p.name),
     ['rtc', 'serde']
@@ -410,7 +410,7 @@ test('buildDependencies resolves target-conditional build dependencies against t
   const pkg = (id, name, version) => ({ id, name, version });
   const metadata = {
     packages: [
-      pkg('cli', 'mixdog-cli', '1.0.0'),
+      pkg('cli', 'cactuscode-cli', '1.0.0'),
       pkg('winres', 'winresource', '0.1.34'),
       pkg('toml', 'toml', '1.0.0'),
       pkg('win-only', 'win-helper', '0.1.0'),
@@ -441,7 +441,7 @@ test('buildDependencies resolves target-conditional build dependencies against t
       ],
     },
   };
-  const normal = new Set(['mixdog-cli 1.0.0']);
+  const normal = new Set(['cactuscode-cli 1.0.0']);
   assert.deepEqual(
     [...buildDependencies(metadata, normal, 'x86_64-pc-windows-msvc')].sort(),
     ['toml 1.0.0', 'win-helper 0.1.0', 'winresource 0.1.34']

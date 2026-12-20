@@ -62,7 +62,7 @@ async function mountSidebarProbe(t) {
   const { window, root } = installTestDom(t, { expose: ['navigator'], rootId: 'root' });
   Object.defineProperty(window.navigator, 'serviceWorker', { configurable: true, value: new window.EventTarget() });
   let click;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     onNotificationOpenSession(listener) {
       click = listener;
       return () => {
@@ -157,7 +157,7 @@ async function harness(t, { url, ...initial } = {}) {
   let subscriptions = 0;
   const opened = [];
   const selected = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     onNotificationOpenSession(listener) {
       click = listener;
       subscriptions++;
@@ -202,7 +202,7 @@ async function harness(t, { url, ...initial } = {}) {
       await act(async () =>
         serviceWorker.dispatchEvent(
           new window.MessageEvent('message', {
-            data: { type: 'mixdog:open-session', sessionId: id, ...(hostId ? { hostId } : {}) },
+            data: { type: 'cactuscode:open-session', sessionId: id, ...(hostId ? { hostId } : {}) },
           })
         )
       );
@@ -285,7 +285,7 @@ const PC_B = 'bbbbbbbb-2222-4222-8222-bbbbbbbbbbbb';
 
 /** Pairing material for `pcs` only; the PC this page drives may lack it. */
 function hostEnvironment(pcs) {
-  const origin = 'https://relay.mixdog.test';
+  const origin = 'https://relay.cactuscode.test';
   const stored = new Map();
   for (const deviceId of pcs) {
     const keys = remotePairingKeys(origin, deviceId);

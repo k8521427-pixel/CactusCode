@@ -7,12 +7,12 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['Element', 'HTMLElement', 'Event'],
 });
 
 const { useSessionRailFolds } = await import('./session-rail-folds.ts');
-const KEY = 'mixdog.desktop.session-rail-folds.v2';
+const KEY = 'cactuscode.desktop.session-rail-folds.v2';
 
 async function mount(sessionId) {
   const host = document.createElement('div');

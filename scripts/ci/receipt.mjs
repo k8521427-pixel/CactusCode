@@ -3,7 +3,7 @@
 // tests) creates it BEFORE it runs, with a fresh id and `complete: false`, and refuses to start when the file already exists (a receipt
 // is never reused). Each test process the invocation starts writes what it saw to a part file of its own in `<receipt>.parts/` (a single
 // writer per stream); the runner closes the receipt after the last process ended: records joined in part-file order, `complete: true`,
-// the exit status, the trailer. A runner a test starts for a real suite finds `MIXDOG_CHILD_RECEIPTS` (the parent's
+// the exit status, the trailer. A runner a test starts for a real suite finds `CACTUSCODE_CHILD_RECEIPTS` (the parent's
 // `<receipt>.children`) and writes a receipt of its own there under a child slot; the reconciler reads those too.
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
@@ -14,12 +14,12 @@ import { EVIDENCE_VERSION, contentHash, envelopeFromEnv, integrityProblems, make
 const partsOf = (path) => `${path}.parts`;
 export const childrenOf = (path) => `${path}.children`;
 
-/** The receipt a runner writes: `MIXDOG_RECEIPT`, else a fresh file in the parent's children folder, else none (a plain run). */
+/** The receipt a runner writes: `CACTUSCODE_RECEIPT`, else a fresh file in the parent's children folder, else none (a plain run). */
 export function receiptPath(env = process.env) {
-  if (env.MIXDOG_RECEIPT) return resolve(env.MIXDOG_RECEIPT);
-  if (env.MIXDOG_CHILD_RECEIPTS) {
-    mkdirSync(env.MIXDOG_CHILD_RECEIPTS, { recursive: true });
-    return join(resolve(env.MIXDOG_CHILD_RECEIPTS), `${randomUUID()}.json`);
+  if (env.CACTUSCODE_RECEIPT) return resolve(env.CACTUSCODE_RECEIPT);
+  if (env.CACTUSCODE_CHILD_RECEIPTS) {
+    mkdirSync(env.CACTUSCODE_CHILD_RECEIPTS, { recursive: true });
+    return join(resolve(env.CACTUSCODE_CHILD_RECEIPTS), `${randomUUID()}.json`);
   }
   return null;
 }
@@ -35,7 +35,7 @@ export function parentOf(dir) {
 export function beginReceipt(
   path,
   kind,
-  { slot = process.env.MIXDOG_SLOT ?? 'root', parent = null, ...extra } = {},
+  { slot = process.env.CACTUSCODE_SLOT ?? 'root', parent = null, ...extra } = {},
   env = process.env
 ) {
   if (existsSync(path)) throw new Error(`receipt ${path} already exists: a receipt belongs to one invocation`);

@@ -7,7 +7,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: [
     'navigator',
     'Element',
@@ -170,7 +170,7 @@ test('area editor keeps shortcuts after painting, closes only itself on Escape, 
         : null,
       painting
         ? React.createElement(StudioAreaEditor, {
-            url: 'https://mixdog.test/picture.png',
+            url: 'https://cactuscode.test/picture.png',
             engine,
             creditLimit: null,
             onCancel: () => setPainting(false),
@@ -296,7 +296,7 @@ test('area editor reports when a picture fails to load and lets the user close i
     await act(async () => {
       root.render(
         React.createElement(StudioAreaEditor, {
-          url: 'https://mixdog.test/missing.png',
+          url: 'https://cactuscode.test/missing.png',
           engine,
           creditLimit: null,
           onCancel: () => {
@@ -356,7 +356,7 @@ test('area editor waits for a picture still on its way instead of calling it los
     assert.ok(host.querySelector('.studio-paint-go'), 'Generate stays, waiting for the picture');
 
     await act(async () => {
-      render({ url: 'https://mixdog.test/arrived.png', pending: false });
+      render({ url: 'https://cactuscode.test/arrived.png', pending: false });
       await flush();
     });
     assert.equal(host.querySelector('.studio-paint-room [role="status"]'), null, 'the picture has arrived');
@@ -470,7 +470,7 @@ test('Shift+Tab stays trapped inside the area editor and Escape closes it even i
         : null,
       painting
         ? React.createElement(StudioAreaEditor, {
-            url: 'https://mixdog.test/picture.png',
+            url: 'https://cactuscode.test/picture.png',
             engine,
             creditLimit: null,
             onCancel: () => setPainting(false),
@@ -547,7 +547,7 @@ test('failed picture load only moves focus to Close when the editor still holds 
     await act(async () => {
       root.render(
         React.createElement(StudioAreaEditor, {
-          url: 'https://mixdog.test/slow-broken.png',
+          url: 'https://cactuscode.test/slow-broken.png',
           engine,
           creditLimit: null,
           onCancel: () => {},
@@ -571,7 +571,7 @@ test('failed picture load only moves focus to Close when the editor still holds 
     await act(async () => {
       root.render(
         React.createElement(StudioAreaEditor, {
-          url: 'https://mixdog.test/another-broken.png',
+          url: 'https://cactuscode.test/another-broken.png',
           engine,
           creditLimit: null,
           onCancel: () => {},
@@ -615,7 +615,7 @@ test('brush-size slider keeps its arrow keys while letter and undo shortcuts sti
       { ref: paneRef, className: 'studio-root', 'data-surface-active': 'true' },
       React.createElement('div', { className: 'studio-detail' }),
       React.createElement(StudioAreaEditor, {
-        url: 'https://mixdog.test/picture.png',
+        url: 'https://cactuscode.test/picture.png',
         engine,
         creditLimit: null,
         onCancel: () => {},
@@ -689,7 +689,7 @@ test('brush-size slider keeps its arrow keys while letter and undo shortcuts sti
 
 test('phone/web Back closes the area editor before the detail viewer underneath', async () => {
   imageBehavior = 'load';
-  document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+  document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
   __resetMobileBackForTest();
   const host = document.createElement('div');
   document.body.append(host);
@@ -708,7 +708,7 @@ test('phone/web Back closes the area editor before the detail viewer underneath'
       { className: 'studio-root', 'data-surface-active': 'true' },
       painting
         ? React.createElement(StudioAreaEditor, {
-            url: 'https://mixdog.test/picture.png',
+            url: 'https://cactuscode.test/picture.png',
             engine,
             creditLimit: null,
             onCancel: () => setPainting(false),
@@ -751,7 +751,7 @@ test('phone/web Back closes the area editor before the detail viewer underneath'
   } finally {
     await act(async () => root.unmount());
     __resetMobileBackForTest();
-    document.documentElement.removeAttribute('data-mixdog-mobile-tabs');
+    document.documentElement.removeAttribute('data-cactuscode-mobile-tabs');
     host.remove();
   }
 });

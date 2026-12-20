@@ -16,14 +16,14 @@ import { firstPcCoreOpen, windowOfReply } from './client.ts';
 import type { DirectContext } from './context.ts';
 import { withDirectErrors } from './errors.ts';
 
-/** The host calls this API makes: what window.mixdogDesktopHost carries for the capabilities. */
+/** The host calls this API makes: what window.cactuscodeDesktopHost carries for the capabilities. */
 export type CapabilitiesHost = Pick<
   DesktopHostExtras,
   'enableAllowAllActions' | 'observeSignIn' | 'invokePcQuotaCapability' | 'readPcQuotaCapabilities'
 >;
 
 export interface CapabilitiesApiOptions {
-  /** The Electron host's side of the capabilities; defaults to window.mixdogDesktopHost. */
+  /** The Electron host's side of the capabilities; defaults to window.cactuscodeDesktopHost. */
   host?: CapabilitiesHost;
   /** The shell snapshot held, which a capability answered from a section carries as the lane's own results carry theirs.
    *  Defaults to the snapshot of the last call this API answered with one; none until there is one. */
@@ -45,7 +45,7 @@ const turnsOnAllowAllActions = (capability: string, args: readonly unknown[] = [
 const abortError = (): DOMException => new DOMException('The operation was aborted.', 'AbortError');
 
 const hostOfWindow = (): CapabilitiesHost | undefined =>
-  (globalThis as { mixdogDesktopHost?: CapabilitiesHost }).mixdogDesktopHost;
+  (globalThis as { cactuscodeDesktopHost?: CapabilitiesHost }).cactuscodeDesktopHost;
 
 /** `invoke` settled by `signal` as well: an abort runs `cancel` and rejects with an AbortError at once. */
 function abortable<T>(invoke: () => Promise<T>, signal: AbortSignal, cancel: () => void): Promise<T> {

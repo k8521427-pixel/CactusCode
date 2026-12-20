@@ -58,8 +58,8 @@ export function stampRendererShell(html: string, bundle: Record<string, BundleOu
   return html.replace(
     '</head>',
     [
-      `<meta name="mixdog-shell-version" content="${version}">`,
-      `<meta name="mixdog-shell-assets" content="${[...assets].join(',')}">`,
+      `<meta name="cactuscode-shell-version" content="${version}">`,
+      `<meta name="cactuscode-shell-assets" content="${[...assets].join(',')}">`,
       '</head>',
     ].join('')
   );

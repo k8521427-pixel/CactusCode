@@ -7,7 +7,7 @@ import test from 'node:test';
 import { createVisualizeService } from './service.ts';
 
 function makeHarness(overrides = {}) {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-vis-lease-404-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-vis-lease-404-'));
   const htmlPath = join(root, 'index.html');
   writeFileSync(htmlPath, '<h1>hello</h1>', 'utf8');
   const versionsDir = join(root, 'versions');

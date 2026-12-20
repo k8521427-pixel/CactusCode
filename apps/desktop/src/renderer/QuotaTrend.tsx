@@ -280,7 +280,7 @@ function quotaTrendModel(
     return {
       key,
       ink: key ? seriesInk(key) : 'outside',
-      label: key ? usageModelTitle(entry, provider) : t('Outside Mixdog'),
+      label: key ? usageModelTitle(entry, provider) : t('Outside CactusCode'),
       list,
     };
   });
@@ -634,7 +634,7 @@ export function QuotaTrend({
                     <li>
                       <span>
                         <i data-series="outside" aria-hidden="true" />
-                        {t('Outside Mixdog')}
+                        {t('Outside CactusCode')}
                       </span>
                       <b>{`+${quotaPercent(slotOutside)}`}</b>
                     </li>

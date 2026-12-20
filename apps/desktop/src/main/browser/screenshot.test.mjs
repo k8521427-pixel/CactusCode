@@ -108,7 +108,7 @@ test('full-page capture anchors fixed and sticky elements in flow and restores t
     assert.equal(window.eval(FULL_PAGE_LAYOUT_RESTORE), 2);
     assert.equal(top.style.getPropertyValue('position'), 'fixed');
     assert.equal(side.style.getPropertyValue('position'), 'sticky');
-    assert.equal(window.__mixdogFullPageLayout, undefined);
+    assert.equal(window.__cactuscodeFullPageLayout, undefined);
     assert.equal(window.eval(FULL_PAGE_LAYOUT_RESTORE), 0);
   } finally {
     dom.window.close();

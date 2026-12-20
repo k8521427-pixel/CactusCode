@@ -3,14 +3,14 @@
  *  of a toggle); an absent key falls back to its default. */
 export type OpenMap = Readonly<Record<string, boolean>>;
 
-export const SECTION_OPEN_KEY = 'mixdog:session-sidebar-section-open';
-export const PROJECT_OPEN_KEY = 'mixdog:session-sidebar-project-open';
+export const SECTION_OPEN_KEY = 'cactuscode:session-sidebar-section-open';
+export const PROJECT_OPEN_KEY = 'cactuscode:session-sidebar-project-open';
 /** Fork groups, keyed by the original session id; absent = expanded. */
-export const FORK_OPEN_KEY = 'mixdog:session-sidebar-fork-open';
+export const FORK_OPEN_KEY = 'cactuscode:session-sidebar-fork-open';
 /** Skills panel categories, keyed by skill source (`global`, `plugin:<id>`); absent = open. */
-export const SKILL_CATEGORY_OPEN_KEY = 'mixdog:skills-panel-category-open';
+export const SKILL_CATEGORY_OPEN_KEY = 'cactuscode:skills-panel-category-open';
 /** Pre-map storage: ids of the expanded folders (everything else was closed). */
-export const LEGACY_EXPANDED_PROJECTS_KEY = 'mixdog:session-sidebar-expanded-projects';
+export const LEGACY_EXPANDED_PROJECTS_KEY = 'cactuscode:session-sidebar-expanded-projects';
 
 /** Sections open by default except Archived. */
 export const SECTION_OPEN_DEFAULTS: Readonly<Record<string, boolean>> = {

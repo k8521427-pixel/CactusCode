@@ -37,7 +37,7 @@ function mount(t) {
   dom.window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
   dom.window.requestAnimationFrame = (callback) => dom.window.setTimeout(() => callback(Date.now()), 16);
   dom.window.cancelAnimationFrame = (id) => dom.window.clearTimeout(id);
-  dom.window.mixdogDesktop = {};
+  dom.window.cactuscodeDesktop = {};
   t.after(() => defaultSessionLaneStore.clear());
   return { root, document: dom.window.document };
 }
@@ -95,7 +95,7 @@ const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 /** The host's quota calls and the exhausted provider's account roster. */
 function quotaHost(document, roster = null) {
   const host = { schedules: [], cancels: [], retries: [], rosterReads: [], roster };
-  document.defaultView.mixdogDesktop = {
+  document.defaultView.cactuscodeDesktop = {
     scheduleQuotaResume: async (sessionId) => {
       host.schedules.push(sessionId);
       return true;

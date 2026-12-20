@@ -20,7 +20,7 @@ test('command.ts and guest-state.ts only re-export what host-types.ts and host-s
 });
 
 test('the command limits keep their values', () => {
-  assert.equal(hostTypes.BROWSER_PARTITION, 'persist:mixdog-browser');
+  assert.equal(hostTypes.BROWSER_PARTITION, 'persist:cactuscode-browser');
   assert.equal(hostTypes.COMMAND_TIMEOUT_MS, 42_000);
   assert.equal(hostTypes.boundedInteger(undefined, 5, 1, 9), 5);
   assert.equal(hostTypes.boundedInteger(99, 5, 1, 9), 9);

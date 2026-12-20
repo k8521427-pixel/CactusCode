@@ -9,7 +9,7 @@ const { overrideConfirmAction } = await import('./app-confirm.tsx');
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
   jsdom: {
-    url: 'https://mixdog.test/',
+    url: 'https://cactuscode.test/',
   },
   expose: [
     'navigator',
@@ -120,7 +120,7 @@ const { DESKTOP_TOAST_DISMISS_EVENT, DESKTOP_TOAST_EVENT } = await import('./des
 const { contentLocalStorage } = await import('./remote-conversation-privacy.ts');
 const clearStudioDraft = () => {
   window.localStorage.clear();
-  contentLocalStorage().removeItem('mixdog.studio-draft.v1');
+  contentLocalStorage().removeItem('cactuscode.studio-draft.v1');
 };
 
 async function renderDetailStudio() {
@@ -1210,7 +1210,7 @@ test('Studio detail on the web app zooms its picture on tap and saves through th
   const opened = [];
   const shared = [];
   // The relay shim marks a web-app surface before Studio mounts.
-  window.mixdogRemoteServer = 'https://relay.test';
+  window.cactuscodeRemoteServer = 'https://relay.test';
   Object.defineProperty(window.navigator, 'canShare', { configurable: true, value: () => true });
   Object.defineProperty(window.navigator, 'share', {
     configurable: true,
@@ -1245,11 +1245,11 @@ test('Studio detail on the web app zooms its picture on tap and saves through th
     await settle();
     assert.equal(shared.length, 1);
     const [file] = shared[0].files;
-    assert.equal(file.name, 'mixdog-asset-newer.png');
+    assert.equal(file.name, 'cactuscode-asset-newer.png');
     assert.equal(file.type, 'image/png');
   } finally {
     await studio.unmount();
-    delete window.mixdogRemoteServer;
+    delete window.cactuscodeRemoteServer;
     delete window.navigator.canShare;
     delete window.navigator.share;
   }

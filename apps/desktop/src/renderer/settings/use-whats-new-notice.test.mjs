@@ -3,7 +3,7 @@ import test from 'node:test';
 import React, { act } from 'react';
 import { JSDOM } from 'jsdom';
 
-const dom = new JSDOM('<!doctype html><html><body></body></html>', { url: 'https://mixdog.test/' });
+const dom = new JSDOM('<!doctype html><html><body></body></html>', { url: 'https://cactuscode.test/' });
 for (const name of ['window', 'document', 'Element', 'HTMLElement', 'Node']) {
   globalThis[name] = name === 'window' ? dom.window : dom.window[name];
 }
@@ -29,7 +29,7 @@ async function mount(t, { version, seen, afterUpdate = true, prepare }) {
   const acknowledged = [];
   const diagnostics = [];
   let loads = 0;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     bootContext: { bootId: 'b', processStartedAt: 1, ...(afterUpdate ? { afterUpdate: true } : {}) },
     acknowledgeWhatsNew: (acked) => acknowledged.push(acked),
     rendererDiagnostic: (diagnostic) => diagnostics.push(diagnostic),
@@ -72,7 +72,7 @@ test('the notice waits behind the starter welcome and is acknowledged only once 
   window.localStorage.clear();
   window.localStorage.setItem(SEEN_VERSION_KEY, '4.9.0');
   const acknowledged = [];
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     bootContext: { bootId: 'b', processStartedAt: 1, afterUpdate: true },
     acknowledgeWhatsNew: (version) => acknowledged.push(version),
     rendererDiagnostic() {},

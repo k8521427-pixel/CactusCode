@@ -134,7 +134,7 @@ export function EditorBreadcrumbs({
   onFocusEditor(): void;
   onRevealSymbol(item: EditorOutlineItem): void;
 }) {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   const [picker, setPicker] = useState<BreadcrumbPickerState | null>(null);
   const [focusIndex, setFocusIndex] = useState(0);
   const pickerGeneration = useRef(0);

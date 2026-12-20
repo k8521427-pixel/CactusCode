@@ -64,7 +64,7 @@ export function ensureDraft(repo, tag, ref, releases = listReleases(repo)) {
 /** How a rehearsal's draft tag (release.yml DRAFT_TAG) begins; no release tag does. */
 export const REHEARSAL_TAG_PREFIX = 'rehearsal-';
 const REHEARSAL_TAG_RUN = new RegExp(`^${REHEARSAL_TAG_PREFIX}(\\d+)-`);
-const CANDIDATE_REF_RUN = /^refs\/mixdog-candidates\/(\d+)\//;
+const CANDIDATE_REF_RUN = /^refs\/cactuscode-candidates\/(\d+)\//;
 
 /** `test` of a run id, asked once per id. */
 function perRun(test) {
@@ -160,7 +160,7 @@ export function removeRehearsalDrafts(repo, tag) {
   if (refs.some(({ ref }) => ref === `refs/tags/${tag}`)) throw new Error(`the tag ${tag} exists, and a rehearsal makes no tag`);
   const leftovers = rehearsalLeftovers({
     releases: listReleases(repo),
-    refs: JSON.parse(gh(['api', `repos/${repo}/git/matching-refs/mixdog-candidates/`])),
+    refs: JSON.parse(gh(['api', `repos/${repo}/git/matching-refs/cactuscode-candidates/`])),
     run: (id) => readRun(repo, id),
     current: REHEARSAL_TAG_RUN.exec(tag)[1],
   });
@@ -170,7 +170,7 @@ export function removeRehearsalDrafts(repo, tag) {
 }
 
 export function removeStaleCandidateRefs(repo, now = Date.now()) {
-  const refs = JSON.parse(gh(['api', `repos/${repo}/git/matching-refs/mixdog-candidates/`]));
+  const refs = JSON.parse(gh(['api', `repos/${repo}/git/matching-refs/cactuscode-candidates/`]));
   const stale = staleCandidateRefs({ refs, run: (id) => readRun(repo, id), now });
   for (const ref of stale) gh(['api', '--method', 'DELETE', `repos/${repo}/git/${ref}`]);
   console.log(`removed ${stale.length} of ${refs.length} candidate refs: ${stale.join(', ') || 'none'}`);

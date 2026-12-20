@@ -36,7 +36,7 @@ const remote = {
   source: async (_session, _tab, index) =>
     index === 0 ? { kind: 'html', srcdoc: '<p>page</p><script>go()</script>' } : { kind: 'pdf', url: 'blob:test/pane' },
 };
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   visualizeCommand: async (command) => {
     commands.push(command);
     return {};
@@ -82,7 +82,7 @@ async function framedDocument() {
   frame.contentWindow.postMessage = (message) => sent.push(message);
   await act(async () =>
     window.dispatchEvent(
-      new window.MessageEvent('message', { data: { type: 'mixdog-preview-ready' }, source: frame.contentWindow })
+      new window.MessageEvent('message', { data: { type: 'cactuscode-preview-ready' }, source: frame.contentWindow })
     )
   );
   return { frame, html: sent[0]?.html ?? '' };
@@ -120,7 +120,7 @@ async function withRemotePage(tab, run) {
 
 const postBlocked = (data, source) =>
   act(async () =>
-    window.dispatchEvent(new window.MessageEvent('message', { data: { type: 'mixdog-page-blocked', ...data }, source }))
+    window.dispatchEvent(new window.MessageEvent('message', { data: { type: 'cactuscode-page-blocked', ...data }, source }))
   );
 
 test('a remote page document blocks outside origins like the desktop, with the policy before the page', async () => {
@@ -226,9 +226,9 @@ async function mountRevisedPage(nextContent) {
     const sent = [];
     frame.contentWindow.postMessage = (message) => sent.push(message);
     window.dispatchEvent(
-      new window.MessageEvent('message', { data: { type: 'mixdog-preview-ready' }, source: frame.contentWindow })
+      new window.MessageEvent('message', { data: { type: 'cactuscode-preview-ready' }, source: frame.contentWindow })
     );
-    return sent.filter((message) => message?.type === 'mixdog-preview-document').length;
+    return sent.filter((message) => message?.type === 'cactuscode-preview-document').length;
   };
   remote.source = nextContent ? pageOf(...nextContent) : remote.source;
   await act(async () => putTab({ id: 'r6', label: 'a.html', revision: 2, panes: [page] }));
@@ -263,7 +263,7 @@ test('page fetches go to the newest load of the same page content', async () => 
     await act(async () =>
       window.dispatchEvent(
         new window.MessageEvent('message', {
-          data: { type: 'mixdog-page-fetch', id: 1, reference: 'data.json' },
+          data: { type: 'cactuscode-page-fetch', id: 1, reference: 'data.json' },
           source: revised.frame.contentWindow,
         })
       )
@@ -282,7 +282,7 @@ test('a new revision with different page content loads behind the shown page and
   const revised = await mountRevisedPage(['live:bbb', '<p>other</p>']);
   try {
     const frames = () => [...document.querySelectorAll('.visualize-pane-content iframe')];
-    await fromPage(revised.frame, { type: 'mixdog-preview-painted' });
+    await fromPage(revised.frame, { type: 'cactuscode-preview-painted' });
     assert.equal(revised.documents(), 0, 'the shown frame keeps its page');
     assert.equal(frames().length, 2);
     const [shown, pending] = frames();
@@ -290,13 +290,13 @@ test('a new revision with different page content loads behind the shown page and
     assert.ok(pending.classList.contains('visualize-frame-pending'));
     assert.equal(pending.getAttribute('aria-hidden'), 'true');
     assert.equal(shown.style.visibility, '', 'the shown page never hides');
-    await fromPage(shown, { __mixdogVisualize: 1, type: 'scrolled', x: 0, y: 900 });
+    await fromPage(shown, { __cactuscodeVisualize: 1, type: 'scrolled', x: 0, y: 900 });
     const sent = [];
     pending.contentWindow.postMessage = (message) => sent.push(message);
-    await fromPage(pending, { type: 'mixdog-preview-ready' });
+    await fromPage(pending, { type: 'cactuscode-preview-ready' });
     assert.match(sent[0]?.html ?? '', /<p>other<\/p>/, 'the new content went to the hidden frame');
-    await fromPage(pending, { __mixdogVisualize: 1, type: 'ready' });
-    await fromPage(pending, { type: 'mixdog-preview-painted' });
+    await fromPage(pending, { __cactuscodeVisualize: 1, type: 'ready' });
+    await fromPage(pending, { type: 'cactuscode-preview-painted' });
     assert.deepEqual(
       sent.filter((message) => message.type === 'scroll-to').map((message) => [message.x, message.y]),
       [[0, 900]],
@@ -609,7 +609,7 @@ const reconnect = () =>
     window.dispatchEvent(new window.Event(REMOTE_CONNECTION_READY_EVENT));
   });
 const forgetConnection = () => {
-  delete document.documentElement.dataset.mixdogRemoteConnection;
+  delete document.documentElement.dataset.cactuscodeRemoteConnection;
 };
 
 test('an entered video pane whose read the lost connection cut off loads by itself once the connection is back', async () => {

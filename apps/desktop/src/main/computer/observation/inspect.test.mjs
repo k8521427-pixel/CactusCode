@@ -149,7 +149,7 @@ test('diagnose reports the macOS grants it runs under and names the missing one'
     [{ screen_capture: 'granted', accessibility: 'granted', input: 'accessibility_dependent' }, []],
     [
       { screen_capture: 'denied', accessibility: 'granted', input: 'accessibility_dependent' },
-      [/Screen Recording is not granted.*quit and reopen Mixdog/],
+      [/Screen Recording is not granted.*quit and reopen CactusCode/],
     ],
     [
       { screen_capture: 'granted', accessibility: 'denied', input: 'accessibility_dependent' },
@@ -179,7 +179,7 @@ test('diagnose reports the macOS grants it runs under and names the missing one'
   const reader = createInspection({
     callPowerShell: async (request) =>
       request.action === 'accessibility_probe'
-        ? { ok: false, error: 'accessibility_permission_required: allow Mixdog under Accessibility' }
+        ? { ok: false, error: 'accessibility_permission_required: allow CactusCode under Accessibility' }
         : { ok: true, result: { available: true, observer_ready: true, ready: true, held: false } },
     sessionIdFor: () => 'diagnose-permissions',
     assertExecutionNotAborted() {},

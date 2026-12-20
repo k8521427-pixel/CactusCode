@@ -16,7 +16,7 @@ import {
 // whose name starts with '.', so a publication must not create one even for
 // the instant its temp file exists. The temp file is only visible while the
 // write is in flight, so the creating handle is observed, not the leftovers.
-const root = fs.mkdtempSync(join(tmpdir(), 'mixdog-atomic-temp-name-'));
+const root = fs.mkdtempSync(join(tmpdir(), 'cactuscode-atomic-temp-name-'));
 after(() => fs.rmSync(root, { recursive: true, force: true }));
 const freshDir = () => fs.mkdtempSync(join(root, 'd-'));
 
@@ -63,7 +63,7 @@ test('publication never creates a dot-prefixed file, sync or async', async (t) =
     await writeFileAtomicAsync(join(dir, 'other.txt'), 'x');
   });
 
-  const shape = /^(?:state\.json|state\.json\.bak|plain\.txt|other\.txt)\.mixdog-tmp-[0-9a-f]{16}$/;
+  const shape = /^(?:state\.json|state\.json\.bak|plain\.txt|other\.txt)\.cactuscode-tmp-[0-9a-f]{16}$/;
   for (const names of [viaSync, viaAsync]) {
     assert.ok(names.length >= 3, `the publications were observed: ${names}`);
     assert.deepEqual(
@@ -73,7 +73,7 @@ test('publication never creates a dot-prefixed file, sync or async', async (t) =
     for (const name of names) assert.match(name, shape);
   }
   assert.deepEqual(
-    fs.readdirSync(dir).filter((name) => name.includes('mixdog-tmp')),
+    fs.readdirSync(dir).filter((name) => name.includes('cactuscode-tmp')),
     [],
     'no temp file is left behind'
   );

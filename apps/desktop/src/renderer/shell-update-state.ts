@@ -1,9 +1,9 @@
 // Installed before the async app imports. Worker notifications are retained
 // until React subscribes, and a version query repairs notifications sent even
 // before this module was evaluated.
-export const SHELL_UPDATE_MESSAGE = 'mixdog:shell-updated';
-const SHELL_CHECK_MESSAGE = 'mixdog:shell-check';
-const SHELL_REFRESH_MESSAGE = 'mixdog:shell-refresh';
+export const SHELL_UPDATE_MESSAGE = 'cactuscode:shell-updated';
+const SHELL_CHECK_MESSAGE = 'cactuscode:shell-check';
+const SHELL_REFRESH_MESSAGE = 'cactuscode:shell-refresh';
 /** At most one release probe per foreground return in this window. */
 const SHELL_REFRESH_INTERVAL_MS = 60_000;
 let lastRefreshAt = -Infinity;
@@ -14,13 +14,13 @@ let updateVersion = '';
 const listeners = new Set<() => void>();
 
 function currentVersion(): string {
-  return document.querySelector<HTMLMetaElement>('meta[name="mixdog-shell-version"]')?.content ?? '';
+  return document.querySelector<HTMLMetaElement>('meta[name="cactuscode-shell-version"]')?.content ?? '';
 }
 
 function recoverBoot(): void {
   if (!bootFailed || !pending || !updateVersion) return;
   // A broken deployment must not create an automatic reload loop.
-  const key = 'mixdog.shell-recovery-version';
+  const key = 'cactuscode.shell-recovery-version';
   try {
     if (window.sessionStorage.getItem(key) === updateVersion) return;
     window.sessionStorage.setItem(key, updateVersion);

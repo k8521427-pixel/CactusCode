@@ -152,7 +152,7 @@ export const STYLESHEET_TOKENS: ReadonlyArray<{
   },
   {
     file: 'desktop/01-tokens.css',
-    selector: ':root[data-mixdog-theme="light"]',
+    selector: ':root[data-cactuscode-theme="light"]',
     modes: ['light'],
     tokens: {
       '--mx-window-band': '#f7f7f7',
@@ -190,7 +190,7 @@ export const STYLESHEET_TOKENS: ReadonlyArray<{
   },
   {
     file: 'desktop/15-composer.css',
-    selector: ':root[data-mixdog-theme="light"]',
+    selector: ':root[data-cactuscode-theme="light"]',
     modes: ['light'],
     tokens: { '--mx-skill-token-fill': 'rgba(10, 95, 209, 0.1)' },
   },
@@ -202,7 +202,7 @@ export const STYLESHEET_TOKENS: ReadonlyArray<{
   },
   {
     file: 'desktop/28-usage-explorer.css',
-    selector: ':root[data-mixdog-theme="light"]',
+    selector: ':root[data-cactuscode-theme="light"]',
     modes: ['light'],
     tokens: Object.fromEntries(SYNTAX.map((name) => [`--mx-syntax-${name}`, `var(--mx-tone-light-syntax-${name})`])),
   },

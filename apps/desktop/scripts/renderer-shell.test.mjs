@@ -24,9 +24,9 @@ test('a release identifies all bootstrap imports, not unused lazy feature chunks
   };
   const html = '<head></head><body>app</body>';
   const stamped = stampRendererShell(html, bundle);
-  const assets = /name="mixdog-shell-assets" content="([^"]+)"/.exec(stamped)[1].split(',');
+  const assets = /name="cactuscode-shell-assets" content="([^"]+)"/.exec(stamped)[1].split(',');
   assert.deepEqual(new Set(assets), new Set(Object.keys(bundle).filter((key) => !key.includes('unused'))));
-  const version = (body) => /name="mixdog-shell-version" content="([^"]+)"/.exec(body)[1];
+  const version = (body) => /name="cactuscode-shell-version" content="([^"]+)"/.exec(body)[1];
   assert.equal(version(stamped), version(stampRendererShell(html, bundle)));
   assert.notEqual(version(stamped), version(stampRendererShell(html.replace('app', 'new app'), bundle)));
   const { 'assets/unused-12345678.js': lazy, ...rest } = bundle;
@@ -36,7 +36,7 @@ test('a release identifies all bootstrap imports, not unused lazy feature chunks
 });
 
 test('same-path public worker bytes change the shell release', (t) => {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-shell-public-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-shell-public-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const worker = join(dir, 'sw-shell.js');
   writeFileSync(worker, '/* old worker */');
@@ -44,6 +44,6 @@ test('same-path public worker bytes change the shell release', (t) => {
   const before = stampRendererShell(html, {}, dir);
   writeFileSync(worker, '/* new worker */');
   const after = stampRendererShell(html, {}, dir);
-  const version = (body) => /name="mixdog-shell-version" content="([^"]+)"/.exec(body)[1];
+  const version = (body) => /name="cactuscode-shell-version" content="([^"]+)"/.exec(body)[1];
   assert.notEqual(version(before), version(after));
 });

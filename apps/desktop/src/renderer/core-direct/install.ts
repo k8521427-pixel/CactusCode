@@ -1,6 +1,6 @@
-// Composes window.mixdogDesktop in the renderer: the host half the preload exposes (window.mixdogDesktopHost) plus the direct
-// half built here over this window's own core connection (window.mixdogCorePort). It runs before the bootstrap imports read the
-// API; a preload that already supplies window.mixdogDesktop is left as it is.
+// Composes window.cactuscodeDesktop in the renderer: the host half the preload exposes (window.cactuscodeDesktopHost) plus the direct
+// half built here over this window's own core connection (window.cactuscodeCorePort). It runs before the bootstrap imports read the
+// API; a preload that already supplies window.cactuscodeDesktop is left as it is.
 import desktopPackage from '../../../package.json';
 import type { DesktopApi } from '../../shared/contract';
 import { DIRECT_KEYS, type DesktopHostApi } from '../../shared/desktop-api-split.ts';
@@ -26,10 +26,10 @@ import { watchWake } from './wake-check.ts';
 
 /** The window's globals this composes from and assigns to. */
 export interface InstallTarget {
-  mixdogDesktop?: DesktopApi;
+  cactuscodeDesktop?: DesktopApi;
   /** The host half, with the two boot values the preload reads from its launch arguments. */
-  mixdogDesktopHost?: DesktopHostApi & Partial<Pick<DesktopApi, 'bootContext' | 'connection'>>;
-  mixdogCorePort?: CorePortBridge;
+  cactuscodeDesktopHost?: DesktopHostApi & Partial<Pick<DesktopApi, 'bootContext' | 'connection'>>;
+  cactuscodeCorePort?: CorePortBridge;
 }
 
 export interface InstallOptions {
@@ -41,10 +41,10 @@ export interface InstallOptions {
 
 export async function installDirectDesktopApi(options: InstallOptions = {}): Promise<void> {
   const target = options.target ?? (window as unknown as InstallTarget);
-  if (target.mixdogDesktop) return;
-  const host = target.mixdogDesktopHost;
+  if (target.cactuscodeDesktop) return;
+  const host = target.cactuscodeDesktopHost;
   if (!host) throw new Error('The desktop host bridge is not available.');
-  const bridge = target.mixdogCorePort;
+  const bridge = target.cactuscodeCorePort;
   const server = host.connection?.kind === 'ssh';
   let connection = options.connection;
   if (!connection) {
@@ -101,5 +101,5 @@ export async function installDirectDesktopApi(options: InstallOptions = {}): Pro
   // A held token for a file outside every Project can lose its grant (the oldest of the capped grants is dropped): such a
   // refusal re-grants the file through `resolveLocalPaths` and retries once, so a held link keeps opening.
   const composed = withApiFileGrantRefresh({ ...host, ...direct } as unknown as DesktopApi);
-  target.mixdogDesktop = Object.freeze(server ? withServerGates(composed) : composed);
+  target.cactuscodeDesktop = Object.freeze(server ? withServerGates(composed) : composed);
 }

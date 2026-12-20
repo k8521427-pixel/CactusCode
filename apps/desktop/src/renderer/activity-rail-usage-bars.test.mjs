@@ -27,7 +27,7 @@ const dashboard = {
 
 async function mountRail(t, { shortLong = false, usage = dashboard, roster } = {}) {
   const { root } = installTestDom(t, { expose: ['HTMLElement', 'Node', 'Element'], rootId: 'root' });
-  if (roster) window.localStorage.setItem('mixdog.desktop.usage-rail-roster.v1', JSON.stringify(roster));
+  if (roster) window.localStorage.setItem('cactuscode.desktop.usage-rail-roster.v1', JSON.stringify(roster));
   // jsdom has no layout: give the rail room for the pinned stack.
   Object.defineProperty(window.HTMLElement.prototype, 'clientHeight', { configurable: true, get: () => 2000 });
   globalThis.ResizeObserver = class {
@@ -35,7 +35,7 @@ async function mountRail(t, { shortLong = false, usage = dashboard, roster } = {
     disconnect() {}
   };
   const stored = { usagePinned: true, usageRailShortLong: shortLong };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readActivityRailPins: async () => null,
     subscribeActivityRailPins: () => () => {},
     readSettings: async () => ({ ...stored }),

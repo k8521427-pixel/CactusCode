@@ -24,7 +24,7 @@ const HARNESS = `
   import { useTranscriptFollow } from './use-transcript-follow';
   import { SteerContext } from './steer-actions';
 
-  window.mixdogDesktop = { invokeCapability: async () => ({ value: null }), perfLog() {} };
+  window.cactuscodeDesktop = { invokeCapability: async () => ({ value: null }), perfLog() {} };
   // Every element a resize observer of the page watches, by observer: a row's content watched after the row is gone keeps
   // its detached subtree alive.
   const watched = new Set();

@@ -475,7 +475,7 @@ test('an unclassified failure shows the ssh message and can be retried', async (
   assert.deepEqual(footerButtons(document), ['Edit address', 'View log', 'Close', 'Try again']);
 });
 
-test('C6: another Mixdog asks before it is stopped; confirming connects again with a forced restart, Cancel goes back to the address', async (t) => {
+test('C6: another CactusCode asks before it is stopped; confirming connects again with a forced restart, Cancel goes back to the address', async (t) => {
   let attempts = 0;
   const running = { ok: false, failure: { kind: 'daemon-running', pid: 1667 } };
   const { document, calls, closed, api, requests } = await mountDialog(t, {
@@ -811,7 +811,7 @@ const FAILURES = [
     /start failed/,
   ],
   [
-    'a process not proven to be Mixdog',
+    'a process not proven to be CactusCode',
     { kind: 'daemon-unproven', message: 'pid 9' },
     'The program on the server can’t be confirmed',
     /pid 9/,
@@ -1278,7 +1278,7 @@ test('C2: a hop that is read only after the earlier one is trusted says so; conf
 
 const MORE_GUIDANCE = [
   {
-    failure: { kind: 'daemon-unmanaged', message: 'A Mixdog (pid 77) not started by the desktop app is running.' },
+    failure: { kind: 'daemon-unmanaged', message: 'A CactusCode (pid 77) not started by the desktop app is running.' },
     title: 'The app on the server was started by someone else',
     text: /It was left running; this app will not stop it for you/,
     body: /pid 77/,
@@ -1343,7 +1343,7 @@ test('a server’s own request is shown under the host it comes from and is not 
   );
 });
 
-test('port forwards that Mixdog could not set aside are listed once, with Continue and Cancel; accepting is sent with the connection', async (t) => {
+test('port forwards that CactusCode could not set aside are listed once, with Continue and Cancel; accepting is sent with the connection', async (t) => {
   const forwards = ['local [127.0.0.1]:8080 [127.0.0.1]:80'];
   const { document, requests, calls, closed } = await mountDialog(t, {
     ...NO_CONFIG,
@@ -1428,7 +1428,7 @@ test('a failed connection offers "View log": the connection log, Copy and Copy d
     },
     sshDiagnosticsCopy: (ref) => {
       refs.push(['copy', ref]);
-      return Promise.resolve('Mixdog SSH diagnostics\nHostName <server>');
+      return Promise.resolve('CactusCode SSH diagnostics\nHostName <server>');
     },
     sshServerLog: (ref) => {
       refs.push(['server', ref]);
@@ -1448,7 +1448,7 @@ test('a failed connection offers "View log": the connection log, Copy and Copy d
   await settle();
   assert.deepEqual(
     written,
-    ['12:00:00.001 ssh    ssh.exe -T -- <server> true', 'Mixdog SSH diagnostics\nHostName <server>'],
+    ['12:00:00.001 ssh    ssh.exe -T -- <server> true', 'CactusCode SSH diagnostics\nHostName <server>'],
     'only the redacted text reaches the clipboard'
   );
   assert.match(document.querySelector('.conn-dialog').textContent, /replaced by <server>/);
@@ -1480,7 +1480,7 @@ test('a connect call that throws shows its message without the Electron IPC enve
   const { document } = await mountDialog(t, {
     ...NO_CONFIG,
     sshConnect: () =>
-      Promise.reject(new Error("Error invoking remote method 'mixdog:ssh-connect': Error: The server said no.")),
+      Promise.reject(new Error("Error invoking remote method 'cactuscode:ssh-connect': Error: The server said no.")),
   });
   await startConnect(document, 'root@vps.example.com');
   const text = document.querySelector('.conn-dialog').textContent;

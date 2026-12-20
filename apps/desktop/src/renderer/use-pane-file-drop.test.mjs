@@ -5,14 +5,14 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'Node'],
 });
 test.after(() => dom.window.close());
 const { createRoot } = await import('react-dom/client');
 const { usePaneFileDrop } = await import('./use-pane-workspace-interactions.ts');
 
-const PATHS = 'application/x-mixdog-folder-paths';
+const PATHS = 'application/x-cactuscode-folder-paths';
 
 function Cells({ onOpen }) {
   const propsFor = usePaneFileDrop(onOpen);

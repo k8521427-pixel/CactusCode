@@ -24,14 +24,14 @@ async function bootWorld(t, { conversation = true } = {}) {
   });
   const requests = [];
   const transcriptShown = () =>
-    (window.__mixdogBootMetrics ?? []).some((entry) => entry.surface === 'conversation' && entry.stage === 'ready');
+    (window.__cactuscodeBootMetrics ?? []).some((entry) => entry.surface === 'conversation' && entry.stage === 'ready');
   Object.assign(window, {
     setTimeout: clock.win.setTimeout,
     clearTimeout: clock.win.clearTimeout,
     requestAnimationFrame: (callback) => clock.win.setTimeout(() => callback(clock.now), 16),
     cancelAnimationFrame: clock.win.clearTimeout,
     matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }),
-    mixdogDesktop: {
+    cactuscodeDesktop: {
       invokeCapability: async (request) => {
         requests.push({
           capability: request.capability,
@@ -64,8 +64,8 @@ async function bootWorld(t, { conversation = true } = {}) {
   });
   function Workspace() {
     if (conversation) beginBootSurface('conversation', 'restored');
-    useEffect(() => holdStatsDataCache(window.mixdogDesktop), []);
-    useEffect(() => prefetchQuotaUsage(window.mixdogDesktop), []);
+    useEffect(() => holdStatsDataCache(window.cactuscodeDesktop), []);
+    useEffect(() => prefetchQuotaUsage(window.cactuscodeDesktop), []);
     useBranchMenuData({ draft: false, projectPath: 'C:/repo', sessionId: 's1', intentKey: 's1', refreshKey: '' });
     return React.createElement('textarea', { 'aria-label': 'Composer' });
   }

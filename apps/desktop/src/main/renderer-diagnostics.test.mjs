@@ -132,7 +132,7 @@ test("what's-new diagnostics keep a bounded event record and reject unknown even
 });
 
 test("a what's-new record keeps its own event name in the diagnostics log", async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-whats-new-diag-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-whats-new-diag-'));
   try {
     const diagnostics = createDesktopDiagnostics(join(dir, 'desktop-diagnostics.jsonl'), {
       appVersion: '1.1.1',
@@ -153,7 +153,7 @@ test("a what's-new record keeps its own event name in the diagnostics log", asyn
 });
 
 test('coalesced diagnostics bursts preserve all lines across rotation and respect existing file size', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-diag-rotate-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-diag-rotate-'));
   const filePath = join(dir, 'nested', 'desktop-diagnostics.jsonl');
   try {
     const maxBytes = 4 * 1024;
@@ -194,7 +194,7 @@ test('coalesced diagnostics bursts preserve all lines across rotation and respec
 });
 
 test('external removal of active diagnostics log before rotation preserves .1 and writes new events', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-diag-ext-rm-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-diag-ext-rm-'));
   const filePath = join(dir, 'desktop-diagnostics.jsonl');
   try {
     const maxBytes = 4 * 1024;
@@ -235,10 +235,10 @@ test('a notice keeps the sentence the user saw', () => {
     phase: 'notice',
     errorName: 'BridgeError',
     fingerprint: 'a1b2c3d4',
-    message: 'Mixdog session request timed out: invokeCapability.',
+    message: 'CactusCode session request timed out: invokeCapability.',
   });
   assert.equal(details.phase, 'notice');
-  assert.equal(details.message, 'Mixdog session request timed out: invokeCapability.');
+  assert.equal(details.message, 'CactusCode session request timed out: invokeCapability.');
   assert.equal(details.fingerprint, 'a1b2c3d4');
 });
 

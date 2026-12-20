@@ -16,7 +16,7 @@ import {
 } from './daemon-exit-record.mjs';
 
 function fixture(t) {
-  const dataDir = mkdtempSync(join(tmpdir(), 'mixdog-exit-record-'));
+  const dataDir = mkdtempSync(join(tmpdir(), 'cactuscode-exit-record-'));
   t.after(() => rmSync(dataDir, { recursive: true, force: true }));
   const dir = join(dataDir, 'daemon-crash');
   mkdirSync(dir, { recursive: true });
@@ -28,7 +28,7 @@ function sidecar(dir, stem, patch) {
   writeFileSync(
     file,
     JSON.stringify({
-      kind: 'mixdog-daemon-crash-capture',
+      kind: 'cactuscode-daemon-crash-capture',
       launcher: 'session-client',
       launcherPid: 1,
       pid: 4242,

@@ -6,13 +6,13 @@ import { installTestDom } from '../test-support/test-dom.mjs';
 
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'CustomEvent', 'navigator'],
 });
 window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
 window.HTMLElement.prototype.attachEvent = () => {};
 window.HTMLElement.prototype.detachEvent = () => {};
-window.mixdogDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {} };
+window.cactuscodeDesktop = { setTitleBarDimmed() {}, rendererDiagnostic() {} };
 const { BuiltInFeaturesPanel } = await import('./built-in-features-panel.tsx');
 const { GitPanel } = await import('./git-panel.tsx');
 
@@ -223,7 +223,7 @@ test('Git toggle saves on a missing-git answer and shows the localized reason wh
         enabled: false,
         localGitAvailable: false,
         localGitUnavailableCode: 'envDisabled',
-        localGitUnavailableReason: 'Disabled by MIXDOG_FEATURE_GIT.',
+        localGitUnavailableReason: 'Disabled by CACTUSCODE_FEATURE_GIT.',
       },
     };
   };
@@ -253,7 +253,7 @@ test('Git toggle saves on a missing-git answer and shows the localized reason wh
     assert.deepEqual(calls[0].args, ['git', true]);
     assert.equal(calls[0].errorMode, 'throw');
     const dialog = document.querySelector('[data-feature-id="git"]');
-    assert.match(dialog.textContent, /Disabled by MIXDOG_FEATURE_GIT\./);
+    assert.match(dialog.textContent, /Disabled by CACTUSCODE_FEATURE_GIT\./);
     assert.doesNotMatch(dialog.textContent, /The setting could not be saved/);
   } finally {
     await act(async () => root.unmount());

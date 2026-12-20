@@ -97,7 +97,7 @@ test('the island segment counts the Changes source and hides when it has no file
   assert.equal(capabilities.includes('getSessionReviewDiff'), false, 'a Git root never reads the session diff');
   // A commit lands; a Git action announces it and the watch re-reads.
   files = [];
-  await act(async () => dom.window.dispatchEvent(new dom.window.Event('mixdog:git-changed')));
+  await act(async () => dom.window.dispatchEvent(new dom.window.Event('cactuscode:git-changed')));
   await settle(3_500);
   assert.equal(reviews.length, 2);
   assert.equal(segment(), null, 'nothing uncommitted: the segment hides');

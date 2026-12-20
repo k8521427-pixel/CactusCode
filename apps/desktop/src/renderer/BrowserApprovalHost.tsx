@@ -214,7 +214,7 @@ function answer(prompt: BrowserApprovalPrompt, decision: 'once' | 'session' | 'a
     return;
   }
   drop(prompt.id);
-  void window.mixdogDesktop?.browserApprovalDecide?.(prompt.id, decision, reason || undefined);
+  void window.cactuscodeDesktop?.browserApprovalDecide?.(prompt.id, decision, reason || undefined);
 }
 
 /** One step as a row: a filled field as its label and value, any other step
@@ -447,7 +447,7 @@ export function BrowserApprovalHost({
   useEffect(() => {
     const refresh = () => setCurrent(pcCoreClient());
     refresh();
-    return window.mixdogDesktop?.sections?.subscribe((push) => {
+    return window.cactuscodeDesktop?.sections?.subscribe((push) => {
       if (push.kind === 'status' || (push.kind === 'replace' && push.stage === 'commit')) refresh();
     });
   }, []);
@@ -470,7 +470,7 @@ export function BrowserApprovalHost({
   }, [client]);
   useEffect(
     () =>
-      window.mixdogDesktop?.onBrowserApproval?.((prompt) => {
+      window.cactuscodeDesktop?.onBrowserApproval?.((prompt) => {
         if ('saveFailed' in prompt) {
           showDesktopToast(t('Allowed this once. The setting could not be saved.'), 'warn');
           return;
@@ -483,7 +483,7 @@ export function BrowserApprovalHost({
   );
   // A paired device: host marks light up unsubscribed sessions in the drawer before their chat attaches.
   useEffect(() => {
-    const stop = window.mixdogDesktop?.onBrowserApprovalSessions?.(setHostBrowserApprovalSessionIds);
+    const stop = window.cactuscodeDesktop?.onBrowserApprovalSessions?.(setHostBrowserApprovalSessionIds);
     return () => {
       stop?.();
       setHostBrowserApprovalSessionIds([]);

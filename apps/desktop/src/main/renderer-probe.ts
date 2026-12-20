@@ -8,7 +8,7 @@ import {
   RENDERER_PROBE_FLAG_MAX_AGE_MS,
   RENDERER_PROBE_LOG_FILE,
 } from '../shared/renderer-probe';
-import { mixdogDataDirectory } from './computer/shared/common';
+import { cactuscodeDataDirectory } from './computer/shared/common';
 import type { DesktopIpcMain, IpcHandle } from './ipc';
 
 const LOG_MAX_BYTES = 4 * 1024 * 1024;
@@ -21,7 +21,7 @@ export const PROBE_MAX_PENDING_LINES = 64;
 export const PROBE_REDACTED = '[redacted]';
 
 const CHANNEL_NAME = /^[\w:.-]{1,80}$/;
-const SCHEME = /^(?:https?|file|blob|app|node|chrome-extension|devtools|mixdog[\w-]*):/i;
+const SCHEME = /^(?:https?|file|blob|app|node|chrome-extension|devtools|cactuscode[\w-]*):/i;
 /** A file name with an optional `:line` or `:line:col`. */
 const FILE_LOCATION = /^[\w@-][\w.@-]{0,119}(?::\d{1,7}){0,2}$/;
 /** A code name: `publishAgentPool`, `Window.requestAnimationFrame`, `DIV#root.onclick`. */
@@ -135,7 +135,7 @@ export function rendererProbeLine(message: unknown, at = new Date(), droppedLine
 /** The flag check and the bounded log: one file, rotated once to `.1` when full.
  *  `renderer-profile.on` stays active while its modification time is not in the future and is
  *  younger than 24 h (`RENDERER_PROBE_FLAG_MAX_AGE_MS`); touching or recreating it starts a fresh window. */
-export function createRendererProbeLog(dataDir: () => string = mixdogDataDirectory, now: () => number = Date.now) {
+export function createRendererProbeLog(dataDir: () => string = cactuscodeDataDirectory, now: () => number = Date.now) {
   let on = false;
   let size: number | null = null;
   let pending = 0;

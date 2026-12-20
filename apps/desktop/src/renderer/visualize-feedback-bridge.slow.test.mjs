@@ -40,7 +40,7 @@ installTestDom(null, {
 /** Gestures main saw, per pane: each choice must spend one. */
 const gestures = [];
 const consumed = [];
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   async visualizeConsumeGesture(target) {
     consumed.push(target);
     const index = gestures.findIndex((gesture) => JSON.stringify(gesture) === JSON.stringify(target));
@@ -75,7 +75,7 @@ const {
 const { resetVisualizeChoiceProposals, VISUALIZE_PROPOSAL_MIN_INTERVAL_MS } = await import(
   './visualize-feedback-gate.ts'
 );
-const consumeGesture = window.mixdogDesktop.visualizeConsumeGesture;
+const consumeGesture = window.cactuscodeDesktop.visualizeConsumeGesture;
 
 // jsdom marks every script-dispatched event untrusted; a real user click is
 // stood in for by dispatching through jsdom's internals with the flag set.
@@ -131,7 +131,7 @@ const settle = () => act(async () => new Promise((resolve) => realSetTimeout(res
 async function mount(t, comment, shown = tab) {
   resetVisualizeFeedback();
   resetVisualizeChoiceProposals();
-  window.mixdogDesktop.visualizeConsumeGesture = consumeGesture;
+  window.cactuscodeDesktop.visualizeConsumeGesture = consumeGesture;
   gestures.length = 0;
   consumed.length = 0;
   const exits = [];
@@ -255,7 +255,7 @@ test('without a gesture the panel asks: only a trusted click on its own button q
   assert.equal(bar(host), null);
 
   // A paired remote client has no gesture source at all: same bar, same rule.
-  window.mixdogDesktop.visualizeConsumeGesture = undefined;
+  window.cactuscodeDesktop.visualizeConsumeGesture = undefined;
   await new Promise((resolve) => setTimeout(resolve, VISUALIZE_PROPOSAL_MIN_INTERVAL_MS));
   await fromPage({ ...choice, group: 'theme', choice: 'dark', label: 'Dark' });
   assert.match(bar(host).textContent, /Choose Dark\?/);
@@ -495,12 +495,12 @@ const cropSettled = (ended) =>
 /** Resolves when a crop asks the desktop for its window shot (there is none
  *  here, so no crop): the last step of a picture or video pin's attempt. */
 function shotAsked(t) {
-  t.after(() => delete window.mixdogDesktop.visualizeCaptureRect);
+  t.after(() => delete window.cactuscodeDesktop.visualizeCaptureRect);
   return new Promise((resolve) => {
-    Object.defineProperty(window.mixdogDesktop, 'visualizeCaptureRect', {
+    Object.defineProperty(window.cactuscodeDesktop, 'visualizeCaptureRect', {
       configurable: true,
       get() {
-        delete window.mixdogDesktop.visualizeCaptureRect;
+        delete window.cactuscodeDesktop.visualizeCaptureRect;
         resolve();
         return undefined;
       },
@@ -1137,12 +1137,12 @@ test('a video that mounts after Comment mode starts is still paused and followed
 test('which panes get the page bridge comes from the registry page flag', async (t) => {
   const original = VISUALIZE_COMMENT_KINDS.document;
   const attached = [];
-  window.mixdogDesktop.visualizeFeedbackAttach = async (_session, tabId) => {
+  window.cactuscodeDesktop.visualizeFeedbackAttach = async (_session, tabId) => {
     attached.push(tabId);
   };
   t.after(() => {
     VISUALIZE_COMMENT_KINDS.document = original;
-    delete window.mixdogDesktop.visualizeFeedbackAttach;
+    delete window.cactuscodeDesktop.visualizeFeedbackAttach;
   });
   const docTab = {
     id: 'v7',
@@ -1262,8 +1262,8 @@ test('Comment mode shows no hint strip; its hints are a one-time toast', async (
   );
   const toasts = [];
   const onToast = (event) => toasts.push(event.detail.text);
-  window.addEventListener('mixdog:desktop-toast', onToast);
-  t.after(() => window.removeEventListener('mixdog:desktop-toast', onToast));
+  window.addEventListener('cactuscode:desktop-toast', onToast);
+  t.after(() => window.removeEventListener('cactuscode:desktop-toast', onToast));
   window.localStorage.removeItem(VISUALIZE_COMMENT_HINT_SEEN_KEY);
   announceVisualizeCommentMode(['pdf']);
   announceVisualizeCommentMode(['pdf']);
@@ -1370,12 +1370,12 @@ test('a cropped pin: the page marks come back and the image is stored before any
   };
   canvas.getContext = () => ({ drawImage() {}, fillRect() {}, fillStyle: '' });
   canvas.toDataURL = () => 'data:image/png;base64,UE5H';
-  window.mixdogDesktop.visualizeCaptureRect = async () => 'UE5H';
+  window.cactuscodeDesktop.visualizeCaptureRect = async () => 'UE5H';
   t.after(() => {
     globalThis.Image = realImage;
     canvas.getContext = realContext;
     canvas.toDataURL = realDataUrl;
-    delete window.mixdogDesktop.visualizeCaptureRect;
+    delete window.cactuscodeDesktop.visualizeCaptureRect;
   });
   const order = [];
   let marksBack;
@@ -1425,7 +1425,7 @@ test('a picked option gets a thumbnail the way an element pin gets its crop, a c
   canvas.getContext = () => ({ drawImage() {}, fillRect: (...rect) => painted.push(rect), fillStyle: '' });
   canvas.toDataURL = () => 'data:image/png;base64,UE5H';
   const shots = [];
-  window.mixdogDesktop.visualizeCaptureRect = async (rect) => {
+  window.cactuscodeDesktop.visualizeCaptureRect = async (rect) => {
     shots.push(rect);
     return 'UE5H';
   };
@@ -1433,7 +1433,7 @@ test('a picked option gets a thumbnail the way an element pin gets its crop, a c
     globalThis.Image = realImage;
     canvas.getContext = realContext;
     canvas.toDataURL = realDataUrl;
-    delete window.mixdogDesktop.visualizeCaptureRect;
+    delete window.cactuscodeDesktop.visualizeCaptureRect;
   });
   const view = { x: 10, y: 20, width: 100, height: 40 };
   const secret = { x: 12, y: 22, width: 50, height: 10 };
@@ -1512,7 +1512,7 @@ test('picks made while a thumbnail is being taken get theirs once the slot frees
   /** Window shots asked for, each finished only when the test says so. */
   const shots = [];
   let shotAsked = () => {};
-  window.mixdogDesktop.visualizeCaptureRect = (rect) =>
+  window.cactuscodeDesktop.visualizeCaptureRect = (rect) =>
     new Promise((resolve) => {
       shots.push({ rect, finish: () => resolve('UE5H') });
       shotAsked();
@@ -1521,7 +1521,7 @@ test('picks made while a thumbnail is being taken get theirs once the slot frees
     globalThis.Image = realImage;
     canvas.getContext = realContext;
     canvas.toDataURL = realDataUrl;
-    delete window.mixdogDesktop.visualizeCaptureRect;
+    delete window.cactuscodeDesktop.visualizeCaptureRect;
   });
   const views = {
     '#a': { x: 0, y: 0, width: 50, height: 20 },

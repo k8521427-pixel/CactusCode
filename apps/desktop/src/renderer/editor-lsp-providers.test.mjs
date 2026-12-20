@@ -194,7 +194,7 @@ const cases = [
     off: { lenses: [] },
     run: (p, token) => p.provideCodeLenses(model, token),
     on: (r) => [r.lenses.length, r.lenses[0].command.title, r.lenses[0].command.id],
-    expected: [1, 'T', 'mixdog.editor.executeLspCommand'],
+    expected: [1, 'T', 'cactuscode.editor.executeLspCommand'],
   },
   {
     reg: 'registerCodeActionProvider',
@@ -203,7 +203,7 @@ const cases = [
     off: { actions: [] },
     run: (p) => p.provideCodeActions(model, range, { markers: [], trigger: 1 }),
     on: (r) => [r.actions.length, r.actions[0].title, r.actions[0].command.id],
-    expected: [1, 'Fix', 'mixdog.editor.applyLspCodeAction'],
+    expected: [1, 'Fix', 'cactuscode.editor.applyLspCodeAction'],
   },
   {
     reg: 'registerDocumentFormattingEditProvider',

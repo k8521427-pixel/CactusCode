@@ -1,16 +1,16 @@
-// The platforms the npm distribution of mixdog has a native runtime for, in one place: the staging of the runtime
+// The platforms the npm distribution of cactuscode has a native runtime for, in one place: the staging of the runtime
 // archives, the package check, the publication and their tests read it; bin/native-layout.mjs restates the keys the
 // launcher selects (it ships alone) and a test holds the two together.
 //
-// The npm package carries no program. Each platform's programs are one archive, `mixdog-runtime-<key>.tar.gz`, an asset
+// The npm package carries no program. Each platform's programs are one archive, `cactuscode-runtime-<key>.tar.gz`, an asset
 // of the GitHub release of the version; the package carries bin/runtime-manifest.json, which names each archive with its
 // length, SHA-256, version and build, and the launcher fetches and verifies the one of its machine (bin/runtime.mjs).
 //
 // win32-arm64 has no program of its own: Windows on Arm runs the x64 program (the same rule as
 // src/runtime/shared/native-asset.mjs `platformKeyCandidates`), so the launcher selects win32-x64 there. A native
-// Windows Arm leg is one more row here and one in .github/workflows/mixdogd-build.yml.
+// Windows Arm leg is one more row here and one in .github/workflows/cactusd-build.yml.
 
-/** Rust target triple each platform's programs are built for in mixdogd-build.yml. */
+/** Rust target triple each platform's programs are built for in cactusd-build.yml. */
 export const PLATFORMS = Object.freeze([
   { key: 'win32-x64', platform: 'win32', arch: 'x64', target: 'x86_64-pc-windows-msvc' },
   { key: 'darwin-arm64', platform: 'darwin', arch: 'arm64', target: 'aarch64-apple-darwin' },
@@ -25,10 +25,10 @@ export const platformOf = (key) => {
   return found;
 };
 
-/** The programs of a runtime, beside each other (the core looks for mixdog-askpass and the templates beside mixdogd). */
-export const NATIVE_PROGRAMS = Object.freeze(['mixdog', 'mixdogd', 'mixdog-askpass']);
+/** The programs of a runtime, beside each other (the core looks for cactuscode-askpass and the templates beside cactusd). */
+export const NATIVE_PROGRAMS = Object.freeze(['cactuscode', 'cactusd', 'cactuscode-askpass']);
 
 export const programFile = (name, platform) => (platform === 'win32' ? `${name}.exe` : name);
 
 /** The release asset that holds the runtime of platform `key`. */
-export const runtimeAssetName = (key) => `mixdog-runtime-${platformOf(key).key}.tar.gz`;
+export const runtimeAssetName = (key) => `cactuscode-runtime-${platformOf(key).key}.tar.gz`;

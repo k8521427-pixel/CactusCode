@@ -361,7 +361,7 @@ async function statCurrentPreviewFile(preview: ServerPreview, invoke: ServerInvo
   }
 }
 
-/** Tokenized `mixdog-media://preview/<token>/<name>` URLs for server files,
+/** Tokenized `cactuscode-media://preview/<token>/<name>` URLs for server files,
  *  answered on the window's own partition by ranged daemon reads. */
 export function createServerFilePreviews({ session, invoke }: { session: ProtocolSession; invoke: ServerInvoke }) {
   const previews = new Map<string, ServerPreview>();

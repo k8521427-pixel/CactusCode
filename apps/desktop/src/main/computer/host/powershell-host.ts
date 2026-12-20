@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import type { ComputerAuthorizationStatus, ComputerAuthorizationWindow } from '../../../shared/computer-settings';
 import { createComputerAuthorizationSettings } from './authorization-settings';
 import { createComputerFailureDiagnostics } from '../session/failure-diagnostics';
-import { mixdogDataDirectory, errorMessage } from '../shared/common';
+import { cactuscodeDataDirectory, errorMessage } from '../shared/common';
 import type { ComputerCommand, ComputerCommandResult } from '../shared/types';
 import { createProcessFateReader, type ReadProcessFate } from './process-fate';
 import { createCaptureAuthorizer, listAuthorizationWindows } from './host-authorization';
@@ -97,7 +97,7 @@ function desktopBoundsEnvironment(): Record<string, string> {
   const top = Math.min(...areas.map((area) => area.y));
   const right = Math.max(...areas.map((area) => area.x + area.width));
   const bottom = Math.max(...areas.map((area) => area.y + area.height));
-  return { MIXDOG_COMPUTER_DESKTOP_BOUNDS: `${left},${top},${right - left},${bottom - top}` };
+  return { CACTUSCODE_COMPUTER_DESKTOP_BOUNDS: `${left},${top},${right - left},${bottom - top}` };
 }
 
 /** The host's diagnostic sink: a failing listener never reaches the host. */
@@ -231,7 +231,7 @@ export function createPowerShellComputerHost(
   let observeOnly = options.observeOnly === true;
   let disposed = false;
   const basePolicy = loadComputerExecutionPolicy(options.policyFile);
-  const failureDiagnostics = createComputerFailureDiagnostics(join(mixdogDataDirectory(), 'computer-failures'));
+  const failureDiagnostics = createComputerFailureDiagnostics(join(cactuscodeDataDirectory(), 'computer-failures'));
   const authorization = createComputerAuthorizationSettings({
     base: basePolicy,
     stop: () => {
@@ -242,7 +242,7 @@ export function createPowerShellComputerHost(
     windows: () => listAuthorizationWindows(readComputerWindows),
   });
   const policy = authorization.policy;
-  configureCursorDiagnostics(join(mixdogDataDirectory(), 'computer-cursor-diagnostics.json'));
+  configureCursorDiagnostics(join(cactuscodeDataDirectory(), 'computer-cursor-diagnostics.json'));
   const diagnose = advisoryDiagnostics(options.onDiagnostic);
 
   // Windows only: the lock the foreground process leases to a refused worker.
@@ -255,7 +255,7 @@ export function createPowerShellComputerHost(
         : processForegroundLock();
   // Agent-scoped resident PowerShell workers + their shared pending-request table.
   const workerPool = createWorkerPool({
-    dataDirectory: mixdogDataDirectory,
+    dataDirectory: cactuscodeDataDirectory,
     isBridgeEnabled: () => bridgeWanted,
     isDisposed: () => disposed,
     onSessionRetired: (sessionId, child, interruptedInput) =>
@@ -334,7 +334,7 @@ export function createPowerShellComputerHost(
   });
 
   const userWait = createUserWaitService({
-    directory: mixdogDataDirectory(),
+    directory: cactuscodeDataDirectory(),
     lifecycle,
     callPowerShell,
     recordDiagnostic: failureDiagnostics.record,

@@ -3,7 +3,7 @@ import { normalizeAgentAvatar } from '../shared/core-src/runtime/shared/agent-av
 import type { MascotAvatarValue } from './agent-avatar';
 import { REMOTE_CONNECTION_READY_EVENT } from './remote-connection-state';
 
-const LEGACY_STORAGE_KEY = 'mixdog.leadAvatar';
+const LEGACY_STORAGE_KEY = 'cactuscode.leadAvatar';
 
 const DEFAULT_LEAD_AVATAR: MascotAvatarValue = Object.freeze({
   kind: 'mascot',
@@ -39,10 +39,10 @@ export function resetLeadAvatar(): void {
   publish(DEFAULT_LEAD_AVATAR);
 }
 
-type LeadApi = Pick<NonNullable<Window['mixdogDesktop']>, 'invokeCapability'>;
+type LeadApi = Pick<NonNullable<Window['cactuscodeDesktop']>, 'invokeCapability'>;
 
 const hostApi = (): LeadApi | undefined => {
-  const api = globalThis.window?.mixdogDesktop;
+  const api = globalThis.window?.cactuscodeDesktop;
   return typeof api?.invokeCapability === 'function' ? (api as LeadApi) : undefined;
 };
 
@@ -111,7 +111,7 @@ export function useLeadAvatar(): MascotAvatarValue {
     if (!api) return undefined;
     const reread = () => void readLeadAvatar(api);
     reread();
-    const unsubscribe = globalThis.window.mixdogDesktop?.subscribeSettingsChanged?.(reread);
+    const unsubscribe = globalThis.window.cactuscodeDesktop?.subscribeSettingsChanged?.(reread);
     globalThis.window.addEventListener(REMOTE_CONNECTION_READY_EVENT, reread);
     return () => {
       unsubscribe?.();

@@ -8,7 +8,7 @@ import { basename, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import WebSocket from 'ws';
-import { desktopJsRuntimeManifest, desktopMixdogRoot, UNPACKED_NODE_MODULES } from '../../../scripts/core-layout.mjs';
+import { desktopJsRuntimeManifest, desktopCactusCodeRoot, UNPACKED_NODE_MODULES } from '../../../scripts/core-layout.mjs';
 
 const windows = process.platform === 'win32';
 const exec = promisify(execFile);
@@ -169,17 +169,17 @@ function coreRpc(socket) {
 
 export async function withPackagedCore(resources, version, check) {
   const coreDir = join(resources, 'core');
-  const bin = await artifactFile(resources, join(coreDir, windows ? 'mixdogd.exe' : 'mixdogd'));
+  const bin = await artifactFile(resources, join(coreDir, windows ? 'cactusd.exe' : 'cactusd'));
   const manifestFile = await artifactFile(resources, join(coreDir, 'js-runtime.json'));
   const manifest = JSON.parse(await readFile(manifestFile, 'utf8'));
   assert.deepEqual(manifest, desktopJsRuntimeManifest(process.platform, process.arch));
   const program = await artifactFile(resolve(resources, '..'), resolve(coreDir, manifest.program));
   const modules = await artifactPath(resources, join(resources, UNPACKED_NODE_MODULES));
   await assertRuntimeLinksContained(modules);
-  const source = desktopMixdogRoot(resources);
+  const source = desktopCactusCodeRoot(resources);
   const entry = await artifactFile(modules, join(source, 'skill-script-entry.mjs'));
 
-  const root = await mkdtemp(join(tmpdir(), 'mixdog-packaged-runtime-'));
+  const root = await mkdtemp(join(tmpdir(), 'cactuscode-packaged-runtime-'));
   const data = join(root, 'data');
   const runtime = join(root, 'runtime');
   const home = join(root, 'home');
@@ -198,17 +198,17 @@ export async function withPackagedCore(resources, version, check) {
     TMPDIR: temp,
     TMP: temp,
     TEMP: temp,
-    MIXDOG_ROOT: source,
-    MIXDOG_HOME: home,
-    MIXDOG_CONFIG_DIR: home,
-    MIXDOG_DATA_DIR: data,
-    MIXDOG_DESKTOP_USER_DATA: join(root, 'desktop'),
-    MIXDOG_PROJECTS_FILE: join(root, 'projects.json'),
-    MIXDOG_RUNTIME_ROOT: runtime,
-    MIXDOG_RELAY_URL: 'off',
-    MIXDOG_DISABLE_CHANNEL_START: '1',
-    MIXDOG_DISABLE_MODEL_CATALOG_WARMUP: '1',
-    MIXDOG_DISABLE_PROJECT_MARKERS: '1',
+    CACTUSCODE_ROOT: source,
+    CACTUSCODE_HOME: home,
+    CACTUSCODE_CONFIG_DIR: home,
+    CACTUSCODE_DATA_DIR: data,
+    CACTUSCODE_DESKTOP_USER_DATA: join(root, 'desktop'),
+    CACTUSCODE_PROJECTS_FILE: join(root, 'projects.json'),
+    CACTUSCODE_RUNTIME_ROOT: runtime,
+    CACTUSCODE_RELAY_URL: 'off',
+    CACTUSCODE_DISABLE_CHANNEL_START: '1',
+    CACTUSCODE_DISABLE_MODEL_CATALOG_WARMUP: '1',
+    CACTUSCODE_DISABLE_PROJECT_MARKERS: '1',
   };
   const options = { cwd: workspace, env };
   let core;
@@ -236,7 +236,7 @@ export async function withPackagedCore(resources, version, check) {
       await copyFile(fileURLToPath(new URL(name, import.meta.url)), path);
       return path;
     };
-    const skillEnv = { ...env, MIXDOG_ARTIFACT_SKILL_ENTRY: entry };
+    const skillEnv = { ...env, CACTUSCODE_ARTIFACT_SKILL_ENTRY: entry };
     const runGuardedSkill = async (args) => {
       // Electron can strip NODE_OPTIONS on macOS. Preload explicitly on the
       // same packaged program and entry attested by the generated launcher.
@@ -246,8 +246,8 @@ export async function withPackagedCore(resources, version, check) {
         env: {
           ...skillEnv,
           ELECTRON_RUN_AS_NODE: '1',
-          MIXDOG_ARTIFACT_MODULES: modules,
-          MIXDOG_ARTIFACT_SKILL_GUARD: guardUrl,
+          CACTUSCODE_ARTIFACT_MODULES: modules,
+          CACTUSCODE_ARTIFACT_SKILL_GUARD: guardUrl,
         },
       });
     };
@@ -257,14 +257,14 @@ export async function withPackagedCore(resources, version, check) {
       assert.equal(installs.length, 1, 'the isolated core must generate one set of skill launchers');
       const launcher = await artifactFile(
         launchers,
-        join(launchers, installs[0], `mixdog-skill-node${windows ? '.cmd' : ''}`)
+        join(launchers, installs[0], `cactuscode-skill-node${windows ? '.cmd' : ''}`)
       );
       if (!windows) return run(launcher, args, { ...options, env: skillEnv });
       // Expand into quoted cmd arguments so the batch file has to forward %*.
       // The separate PowerShell carrier would skip the batch forwarding path.
       // cmd leaves %NAME% of an empty variable unexpanded, so an empty argument is a literal "".
       const values = [launcher, ...args];
-      const names = values.map((_, i) => `MIXDOG_ARTIFACT_ARG_${i}`);
+      const names = values.map((_, i) => `CACTUSCODE_ARTIFACT_ARG_${i}`);
       const command = `"${names.map((name, i) => (values[i] ? `"%${name}%"` : '""')).join(' ')}"`;
       const commandEnv = Object.fromEntries(names.map((name, i) => [name, values[i]]));
       return run(join(env.SystemRoot, 'System32', 'cmd.exe'), ['/d', '/s', '/v:off', '/c', command], {

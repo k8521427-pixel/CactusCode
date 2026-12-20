@@ -129,7 +129,7 @@ test('an editor location that fails to open leaves the index until a live entry 
 async function mountNavigation(t, sessions) {
   const { root } = installTestDom(t, {
     rootId: 'root',
-    jsdom: { url: 'https://mixdog.test/' },
+    jsdom: { url: 'https://cactuscode.test/' },
     expose: ['navigator', 'HTMLElement', 'Event', 'CustomEvent', 'localStorage'],
   });
   for (const row of sessions) seedCreatedSessionLane(row.id, { sessionId: row.id });

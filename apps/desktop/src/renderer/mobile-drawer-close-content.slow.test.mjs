@@ -123,7 +123,7 @@ async function launch(t) {
   page.on('pageerror', (error) => errors.push(error.message));
   await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
   await page.setContent(
-    '<!doctype html><html data-mixdog-mobile-tabs><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><div id="root"></div></body></html>'
+    '<!doctype html><html data-cactuscode-mobile-tabs><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><div id="root"></div></body></html>'
   );
   await page.addStyleTag({ content: styles.outputFiles[0].text });
   await page.addScriptTag({ content: script.outputFiles[0].text });

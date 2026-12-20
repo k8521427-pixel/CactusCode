@@ -6,16 +6,16 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { restore } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['Node', 'HTMLElement'],
 });
 after(restore);
 
 const { useWorkbenchWorkspace } = await import('./workbench-workspace.ts');
 
-test('a stale mixdog.desktop-workbench-workspace.v1 entry does not override the fallback folder', async (t) => {
+test('a stale cactuscode.desktop-workbench-workspace.v1 entry does not override the fallback folder', async (t) => {
   window.localStorage.setItem(
-    'mixdog.desktop-workbench-workspace.v1',
+    'cactuscode.desktop-workbench-workspace.v1',
     JSON.stringify({
       kind: 'workspace',
       name: 'Stale Workspace',

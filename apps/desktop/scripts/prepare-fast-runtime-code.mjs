@@ -13,7 +13,7 @@ const desktopDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const rootDir = resolve(desktopDir, '../..');
 const runtimeDir = join(desktopDir, '.runtime');
 const outputDir = join(runtimeDir, 'fast-runtime-code');
-const markerName = '.mixdog-fast-runtime.json';
+const markerName = '.cactuscode-fast-runtime.json';
 
 async function resolveRuntimePackageManifest() {
   const npmCli = process.env.npm_execpath;
@@ -28,7 +28,7 @@ async function resolveRuntimePackageManifest() {
     }
   );
   const [manifest] = JSON.parse(stdout);
-  if (!manifest?.files?.length) throw new Error('npm pack returned no Mixdog runtime files.');
+  if (!manifest?.files?.length) throw new Error('npm pack returned no CactusCode runtime files.');
   return manifest;
 }
 
@@ -56,7 +56,7 @@ export async function prepareFastRuntimeCode({
   await copyRuntimePackagePayload({
     rootDir: sourceRoot,
     manifest,
-    destination: join(temporary, 'node_modules', 'mixdog'),
+    destination: join(temporary, 'node_modules', 'cactuscode'),
   });
   await writeFile(
     join(temporary, markerName),
@@ -77,7 +77,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   });
   const marker = JSON.parse(await readFile(join(outputDir, markerName), 'utf8'));
   console.log(
-    `[fast-runtime] staged ${manifest.files.length} Mixdog files in ` +
+    `[fast-runtime] staged ${manifest.files.length} CactusCode files in ` +
       `${Math.round(performance.now() - startedAt)}ms (${marker.runtimeHash.slice(0, 8)})`
   );
 }

@@ -65,7 +65,7 @@ export async function inheritancePreflight(
   sessionId: string,
   route: DesktopModelSelection
 ): Promise<InheritanceFit | null> {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   if (!sessionId || typeof api?.invokeCapability !== 'function') return null;
   try {
     const result = await api.invokeCapability({

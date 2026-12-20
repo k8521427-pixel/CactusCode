@@ -29,7 +29,7 @@ const harness = `
     name, key: sourceKey + ':' + name, sourceKey, state: 'inUse', hiddenBy: null, offBy: null,
     replacesBuiltin: false, enabled: true, editable: sourceKey === 'global',
   });
-  window.mixdogDesktop = {};
+  window.cactuscodeDesktop = {};
   createRoot(document.getElementById('skills')).render(
     <SkillsPanel
       api={{}}
@@ -96,7 +96,7 @@ test('a long plugin name truncates in its category heading; the count and chevro
   page.on('pageerror', (error) => errors.push(error.message));
   await page.setViewport({ width: 412, height: 915, isMobile: true, hasTouch: true });
   // Served from an origin, not set on about:blank: the panel keeps its collapsed categories in localStorage.
-  const html = `<!doctype html><html data-mixdog-mobile-tabs><head><meta name="viewport" content="width=device-width, initial-scale=1"><style>${css.map((file) => file.text).join('\n')}</style></head><body>${body}</body></html>`;
+  const html = `<!doctype html><html data-cactuscode-mobile-tabs><head><meta name="viewport" content="width=device-width, initial-scale=1"><style>${css.map((file) => file.text).join('\n')}</style></head><body>${body}</body></html>`;
   await page.setRequestInterception(true);
   page.on('request', (request) => request.respond({ contentType: 'text/html', body: html }));
   await page.goto('http://skills-category-heading.test/');

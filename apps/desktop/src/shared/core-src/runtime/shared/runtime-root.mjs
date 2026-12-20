@@ -30,18 +30,18 @@ function safeLiveLegacyRoot(root, uid) {
 }
 
 export function isolatedRuntimeRoot({ platform = process.platform, tempDir = tmpdir(), uid = currentUid() } = {}) {
-  if (platform === 'win32' || uid === null) return join(tempDir, 'mixdog');
-  return join(tempDir, `mixdog-${uid}`);
+  if (platform === 'win32' || uid === null) return join(tempDir, 'cactuscode');
+  return join(tempDir, `cactuscode-${uid}`);
 }
 
 export function resolveRuntimeRoot() {
-  const configured = String(process.env.MIXDOG_RUNTIME_ROOT || '').trim();
+  const configured = String(process.env.CACTUSCODE_RUNTIME_ROOT || '').trim();
   if (configured) return resolve(configured);
   if (cachedDefaultRoot) return cachedDefaultRoot;
 
   const uid = currentUid();
   const isolated = isolatedRuntimeRoot({ uid });
-  const legacy = join(tmpdir(), 'mixdog');
+  const legacy = join(tmpdir(), 'cactuscode');
   cachedDefaultRoot = uid !== null && safeLiveLegacyRoot(legacy, uid) ? legacy : isolated;
   return cachedDefaultRoot;
 }

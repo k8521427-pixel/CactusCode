@@ -167,13 +167,13 @@ test('collapsing hides only the forks and the choice persists per original', asy
   await act(async () => toggle().click());
   assert.deepEqual(ids(document), ['orig', 'solo']);
   assert.equal(toggle().getAttribute('aria-expanded'), 'false');
-  assert.deepEqual(JSON.parse(window.localStorage.getItem('mixdog:session-sidebar-fork-open')), { orig: false });
+  assert.deepEqual(JSON.parse(window.localStorage.getItem('cactuscode:session-sidebar-fork-open')), { orig: false });
   await act(async () => toggle().click());
   assert.deepEqual(ids(document), ['orig', 'f1', 'f2', 'solo']);
 });
 
 test('a stored collapsed choice is restored on mount', async (t) => {
-  const { document } = await mount(t, forked(), {}, { 'mixdog:session-sidebar-fork-open': '{"orig":false}' });
+  const { document } = await mount(t, forked(), {}, { 'cactuscode:session-sidebar-fork-open': '{"orig":false}' });
   assert.deepEqual(ids(document), ['orig', 'solo']);
 });
 

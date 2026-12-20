@@ -1,6 +1,6 @@
 import { xmlDecode } from './portable-xml.mjs';
 
-const PREFIX = 'mixdog-relation:';
+const PREFIX = 'cactuscode-relation:';
 const ROLES = new Set(['value', 'label', 'table-cell', 'paragraph', 'object']);
 
 // Standard shape names survive Office round-trips without custom XML parts.

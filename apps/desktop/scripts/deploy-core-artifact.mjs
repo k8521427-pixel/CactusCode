@@ -13,11 +13,11 @@ const execFileAsync = promisify(execFile);
 
 const ARTIFACT_SCHEMA = 2;
 const CORE_PROFILE = 'release-local';
-export const CORE_BINARIES = ['mixdogd', 'mixdog-askpass'];
+export const CORE_BINARIES = ['cactusd', 'cactuscode-askpass'];
 /** Read by every core build whatever its sources include: the workspace (vendored crates, `.cargo` and the lock
  *  file among them) and the toolchain pin. The files a build reads outside these come from its dep-info. */
 const CORE_ROOT_INPUTS = ['native/core', 'rust-toolchain.toml'];
-/** Ignored files a core build reads: the OAuth client mixdog-mcp's build script embeds when the environment names none
+/** Ignored files a core build reads: the OAuth client cactuscode-mcp's build script embeds when the environment names none
  *  (its dep-info names only the folder it watches). They never enter a commit: the build worktree gets a copy only its
  *  user can read (placePrivateInputs), and the key one digest of their bytes (privateInputsDigest). */
 export const PRIVATE_INPUTS = ['src/runtime/shared/google-oauth-client.generated.json'];
@@ -30,8 +30,8 @@ const KEYED_ENV = [
   'RUSTC',
   'RUSTC_WORKSPACE_WRAPPER',
   'RUSTUP_TOOLCHAIN',
-  'MIXDOG_GOOGLE_OAUTH_CLIENT_ID',
-  'MIXDOG_GOOGLE_OAUTH_CLIENT_SECRET',
+  'CACTUSCODE_GOOGLE_OAUTH_CLIENT_ID',
+  'CACTUSCODE_GOOGLE_OAUTH_CLIENT_SECRET',
 ];
 const KEYED_ENV_PREFIXES = ['CARGO_BUILD_', 'CARGO_PROFILE_', 'CARGO_TARGET_'];
 const UNKEYED_ENV = new Set(['CARGO_TARGET_DIR', 'CARGO_BUILD_TARGET_DIR', 'CARGO_BUILD_JOBS']);
@@ -42,7 +42,7 @@ const TOOLCHAIN_FILES = ['rust-toolchain.toml', 'rust-toolchain'].flatMap((name)
 ]);
 /** Checked for uncommitted edits when the deploy runs outside a snapshot, before any artifact names them. */
 const CORE_INPUT_DIRS = ['native', 'src', 'apps/desktop/src/shared', 'apps/desktop/build'];
-const BUILD_WORKTREE_NAME = 'mixdog-deploy-core';
+const BUILD_WORKTREE_NAME = 'cactuscode-deploy-core';
 
 export const exeName = (name, platform = process.platform) => (platform === 'win32' ? `${name}.exe` : name);
 
@@ -55,13 +55,13 @@ function coreBuildArgs(profile = CORE_PROFILE) {
     '--locked',
     '--message-format=json-render-diagnostics',
     '-p',
-    'mixdog-cli',
+    'cactuscode-cli',
     '--bin',
-    'mixdogd',
+    'cactusd',
     '-p',
-    'mixdog-askpass',
+    'cactuscode-askpass',
     '--bin',
-    'mixdog-askpass',
+    'cactuscode-askpass',
   ];
 }
 
@@ -70,9 +70,9 @@ function coreBuildArgs(profile = CORE_PROFILE) {
  *  so every deploy builds in the same warm target. */
 function deployLocations({ gate = '', env = process.env } = {}) {
   let root;
-  if (env.MIXDOG_DEPLOY_BUILD_ROOT) root = resolve(env.MIXDOG_DEPLOY_BUILD_ROOT);
+  if (env.CACTUSCODE_DEPLOY_BUILD_ROOT) root = resolve(env.CACTUSCODE_DEPLOY_BUILD_ROOT);
   else if (gate) root = join(dirname(dirname(resolve(gate))), 'deploy');
-  else root = join(env.LOCALAPPDATA || homedir(), 'mixdog-dev-deploy');
+  else root = join(env.LOCALAPPDATA || homedir(), 'cactuscode-dev-deploy');
   return { root, worktree: join(root, BUILD_WORKTREE_NAME), store: join(root, 'core-artifacts') };
 }
 
@@ -471,11 +471,11 @@ export async function prepareWorktree({ repo, worktree, commit, privateRoot = re
   return assertWorktreeAt(worktree, resolved);
 }
 
-/** Keeps the newest `max` artifacts and any whose mixdogd is the one installed (`keepCore`, a sha256). */
+/** Keeps the newest `max` artifacts and any whose cactusd is the one installed (`keepCore`, a sha256). */
 async function pruneStore(store, { max = 4, keepCore = '' } = {}) {
   let kept = 0;
   for (const manifest of await readManifests(store)) {
-    if (keepCore && manifest.files?.[exeName('mixdogd', manifest.inputs?.platform)] === keepCore) continue;
+    if (keepCore && manifest.files?.[exeName('cactusd', manifest.inputs?.platform)] === keepCore) continue;
     kept += 1;
     if (kept > max) await rm(manifest.dir, { recursive: true, force: true });
   }
@@ -507,7 +507,7 @@ export async function storeArtifact({
     sources[exeName(name, platform)] = programs[name];
   }
   const external = externalInputs(read, worktree);
-  const envNames = await declaredEnv(join(dirname(programs.mixdogd), 'build'));
+  const envNames = await declaredEnv(join(dirname(programs.cactusd), 'build'));
   const objects = await objectIds(worktree, resolved, [...CORE_ROOT_INPUTS, ...external]);
   const environment = await buildEnvironment(env, {
     names: keyedEnvNames(env, envNames),

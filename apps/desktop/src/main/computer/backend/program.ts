@@ -4,7 +4,7 @@ import { PS_INPUT } from './ps-input';
 import { PS_RUNTIME, PS_WINDOW_CAPTURE } from './ps-runtime';
 import { PS_AUTHORIZATION } from './ps-authorization';
 import { PS_SEQUENCE } from './ps-sequence';
-import { MIXDOG_INPUT_TRANSPORT_CSHARP } from './native-source';
+import { CACTUSCODE_INPUT_TRANSPORT_CSHARP } from './native-source';
 import { MAX_COMPUTER_FOREGROUND_TEXT_CHARS } from '../../../shared/core-src/runtime/computer-bridge/limits.mjs';
 
 export { RESPONSE_MARKER } from '../shared/common';
@@ -18,8 +18,8 @@ using System.Globalization;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
-${MIXDOG_INPUT_TRANSPORT_CSHARP}
-public static class MixdogAbortCleanup {
+${CACTUSCODE_INPUT_TRANSPORT_CSHARP}
+public static class CactusCodeAbortCleanup {
   const int GWL_EXSTYLE = -20;
   const int WS_EX_NOACTIVATE = 0x08000000;
   [DllImport("user32.dll", EntryPoint = "GetWindowLongW")] static extern int GetWindowLong(IntPtr hwnd, int index);
@@ -104,7 +104,7 @@ public static class MixdogAbortCleanup {
   }
   static void RunInput(string targetValue, string restoreValue, int cursorX, int cursorY) {
     uint marker;
-    if (!UInt32.TryParse(Environment.GetEnvironmentVariable("MIXDOG_COMPUTER_INPUT_MARKER"), out marker)
+    if (!UInt32.TryParse(Environment.GetEnvironmentVariable("CACTUSCODE_COMPUTER_INPUT_MARKER"), out marker)
       || marker == 0 || marker > Int32.MaxValue) throw new InvalidOperationException("input_marker_unavailable");
     var extra = new IntPtr((int)marker);
     MixNativeInput.ReleaseOwned(extra);
@@ -126,17 +126,17 @@ public static class MixdogAbortCleanup {
 `;
 
 export const ABORT_CLEANUP_PROGRAM = `${ABORT_CLEANUP_ADD_TYPE}
-[MixdogAbortCleanup]::Run(
-  $env:MIXDOG_ABORT_TARGET,
-  $env:MIXDOG_ABORT_RESTORE,
-  [int]$env:MIXDOG_ABORT_CURSOR_X,
-  [int]$env:MIXDOG_ABORT_CURSOR_Y,
-  $env:MIXDOG_ABORT_LEDGERS)
+[CactusCodeAbortCleanup]::Run(
+  $env:CACTUSCODE_ABORT_TARGET,
+  $env:CACTUSCODE_ABORT_RESTORE,
+  [int]$env:CACTUSCODE_ABORT_CURSOR_X,
+  [int]$env:CACTUSCODE_ABORT_CURSOR_Y,
+  $env:CACTUSCODE_ABORT_LEDGERS)
 `;
 
 /** Normal worker retirement: only the inactive-window ledgers, no input sweep. */
 export const INACTIVE_LEDGER_RECOVERY_PROGRAM = `${ABORT_CLEANUP_ADD_TYPE}
-[MixdogAbortCleanup]::RecoverLedgers($env:MIXDOG_ABORT_LEDGERS)
+[CactusCodeAbortCleanup]::RecoverLedgers($env:CACTUSCODE_ABORT_LEDGERS)
 `;
 /**
  * The resident PowerShell program. Reads one JSON request per line from stdin,

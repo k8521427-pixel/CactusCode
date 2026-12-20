@@ -705,7 +705,7 @@ test('the reply line: once per page and site per turn, for that page only', asyn
 });
 
 test('records persist sealed, one per site and provider, with nothing but the account', async (t) => {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-linked-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-linked-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   let clock = 5_000;
   const open = () => new LinkedSignInStore({ userDataDirectory: dir, seal, unseal, now: () => (clock += 1) });
@@ -779,7 +779,7 @@ test('records persist sealed, one per site and provider, with nothing but the ac
 });
 
 test('a file any number of records long stays readable after one more is recorded', async (t) => {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-linked-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-linked-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const links = Array.from({ length: 10_001 }, (_, index) => ({
     site: `s${index}.example`,
@@ -797,7 +797,7 @@ test('a file any number of records long stays readable after one more is recorde
 });
 
 test('a linked sign-in file of another shape is refused, never overwritten', async (t) => {
-  const dir = mkdtempSync(join(tmpdir(), 'mixdog-linked-'));
+  const dir = mkdtempSync(join(tmpdir(), 'cactuscode-linked-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const file = join(dir, LINKED_SIGN_IN_FILE_NAME);
   writeFileSync(file, seal(JSON.stringify({ version: 1, credentials: [] })));

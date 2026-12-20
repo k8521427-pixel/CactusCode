@@ -11,7 +11,7 @@
     --subtree-hit: 0px;
   }
 }
-html[data-mixdog-mobile-tabs] .agent-chat-row[data-kind="contact"] {
+html[data-cactuscode-mobile-tabs] .agent-chat-row[data-kind="contact"] {
   --subtree-pad-l: var(--mx-drawer-bleed);
   --subtree-hit: max(0px, calc((44px - var(--agent-contact-avatar-size)) / 2));
 }
@@ -56,7 +56,7 @@ html[data-mixdog-mobile-tabs] .agent-chat-row[data-kind="contact"] {
   /* A step under the parent's face. */
   --subtree-mark: 17px;
 }
-html[data-mixdog-mobile-tabs] .agent-subtree {
+html[data-cactuscode-mobile-tabs] .agent-subtree {
   --agent-contact-gap: 10px;
   --subtree-inset: var(--mx-drawer-bleed);
   --subtree-inset-end: var(--mx-drawer-bleed);
@@ -100,7 +100,7 @@ html[data-mixdog-mobile-tabs] .agent-subtree {
 .agent-activity-page .agent-subtree.agent-subtree .agent-pool-row.agent-pool-row:hover {
   background: var(--mx-hover);
 }
-:root[data-mixdog-theme="light"]
+:root[data-cactuscode-theme="light"]
   .agent-activity-page
   .agent-subtree.agent-subtree
   .agent-pool-row.agent-pool-row:hover {

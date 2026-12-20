@@ -6,7 +6,7 @@ import { Menu, nativeImage, Tray } from 'electron';
 import { nativeT } from './native-i18n';
 
 export interface DesktopTrayOptions {
-  /** mixdog.ico on Windows (multi-size; the shell picks per DPI), mixdog.png elsewhere. */
+  /** cactuscode.ico on Windows (multi-size; the shell picks per DPI), cactuscode.png elsewhere. */
   iconPath: string;
   open(): void;
   /** Load the window's interface again: the way out of a window that shows nothing while the app runs. */
@@ -33,13 +33,13 @@ export function createDesktopTray(options: DesktopTrayOptions): DesktopTray {
   const tray = new Tray(image);
   tray.on('click', () => options.open());
   const relabel = () => {
-    tray.setToolTip('Mixdog');
+    tray.setToolTip('CactusCode');
     tray.setContextMenu(
       Menu.buildFromTemplate([
-        { label: nativeT('Open Mixdog'), click: () => options.open() },
+        { label: nativeT('Open CactusCode'), click: () => options.open() },
         { label: nativeT('Reload interface'), click: () => options.reload() },
         { type: 'separator' },
-        { label: nativeT('Quit Mixdog'), click: () => options.quit() },
+        { label: nativeT('Quit CactusCode'), click: () => options.quit() },
       ])
     );
   };

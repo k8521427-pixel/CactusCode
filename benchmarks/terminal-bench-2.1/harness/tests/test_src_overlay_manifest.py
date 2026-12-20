@@ -28,7 +28,7 @@ def _sample_tree(root: Path) -> tuple[Path, Path]:
     (source / "runtime" / "agent.mjs").write_text(
         "export const agent = 1;\n", encoding="utf-8"
     )
-    spawn = root / "runtime-build" / "mixdog-spawn-linux-x64"
+    spawn = root / "runtime-build" / "cactuscode-spawn-linux-x64"
     spawn.parent.mkdir(parents=True)
     spawn.write_bytes(b"\x7fELF-stand-in")
     return source, spawn
@@ -116,7 +116,7 @@ class BundleIdentityTest(unittest.TestCase):
             on_disk = {
                 "src/cli.mjs": source / "cli.mjs",
                 "src/runtime/agent.mjs": source / "runtime" / "agent.mjs",
-                "native-tools/mixdog-spawn": spawn,
+                "native-tools/cactuscode-spawn": spawn,
             }
             self.assertEqual(
                 {str(entry["path"]) for entry in manifest["files"]}, set(on_disk)
@@ -138,7 +138,7 @@ class SpawnBuildInputsTests(unittest.TestCase):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")
 
-        put("native/mixdog-spawn/Cargo.toml", spawn_manifest)
+        put("native/cactuscode-spawn/Cargo.toml", spawn_manifest)
         put("native/core/Cargo.toml", '[workspace]\nmembers = ["crates/rt"]\n')
         put("native/core/crates/rt/Cargo.toml", '[package]\nname = "rt"\nversion.workspace = true\n')
         put("native/core/vendor/regress/Cargo.toml", '[package]\nname = "regress"\n')

@@ -86,6 +86,6 @@
    desktop/26-editor.css), whose 40px ⋯ hangs 5px below that row; then a 6px
    gap. A side pane's header (44px dock header + 34px toolbar) is shallower.
    Button sizing is the shared phone spec in desktop/07-mobile-chrome.css. */
-html[data-mixdog-mobile-tabs] .file-downloads {
+html[data-cactuscode-mobile-tabs] .file-downloads {
   top: calc(max(8px, env(safe-area-inset-top, 0px)) + var(--mx-touch-main) + 8px + 30px + 5px + 6px);
 }

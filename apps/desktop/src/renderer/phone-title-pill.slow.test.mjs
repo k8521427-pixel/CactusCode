@@ -14,7 +14,7 @@ const PAGE = `
   import { createRoot } from 'react-dom/client';
   import { workspaceMobileTabPill } from './WorkspaceTabStrip.tsx';
   import { agentHomeSessionId } from '../shared/core-src/runtime/agent/orchestrator/session/agent-home.mjs';
-  window.mixdogDesktop = new Proxy({
+  window.cactuscodeDesktop = new Proxy({
     sections: {
       core: async () => false,
       snapshot: async () => ({ status: 'ready', entries: [] }),
@@ -92,7 +92,7 @@ test('the phone title stays put when its session starts and stops working, a bot
     await tab.setViewport({ width: 412, height: 870, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
     const css = styles.outputFiles.find((file) => file.path.endsWith('.out')).text;
     await tab.setContent(
-      `<!doctype html><html data-mixdog-mobile-tabs><head><meta name="viewport" content="width=device-width, initial-scale=1"><style>${css}</style></head><body><div id="host"></div></body></html>`
+      `<!doctype html><html data-cactuscode-mobile-tabs><head><meta name="viewport" content="width=device-width, initial-scale=1"><style>${css}</style></head><body><div id="host"></div></body></html>`
     );
     await tab.addScriptTag({ content: script.outputFiles.find((file) => file.path.endsWith('.out')).text });
     const home = await tab.evaluate(() => window.__homeSession);

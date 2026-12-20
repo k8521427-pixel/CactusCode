@@ -9,7 +9,7 @@ import { readConfig, updateSection, updateSectionAsync } from './config.mjs';
 import {
   backupUserData,
   backupUserDataAsync,
-  loadLatestMixdogConfigFromBackup,
+  loadLatestCactusCodeConfigFromBackup,
   markUserDataInitialized,
 } from './user-data-guard.mjs';
 
@@ -21,14 +21,14 @@ const originalConfig = {
 };
 
 function sandbox(t) {
-  const root = mkdtempSync(join(tmpdir(), 'mixdog-init-marker-'));
+  const root = mkdtempSync(join(tmpdir(), 'cactuscode-init-marker-'));
   const dataDir = join(root, 'data');
   const backupRoot = join(root, 'backups');
   const env = {
-    MIXDOG_DATA_DIR: dataDir,
-    MIXDOG_USER_DATA_BACKUP_ROOT: backupRoot,
-    MIXDOG_SETUP_QUIET: '1',
-    MIXDOG_SKIP_USER_DATA_BACKUP: '0',
+    CACTUSCODE_DATA_DIR: dataDir,
+    CACTUSCODE_USER_DATA_BACKUP_ROOT: backupRoot,
+    CACTUSCODE_SETUP_QUIET: '1',
+    CACTUSCODE_SKIP_USER_DATA_BACKUP: '0',
   };
   const saved = Object.fromEntries(Object.keys(env).map((key) => [key, process.env[key]]));
   Object.assign(process.env, env);
@@ -43,8 +43,8 @@ function sandbox(t) {
   return {
     dataDir,
     backupRoot,
-    configPath: join(dataDir, 'mixdog-config.json'),
-    markerPath: join(dataDir, '.mixdog-user-data.json'),
+    configPath: join(dataDir, 'cactuscode-config.json'),
+    markerPath: join(dataDir, '.cactuscode-user-data.json'),
   };
 }
 
@@ -111,7 +111,7 @@ for (const [kind, code, save] of [
       (actual) => actual === error
     );
     assert.throws(
-      () => loadLatestMixdogConfigFromBackup(state.dataDir),
+      () => loadLatestCactusCodeConfigFromBackup(state.dataDir),
       (actual) => actual === error
     );
     assert.equal(existsSync(state.configPath), false);

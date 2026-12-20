@@ -17,7 +17,7 @@ const PAGE = `
   import { ToolActivityGroup } from './TranscriptView.tsx';
   onBrowserPageRevealRequested(() => {});
   const pending = new Map();
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     browserPageIdentity: (url) => new Promise((resolve) => pending.set(url, resolve)),
   };
   window.__deliver = (url, identity) => pending.get(url)(identity && { url, ...identity });

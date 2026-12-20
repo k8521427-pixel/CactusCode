@@ -49,7 +49,7 @@ function shotDeps({ fail } = {}) {
 test('a screenshot is one D-Bus call to our own interface, written under XDG_RUNTIME_DIR and removed after reading', async () => {
   const { deps, calls } = shotDeps();
   const png = await gnomeShellScreenshot({ kind: 'stage' }, deps);
-  assert.equal(String(png), 'png:/run/user/1000/mixdog-shot-abc.png');
+  assert.equal(String(png), 'png:/run/user/1000/cactuscode-shot-abc.png');
   assert.deepEqual(calls.run, [
     [
       'call',
@@ -59,9 +59,9 @@ test('a screenshot is one D-Bus call to our own interface, written under XDG_RUN
       '--dest',
       'org.gnome.Shell',
       '--object-path',
-      '/io/mixdog/Windows',
+      '/io/cactuscode/Windows',
       '--method',
-      'io.mixdog.Windows.Screenshot',
+      'io.cactuscode.Windows.Screenshot',
       '--',
       "'stage'",
       '0',
@@ -69,10 +69,10 @@ test('a screenshot is one D-Bus call to our own interface, written under XDG_RUN
       '0',
       '0',
       '0',
-      "'/run/user/1000/mixdog-shot-abc.png'",
+      "'/run/user/1000/cactuscode-shot-abc.png'",
     ],
   ]);
-  assert.deepEqual(calls.removed, ['/run/user/1000/mixdog-shot-abc.png']);
+  assert.deepEqual(calls.removed, ['/run/user/1000/cactuscode-shot-abc.png']);
 });
 
 test('areas pass their (possibly negative) rectangle and windows their 64-bit id; nothing prompts through a portal', async () => {
@@ -85,7 +85,7 @@ test('areas pass their (possibly negative) rectangle and windows their 64-bit id
     '0',
     '1920',
     '1080',
-    "'/run/user/1000/mixdog-shot-abc.png'",
+    "'/run/user/1000/cactuscode-shot-abc.png'",
   ]);
   const window = shotDeps();
   await gnomeShellScreenshot({ kind: 'window', id: 18446744073709551615n }, window.deps);
@@ -95,9 +95,9 @@ test('areas pass their (possibly negative) rectangle and windows their 64-bit id
 });
 
 test('a failed call or a missing runtime dir reports the reason and still removes the file', async () => {
-  const failing = shotDeps({ fail: 'GDBus.Error:io.mixdog.Windows.Error: window could not be painted' });
+  const failing = shotDeps({ fail: 'GDBus.Error:io.cactuscode.Windows.Error: window could not be painted' });
   await assert.rejects(gnomeShellScreenshot({ kind: 'stage' }, failing.deps), /window could not be painted/);
-  assert.deepEqual(failing.calls.removed, ['/run/user/1000/mixdog-shot-abc.png']);
+  assert.deepEqual(failing.calls.removed, ['/run/user/1000/cactuscode-shot-abc.png']);
   const { deps } = shotDeps();
   await assert.rejects(gnomeShellScreenshot({ kind: 'stage' }, { ...deps, runtimeDir: undefined }), /XDG_RUNTIME_DIR/);
 });
@@ -147,18 +147,18 @@ test('the Stop signal calls the stop path once per signal, however the output is
   const [monitor] = state.spawned;
   monitor.stdout.emit(
     'data',
-    Buffer.from('Monitoring signals on object /io/mixdog/Windows owned by org.gnome.Shell\n')
+    Buffer.from('Monitoring signals on object /io/cactuscode/Windows owned by org.gnome.Shell\n')
   );
-  monitor.stdout.emit('data', '/io/mixdog/Windows: io.mixdog.Win');
+  monitor.stdout.emit('data', '/io/cactuscode/Windows: io.cactuscode.Win');
   assert.equal(stops, 0);
   monitor.stdout.emit(
     'data',
-    'dows.StopRequested ()\n/io/mixdog/Windows: org.freedesktop.DBus.Properties.PropertiesChanged ()\n'
+    'dows.StopRequested ()\n/io/cactuscode/Windows: org.freedesktop.DBus.Properties.PropertiesChanged ()\n'
   );
   assert.equal(stops, 1);
-  monitor.stdout.emit('data', '/io/mixdog/Windows: io.mixdog.Windows.StopRequested ()\n');
+  monitor.stdout.emit('data', '/io/cactuscode/Windows: io.cactuscode.Windows.StopRequested ()\n');
   assert.equal(stops, 2);
-  assert.equal(isStopSignalLine('/io/mixdog/Windows: io.mixdog.Windows.StopRequested ()'), true);
+  assert.equal(isStopSignalLine('/io/cactuscode/Windows: io.cactuscode.Windows.StopRequested ()'), true);
   assert.equal(isStopSignalLine('/other: io.example.StopRequested ()'), false);
   stop();
   assert.equal(monitor.killed, true);
@@ -205,9 +205,9 @@ test('the indicator is one SetIndicator call with the spec as a GVariant string,
     '--dest',
     'org.gnome.Shell',
     '--object-path',
-    '/io/mixdog/Windows',
+    '/io/cactuscode/Windows',
     '--method',
-    'io.mixdog.Windows.SetIndicator',
+    'io.cactuscode.Windows.SetIndicator',
   ]);
   assert.equal(calls[0][10], '--');
   assert.deepEqual(JSON.parse(calls[0][11].slice(1, -1)), {
@@ -242,11 +242,11 @@ test('every screenshot gets its own file and is read only after the shell call h
     events.filter((event) => !event.startsWith('run ')),
     [
       'written',
-      'read /run/user/1000/mixdog-shot-id1.png',
-      'remove /run/user/1000/mixdog-shot-id1.png',
+      'read /run/user/1000/cactuscode-shot-id1.png',
+      'remove /run/user/1000/cactuscode-shot-id1.png',
       'written',
-      'read /run/user/1000/mixdog-shot-id2.png',
-      'remove /run/user/1000/mixdog-shot-id2.png',
+      'read /run/user/1000/cactuscode-shot-id2.png',
+      'remove /run/user/1000/cactuscode-shot-id2.png',
     ]
   );
 });

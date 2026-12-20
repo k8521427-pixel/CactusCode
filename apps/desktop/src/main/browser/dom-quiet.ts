@@ -11,7 +11,7 @@ interface DomQuietHost {
 
 export function createBrowserDomQuiet(host: DomQuietHost) {
   return async (guest: WebContents, signal?: AbortSignal, until?: Promise<unknown>): Promise<void> => {
-    const key = JSON.stringify(`__mixdogQuiet_${randomUUID()}`);
+    const key = JSON.stringify(`__cactuscodeQuiet_${randomUUID()}`);
     signal?.throwIfAborted();
     // Registration returns immediately; cutoff cannot race ahead of it.
     await host.evaluate<void>(

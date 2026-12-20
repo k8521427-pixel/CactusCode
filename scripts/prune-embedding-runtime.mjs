@@ -49,8 +49,8 @@ async function removeChildrenExcept(directory, keep) {
 }
 
 export function embeddingRuntimeTarget(options = {}) {
-  const platform = String(options.platform || process.env.MIXDOG_EMBED_TARGET_PLATFORM || process.platform).trim();
-  const arch = String(options.arch || process.env.MIXDOG_EMBED_TARGET_ARCH || process.arch).trim();
+  const platform = String(options.platform || process.env.CACTUSCODE_EMBED_TARGET_PLATFORM || process.platform).trim();
+  const arch = String(options.arch || process.env.CACTUSCODE_EMBED_TARGET_ARCH || process.arch).trim();
   if (!SUPPORTED_TARGETS.get(platform)?.has(arch)) {
     throw new Error(`Unsupported embedding runtime target: ${platform}-${arch}`);
   }

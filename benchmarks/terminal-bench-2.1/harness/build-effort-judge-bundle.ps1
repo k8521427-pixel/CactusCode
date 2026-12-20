@@ -1,4 +1,4 @@
-# Builds mixdog-prebake/effort-judge-bundle.tar for runs with -EffortJudge on|steps:
+# Builds cactuscode-prebake/effort-judge-bundle.tar for runs with -EffortJudge on|steps:
 # the effort-judge release named in src/runtime/effort-judge/model-manifest.json
 # (the manifest the core installs from), each file downloaded with its exact size
 # and sha256 checked, at the tar root with the core's install.json stamp. The
@@ -6,7 +6,7 @@
 # <Out>.json records the release and the tar digest; run.ps1 checks both.
 # Usage: .\harness\build-effort-judge-bundle.ps1 [-Out <tar>]
 param(
-    [string]$Out = (Join-Path $PSScriptRoot '..\mixdog-prebake\effort-judge-bundle.tar')
+    [string]$Out = (Join-Path $PSScriptRoot '..\cactuscode-prebake\effort-judge-bundle.tar')
 )
 $ErrorActionPreference = 'Stop'
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..')).Path

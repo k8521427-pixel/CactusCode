@@ -813,7 +813,7 @@ test('readiness never counts an owed key as a missing phone', async (t) => {
 });
 
 test('pending file: survives a restart; missing is empty; entries bounded by the pairing cap', async (t) => {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-pc-access-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-pc-access-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const file = join(dir, 'pc-access-revokes.json');
   const store = pendingRevokesFile(file);
@@ -839,7 +839,7 @@ test('pending file: survives a restart; missing is empty; entries bounded by the
 
 test('pending file: corrupt, wrong-shaped or unreadable records are set aside as unknown revocations, resolved only by the install that read them', async (t) => {
   quietErrors(t);
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-pc-access-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-pc-access-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   for (const [name, text] of [
     ['corrupt', '{not json'],
@@ -873,7 +873,7 @@ test('pending file: corrupt, wrong-shaped or unreadable records are set aside as
 });
 
 test('pending file: the in-memory record moves only after its write succeeded', async (t) => {
-  const dir = await mkdtemp(join(tmpdir(), 'mixdog-pc-access-'));
+  const dir = await mkdtemp(join(tmpdir(), 'cactuscode-pc-access-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const parent = join(dir, 'sub');
   const file = join(parent, 'pc-access-revokes.json');

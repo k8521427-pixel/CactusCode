@@ -128,7 +128,7 @@ async function run() {
 
   const message =
     'document checkpoint integration passed (out-of-process work awaited, sandboxed frames unconfirmed)\n';
-  if (process.env.MIXDOG_BROWSER_INTEGRATION_LOG) appendFileSync(process.env.MIXDOG_BROWSER_INTEGRATION_LOG, message);
+  if (process.env.CACTUSCODE_BROWSER_INTEGRATION_LOG) appendFileSync(process.env.CACTUSCODE_BROWSER_INTEGRATION_LOG, message);
   console.log(message);
 }
 app.on('window-all-closed', () => {

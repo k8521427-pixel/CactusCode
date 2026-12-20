@@ -17,7 +17,7 @@ export function useComposerCapability({
       // Every command this composer issues belongs to the session IT paints —
       // the queue ×/Edit, /clear, /compact. Focus decides nothing.
       const result = await invokeResult(() =>
-        window.mixdogDesktop.invokeCapability<T>({
+        window.cactuscodeDesktop.invokeCapability<T>({
           capability,
           args,
           ...(sessionId ? { sessionId } : {}),

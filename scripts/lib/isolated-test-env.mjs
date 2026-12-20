@@ -7,12 +7,12 @@ import { pruneStaleTempDirs, removeTempDirSync } from './stale-temp.mjs';
 
 // The exit handler below never runs for a killed process, so each start sweeps
 // what earlier killed processes left.
-const PREFIX = 'mixdog-test-profile-';
+const PREFIX = 'cactuscode-test-profile-';
 pruneStaleTempDirs([PREFIX]);
 const root = mkdtempSync(join(tmpdir(), PREFIX));
 registerOwnedTempDir(root);
-process.env.MIXDOG_DATA_DIR = join(root, 'data');
-process.env.MIXDOG_HOME = join(root, 'home');
+process.env.CACTUSCODE_DATA_DIR = join(root, 'data');
+process.env.CACTUSCODE_HOME = join(root, 'home');
 process.on('exit', () => {
   removeTempDirSync(root);
 });

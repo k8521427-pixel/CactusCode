@@ -215,7 +215,7 @@ test('without an AX tree a selector resolves through the page-side ref table', a
   try {
     const elements = [element('p1-s2-e1', 'button', 'Cancel')];
     const f = resolverFixture({ ax: false, elements, dom });
-    dom.window.__mixdogAgentSnapshot = {
+    dom.window.__cactuscodeAgentSnapshot = {
       id: 'p1-s2',
       refs: new Map([['p1-s2-e1', { element: dom.window.document.querySelector('#one'), frames: [] }]]),
     };
@@ -223,7 +223,7 @@ test('without an AX tree a selector resolves through the page-side ref table', a
     assert.equal(known.ref, 'p1-s2-e1');
     const [minted] = await f.resolver.resolveTargetRefs(f.guest, [{ selector: '#two' }]);
     assert.equal(minted.ref, 'p1-s2-t1');
-    assert.equal(dom.window.__mixdogAgentSnapshot.refs.get('p1-s2-t1').element.id, 'two');
+    assert.equal(dom.window.__cactuscodeAgentSnapshot.refs.get('p1-s2-t1').element.id, 'two');
     assert.equal(f.state.for(f.guest).refSet.refs.get('p1-s2-t1').name, 'Consent row');
     await assert.rejects(f.resolver.resolveTargetRefs(f.guest, [{ selector: '#nope' }]), /no element matched/);
     assert.deepEqual(f.cdpCalls, [], 'the DOM fallback never touches CDP');
@@ -239,7 +239,7 @@ for (const ax of [true, false]) {
     });
     try {
       const nodes = [dom.window.document.querySelector('#first'), dom.window.document.querySelector('#second')];
-      dom.window.__mixdogAgentSnapshot = { id: 'p1-s2', refs: new Map() };
+      dom.window.__cactuscodeAgentSnapshot = { id: 'p1-s2', refs: new Map() };
       const f = resolverFixture({
         ax,
         elements: [],
@@ -259,7 +259,7 @@ for (const ax of [true, false]) {
         if (ax) {
           assert.equal(f.state.for(f.guest).accessibilityRefs.refs.get(entry.ref).backendNodeId, index + 101);
         } else {
-          assert.equal(dom.window.__mixdogAgentSnapshot.refs.get(entry.ref).element, nodes[index]);
+          assert.equal(dom.window.__cactuscodeAgentSnapshot.refs.get(entry.ref).element, nodes[index]);
         }
         assert.equal(f.state.for(f.guest).refSet.refs.get(entry.ref).name, nodes[index].id);
       }
@@ -282,7 +282,7 @@ for (const ax of [true, false]) {
       const elements = nodes.map((node, index) =>
         element(`p1-s2-e${index + 1}`, 'button', node.getAttribute('aria-label'))
       );
-      dom.window.__mixdogAgentSnapshot = {
+      dom.window.__cactuscodeAgentSnapshot = {
         id: 'p1-s2',
         refs: new Map(elements.map((el, i) => [el.ref, { element: nodes[i], frames: [] }])),
       };
@@ -306,7 +306,7 @@ for (const ax of [true, false]) {
       assert.equal(f.captured.length, 2, 'overflow is final, not an actionability retry');
       assert.ok(!f.cdpCalls.includes('DOM.describeNode'), 'overflow stops before per-node work');
       assert.equal(f.state.for(f.guest).refSet.refs.size, elements.length);
-      assert.equal(dom.window.__mixdogAgentSnapshot.refs.size, elements.length);
+      assert.equal(dom.window.__cactuscodeAgentSnapshot.refs.size, elements.length);
       const [atLimit] = await f.resolver.resolveTargetRefs(f.guest, [{ selector: 'button:not(#b50)', nth: 50 }]);
       assert.equal(atLimit.ref, elements[49].ref);
       const [narrowed] = await f.resolver.resolveTargetRefs(f.guest, [

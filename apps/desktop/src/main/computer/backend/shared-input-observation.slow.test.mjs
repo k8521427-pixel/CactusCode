@@ -77,7 +77,7 @@ public static class MixWin32 {
   public static long Tick = 1000;
   public static long InputTick() {
     // A held observer stalls inside the drain it is answering.
-    if (ObserverFixture.Hold && System.Threading.Thread.CurrentThread.Name == "Mixdog input observation") ObserverFixture.Gate.Wait();
+    if (ObserverFixture.Hold && System.Threading.Thread.CurrentThread.Name == "CactusCode input observation") ObserverFixture.Gate.Wait();
     return System.Threading.Interlocked.Read(ref Tick);
   }
 }
@@ -199,7 +199,7 @@ test('one-shot senders retain the original observer across processes, through ga
   skip: process.platform !== 'win32' && 'Windows only',
   timeout: 120_000,
 }, async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-shared-observer-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-shared-observer-'));
   let child;
   let lines;
   try {
@@ -477,7 +477,7 @@ test('a timed-out read leaves no receipt that a later read of another target acc
   skip: process.platform !== 'win32' && 'Windows only',
   timeout: 60_000,
 }, async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-stale-receipt-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-stale-receipt-'));
   try {
     await writeObserverFixture(directory);
     const { stdout } = await promisify(execFile)(
@@ -515,7 +515,7 @@ test('a replacement reader reusing a departed reader process id never repeats it
   skip: process.platform !== 'win32' && 'Windows only',
   timeout: 60_000,
 }, async () => {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-request-ids-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-request-ids-'));
   try {
     await writeObserverFixture(directory);
     // A file assembly, so fresh AppDomains in the same process can load it.

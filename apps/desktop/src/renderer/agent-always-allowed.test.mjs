@@ -3,7 +3,7 @@ import test from 'node:test';
 import { JSDOM } from 'jsdom';
 
 // react-dom decides at import time whether a DOM exists, so the globals come first.
-const dom = new JSDOM('<!doctype html><div id="root"></div>', { url: 'https://mixdog.test/' });
+const dom = new JSDOM('<!doctype html><div id="root"></div>', { url: 'https://cactuscode.test/' });
 for (const key of ['window', 'document', 'HTMLElement', 'Element', 'Node', 'navigator']) {
   Object.defineProperty(globalThis, key, {
     configurable: true,
@@ -88,7 +88,7 @@ async function mountUploadCard() {
     return prompts[0] ? React.createElement(BrowserApprovalCard, { prompt: prompts[0] }) : null;
   };
   let listener = null;
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     onBrowserApproval: (next) => {
       listener = next;
       return () => {};
@@ -269,7 +269,7 @@ test('a change announced mid-read ends on the newer answer, whatever order the h
   try {
     await act(async () => root.render(React.createElement(AlwaysAllowedList, { api, agentId: 'ordered-bot' })));
     await act(async () => {
-      dom.window.dispatchEvent(new dom.window.CustomEvent('mixdog:setup-changed'));
+      dom.window.dispatchEvent(new dom.window.CustomEvent('cactuscode:setup-changed'));
     });
     // The newer read answers first when both are out; the older one last.
     if (reads[1]) reads[1].resolve(allow('email', 'browser_site:https://hackernoon.com'));
@@ -297,7 +297,7 @@ test('a grant made while the list is open appears on the settings-changed broadc
     permissions = [{ action: 'email', mode: 'allow', rememberable: true }];
     await act(async () => {
       dom.window.dispatchEvent(
-        new dom.window.CustomEvent('mixdog:setup-changed', { detail: { action: 'settings_changed' } })
+        new dom.window.CustomEvent('cactuscode:setup-changed', { detail: { action: 'settings_changed' } })
       );
     });
     assert.deepEqual(listed(container), ['Send an email']);
@@ -310,7 +310,7 @@ test('a grant made while the list is open appears on the settings-changed broadc
     reads += 1;
     return { value: [] };
   };
-  dom.window.dispatchEvent(new dom.window.CustomEvent('mixdog:setup-changed'));
+  dom.window.dispatchEvent(new dom.window.CustomEvent('cactuscode:setup-changed'));
   assert.equal(reads, 0);
 });
 

@@ -1,4 +1,4 @@
-// Renderer consumption of the per-session live lanes (mixdog:session-state).
+// Renderer consumption of the per-session live lanes (cactuscode:session-state).
 // One process-wide store fans lane frames out per sessionId so a pane
 // subscribed to session A never re-renders for session B's traffic.
 import { useCallback, useRef, useSyncExternalStore } from 'react';
@@ -544,7 +544,7 @@ function decideSessionLaneFrame(
   };
 }
 
-// Bounded, opt-in DEV diagnostics: set window.__mixdogLaneDiagnostics = true
+// Bounded, opt-in DEV diagnostics: set window.__cactuscodeLaneDiagnostics = true
 // to log one decision per session per second through the existing perf log.
 // Nothing is emitted otherwise — no production console traffic.
 const laneDiagnosticAt = new Map<string, number>();
@@ -553,7 +553,7 @@ function reportLaneDecision(
   provenance: SessionLaneFrameProvenance,
   decision: SessionLaneFrameDecision
 ): void {
-  const flag = (globalThis as { __mixdogLaneDiagnostics?: boolean }).__mixdogLaneDiagnostics;
+  const flag = (globalThis as { __cactuscodeLaneDiagnostics?: boolean }).__cactuscodeLaneDiagnostics;
   if (flag !== true) return;
   const now = Date.now();
   if (now - (laneDiagnosticAt.get(sessionId) || 0) < 1_000) return;
@@ -565,7 +565,7 @@ function reportLaneDecision(
     laneDiagnosticAt.delete(oldest);
   }
   try {
-    window.mixdogDesktop?.perfLog?.(
+    window.cactuscodeDesktop?.perfLog?.(
       `lane-frame id=${sessionId} frame=${provenance.frameSource}` +
         ` rev=${provenance.contentRevision ?? '-'} decision=${decision.reason}`
     );
@@ -1128,7 +1128,7 @@ export function createSessionLaneStore({
       pruneEnded();
       syncApprovals();
     },
-    start(source = window.mixdogDesktop?.subscribeSessionState?.bind(window.mixdogDesktop)) {
+    start(source = window.cactuscodeDesktop?.subscribeSessionState?.bind(window.cactuscodeDesktop)) {
       if (stop) return stop;
       if (typeof source !== 'function') return () => {};
       const unsubscribe = source(apply);

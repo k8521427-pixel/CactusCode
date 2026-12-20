@@ -219,7 +219,7 @@ function ModelLoginFieldset({
   );
 }
 
-/** Asked once when a save changes the model login: the server's Mixdog
+/** Asked once when a save changes the model login: the server's CactusCode
  *  restarts in the other mode and its running sessions stop. */
 function ModelLoginSwitchDialog({
   host,
@@ -561,7 +561,7 @@ function CleanupFailedDialog({
   );
 }
 
-/** "Clean up Mixdog on the server…": remove what Mixdog put on the server, with
+/** "Clean up CactusCode on the server…": remove what CactusCode put on the server, with
  *  the work history only when asked, then optionally forget the saved entry. */
 export function SshCleanupDialog({
   host,

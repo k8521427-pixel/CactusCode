@@ -5,7 +5,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 
 const { restore } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['Node', 'HTMLElement', 'Event'],
 });
 after(restore);
@@ -54,7 +54,7 @@ test('on a phone each changed file has a visible ⋯ that opens its menu without
   const host = document.createElement('main');
   document.body.append(host);
   const root = createRoot(host);
-  const saved = { api: window.mixdogDesktop, raf: globalThis.requestAnimationFrame };
+  const saved = { api: window.cactuscodeDesktop, raf: globalThis.requestAnimationFrame };
   const userAgent = Object.getOwnPropertyDescriptor(globalThis.navigator, 'userAgent');
   Object.defineProperty(globalThis.navigator, 'userAgent', {
     configurable: true,
@@ -62,8 +62,8 @@ test('on a phone each changed file has a visible ⋯ that opens its menu without
   });
   globalThis.requestAnimationFrame = (callback) => setTimeout(callback, 0);
   Object.defineProperty(document, 'hidden', { configurable: true, get: () => false });
-  window.mixdogRemoteServer = 'wss://relay.example';
-  window.mixdogDesktop = {
+  window.cactuscodeRemoteServer = 'wss://relay.example';
+  window.cactuscodeDesktop = {
     gitStatus: async () => ({ repository: true, branch: 'main', ahead: 0, behind: 0, upstream: true, files: [] }),
     gitReview: async () => ({
       repository: true,
@@ -76,8 +76,8 @@ test('on a phone each changed file has a visible ⋯ that opens its menu without
   t.after(async () => {
     await act(async () => root.unmount());
     host.remove();
-    window.mixdogDesktop = saved.api;
-    delete window.mixdogRemoteServer;
+    window.cactuscodeDesktop = saved.api;
+    delete window.cactuscodeRemoteServer;
     globalThis.requestAnimationFrame = saved.raf;
     delete document.hidden;
     if (userAgent) Object.defineProperty(globalThis.navigator, 'userAgent', userAgent);
@@ -105,11 +105,11 @@ test('a failed file diff read renders as an error, never as patch text', async (
   const host = document.createElement('main');
   document.body.append(host);
   const root = createRoot(host);
-  const saved = { api: window.mixdogDesktop, raf: globalThis.requestAnimationFrame };
+  const saved = { api: window.cactuscodeDesktop, raf: globalThis.requestAnimationFrame };
   globalThis.requestAnimationFrame = (callback) => setTimeout(callback, 0);
   // jsdom reports a hidden document, which would keep the refresh paused.
   Object.defineProperty(document, 'hidden', { configurable: true, get: () => false });
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     gitStatus: async () => ({ repository: true, branch: 'main', ahead: 0, behind: 0, upstream: true, files: [] }),
     gitReview: async () => ({
       repository: true,
@@ -124,7 +124,7 @@ test('a failed file diff read renders as an error, never as patch text', async (
   t.after(async () => {
     await act(async () => root.unmount());
     host.remove();
-    window.mixdogDesktop = saved.api;
+    window.cactuscodeDesktop = saved.api;
     globalThis.requestAnimationFrame = saved.raf;
     delete document.hidden;
   });

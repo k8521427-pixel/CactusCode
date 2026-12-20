@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { promisify } from 'node:util';
 import test from 'node:test';
 import { RESPONSE_MARKER, powershellHostProgram } from './program.ts';
-import { MIXDOG_HOST_CSHARP } from './native-source.ts';
+import { CACTUSCODE_HOST_CSHARP } from './native-source.ts';
 import { PS_AUTHORIZATION } from './ps-authorization.ts';
 import { PS_INPUT } from './ps-input.ts';
 import { PS_RUNTIME } from './ps-runtime.ts';
@@ -18,7 +18,7 @@ Add-Type -AssemblyName System.Drawing
 Add-Type -ReferencedAssemblies @('System.dll','System.Core.dll','System.Drawing.dll',[Accessibility.IAccessible].Assembly.Location) -TypeDefinition (
   [IO.File]::ReadAllText((Join-Path $env:AUDIT_DIRECTORY 'native.cs')))`;
 async function isolatedProgram(script, files = {}) {
-  const directory = await mkdtemp(join(tmpdir(), 'mixdog-native-guards-'));
+  const directory = await mkdtemp(join(tmpdir(), 'cactuscode-native-guards-'));
   try {
     for (const [name, content] of Object.entries({ ...files, 'test.ps1': script })) {
       await writeFile(join(directory, name), content);
@@ -51,7 +51,7 @@ if ($errors.Count) { throw ($errors | Out-String) }
 ${NATIVE_COMPILE}
 [Console]::WriteLine('compiled')
 `,
-    { 'host.ps1': powershellHostProgram(), 'native.cs': MIXDOG_HOST_CSHARP }
+    { 'host.ps1': powershellHostProgram(), 'native.cs': CACTUSCODE_HOST_CSHARP }
   );
   assert.equal(output, 'compiled');
 });
@@ -78,7 +78,7 @@ public sealed class CloseFixture : NativeWindow, IDisposable {
     public CloseFixture(bool cancel) {
         this.cancel = cancel;
         thread = new Thread(delegate() {
-            CreateHandle(new CreateParams { Caption = "Mixdog hidden close fixture" });
+            CreateHandle(new CreateParams { Caption = "CactusCode hidden close fixture" });
             Target = Handle;
             ready.Set();
             Application.Run();
@@ -123,7 +123,7 @@ public sealed class CloseFixture : NativeWindow, IDisposable {
 `;
 
 const closeRequest = async (body) =>
-  JSON.parse(await isolatedProgram(`${CLOSE_FIXTURE}\n${body}`, { 'native.cs': MIXDOG_HOST_CSHARP }));
+  JSON.parse(await isolatedProgram(`${CLOSE_FIXTURE}\n${body}`, { 'native.cs': CACTUSCODE_HOST_CSHARP }));
 
 test('a close request returns before a slow close handler finishes and the window then closes', windows, async () => {
   const result = await closeRequest(`
@@ -181,7 +181,7 @@ $roles = [ordered]@{}
 foreach ($role in 0x14, 0x1E, 0x25, 0x26, 0x2B, 0x2F, 0x39, 0x3C, 0x7F) { $roles[[string]$role] = [MixMsaa]::ControlTypeForRole([uint32]$role) }
 [Console]::WriteLine(($roles | ConvertTo-Json -Compress))
 `,
-    { 'native.cs': MIXDOG_HOST_CSHARP }
+    { 'native.cs': CACTUSCODE_HOST_CSHARP }
   );
   assert.deepEqual(JSON.parse(output), {
     20: 'Group',
@@ -205,7 +205,7 @@ $keys = [ordered]@{}
 foreach ($vk in 0x08, 0x09, 0x0D, 0x1B, 0x20, 0x41, 0x25) { $keys[[string]$vk] = [int][MixWin32]::TranslatedKeyCharacter([uint16]$vk) }
 [Console]::WriteLine((@{ keys = $keys; tk = [MixWin32]::ReceivesTranslatedCharacter('TkChild'); edit = [MixWin32]::ReceivesTranslatedCharacter('Edit') } | ConvertTo-Json -Compress))
 `,
-    { 'native.cs': MIXDOG_HOST_CSHARP }
+    { 'native.cs': CACTUSCODE_HOST_CSHARP }
   );
   const result = JSON.parse(output);
   assert.deepEqual(result.keys, { 8: 8, 9: 9, 13: 13, 27: 27, 32: 32, 65: 0, 37: 0 });
@@ -218,8 +218,8 @@ test('the composed host refuses every dispatch while its input hooks cannot be i
 }, async () => {
   const hookDeclaration =
     /\[System\.Runtime\.InteropServices\.DllImport\("user32\.dll", SetLastError = true\)\]\s+static extern System\.IntPtr SetWindowsHookEx\(int kind, Hook callback, System\.IntPtr module, uint thread\);/;
-  assert.match(MIXDOG_HOST_CSHARP, hookDeclaration);
-  const source = MIXDOG_HOST_CSHARP.replace(
+  assert.match(CACTUSCODE_HOST_CSHARP, hookDeclaration);
+  const source = CACTUSCODE_HOST_CSHARP.replace(
     hookDeclaration,
     'static System.IntPtr SetWindowsHookEx(int kind, Hook callback, System.IntPtr module, uint thread) { return System.IntPtr.Zero; }'
   );
@@ -751,9 +751,9 @@ if ($script:sent -or $keys.code -ne 'foreground_unavailable' -or [MixInputObserv
 test('the pointer path accepts the window that kept the foreground only while an activation is pending', {
   skip: process.platform !== 'win32' && 'Windows only',
 }, async () => {
-  const members = MIXDOG_HOST_CSHARP.slice(
-    MIXDOG_HOST_CSHARP.indexOf('  static void AssertDragTarget('),
-    MIXDOG_HOST_CSHARP.indexOf('/// The foreground twin of BackgroundDragPath')
+  const members = CACTUSCODE_HOST_CSHARP.slice(
+    CACTUSCODE_HOST_CSHARP.indexOf('  static void AssertDragTarget('),
+    CACTUSCODE_HOST_CSHARP.indexOf('/// The foreground twin of BackgroundDragPath')
   );
   const output = await isolatedProgram(
     `
@@ -1053,7 +1053,7 @@ while (-not [IO.File]::Exists($receipt) -and $clock.ElapsedMilliseconds -lt 5000
 if (-not [IO.File]::Exists($receipt)) { throw 'detached watchdog did not start' }
 [Console]::WriteLine([IO.File]::ReadAllText($receipt))
 `,
-    { 'native.cs': MIXDOG_HOST_CSHARP }
+    { 'native.cs': CACTUSCODE_HOST_CSHARP }
   );
   assert.equal(output, 'ready');
 });
@@ -1069,7 +1069,7 @@ $strokes=@([MixWin32]::ParseBackgroundKeys('a{ENTER 2}{{}{}}') | ForEach-Object 
 if (($strokes -join ',') -ne 'C97,K13,K13,C123,C125') { throw 'wrong parsed key sequence' }
 [Console]::WriteLine('BACKGROUND_GRAMMAR_OK')
 `,
-    { 'native.cs': MIXDOG_HOST_CSHARP }
+    { 'native.cs': CACTUSCODE_HOST_CSHARP }
   );
   assert.equal(output, 'BACKGROUND_GRAMMAR_OK');
 });
@@ -1089,7 +1089,7 @@ foreach($keys in @('a^c','a{BROKEN}','a{ENTER','a{ENTER 101}')) {
 }
 [Console]::WriteLine('BACKGROUND_PREFLIGHT_OK')
 `,
-    { 'native.cs': MIXDOG_HOST_CSHARP }
+    { 'native.cs': CACTUSCODE_HOST_CSHARP }
   );
   assert.equal(output, 'BACKGROUND_PREFLIGHT_OK');
 });
@@ -1130,7 +1130,7 @@ ${NATIVE_COMPILE}
 `,
     {
       'native.cs':
-        MIXDOG_HOST_CSHARP +
+        CACTUSCODE_HOST_CSHARP +
         `
 public static class ReleaseFixture {
   public static string Run() {

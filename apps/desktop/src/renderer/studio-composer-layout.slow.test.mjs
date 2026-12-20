@@ -41,7 +41,7 @@ test('Studio reserves the session dock frame and fade as the draft grows at any 
       content: '.fixture { position:absolute; top:0; height:700px; display:flex; flex-direction:column; }',
     });
     await page.evaluate(() => {
-      document.documentElement.dataset.mixdogTheme = 'dark';
+      document.documentElement.dataset.cactuscodeTheme = 'dark';
       document.body.innerHTML = `
       <div class="workspace fixture" id="session">
         <section class="conversation">
@@ -69,7 +69,7 @@ test('Studio reserves the session dock frame and fade as the draft grows at any 
     const cases = ['dark', 'light'].flatMap((theme) => [390, 840, 1200].map((width) => ({ theme, width })));
     for (const { theme, width } of cases) {
       await page.evaluate(async (theme) => {
-        document.documentElement.dataset.mixdogTheme = theme;
+        document.documentElement.dataset.cactuscodeTheme = theme;
         // Theme changes legitimately animate; compare the settled app state.
         document.body.getBoundingClientRect();
         await document.fonts.ready;

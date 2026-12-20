@@ -8,7 +8,7 @@ import { earlyUiT } from './early-ui-i18n';
 // Before any client exists (the phone dials below, ahead of i18next): boot.js's catalog already answers in the page's language.
 setClientFailureText((detail) => clientFailureText(detail, earlyUiT));
 // Browser-served remote sessions install a WebSocket-backed DesktopApi before
-// any module reads window.mixdogDesktop; inside Electron the window composes it
+// any module reads window.cactuscodeDesktop; inside Electron the window composes it
 // from the preload's host half and its own core port (core-direct/install).
 const remoteBrowser = typeof navigator !== 'undefined' && !/Electron/i.test(navigator.userAgent);
 if (remoteBrowser) installShellUpdateState();
@@ -53,7 +53,7 @@ if (launchApplication) {
   }
   try {
     await Promise.all([remoteShimReady, languageReady]);
-    // window.mixdogDesktop: the preload's host half plus the core methods over this window's own core port. A dynamic import:
+    // window.cactuscodeDesktop: the preload's host half plus the core methods over this window's own core port. A dynamic import:
     // install.ts pulls in renderer modules that must not evaluate before the language is in place nor ride the first paint.
     if (!remoteBrowser) await import('./core-direct/install').then((module) => module.installDirectDesktopApi());
     // The restored session's transcript read starts here, next to the app

@@ -12,7 +12,7 @@ export function ReopenServerWindowsToggle() {
   // Only the newest read or write lands. A failed read keeps the toggle hidden (unknown) until the next settings
   // announcement reads again.
   const newest = useRef(0);
-  useSettingsReread(window.mixdogDesktop, () => {
+  useSettingsReread(window.cactuscodeDesktop, () => {
     const mine = ++newest.current;
     void getReopenServerWindows()
       .then((value) => {

@@ -17,7 +17,7 @@ async function mount(t, sessionId, reply) {
     rootId: 'root',
   });
   const reads = [];
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     invokeCapability: async (request) => {
       if (request.capability === 'getSessionReviewDiff') return { value: reply };
       if (request.capability === 'getSessionReviewFilePatch') {

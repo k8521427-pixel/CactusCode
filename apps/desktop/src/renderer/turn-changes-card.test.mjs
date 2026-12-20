@@ -59,8 +59,8 @@ async function mountCard(
   });
   const calls = [];
   const toasts = [];
-  dom.window.addEventListener('mixdog:desktop-toast', (event) => toasts.push(event.detail));
-  dom.window.mixdogDesktop = {
+  dom.window.addEventListener('cactuscode:desktop-toast', (event) => toasts.push(event.detail));
+  dom.window.cactuscodeDesktop = {
     invokeCapability: async (request) => {
       calls.push(request);
       const value = await reply(request, calls);
@@ -169,7 +169,7 @@ test('an unread card never marks its row pending for reveal, and takes its reply
     const view = await mountCard(t, { reply: () => new Promise((resolve) => (answer = resolve)) });
     assert.equal(view.q(pending), null, 'an unanswered read never blocks session reveal');
     assert.equal(view.q('.turn-changes-card'), null);
-    await act(async () => answer(ready([file('mixdog-community-state.json', { additions: 1, deletions: 1 })])));
+    await act(async () => answer(ready([file('cactuscode-community-state.json', { additions: 1, deletions: 1 })])));
     await settle();
     assert.equal(view.q(pending), null);
     assert.ok(view.q('.turn-changes-card'));
@@ -1271,7 +1271,7 @@ test('a held read in view shows a visible inline update control and lets the fir
   t.after(() => motion.restore());
   let answerRead;
   const calls = [];
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     invokeCapability: async ({ capability, args }) => {
       calls.push({ capability, args });
       if (capability === 'getTurnChanges') {
@@ -1375,7 +1375,7 @@ test('a held read whose hidden extra file is view-only (shell-made, revertable: 
   t.after(() => motion.restore());
   let answerRead;
   const calls = [];
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     invokeCapability: async ({ capability, args }) => {
       calls.push({ capability, args });
       if (capability === 'getTurnChanges') {
@@ -1444,7 +1444,7 @@ test('decodeTurnEndChanges preserves exact core file order including non-Git out
     rootId: 'root',
   });
   let answerRead;
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     invokeCapability: () =>
       new Promise((resolve) => {
         answerRead = (value) => resolve({ value });
@@ -1525,7 +1525,7 @@ test('a read that lands while its pane is hidden is shown when the pane returns 
     return box(0, 0);
   };
   let answer;
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     invokeCapability: () => new Promise((resolve) => (answer = (value) => resolve({ value }))),
   };
   const surface = { sessionId: 's1', busy: false, turnRunning: false };
@@ -1668,7 +1668,7 @@ test('outside-root file click resolves its exact path and never joins onto the l
       await t.test(root ? 'with lead root' : 'without lead root', async (t) => {
         const view = await mountCard(t, { reply: () => ready([outsideFile], { root }) });
         const resolvedCalls = [];
-        view.dom.window.mixdogDesktop.resolveLocalPaths = async (paths, sessionId, options) => {
+        view.dom.window.cactuscodeDesktop.resolveLocalPaths = async (paths, sessionId, options) => {
           resolvedCalls.push([paths, sessionId, options]);
           return [
             {
@@ -1692,7 +1692,7 @@ test('outside-root file click resolves its exact path and never joins onto the l
 
   await t.test('unresolved outside-root file opens nothing and reports an error toast', async (t) => {
     const view = await mountCard(t, { reply: () => ready([outsideFile]) });
-    view.dom.window.mixdogDesktop.resolveLocalPaths = async () => [];
+    view.dom.window.cactuscodeDesktop.resolveLocalPaths = async () => [];
     await view.click(view.q('.turn-changes-file-main'), { ctrlKey: true });
     await settle();
     assert.deepEqual(view.opened, [], 'never falls back to opening under the lead root');
@@ -1702,7 +1702,7 @@ test('outside-root file click resolves its exact path and never joins onto the l
   await t.test('legacy relative outside-root record opens nothing', async (t) => {
     const view = await mountCard(t, { reply: () => ready([legacyOutside]) });
     let resolved = 0;
-    view.dom.window.mixdogDesktop.resolveLocalPaths = async () => {
+    view.dom.window.cactuscodeDesktop.resolveLocalPaths = async () => {
       resolved += 1;
       return [];
     };
@@ -1780,7 +1780,7 @@ async function mountInView(t, ref) {
   });
   t.after(() => motion.restore());
   const reads = [];
-  dom.window.mixdogDesktop = {
+  dom.window.cactuscodeDesktop = {
     invokeCapability: ({ capability }) =>
       new Promise((resolve) => {
         if (capability === 'getTurnChanges') reads.push((value) => resolve({ value }));

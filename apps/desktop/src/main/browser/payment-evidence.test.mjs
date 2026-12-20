@@ -318,7 +318,7 @@ test('order-commit controls ask as payment without card evidence while checkout-
     Object.assign(contents, {
       isDestroyed: () => false,
       send: (channel, payload) => {
-        if (channel === 'mixdog:browser-approval' && payload?.action) {
+        if (channel === 'cactuscode:browser-approval' && payload?.action) {
           cards.push(payload);
           setImmediate(() => decideBrowserApproval(contents, payload.id, 'deny'));
         }
@@ -858,7 +858,7 @@ test('selector mode probes CSS selector controls and fails closed when unmatched
       // biome-ignore lint/security/noGlobalEval: page-side source under test
       return (0, eval)(expression);
     });
-  assert.ok(!paymentEvidenceSelectorExpression('#place-order').includes('__MIXDOG_'));
+  assert.ok(!paymentEvidenceSelectorExpression('#place-order').includes('__CACTUSCODE_'));
   assert.deepEqual(await probePagePayment(evalDom, [{ selector: '#place-order' }]), { payment: true, failed: false });
   assert.deepEqual(await probePagePayment(evalDom, [{ selector: '#cvc', implicitSubmit: true }]), {
     payment: true,

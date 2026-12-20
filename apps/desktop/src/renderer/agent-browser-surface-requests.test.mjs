@@ -7,7 +7,7 @@ import { installTestDom } from './test-support/test-dom.mjs';
 installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
   jsdom: {
-    url: 'https://mixdog.test/',
+    url: 'https://cactuscode.test/',
   },
   expose: ['HTMLElement'],
 });
@@ -18,7 +18,7 @@ const { sessionSideDockEntryForSession } = await import('./session-side-surface-
 
 test('agent hide folds only its browser, retains pages, and cancels deferred reveal', async () => {
   let receive;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     onBrowserOpenRequested(listener) {
       receive = listener;
       return () => {
@@ -131,7 +131,7 @@ test('agent hide folds only its browser, retains pages, and cancels deferred rev
 async function mountChildReveals(t, pool, owners) {
   const { childSurfacePeeksOf } = await import('./child-surface-peeks.tsx');
   let receive;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     onBrowserOpenRequested(listener) {
       receive = listener;
       return () => {};
@@ -329,7 +329,7 @@ test('runtime unload keeps the remembered browser dock while deletion forgets it
     return received;
   };
   let receiveRelease;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     onBrowserSessionReleased(listener) {
       receiveRelease = listener;
       return () => {
@@ -368,7 +368,7 @@ test('open policy: agent work never opens the panel, a takeover does, and the "ë
   const { usePaneSideDocks } = await import('./pane-side-dock-state.ts');
   const { revealBrowserPane } = await import('./browser-page-request.ts');
   let receive, surfaces, docks;
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     onBrowserOpenRequested(listener) {
       receive = listener;
       return () => {};
@@ -432,7 +432,7 @@ test('open policy: agent work never opens the panel, a takeover does, and the "ë
 test('a remote-shim open request reveals and hides that session browser surface', async () => {
   const { createRemoteApi } = await import('./remote-shim-api.ts');
   const ctx = { browserOpenListeners: new Set() };
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     ...createRemoteApi(ctx),
     sections: {
       core: async () => true,

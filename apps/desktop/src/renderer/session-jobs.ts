@@ -57,7 +57,7 @@ function useShellRowsUntilFinished(sessionId: string, hostRows: JobRow[]): JobRo
  *  keep is cleared on an assumed default or on a toggle whose save has not succeeded. A host without a settings lane
  *  stores no choice: the default (on) applies. */
 function useAutoCleanup(): boolean | null {
-  const api = window.mixdogDesktop;
+  const api = window.cactuscodeDesktop;
   const settings = useConfirmedDesktopStatus(api, 'settings', Boolean(api?.readSettings));
   if (!api?.readSettings) return true;
   return settings ? settings.autoCleanupFinished !== false : null;
@@ -107,7 +107,7 @@ function useIslandAgentRows(
   agentRows: IslandAgentRow[];
   poolRows: DesktopAgentPoolRow[] | null;
 } {
-  const poolStore = useMemo(() => agentPoolStore(window.mixdogDesktop), []);
+  const poolStore = useMemo(() => agentPoolStore(window.cactuscodeDesktop), []);
   // The view keeps its identity through progress the rows do not show.
   const view = useSyncExternalStore(poolStore.subscribe, poolStore.getView, poolStore.getView);
   // The usage cue's ledger token is progress the view leaves out: it re-renders on its own.
@@ -205,7 +205,7 @@ export function useSessionJobs(sessionId: string) {
     autoCleanup === null && (concludedShellRows(jobRows).length > 0 || concludedAgentRows(agentRows).length > 0);
   // biome-ignore lint/correctness/useExhaustiveDependencies: each change of the rows asks again while the setting is unknown
   useEffect(() => {
-    if (awaitsAutoCleanup) void readDesktopStatus(window.mixdogDesktop, 'settings')?.catch(() => undefined);
+    if (awaitsAutoCleanup) void readDesktopStatus(window.cactuscodeDesktop, 'settings')?.catch(() => undefined);
   }, [awaitsAutoCleanup, jobRows, agentRows]);
   const runningShells = jobRows.filter((row) => !row.finished).length;
   const finishedShellCount = jobRows.length - runningShells;

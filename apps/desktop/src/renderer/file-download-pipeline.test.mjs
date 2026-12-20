@@ -760,7 +760,7 @@ test('a lane window cut off after its 206, or answered 502/503 while the connect
     };
     const env = {
       ...environment(host.api, native, reconnected),
-      laneUrl: (transfer) => `https://mixdog.test/media/${transfer.transferId}`,
+      laneUrl: (transfer) => `https://cactuscode.test/media/${transfer.transferId}`,
       probeLane: async () => 'ok',
       readLane: defaultFileDownloadEnvironment().readLane,
     };

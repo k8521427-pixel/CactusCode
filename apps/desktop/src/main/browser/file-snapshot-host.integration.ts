@@ -9,10 +9,10 @@ import { createFileSnapshotService, renderFileSnapshot } from '../file-snapshot'
 import { registerFilesHost } from '../host/files';
 import { projectEntryPathIn } from '../project-entry-path';
 
-const log = process.env.MIXDOG_BROWSER_INTEGRATION_LOG || '';
+const log = process.env.CACTUSCODE_BROWSER_INTEGRATION_LOG || '';
 const progress = (message: string) => log && appendFileSync(log, `${message}\n`);
-const profile = mkdtempSync(join(tmpdir(), 'mixdog-file-snapshot-host-'));
-process.env.MIXDOG_DATA_DIR = join(profile, 'data');
+const profile = mkdtempSync(join(tmpdir(), 'cactuscode-file-snapshot-host-'));
+process.env.CACTUSCODE_DATA_DIR = join(profile, 'data');
 app.setPath('userData', join(profile, 'user-data'));
 app.disableHardwareAcceleration();
 

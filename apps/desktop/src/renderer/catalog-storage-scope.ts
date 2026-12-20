@@ -21,7 +21,7 @@ export function catalogStorageScope(): string {
   let device = routed || '';
   // A file: page has no origin of its own; the host it drives names it.
   let server =
-    (http ? location?.origin : (window as unknown as { mixdogRemoteServer?: string }).mixdogRemoteServer) || '';
+    (http ? location?.origin : (window as unknown as { cactuscodeRemoteServer?: string }).cactuscodeRemoteServer) || '';
   try {
     device ||=
       readRemoteDeviceId(location?.pathname || '', typeof document === 'undefined' ? '' : document.cookie) ||

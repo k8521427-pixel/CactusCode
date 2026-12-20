@@ -16,7 +16,7 @@ function writeViewportVar(root: HTMLElement, name: string, value: string): void 
 }
 
 function visualIsLayoutViewport(root: HTMLElement, visual: VisualViewport | null): boolean {
-  if (!isElectronRenderer() || root.hasAttribute('data-mixdog-mobile-tabs')) return false;
+  if (!isElectronRenderer() || root.hasAttribute('data-cactuscode-mobile-tabs')) return false;
   if (!visual) return true;
   return (
     Math.abs(visual.width - window.innerWidth) < 1 &&
@@ -48,9 +48,9 @@ function syncViewportVars(): void {
   // composer must then drop its safe-area pad, or it floats one home-bar
   // height above the keyboard. Android resizes the layout viewport with it.
   const keyboard = window.innerHeight - height > KEYBOARD_MIN_HEIGHT;
-  if (keyboard !== (root.dataset.mixdogKeyboard === 'open')) {
-    if (keyboard) root.dataset.mixdogKeyboard = 'open';
-    else delete root.dataset.mixdogKeyboard;
+  if (keyboard !== (root.dataset.cactuscodeKeyboard === 'open')) {
+    if (keyboard) root.dataset.cactuscodeKeyboard = 'open';
+    else delete root.dataset.cactuscodeKeyboard;
   }
   // The height the keyboard covers: a transcript keeps it under its dock (12-transcript.css), so the keyboard
   // opening moves the dock and the transcript's bottom inset, never the transcript's size.
@@ -66,10 +66,10 @@ const KEYBOARD_MIN_HEIGHT = 120;
 function syncShellFlags(): void {
   const root = document.documentElement;
   if (isRemoteHostRenderer()) {
-    root.dataset.mixdogRemote = '1';
+    root.dataset.cactuscodeRemote = '1';
     return;
   }
-  delete root.dataset.mixdogRemote;
+  delete root.dataset.cactuscodeRemote;
 }
 
 export function installShellViewport(): () => void {

@@ -23,7 +23,7 @@ function manifest() {
       key,
       {
         target,
-        sha256: hex(`mixdogd ${key}`),
+        sha256: hex(`cactusd ${key}`),
         size: 10 + at,
         bundle: { asset: serverBundleAsset(key), sha256: hex(`bundle ${key}`), size: 100 + at, content: hex(`content ${key}`) },
       },
@@ -47,11 +47,11 @@ test('the release is published only with every server bundle on the draft as the
   const records = serverBundleRecords(carried, '1.5.0');
   assert.deepEqual(
     records.map(({ name }) => name).sort(),
-    ['mixdog-server-darwin-arm64.tgz', 'mixdog-server-darwin-x64.tgz', 'mixdog-server-linux-arm64.tgz', 'mixdog-server-linux-x64.tgz']
+    ['cactuscode-server-darwin-arm64.tgz', 'cactuscode-server-darwin-x64.tgz', 'cactuscode-server-linux-arm64.tgz', 'cactuscode-server-linux-x64.tgz']
   );
-  const linux = records.find(({ name }) => name === 'mixdog-server-linux-x64.tgz');
+  const linux = records.find(({ name }) => name === 'cactuscode-server-linux-x64.tgz');
   assert.deepEqual(linux, {
-    name: 'mixdog-server-linux-x64.tgz',
+    name: 'cactuscode-server-linux-x64.tgz',
     size: carried.binaries['linux-x64'].bundle.size,
     digest: `sha256:${hex('bundle linux-x64')}`,
   });
@@ -66,11 +66,11 @@ test('the release is published only with every server bundle on the draft as the
     'a bundle missing from the draft'
   );
   const otherBytes = draft.map((asset) =>
-    asset.name === 'mixdog-server-linux-x64.tgz' ? { ...asset, digest: `sha256:${hex('rebuilt')}` } : asset
+    asset.name === 'cactuscode-server-linux-x64.tgz' ? { ...asset, digest: `sha256:${hex('rebuilt')}` } : asset
   );
   assert.throws(
     () => verifyAssets(otherBytes, records, SERVER_BUNDLE_ASSET_NAMES),
-    /mixdog-server-linux-x64\.tgz/,
+    /cactuscode-server-linux-x64\.tgz/,
     'a bundle of other bytes'
   );
 });
@@ -171,7 +171,7 @@ test('a re-run after the release went public goes on where it holds exactly the 
     writeFileSync(join(dir, name), `bytes of ${name}`);
     return { name, size: Buffer.byteLength(`bytes of ${name}`), digest: `sha256:${hex(`bytes of ${name}`)}` };
   });
-  const feed = 'files:\n  - url: mixdog-desktop-linux-x86_64.AppImage\n  - url: mixdog-desktop-linux-amd64.deb\npath: mixdog-desktop-linux-x86_64.AppImage\n';
+  const feed = 'files:\n  - url: cactuscode-desktop-linux-x86_64.AppImage\n  - url: cactuscode-desktop-linux-amd64.deb\npath: cactuscode-desktop-linux-x86_64.AppImage\n';
   const assets = [...records, ...bundles].map((record, id) => ({
     ...record,
     id,
@@ -192,7 +192,7 @@ test('a re-run after the release went public goes on where it holds exactly the 
       ['MAC_ARM64_ASSETS', 'MAC_X64_ASSETS', 'LINUX_ARM64_ASSETS', 'LINUX_X64_ASSETS', 'MERGED_FEED', 'NPM_RUNTIME_ASSETS'].map((key) => [key, '[]'])
     ),
   };
-  const runtimes = local.filter((name) => name.startsWith('mixdog-runtime-'));
+  const runtimes = local.filter((name) => name.startsWith('cactuscode-runtime-'));
   writeFileSync(join(dir, 'notes.md'), 'notes');
   const published = { release, assets, env };
 
@@ -241,7 +241,7 @@ test('a runtime release (scripts/generate-runtime-manifest.mjs) is still publish
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const ref = 'c'.repeat(40);
   const tag = 'runtime-v0.4.2';
-  const expected = ['mixdog-runtime-linux-x64-pg16.4-pgvector0.8.2.tar.gz', 'runtime-manifest.json'].map((name) => ({
+  const expected = ['cactuscode-runtime-linux-x64-pg16.4-pgvector0.8.2.tar.gz', 'runtime-manifest.json'].map((name) => ({
     name,
     size: name.length,
     digest: `sha256:${hex(name)}`,
@@ -271,7 +271,7 @@ test('a package whose smoke failed after its transfer leaves no asset name its r
   const dir = mkdtempSync(join(tmpdir(), 'release-assets-staged-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const ref = 'd'.repeat(40);
-  const names = ['mixdog-desktop-mac-arm64.dmg', 'mixdog-desktop-mac-arm64.zip'];
+  const names = ['cactuscode-desktop-mac-arm64.dmg', 'cactuscode-desktop-mac-arm64.zip'];
   const files = names.map((name) => join(dir, name));
   const sign = (attempt) => {
     for (const [at, name] of names.entries()) writeFileSync(files[at], `${name} signed by attempt ${attempt}`);

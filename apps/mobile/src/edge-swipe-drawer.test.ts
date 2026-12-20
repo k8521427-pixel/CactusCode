@@ -14,7 +14,7 @@ function setup(open: boolean) {
     { pretendToBeVisual: true }
   );
   const doc = win.document;
-  doc.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+  doc.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
   const frame = doc.querySelector<HTMLElement>('.sidebar-drawer-frame')!;
   frame.getBoundingClientRect = () => ({ width: 300 }) as DOMRect;
   const state = { open };

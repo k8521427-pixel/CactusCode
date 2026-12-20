@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Atomic release activation for the isolated DEVELOPMENT relay ONLY.
 # Shares no directory, lock, TLS store, data directory, or systemd unit with
-# production (/opt/mixdog-relay, /var/lib/mixdog-relay, mixdog-relay.service).
+# production (/opt/cactuscode-relay, /var/lib/cactuscode-relay, cactuscode-relay.service).
 set -Eeuo pipefail
 
 DOMAIN="${1:?usage: deploy-dev-release.sh <dev-relay-domain> <port> <release-tag> [desktop-version]}"
@@ -10,11 +10,11 @@ RELEASE_TAG="${3:?usage: deploy-dev-release.sh <dev-relay-domain> <port> <releas
 DESKTOP_VERSION="${4:-}"
 
 PRODUCTION_DOMAIN="192-255-139-161.sslip.io"
-INSTALL_DIR=/opt/mixdog-relay-dev
-DATA_DIR=/var/lib/mixdog-relay-dev
-TLS_DIR=/etc/mixdog-relay-dev/tls
-SERVICE_NAME=mixdog-relay-dev
-LOCK_FILE=/run/mixdog-relay-dev-deploy.lock
+INSTALL_DIR=/opt/cactuscode-relay-dev
+DATA_DIR=/var/lib/cactuscode-relay-dev
+TLS_DIR=/etc/cactuscode-relay-dev/tls
+SERVICE_NAME=cactuscode-relay-dev
+LOCK_FILE=/run/cactuscode-relay-dev-deploy.lock
 
 [[ "$DOMAIN" =~ ^[A-Za-z0-9.-]+$ ]]
 [[ "$PORT" =~ ^[0-9]+$ ]] && ((PORT >= 1 && PORT <= 65535))
@@ -29,12 +29,12 @@ if [[ "$LOWER_DOMAIN" = "$PRODUCTION_DOMAIN" ]] || [[ -n "$LOWER_ENV_PROD" && "$
 	exit 1
 fi
 if [[ "$PORT" = 443 ]]; then
-	echo "[deploy-dev] refusing port 443 (reserved for production mixdog-relay)" >&2
+	echo "[deploy-dev] refusing port 443 (reserved for production cactuscode-relay)" >&2
 	exit 1
 fi
 
 SRC_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-RELAY_BINARY="$INSTALL_DIR/mixdog-relay"
+RELAY_BINARY="$INSTALL_DIR/cactuscode-relay"
 NEXT_DIR="${INSTALL_DIR}.next-${RELEASE_TAG}"
 BACKUP_DIR="${INSTALL_DIR}.backup-${RELEASE_TAG}"
 
@@ -105,12 +105,12 @@ trap 'rollback_dev 130' INT
 trap 'rollback_dev 143' TERM
 
 mkdir -p "$NEXT_DIR"
-if [[ -f "$SRC_DIR/mixdog-relay" ]]; then
-	install -m 0755 -o root -g root "$SRC_DIR/mixdog-relay" "$NEXT_DIR/mixdog-relay"
+if [[ -f "$SRC_DIR/cactuscode-relay" ]]; then
+	install -m 0755 -o root -g root "$SRC_DIR/cactuscode-relay" "$NEXT_DIR/cactuscode-relay"
 elif [[ -x "$RELAY_BINARY" ]]; then
-	install -m 0755 -o root -g root "$RELAY_BINARY" "$NEXT_DIR/mixdog-relay"
+	install -m 0755 -o root -g root "$RELAY_BINARY" "$NEXT_DIR/cactuscode-relay"
 else
-	echo "[deploy-dev] upload carries no mixdog-relay binary and $INSTALL_DIR has none to keep" >&2
+	echo "[deploy-dev] upload carries no cactuscode-relay binary and $INSTALL_DIR has none to keep" >&2
 	exit 1
 fi
 cp -r "$SRC_DIR/deploy" "$NEXT_DIR/"
@@ -118,7 +118,7 @@ if [[ -f "$INSTALL_DIR/mobile-release.json" ]]; then
 	cp "$INSTALL_DIR/mobile-release.json" "$NEXT_DIR/"
 fi
 if [[ "$RENDERER_MODE" = "delta" ]]; then
-	"$NEXT_DIR/mixdog-relay" renderer-delta --action=apply \
+	"$NEXT_DIR/cactuscode-relay" renderer-delta --action=apply \
 		"--base=$INSTALL_DIR/renderer" \
 		"--delta=$RENDERER_DELTA_DIR" \
 		"--manifest=$RENDERER_MANIFEST" \
@@ -145,7 +145,7 @@ LEGACY_ARGS=()
 if [[ ! -f "$INSTALL_DIR/renderer-releases/index.json" && -f "$INSTALL_DIR/renderer/index.html" ]]; then
 	LEGACY_ARGS=("--legacy=$INSTALL_DIR/renderer")
 fi
-RELEASE_RESULT="$("$NEXT_DIR/mixdog-relay" renderer-releases --action=prepare \
+RELEASE_RESULT="$("$NEXT_DIR/cactuscode-relay" renderer-releases --action=prepare \
 	"--releases=$RELEASES_DIR" "--renderer=$NEXT_DIR/renderer" \
 	"--desktop-version=$DESKTOP_VERSION" "--devices=$DATA_DIR/devices.json" \
 	${LEGACY_ARGS[@]+"${LEGACY_ARGS[@]}"})"

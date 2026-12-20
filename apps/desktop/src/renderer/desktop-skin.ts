@@ -60,20 +60,20 @@ export const BUILTIN_SKINS = SKIN_MANIFEST.map((entry) => ({
   video: LOOPS[entry.loop],
 }));
 
-const SKIN_KEY = 'mixdog.desktop.skin.v1';
-const CUSTOM_IMAGE_KEY = 'mixdog.desktop.skin-custom-image.v1';
+const SKIN_KEY = 'cactuscode.desktop.skin.v1';
+const CUSTOM_IMAGE_KEY = 'cactuscode.desktop.skin-custom-image.v1';
 /** Read-only fallback: the single slider of earlier builds (both sliders inherit it). */
-const SKIN_TRANSPARENCY_KEY = 'mixdog.desktop.skin-transparency.v1';
-const SKIN_OUTER_TRANSPARENCY_KEY = 'mixdog.desktop.skin-transparency-outer.v1';
-const SKIN_MAIN_TRANSPARENCY_KEY = 'mixdog.desktop.skin-transparency-main.v1';
+const SKIN_TRANSPARENCY_KEY = 'cactuscode.desktop.skin-transparency.v1';
+const SKIN_OUTER_TRANSPARENCY_KEY = 'cactuscode.desktop.skin-transparency-outer.v1';
+const SKIN_MAIN_TRANSPARENCY_KEY = 'cactuscode.desktop.skin-transparency-main.v1';
 /** Read-only fallback: older builds stored soft / normal / strong here. */
-const LEGACY_SKIN_DIM_KEY = 'mixdog.desktop.skin-dim.v1';
+const LEGACY_SKIN_DIM_KEY = 'cactuscode.desktop.skin-dim.v1';
 const FALLBACK_PICTURE = '#808080';
-const SKIN_PLATE_KEY = 'mixdog.desktop.skin-plate.v1';
-const SKIN_PHOTO_KEY = 'mixdog.desktop.skin-photo.v1';
-const SKIN_ACCENT_KEY = 'mixdog.desktop.skin-accent.v1';
-const CUSTOM_META_KEY = 'mixdog.desktop.skin-custom-meta.v1';
-const CHANGE_EVENT = 'mixdog:skin-changed';
+const SKIN_PLATE_KEY = 'cactuscode.desktop.skin-plate.v1';
+const SKIN_PHOTO_KEY = 'cactuscode.desktop.skin-photo.v1';
+const SKIN_ACCENT_KEY = 'cactuscode.desktop.skin-accent.v1';
+const CUSTOM_META_KEY = 'cactuscode.desktop.skin-custom-meta.v1';
+const CHANGE_EVENT = 'cactuscode:skin-changed';
 const CUSTOM_MAX_EDGE = 2560;
 const FALLBACK_ACCENT = '#1967d2';
 
@@ -383,7 +383,7 @@ function currentSkinSettings(): SkinSettings {
 }
 
 export function currentSkinTheme(): SkinTheme {
-  return document.documentElement.dataset.mixdogTheme === 'light' ? 'light' : 'dark';
+  return document.documentElement.dataset.cactuscodeTheme === 'light' ? 'light' : 'dark';
 }
 
 let themeObserver: MutationObserver | null = null;
@@ -422,17 +422,17 @@ function paintCurrent(): void {
   const id = getSkinId();
   syncSkinMotion(skinMotion(id), paintCurrent);
   if (!skinImage(id)) {
-    delete root.dataset.mixdogSkin;
-    delete root.dataset.mixdogSkinPlate;
-    delete root.dataset.mixdogSkinPhoto;
+    delete root.dataset.cactuscodeSkin;
+    delete root.dataset.cactuscodeSkinPlate;
+    delete root.dataset.cactuscodeSkinPhoto;
     for (const name of SKIN_PROPS) root.style.removeProperty(name);
     return;
   }
   const settings = currentSkinSettings();
-  root.dataset.mixdogSkin = id;
-  root.dataset.mixdogSkinPlate = settings.plate;
-  if (getSkinPhoto()) delete root.dataset.mixdogSkinPhoto;
-  else root.dataset.mixdogSkinPhoto = 'off';
+  root.dataset.cactuscodeSkin = id;
+  root.dataset.cactuscodeSkinPlate = settings.plate;
+  if (getSkinPhoto()) delete root.dataset.cactuscodeSkinPhoto;
+  else root.dataset.cactuscodeSkinPhoto = 'off';
   for (const [name, value] of Object.entries(skinVars(id, settings, currentSkinTheme()))) {
     root.style.setProperty(name, value);
   }
@@ -450,7 +450,7 @@ export function applyStoredSkin(): void {
   }
   if (themeObserver || typeof MutationObserver === 'undefined') return;
   themeObserver = new MutationObserver(applyCurrent);
-  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-mixdog-theme'] });
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-cactuscode-theme'] });
 }
 
 async function loadImage(src: string): Promise<HTMLImageElement> {

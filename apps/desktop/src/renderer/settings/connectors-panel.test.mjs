@@ -7,7 +7,7 @@ import { installTestDom } from '../test-support/test-dom.mjs';
 
 const { dom } = installTestDom(null, {
   html: '<!doctype html><html><body></body></html>',
-  jsdom: { url: 'https://mixdog.test/' },
+  jsdom: { url: 'https://cactuscode.test/' },
   expose: ['HTMLElement', 'Event', 'CustomEvent'],
   actEnvironment: false,
 });
@@ -21,7 +21,7 @@ window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventL
 /** Scripted host: `handlers[capability](...args)` answers each call. */
 const calls = [];
 let handlers = {};
-window.mixdogDesktop = {
+window.cactuscodeDesktop = {
   setTitleBarDimmed() {},
   rendererDiagnostic() {},
   openExternal: async () => {},
@@ -927,7 +927,7 @@ test('a missing Google grant shows More access needed on the row and the full in
 test('a sign-in Google granted without a requested access reads as the check-every-box sentence', async () => {
   const { connectorLoginErrorText } = await import('../connector-connect.ts');
   const sentence =
-    "Google didn't grant the access Mixdog needs. Connect again and check the access box on the Google screen before Continue.";
+    "Google didn't grant the access CactusCode needs. Connect again and check the access box on the Google screen before Continue.";
   const message = 'MCP OAuth scopeNotGranted: access not granted for https://www.googleapis.com/auth/calendar.events';
   assert.equal(connectorLoginErrorText({ message, code: 'MCP_SCOPE_NOT_GRANTED' }), sentence);
   assert.equal(connectorLoginErrorText(Object.assign(new Error(message), { code: 'MCP_SCOPE_NOT_GRANTED' })), sentence);

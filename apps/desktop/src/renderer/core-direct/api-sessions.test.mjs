@@ -133,7 +133,7 @@ const sent = (client) => client.calls.map((c) => [c.method, c.params]);
 function traceVisit(t, id) {
   const records = [];
   const prior = Object.getOwnPropertyDescriptor(globalThis, 'window');
-  globalThis.window = { mixdogDesktop: { rendererDiagnostic: (entry) => records.push(entry) } };
+  globalThis.window = { cactuscodeDesktop: { rendererDiagnostic: (entry) => records.push(entry) } };
   const leave = beginSessionEntry(id, 'pane', 1);
   t.after(() => {
     leave();
@@ -725,7 +725,7 @@ test('sessions that leave the visible set are told to the perf log as released b
   const logged = [];
   const originalError = console.error;
   const errors = [];
-  globalThis.window = { mixdogDesktop: { perfLog: (line) => logged.push(String(line)) } };
+  globalThis.window = { cactuscodeDesktop: { perfLog: (line) => logged.push(String(line)) } };
   console.error = (line) => errors.push(String(line));
   try {
     await api.setVisibleSessions([S1]);
@@ -737,7 +737,7 @@ test('sessions that leave the visible set are told to the perf log as released b
   }
   assert.deepEqual(errors, [], 'a routine release is not a console error');
   assert.equal(
-    logged.filter((line) => line.startsWith('[mixdog-lane] baseline released count=1 visible=1 ids=')).length,
+    logged.filter((line) => line.startsWith('[cactuscode-lane] baseline released count=1 visible=1 ids=')).length,
     1
   );
 });

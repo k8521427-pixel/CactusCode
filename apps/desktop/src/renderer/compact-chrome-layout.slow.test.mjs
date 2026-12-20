@@ -71,7 +71,7 @@ test('compact chrome preserves input growth, readable rows and accessible action
   for (const theme of ['light', 'dark']) {
     await t.test(`${theme}: compact input grows without moving controls or overflowing narrow panes`, async () => {
       await page.evaluate((theme) => {
-        document.documentElement.dataset.mixdogTheme = theme;
+        document.documentElement.dataset.cactuscodeTheme = theme;
       }, theme);
       for (const width of [700, 340]) {
         await page.evaluate((width) => {
@@ -191,7 +191,7 @@ test('compact chrome preserves input growth, readable rows and accessible action
       menu: 30,
     });
     await page.evaluate(() => {
-      document.documentElement.setAttribute('data-mixdog-mobile-tabs', '');
+      document.documentElement.setAttribute('data-cactuscode-mobile-tabs', '');
       document.querySelector('textarea').value = '';
     });
     await settle();
@@ -205,7 +205,7 @@ test('compact chrome preserves input growth, readable rows and accessible action
     // with 6px around them, the footer's controls on the bar's own row.
     assert.equal(mobile.bar, 56);
     assert.equal(mobile.input, 56);
-    await page.evaluate(() => document.documentElement.removeAttribute('data-mixdog-mobile-tabs'));
+    await page.evaluate(() => document.documentElement.removeAttribute('data-cactuscode-mobile-tabs'));
   });
 
   await t.test(

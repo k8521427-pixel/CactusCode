@@ -2,7 +2,7 @@
     "id": "52b8cf22-d6f4-425e-940f-a0ff2efe0c09",
     "task_name": "terminal-bench/financial-document-processor",
     "trial_name": "financial-document-processor__McQPbtv",
-    "trial_uri": "file:///C:/Project/mixdog/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/financial-document-processor__McQPbtv",
+    "trial_uri": "file:///C:/Project/cactuscode/benchmarks/terminal-bench-2.1/jobs-full-codex-k5-20260831-050151/2026-08-31__05-01-53/financial-document-processor__McQPbtv",
     "task_id": {
         "org": "terminal-bench",
         "name": "financial-document-processor",

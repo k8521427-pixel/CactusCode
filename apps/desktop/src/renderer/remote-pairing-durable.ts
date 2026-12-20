@@ -3,7 +3,7 @@ import { generateSecureDesktopControllerKey } from '../shared/secure-desktop-gra
 import { defaultIdbFactory, openSingleStoreDatabase, type IdbFactory } from './remote-idb';
 import { readStoredKey } from './remote-screen-controller-key';
 
-const DATABASE = 'mixdog-remote-pairing';
+const DATABASE = 'cactuscode-remote-pairing';
 const STORE = 'approvals';
 
 export interface DurablePairing {

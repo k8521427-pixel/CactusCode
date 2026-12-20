@@ -22,14 +22,14 @@ async function launchRail(t, { pinned }) {
     disconnect() {}
   };
   window.localStorage.setItem(USAGE_DASHBOARD_CACHE_KEY, JSON.stringify(CACHED));
-  window.localStorage.setItem('mixdog.desktop.usage-rail-prefs.v2', JSON.stringify({ pinned }));
+  window.localStorage.setItem('cactuscode.desktop.usage-rail-prefs.v2', JSON.stringify({ pinned }));
   const reads = [];
   const answer = async (requests) =>
     requests.map(({ capability }) => {
       reads.push(capability);
       return { ok: true, value: capability === 'getUsageDashboard' ? CACHED : null };
     });
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     readActivityRailPins: async () => null,
     subscribeActivityRailPins: () => () => {},
     readSettings: async () => ({ usagePinned: pinned }),

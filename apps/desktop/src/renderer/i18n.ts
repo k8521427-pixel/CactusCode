@@ -24,19 +24,19 @@ function asUiLanguage(value: unknown): UiLanguage | null {
 export function getUiLanguagePreference(): UiLanguagePreference {
   try {
     const stored = window.localStorage.getItem(UI_LANGUAGE_STORAGE_KEY);
+    if (stored === 'system') return 'system';
     const language = asUiLanguage(stored);
     if (language) return language;
   } catch {
     /* storage-less hosts (tests, remote shells) resolve as system */
   }
-  return 'system';
+  return 'ru'; // CactusCode fork default
 }
 
 /** The user's own choice on this device: it wins over the host PC from now on. */
 export function setUiLanguagePreference(preference: UiLanguagePreference): boolean {
   try {
-    if (preference === 'system') window.localStorage.removeItem(UI_LANGUAGE_STORAGE_KEY);
-    else window.localStorage.setItem(UI_LANGUAGE_STORAGE_KEY, preference);
+    window.localStorage.setItem(UI_LANGUAGE_STORAGE_KEY, preference);
     markLocalDisplayChoice('language');
     return true;
   } catch {
@@ -75,7 +75,7 @@ export function resolveUiLanguage(preference: UiLanguagePreference = getUiLangua
     globalThis as {
       process?: { env?: Record<string, string | undefined> };
     }
-  ).process?.env?.MIXDOG_UI_LANGUAGE;
+  ).process?.env?.CACTUSCODE_UI_LANGUAGE;
   const forcedLanguage = forced ? uiLanguageForLocale(forced) : null;
   if (forcedLanguage) return forcedLanguage;
   let systemLocales: readonly string[] = ['en'];

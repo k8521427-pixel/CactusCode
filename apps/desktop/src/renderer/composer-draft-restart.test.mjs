@@ -17,7 +17,7 @@ const MODEL = {
   savedModelParameters: {},
 };
 const ROUTE = { provider: MODEL.provider, model: MODEL.model, effort: 'high' };
-const DRAFTS_KEY = 'mixdog.composer-drafts';
+const DRAFTS_KEY = 'cactuscode.composer-drafts';
 
 // The reported case: "000", parked under a New Task that became a session and under the scope a session pane
 // held until its lane was read, turned up in a long-running session's composer after every restart.
@@ -34,7 +34,7 @@ test('parked text reaches only its own conversation, and is stored nowhere once 
   window.localStorage.setItem(DRAFTS_KEY, JSON.stringify(stale));
   const stored = () => JSON.parse(window.localStorage.getItem(DRAFTS_KEY) ?? '[]');
   const noop = () => {};
-  window.mixdogDesktop = {
+  window.cactuscodeDesktop = {
     rendererDiagnostic: noop,
     listProviderModels: async () => [MODEL],
     sessionStreamPosition: async () => ({ epoch: 'unfed', seq: 1, order: 1 }),

@@ -1,4 +1,4 @@
-const KEY = Symbol.for('mixdog.desktopNoticeHost.v1');
+const KEY = Symbol.for('cactuscode.desktopNoticeHost.v1');
 /** Undelivered notices kept; the oldest go first. */
 const PENDING_LIMIT = 20;
 

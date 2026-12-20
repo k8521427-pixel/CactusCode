@@ -20,7 +20,7 @@ async function runMcp(command) {
     },
     clearTimeout,
     setTimeout,
-    mixdogDesktop: {
+    cactuscodeDesktop: {
       invokeCapability: async ({ capability, args }) => {
         calls.push([capability, args]);
         if (capability === 'beginMcpOAuthLogin') throw new Error('stop here');
@@ -88,7 +88,7 @@ test('/mcp login begins the connector sign-in and opens the connectors tab', asy
     ['mcpStatus', []],
     ['beginMcpOAuthLogin', ['linear']],
   ]);
-  assert.ok(events.includes('mixdog:open-connectors'));
+  assert.ok(events.includes('cactuscode:open-connectors'));
 });
 
 test('/mcp login and logout reject an unknown server', async () => {
