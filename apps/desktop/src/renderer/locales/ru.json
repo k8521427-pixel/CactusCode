@@ -8086,5 +8086,21 @@
   "Zoom options": "Параметры масштаба",
   "Zoom out": "Уменьшить",
   "Zoom Out": "Уменьшить масштаб",
-  "Zoom to {{value0}}%": "Масштаб {{value0}}%"
+  "Zoom to {{value0}}%": "Масштаб {{value0}}%",
+  "New model team": "Новая команда моделей",
+  "Team name": "Название команды",
+  "Project folder (optional)": "Папка проекта (необязательно)",
+  "Path to the project folder": "Путь к папке проекта",
+  "Members and their models": "Участники и их модели",
+  "Lead name": "Имя ведущего",
+  "Member name": "Имя участника",
+  "Add member": "Добавить участника",
+  "Team lead: plans, splits zones, reviews and merges.": "Ведущий команды: планирует, делит зоны, ревьюит и мержит.",
+  "Team worker: implements its own zone and reports short.": "Работник команды: делает свою зону и коротко отчитывается.",
+  "The first member leads: plans, splits zones, reviews and merges. The same model may be picked twice — each member is its own bot with its own zone. Cheap models on routine work, a strong one only for the lead.": "Первый участник — ведущий: планирует, делит зоны, ревьюит и мержит. Одну модель можно выбрать дважды — каждый участник свой бот со своей зоной. Дешёвые модели на рутину, сильная — только ведущему.",
+  "Team mode": "Режим команды",
+  "Parallel — workers run at the same time": "Параллельный — работники трудятся одновременно",
+  "Sequential — one at a time in the chat": "По очереди — по одному в чате",
+  "The lead launches every worker at once on its own model and zone; this chat collects briefs and reports.": "Ведущий запускает всех работников сразу, каждого на его модели и в его зоне; этот чат собирает задания и отчёты.",
+  "Members take turns in this chat under the supervisor; the lead addresses one worker at a time.": "Участники работают по очереди в этом чате под супервизором; ведущий обращается к одному работнику за раз."
 }
