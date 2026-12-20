@@ -14,6 +14,7 @@ import { isOpen } from './sidebar-open-state';
 import { listOrderId, type SessionOrderPrefs } from './session-order';
 import { SessionSidebarRow, type SessionRowReorder } from './session-sidebar-rows';
 import { RECENT_SESSION_INITIAL_ROWS } from './session-sidebar-scroll';
+import { SessionsTeamButton } from './AgentRoomsSection';
 import type { AgentContact } from './agent-contacts-model';
 import type { SidebarRoomRow } from './session-sidebar-agents';
 import {
@@ -351,7 +352,9 @@ export function sessionsSurface({
   sectionIds,
   hiddenSections,
   sectionContext,
+  onTeamCreated,
 }: {
+  onTeamCreated?(sessionId: string): void;
   panelActive: boolean;
   hiddenSections?: ReadonlySet<string>;
   scrollerRef: React.RefObject<HTMLDivElement | null>;
@@ -377,6 +380,7 @@ export function sessionsSurface({
         onDragLeave={sectionContext.gapDrop.onDragLeave}
         onDrop={sectionContext.gapDrop.onDrop}
       >
+        <SessionsTeamButton onOpenSession={(sessionId) => onTeamCreated?.(sessionId)} />
         {sectionIds
           .filter((section) => !hiddenSections?.has(section))
           .map((section) => (

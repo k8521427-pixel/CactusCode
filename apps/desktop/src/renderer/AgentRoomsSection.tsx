@@ -1,7 +1,7 @@
 // The Agents pane's group rooms: their rows under the contacts (same row look:
 // a tiled face, name, last speaker and line, time, unread), the pane's "+"
 // menu (new agent / new room) and the new-room dialog.
-import { Check, Plus } from 'lucide-react';
+import { Check, Plus, Users } from 'lucide-react';
 import { type FormEvent, useId, useMemo, useRef, useState } from 'react';
 import {
   ROOM_MAX_MEMBERS,
@@ -613,6 +613,30 @@ export function AgentPaneAddMenu({ onNewAgent, onOpenSession }: { onNewAgent(): 
       {creatingTeam && (
         <NewTeamDialog
           onClose={() => setCreatingTeam(false)}
+          onCreated={(sessionId, title, owner) => {
+            showDesktopToast(t('Created the room "{{name}}".', { name: title }), 'success');
+            onOpenSession?.(sessionId, title, owner);
+          }}
+        />
+      )}
+    </>
+  );
+}
+
+/** Sessions panel entry point: a visible button that opens the same
+ *  model-team dialog as the Agents pane "+" menu. */
+export function SessionsTeamButton({ onOpenSession }: { onOpenSession?: OpenSession }) {
+  const [creating, setCreating] = useState(false);
+  return (
+    <>
+      <button type="button" className="sessions-team-create" onClick={() => setCreating(true)}>
+        <Users size={16} aria-hidden="true" />
+        <span>{t('Create agent team')}</span>
+        <Plus size={14} aria-hidden="true" />
+      </button>
+      {creating && (
+        <NewTeamDialog
+          onClose={() => setCreating(false)}
           onCreated={(sessionId, title, owner) => {
             showDesktopToast(t('Created the room "{{name}}".', { name: title }), 'success');
             onOpenSession?.(sessionId, title, owner);

@@ -8102,5 +8102,8 @@
   "Parallel — workers run at the same time": "Параллельный — работники трудятся одновременно",
   "Sequential — one at a time in the chat": "По очереди — по одному в чате",
   "The lead launches every worker at once on its own model and zone; this chat collects briefs and reports.": "Ведущий запускает всех работников сразу, каждого на его модели и в его зоне; этот чат собирает задания и отчёты.",
-  "Members take turns in this chat under the supervisor; the lead addresses one worker at a time.": "Участники работают по очереди в этом чате под супервизором; ведущий обращается к одному работнику за раз."
+  "Members take turns in this chat under the supervisor; the lead addresses one worker at a time.": "Участники работают по очереди в этом чате под супервизором; ведущий обращается к одному работнику за раз.",
+  "Create agent team": "Создать команду агентов",
+  "Preinstalled": "Предустановленный",
+  "Preinstalled skills cannot be deleted.": "Предустановленные навыки нельзя удалить."
 }

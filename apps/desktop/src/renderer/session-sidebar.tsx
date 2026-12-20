@@ -1309,6 +1309,7 @@ export const SessionSidebar = React.memo(function SessionSidebar({
             sectionIds: sectionOrder.orderedIds,
             hiddenSections,
             sectionContext,
+            onTeamCreated: onResumeSession,
           })}
         </>
       )}

@@ -313,8 +313,16 @@ function skillRowStatus(
     };
   }
   return {
-    tag: isSharedSkill(shared, row) ? { label: t('In use'), tone: 'ok' } : null,
-    note: row.replacesBuiltin ? t('Replaces the built-in skill') : '',
+    tag: isBuiltinSource(row.sourceKey)
+      ? { label: t('Preinstalled'), tone: 'ok' }
+      : isSharedSkill(shared, row)
+        ? { label: t('In use'), tone: 'ok' }
+        : null,
+    note: isBuiltinSource(row.sourceKey)
+      ? t('Preinstalled skills cannot be deleted.')
+      : row.replacesBuiltin
+        ? t('Replaces the built-in skill')
+        : '',
   };
 }
 
@@ -378,8 +386,8 @@ function SkillSourceRowView({
 }
 
 /** The user's own skills, then each plugin's, one category per source. A
- *  skill another source's skill of the same name hides is listed too; built-in
- *  skills are listed only while the disabled list turns them off. */
+ *  skill another source's skill of the same name hides is listed too; all
+ *  preinstalled built-in skills are always listed and cannot be deleted. */
 export function SkillsPanel({
   api,
   data,
@@ -417,6 +425,9 @@ export function SkillsPanel({
   // shows the refreshed row, which may still be off for another reason.
   const [switching, setSwitching] = useState<Readonly<Record<string, boolean>>>({});
   const toggle = (row: SkillSourceRow, on: boolean) => {
+    // Preinstalled skills cannot be removed or switched off from the panel;
+    // turning one back on (if it was off before) stays allowed.
+    if (isBuiltinSource(row.sourceKey) && !on) return;
     setSwitching((current) => ({ ...current, [row.key]: on }));
     void run('setSkillEnabled', [row.key, on]).finally(() => setSwitching(({ [row.key]: _done, ...rest }) => rest));
   };
@@ -453,8 +464,8 @@ export function SkillsPanel({
       ...point,
       items: [
         { id: 'open', label: t('Open'), onSelect: () => window.setTimeout(() => openDetail(row), 0) },
-        ...(row.switchable ? [{ id: 'toggle', label: toggleLabel, onSelect: () => toggle(row, off) }] : []),
-        ...(row.editable
+        ...(row.switchable && !(isBuiltinSource(row.sourceKey) && !off) ? [{ id: 'toggle', label: toggleLabel, onSelect: () => toggle(row, off) }] : []),
+        ...(row.editable && !isBuiltinSource(row.sourceKey)
           ? [
               {
                 id: 'remove',
@@ -599,7 +610,7 @@ export function SkillsPanel({
           userOnly={shownUserOnly(open)}
           onClose={() => setDetail(null)}
           onSave={(payload) => void save(payload)}
-          onToggle={open.switchable ? () => toggle(open, !shownOn(open)) : undefined}
+          onToggle={open.switchable && !(isBuiltinSource(open.sourceKey) && shownOn(open)) ? () => toggle(open, !shownOn(open)) : undefined}
           onUserOnly={(on) => setUserOnly(open, on)}
         />
       )}

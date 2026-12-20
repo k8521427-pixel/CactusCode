@@ -43,7 +43,8 @@ export function skillSourceRows(status: unknown): SkillSourceRow[] {
     offBy: String(skill.offBy || ''),
     replacesBuiltin: skill.replacesBuiltin === true,
     switchable: skill.switchable === true,
-    editable: skill.editable === true,
+    // Built-in (preinstalled) skills are protected: never editable/deletable here.
+    editable: String(skill.sourceKey || '') !== BUILTIN_SKILLS && skill.editable === true,
     record: skill,
   }));
 }
@@ -57,14 +58,13 @@ const isOwnOrPlugin = (row: SkillSourceRow) => row.sourceKey === OWN_SKILLS || B
 /** A built-in is listed while the disabled list turns it off, or while an own
  *  or plugin skill shares its name: every state the switches reach can be left
  *  again from the panel. */
-function isListedBuiltin(row: SkillSourceRow, listedNames: ReadonlySet<string>): boolean {
-  if (row.sourceKey !== BUILTIN_SKILLS) return false;
-  return (row.state === 'off' && (row.offBy === 'source' || row.offBy === 'name')) || listedNames.has(fold(row.name));
+function isListedBuiltin(row: SkillSourceRow, _listedNames: ReadonlySet<string>): boolean {
+  // Preinstalled skills are always visible in the Skills tab.
+  return row.sourceKey === BUILTIN_SKILLS;
 }
 
 /** The user's own category first (kept when empty, for its invitation), then
- *  one per plugin in source order, then the listed built-ins. Other built-in
- *  skills are not listed. */
+ *  one per plugin in source order, then all preinstalled built-in skills. */
 export function skillCategories(all: readonly SkillSourceRow[]): SkillCategory[] {
   const listedNames = new Set(all.filter(isOwnOrPlugin).map((row) => fold(row.name)));
   const categories = new Map<string, SkillSourceRow[]>([[OWN_SKILLS, []]]);
