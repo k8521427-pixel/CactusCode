@@ -106,13 +106,13 @@
     "@img/sharp-wasm32": "0.35.6",
     "@napi-rs/canvas": "^1.0.8",
     "jszip": "^3.10.1",
-    "onnxruntime-node": "1.30.0",
+    "onnxruntime-node": "1.31.1",
     "pdfjs-dist": "^6.2.108",
     "pptxgenjs": "^4.0.1",
     "sharp": "^0.35.5",
     "strip-ansi": "^7.2.0",
     "unpdf": "^1.8.0",
-    "ws": "^8.23.2",
+    "ws": "^8.23.4",
     "yaml": "^2.9.0"
   },
   "overrides": {
@@ -126,13 +126,13 @@
     }
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.8",
+    "@biomejs/biome": "2.6.11",
     "@cactuscode/protocol": "file:packages/protocol",
-    "acorn": "^8.17.0",
+    "acorn": "^8.19.2",
     "esbuild": "^0.28.1",
     "jsdom": "^27.0.0",
-    "lucide-static": "^1.41.0",
-    "tsx": "^4.23.15"
+    "lucide-static": "^1.94.0",
+    "tsx": "^4.23.16"
   },
   "directories": {
     "doc": "docs"
