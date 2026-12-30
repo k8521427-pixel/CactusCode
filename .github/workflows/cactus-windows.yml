@@ -43,7 +43,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: CactusCode-Windows
-          path: |
-            **/*.exe
-            **/*.zip
+          path: apps/desktop/.desktop-build/targets/win-x64/unsigned-artifacts/cactuscode-*.exe
           if-no-files-found: warn
