@@ -24,6 +24,18 @@ jobs:
         run: |
           pnpm --config.verify-deps-before-run=false build:lib
           pnpm --config.verify-deps-before-run=false build:web
+      - name: Write desktop package settings
+        shell: pwsh
+        run: |
+          @'
+          DSH_DESKTOP_APP_ID=com.kaktys.cactuscode
+          DSH_DESKTOP_AUTO_UPDATE_ENV=test
+          DOWNLOAD_TEST_ORIGIN=https://github.com
+          DOWNLOAD_TEST_RELEASE_ID=0123456789abcdef0123456789abcdef
+          DSH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN=https://github.com
+          DSH_DESKTOP_MANDATORY_UPDATE_PROD_ORIGIN=https://github.com
+          DSH_DESKTOP_WINDOWS_COMPRESSION_LEVEL=3
+          '@ | Set-Content -Encoding utf8 apps/desktop/.env.windows
       - name: Package Windows unsigned
         run: pnpm --config.verify-deps-before-run=false package:desktop:win:x64:unsigned
       - name: Upload artifact
