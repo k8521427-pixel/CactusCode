@@ -1,0 +1,36 @@
+name: CactusCode Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [deepseek]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    env:
+      DSH_DESKTOP_APP_ID: com.kaktys.cactuscode
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install pnpm
+        run: npm install -g pnpm@11.28.5
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Build libraries and web
+        run: |
+          pnpm --config.verify-deps-before-run=false build:lib
+          pnpm --config.verify-deps-before-run=false build:web
+      - name: Package Windows unsigned
+        run: pnpm --config.verify-deps-before-run=false package:desktop:win:x64:unsigned
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CactusCode-Windows
+          path: |
+            **/*.exe
+            **/*.zip
+          if-no-files-found: warn
