@@ -35,6 +35,7 @@ jobs:
           DSH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN=https://github.com
           DSH_DESKTOP_MANDATORY_UPDATE_PROD_ORIGIN=https://github.com
           DSH_DESKTOP_WINDOWS_COMPRESSION_LEVEL=3
+          DSH_DESKTOP_MANDATORY_UPDATE_CONFIG='{"allowedAuthOrigins":["https://github.com"]}'
           '@ | Set-Content -Encoding utf8 apps/desktop/.env.windows
       - name: Package Windows unsigned
         run: pnpm --config.verify-deps-before-run=false package:desktop:win:x64:unsigned
